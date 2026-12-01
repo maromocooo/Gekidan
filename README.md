@@ -16,7 +16,7 @@ Gekidan（劇団）は、シナリオ駆動で開発するための道具をま�
 
 - `docs/gekidan-design.md` — 全体の設計メモ。【方針】【合意】【仮決め】のラベルつき
 - `docs/morning-report.md` — 夜間作業の報告（何が動くか、試す手順、仮決めの一覧）
-- `daihon/` — Gekidan 自身の台本。Gekidan を使う人の使い方をシナリオにしたもので、開発の受け入れ条件
+- `docs/daihon/` — Gekidan 自身の台本（Daihon v2 形式。macOS では `daihon/` がサブモジュールの `Daihon/` とぶつかるので `docs/` の下に置き、`.daihon.toml` で指す）。Gekidan を使う人の使い方をシナリオにしたもので、開発の受け入れ条件
 - `CLAUDE.md`／`AGENTS.md` — エージェントが作業するときの決まり（中身は同じ）
 
 ## 取得

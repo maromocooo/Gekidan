@@ -1,0 +1,89 @@
+# シナリオ一覧
+
+Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細（要件と手順）は、着手が近いものだけ `scenarios/<id>.md` に書く。
+優先度は 2026-12-02 の夜間作業の順（Daihon v2 → Kantoku の見張りとデーモン → Sakka → 残り）に合わせている。
+
+## シナリオ
+
+### 台本の形式と進み具合（Daihon）
+- `validate-script` [P0] @solo-dev: 形式チェックで、使う人のいない機能やテストがあるだけの確認が止まる
+- `progress-status` [P0] @solo-dev: どのシナリオがどこまで通ったか、誰が何を根拠に付けたかを一覧で見る
+- `script-diff` [P0] @solo-dev: 前回から足した・変えた・見送ったシナリオだけを 1 行ずつ見る
+- `stale-on-edit` [P0] @solo-dev: Sakka が手順を書き換えたチェックは、検証待ちに戻る
+- `persona-approve` [P0] @solo-dev: ペルソナを読んで承認する。書き換わったら未承認に戻る
+- `v1-read` [P0] @solo-dev: v1 の台本のプロダクトも、移さずにそのまま今までどおり回せる
+- `v1-migrate` [P1] @solo-dev: v1 の台本を v2 に移し、Sakka に v2 の形へ書き直してもらう
+  - after: v1-read
+
+### 見張りとデーモン（Kantoku）
+- `watch-once` [P0] @solo-dev: アプリを開かずに見張りを 1 回走らせ、結果が根拠つきで残る
+- `watch-rerun` [P0] @solo-dev: 2 回目からの見張りは、モデルを使わずに再実行だけで済む
+  - after: watch-once
+- `daemon-control` [P0] @solo-dev: デーモン 1 本を起動・停止・確認でき、定期の見張りがそこで走る
+  - after: watch-once
+- `first-verify` [P1] @solo-dev: 初めて確かめるチェックは、強いモデルが手順を踏んでスクリプトを残す
+  - after: watch-once
+- `agent-cannot-check` [P1] @solo-dev: 作業エージェントが自分で「通った」を付けた変更は取り込まれない
+  - after: watch-once
+- `watch-on-linux` [P1] @solo-dev: コードのある Linux の機械でも、画面なしで見張りを走らせる
+  - risk: real-device
+  - after: spike:headless-linux, watch-once
+
+### 台本を書く（Sakka）
+- `write-script` [P1] @solo-dev: Sakka と対話して、新しいプロダクトの仕様・ペルソナ・シナリオ一覧を書く
+- `review-changes` [P1] @solo-dev: Sakka が見せる今回の差分と、ペルソナとシナリオの 1 行だけを読む
+  - after: write-script, script-diff
+- `detail-soon` [P1] @solo-dev: 着手が近いシナリオだけ、Sakka に操作手順とチェックを書かせる
+  - after: write-script
+- `sakka-in-agent` [P1] @solo-dev: いつものコーディングエージェントの中で Sakka を呼んで台本を書く
+  - risk: third-party-app
+  - after: spike:agent-skill-load, write-script
+- `agent-context` [P1] @solo-dev: 作業エージェントに、担当シナリオの仕様と手順だけを渡して作らせる
+
+### 判定モデル
+- `judge-select` [P2] @solo-dev: 判定モデルが確かめ直すチェックを選び、自信がないときだけ強いモデルに回す
+  - after: watch-rerun
+- `judge-swap` [P2] @solo-dev: 判定モデルを設定で差し替え、同じ問いの判定ログで比べる
+  - after: judge-select
+
+### 難所と詰まり
+- `spike-first` [P2] @solo-dev: リスクのあるシナリオは先行調査が先に回り、結果が出るまで着手されない
+  - after: watch-once
+- `spike-no-go` [P2] @solo-dev: 先行調査が不可なら、Sakka と代替案か見送りを決め、台本に残る
+  - after: spike-first, write-script
+- `spike-overdue` [P2] @solo-dev: 期限を過ぎた先行調査は、続けるか方式を変えるか縮めるかを聞かれる
+  - after: spike-first
+- `stuck-notify` [P2] @solo-dev: 詰まったら、1 画面で判断できる決まった形の知らせが届く
+  - after: watch-once
+
+### 人の確認
+- `manual-batch` [P2] @solo-dev: 人の確認が要る項目が短いリストで 1 回だけ届き、結果を記録する
+  - after: watch-once
+- `foundation-check` [P2] @solo-dev: 土台になる項目は、先行調査で動いた時点で 1 回だけ実機で確かめる
+  - after: manual-batch, spike-first
+- `virtual-gap` [P2] @solo-dev: 仮想で通って実機で落ちたものが、仮想テストの穴として残る
+  - after: manual-batch
+
+### 通し稽古（Yakusha）
+- `rehearsal` [P2] @solo-dev: auto が全部通ったら Yakusha が 1 回通し稽古をし、発見が Sakka に渡る
+  - after: watch-rerun, persona-approve
+
+### 画面
+- `app-view` [P3] @solo-dev: Kantoku のアプリの画面で、v2 の台本と進み具合を見る
+  - after: progress-status
+- `tui-view` [P3] @solo-dev: Daihon の TUI で台本と進み具合を見て、実機で確かめた結果を記録する
+  - after: progress-status
+
+## 見送り
+- `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
+  - reason: 見張り役のモードで足りる。モードをあとでアプリに切り出すのは簡単だが、作ったアプリを畳むのは手間がかかる（設計メモ 2 章）
+- `judge-service` [P2] @solo-dev: 外部の判定サービス（Jev など）に登録して判定を任せる
+  - reason: 外部への登録と送信をしない決まり。差し替え口と判定ログで比べてから決める（設計メモ 5.4。judge-swap で外部コマンドとしては差し込める）
+- `sakka-app` [P2] @solo-dev: Sakka を作り込んだ専用のアプリで台本を書く
+  - reason: 粒度が合うか分かる前に作り込むと捨てる量が増える。まずスキルと CLI で確かめる（設計メモ 2 章）
+- `notify-external` [P2] @solo-dev: 詰まりの知らせを、外部の通知サービスやチャットに送る
+  - reason: 外部への送信をしない決まり。試験用の出力先（ファイル）で知らせの形を固めてから、出力先を足す
+- `daihon-watch` [P3] @solo-dev: Daihon 単体で、見張りやデーモンを動かす
+  - reason: 見張りとデーモンは Kantoku に一本化した。入口を 1 つにして実装の二重化を防ぐ（設計メモ 4 章・8 章）
+- `daihon-register` [P3] @solo-dev: Daihon の登録画面で、シナリオを手で 1 本ずつ登録する
+  - reason: 台本は量が多いので Sakka が書く。登録とト書き作成は Sakka へ移す（設計メモ 2 章・4 章）
