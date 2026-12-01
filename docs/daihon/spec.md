@@ -46,24 +46,41 @@ Gekidan 自身の台本。Gekidan を使うオーナーの使い方をシナリ�
 - 試験用の出力先: 知らせを外部に送らず、`<リポジトリ>/.kantoku/notifications.jsonl` に 1 行ずつ書き出す先
 
 ## コマンド
-チェックに書くコマンドの体系。印のないものは実装済みか、Daihon v2 の仕様（`docs/scenario-format.md`）にあるもの。【台本で決めた】は、この台本が仕様になるもの（名前は仮。実装で直したら Sakka が台本を直す）。
+チェックに書くコマンドの体系。2026-12-02 の夜の実装（各コマンドの `--help`）に合わせた。名前やオプションを実装で変えたら、Sakka が台本を直す。
 
-- `daihon`（台本ディレクトリのあるリポジトリで実行）
-  - `daihon validate [パス]`、`daihon status [--json]`、`daihon context`、`daihon spec`、`daihon init`、`daihon migrate`
-  - `daihon check <scenario-id> <check-id> --pass|--fail|--reset [--reason <文>]`、`daihon check spike <spike-id> --go|--conditional <条件>|--no-go --reason <文>`
+- `daihon`（台本ディレクトリのあるリポジトリで実行。`--workdir <ディレクトリ>` で別の場所も指せる）
+  - `daihon validate [パス]`: 形式チェック。エラーがあれば終了コード 1
+  - `daihon status [--json]`: シナリオの一覧と進み具合・根拠、見送り、ペルソナの承認の状態（承認済み・未承認・承認後に変更あり）、先行調査、人の確認、未仕分けの発見
+  - `daihon context [--scenario <id>] [--for worker|yakusha] [--persona <id>] [--json]`: 作業エージェント向け（仕様の目的と担当シナリオの手順）か、Yakusha 向け（ペルソナとシナリオの 1 行・概要だけ）の抜き出し
+  - `daihon check <scenario-id> <check-id> --pass|--fail|--reset [--reason <文>] [--device <実機>] [--actor <名>]`
+    - 土台確認: `--foundation [--target <試作の場所>]`。仮想テストの穴: `--fail --gap <仮想側の check-id>`
+    - 先行調査の結果: `daihon check spike <spike-id> --go|--conditional <条件>|--no-go [--reason <根拠>] [--box <試作の場所>]`
   - `daihon approve persona <persona-id>`
-  - `daihon diff [--since <git の ref>]`（作業中のファイルと ref を比べる。21 章の形で 1 行ずつ出す。変わったシナリオがなければ「変更なし」）
-  - 【台本で決めた】`daihon status` は、シナリオの一覧のあとにペルソナの承認の状態（承認済み・未承認・承認後に変更あり）を出す
-- `kantoku`（画面なしの CLI）
-  - `kantoku daemon run|start|stop|status [--json] [--db P] [--state-dir D]`
-  - `kantoku watch --root <リポジトリ> [--once | --interval <間隔>] [--scenario <id>] [--force] [--json]`、`kantoku watch --root <リポジトリ> --stop`、`kantoku status --root <リポジトリ> [--json]`
-  - 【台本で決めた】`kantoku watch … --no-model`: モデル（判定モデルと強いモデル）を呼ばない。再実行用スクリプトと決め打ちの判定だけで確かめ、モデルが要るチェックは「モデル待ち」として報告して状態を変えない
-  - 【台本で決めた】`kantoku watch … --json` の出力に、チェックごとの結果（`passed`・`failed`・`skipped`（この環境では実行できない）・`needs_model`・`stale_script`）と、モデルを呼んだ回数 `model_calls` を出す。コードが前回の見張りから変わっていないときは `skipped_run: true`（`state/` と `.kantoku/` の変化は数えない）
-  - 【台本で決めた】`--interval` は `1m` 以上を受け付ける
-  - 【台本で決めた】`kantoku spike run --root <リポジトリ> [<spike-id>]`、`kantoku spike list --root <リポジトリ> [--json]`: 先行調査を走らせる・結果と期限を見る
-  - 【台本で決めた】`kantoku rehearse --root <リポジトリ> <scenario-id> [--persona <id>]`: Yakusha の通し稽古を 1 回走らせる
-  - 【台本で決めた】`kantoku manual --root <リポジトリ> [--json]`: 人の確認が要る項目のリストを出す
-  - 【台本で決めた】`kantoku notify --root <リポジトリ> --test`: 決まった形の知らせを試験用の出力先（`.kantoku/notifications.jsonl`）に 1 件出す
-  - 【台本で決めた】`kantoku judge --root <リポジトリ> [--use local|cmd:<コマンド>]`、`kantoku judge log --root <リポジトリ> [--json]`: 判定モデルの設定と判定ログ
-- `sakka`
-  - `sakka write [--root <リポジトリ>]`（既定のコマンド）、`sakka prompt`、`sakka install --target claude|codex|agy`、`sakka summary [--since <git の ref>]`、`sakka consult --spike <id>`、`sakka consult --finding <id>`
+  - `daihon diff [--since <git の ref>] [--json]`: 作業中のファイルと ref（既定 `HEAD`）を比べ、仕様 21 章の形で 1 行ずつ出す。変わったものがなければ「変更なし」
+  - `daihon migrate [--dry-run] [--project <id>]`: v1 の台本から v2 の台本を作る（v1 のファイルは消さない）
+  - `daihon tui`: 端末の画面で台本と進み具合を見て、人の確認の結果を記録する
+  - `daihon spec`、`daihon init [--v2 --project <id> --title <名前>]`、`daihon init-integration claude|codex|agy`（作業エージェント向けのスキルと「台本に書き込まない」常時ルールを入れる）
+- `kantoku`（画面なしの CLI。台本は `daihon-core` で読み、`daihon` コマンドには頼らない）
+  - `kantoku daemon run|start|stop|status [--json] [--db <パス>] [--state-dir <ディレクトリ>]`、`kantoku daemon install|uninstall`（macOS の launchd）。`status` は止まっていれば終了コード 3
+  - `kantoku watch --root <リポジトリ> [--once | --interval <間隔>] [--scenario <id>] [--force] [--no-model] [--rehearse] [--foreground] [--json]`、`kantoku watch --root <リポジトリ> --stop`、`kantoku status --root <リポジトリ> [--json]`
+    - `--no-model`: 判定モデルも強いモデルも呼ばない。再実行用スクリプトだけで確かめ、モデルが要るチェックは `needs_model` として状態を変えない
+    - `--json`: チェックごとの結果（`passed`・`failed`・`skipped`（この環境では実行できない）・`needs_model`・`stale_script`・`kept`（判定モデルが確かめ直さないと判断した））、モデルを呼んだ回数 `model_calls`、コードが前回から変わらず飛ばしたときの `skipped_run: true`（`state/` と `.kantoku/` の変化は数えない）
+    - `--interval` は `1m` 以上。デーモンが動いていればデーモンが引き受ける
+    - `--rehearse`: 自動のチェックが全部通ったシナリオで、見張りのあとに通し稽古をする（強いモデルが要る。`--no-model` とは一緒に使えない。既定は `.kantoku/rehearse.json` のとおりで、切ってある）
+  - `kantoku spike list --root <リポジトリ> [--json] [--notify]`: 先行調査の問い・期限・結果・期限切れ・待っているシナリオ、先に片づける先行調査、次に着手できるシナリオ。`--notify` は期限切れを 1 回だけ知らせる
+  - `kantoku spike run --root <リポジトリ> [<spike-id>] [--force] [--json]`: 強いモデルで先行調査を走らせ、可・条件つき可・不可と根拠を記録する。期限切れ・結果ありは `--force` なしでは走らせない
+  - `kantoku rehearse --root <リポジトリ> <scenario-id> [--persona <id>] [--force] [--json]`: Yakusha の通し稽古を 1 回（強いモデル）。自動のチェックが全部通り、ペルソナが承認済みになるまでは断る
+  - `kantoku fix --root <リポジトリ> [--scenario <id>] [--dry-run] [--yes] [--max-retries <回数>] [--worker claude|codex|agy] [--no-model] [--json]`: 修正ループ。`--dry-run` は `.kantoku/tasks/` に起票するだけ
+  - `kantoku manual --root <リポジトリ> [--json] [--notify]`: 人の確認が要る項目（人の確認・土台確認・仮想テストの穴）のリスト。`--notify` は中身が変わったときだけ知らせる
+  - `kantoku notify --root <リポジトリ> --test [--json]`: 決まった形の詰まりの知らせの見本を、試験用の出力先（`.kantoku/notifications.jsonl`）に 1 件出す
+  - `kantoku judge --root <リポジトリ> [--use local|off|cmd:<コマンド>] [--json]`、`kantoku judge log --root <リポジトリ> [--json] [--compare <判定器 A> <判定器 B>]`: 判定モデルの表示・切り替え（`.kantoku/judge.toml`）と、判定ログの要約・比較
+  - 終了コード 5 は、条件を満たさず何も走らせなかったこと（`rehearse`・期限切れの `spike run` など）
+  - 環境変数: `KANTOKU_STRONG_MODEL=claude|codex|agy|none`（強いモデル。既定 `claude`）、`KANTOKU_WORKER=claude|codex|agy|none`（`fix` の開発役）、`KANTOKU_STATE_DIR`・`KANTOKU_DB_PATH`（デーモンの状態と DB の場所）、`KANTOKU_LAUNCHCTL=none`（`launchctl` を呼ばない）
+  - 設定: `<リポジトリ>/.kantoku/notices.json`（詰まりの知らせ。例 `{"stuck": {"enabled": true, "unresolved_minutes": 120}}`）、`.kantoku/judge.toml`、`.kantoku/rehearse.json`
+- `sakka`（すべて `--root <リポジトリ>` を受け付ける）
+  - `sakka write [--agent claude|codex|agy]`（既定のコマンド）: 対話のあとに、形式チェックと今回の差分と、`state/` が変わっていたらその知らせを出す
+  - `sakka prompt [--mode write|detail|consult|migrate] [--scenario <id>] [--spike <id>] [--finding <id>]`: 組み立てたプロンプトを出す（モデルは呼ばない）
+  - `sakka consult --spike <id>`・`sakka consult --finding <id>`: 相談の対話
+  - `sakka add "<要望>" [--yes]`: 一覧に 1 行足す案を出して書く（1 回だけエージェントを呼ぶ）
+  - `sakka summary [--since <git の ref>]`、`sakka validate`、`sakka install --target claude|codex|agy`
+  - 環境変数: `SAKKA_AGENT`（既定のエージェント）、`SAKKA_AGENT_CMD`（対話で起動するコマンドの差し替え）、`SAKKA_AGENT_ONESHOT_CMD`（`add` の差し替え）
