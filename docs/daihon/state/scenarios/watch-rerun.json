@@ -1,0 +1,51 @@
+{
+  "daihon": 2,
+  "scenario": "watch-rerun",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:31:28+09:00",
+        "def_hash": "sha256:ac55964482dcfa74149771e1143c333389f6c81945654cdd2e0aa52b185b26e8",
+        "evidence": {
+          "summary": "kantoku watch --force --no-model --json exited 0; s1-c1 and s1-c2 were passed via their scripts, model_calls was 0, and s1-c3 and s2-c1 came out needs_model (the rerun script also exits 0)",
+          "script": "docs/daihon/state/scripts/watch-rerun/s1-c1.sh",
+          "exit_code": 0,
+          "log": "…ipt\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c2.sh\",\"via\":\"script\"},{\"check\":\"s1-c3\",\"result\":\"needs_model\",\"scenario\":\"session-start\",\"summary\":\"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"via\":\"none\"},{\"check\":\"s2-c1\",\"result\":\"needs_model\",\"scenario\":\"session-start\",\"summary\":\"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"via\":\"none\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"session-start/s1-c1: 通った\\nsession-start/s1-c2: 通った\\nsession-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\\nsession-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"exit_code\":null,\"fingerprint\":\"b36584b5edd3f35f\",\"finished_at\":\"2026-12-01T18:31:28.207052+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"session-start\",\"started_at\":\"2026-12-01T18:31:27.654318+00:00\",\"summary\":\"通った 2・落ちた 0・モデル待ち 2（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"passed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c1.sh\",\"via\":\"script\"},{\"check\":\"s1-c2\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c2.sh\",\"via\":\"script\"},{\"check\":\"s1-c3\",\"result\":\"needs_model\",\"scenario\":\"session-start\",\"summary\":\"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"via\":\"none\"},{\"check\":\"s2-c1\",\"result\":\"needs_model\",\"scenario\":\"session-start\",\"summary\":\"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"via\":\"none\"}],\"format_errors\":0,\"judge_calls\":2,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"script_version\":\"v2\",\"strong_calls\":0}},\"skipped_run\":false}\nok: s1-c1・s1-c2 は再実行で passed、model_calls 0、s1-c3・s2-c1 は needs_model\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+        }
+      }
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:32:17+09:00",
+        "def_hash": "sha256:bdb13300be5c404f61477be2816d444f2715e74bf1f7ef552ff013309f14b611",
+        "evidence": {
+          "summary": "After the --force --no-model run, the second kantoku watch without --force returned skipped_run: true (outcome skipped_unchanged, model_calls 0, checks empty), and session-start.json had the same sha256 before and after.",
+          "script": "docs/daihon/state/scripts/watch-rerun/s1-c2.sh",
+          "exit_code": 0,
+          "log": "--- 2 回目の出力\n{\"checks\":[],\"fingerprint\":\"265dbde297522d01\",\"last_run_at\":\"2026-12-01T18:32:17.640579+00:00\",\"model_calls\":0,\"outcome\":\"skipped_unchanged\",\"skipped_run\":true}\n---\nok: 2 回目は skipped_run: true（outcome=skipped_unchanged）で、daihon/state/scenarios/session-start.json は変わらなかった"
+        }
+      }
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:33:22+09:00",
+        "def_hash": "sha256:93090ec3072d9c47c718053f949f5c949245d0852e9f61833496b48b7d502789",
+        "evidence": {
+          "summary": "s1-c2 を書き換えて `--force --no-model` で見張ると s1-c2 は stale_script（via none、再実行なし、履歴も増えない）、s1-c1 はスクリプトの再実行で passed、model_calls は 0、`daihon status --json` で s1-c2 は stale と出た",
+          "script": "docs/daihon/state/scripts/watch-rerun/s2-c1.sh",
+          "exit_code": 0,
+          "log": "…ルが要る）\",\"via\":\"none\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"session-start/s1-c1: 通った\\nsession-start/s1-c2: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\\nsession-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\\nsession-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"exit_code\":null,\"fingerprint\":\"2f3416428801e4d5\",\"finished_at\":\"2026-12-01T18:33:22.003331+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"session-start\",\"started_at\":\"2026-12-01T18:33:21.932695+00:00\",\"summary\":\"通った 1・落ちた 0・モデル待ち 2・スクリプトの作り直しが要る 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"passed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c1.sh\",\"via\":\"script\"},{\"check\":\"s1-c2\",\"result\":\"stale_script\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c2.sh\",\"summary\":\"チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\",\"via\":\"none\"},{\"check\":\"s1-c3\",\"result\":\"needs_model\",\"scenario\":\"session-start\",\"summary\":\"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"via\":\"none\"},{\"check\":\"s2-c1\",\"result\":\"needs_model\",\"scenario\":\"session-start\",\"summary\":\"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"via\":\"none\"}],\"format_errors\":0,\"judge_calls\":1,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"script_version\":\"v2\",\"strong_calls\":0}},\"skipped_run\":false}\n\n---\ndaihon status: [{\"id\":\"s1-c1\",\"status\":\"passed\",\"h\":3},{\"id\":\"s1-c2\",\"status\":\"stale\",\"h\":2},{\"id\":\"s1-c3\",\"status\":\"pending\",\"h\":0},{\"id\":\"s2-c1\",\"status\":\"passed\",\"h\":0}]\nok: s1-c2 は stale_script で再実行されず（履歴 2 件のまま）、s1-c1 は再実行で passed、daihon status で s1-c2 は stale\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+        }
+      }
+    }
+  }
+}

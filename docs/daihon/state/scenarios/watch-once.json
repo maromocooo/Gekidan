@@ -1,0 +1,81 @@
+{
+  "daihon": 2,
+  "scenario": "watch-once",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:26:58+09:00",
+        "def_hash": "sha256:d09ed9bf31c609f5d7bce11c42efd3000a9031239d5ecc4c9e5a94c2f031c97e",
+        "evidence": {
+          "summary": "kantoku watch --once --no-model が終了コード 0 で終わり、session-start.json の s1-c1・s1-c2 が by: script・exit_code: 0・at=2026-12-02T03:26:18+09:00 で記録され、前の結果（01:10:00 の script）は history に移っていた",
+          "script": "docs/daihon/state/scripts/watch-once/s1-c1.sh",
+          "exit_code": 0,
+          "log": "s1-c1 と s1-c2 が by: script・exit_code: 0・今回の日時で記録され、前の結果は history に移った"
+        }
+      }
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:27:53+09:00",
+        "def_hash": "sha256:9cb2396118c58e1d5c471c9433ff3baf67a5737e14c690ec7e5f0d07cafff779",
+        "evidence": {
+          "summary": "一時リポジトリで kantoku watch --once（終了コード 0）のあと git status --porcelain に出たのは ` M daihon/state/scenarios/session-start.json` だけで、.kantoku/ は自前の .gitignore で隠れて出なかった",
+          "script": "docs/daihon/state/scripts/watch-once/s1-c2.sh",
+          "exit_code": 0,
+          "log": "--- git status --porcelain\n M daihon/state/scenarios/session-start.json\n---\ngit status --porcelain に出たのは daihon/state/ の下の 1 件だけで、.kantoku/ は出なかった"
+        }
+      }
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:28:44+09:00",
+        "def_hash": "sha256:9d30171528f41289cf6cfb20c483aa6994d5649a35a1162d8e873de2a71f56c7",
+        "evidence": {
+          "summary": "偽の sample-cli（exit 1）で見張ると、session-start.json の s1-c1 が failed・evidence.exit_code 1・理由「再実行用スクリプトが終了コード 1 で落ちた: （出力なし）」で記録され、daihon status に「[P0] session-start 止まっている」と出た",
+          "script": "docs/daihon/state/scripts/watch-once/s2-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku watch（偽の sample-cli）の終了コード: 1\ns1-c1 は failed・exit_code 1・理由「再実行用スクリプトが終了コード 1 で落ちた: （出力なし）」、daihon status: [P0] session-start  止まっている  @solo-dev  作業セッションを作り、一覧で確かめる"
+        }
+      }
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:29:32+09:00",
+        "def_hash": "sha256:4eec6c657f0488fa928d82e9eeece5103fa01d1c6b2d5d718ab699c6ad70e1e0",
+        "evidence": {
+          "summary": "With PATH=/usr/bin:/bin, kantoku watch exited 0 and reported s1-c1 and s1-c2 as skipped (\"この環境では実行できない（終了コード 77）\"); session-start.json stayed byte-for-byte the same, with both still failed from the previous step.",
+          "script": "docs/daihon/state/scripts/watch-once/s2-c2.sh",
+          "exit_code": 0,
+          "log": "kantoku watch（PATH を絞ったもの）の終了コード: 0\ns1-c1 と s1-c2 は skipped と報告され、session-start.json は直前のまま（s1-c1=failed, s1-c2=failed）"
+        }
+      }
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:30:17+09:00",
+        "def_hash": "sha256:c2f6a0d32ace77caa72efbfa672e8c2f486c621ca48fc6615d4ea93c3f1fbe38",
+        "evidence": {
+          "summary": "通る・落ちる・PATH を絞るの 3 回の見張りのあと、`git diff --stat -- . ':!daihon/state'` は何も出さず（終了コード 0）、変わったのは daihon/state/scenarios/session-start.json だけだった",
+          "script": "docs/daihon/state/scripts/watch-once/s2-c3.sh",
+          "exit_code": 0,
+          "log": "git diff --stat -- . ':!daihon/state' は何も出さなかった（daihon/state の下:  1 file changed, 52 insertions(+), 10 deletions(-)）"
+        }
+      }
+    }
+  }
+}

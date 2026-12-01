@@ -1,0 +1,66 @@
+{
+  "daihon": 2,
+  "scenario": "script-diff",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:14:16+09:00",
+        "def_hash": "sha256:c02a4b6a3529959b5e90ba9018ca6bb0a1b3af7d711fdbe3ffe82842c1e31a05",
+        "evidence": {
+          "summary": "見本の v2 台本を写して base を commit し、daihon diff --since HEAD を実行すると、終了コード 0 で「変更なし（HEAD と比べて）」とだけ出た（下書きスクリプトも終了コード 0）",
+          "script": "docs/daihon/state/scripts/script-diff/s1-c1.sh",
+          "exit_code": 0,
+          "log": "変更なし（HEAD と比べて）\nok: 終了コード 0、「変更なし」と出た"
+        }
+      }
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:14:59+09:00",
+        "def_hash": "sha256:51cb8888b3975bbec6ce395229606fbaa2b8783e5240e48c2f311795fa5a2eb4",
+        "evidence": {
+          "summary": "In a temp copy of the v2 example committed as a base, the check's perl line added session-rename; `daihon diff --since HEAD` then printed only `+ session-rename [P3] @solo-dev: セッションの名前を後から変える` (exit code 0), and the re-run script also exited 0.",
+          "script": "docs/daihon/state/scripts/script-diff/s1-c2.sh",
+          "exit_code": 0,
+          "log": "+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n(daihon diff の終了コード: 0)\nok: 「+ session-rename [P3] @solo-dev: セッションの名前を後から変える」の 1 行だけが出た"
+        }
+      }
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:15:47+09:00",
+        "def_hash": "sha256:155f7e44b9e68967b289ba494a960d18038ef2c5eb8522bbe16af8a16cfe39aa",
+        "evidence": {
+          "summary": "s1-c2 の続きで session-start.md の「出力の行に」を書き換えると、daihon diff --since HEAD が終了コード 0 で「~ session-start: チェック変更 s1-c2」を 1 行出した（前の手順の + session-rename の行も残るが、HEAD が base のままなので正しい）",
+          "script": "docs/daihon/state/scripts/script-diff/s2-c1.sh",
+          "exit_code": 0,
+          "log": "~ session-start: チェック変更 s1-c2\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n(daihon diff の終了コード: 0)\nok: 「~ session-start: チェック変更 s1-c2」の 1 行が出た"
+        }
+      }
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T03:16:38+09:00",
+        "def_hash": "sha256:80a2ca5c8c831b5fb2fc9ae5d1711966573db98cf4412d308f5604317a8c2faa",
+        "evidence": {
+          "summary": "s1-c2・s2-c1 の続きで session-archive を見送りに移すと、daihon diff --since HEAD が終了コード 0 で「- session-archive → 見送り: 片づけるほどセッションを溜める人がいない」をちょうど 1 行出した（ほかの行は前のチェックの ~session-start と +session-rename だけ）",
+          "script": "docs/daihon/state/scripts/script-diff/s2-c2.sh",
+          "exit_code": 0,
+          "log": "~ session-start: チェック変更 s1-c2\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n- session-archive → 見送り: 片づけるほどセッションを溜める人がいない\n(daihon diff の終了コード: 0)\nok: 「- session-archive → 見送り: 片づけるほどセッションを溜める人がいない」の 1 行が出た"
+        }
+      }
+    }
+  }
+}
