@@ -1,7 +1,7 @@
 # Gekidan で作業するときの決まり
 
 Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシステムの親リポジトリです。
-設計の出発点は `docs/gekidan-design.md`、受け入れ条件は `daihon/`（Gekidan 自身の台本）です。
+設計の出発点は `docs/gekidan-design.md`、受け入れ条件は `docs/daihon/`（Gekidan 自身の台本。`.daihon.toml` の `script_dir`）です。
 このファイルと `AGENTS.md` は同じ中身です。直すときは両方を直します。
 
 ## リポジトリとブランチ
