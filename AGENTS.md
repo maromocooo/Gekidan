@@ -1,0 +1,42 @@
+# Gekidan で作業するときの決まり
+
+Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシステムの親リポジトリです。
+設計の出発点は `docs/gekidan-design.md`、受け入れ条件は `daihon/`（Gekidan 自身の台本）です。
+このファイルと `AGENTS.md` は同じ中身です。直すときは両方を直します。
+
+## リポジトリとブランチ
+
+| フォルダ | 役割 | 普段のブランチ |
+|---|---|---|
+| `.`（Gekidan） | 全体設計、Gekidan 自身の台本、朝の報告 | `main` |
+| `Daihon/` | 台本の形式と、読み書き・形式チェックの共通クレート | `dev` |
+| `Sakka/` | 対話で台本を書くスキルと CLI | `main` |
+| `Kantoku/` | 開発を動かす・見張る・デーモン・通知・Yakusha モード | `dev` |
+
+- Daihon と Kantoku は、オーナーが確認するまで `dev` を `main` の代わりに使う。作業ブランチは `dev` から切って `dev` に merge する。`main` には commit も merge もしない。
+- Gekidan と Sakka は `main` をそのまま使う。作業ブランチは `main` から切って `main` に merge する。
+- 作業ブランチは git worktree で分ける。worktree は親の Gekidan ではなく、各サブモジュールのリポジトリ側で切り、置き場所は `~/Gekidan/.worktrees/<リポジトリ>/<ブランチ名>` にする。
+- テストとビルドが通り、とりまとめ役がレビューしてから merge する。
+- force push、履歴の書き換え、他人のブランチやタグの削除はしない。
+- 4 つとも公開リポジトリ。push の前に、鍵・トークン・個人の情報（本名、メールアドレス、自宅の IP アドレスやホスト名など）が入っていないか確かめる。
+- コミットの名義は `maromocooo <3402352+maromocooo@users.noreply.github.com>`。コミットや PR に Claude のセッションのリンクを入れない。
+
+## 守ること
+
+- 作業は `~/Gekidan` の中だけで行う。ほかのフォルダ、ほかのユーザーのアカウント、Seguito 関係のファイルやプロセスには触らない。
+- `sudo` は使わない。Homebrew は入っていない。足りない道具は `~/Gekidan/.tools/` に入れる（Node は `~/Gekidan/.tools/node/bin`）。Rust は `~/.cargo/bin`。
+- 外部への送信（通知、API キーが要るサービスへの登録など）はしない。通知は試験用の出力先（ファイル）だけにする。GitHub への push は除く。
+- テストでは本物のモデルを呼ばない。モックか決め打ちの実装を使う。
+
+## 設計の決まり
+
+- 台本に書き込める範囲を守る。中身（仕様・シナリオ・要件・手順・ペルソナ）は Sakka だけ、状態（チェックと検証結果）は Kantoku だけ。作業エージェントと Yakusha は台本に書き込まない。人が実機で確かめた結果は `daihon check` で記録する。
+- 台本の形式を解釈するコードは Daihon の共通クレート `daihon-core` だけに置く。Kantoku と Sakka は自前のパーサを持たない。
+- 設計メモのラベル（【方針】【合意】【仮決め】【提案】）を尊重する。【仮決め】はオーナーが朝に覆すことがある。覆しやすいように、設定や差し替え口で切り替えられる作りにする。
+- 迷ったら止まらずに、より元に戻しやすいほうを選んで進め、報告に書く。
+
+## 道具の使い方
+
+```bash
+export PATH="$HOME/Gekidan/.tools/node/bin:$HOME/.cargo/bin:$PATH"
+```
