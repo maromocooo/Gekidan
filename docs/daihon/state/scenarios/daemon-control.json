@@ -6,92 +6,183 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-02T04:13:26+09:00",
+        "at": "2026-12-02T11:07:09+09:00",
         "def_hash": "sha256:bd6f1e23a3efce3d830c58fa563b419927174a37519e0fbf289b58a5ce154d23",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s1-c1.sh",
           "exit_code": 0,
-          "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.zbcibO/state\n  ソケット:     $TMPDIR//kd-s1c1.zbcibO/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.zbcibO/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
+          "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.YMMrhv/state\n  ソケット:     $TMPDIR//kd-s1c1.YMMrhv/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.YMMrhv/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T04:13:26+09:00",
+          "def_hash": "sha256:bd6f1e23a3efce3d830c58fa563b419927174a37519e0fbf289b58a5ce154d23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.zbcibO/state\n  ソケット:     $TMPDIR//kd-s1c1.zbcibO/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.zbcibO/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
+          }
+        }
+      ]
     },
     "s1-c2": {
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-02T04:13:27+09:00",
+        "at": "2026-12-02T11:07:09+09:00",
         "def_hash": "sha256:42ade47e200a2d261ea57b852306a27cdbb6a40f3c06fbf63f06dc0461e53890",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s1-c2.sh",
           "exit_code": 0,
-          "log": "デーモン: 稼働中 (pid 33534)\n  状態フォルダ: /tmp/kd-s1c2.fwd4Ki/state\n  ソケット:     /tmp/kd-s1c2.fwd4Ki/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.fwd4Ki/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.fwd4Ki/LaunchAgents/com.kantoku.daemon.plist)\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 33534,\n  \"socket_path\": \"/tmp/kd-s1c2.fwd4Ki/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.fwd4Ki/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.fwd4Ki/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": []\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 33534（生きている）"
+          "log": "デーモン: 稼働中 (pid 53322)\n  状態フォルダ: /tmp/kd-s1c2.Kc81zS/state\n  ソケット:     /tmp/kd-s1c2.Kc81zS/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.Kc81zS/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.Kc81zS/LaunchAgents/com.kantoku.daemon.plist)\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 53322,\n  \"socket_path\": \"/tmp/kd-s1c2.Kc81zS/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.Kc81zS/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.Kc81zS/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": []\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 53322（生きている）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T04:13:27+09:00",
+          "def_hash": "sha256:42ade47e200a2d261ea57b852306a27cdbb6a40f3c06fbf63f06dc0461e53890",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c2.sh",
+            "exit_code": 0,
+            "log": "デーモン: 稼働中 (pid 33534)\n  状態フォルダ: /tmp/kd-s1c2.fwd4Ki/state\n  ソケット:     /tmp/kd-s1c2.fwd4Ki/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.fwd4Ki/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.fwd4Ki/LaunchAgents/com.kantoku.daemon.plist)\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 33534,\n  \"socket_path\": \"/tmp/kd-s1c2.fwd4Ki/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.fwd4Ki/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.fwd4Ki/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": []\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 33534（生きている）"
+          }
+        }
+      ]
     },
     "s1-c3": {
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-02T04:13:28+09:00",
+        "at": "2026-12-02T11:07:11+09:00",
         "def_hash": "sha256:4401ae5a4d8505f0ca6fbeb234468aa16db9a345f3577db29ba663b7ac66f3c5",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s1-c3.sh",
           "exit_code": 0,
-          "log": "デーモンはすでに動いています (pid 33559)。2 本目は起動しません。\nデーモン: 稼働中 (pid 33559)\n  状態フォルダ: /tmp/kd-s1c3.aMldLp/state\n  ソケット:     /tmp/kd-s1c3.aMldLp/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.aMldLp/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.aMldLp/LaunchAgents/com.kantoku.daemon.plist)\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 33559,\n  \"socket_path\": \"/tmp/kd-s1c3.aMldLp/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.aMldLp/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.aMldLp/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": []\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 33559、デーモンは 1 本だけ"
+          "log": "デーモンはすでに動いています (pid 53347)。2 本目は起動しません。\nデーモン: 稼働中 (pid 53347)\n  状態フォルダ: /tmp/kd-s1c3.hmBYkm/state\n  ソケット:     /tmp/kd-s1c3.hmBYkm/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.hmBYkm/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.hmBYkm/LaunchAgents/com.kantoku.daemon.plist)\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 53347,\n  \"socket_path\": \"/tmp/kd-s1c3.hmBYkm/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.hmBYkm/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.hmBYkm/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": []\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 53347、デーモンは 1 本だけ"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T04:13:28+09:00",
+          "def_hash": "sha256:4401ae5a4d8505f0ca6fbeb234468aa16db9a345f3577db29ba663b7ac66f3c5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c3.sh",
+            "exit_code": 0,
+            "log": "デーモンはすでに動いています (pid 33559)。2 本目は起動しません。\nデーモン: 稼働中 (pid 33559)\n  状態フォルダ: /tmp/kd-s1c3.aMldLp/state\n  ソケット:     /tmp/kd-s1c3.aMldLp/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.aMldLp/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.aMldLp/LaunchAgents/com.kantoku.daemon.plist)\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 33559,\n  \"socket_path\": \"/tmp/kd-s1c3.aMldLp/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.aMldLp/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.aMldLp/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": []\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 33559、デーモンは 1 本だけ"
+          }
+        }
+      ]
     },
     "s2-c1": {
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-02T04:13:29+09:00",
+        "at": "2026-12-02T11:07:12+09:00",
         "def_hash": "sha256:13ef9e000f2a8de6c2feeca1e342e1721fe007f7aa8168d3648811e8199ca903",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s2-c1.sh",
           "exit_code": 0,
-          "log": "デーモン（pid 33599）が定期見張りを引き受けました: /private/tmp/kd-s2c1.ctUhqm/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-01T19:13:29.325348+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.ctUhqm/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.ctUhqm/repo --stop\n{\n  \"current_fingerprint\": \"ae3bab469c2b166e\",\n  \"daemon_pid\": 33599,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-01T19:14:29.325532+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 33599,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.ctUhqm/repo\",\n  \"running_now\": 33599,\n  \"state_dir\": \"/private/tmp/kd-s2c1.ctUhqm/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-01T19:14:29.325532+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 33599,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-01T19:13:29.325341+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-01T19:14:29.325532+00:00、引き受け手 daemon pid 33599）"
+          "log": "デーモン（pid 53386）が定期見張りを引き受けました: /private/tmp/kd-s2c1.wRLvQU/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-02T02:07:11.738353+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.wRLvQU/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.wRLvQU/repo --stop\n{\n  \"current_fingerprint\": \"eb82539cec81d188\",\n  \"daemon_pid\": 53386,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-02T02:08:11.738565+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 53386,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.wRLvQU/repo\",\n  \"running_now\": 53386,\n  \"state_dir\": \"/private/tmp/kd-s2c1.wRLvQU/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-02T02:08:11.738565+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 53386,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-02T02:07:11.738351+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-02T02:08:11.738565+00:00、引き受け手 daemon pid 53386）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T04:13:29+09:00",
+          "def_hash": "sha256:13ef9e000f2a8de6c2feeca1e342e1721fe007f7aa8168d3648811e8199ca903",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン（pid 33599）が定期見張りを引き受けました: /private/tmp/kd-s2c1.ctUhqm/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-01T19:13:29.325348+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.ctUhqm/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.ctUhqm/repo --stop\n{\n  \"current_fingerprint\": \"ae3bab469c2b166e\",\n  \"daemon_pid\": 33599,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-01T19:14:29.325532+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 33599,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.ctUhqm/repo\",\n  \"running_now\": 33599,\n  \"state_dir\": \"/private/tmp/kd-s2c1.ctUhqm/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-01T19:14:29.325532+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 33599,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-01T19:13:29.325341+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-01T19:14:29.325532+00:00、引き受け手 daemon pid 33599）"
+          }
+        }
+      ]
     },
     "s2-c2": {
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-02T04:15:40+09:00",
+        "at": "2026-12-02T11:09:23+09:00",
         "def_hash": "sha256:6420b3170be77288d454be4ae5d40e8d2c16769153088018f3633ffccd3ef4c2",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s2-c2.sh",
           "exit_code": 0,
-          "log": "…,\n              \"result\": \"failed\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.MLyMGbnXt2/state/notifications.log: No such file or directory\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 2,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start\",\n              \"scenario\": \"session-handoff\"\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"script_version\": \"v2\",\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-01T19:15:30.494253+00:00\",\n      \"last_tick_at\": \"2026-12-01T19:15:30.494253+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-01T19:15:30.494610+00:00\",\n        \"next_run_at\": \"2026-12-01T19:16:30.438068+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 33722,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-01T19:13:30.336891+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-01T19:15:30.494253+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 33722）"
+          "log": "…\",\n              \"via\": \"none\"\n            },\n            {\n              \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start\",\n              \"scenario\": \"session-handoff\"\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"script_version\": \"v2\",\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-02T02:09:13.143222+00:00\",\n      \"last_tick_at\": \"2026-12-02T02:09:13.143222+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-02T02:09:13.143533+00:00\",\n        \"next_run_at\": \"2026-12-02T02:10:13.088875+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 53488,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-02T02:07:12.854794+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-02T02:09:13.143222+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 53488）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T04:15:40+09:00",
+          "def_hash": "sha256:6420b3170be77288d454be4ae5d40e8d2c16769153088018f3633ffccd3ef4c2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…,\n              \"result\": \"failed\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.MLyMGbnXt2/state/notifications.log: No such file or directory\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 2,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start\",\n              \"scenario\": \"session-handoff\"\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"script_version\": \"v2\",\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-01T19:15:30.494253+00:00\",\n      \"last_tick_at\": \"2026-12-01T19:15:30.494253+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-01T19:15:30.494610+00:00\",\n        \"next_run_at\": \"2026-12-01T19:16:30.438068+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 33722,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-01T19:13:30.336891+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-01T19:15:30.494253+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 33722）"
+          }
+        }
+      ]
     },
     "s2-c3": {
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-02T04:15:42+09:00",
+        "at": "2026-12-02T11:09:25+09:00",
         "def_hash": "sha256:0a8218ecac4b61b73778fc31e00103531ed832fc7cb6ee9aa41eb818f3801d14",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s2-c3.sh",
           "exit_code": 0,
-          "log": "…y/s1-c2.sh\",\n              \"summary\": \"再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\",\n              \"via\": \"script\"\n            },\n            {\n              \"check\": \"s1-c3\",\n              \"result\": \"needs_model\",\n              \"scenario\": \"done-notify\",\n              \"summary\": \"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\n              \"via\": \"none\"\n            },\n            {\n              \"check\": \"s2-c1\",\n              \"exit_code\": 2,\n              \"recorded_by\": \"script\",\n              \"result\": \"failed\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.F6UDuxFshg/state/notifications.log: No such file or directory\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 2,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start\",\n              \"scenario\": \"session-handoff\"\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"script_version\": \"v2\",\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-01T19:15:41.945272+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
+          "log": "…          \"check\": \"s1-c2\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            },\n            {\n              \"check\": \"s1-c3\",\n              \"result\": \"needs_model\",\n              \"scenario\": \"done-notify\",\n              \"summary\": \"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\n              \"via\": \"none\"\n            },\n            {\n              \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start\",\n              \"scenario\": \"session-handoff\"\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"script_version\": \"v2\",\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-02T02:09:24.644529+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T04:15:42+09:00",
+          "def_hash": "sha256:0a8218ecac4b61b73778fc31e00103531ed832fc7cb6ee9aa41eb818f3801d14",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c3.sh",
+            "exit_code": 0,
+            "log": "…y/s1-c2.sh\",\n              \"summary\": \"再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\",\n              \"via\": \"script\"\n            },\n            {\n              \"check\": \"s1-c3\",\n              \"result\": \"needs_model\",\n              \"scenario\": \"done-notify\",\n              \"summary\": \"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\n              \"via\": \"none\"\n            },\n            {\n              \"check\": \"s2-c1\",\n              \"exit_code\": 2,\n              \"recorded_by\": \"script\",\n              \"result\": \"failed\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.F6UDuxFshg/state/notifications.log: No such file or directory\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 2,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start\",\n              \"scenario\": \"session-handoff\"\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"script_version\": \"v2\",\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-01T19:15:41.945272+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
+          }
+        }
+      ]
     },
     "s3-c1": {
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-02T04:15:42+09:00",
+        "at": "2026-12-02T11:09:25+09:00",
         "def_hash": "sha256:43df471c929297337681bc0d136128264095946b3c1845c61700978e6fb2ea5d",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
           "exit_code": 0,
-          "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.2l6EBA/state\n  ソケット:     /tmp/kd-s3c1.2l6EBA/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.2l6EBA/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.2l6EBA/LaunchAgents/com.kantoku.daemon.plist)\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.2l6EBA/state\n  ソケット:     /tmp/kd-s3c1.2l6EBA/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.2l6EBA/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.2l6EBA/LaunchAgents/com.kantoku.daemon.plist)\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 34249 は終了）"
+          "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.M2UV6d/state\n  ソケット:     /tmp/kd-s3c1.M2UV6d/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.M2UV6d/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.M2UV6d/LaunchAgents/com.kantoku.daemon.plist)\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.M2UV6d/state\n  ソケット:     /tmp/kd-s3c1.M2UV6d/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.M2UV6d/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.M2UV6d/LaunchAgents/com.kantoku.daemon.plist)\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 55861 は終了）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T04:15:42+09:00",
+          "def_hash": "sha256:43df471c929297337681bc0d136128264095946b3c1845c61700978e6fb2ea5d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.2l6EBA/state\n  ソケット:     /tmp/kd-s3c1.2l6EBA/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.2l6EBA/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.2l6EBA/LaunchAgents/com.kantoku.daemon.plist)\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.2l6EBA/state\n  ソケット:     /tmp/kd-s3c1.2l6EBA/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.2l6EBA/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.2l6EBA/LaunchAgents/com.kantoku.daemon.plist)\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 34249 は終了）"
+          }
+        }
+      ]
     }
   }
 }
