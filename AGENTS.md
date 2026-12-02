@@ -30,6 +30,7 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 ## 守ること
 
 - 作業は `~/Gekidan` の中だけで行う。ほかのフォルダ、ほかのユーザーのアカウント、Seguito 関係のファイルやプロセスには触らない。
+- `~/Gekidan/.tmp/seguito-script` は、オーナーが使っている Seguito の台本。読み書きも、掃除（`.tmp` の片づけを含む）もしない。そこで動いている `sakka` などのプロセスにも触らず、待たない。自分が起動したプロセスの終わりは、プロセスの一覧ではなく、起動したときのプロセス番号か出力で確かめる。
 - `sudo` は使わない。Homebrew は入っていない。足りない道具は `~/Gekidan/.tools/` に入れる（Node は `~/Gekidan/.tools/node/bin`）。Rust は `~/.cargo/bin`。
 - 外部への送信（通知、API キーが要るサービスへの登録など）はしない。通知は試験用の出力先（ファイル）だけにする。GitHub への push は除く。
 - テストでは本物のモデルを呼ばない。モックか決め打ちの実装を使う。
@@ -44,5 +45,9 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 ## 道具の使い方
 
 ```bash
-export PATH="$HOME/Gekidan/.tools/node/bin:$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/Gekidan/.tools/bin:$HOME/Gekidan/.tools/node/bin:$HOME/.cargo/bin:$PATH"
 ```
+
+- `~/Gekidan/.tools/bin/` の `daihon`・`kantoku`・`sakka` は、各サブモジュールの `target/release/` を指すリンク。見張り（`kantoku watch`）はこの実行ファイルで確かめるので、サブモジュールのコードを変えたら、そのフォルダで `cargo build --release` を打って作り直す。
+- Kantoku の修正ループ（`kantoku fix`）の開発役として呼ばれたときは、`~/Gekidan` の中のサブモジュールのフォルダ（`Daihon/` など）を、いま checkout されているブランチのまま直接直す。worktree は作らない。ブランチの切り替え、commit、push はしない（とりまとめ役がレビューして行う）。台本（`docs/daihon/`）は書き換えない。
+- 一時ファイルは `~/Gekidan/.tmp/` の下に作る。

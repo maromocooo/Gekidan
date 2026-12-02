@@ -1,0 +1,424 @@
+{
+  "daihon": 2,
+  "scenario": "browser-view",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:21+09:00",
+        "def_hash": "sha256:9fc7462f129356b4fe79e84d97456095c97c70a062a076c8af78667f8d73cd26",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s1-c1.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\nOK: 手順の終了コードが 0\nOK: 「承認待ち」の下に two-machine-dev（承認後に変更あり）と人物像\nOK: そのあとの「承認済み」の下に solo-dev\nOK: 終了コード 0 で、承認待ちに two-machine-dev（承認後に変更あり・人物像つき）、そのあとの承認済みに solo-dev が出る"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:29:30+09:00",
+          "def_hash": "sha256:9fc7462f129356b4fe79e84d97456095c97c70a062a076c8af78667f8d73cd26",
+          "evidence": {
+            "summary": "daihon view --out view.html` と textutil は終了コード 0 で、view.txt の「承認待ちのペルソナ」の下に two-machine-dev（承認後に変更あり）が人物像「家の Linux のデスクトップと、持ち歩く macOS のノート PC を使い分けて開発している。」とともに出て、そのあとの「承認済みのペルソナ」の下に solo-dev が出た（再実行用スクリプトも終了コード 0）",
+            "script": "docs/daihon/state/scripts/browser-view/s1-c1.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\nOK: 手順の終了コードが 0\nOK: 「承認待ち」の下に two-machine-dev（承認後に変更あり）と人物像\nOK: そのあとの「承認済み」の下に solo-dev\nOK: 終了コード 0 で、承認待ちに two-machine-dev（承認後に変更あり・人物像つき）、そのあとの承認済みに solo-dev が出る"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:22+09:00",
+        "def_hash": "sha256:04cbda3c1f7fcdbae93378994c42c24e8bf1da7bd87f6ff56c4db00cc5af7d44",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s1-c2.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\nOK: session-start（P0・@solo-dev・説明・進み具合）\nOK: session-handoff（P0・@two-machine-dev・説明・止まっている）\nOK: session-archive（P3・@solo-dev @two-machine-dev・説明・詳細なし）\nOK: done-notify（P1・@solo-dev・説明・人の確認待ち）\nOK: hotkey-resume（P2・@solo-dev・説明・進み具合）\nOK: 見送りの下に cloud-sync（理由つき）\nOK: 見送りの下に session-share-link（理由つき）\nOK: 稼働中の 5 本が優先度・ペルソナ・説明・進み具合つきで出て、見送りの下に cloud-sync と session-share-link が理由つきで出る"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:09:04+09:00",
+          "def_hash": "sha256:04cbda3c1f7fcdbae93378994c42c24e8bf1da7bd87f6ff56c4db00cc5af7d44",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: daihon view --out view.html` が「unrecognized subcommand 'view'」（終了コード 2）で失敗し、view.txt ができないので、稼働中の 5 本も見送りの 2 本も確かめられない（Daihon の feat/browser-view のソースにも view サブコマンドが無い））",
+            "script": "docs/daihon/state/scripts/browser-view/s1-c2.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（daihon view --out view.html と textutil）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:31+09:00",
+          "def_hash": "sha256:04cbda3c1f7fcdbae93378994c42c24e8bf1da7bd87f6ff56c4db00cc5af7d44",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\nOK: session-start（P0・@solo-dev・説明・進み具合）\nOK: session-handoff（P0・@two-machine-dev・説明・止まっている）\nOK: session-archive（P3・@solo-dev @two-machine-dev・説明・詳細なし）\nOK: done-notify（P1・@solo-dev・説明・人の確認待ち）\nOK: hotkey-resume（P2・@solo-dev・説明・進み具合）\nOK: 見送りの下に cloud-sync（理由つき）\nOK: 見送りの下に session-share-link（理由つき）\nOK: 稼働中の 5 本が優先度・ペルソナ・説明・進み具合つきで出て、見送りの下に cloud-sync と session-share-link が理由つきで出る"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:22+09:00",
+        "def_hash": "sha256:812a0cac09c47c91d9f3bf44f1ac9d6e8ca09a7b225210b222feb6801435d8a1",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s1-c3.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\nOK: grep -Eci 'https?://|<form|<button' view.html が 0 を出した"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:09:44+09:00",
+          "def_hash": "sha256:812a0cac09c47c91d9f3bf44f1ac9d6e8ca09a7b225210b222feb6801435d8a1",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（daihon view --out view.html）の終了コードが 2（強いモデルの所見: daihon view` がまだ無い（`unrecognized subcommand 'view'`、終了コード 2）ので view.html が作られず、`grep -Eci 'https?://|<form|<button' view.html` はファイルが無いというエラーで終わり、期待の `0` は出なかった）",
+            "script": "docs/daihon/state/scripts/browser-view/s1-c3.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（daihon view --out view.html）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:31+09:00",
+          "def_hash": "sha256:812a0cac09c47c91d9f3bf44f1ac9d6e8ca09a7b225210b222feb6801435d8a1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\nOK: grep -Eci 'https?://|<form|<button' view.html が 0 を出した"
+          }
+        }
+      ]
+    },
+    "s1-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:22+09:00",
+        "def_hash": "sha256:f94d2e8f5cad0f5e87f9bdf43f8a80bff6ce503e8758e4750431541a0f42ed9f",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s1-c4.sh",
+          "exit_code": 0,
+          "log": "ペルソナとシナリオの一覧を 1 枚の HTML にする（v2。見るだけ。承認や記録はターミナルで）。\n\n承認待ちのペルソナと、比べる版から足した・変えた・見送ったシナリオが目立つ形で出る。 --out も --serve も無いときは、HTML を標準出力に出す。\n\nUsage: daihon view [OPTIONS]\n\nOptions:\n      --out <FILE>\n          1 枚の HTML ファイルに書き出す先（例: view.html）\n\n      --workdir <WORKDIR>\n          作業対象リポジトリのルートディレクトリ（既定: カレントディレクトリ）\n\n      --serve\n          127.0.0.1 だけで待ち受けてページを出す（開き直すたびに台本を読み直す。Ctrl-C で止まる）\n\n      --port <PORT>\n          待ち受けるポート（--serve のとき。既定 8787）\n          \n          [default: 8787]\n\n      --since <REF>\n          比べる版（git の ref。例: HEAD~1）。省くと HEAD と比べる（作業ツリーの、まだコミットしていない変更が出る）\n\n  -h, --help\n          Print help (see a summary with '-h')\n\n別の Mac から見るとき:\n  1. この Mac で `daihon view --serve` を動かす（127.0.0.1 だけで待ち受け、LAN には出さない）\n  2. 別の Mac のターミナルで `ssh -N -L 8787:127.0.0.1:8787 <ユーザー名>@<この Mac のホスト名か IP>` を打ち、つないだままにする\n  3. 別の Mac のブラウザで localhost の 8787 番（--port を変えたらその番号）を開く\nページは開き直すたびに台本を読み直します。止めるときは Ctrl-C。"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:10:14+09:00",
+          "def_hash": "sha256:f94d2e8f5cad0f5e87f9bdf43f8a80bff6ce503e8758e4750431541a0f42ed9f",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: daihon view --help の終了コードが 2（強いモデルの所見: daihon view --help` は終了コード 2 で「unrecognized subcommand 'view'」と出て、`--out`・`--serve`・`--port`・`--since` の説明は出なかった（Daihon のコードにも view サブコマンドがまだ無い））",
+            "script": "docs/daihon/state/scripts/browser-view/s1-c4.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: daihon view --help の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:31+09:00",
+          "def_hash": "sha256:f94d2e8f5cad0f5e87f9bdf43f8a80bff6ce503e8758e4750431541a0f42ed9f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s1-c4.sh",
+            "exit_code": 0,
+            "log": "ペルソナとシナリオの一覧を 1 枚の HTML にする（v2。見るだけ。承認や記録はターミナルで）。\n\n承認待ちのペルソナと、比べる版から足した・変えた・見送ったシナリオが目立つ形で出る。 --out も --serve も無いときは、HTML を標準出力に出す。\n\nUsage: daihon view [OPTIONS]\n\nOptions:\n      --out <FILE>\n          1 枚の HTML ファイルに書き出す先（例: view.html）\n\n      --workdir <WORKDIR>\n          作業対象リポジトリのルートディレクトリ（既定: カレントディレクトリ）\n\n      --serve\n          127.0.0.1 だけで待ち受けてページを出す（開き直すたびに台本を読み直す。Ctrl-C で止まる）\n\n      --port <PORT>\n          待ち受けるポート（--serve のとき。既定 8787）\n          \n          [default: 8787]\n\n      --since <REF>\n          比べる版（git の ref。例: HEAD~1）。省くと HEAD と比べる（作業ツリーの、まだコミットしていない変更が出る）\n\n  -h, --help\n          Print help (see a summary with '-h')\n\n別の Mac から見るとき:\n  1. この Mac で `daihon view --serve` を動かす（127.0.0.1 だけで待ち受け、LAN には出さない）\n  2. 別の Mac のターミナルで `ssh -N -L 8787:127.0.0.1:8787 <ユーザー名>@<この Mac のホスト名か IP>` を打ち、つないだままにする\n  3. 別の Mac のブラウザで localhost の 8787 番（--port を変えたらその番号）を開く\nページは開き直すたびに台本を読み直します。止めるときは Ctrl-C。"
+          }
+        }
+      ]
+    },
+    "s1-c5": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:22+09:00",
+        "def_hash": "sha256:11a1eec71e1594dcbcfc01851f961ddc276d6107bc4e297a0a4512bd482fab8f",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s1-c5.sh",
+          "exit_code": 0,
+          "log": "Daihon/crates/daihon-core/src/page.rs\nOK: ページの雛形は daihon-core の下にだけある"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:10:50+09:00",
+          "def_hash": "sha256:11a1eec71e1594dcbcfc01851f961ddc276d6107bc4e297a0a4512bd482fab8f",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Daihon/crates/daihon-core/src の下にページの雛形を持つファイルが無い（強いモデルの所見: grep が Daihon/src にも Daihon/crates/daihon-core/src にも `<!doctype html` を持つファイルを 1 つも見つけず、daihon-core にページの雛形が無い（view.rs は Markdown の抜き出しだけで、HTML のページはまだ実装されていない））",
+            "script": "docs/daihon/state/scripts/browser-view/s1-c5.sh",
+            "exit_code": 1,
+            "log": "NG: Daihon/crates/daihon-core/src の下にページの雛形を持つファイルが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:31+09:00",
+          "def_hash": "sha256:11a1eec71e1594dcbcfc01851f961ddc276d6107bc4e297a0a4512bd482fab8f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s1-c5.sh",
+            "exit_code": 0,
+            "log": "Daihon/crates/daihon-core/src/page.rs\nOK: ページの雛形は daihon-core の下にだけある"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:23+09:00",
+        "def_hash": "sha256:f2fefe3ec3cbd43c5de200efb5d82eb01efb6374e98805c3accdc1efe2249975",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s2-c1.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\n書き出しました: view.html\nOK: 前回からの変更に session-rename（追加）・session-start（変更）・session-archive（見送り、理由つき）\nOK: シナリオの一覧で session-rename の行に「追加」の印\nOK: シナリオの一覧で session-start の行に「変更」の印\nOK: 前回からの変更に 3 件（追加 session-rename・変更 session-start・見送り session-archive 理由つき）が出て、一覧の session-rename に「追加」、session-start に「変更」の印"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:14:02+09:00",
+          "def_hash": "sha256:f2fefe3ec3cbd43c5de200efb5d82eb01efb6374e98805c3accdc1efe2249975",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: s1-c1 の下ごしらえの `daihon view --out view.html` が「unrecognized subcommand 'view'」（終了コード 2）で止まり、view.txt ができないので、前回からの変更の 3 件も一覧の印も確かめられなかった（Daihon にまだ view が無い））",
+            "script": "docs/daihon/state/scripts/browser-view/s2-c1.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:32+09:00",
+          "def_hash": "sha256:f2fefe3ec3cbd43c5de200efb5d82eb01efb6374e98805c3accdc1efe2249975",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s2-c1.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\n書き出しました: view.html\nOK: 前回からの変更に session-rename（追加）・session-start（変更）・session-archive（見送り、理由つき）\nOK: シナリオの一覧で session-rename の行に「追加」の印\nOK: シナリオの一覧で session-start の行に「変更」の印\nOK: 前回からの変更に 3 件（追加 session-rename・変更 session-start・見送り session-archive 理由つき）が出て、一覧の session-rename に「追加」、session-start に「変更」の印"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:25+09:00",
+        "def_hash": "sha256:43343004bda208e08ae6313b4e46ebcd109fbbd93f464e3f4dea6f4de473f5f8",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s2-c2.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\nOK(now): 前回からの変更は変更なし\nOK(now): 印の付いた行が無い\nOK(prev): 前回からの変更に session-rename（追加）・session-start（変更）・session-archive（見送り、理由つき）\nOK(prev): シナリオの一覧で session-rename の行に「追加」の印\nOK(prev): シナリオの一覧で session-start の行に「変更」の印\nOK: now.txt は前回からの変更が変更なしで印の行が無く、prev.txt には 3 件（追加・変更・見送り理由つき）と印が出る"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:15:54+09:00",
+          "def_hash": "sha256:43343004bda208e08ae6313b4e46ebcd109fbbd93f464e3f4dea6f4de473f5f8",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: 下ごしらえの `daihon view --out view.html` が「unrecognized subcommand 'view'」で終了コード 2 になり、now.txt も prev.txt も作れなかった（Daihon に view のサブコマンドがまだ無い））",
+            "script": "docs/daihon/state/scripts/browser-view/s2-c2.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:34+09:00",
+          "def_hash": "sha256:43343004bda208e08ae6313b4e46ebcd109fbbd93f464e3f4dea6f4de473f5f8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s2-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\nOK(now): 前回からの変更は変更なし\nOK(now): 印の付いた行が無い\nOK(prev): 前回からの変更に session-rename（追加）・session-start（変更）・session-archive（見送り、理由つき）\nOK(prev): シナリオの一覧で session-rename の行に「追加」の印\nOK(prev): シナリオの一覧で session-start の行に「変更」の印\nOK: now.txt は前回からの変更が変更なしで印の行が無く、prev.txt には 3 件（追加・変更・見送り理由つき）と印が出る"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:28+09:00",
+        "def_hash": "sha256:a39f654eb0c8880a61f5a76e4243a1f4a2ed4d38bc8fc7924a722188676e7443",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s3-c1.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\n--- サーバの出力 ---\n台本のページを出しています: http://127.0.0.1:18787/\n  127.0.0.1 だけで待ち受けています（LAN には出しません）。開き直すたびに台本を読み直します。止めるときは Ctrl-C。\n  比べる版: HEAD\n別の Mac から見るとき: その Mac のターミナルで次を打ち（つないだままにする）、ブラウザで http://localhost:18787/ を開く\n  ssh -N -L 18787:127.0.0.1:18787 <ユーザー名>@<この Mac のホスト名か IP>\n--- lsof ---\nCOMMAND   PID       USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\ndaihon  55565 maromocooo    3u  IPv4 0x27098e9cad434b88      0t0  TCP 127.0.0.1:18787 (LISTEN)\nOK: 起動時の出力に http://127.0.0.1:18787/ がある\nOK: 起動時の出力に ssh -N -L の打ち方がある\nOK: served.html に session-rename がある\nOK: 待ち受けは 127.0.0.1:18787 の 1 行だけ"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:17:16+09:00",
+          "def_hash": "sha256:a39f654eb0c8880a61f5a76e4243a1f4a2ed4d38bc8fc7924a722188676e7443",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: いまの daihon に view サブコマンドが無く（unrecognized subcommand 'view'）、下ごしらえの `daihon view --out view.html` が終了コード 2 で落ちたため、`--serve --port 18787` のサーバを起動できず、起動時の URL・ssh -N -L の案内、served.html の session-rename、127.0.0.1:18787 だけでの待ち受けのどれも確かめられなかった）",
+            "script": "docs/daihon/state/scripts/browser-view/s3-c1.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:37+09:00",
+          "def_hash": "sha256:a39f654eb0c8880a61f5a76e4243a1f4a2ed4d38bc8fc7924a722188676e7443",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s3-c1.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\n--- サーバの出力 ---\n台本のページを出しています: http://127.0.0.1:18787/\n  127.0.0.1 だけで待ち受けています（LAN には出しません）。開き直すたびに台本を読み直します。止めるときは Ctrl-C。\n  比べる版: HEAD\n別の Mac から見るとき: その Mac のターミナルで次を打ち（つないだままにする）、ブラウザで http://localhost:18787/ を開く\n  ssh -N -L 18787:127.0.0.1:18787 <ユーザー名>@<この Mac のホスト名か IP>\n--- lsof ---\nCOMMAND   PID       USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\ndaihon  44554 maromocooo    3u  IPv4 0xba866cb4b496ba9c      0t0  TCP 127.0.0.1:18787 (LISTEN)\nOK: 起動時の出力に http://127.0.0.1:18787/ がある\nOK: 起動時の出力に ssh -N -L の打ち方がある\nOK: served.html に session-rename がある\nOK: 待ち受けは 127.0.0.1:18787 の 1 行だけ"
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:31+09:00",
+        "def_hash": "sha256:f1173692de93ba7e60bfbe22a8fb746b0a54a07172c22369bfd8a6bf3fc4976b",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s3-c2.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\nOK: 最初に起動したサーバ（同じプロセス）のまま待ち受けている\nOK: 返る HTML に「セッションの名前をあとで付け直す」がある"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:18:18+09:00",
+          "def_hash": "sha256:f1173692de93ba7e60bfbe22a8fb746b0a54a07172c22369bfd8a6bf3fc4976b",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: daihon view` がまだ実装されておらず（unrecognized subcommand 'view'、終了コード 2）、下ごしらえの s1-c1 で止まったため、サーバを起動し直さずに書き換えがページに出るかを確かめられなかった）",
+            "script": "docs/daihon/state/scripts/browser-view/s3-c2.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:40+09:00",
+          "def_hash": "sha256:f1173692de93ba7e60bfbe22a8fb746b0a54a07172c22369bfd8a6bf3fc4976b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s3-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\nOK: 最初に起動したサーバ（同じプロセス）のまま待ち受けている\nOK: 返る HTML に「セッションの名前をあとで付け直す」がある"
+          }
+        }
+      ]
+    },
+    "s3-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:34+09:00",
+        "def_hash": "sha256:b8c20af18241a19418f5e8f95989e58e952160f22e6a3bc86513a77748039635",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s3-c3.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\nPOST の応答: 405\nOK: POST の応答は 2 で始まらない番号（405）\nOK: daihon/state/ の中身が変わっていない"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:20:00+09:00",
+          "def_hash": "sha256:b8c20af18241a19418f5e8f95989e58e952160f22e6a3bc86513a77748039635",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: daihon view` が実行ファイルにも Daihon のソースにも無く（`unrecognized subcommand 'view'`）、`--serve` のサーバが起動しないため、POST の curl は HTTP の応答なしの `000`（curl の終了コード 7）になり、サーバが断る番号（例: 405）も、POST の前後で `daihon/state/` が変わらないことも確かめられなかった）",
+            "script": "docs/daihon/state/scripts/browser-view/s3-c3.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:43+09:00",
+          "def_hash": "sha256:b8c20af18241a19418f5e8f95989e58e952160f22e6a3bc86513a77748039635",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s3-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\nPOST の応答: 405\nOK: POST の応答は 2 で始まらない番号（405）\nOK: daihon/state/ の中身が変わっていない"
+          }
+        }
+      ]
+    },
+    "s3-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-02T10:31:37+09:00",
+        "def_hash": "sha256:9ac28a8d15cb47c1fa52edb1cb7ca666e890271b63443a2f1b88afbf161abec2",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/browser-view/s3-c4.sh",
+          "exit_code": 0,
+          "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\n下ごしらえ（s3-c3）の POST の応答: 405\nOK: Ctrl-C から 5 秒以内（およそ 0 秒）にサーバが終わった\nOK: lsof -nP -iTCP:18787 -sTCP:LISTEN が何も出さない\n--- サーバの出力 ---\n台本のページを出しています: http://127.0.0.1:18787/\n  127.0.0.1 だけで待ち受けています（LAN には出しません）。開き直すたびに台本を読み直します。止めるときは Ctrl-C。\n  比べる版: HEAD\n別の Mac から見るとき: その Mac のターミナルで次を打ち（つないだままにする）、ブラウザで http://localhost:18787/ を開く\n  ssh -N -L 18787:127.0.0.1:18787 <ユーザー名>@<この Mac のホスト名か IP>\n\n止めました"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-02T10:20:37+09:00",
+          "def_hash": "sha256:9ac28a8d15cb47c1fa52edb1cb7ca666e890271b63443a2f1b88afbf161abec2",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: いまの daihon には `view` サブコマンドが無い（`error: unrecognized subcommand 'view'`、終了コード 2）。Daihon の feat/browser-view のソース（`src`・`crates/daihon-core/src`）にも実装が見当たらないため、前のチェックの下ごしらえ（`daihon view --out`）の時点で止まった。サーバを起動できず、Ctrl-C で終わるか・`lsof` が何も出さないかまでたどり着けなかった。）",
+            "script": "docs/daihon/state/scripts/browser-view/s3-c4.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-02T10:29:45+09:00",
+          "def_hash": "sha256:9ac28a8d15cb47c1fa52edb1cb7ca666e890271b63443a2f1b88afbf161abec2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/browser-view/s3-c4.sh",
+            "exit_code": 0,
+            "log": "書き出しました: view.html\n書き出しました: view.html\n書き出しました: now.html\n書き出しました: prev.html\n下ごしらえ（s3-c3）の POST の応答: 405\nOK: Ctrl-C から 5 秒以内（およそ 0 秒）にサーバが終わった\nOK: lsof -nP -iTCP:18787 -sTCP:LISTEN が何も出さない\n--- サーバの出力 ---\n台本のページを出しています: http://127.0.0.1:18787/\n  127.0.0.1 だけで待ち受けています（LAN には出しません）。開き直すたびに台本を読み直します。止めるときは Ctrl-C。\n  比べる版: HEAD\n別の Mac から見るとき: その Mac のターミナルで次を打ち（つないだままにする）、ブラウザで http://localhost:18787/ を開く\n  ssh -N -L 18787:127.0.0.1:18787 <ユーザー名>@<この Mac のホスト名か IP>\n\n止めました"
+          }
+        }
+      ]
+    }
+  }
+}
