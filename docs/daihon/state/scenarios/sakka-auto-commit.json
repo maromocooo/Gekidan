@@ -1,0 +1,111 @@
+{
+  "daihon": 2,
+  "scenario": "sakka-auto-commit",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:37:50+09:00",
+        "def_hash": "sha256:094d0f4618963b444ea721a2e09c8ca24a1525cfefb324a6a22a8d5eda627e82",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: 読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。（強いモデルの所見: 終了コード 0 で、締めに「形式チェック（v2）: エラー 0 件、警告 2 件」と「+ session-rename …」は出たが、`.tmp/try-autocommit/.git` ができず（show-toplevel は親の Gekidan を指す）、commit の短い番号も出なかった（自動 commit が未実装））",
+          "script": "docs/daihon/state/scripts/sakka-auto-commit/s1-c1.sh",
+          "exit_code": 1,
+          "log": "落ちた: ./.tmp/try-autocommit/.git ができていない\n--- sakka の出力 ---\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。"
+        }
+      }
+    },
+    "s1-c2": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:38:46+09:00",
+        "def_hash": "sha256:38d231bc80b6178f3f22c122a24301cda236aba7fef61ab253ad70d8533e089f",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: 読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。（強いモデルの所見: sakka write のあとも .tmp/try-autocommit に .git ができず、git log -1 は親の Gekidan の commit「台本: sakka-auto-commit を追加…」（名義 maromocooo）を出して sakka: で始まらず、ls-tree HEAD は空だった（親の Gekidan の最新の commit が sakka: で始まらない点だけは期待どおり））",
+          "script": "docs/daihon/state/scripts/sakka-auto-commit/s1-c2.sh",
+          "exit_code": 1,
+          "log": "（前提の sakka write の終了コード: 0）\n1 つ目: 台本: sakka-auto-commit を追加（Sakka が書き終えるたびに台本の変更だけを自動で commit する。詳細つき） / maromocooo <3402352+maromocooo@users.noreply.github.com>\n2 つ目:\n  \n3 つ目: 台本: sakka-auto-commit を追加（Sakka が書き終えるたびに台本の変更だけを自動で commit する。詳細つき）\n落ちた: 1 つ目が sakka: で始まらない: 台本: sakka-auto-commit を追加（Sakka が書き終えるたびに台本の変更だけを自動で commit する。詳細つき） / maromocooo <3402352+maromocooo@users.noreply.github.com>\n--- 前提の sakka write の出力 ---\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。"
+        }
+      }
+    },
+    "s2-c1": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:40:09+09:00",
+        "def_hash": "sha256:1474a60e07d58d86d2a3a6a1b42b7b6b6be2848c1c4d2ccddd22ec57d095b81e",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: --- この操作の sakka write の出力 ---（強いモデルの所見: 偽の Sakka で sakka write を打っても終了コード 0 で締めに `+ session-tag` が出るだけで、.tmp/try-autocommit に .git ができず commit もされない（git rev-list --count HEAD は親の Gekidan の 28、最新の commit も `sakka:` で始まらず、git status --short に daihon/state/approvals.json も .daihon.toml も出ない））",
+          "script": "docs/daihon/state/scripts/sakka-auto-commit/s2-c1.sh",
+          "exit_code": 1,
+          "log": "（前提の sakka write の終了コード: 0）\n落ちた: 前提の sakka write のあとも、このフォルダで git が始まっていない（見えているのは別のリポジトリで、git rev-list --count HEAD は 28）。commit が 2 つにならない\n--- 前提（s1-c1）の sakka write の出力 ---\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n--- この操作の sakka write の出力 ---"
+        }
+      }
+    },
+    "s3-c1": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:41:16+09:00",
+        "def_hash": "sha256:9cade0399077603123fa0c7a0ea3b93d693ede10bc87e53f255add1e31a80426",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: ペルソナ two-machine-dev を足した・変えたので、読んで問題なければ `daihon approve persona two-machine-dev` で承認してください。（強いモデルの所見: sakka write のあともフォルダで git が始まらず commit されないため、sakka summary が親の Gekidan の HEAD と比べて全シナリオを並べ、期待では出ないはずの「+ session-rename [P3] @solo-dev: セッションの名前を後から変える」の行が出た）",
+          "script": "docs/daihon/state/scripts/sakka-auto-commit/s3-c1.sh",
+          "exit_code": 1,
+          "log": "…見送り: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n- session-share-link → 見送り: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n+ ペルソナ @solo-dev\n+ ペルソナ @two-machine-dev\n+ 先行調査 spike:global-hotkey\n+ 先行調査 spike:notify-permission\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\nペルソナ two-machine-dev を足した・変えたので、読んで問題なければ `daihon approve persona two-machine-dev` で承認してください。\n落ちた: 前提 1 の sakka write のあとも、このフォルダで git が始まっていない（sakka: の commit が無く、直前の対話との差分を出せない）\n--- 前提 1（s1-c1）の sakka write の出力 ---\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n--- 前提 2（s2-c1）の sakka write の出力 ---\n（前提 1 のあとも、このフォルダで git が始まっていないので、前提 2 は飛ばした）\n--- sakka summary --root . の出力 ---\n今回足した・変えたシナリオ（HEAD と比べて）:\n+ session-start [P0] @solo-dev: 作業セッションを作り、一覧で確かめる\n+ session-handoff [P0] @two-machine-dev: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n+ session-archive [P3] @solo-dev @two-machine-dev: 終わったセッションを片づけて、一覧を短く保つ\n+ done-notify [P1] @solo-dev: 長い作業が終わったら、デスクトップの通知で知る\n+ hotkey-resume [P2] @solo-dev: キーボードショートカット 1 つで、直前のセッションの状態を呼び出す\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n- cloud-sync → 見送り: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n- session-share-link → 見送り: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n+ ペルソナ @solo-dev\n+ ペルソナ @two-machine-dev\n+ 先行調査 spike:global-hotkey\n+ 先行調査 spike:notify-permission\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\nペルソナ two-machine-dev を足した・変えたので、読んで問題なければ `daihon approve persona two-machine-dev` で承認してください。"
+        }
+      }
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:41:51+09:00",
+        "def_hash": "sha256:9f8db80c08ce78eb14be8183cee287a74453ae35c82824d4c203cfeb6c6e93cd",
+        "evidence": {
+          "summary": "sakka: の commit が無い台本で `sakka summary --root .` を打つと、「今回足した・変えたシナリオ（HEAD と比べて）:」の次の行に `+ session-rename [P3] @solo-dev: セッションの名前を後から変える` が出た（終了コード 0）",
+          "script": "docs/daihon/state/scripts/sakka-auto-commit/s3-c2.sh",
+          "exit_code": 0,
+          "log": "今回足した・変えたシナリオ（HEAD と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n通った"
+        }
+      }
+    },
+    "s4-c1": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:42:56+09:00",
+        "def_hash": "sha256:1f9055653494a1c8d1f21437170f2b07cdb5cfb841baef32a8b3c44b52a0ad41",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: --- この操作の sakka write の出力 ---（強いモデルの所見: 終了コード 1 と「形式チェック（v2）: エラー 1 件」は出たが、commit しなかったことを伝える行は出ず、台本のフォルダで git init もされないため git rev-list --count HEAD は親の Gekidan の 28 で 2 にならない（Sakka に自動で commit する機能がまだない））",
+          "script": "docs/daihon/state/scripts/sakka-auto-commit/s4-c1.sh",
+          "exit_code": 1,
+          "log": "（前提 1 の sakka write の終了コード: 0）\n落ちた: 前提の sakka write のあとも、このフォルダで git が始まっていない（見えているのは別のリポジトリで、git rev-list --count HEAD は 28）。commit が 2 つの状態を作れない\n--- 前提（s1-c1）の sakka write の出力 ---\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n--- 前提（s2-c1）の sakka write の出力 ---\n--- この操作の sakka write の出力 ---"
+        }
+      }
+    },
+    "s4-c3": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:44:43+09:00",
+        "def_hash": "sha256:8cd6383b223264b2067cec3c912effeea2630cebbedfcbacab363f5da3d9603e",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: --- この操作の sakka write の出力 ---（強いモデルの所見: 前提の sakka write のあとも .tmp/try-autocommit に .git ができず（親の Gekidan が見えて commit 数は 28）、`sakka write --root . --no-commit` も「unexpected argument '--no-commit'」で終了コード 2 になる（自動 commit と --no-commit がまだ無い））",
+          "script": "docs/daihon/state/scripts/sakka-auto-commit/s4-c3.sh",
+          "exit_code": 1,
+          "log": "（前提 1 の sakka write の終了コード: 0）\n落ちた: 前提の sakka write のあとも、このフォルダで git が始まっていない（見えているのは別のリポジトリで、git rev-list --count HEAD は 28）。commit が 2 つの状態を作れない\n--- 前提（s1-c1）の sakka write の出力 ---\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n--- 前提（s2-c1）の sakka write の出力 ---\n--- 前提（s4-c1）の sakka write の出力 ---\n--- 前提（s4-c2）の sakka write の出力 ---\n--- この操作の sakka write の出力 ---"
+        }
+      }
+    }
+  }
+}
