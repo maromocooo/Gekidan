@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s2-c1
-# def-hash: sha256:f2fefe3ec3cbd43c5de200efb5d82eb01efb6374e98805c3accdc1efe2249975
+# def-hash: sha256:62856bebdcccb039159ae604ed6dc87ed27676b61b72bda657ab35a67221ac9c
 #
 # s1-c1 と同じ下ごしらえ（Daihon/examples/v2 を一時ディレクトリに写して git に 1 回コミットし、
-# `daihon view --out view.html` → textutil で view.txt）をしてから、s2-c1 の操作（perl で
-# session-rename を足し、session-start の説明を変え、session-archive を見送りに移して view を作り直す）を踏む。
-# view.txt の「前回からの変更」に session-rename（追加）・session-start（変更）・session-archive（見送り、理由つき）
-# の 3 件が出て、シナリオの一覧で session-rename の行に「追加」、session-start の行に「変更」の印が付くかを確かめる。
+# `daihon view --out view.html` で 1 回目の「見た回」を作る）をしてから、s2-c1 の操作
+# （3 秒あけて、perl で session-rename を足し、session-start の説明を変え、session-archive を見送りに移し、
+# done-notify の s2-c2 を「本文の字が小さい」で落とし、`--visit-gap 2s` で view を作り直す）を、commit せずに踏む。
+# view.txt の「前回見たときからの変更」に、session-rename（追加）・session-start（変更）・
+# session-archive（見送り、理由つき）・done-notify の s2-c2（落ちた、理由「本文の字が小さい」）の 4 件が出て、
+# シナリオの一覧で session-rename の行に「追加」、session-start の行に「変更」の印が付くかを確かめる。
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
 
@@ -47,180 +49,187 @@ if [ "$rc" -ne 0 ]; then
   exit 1
 fi
 
-# s2-c1 の操作（台本の定義どおり）
+# s2-c1 の操作（台本の定義どおり。commit はしない）
 (
+  sleep 3 &&
   perl -pi -e 's/^## 見送り/- \x60session-rename\x60 [P3] \@solo-dev: セッションの名前を後から変える\n\n## 見送り/' daihon/scenarios.md &&
   perl -pi -e 's/一覧で確かめる/一覧で名前を確かめる/' daihon/scenarios.md &&
   perl -0pi -e 's/- \x60session-archive\x60.*?\n  - after: session-start\n//s; s/(## 見送り\n)/$1- \x60session-archive\x60 [P3] \@solo-dev: 終わったセッションを片づける\n  - reason: 片づけるほどセッションを溜める人がいない\n/' daihon/scenarios.md &&
-  daihon view --out view.html &&
+  daihon check done-notify s2-c2 --fail --reason '本文の字が小さい' &&
+  daihon view --out view.html --visit-gap 2s &&
   textutil -convert txt -stdout view.html > view.txt
 )
 rc=$?
 if [ "$rc" -ne 0 ]; then
-  echo "FAIL: s2-c1 の操作（perl と daihon view --out view.html と textutil）の終了コードが ${rc}" >&2
+  echo "FAIL: s2-c1 の操作（perl・daihon check・daihon view --visit-gap 2s・textutil）の終了コードが ${rc}" >&2
   exit 1
 fi
-if [ ! -s view.txt ]; then
-  echo "FAIL: view.txt が空か無い" >&2
+if [ ! -s view.txt ] || [ ! -s view.html ]; then
+  echo "FAIL: view.txt か view.html が空か無い" >&2
   exit 1
 fi
 
-# view.txt を読んで確かめる。
-# - 「前回からの変更」の範囲は、view.txt の「前回からの変更」で始まる行から、次の同じ階層以上の見出しの行の手前まで。
-#   見出しの名前と階層は view.html の <h1>〜<h6> から取る（見出しが無ければ、よくある見出しの名前で区切る）。
-# - HTML の表は textutil でセルごとの行に分かれるので、1 本ぶんの「まとまり」を id や説明の行から上下に、
-#   ほかのシナリオの id・説明が出る行の手前まで広げて取る。
+# 確かめ方:
+# - 「前回見たときからの変更」の範囲は、その文字で始まる行から、次の同じ階層以上の見出しの行の手前まで。
+#   見出しの名前と階層は view.html の <h1>〜<h6> から取る（見出しが無ければ、よくある欄の名前で区切る）。
+# - 1 件ぶんの「まとまり」は、id や説明の行から上下に、ほかのシナリオの id・説明の行の手前まで広げて取る。
 # - 空白の出かたに左右されないよう、比べるときは空白をすべて除く。
-perl -CSD -Mutf8 -e '
-  use strict; use warnings;
-  my ($txtf, $htmlf) = @ARGV;
-  my $slurp = sub { my $f = shift; open(my $fh, "<:encoding(UTF-8)", $f) or die "$f: $!"; local $/; my $s = <$fh>; close $fh; $s };
-  my $txt = $slurp->($txtf);
-  my $html = $slurp->($htmlf);
-  my $norm = sub { my $s = shift; $s =~ s/\s+//g; $s };
-  my @L = map { $norm->($_) } split /\n/, $txt;
+cat > "$WORK/check.pl" <<'PERL'
+use strict; use warnings; use utf8;
+my ($txtf, $htmlf) = @ARGV;
+my $slurp = sub { my $f = shift; open(my $fh, "<:encoding(UTF-8)", $f) or die "$f: $!"; local $/; my $s = <$fh>; close $fh; $s };
+my $txt = $slurp->($txtf);
+my $html = $slurp->($htmlf);
+my $norm = sub { my $s = shift; $s =~ s/\s+//g; $s };
+my @L = map { $norm->($_) } split /\n/, $txt;
+my $TITLE = "前回見たときからの変更";
 
-  # view.html の見出し（階層と文字）
-  my @heads;
-  while ($html =~ m{<h([1-6])\b[^>]*>(.*?)</h\1\s*>}gis) {
-    my ($lv, $t) = ($1, $2);
-    $t =~ s/<[^>]*>//g;
-    $t =~ s/&nbsp;/ /g; $t =~ s/&amp;/&/g; $t =~ s/&lt;/</g; $t =~ s/&gt;/>/g;
-    push @heads, [ $lv, $norm->($t) ];
+my @heads;
+while ($html =~ m{<h([1-6])\b[^>]*>(.*?)</h\1\s*>}gis) {
+  my ($lv, $t) = ($1, $2);
+  $t =~ s/<[^>]*>//g;
+  $t =~ s/&nbsp;/ /g; $t =~ s/&amp;/&/g; $t =~ s/&lt;/</g; $t =~ s/&gt;/>/g;
+  push @heads, [ $lv, $norm->($t) ];
+}
+my %headtxt = map { $_->[1] => 1 } @heads;
+my ($term, $skip) = (undef, 0);
+my $hi_changes;
+for my $i (0 .. $#heads) { if (index($heads[$i][1], $TITLE) == 0) { $hi_changes = $i; last } }
+my $use_heads = defined $hi_changes;
+if ($use_heads) {
+  my $lv = $heads[$hi_changes][0];
+  for my $j ($hi_changes + 1 .. $#heads) {
+    if ($heads[$j][0] <= $lv) { $term = $heads[$j][1]; last }
   }
-  my ($term, $skip) = (undef, 0);
-  my $hi_changes;
-  for my $i (0 .. $#heads) { if ($heads[$i][1] =~ /^前回からの変更/) { $hi_changes = $i; last } }
-  my $use_heads = defined $hi_changes;
-  if ($use_heads) {
-    my $lv = $heads[$hi_changes][0];
+  if (defined $term) {
     for my $j ($hi_changes + 1 .. $#heads) {
-      if ($heads[$j][0] <= $lv) { $term = $heads[$j][1]; last }
-    }
-    if (defined $term) {
-      # 変更の中に、区切りの見出しと同じ文字の小見出しがあれば、その数だけ読み飛ばす
-      for my $j ($hi_changes + 1 .. $#heads) {
-        last if $heads[$j][0] <= $lv;
-        $skip++ if $heads[$j][1] eq $term;
-      }
+      last if $heads[$j][0] <= $lv;
+      $skip++ if $heads[$j][1] eq $term;
     }
   }
-  my $is_end = sub {
-    my $l = shift;
-    if ($use_heads) { return defined($term) && $l eq $term }
-    return $l =~ /^(ペルソナ|シナリオ|承認待ち|承認済み|稼働中)/ ? 1 : 0;
-  };
+}
+my $is_end = sub {
+  my $l = shift;
+  if ($use_heads) { return defined($term) && $l eq $term }
+  return $l =~ /^(進み具合|シナリオ|ペルソナ|承認待ち|承認済み)$/ ? 1 : 0;
+};
+my $is_head = sub { my $l = shift; return 1 if $headtxt{$l}; return $l =~ /^(前回見たときからの変更|前回からの変更|見送り\d*本?$|進み具合$|ペルソナ$|シナリオ$)/ ? 1 : 0 };
 
-  my %desc = (
-    "session-start"      => "作業セッションを作り、一覧で名前を確かめる",
-    "session-handoff"    => "別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する",
-    "session-archive"    => "終わったセッションを片づける",
-    "done-notify"        => "長い作業が終わったら、デスクトップの通知で知る",
-    "hotkey-resume"      => "キーボードショートカット1つで、直前のセッションの状態を呼び出す",
-    "session-rename"     => "セッションの名前を後から変える",
-    "cloud-sync"         => "セッションをクラウドに同期して、どのマシンからでも開く",
-    "session-share-link" => "セッションを他の人にURLで共有する",
-  );
-  my @ids = sort keys %desc;
-  # ほかのシナリオの id を含む行か（依存の書き添えは除く）
-  my $has_other_id = sub {
-    my ($line, $self) = @_;
-    for my $o (@ids) {
-      next if $o eq $self;
-      my $pos = index($line, $o);
-      while ($pos >= 0) {
-        my $before = substr($line, 0, $pos);
-        return 1 unless $before =~ /(依存|after|待ち|あと)[:：]?\S{0,3}$/i;
-        $pos = index($line, $o, $pos + 1);
-      }
+my %desc = (
+  "session-start"      => "作業セッションを作り、一覧で名前を確かめる",
+  "session-handoff"    => "別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する",
+  "session-archive"    => "終わったセッションを片づける",
+  "done-notify"        => "長い作業が終わったら、デスクトップの通知で知る",
+  "hotkey-resume"      => "キーボードショートカット1つで、直前のセッションの状態を呼び出す",
+  "session-rename"     => "セッションの名前を後から変える",
+  "cloud-sync"         => "セッションをクラウドに同期して、どのマシンからでも開く",
+  "session-share-link" => "セッションを他の人にURLで共有する",
+);
+my @ids = sort keys %desc;
+my $has_other_id = sub {
+  my ($line, $self) = @_;
+  for my $o (@ids) {
+    next if $o eq $self;
+    my $pos = index($line, $o);
+    while ($pos >= 0) {
+      my $before = substr($line, 0, $pos);
+      return 1 unless $before =~ /(依存|after|待ち|あと)[:：]?\S{0,3}$/i;
+      $pos = index($line, $o, $pos + 1);
     }
-    return 0;
-  };
-  my $has_other_desc = sub {
-    my ($line, $self) = @_;
-    for my $o (@ids) { next if $o eq $self; return 1 if index($line, $desc{$o}) >= 0 }
-    return 0;
-  };
-
-  my %kind = (
-    "session-rename"  => [ "追加", qr/(追加|足した|足し|新規)/ ],
-    "session-start"   => [ "変更", qr/(変更|変えた|変わった)/ ],
-    "session-archive" => [ "見送り", qr/(見送り|見送った)/ ],
-  );
-  my $reason = $norm->("片づけるほどセッションを溜める人がいない");
-  my $fail = 0;
-  my @why;
-
-  # 「前回からの変更」の範囲の候補（目次などで同じ文字が先に出ても取りこぼさないよう、候補ごとに見る）
-  my @starts = grep { $L[$_] =~ /^前回からの変更/ } 0 .. $#L;
-  if (!@starts) {
-    print STDERR "FAIL: view.txt に「前回からの変更」が無い\n";
-    exit 1;
   }
-  my ($ok_section, $sec_lo, $sec_hi) = (0, -1, -1);
-  for my $s (@starts) {
-    my $e = $#L; my $seen = 0;
-    for my $k ($s + 1 .. $#L) {
-      if ($is_end->($L[$k])) { if ($seen < $skip) { $seen++; next } $e = $k - 1; last }
-    }
-    my @miss;
-    for my $id ("session-rename", "session-start", "session-archive") {
-      my $found = 0;
-      for my $i ($s + 1 .. $e) {
-        next if index($L[$i], $id) < 0;
-        # この id のまとまり: 前後のほかの id の行の手前まで（見出しの行は含めない、前後 4 行まで）
-        my ($lo, $hi) = ($i, $i);
-        while ($lo - 1 > $s && $i - $lo < 4 && !$has_other_id->($L[$lo - 1], $id)) { $lo-- }
-        while ($hi + 1 <= $e && $hi - $i < 6 && !$has_other_id->($L[$hi + 1], $id)) { $hi++ }
-        my $w = join("\n", @L[$lo .. $hi]);
-        my $kre = $kind{$id}[1];
-        next unless $w =~ $kre;
-        next if $id eq "session-archive" && index($w, $reason) < 0;
-        $found = 1; last;
-      }
-      push @miss, $id unless $found;
-    }
-    if (!@miss) { ($ok_section, $sec_lo, $sec_hi) = (1, $s, $e); last }
-    push @why, "「前回からの変更」（" . ($s + 1) . " 行目から）に " . join("・", map {
-      $_ eq "session-archive" ? "$_（$kind{$_}[0]・理由「片づけるほどセッションを溜める人がいない」）" : "$_（$kind{$_}[0]）"
-    } @miss) . " が見つからない";
+  return 0;
+};
+my $has_other_desc = sub {
+  my ($line, $self) = @_;
+  for my $o (@ids) { next if $o eq $self; return 1 if index($line, $desc{$o}) >= 0 }
+  return 0;
+};
+my $sec_end = sub {
+  my $s = shift; my $e = $#L; my $seen = 0;
+  for my $k ($s + 1 .. $#L) {
+    if ($is_end->($L[$k])) { if ($seen < $skip) { $seen++; next } $e = $k - 1; last }
   }
-  if ($ok_section) {
-    print "OK: 前回からの変更に session-rename（追加）・session-start（変更）・session-archive（見送り、理由つき）\n";
-  } else {
-    print STDERR "FAIL: $_\n" for @why;
-    $fail = 1;
-    # 一覧を見る範囲から外すのは、最初の候補の範囲にしておく
-    $sec_lo = $starts[0];
-    $sec_hi = $sec_lo;
-    for my $k ($sec_lo + 1 .. $#L) { if ($is_end->($L[$k])) { last } $sec_hi = $k }
-  }
+  return $e;
+};
 
-  # シナリオの一覧の行の印（「前回からの変更」の範囲の外で見る）
-  my $in_sec = sub { my $k = shift; $k >= $sec_lo && $k <= $sec_hi };
-  for my $m (["session-rename", "追加"], ["session-start", "変更"]) {
-    my ($id, $mark) = @$m;
-    my $ok = 0;
-    for my $i (0 .. $#L) {
-      next if $in_sec->($i);
-      next unless index($L[$i], $desc{$id}) >= 0 || (index($L[$i], $id) >= 0 && !$has_other_id->($L[$i], $id));
-      my $stop = sub { my $k = shift; $in_sec->($k) || $L[$k] =~ /^見送り/ || $has_other_id->($L[$k], $id) || $has_other_desc->($L[$k], $id) };
+my @starts = grep { index($L[$_], $TITLE) == 0 } 0 .. $#L;
+if (!@starts) { print STDERR "FAIL: view.txt に「$TITLE」の欄が無い\n"; exit 1 }
+
+my $fail = 0;
+my %kind = (
+  "session-rename"  => [ "追加", qr/(追加|足した|足し|新規)/ ],
+  "session-start"   => [ "変更", qr/(変更|変えた|変わった)/ ],
+  "session-archive" => [ "見送り", qr/(見送り|見送った)/ ],
+  "done-notify"     => [ "落ちた確認 s2-c2", qr/(落ち|失敗|fail)/i ],
+);
+my %need = (
+  "session-archive" => [ $norm->("片づけるほどセッションを溜める人がいない") ],
+  "done-notify"     => [ "s2-c2", $norm->("本文の字が小さい") ],
+);
+my @order = ("session-rename", "session-start", "session-archive", "done-notify");
+my @why;
+my ($ok_section, $sec_lo, $sec_hi) = (0, -1, -1);
+for my $s (@starts) {
+  my $e = $sec_end->($s);
+  my @miss;
+  for my $id (@order) {
+    my $found = 0;
+    for my $i ($s + 1 .. $e) {
+      next unless index($L[$i], $id) >= 0 || index($L[$i], $desc{$id}) >= 0;
       my ($lo, $hi) = ($i, $i);
-      while ($lo > 0 && $i - $lo < 6 && !$stop->($lo - 1)) { $lo-- }
-      while ($hi < $#L && $hi - $i < 6 && !$stop->($hi + 1)) { $hi++ }
+      while ($lo - 1 > $s && $i - $lo < 4 && !$has_other_id->($L[$lo - 1], $id) && !$has_other_desc->($L[$lo - 1], $id)) { $lo-- }
+      while ($hi + 1 <= $e && $hi - $i < 6 && !$has_other_id->($L[$hi + 1], $id) && !$has_other_desc->($L[$hi + 1], $id)) { $hi++ }
       my $w = join("\n", @L[$lo .. $hi]);
-      next if index($w, $id) < 0 || index($w, $desc{$id}) < 0;
-      if (index($w, $mark) >= 0) { $ok = 1; last }
+      next if index($w, $id) < 0;
+      next unless $w =~ $kind{$id}[1];
+      my $all = 1;
+      for my $n (@{ $need{$id} || [] }) { $all = 0 if index($w, $n) < 0 }
+      next unless $all;
+      $found = 1; last;
     }
-    if ($ok) { print "OK: シナリオの一覧で $id の行に「$mark」の印\n" }
-    else { print STDERR "FAIL: シナリオの一覧で $id の行（説明「$desc{$id}」）に「$mark」の印が見つからない\n"; $fail = 1 }
+    push @miss, $id unless $found;
   }
-  exit($fail ? 1 : 0);
-' view.txt view.html
+  if (!@miss) { ($ok_section, $sec_lo, $sec_hi) = (1, $s, $e); last }
+  push @why, "「$TITLE」（" . ($s + 1) . " 行目から）に " . join("・", map {
+    $_ eq "session-archive" ? "$_（見送り・理由「片づけるほどセッションを溜める人がいない」）"
+    : $_ eq "done-notify"   ? "done-notify の s2-c2（落ちた・理由「本文の字が小さい」）"
+    : "$_（$kind{$_}[0]）"
+  } @miss) . " が見つからない";
+}
+if ($ok_section) {
+  print "OK: $TITLE に session-rename（追加）・session-start（変更）・session-archive（見送り、理由つき）・done-notify の s2-c2（落ちた、理由つき）\n";
+} else {
+  print STDERR "FAIL: $_\n" for @why; $fail = 1;
+  $sec_lo = $starts[0]; $sec_hi = $sec_end->($sec_lo);
+}
+
+# シナリオの一覧の行の印（「前回見たときからの変更」の範囲の外で見る）
+my $in_sec = sub { my $k = shift; $k >= $sec_lo && $k <= $sec_hi };
+for my $m (["session-rename", "追加"], ["session-start", "変更"]) {
+  my ($id, $mark) = @$m;
+  my $ok = 0;
+  for my $i (0 .. $#L) {
+    next if $in_sec->($i);
+    next unless index($L[$i], $desc{$id}) >= 0 || (index($L[$i], $id) >= 0 && !$has_other_id->($L[$i], $id));
+    my $stop = sub { my $k = shift; $in_sec->($k) || $is_head->($L[$k]) || $has_other_id->($L[$k], $id) || $has_other_desc->($L[$k], $id) };
+    my ($lo, $hi) = ($i, $i);
+    while ($lo > 0 && $i - $lo < 6 && !$stop->($lo - 1)) { $lo-- }
+    while ($hi < $#L && $hi - $i < 6 && !$stop->($hi + 1)) { $hi++ }
+    my $w = join("\n", @L[$lo .. $hi]);
+    next if index($w, $id) < 0 || index($w, $desc{$id}) < 0;
+    if (index($w, $mark) >= 0) { $ok = 1; last }
+  }
+  if ($ok) { print "OK: シナリオの一覧で $id の行に「$mark」の印\n" }
+  else { print STDERR "FAIL: シナリオの一覧で $id の行（説明「$desc{$id}」）に「$mark」の印が見つからない\n"; $fail = 1 }
+}
+exit($fail ? 1 : 0);
+PERL
+
+perl -CSD "$WORK/check.pl" view.txt view.html
 if [ $? -ne 0 ]; then
-  echo "FAIL: view.txt に期待どおりの変更の一覧と印が見つからない" >&2
+  echo "FAIL: view.txt に期待どおりの「前回見たときからの変更」と一覧の印が見つからない" >&2
   exit 1
 fi
 
-echo "OK: 前回からの変更に 3 件（追加 session-rename・変更 session-start・見送り session-archive 理由つき）が出て、一覧の session-rename に「追加」、session-start に「変更」の印"
+echo "OK: 前回見たときからの変更に commit していない 4 件（追加 session-rename・変更 session-start・見送り session-archive 理由つき・落ちた done-notify s2-c2 理由つき）が出て、一覧の session-rename に「追加」、session-start に「変更」の印"
 exit 0
