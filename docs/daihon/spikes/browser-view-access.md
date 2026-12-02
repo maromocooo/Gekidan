@@ -1,5 +1,5 @@
 ---
-id: multi-machine
+id: browser-view-access
 deadline: 2026-12-09
 risk:
   - multi-machine
@@ -19,9 +19,9 @@ browser-view では、台本とコードのある Mac Studio（以下 Studio）�
 - p4: 続けて `curl -s --max-time 5 http://$(ipconfig getifaddr en0):18787/` を実行する → 接続が拒否されて、HTML が返らない（有線のときは en0 を使っている口に読み替える）
 
 ## 試し方
-- 試作のサーバは、`daihon view --serve` がまだ無ければ、箱 `prototypes/multi-machine/` に置いた小さなサーバでよい（127.0.0.1 だけで待ち受け、決まった HTML を返すもの）。
+- 試作のサーバは、`daihon view --serve` がまだ無ければ、箱 `prototypes/browser-view-access/` に置いた小さなサーバでよい（127.0.0.1 だけで待ち受け、決まった HTML を返すもの）。
 - `~/Gekidan` の外のファイル（`~/.ssh` など）を書き換えない。sshd の設定を変えない。鍵を作らない。
-- p3 の ssh は、今ある鍵と設定だけで、確認を求めずに通るかを試す。`-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$HOME/Gekidan/.tmp/multi-machine-known-hosts` を付け、`~/.ssh/known_hosts` に書き込まないようにする。
+- p3 の ssh は、今ある鍵と設定だけで、確認を求めずに通るかを試す。`-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$HOME/Gekidan/.tmp/browser-view-access-known-hosts` を付け、`~/.ssh/known_hosts` に書き込まないようにする。
 - 鍵なしで自分自身への ssh が通らないときは、p3 を `untested` にし、結果を条件つき可にして「Air から Studio への転送は、browser-view の土台確認で人が確かめる」と条件に書く。
 - 試したあと、サーバと ssh を止め、使ったポートが残っていないことを確かめる。一時ファイルは `~/Gekidan/.tmp/` の下に作る。
 

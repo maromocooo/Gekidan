@@ -75,7 +75,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: progress-status
 - `browser-view` [P2] @solo-dev: 別の Mac のブラウザから、ペルソナとシナリオの一覧を、前回からの変更と承認待ちが目立つ形で見る
   - risk: multi-machine
-  - after: spike:multi-machine, script-diff, persona-approve
+  - after: spike:browser-view-access, script-diff, persona-approve
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
