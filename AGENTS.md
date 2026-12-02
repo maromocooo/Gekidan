@@ -44,5 +44,9 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 ## 道具の使い方
 
 ```bash
-export PATH="$HOME/Gekidan/.tools/node/bin:$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/Gekidan/.tools/bin:$HOME/Gekidan/.tools/node/bin:$HOME/.cargo/bin:$PATH"
 ```
+
+- `~/Gekidan/.tools/bin/` の `daihon`・`kantoku`・`sakka` は、各サブモジュールの `target/release/` を指すリンク。見張り（`kantoku watch`）はこの実行ファイルで確かめるので、サブモジュールのコードを変えたら、そのフォルダで `cargo build --release` を打って作り直す。
+- Kantoku の修正ループ（`kantoku fix`）の開発役として呼ばれたときは、`~/Gekidan` の中のサブモジュールのフォルダ（`Daihon/` など）を、いま checkout されているブランチのまま直接直す。worktree は作らない。ブランチの切り替え、commit、push はしない（とりまとめ役がレビューして行う）。台本（`docs/daihon/`）は書き換えない。
+- 一時ファイルは `~/Gekidan/.tmp/` の下に作る。
