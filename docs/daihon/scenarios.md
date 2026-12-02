@@ -39,6 +39,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - risk: third-party-app
   - after: spike:agent-skill-load, write-script
 - `agent-context` [P1] @solo-dev: 作業エージェントに、担当シナリオの仕様と手順だけを渡して作らせる
+- `sakka-auto-commit` [P1] @solo-dev: Sakka が書き終えて形式チェックが通るたび、台本の変更だけが自動で commit される
+  - after: script-diff
 
 ### 判定モデル
 - `judge-select` [P2] @solo-dev: 判定モデルが確かめ直すチェックを選び、自信がないときだけ強いモデルに回す
