@@ -1,0 +1,11 @@
+{
+  "daihon": 2,
+  "id": "f-20261202-browser-view-access-1",
+  "at": "2026-12-02T10:03:04+09:00",
+  "from": "spike",
+  "kind": "spike-result",
+  "summary": "先行調査 browser-view-access は条件つき可: 自分自身への ssh は BatchMode で Permission denied (publickey) になり転送を張れなかった。試したあとサーバと ssh を止め、18787・18788 番が空いたことを確かめた。",
+  "detail": "問い: Studio の 127.0.0.1 だけで待ち受けたページを、ssh -L の転送ごしに読め、LAN の IP からは読めないようにできるか？\n結果: 条件つき可\n根拠: 自分自身への ssh は BatchMode で Permission denied (publickey) になり転送を張れなかった。試したあとサーバと ssh を止め、18787・18788 番が空いたことを確かめた。\n条件: Studio に自分自身への公開鍵が登録されておらず、ssh -L の転送（p3）を試せなかった。Air から Studio へ `ssh -N -L 8787:127.0.0.1:8787 <Studio>` を張り、Air のブラウザで開けることを、browser-view の土台確認で人が 1 回確かめれば可。\n試作の箱: prototypes/browser-view-access/",
+  "suggestion": "- 転送をやめ、Studio で書き出した 1 枚の HTML を Air に `scp` で写してブラウザで開く（別方式。最新にするには写し直す） / - Studio の上のブラウザだけで見る（範囲を縮める。別の Mac から見ることはあきらめる） / - browser-view を見送る",
+  "spike": "browser-view-access"
+}
