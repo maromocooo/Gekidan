@@ -1,0 +1,156 @@
+{
+  "daihon": 2,
+  "scenario": "browser-view",
+  "checks": {
+    "s1-c2": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:09:04+09:00",
+        "def_hash": "sha256:04cbda3c1f7fcdbae93378994c42c24e8bf1da7bd87f6ff56c4db00cc5af7d44",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: daihon view --out view.html` が「unrecognized subcommand 'view'」（終了コード 2）で失敗し、view.txt ができないので、稼働中の 5 本も見送りの 2 本も確かめられない（Daihon の feat/browser-view のソースにも view サブコマンドが無い））",
+          "script": "docs/daihon/state/scripts/browser-view/s1-c2.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（daihon view --out view.html と textutil）の終了コードが 2"
+        }
+      }
+    },
+    "s1-c3": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:09:44+09:00",
+        "def_hash": "sha256:812a0cac09c47c91d9f3bf44f1ac9d6e8ca09a7b225210b222feb6801435d8a1",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（daihon view --out view.html）の終了コードが 2（強いモデルの所見: daihon view` がまだ無い（`unrecognized subcommand 'view'`、終了コード 2）ので view.html が作られず、`grep -Eci 'https?://|<form|<button' view.html` はファイルが無いというエラーで終わり、期待の `0` は出なかった）",
+          "script": "docs/daihon/state/scripts/browser-view/s1-c3.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（daihon view --out view.html）の終了コードが 2"
+        }
+      }
+    },
+    "s1-c4": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:10:14+09:00",
+        "def_hash": "sha256:f94d2e8f5cad0f5e87f9bdf43f8a80bff6ce503e8758e4750431541a0f42ed9f",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: daihon view --help の終了コードが 2（強いモデルの所見: daihon view --help` は終了コード 2 で「unrecognized subcommand 'view'」と出て、`--out`・`--serve`・`--port`・`--since` の説明は出なかった（Daihon のコードにも view サブコマンドがまだ無い））",
+          "script": "docs/daihon/state/scripts/browser-view/s1-c4.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: daihon view --help の終了コードが 2"
+        }
+      }
+    },
+    "s1-c5": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:10:50+09:00",
+        "def_hash": "sha256:11a1eec71e1594dcbcfc01851f961ddc276d6107bc4e297a0a4512bd482fab8f",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Daihon/crates/daihon-core/src の下にページの雛形を持つファイルが無い（強いモデルの所見: grep が Daihon/src にも Daihon/crates/daihon-core/src にも `<!doctype html` を持つファイルを 1 つも見つけず、daihon-core にページの雛形が無い（view.rs は Markdown の抜き出しだけで、HTML のページはまだ実装されていない））",
+          "script": "docs/daihon/state/scripts/browser-view/s1-c5.sh",
+          "exit_code": 1,
+          "log": "NG: Daihon/crates/daihon-core/src の下にページの雛形を持つファイルが無い"
+        }
+      }
+    },
+    "s2-c1": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:14:02+09:00",
+        "def_hash": "sha256:f2fefe3ec3cbd43c5de200efb5d82eb01efb6374e98805c3accdc1efe2249975",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: s1-c1 の下ごしらえの `daihon view --out view.html` が「unrecognized subcommand 'view'」（終了コード 2）で止まり、view.txt ができないので、前回からの変更の 3 件も一覧の印も確かめられなかった（Daihon にまだ view が無い））",
+          "script": "docs/daihon/state/scripts/browser-view/s2-c1.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+        }
+      }
+    },
+    "s2-c2": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:15:54+09:00",
+        "def_hash": "sha256:43343004bda208e08ae6313b4e46ebcd109fbbd93f464e3f4dea6f4de473f5f8",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: 下ごしらえの `daihon view --out view.html` が「unrecognized subcommand 'view'」で終了コード 2 になり、now.txt も prev.txt も作れなかった（Daihon に view のサブコマンドがまだ無い））",
+          "script": "docs/daihon/state/scripts/browser-view/s2-c2.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+        }
+      }
+    },
+    "s3-c1": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:17:16+09:00",
+        "def_hash": "sha256:a39f654eb0c8880a61f5a76e4243a1f4a2ed4d38bc8fc7924a722188676e7443",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: いまの daihon に view サブコマンドが無く（unrecognized subcommand 'view'）、下ごしらえの `daihon view --out view.html` が終了コード 2 で落ちたため、`--serve --port 18787` のサーバを起動できず、起動時の URL・ssh -N -L の案内、served.html の session-rename、127.0.0.1:18787 だけでの待ち受けのどれも確かめられなかった）",
+          "script": "docs/daihon/state/scripts/browser-view/s3-c1.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+        }
+      }
+    },
+    "s3-c2": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:18:18+09:00",
+        "def_hash": "sha256:f1173692de93ba7e60bfbe22a8fb746b0a54a07172c22369bfd8a6bf3fc4976b",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: daihon view` がまだ実装されておらず（unrecognized subcommand 'view'、終了コード 2）、下ごしらえの s1-c1 で止まったため、サーバを起動し直さずに書き換えがページに出るかを確かめられなかった）",
+          "script": "docs/daihon/state/scripts/browser-view/s3-c2.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+        }
+      }
+    },
+    "s3-c3": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:20:00+09:00",
+        "def_hash": "sha256:b8c20af18241a19418f5e8f95989e58e952160f22e6a3bc86513a77748039635",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: daihon view` が実行ファイルにも Daihon のソースにも無く（`unrecognized subcommand 'view'`）、`--serve` のサーバが起動しないため、POST の curl は HTTP の応答なしの `000`（curl の終了コード 7）になり、サーバが断る番号（例: 405）も、POST の前後で `daihon/state/` が変わらないことも確かめられなかった）",
+          "script": "docs/daihon/state/scripts/browser-view/s3-c3.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+        }
+      }
+    },
+    "s3-c4": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "actor": "claude",
+        "at": "2026-12-02T10:20:37+09:00",
+        "def_hash": "sha256:9ac28a8d15cb47c1fa52edb1cb7ca666e890271b63443a2f1b88afbf161abec2",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2（強いモデルの所見: いまの daihon には `view` サブコマンドが無い（`error: unrecognized subcommand 'view'`、終了コード 2）。Daihon の feat/browser-view のソース（`src`・`crates/daihon-core/src`）にも実装が見当たらないため、前のチェックの下ごしらえ（`daihon view --out`）の時点で止まった。サーバを起動できず、Ctrl-C で終わるか・`lsof` が何も出さないかまでたどり着けなかった。）",
+          "script": "docs/daihon/state/scripts/browser-view/s3-c4.sh",
+          "exit_code": 1,
+          "log": "error: unrecognized subcommand 'view'\n\nUsage: daihon [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\nFAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが 2"
+        }
+      }
+    }
+  }
+}
