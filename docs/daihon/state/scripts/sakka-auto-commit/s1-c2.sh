@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: sakka-auto-commit/s1-c2
-# def-hash: sha256:38d231bc80b6178f3f22c122a24301cda236aba7fef61ab253ad70d8533e089f
-# s1-c1 の続き: git でないフォルダで偽の Sakka が書いたあと、
-# 最新の commit のメッセージと名義、HEAD の中身、親の Gekidan の最新の commit を確かめる。
+# def-hash: sha256:dc5ed6c8a096670c11166fc32d59a8b116b63f56254f2e07bdb7745e4a7e759a
+# s1-c1 の続き: できた commit の件名と名義、commit に入ったファイル、
+# 親の Gekidan のどの commit にも一時フォルダのファイルが入っていないことを確かめる。
 set -u
 
 export PATH="$HOME/Gekidan/.tools/bin:$HOME/Gekidan/.tools/node/bin:$HOME/.cargo/bin:$PATH"
@@ -20,6 +20,8 @@ OUT="$(mktemp "$HOME/Gekidan/.tmp/s1-c2-out.XXXXXX")"
 cleanup() { rm -f "$OUT"; }
 trap cleanup EXIT
 
+fail() { echo "落ちた: $*"; echo "--- 前提（s1-c1）の sakka write の出力 ---"; cat "$OUT"; exit 1; }
+
 # 前提（s1-c1 の操作を定義どおりに再現する。続くチェックのためにフォルダは残す）
 rm -rf "$TRY" "$NEW" && cp -R "$HOME/Gekidan/Daihon/examples/v2" "$TRY" \
   && printf '[user]\n\tname = sakka-test\n\temail = sakka-test@example.invalid\n' > "$CFG" \
@@ -31,32 +33,33 @@ GIT_CONFIG_GLOBAL="$CFG" SAKKA_AGENT_CMD="sh -c 'cp ~/Gekidan/.tmp/try-autocommi
   sakka write --root . >"$OUT" 2>&1
 echo "（前提の sakka write の終了コード: $?）"
 
-fail() { echo "落ちた: $*"; echo "--- 前提の sakka write の出力 ---"; cat "$OUT"; exit 1; }
-
-# 操作（定義どおり、同じフォルダで続けて打つ）
+# 操作 1: git log -1 --format='%s / %an <%ae>'
 log1="$(git log -1 --format='%s / %an <%ae>' 2>&1)" || fail "git log -1 が失敗: $log1"
+echo "git log -1: $log1"
+case "$log1" in sakka:*) ;; *) fail "件名が sakka: で始まらない: $log1" ;; esac
+case "$log1" in *session-rename*) ;; *) fail "件名に session-rename が無い: $log1" ;; esac
+case "$log1" in *'/ sakka-test <sakka-test@example.invalid>') ;; *) fail "名義で終わらない: $log1" ;; esac
+
+# 操作 2: git ls-tree -r --name-only HEAD
 tree="$(git ls-tree -r --name-only HEAD 2>&1)" || fail "git ls-tree が失敗: $tree"
-parent="$(git -C "$HOME/Gekidan" log -1 --format=%s 2>&1)" || fail "親の git log が失敗: $parent"
+echo "--- git ls-tree -r --name-only HEAD ---"; echo "$tree"
+[ -n "$tree" ] || fail "commit にファイルが 1 つも無い"
+while IFS= read -r f; do
+  case "$f" in
+    daihon/state/*) fail "daihon/state/ の下のファイルが入っている: $f" ;;
+    daihon/*) ;;
+    *) fail "daihon/ の下でないファイルが入っている: $f" ;;
+  esac
+done <<EOF
+$tree
+EOF
+# .daihon.toml は上の「daihon/ の下でない」で弾かれるが、念のため名指しでも見る
+printf '%s\n' "$tree" | grep -qxF '.daihon.toml' && fail ".daihon.toml が入っている"
 
-echo "1 つ目: $log1"
-echo "2 つ目:"; printf '%s\n' "$tree" | sed 's/^/  /'
-echo "3 つ目: $parent"
+# 操作 3: git -C ~/Gekidan log --all --format=%h -- .tmp/try-autocommit
+parent="$(git -C "$HOME/Gekidan" log --all --format=%h -- .tmp/try-autocommit 2>&1)" \
+  || fail "親の Gekidan の git log が失敗: $parent"
+[ -z "$parent" ] || fail "親の Gekidan の commit に一時フォルダのファイルが入っている: $(printf '%s' "$parent" | tr '\n' ' ')"
 
-# 期待 1: sakka: で始まり、session-rename を含み、/ sakka-test <sakka-test@example.invalid> で終わる
-case "$log1" in sakka:*) ;; *) fail "1 つ目が sakka: で始まらない: $log1" ;; esac
-case "$log1" in *session-rename*) ;; *) fail "1 つ目に session-rename が入っていない: $log1" ;; esac
-case "$log1" in *'/ sakka-test <sakka-test@example.invalid>') ;; *) fail "1 つ目が / sakka-test <sakka-test@example.invalid> で終わらない: $log1" ;; esac
-
-# 期待 2: daihon/ の下のファイルだけで、daihon/state/ の下と .daihon.toml が無い
-[ -n "$tree" ] || fail "2 つ目に何も出ない"
-bad="$(printf '%s\n' "$tree" | grep -v '^daihon/' || true)"
-[ -z "$bad" ] || fail "2 つ目に daihon/ の外のファイルがある: $(printf '%s' "$bad" | head -5 | tr '\n' ' ')"
-st="$(printf '%s\n' "$tree" | grep '^daihon/state/' || true)"
-[ -z "$st" ] || fail "2 つ目に daihon/state/ の下のファイルがある: $(printf '%s' "$st" | head -5 | tr '\n' ' ')"
-printf '%s\n' "$tree" | grep -q '\(^\|/\)\.daihon\.toml$' && fail "2 つ目に .daihon.toml がある"
-
-# 期待 3: 親の Gekidan の最新の commit は sakka: で始まらない
-case "$parent" in sakka:*) fail "3 つ目（親の Gekidan）が sakka: で始まる: $parent" ;; esac
-
-echo "通った: sakka: の commit が sakka-test の名義でそのフォルダにだけでき、中身は daihon/ の下（state/ を除く）だけ"
+echo "通った: 件名と名義が期待どおり、commit は daihon/ の下（state/ を除く）だけ、親の Gekidan には何も入っていない"
 exit 0
