@@ -31,11 +31,12 @@ id: browser-view
 - r21: 最初の画面で「あなたがやること」が読め、全体が見本 docs/design/viewer-mock.html（v3）の構成と見た目に沿っていて、人が読む形になっている
 - r22: 人の確認のカードは、短い見出し（何を確かめるか）、すること（3 手まで）、こうなれば OK（1 行）、ボタンだけを出し、確認の ID・コマンドの全文・先行調査の条件の原文は「くわしく」を開いたときだけ出る
 - r23: 判断のカードは、何が起きたか（1〜2 行）、決めてほしいこと（1 行）、選択肢のボタン（選ぶとどうなるかを 1 行ずつ）を出し、`sakka consult` の打ち方と原文は「くわしく」の中に入れる。選択肢は、落ちた人の確認なら「作り直しを頼む」「あとで」、先行調査なら「不可のとき」の各項目と「Sakka と相談する」（条件つき可なら real-check-once の「可に上げる」も、期限切れなら「期限を延ばす」も）、詰まりの知らせなら発見の案と「Sakka と相談する」
-- r24: 先行調査と詰まりの知らせの判断で選択肢を押すと、選んだ選択肢の文と元の先行調査（または発見）の id を持つ発見（`from: human`）が 1 件置かれ、台本の中身は変わらない。同じ先行調査の同じ結果、または同じ発見に、オーナーが選んだ発見があれば、その判断はもう出さない
+- r24: 先行調査と詰まりの知らせの判断で選択肢を押すと、選んだ選択肢の文と元の先行調査（または発見）の id を持つ発見（`from: human`）が 1 件置かれ、台本の中身は変わらない。同じ先行調査の同じ結果、または同じ発見に、オーナーが選んだ発見があれば、その判断はもう出さない。「Sakka と相談する」を押したときも同じく発見を置き、カードを消す
 - r25: `--serve` で出したページでは、ボタンを押してもページを切り替えない。記録はページの中のスクリプトが裏で送り、記録の口はページではなく短い応答（知らせに出す文と取り消しに使う印）を返す。うまくいったらその場でカードを消して件数を直し、スクロールの位置は変えない
-- r26: 記録の結果は画面の右上の知らせ（数秒で消える）で出る。記録に失敗したとき（合言葉が違う・古い、Kantoku の見張りが同じリポジトリで動いている、など）は状態を変えずに断り、ページはカードを残して知らせに理由を出す
-- r27: 知らせの「取り消す」を押すと、その押下で付いた記録が押す前の形に戻り（チェックは前の結果に、承認は前の承認に、同じ押下で付いた土台の確認と先行調査の結果も前に）、カードと件数も戻る。ボタンが置いた発見は、まだ仕分けられていなければ消える
-- r28: チェックに、人が読むための短い見出し・すること（3 手まで）・こうなれば OK を補助行で書ける。これらは定義のハッシュに入らず、足したり直したりしてもチェックは検証待ちに戻らない。形式の仕様に書かれ、Sakka は人の確認には 3 つとも書く。見出しの無い確認は、covers の最初の要件の文を見出しに使う
+- r26: 記録の結果は画面の右上の知らせ（数秒で消える）で出る。記録に失敗したとき（合言葉が違う・古い、r29 の待ちで書けなかった、など）は状態を変えずに断り、ページはカードを残して知らせに理由を出す
+- r27: 知らせの「取り消す」を押すと、その押下で付いた記録が押す前の形に戻り（チェックは前の結果に、承認は前の承認に、同じ押下で付いた土台の確認と先行調査の結果も前に）、カードと件数も戻る。ボタンが置いた発見は、まだ仕分けられていなければ消える（形式の仕様の「発見は消さない」に、この場合だけの例外が書かれている）
+- r28: チェックに、人が読むための短い見出し（`title`）・すること（`steps`、3 手まで）・こうなれば OK（`ok`）を補助行で書ける。見出しは見た目だけなので定義のハッシュに入らず、足したり直したりしても検証待ちに戻らない。人の確認のすること と こうなれば OK はオーナーが読んで従う中身なので定義のハッシュに入り、書き換えると検証待ちに戻る（書いていないチェックのハッシュは今までと変わらない）。自動の確認のすること と こうなれば OK はハッシュに入らない。見出しの無い人の確認は形式チェックの警告になり、見本の台本の人の確認には見出しが書いてある。これらは形式の仕様に書かれ、Sakka は人の確認には 3 つとも書く。見出しの無い確認は、covers の最初の要件の文を見出しに使う
+- r29: ページのボタンと `daihon check` の記録は、Kantoku の見張りが同じリポジトリで動いていても断らない。状態のファイルを書く瞬間だけ短いロックを取り、ほかが書いている最中なら少し待ってから書く。待っても書けないとき（目安 5 秒）は状態を変えずに断り、理由を出す
 
 ## ステップ
 
@@ -60,11 +61,15 @@ id: browser-view
   - covers: r18
 - [auto] s1-c10: 続けて `view.txt` の `session-handoff` の行の中身を読む → 要件 r1〜r3 の文と、チェックごとの結果と根拠が出る（`s2-c1` は「落ちた」で、強いモデル（`claude`）が付けたことと理由「実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない」、`s1-c2` は「通った」でスクリプトの再実行で確かめたこと、`s2-c2` は人の確認がまだであること）
   - covers: r19
-- [auto] s1-c16: `rm -rf ~/Gekidan/.tmp/try-view-title && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view-title && cd ~/Gekidan/.tmp/try-view-title && git init -q && git add -A && git commit -qm base && daihon status --json > before.json && perl -0pi -e 's/(s2-c2: 実機で .*\n  - covers: r1\n)/$1  - title: 失敗の通知が読めるか\n  - steps: 失敗するコマンドを見張る, 通知センターを開く\n  - ok: 題名と本文に、失敗と終了コードが読める大きさで出ている\n/; s/(\[foundation\] s1-c1: .*\n  - covers: r1\n)/$1  - title: 初めての通知を許可できるか\n/' daihon/scenarios/done-notify.md && daihon validate && daihon status --json > after.json && daihon view --out view.html` を実行する（見本の `done-notify` の 2 つの人の確認に、見出し・すること・こうなれば OK の補助行を足してから） → `daihon validate` はエラー 0 件・警告 2 件（足す前と同じ）で、`before.json` と `after.json` の `done-notify` の状態・`stale_checks`・`foundation_pending` が同じ（補助行を足しても検証待ちにならない）。`view.html` の「あなたがやること」の `s2-c2` のカードには見出し「失敗の通知が読めるか」、すること 2 手、こうなれば OK の 1 行が出て、コマンド `sample-cli watch demo -- false` と ID の `s2-c2` は、そのカードの閉じた「くわしく」（`<details>`）の中にだけある
+- [auto] s1-c16: `rm -rf ~/Gekidan/.tmp/try-view-title && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view-title && cd ~/Gekidan/.tmp/try-view-title && git init -q && git add -A && git commit -qm base && grep -A3 's2-c2:' daihon/scenarios/done-notify.md && perl -0pi -e 's/(s2-c2: [^\n]*\n)/${1}  - steps: 失敗するコマンドを見張る, 通知センターを開く\n  - ok: 題名と本文に、失敗と終了コードが読める大きさで出ている\n/' daihon/scenarios/done-notify.md && daihon validate && daihon view --out view.html` を実行する（見本の `done-notify` の人の確認 `s2-c2` に、すること と こうなれば OK の補助行を足してから） → `grep` で、見本の `s2-c2` に `title` の補助行（見出し）が書いてあると分かる。`daihon validate` はエラー 0 件・警告 2 件（足す前と同じ）。`view.html` の「あなたがやること」の `s2-c2` のカードには、見本に書いてある見出しの文、すること 2 手、こうなれば OK の 1 行が出て、コマンド `sample-cli watch demo -- false` と ID の `s2-c2` は、そのカードの閉じた「くわしく」（`<details>`）の中にだけある
   - covers: r22, r28
 - [auto] s1-c17: 続けて（同じ `try-view-title` で）`view.html` の `session-handoff` の行を読む → 行に `1 / 4`（通った確認の数と全体の数）が添えられ、行の中は要件ごとに、要件の文・状態・確認の数が並び（r1「引き継ぎ先のマシンの名前を指定して引き継げる」は「まだ」で確認 2、r2 は「落ちた」で確認 1、r3 は「落ちた」で確認 2）、要件の中には各確認の短い見出し（見出しの無い確認は要件の文）と結果と根拠が出て、その行の中では、コマンド `sample-cli handoff demo --target laptop` と ID の `s1-c1` は「手順を見る」の閉じた `<details>` の中にだけある
   - covers: r18, r19
-- [auto] s1-c18: `daihon spec` を実行し、`~/Gekidan/Sakka/skills/sakka/SKILL.md` を読む → 仕様の 15.6 に、チェックの補助行 `title`・`steps`・`ok`（短い見出し・すること 3 手まで・こうなれば OK）の書き方と、どれも定義のハッシュに入らないことが書かれ、Sakka のスキルに、人の確認には 3 つとも書き、自動の確認の見出しは任意という決まりがある
+- [auto] s1-c18: `daihon spec` を実行し、`~/Gekidan/Sakka/skills/sakka/SKILL.md` を読む → 仕様の 15.6 に、チェックの補助行 `title`・`steps`・`ok`（短い見出し・すること 3 手まで・こうなれば OK）の書き方と、`title` は定義のハッシュに入らず、人の確認の `steps`・`ok` は入り、自動の確認の `steps`・`ok` は入らないことが書かれ、11.7 の正準文字列に `steps`・`ok` を書いた人の確認のときだけ行が足されること（書いていないチェックのハッシュは変わらない）、20 章に見出しの無い人の確認の警告、18.5 にボタンが置いたまだ仕分けられていない発見を取り消しで消してよいという例外が書かれている。Sakka のスキルに、人の確認には 3 つとも書き、自動の確認の見出しは任意という決まりがある
+  - covers: r28, r27
+- [auto] s1-c19: `rm -rf ~/Gekidan/.tmp/try-view-hash && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view-hash && cd ~/Gekidan/.tmp/try-view-hash && git init -q && git add -A && git commit -qm base && daihon status --json > s0.json && daihon check done-notify s2-c2 --pass && daihon status --json > s1.json && perl -0pi -e 's/(s2-c2: [^\n]*\n(?:  - [^\n]*\n)*?  - title: )[^\n]*/${1}見出しを書き換えた/' daihon/scenarios/done-notify.md && grep -c '見出しを書き換えた' daihon/scenarios/done-notify.md && daihon status --json > s2.json && perl -0pi -e 's/(\[auto\] s2-c1: [^\n]*\n)/${1}  - steps: 失敗するコマンドを見張る\n  - ok: 失敗の記録が 1 行増える\n/' daihon/scenarios/done-notify.md && daihon status --json > s3.json && perl -0pi -e 's/(s2-c2: [^\n]*\n)/${1}  - steps: 失敗するコマンドを見張る, 通知センターを開く\n  - ok: 題名と本文に、失敗と終了コードが読める大きさで出ている\n/' daihon/scenarios/done-notify.md && daihon status --json > s4.json` を実行し、5 つの JSON の `stale_checks` を読む（人の確認 `s2-c2` を通してから、見出しを書き換え、自動の確認 `s2-c1` に すること と こうなれば OK を足し、最後に `s2-c2` に すること と こうなれば OK を足す） → `grep -c` は `1`。`s0.json` で `stale_checks` があるのは `session-handoff` の `s1-c1` だけ（今までのチェックのハッシュが変わっていない）。`done-notify` の `stale_checks` は `s1.json`・`s2.json`・`s3.json` では空（見出しの書き換えと、自動の確認の すること・こうなれば OK では検証待ちにならない）で、`s4.json` では `s2-c2` だけ（人の確認の すること・こうなれば OK を書き換えると検証待ちに戻る）
+  - covers: r28
+- [auto] s1-c20: `rm -rf ~/Gekidan/.tmp/try-view-notitle && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view-notitle && cd ~/Gekidan/.tmp/try-view-notitle && daihon validate; perl -0pi -e 's/(s2-c2: [^\n]*\n(?:  - [^\n]*\n)*?)  - title: [^\n]*\n/$1/' daihon/scenarios/done-notify.md && daihon validate` を実行する（見本のまま形式チェックしてから、人の確認 `s2-c2` の見出しの行を消してもう一度） → 1 回目はエラー 0 件・警告 2 件。2 回目はエラー 0 件・警告 3 件で、増えた 1 件は `done-notify` の `s2-c2` に見出しが無いことを指す
   - covers: r28
 - [auto] s1-c11: 続けて `view.html` を読む → 状態ごと・部品ごと（「セッション」「知らせと呼び出し」）・優先度ごと（`P0`〜`P3`）の並びに切り替える口があり、最初は状態ごとの並びが出ていて、各行は開閉でき（`<details>`）、切り替えと開閉のスクリプトはページの中にだけある（`<script src=` が無い）
   - covers: r17, r4
@@ -118,10 +123,12 @@ id: browser-view
   - covers: r27
 - [auto] s3-c16: 続けて、違う合言葉をつけて `done-notify` の `s1-c1` の「通った」と同じ送信を `curl -s -i` で送る → `403` と JSON の本文が返り、本文の理由に、ページを開き直せば直ること（「開き直」を含む文）が書かれていて、`daihon/state/` の下のファイルの shasum が変わらない
   - covers: r26
-- [auto] s3-c17: 続けて `perl -MFcntl=:flock -e 'mkdir ".kantoku"; mkdir ".kantoku/watch"; open my $f, ">>", ".kantoku/watch/watch.lock" or die; flock($f, LOCK_EX) or die; sleep 15' &` で Kantoku の見張りがつかむのと同じロックをつかんだまま、合言葉つきで `done-notify` の `s1-c1` の「通った」を送り、ロックを放してから（perl が終わってから）同じ送信をもう一度送る → 1 回目は `2` で始まらない番号と、見張りが動いているので終わってから押し直すよう伝える理由（「見張り」を含む文）の JSON が返り、`daihon/state/` の下のファイルの shasum が変わらない。2 回目は `2` で始まる番号が返り、`s1-c1` が人の記録の `passed` になる
-  - covers: r26
+- [auto] s3-c17: 続けて `perl -MFcntl=:flock -e 'mkdir ".kantoku"; mkdir ".kantoku/watch"; open my $f, ">>", ".kantoku/watch/watch.lock" or die; flock($f, LOCK_EX) or die; sleep 15' &` で Kantoku の見張りがつかむのと同じロックをつかんだまま、合言葉つきで `done-notify` の `s1-c1` の「通った」を `curl -s --max-time 5` で送り、続けて `daihon check done-notify s2-c2 --fail --reason '見張りの最中に記録した'` を実行してから、`jq -r '.checks["s1-c1"].result.state, .checks["s2-c2"].result.state, .checks["s2-c2"].result.by' daihon/state/scenarios/done-notify.json` を実行する（perl はまだロックをつかんでいる） → 送信は 5 秒以内に `2` で始まる番号が返り、`daihon check` は終了コード 0 で、`jq` は `passed`・`failed`・`human`（見張りが動いていても記録を断らない）
+  - covers: r29
 - [auto] s3-c18: 続けて、中身（`spec.md`・`personas/`・`scenarios.md`・`scenarios/`・`spikes/`・`triage.md`）の shasum を控えてから、ページを取り直して、詰まりの知らせ `f-20261202-session-handoff-9` の発見の案の選択肢を合言葉つきで送り、ページを取り直す → `2` で始まる番号が返り、`daihon/state/findings/` に、`from` が `human` で、選んだ選択肢の文を持ち、`f-20261202-session-handoff-9` を指す発見が 1 件増え、控えた中身の shasum は変わらず、取り直したページの判断に `f-20261202-session-handoff-9` の詰まりの知らせが出ない
   - covers: r24, r12
+- [auto] s3-c19: 続けて、Daihon の README に書かれた「状態のファイルを書く瞬間のロック」を、書かれたつかみ方で 2 秒だけつかんだまま、合言葉つきで `done-notify` の `s2-c2` の「通った」を送る。次に同じロックを 30 秒つかんだまま、`daihon/state/` の下のファイルの shasum を控えて、`s1-c1` の「落ちた」を理由「長いロック」をつけて `curl -s -i --max-time 15` で送る → 1 回目は `2` で始まる番号が返り（ロックが外れるのを待ってから書く）、`s2-c2` が人の記録の `passed` になる。2 回目は 10 秒以内に `2` で始まらない番号と理由の JSON が返り、`daihon/state/` の下のファイルの shasum が控えたものと 1 つも変わらない
+  - covers: r29, r26
 - [auto] s3-c4: 続けてサーバのプロセスに Ctrl-C（`kill -INT`）を送る → 5 秒以内にサーバが終わり、`lsof -nP -iTCP:18787 -sTCP:LISTEN` が何も出さない
   - covers: r5
 
@@ -161,4 +168,20 @@ id: browser-view
   - 仮決め（Sakka）: 取り消しは記録の口の新しい種類にする（今は承認・通った・落ちた・作り直しの 4 つ。real-check-once の可に上げるで 5 つ）。ボタンが置いた発見の取り消しは、まだ仕分けられていなければ発見を消す。仕様 18.5 の「発見は消さない」に、この場合だけの例外を足すことになる。
   - 仮決め（Sakka）: 見張りと重なったときは断る。見張っているかは Kantoku の見張りがつかむロック（`.kantoku/watch/watch.lock`）で見る。作る側がロックの見方を変えたら、s3-c17 のロックのつかみ方は Sakka が直す。watch-while-editing ができて見張りが別の場所で走るようになったら、断らなくてよくなるかを考え直す。
   - Gekidan 自身の台本の人の確認（s4-c1・s4-c2 など）には、形式が足されてから、次の Sakka の回で見出し・すること・こうなれば OK を書く（今書くと形式チェックのエラーになる）。s4-c1 には real-check-once の `spike` の補助行（browser-view-access）も足す。オーナーが s4-c2 をもう一度確かめるのは、その回のあと。
+- 2026-12-03（オーナーの回答。9 回目の Sakka の回）: 上の仮決めへの答え。
+  - 補助行は `title`・`steps`・`ok` の 3 つでよい（オーナー）。ただし扱いを分ける: `title` は見た目だけなので定義のハッシュに入れない。人の確認の `steps` と `ok` はオーナーが読んで従う中身なので定義に数え、書き換えたら検証待ちに戻す（「通った」を押したあとで手順が書き換わっても「通った」が残るのを防ぐため）。r28 を書き直し、s1-c19 を足した。
+    - 仮決め（Sakka）: 自動の確認の `steps`・`ok` はハッシュに入れない（オーナーは言っていない。誰も読んで従わず、見張りは「操作 → 期待」を踏むため）。
+    - 仮決め（Sakka）: 11.7 の正準文字列には、`steps` か `ok` を書いた人の確認のときだけ行を足し、書いていないチェックは今までと同じ 6 行にする。今までのチェックのハッシュが全部変わって、通った記録が一斉に検証待ちに戻るのを避けるため（s1-c19 の `s0.json` で確かめる）。
+  - 見出しの無い人の確認は形式チェックの警告にし、見本の台本の人の確認にも見出しを足す（オーナー。お勧めどおり）。前の「警告にはしない」という仮決めを覆した。s1-c20 を足した。
+    - 見本（`Daihon/examples/v2`）に足すのは見出し（`title`）だけにする。すること・こうなれば OK を見本の人の確認に足すと、ハッシュが変わり、見本の土台確認の記録（`done-notify` の `s1-c1`）が古くなって、見本の導出と、それを前提にしたほかのシナリオのチェックが変わるため（Sakka の判断）。見本の人の確認は全部に見出しを書く（1 つでも欠けると見本の警告の数が 2 件から増え、validate-script・real-check-once などのチェックが落ちる）。
+    - 見本は原本の場所（Gekidan の `.kantoku-guard.json` の `Daihon/examples`）にあるので、修正ループの開発役が足すと失格になる（rerun-before-done の r7）。見本に見出しを足すのは修正ループの外で、オーナーの指示（この答え）のもとで行う。
+    - s1-c16 は、見本に見出しが足されると、前の作り（写した先で見出しを足す）では同じ補助行が 2 つになって形式エラーになり、また人の確認の すること・こうなれば OK を足すと検証待ちになるので、「見本に書いてある見出しを使い、すること・こうなれば OK だけ足してカードを見る」形に書き直した（検証待ちに戻る）。
+  - 判断で選んだことは、専用の置き場を作らず、発見（`from: human`）として置く（オーナー。お勧めどおり。上の仮決めのまま）。
+  - 「取り消す」で、ボタンが置いた発見を、まだ仕分けられていなければ消してよい（オーナー。お勧めどおり）。仕様 18.5 の「発見は消さない」に、この場合だけの例外を足す。r27 に書き足し、s1-c18 で仕様に例外が書かれていることを確かめる。
+  - 見張りと重なったときの記録は断らない（オーナー）。見張りのあいだずっと記録できないと、オーナーが待たされるため（修正ループは数十分かかる）。代わりに、状態のファイルを書く瞬間だけロックを取り、少し待ってから書く。前の「断る」という仮決めを覆した。r26 から見張りの理由を外し、r29 を足し、s3-c17 を「断らない」に書き直して（検証待ちに戻る。もともと記録は無い）、s3-c19 を足した。
+    - 見張りの側の「変わったチェックをやり直す」は、watch-while-editing ができるまでは今のままでよい（オーナー）。
+    - 仮決め（Sakka）: 待つのは目安 5 秒まで。それでも書けなければ断って理由を出す（s3-c19 は 30 秒つかんだまま送り、10 秒以内に断られることを見る）。
+    - 仮決め（Sakka）: 短いロックのつかみ方は作る側が決め、Daihon の README に書く。`daihon check` もページと同じロックを取る（どちらも状態のファイルをそのまま書いているため）。Kantoku の見張りが状態を書くときも同じロックを取るのが筋だが、そこは作る側に任せた（状態を書く所が daihon-core にまとまっていれば同じものになる）。
+  - 判断の「Sakka と相談する」は、発見を置いてカードを消す（オーナー。お勧めどおり）。r24 に書き足した。
+  - 記録のあるチェックで定義を変えたものは無い。定義を変えたのは記録の無い s1-c16・s1-c18・s3-c17 で、足したのは s1-c19・s1-c20・s3-c19。
 - 修正ループの順番待ちの件数を進み具合の欄に出す件は、順番待ちを作る recheck-before-merge の側で確かめる（このシナリオを先に作っても通るように）。

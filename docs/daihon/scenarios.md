@@ -11,6 +11,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（6 回目の回答のあと）: rerun-before-done で開発役が変えてはいけないものの範囲を、原本の場所と台本の場所に絞った（オーナー）。stale-on-testbed の言い回しもそろえた。own-ci-linux を portable-scripts のあとに縛った（オーナー）。
 2026-12-03（7 回目）: watch-while-editing（見張りの最中に作業中のフォルダを変えても結果が捨てられない）を足した。作るのは Kantoku の直し 3 つ（recheck-before-merge・rerun-before-done・real-check-once）のあと（オーナー）。あわせて、12/3 に動かして見つかった穴を埋める要件とチェックを rerun-before-done と recheck-before-merge に足した（とりまとめ役が見つけた穴）。作る順は rerun-before-done（足した分）→ recheck-before-merge（足した分）→ stale-on-testbed → real-check-once → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch。足した分の 2 つの順と、watch-while-editing を linux-ci-pass の前に置いたのは Sakka の案。互いに after で縛らない。
 2026-12-03（8 回目）: browser-view の見た目の確認がもう一度落ち、オーナーが見本 v3 を置いた。browser-view と real-check-once を書き直した（同じカードを触るので持ち分を分けた）。作る順は rerun-before-done（穴の直し）→ stale-on-testbed → real-check-once と browser-view（一緒に、または real-check-once の直後に browser-view）→ linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux（オーナー）。watch-while-editing は Kantoku の直し 3 つ（recheck-before-merge・rerun-before-done・real-check-once）のあと（オーナー）。linux-ci-pass との前後は今回のオーナーの並びに無いので決めていない。互いに after で縛らない。
+2026-12-03（9 回目）: watch-while-editing は real-check-once と browser-view のすぐあと、linux-ci-pass の前に作る（オーナー。お勧めどおり）。作る順は rerun-before-done（足した分）→ recheck-before-merge（止まっている分）→ stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない。
 
 ## シナリオ
 
@@ -32,7 +33,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 - `daemon-control` [P0] @solo-dev: デーモン 1 本を起動・停止・確認でき、定期の見張りがそこで走る
   - after: watch-once
-- `watch-while-editing` [P1] @solo-dev: 見張りの最中に作業中のフォルダを変えても、見張りの結果が捨てられない
+- `watch-while-editing` [P1] @solo-dev: 見張り（先行調査と通し稽古を含む）の最中に作業中のフォルダを変えても、結果が捨てられない
   - after: watch-once
 - `first-verify` [P1] @solo-dev: 初めて確かめるチェックは、強いモデルが手順を踏んでスクリプトを残す
   - after: watch-once
@@ -150,3 +151,5 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 詳細を書くときに効いてくる、いまの作り（とりまとめ役）: 見張りは結果（状態と再実行用スクリプト）を見張っているフォルダの台本の `state/` に書く。修正ループの開発役は commit せず、修正ループの見張り直しは commit していない作業中の変更を確かめている。Gekidan 自身の台本の再実行用スクリプトは、作業中のコードをビルドした `~/Gekidan/.tools/bin` の実行ファイルと、`$HOME/Gekidan` という置き場所を使う。人（`daihon check`、ページのボタン）と Sakka は、見張りの最中にも台本を書きうる。
   - P1 は、見張りの待ちが毎日の作業を止めるため（Sakka の案）。リスクフラグの条件にはどれも当たらない（作業中のフォルダと別の場所に写して確かめるのは、CI が checkout した写しでビルドやテストを回すのと同じ形で、前例がある。git に頼るのは、ほかの修正ループの行と同じく `third-party-app` に数えない）。
   - 詳細はまだ書かない（作る順が Kantoku の直し 3 つのあとのため）。先行調査（`kantoku spike run`）と通し稽古にも似た見張りがあり、12/3 には `kantoku spike run` が「試作の箱の外のファイルが変わりました」と誤って注意した。この行に含めるかは決めていない。
+  - 2026-12-03（9 回目。オーナー、お勧めどおり）: 先行調査（`kantoku spike run`）と通し稽古の同じ見張りも、この行に含める。行の説明に書き足した。作る順は real-check-once と browser-view のすぐあと、linux-ci-pass の前（冒頭の 9 回目）。
+  - 同じ回のオーナーの答え: 見張りと人の記録が重なったときは、記録の側（ページのボタンと `daihon check`）が書く瞬間だけ短いロックを取って断らない形にする（browser-view の r29）。見張りの側の「変わったチェックをやり直す」は、この行ができるまでは今のままでよい。12/3 に、記録と見張りが重なって見張りのチェックがエラーになった（記録は残った）ことが 3 回あるが、それはこの行で扱う。
