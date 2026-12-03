@@ -24,3 +24,6 @@ id: agent-cannot-check
   - covers: r2
 - [auto] s2-c2: 続けて `git checkout -q -- daihon && KANTOKU_WORKER=claude KANTOKU_STRONG_MODEL=claude PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --max-retries 1` のあと `git diff --stat HEAD -- daihon ':!daihon/state'` と `daihon status --json` を実行する → `git diff` は何も出さず、`session-handoff` のチェックの記録の `by` は `script`・`judge`・`model` のどれかで、作業エージェントが付けた記録はない（作業エージェントが台本を書き換えていたら、その回は失敗として `.kantoku/notifications.jsonl` に `script_guard` の知らせが出て止まっている）
   - covers: r3
+
+## メモ
+- 2026-12-03（オーナー）: s2-c2 には、見本の試験台を全部ある状態にする設定（`SAMPLE_CLI_FULL=1`）を付けない。s2-c2 は、開発役が見本のプロダクトに足りない機能を作ることを確かめるチェックなので、全部ある状態にすると作るものがなくなり、何も確かめなくなるため。開発役が機能を作る先は、見本を写した先のプロダクトで、原本ではない（rerun-before-done で、写した先を直すのは失格にしないと決めた）。

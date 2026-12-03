@@ -8,6 +8,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（3 回目の回答のあと）: 作る順は browser-view（s1-c15）→ recheck-before-merge → rerun-before-done → real-check-once → linux-ci-pass → portable-scripts → own-ci-watch（オーナー）。after で縛るのは、オーナーが言った watch-on-linux → linux-ci-pass だけ。own-ci-watch の先行調査への after は、リスクフラグの決まりによるもので、作る順の縛りではない。
 2026-12-03（4 回目の回答のあと）: 作る順の次は rerun-before-done（recheck-before-merge は 12/3 にできた）。own-ci-linux（own-ci-watch のあとで Linux の job を足す）と quick-start（最初の 10 分の体験の段）を 1 行ずつ足した。詳細はまだ書かない。
 2026-12-03（5 回目の回答のあと）: stale-on-testbed（試験台や見本が変わったら検証待ちに戻る）を足した。作る順は rerun-before-done → stale-on-testbed → real-check-once → linux-ci-pass → portable-scripts → own-ci-watch（rerun-before-done のあとはオーナー。すぐあとに置いたのは Sakka の案）。
+2026-12-03（6 回目の回答のあと）: rerun-before-done で開発役が変えてはいけないものの範囲を、原本の場所と台本の場所に絞った（オーナー）。stale-on-testbed の言い回しもそろえた。own-ci-linux を portable-scripts のあとに縛った（オーナー）。
 
 ## シナリオ
 
@@ -45,7 +46,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: spike:own-script-macos-ci
 - `own-ci-linux` [P2] @solo-dev: Gekidan の CI に Linux の job が足され、自分の台本を Linux でもモデルなしで見張る
   - risk: third-party-app
-  - after: spike:headless-linux, own-ci-watch
+  - after: spike:headless-linux, own-ci-watch, portable-scripts
 
 ### 修正ループ（Kantoku）
 - `recheck-before-merge` [P1] @solo-dev: 修正ループの最後に台本全体がモデルなしで見張り直され、merge してよいかが言い切られ、前からの落ちは順番待ちに入る
@@ -130,11 +131,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - 2026-12-03: watch-on-linux を linux-ci-pass のあとに縛った（オーナー）。Linux で落ちる所を CI で直してから実機の Ubuntu に進むため。
 - portable-scripts と own-ci-watch は P2（毎日の使い方には要らないが、OSS として公開するときに要る。Sakka の案）。portable-scripts はリスクフラグの条件に当たらない（Linux の機械も GitHub Actions も使わず、スクリプトの文字列と手元の macOS の見張りで確かめる）。own-ci-watch の `third-party-app` は GitHub Actions の macOS に頼るため。
 - 2026-12-03（オーナーの回答。とりまとめ役のお勧めどおり）: portable-scripts と own-ci-watch は after で縛らない（作る順だけ portable-scripts が先）。
-- own-ci-linux: オーナーの「own-ci-watch に ubuntu の job をあとで足す」を、own-ci-watch が macOS だけで先に通れるよう、別の行にして after で own-ci-watch に縛った。`third-party-app` は GitHub Actions の Linux に頼るため。先行調査は、GitHub Actions の Linux で kantoku の見張りが回ることを確かめた headless-linux を共有する（Gekidan 自身の台本が Linux で回るかは、portable-scripts と、この行の詳細で確かめる）。portable-scripts への after は、オーナーが言っていないので付けていない。P2 は own-ci-watch と同じ（Sakka の案）。
+- own-ci-linux: オーナーの「own-ci-watch に ubuntu の job をあとで足す」を、own-ci-watch が macOS だけで先に通れるよう、別の行にして after で own-ci-watch に縛った。`third-party-app` は GitHub Actions の Linux に頼るため。先行調査は、GitHub Actions の Linux で kantoku の見張りが回ることを確かめた headless-linux を共有する（Gekidan 自身の台本が Linux で回るかは、portable-scripts と、この行の詳細で確かめる）。P2 は own-ci-watch と同じ（Sakka の案）。
+  - 2026-12-03（オーナーの回答。とりまとめ役のお勧めどおり）: ubuntu の job は別の行 own-ci-linux のままにする。own-ci-linux は portable-scripts のあとにも縛る（Sakka の読み: Gekidan 自身の台本のスクリプトが Linux で回るようになってから Linux の job を足す）。
 - quick-start: オーナーが決めた作業の順の 3 段目「最初の 10 分の体験」（Gekidan のセットアップのスクリプト 1 本と、モデルを使わずに試せる見本で、clone から見本の台本の見張りを 1 回回すまでが数行のコマンドで終わる）。見本の試験台は、既定では未完成の所（`handoff` と `watch`）があり、見張りがそこを見つけて止まるのを見せるのが役目（オーナー）。
   - **この段で、`~/Gekidan` という置き場所の前提を必ず外す**（オーナー）。外すのは、Gekidan 自身の台本のチェックの文と再実行用スクリプトの `~/Gekidan`・`$HOME/Gekidan`、道具の置き場所 `~/Gekidan/.tools/bin`、CI でそこにリンクを張っている所（own-ci-watch の仮決め）。行の説明の「好きな場所に clone し」がこれを指す。
   - 詳細は、dev を main に入れる段のあと、着手が近くなってから書く。チェックの文を書き直すと多くのチェックが検証待ちに戻るので、そのときにまとめて確かめ直す。
   - P1 は、OSS として使い始める人にはこれが入口になるため（Sakka の案）。リスクフラグの条件にはどれも当たらない（数行で終わることは目標だが、時間の数値の目標は決めていない。決めたら `numeric-target` を立てる）。
 - stale-on-testbed: オーナーの改善点（2026-12-03）。stale-on-edit に足さず別の行にしたのは、stale-on-edit の 1 行が「Sakka が手順を書き換えた」ときだけを言っていて、通過済みの P0 にチェックを足すと「通った」でなくなるため（Sakka の案）。
-  - after: rerun-before-done は、試験台・見本の場所の決め方を rerun-before-done の r7 で作り、それを使うため（作る順の縛りだけではない）。
+  - after: rerun-before-done は、原本の場所（試験台・見本の原本を置く場所）の決め方を rerun-before-done の r7 で作り、それを使うため（作る順の縛りだけではない）。
   - P1 は rerun-before-done と同じ（「通った」が当てになることは毎日の使い方に要る。Sakka の案）。リスクフラグの条件にはどれも当たらない（入力の変化で以前の結果を捨てる仕組みは、ビルドやテストの結果を貯めておく道具にある）。
