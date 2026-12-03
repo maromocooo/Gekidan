@@ -123,7 +123,7 @@ id: browser-view
   - covers: r25, r26
 - [auto] s3-c16: 続けて、違う合言葉をつけて `done-notify` の `s1-c1` の「通った」と同じ送信を `curl -s -i` で送る → `403` と JSON の本文が返り、本文の理由に、ページを開き直せば直ること（「開き直」を含む文）が書かれていて、`daihon/state/` の下のファイルの shasum が変わらない
   - covers: r26
-- [auto] s3-c17: 続けて `perl -MFcntl=:flock -e 'mkdir ".kantoku"; mkdir ".kantoku/watch"; open my $f, ">>", ".kantoku/watch/watch.lock" or die; flock($f, LOCK_EX) or die; sleep 15' &` で Kantoku の見張りがつかむのと同じロックをつかんだまま、合言葉つきで `done-notify` の `s1-c1` の「通った」を `curl -s --max-time 5` で送り、続けて `daihon check done-notify s2-c2 --fail --reason '見張りの最中に記録した'` を実行してから、`jq -r '.checks["s1-c1"].result.state, .checks["s2-c2"].result.state, .checks["s2-c2"].result.by' daihon/state/scenarios/done-notify.json` を実行する（perl はまだロックをつかんでいる） → 送信は 5 秒以内に `2` で始まる番号が返り、`daihon check` は終了コード 0 で、`jq` は `passed`・`failed`・`human`（見張りが動いていても記録を断らない）
+- [auto] s3-c17: 続けて `perl -MFcntl=:flock -e 'mkdir ".kantoku"; mkdir ".kantoku/watch"; open my $f, ">>", ".kantoku/watch/watch.lock" or die; flock($f, LOCK_EX) or die; sleep 15' &` で Kantoku の見張りがつかむのと同じロックをつかんだまま、`page2.html` の `done-notify` の `s1-c1` の「通った」のボタンの `data-*` から送信の先と合言葉と送る中身を読み（ページに `<form` は無い）、同じ送信を `curl -s --max-time 5` で送り、続けて `daihon check done-notify s2-c2 --fail --reason '見張りの最中に記録した'` を実行してから、`jq -r '.checks["s1-c1"].result.state, .checks["s2-c2"].result.state, .checks["s2-c2"].result.by' daihon/state/scenarios/done-notify.json` を実行する（perl はまだロックをつかんでいる） → 送信は 5 秒以内に `2` で始まる番号が返り、`daihon check` は終了コード 0 で、`jq` は `passed`・`failed`・`human`（見張りが動いていても記録を断らない）
   - covers: r29
 - [auto] s3-c19: 続けて、Daihon の README に書かれた「状態のファイルを書く瞬間のロック」を、書かれたつかみ方で 2 秒だけつかんだまま、合言葉つきで `done-notify` の `s2-c2` の「通った」を送る。次に同じロックを 30 秒つかんだまま、`daihon/state/` の下のファイルの shasum を控えて、`s1-c1` の「落ちた」を理由「長いロック」をつけて `curl -s -i --max-time 15` で送る → 1 回目は `2` で始まる番号が返り（ロックが外れるのを待ってから書く）、`s2-c2` が人の記録の `passed` になる。2 回目は 10 秒以内に `2` で始まらない番号と理由の JSON が返り、`daihon/state/` の下のファイルの shasum が控えたものと 1 つも変わらない
   - covers: r29, r26
@@ -202,3 +202,6 @@ id: browser-view
   - 4: 変更の欄には、前回見たときからの人の記録を全部出し、エージェントが動いていたあいだのものに印を付ける（上の仮決めのまま。r30 と s2-c6 は変えていない）。
   - 5: Kantoku が「修正ループが動いている」印を残す。r31 と s2-c7 を足した。上の「修正ループの開発役が動いているあいだにも印が付くことは、チェックにしていない」は、これでチェックになった。s2-c7 は、rerun-before-done の s6-c1 と同じ形（開発役が動き出したら、修正ループの外から人として記録する）で、修正ループが終わったあとの記録には印が付かないことも見る。印の置き場所と名前、修正ループが途中で落ちたときに印が残らないようにする作りは、作る側に任せた（Kantoku の README に書く）。既存のチェックの定義は変えていない。
 - 修正ループの順番待ちの件数を進み具合の欄に出す件は、順番待ちを作る recheck-before-merge の側で確かめる（このシナリオを先に作っても通るように）。
+- 2026-12-04（詰まりの知らせ f-20261204-browser-view-stuck-1 の仕分け。オーナーの新しい言葉は無い）: 作り直しの修正ループで、開発役が残り 4 個の落ちを台本の側と報告して止まった。どちらも台本の側だった。
+  - s1-c16・s1-c19・s1-c20: 見本（`Daihon/examples/v2`）の人の確認 5 つに見出しが無かった。12/3 のオーナーの答え（見本にも見出しを足す）のとおり、修正ループの外で見本に `title` を 5 行足して片づいた（とりまとめ役が Sakka を見本で回した）。このシナリオのチェックは変えていない。
+  - s3-c17: 文に、送信の先と合言葉をページのどこから読むかが無く、再実行用スクリプトが `<form` から読んでいて、s3-c12（`<form` が 1 つも無い）と両立しなかった。s3-c13・s3-c19 と同じく、ボタンの `data-*` から読むと分かる文に直した。定義が変わるので、s3-c17 の通った記録（12/4 の試行 1 の、まだ `<form` があったころの再実行の結果）は検証待ちに戻り、再実行用スクリプトは作り直される。ほかのチェックの定義は変えていない。
