@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s3-c10
-# def-hash: sha256:9342591c24590be189bfa8cba9f050c5a14024f62e9cfe9f8672ce37358e20ad
+# def-hash: sha256:37349a1c25ee54b907f2b8fdf13c1fb4f12ddde091cf6fb4c4d4398d5f5b9ffa
 #
 # s1-c1・s2-c1・s3-c1・s3-c2・s3-c3・s3-c6〜s3-c9 の下ごしらえ（Daihon/examples/v2 を一時ディレクトリに写して git にコミットし、
 # perl で台本を書き換えて `daihon check done-notify s2-c2 --fail` を記録し、`daihon view --serve --port 18787` を起動して
@@ -9,10 +9,12 @@
 #   見本の発見 daihon/state/findings/f-20261202-session-handoff-1.json を写して id を f-20261202-session-handoff-9、
 #   kind を stuck にしたものを f-20261202-session-handoff-9.json として置き、curl でページを取り直す
 #   （s3-c5 の断られる送信は状態を変えない前提なので省く）
-# 確かめること（取り直したページの「あなたがやること」の中で）:
-#   - 判断として、詰まりの知らせ（f-20261202-session-handoff-9）が `sakka consult --finding f-20261202-session-handoff-9` の打ち方つきで出る
-#   - 判断として、先行調査 notify-permission の条件つき可が `sakka consult --spike notify-permission` の打ち方つきで出る
-#   - どちらの項目にも記録のボタン（フォーム・記録の送信ボタン）が無い
+# 確かめること:
+#   - 取り直したページの「あなたがやること」に、判断として詰まりの知らせ（f-20261202-session-handoff-9）が
+#     `sakka consult --finding f-20261202-session-handoff-9` の打ち方つきで出て、その項目に記録のボタン（フォーム・記録の送信ボタン）が無い
+#   - 同じく判断として、先行調査 notify-permission の条件つき可が `sakka consult --spike notify-permission` の打ち方つきで出る
+#   - シナリオの一覧（最初に出る状態ごとの並び）で、session-handoff の行が、発見を置く前のページでは「作業中」に、
+#     取り直したページでは「手が要る」に入っている（textutil で文字にしたページで見る）
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
 
@@ -21,7 +23,7 @@ export PATH="$ROOT/.tools/bin:$HOME/.cargo/bin:$PATH:/usr/sbin:/usr/bin:/bin"
 PORT=18787
 BASE="http://127.0.0.1:$PORT"
 
-for cmd in git daihon perl curl lsof python3; do
+for cmd in git daihon perl curl lsof python3 textutil; do
   if ! command -v "$cmd" >/dev/null 2>&1; then
     echo "SKIP: $cmd が見つからない" >&2
     exit 77
@@ -374,6 +376,11 @@ if [ ! -f "$SRC" ]; then
   echo "FAIL: 見本の発見 $SRC が無い" >&2
   exit 1
 fi
+curl -s --max-time 5 "$BASE/" > "$WORK/before.html"
+if [ ! -s "$WORK/before.html" ]; then
+  echo "FAIL: 発見を置く前に curl でページを取れなかった" >&2
+  exit 1
+fi
 python3 -I - "$SRC" "$DST" <<'COPY_PY' || { echo "FAIL: 発見を写せなかった" >&2; exit 1; }
 import sys, json
 src, dst = sys.argv[1], sys.argv[2]
@@ -464,7 +471,7 @@ def record_buttons(item):
     return found
 
 fail = 0
-def check(name, cmd, must):
+def check(name, cmd, must, no_button):
     global fail
     item = find_item(cmd)
     if item is None:
@@ -475,16 +482,61 @@ def check(name, cmd, must):
         print(f"FAIL: 「あなたがやること」の {name} の項目に {'・'.join(miss)} が無い: {t[:200]}", file=sys.stderr); fail = 1
     else:
         print(f"OK: 「あなたがやること」に判断として {name} が `{cmd}` の打ち方つきで出ている")
+    if not no_button:
+        return
     btn = record_buttons(item)
     if btn:
         print(f"FAIL: {name} の項目に記録のボタンがある: {', '.join(btn)}", file=sys.stderr); fail = 1
     else:
         print(f"OK: {name} の項目に記録のボタンが無い")
 
-check("詰まりの知らせ f-20261202-session-handoff-9", "sakka consult --finding f-20261202-session-handoff-9", ["判断", "詰まり"])
-check("先行調査 notify-permission の条件つき可", "sakka consult --spike notify-permission", ["判断", "notify-permission", "条件つき可"])
+check("詰まりの知らせ f-20261202-session-handoff-9", "sakka consult --finding f-20261202-session-handoff-9", ["判断", "詰まり"], True)
+check("先行調査 notify-permission の条件つき可", "sakka consult --spike notify-permission", ["判断", "notify-permission", "条件つき可"], False)
 sys.exit(fail)
 CHECK_PY
 python3 -I "$WORK/check.py" "$WORK" "$WORK/after.html" || fail=1
+
+# シナリオの一覧（状態ごとの並び）で session-handoff がどの欄に入っているかを、文字にしたページで見る
+cat > "$WORK/group.py" <<'GROUP_PY'
+import sys, re
+lines = [l.strip() for l in open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()]
+# 「シナリオ」の見出しのあとから「見送り」の見出しまでが一覧
+try:
+    start = next(i for i, l in enumerate(lines) if l == "シナリオ")
+except StopIteration:
+    print("NONE"); sys.exit(0)
+GROUP = re.compile(r"^(手が要る|作業中|まだ|通った)\s*\d+")
+ROW = re.compile(r"(?<![A-Za-z0-9-])P[0-3](?![A-Za-z0-9-]).*(?<![A-Za-z0-9-])session-handoff(?![A-Za-z0-9-])\s*·"
+                 r"|(?<![A-Za-z0-9-])session-handoff(?![A-Za-z0-9-])\s*·.*(?<![A-Za-z0-9-])P[0-3](?![A-Za-z0-9-])")
+cur, found = None, []
+for l in lines[start + 1:]:
+    if re.match(r"^見送り\s*\d+\s*本", l):
+        break
+    m = GROUP.match(l)
+    if m:
+        cur = m.group(1); continue
+    if cur and ROW.search(l) and cur not in found:
+        found.append(cur)
+print(",".join(found) if found else "NONE")
+GROUP_PY
+group_of() {
+  local html="$1" txt="$1.txt"
+  textutil -convert txt -stdout "$html" > "$txt" 2>/dev/null || { echo "ERR"; return; }
+  python3 -I "$WORK/group.py" "$txt"
+}
+g_before="$(group_of "$WORK/before.html")"
+g_after="$(group_of "$WORK/after.html")"
+if [ "$g_before" = "作業中" ]; then
+  echo "OK: 発見を置く前のシナリオの一覧で session-handoff は「作業中」にある"
+else
+  echo "FAIL: 発見を置く前のシナリオの一覧で session-handoff が「作業中」でなく「${g_before}」にある" >&2
+  fail=1
+fi
+if [ "$g_after" = "手が要る" ]; then
+  echo "OK: 取り直したシナリオの一覧で session-handoff が「手が要る」に移っている"
+else
+  echo "FAIL: 取り直したシナリオの一覧で session-handoff が「手が要る」でなく「${g_after}」にある" >&2
+  fail=1
+fi
 
 exit "$fail"

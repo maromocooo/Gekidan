@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c2
-# def-hash: sha256:da2c7e7290e0e6573e4403da56c8fcdd8b3840c7d1e46374fe8458955aab5916
+# def-hash: sha256:8ff20bb842e0acdae857d50a469b914efda00167bf0373ee0ae06985029919f2
 #
 # s1-c1 と同じ下ごしらえ（Daihon/examples/v2 を一時ディレクトリに写して git に 1 回コミットし、
 # `daihon view --out view.html` → textutil で view.txt）をしてから view.txt を読む。
-# 進み具合に「手が要る 2・作業中 1・まだ 2（うち詳細なし 1）・通った 0」と「見送り 2 本」が出て、
-# シナリオが「手が要る」（session-handoff・done-notify）→「作業中」（session-start）→
+# 進み具合に「手が要る 1・作業中 2・まだ 2（うち詳細なし 1）・通った 0」と「見送り 2 本」が出て、
+# シナリオが「手が要る」（人の確認待ちの done-notify）→「作業中」（session-start と、自動のチェックが落ちているだけの session-handoff）→
 # 「まだ」（hotkey-resume・session-archive）の順に分かれて並び、見送りの cloud-sync と
 # session-share-link が理由つきで別に（「見送り」の見出しの下に）出るかを確かめる。
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
@@ -66,8 +66,8 @@ perl -CSD -Mutf8 -e '
   if ($sc < 0) { print STDERR "FAIL: 「進み具合」のあとに「シナリオ」の欄が無い\n"; exit 1; }
   my $prog = join("\n", @l[$pg .. $sc - 1]);
   my @counts = (
-    ["手が要る 2",              qr/(^|\n)手が要る2(\n|$)/],
-    ["作業中 1",                qr/(^|\n)作業中1(\n|$)/],
+    ["手が要る 1",              qr/(^|\n)手が要る1(\n|$)/],
+    ["作業中 2",                qr/(^|\n)作業中2(\n|$)/],
     ["まだ 2（うち詳細なし 1）", qr/(^|\n)まだ2\(うち詳細なし1\)(\n|$)/],
     ["通った 0",                qr/(^|\n)通った0(\n|$)/],
     ["見送り 2 本",             qr/(^|\n)見送り2本(\n|$)/],
@@ -113,8 +113,8 @@ perl -CSD -Mutf8 -e '
     return -1;
   };
   my @want = (
-    ["session-handoff", "手が要る"], ["done-notify", "手が要る"],
-    ["session-start", "作業中"],
+    ["done-notify", "手が要る"],
+    ["session-start", "作業中"], ["session-handoff", "作業中"],
     ["hotkey-resume", "まだ"], ["session-archive", "まだ"],
   );
   for my $w (@want) {
