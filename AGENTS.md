@@ -8,7 +8,7 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 
 | フォルダ | 役割 | 普段のブランチ |
 |---|---|---|
-| `.`（Gekidan） | 全体設計、Gekidan 自身の台本、朝の報告 | `main` |
+| `.`（Gekidan） | 全体設計、Gekidan 自身の台本 | `main` |
 | `Daihon/` | 台本の形式と、読み書き・形式チェックの共通クレート | `dev` |
 | `Sakka/` | 対話で台本を書くスキルと CLI | `main` |
 | `Kantoku/` | 開発を動かす・見張る・デーモン・通知・Yakusha モード | `dev` |
@@ -31,6 +31,7 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 
 - 作業は `~/Gekidan` の中だけで行う。ほかのフォルダ、ほかのユーザーのアカウント、Seguito 関係のファイルやプロセスには触らない。
 - `~/Gekidan/.tmp/seguito-script` は、オーナーが使っている Seguito の台本。読み書きも、掃除（`.tmp` の片づけを含む）もしない。そこで動いている `sakka` などのプロセスにも触らず、待たない。自分が起動したプロセスの終わりは、プロセスの一覧ではなく、起動したときのプロセス番号か出力で確かめる。
+- 作業記録（報告、改善点、作業ログ）は `docs/reports/` に置き、commit しない（`.gitignore` に入っている）。設計メモ（`docs/gekidan-design.md`）、台本（`docs/daihon/`）、`docs/design/` の見本は、これまでどおり追跡する。push 済みの履歴は書き換えない。
 - `sudo` は使わない。Homebrew は入っていない。足りない道具は `~/Gekidan/.tools/` に入れる（Node は `~/Gekidan/.tools/node/bin`）。Rust は `~/.cargo/bin`。
 - 外部への送信（通知、API キーが要るサービスへの登録など）はしない。通知は試験用の出力先（ファイル）だけにする。GitHub への push は除く。
 - テストでは本物のモデルを呼ばない。モックか決め打ちの実装を使う。
