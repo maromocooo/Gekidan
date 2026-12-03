@@ -16,6 +16,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（11 回目）: script-lint は recheck-before-merge のすぐあと、rerun-before-done の残りより前に作る（オーナー。お勧めどおり）。script-lint は 12/3 の修正ループで通った（Kantoku の dev に入っている）が、書き直しの上限と詰まりの知らせを足したので、もう一度回す。作る順は script-lint（足した分）→ rerun-before-done（残り）→ stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない。
 2026-12-03（12 回目）: 作る順を入れ替えた（オーナー。ビューアーはオーナーが実際に使うので先に確かめたい）。script-lint（足した分。続けて 2 回走らせて同じ結果になること）→ rerun-before-done（残り）→ real-check-once と browser-view の作り直し → view-choices-undo（取り消すと判断の選択肢のボタン。作り直しが長引かなければ続けて作る）→ stale-on-testbed → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。linux-ci-pass までがオーナーの並びで、そのあとは前の回のまま。view-choices-undo は browser-view から分けた行で、browser-view と real-check-once の上に足すので after で縛った（ほかは互いに after で縛らない）。
 2026-12-03（13 回目）: fix-in-parallel（修正ループを別々の作業場所で同時に回す）を足した。作る順は script-lint（足した分。初めて通ったときの 2 回目、時間の上限、裏に残ったプロセス。1 回の修正ループにまとめる）→ rerun-before-done の残り → real-check-once と browser-view の作り直し → watch-while-editing → fix-in-parallel → stale-on-testbed → linux-ci-pass（オーナー）。fix-in-parallel ができたら、stale-on-testbed と linux-ci-pass を最初の「2 本同時」として回す（オーナー）。view-choices-undo は今回のオーナーの並びに無いので、前の回のとおり browser-view の作り直しのすぐあと（長引けば次の回）のまま。portable-scripts → own-ci-watch → own-ci-linux は linux-ci-pass のあとのまま。after で縛ったのは fix-in-parallel → watch-while-editing だけ（オーナー）。
+2026-12-03（15 回目）: fix-stop-on-script（開発役が「台本の側の食い違い」と報告したら、残りの試行を回さずに修正ループを止め、詰まりとして Sakka に渡す）を足した（オーナー）。あわせて、13 回目の問いへの答えを script-lint（r20・r21）と browser-view（r31）に足した。いつ作るか（次の修正ループの切れ目、real-check-once と browser-view の作り直しの前か、後か）は、とりまとめ役がオーナーに聞く。browser-view の r31 は、browser-view の作り直しと一緒に作ればよい。
 
 ## シナリオ
 
@@ -66,6 +67,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-rerun
 - `fix-in-parallel` [P1] @solo-dev: 関係のないシナリオの修正ループを別々の作業場所で同時に回し、merge は 1 本ずつ入る
   - after: watch-while-editing
+- `fix-stop-on-script` [P1] @solo-dev: 開発役が台本の側の食い違いと報告したら修正ループはすぐ止まり、Sakka が違うと仕分けたら戻る
+  - after: recheck-before-merge
 - `daemon-auto-fix` [P2] @solo-dev: デーモンが修正ループの順番待ちを見て、使用量の上限の中で修正ループを自動で回す
   - after: recheck-before-merge, daemon-control
 
@@ -173,6 +176,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
     - 作業場所が分かれても、人の記録（`daihon check`・ページのボタン・承認）や状態が消えたり、ぶつかったりしない
   - 詳細を書くときに効いてくる、いまの作り（とりまとめ役）: 修正ループは、とりまとめ役が 1 本ずつ起動している。開発役は作業中のフォルダ（サブモジュールの作業ブランチ）を直接直し、commit しない。見張りは作業中のフォルダの台本の `state/` に結果を書き、見張りのあいだ見張りのロックを持つ（同じフォルダで 2 本は走れない）。Gekidan の再実行用スクリプトは、`~/Gekidan/.tools/bin` の実行ファイルと `$HOME/Gekidan` という置き場所を使う（quick-start の段で外す予定）。道具の実行ファイルは、作業中のコードをビルドしたもの 1 組だけ。
   - 「直す場所が重ならない」をどう決めるか（シナリオごとに直すリポジトリを書いておく、開発役の差分を見てあとで確かめる、など）と、人の記録と状態をどの作業場所に書くか（元の作業場所に 1 つにまとめる、など）は決めていない。詳細を書く前にオーナーに聞く。
+    - 2026-12-03（15 回目。オーナー）: とりまとめ役のお勧めは「シナリオごとに直すリポジトリを台本に書いておき、あとで開発役の差分でも確かめる」と「人の記録と状態は、元の作業場所に 1 つにまとめる」で、オーナーはお勧めどおりと答えた。ただし fix-in-parallel を作る直前に、オーナーがもう一度確かめる。それまでは要件にしない（直すリポジトリを台本のどこに書くかも、そのとき決める）。
   - P1 は、修正ループの待ちが毎日の進みを止めるため（Sakka の案）。リスクフラグの条件にはどれも当たらない（1 台の機械の中で回す。変更を 1 本ずつ取り込んで確かめ直す形には merge queue などの前例がある。git の worktree に頼るのは、watch-while-editing と同じく `third-party-app` に数えない。同時に回す数は設定で、速さの目標ではないので `numeric-target` も立てない）。
   - daemon-auto-fix（デーモンが順番待ちから自動で回す）とは別の行のままにした。fix-in-parallel は、とりまとめ役が起動しても、デーモンが起動しても使える土台。
+- fix-stop-on-script: 2026-12-03（15 回目。オーナー）。「開発役が『製品ではなく台本の側の食い違い』と報告したときは、残りの試行を回さずに、その時点で修正ループを止めて、詰まりとして Sakka に渡す。開発役の報告に『原因は製品か、台本か、分からないか』の欄を持たせて、『台本』なら即座に止める。Sakka が仕分けて、台本の側ではないと判断したときは、修正ループに戻す」。12/3 の recheck-before-merge の s6-c1 と script-lint の s7-c1 で、開発役は 2 回目の試行で食い違いと報告したのに、3 回目まで回った。
+  - rerun-before-done に足さず別の行にしたのは、rerun-before-done の 1 行が「終わったと言う前に再実行を自分で走らせる」ことで、止まり方と Sakka から戻る道はそこに入らないため。rerun-before-done の r6（食い違ったら自分で直さずに詰まりとして報告する）は変えず、この行はその報告に原因の欄を足して、止まり方を決める（Sakka の判断）。
+  - after: recheck-before-merge は、Sakka が仕分けたあとに戻す先を、recheck-before-merge の修正ループの順番待ちにしたため（作る順の縛りではない。recheck-before-merge は通っている）。
+  - P1 は、試行を無駄に使うと修正ループ 1 本ぶんの時間（12/3 は 1 本 40〜60 分）がそのまま待ちになるため（Sakka の案）。リスクフラグの条件にはどれも当たらない（1 台の機械の中で、開発役の報告の 1 行を見て止めるだけ。開発役のモデルに頼ることは `third-party-app` に数えない。失敗を見つけたら残りを走らせずに止める形は、CI の fail-fast などに前例がある）。
+  - 詳細は `scenarios/fix-stop-on-script.md`。
 - view-choices-undo: 2026-12-03（12 回目。オーナー）。browser-view の作り直しが長引いたときに次の回に分けてよい「取り消す」と「判断の選択肢のボタン」を、browser-view から別の行に分けた（Sakka の判断。browser-view の自動のチェックが全部通らないと、オーナーが確かめる見た目の確認が出ないため）。作るのは browser-view の作り直しのすぐあと。くわしくは browser-view と view-choices-undo の詳細のメモ。

@@ -36,6 +36,7 @@ id: browser-view
 - r28: チェックに、人が読むための短い見出し（`title`）を補助行で書ける。人の確認には、すること（`steps`、3 手まで）とこうなれば OK（`ok`）も補助行で書ける。自動の確認に書けるのは見出しだけで、すること・こうなれば OK を書くと形式チェックのエラーになる。見出しは見た目だけなので定義のハッシュに入らず、足したり直したりしても検証待ちに戻らない。人の確認のすること と こうなれば OK はオーナーが読んで従う中身なので定義のハッシュに入り、書き換えると検証待ちに戻る（書いていないチェックのハッシュは今までと変わらない）。見出しの無い人の確認は形式チェックの警告になり、見本の台本の人の確認には見出しが書いてある。これらは形式の仕様に書かれ、Sakka は人の確認には 3 つとも書き、自動の確認には見出しだけを書く（書かなくてもよい）。見出しの無い確認は、covers の最初の要件の文を見出しに使う
 - r29: ページのボタンと `daihon check` の記録は、Kantoku の見張りが同じリポジトリで動いていても断らない。状態のファイルを書く瞬間だけ短いロックを取り、ほかが書いている最中なら少し待ってから書く。待っても書けないとき（目安 5 秒）は状態を変えずに断り、理由を出す
 - r30: 「前回見たときからの変更」（前回ページを見た時点と比べるとき）に、前回見たときから付いた人の記録（人の確認の通った・落ちた、ペルソナの承認）が、どのチェック（またはペルソナ）に・いつ付いたか（時と分）とともに 1 件ずつ出る。落ちた確認として前から出るものは、同じ 1 件に時刻と人の記録であることを添える（2 件にしない）。記録した時点で、同じリポジトリで Kantoku の見張りか修正ループが動いていた記録には、エージェントが動いていたあいだに付いたことを示す印が付く
+- r31: Kantoku は、修正ループを始めてから終えるまで（開発役が動いていて見張りのロックを持っていないあいだも含めて）、同じリポジトリに「修正ループが動いている」印を残し、終えたら消す。r30 の印は、見張りのロックに加えてこの印でも付き、修正ループを終えたあとに付いた記録には付かない
 
 ## ステップ
 
@@ -92,6 +93,8 @@ id: browser-view
   - covers: r14
 - [auto] s2-c6: `rm -rf ~/Gekidan/.tmp/try-view-human && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view-human && cd ~/Gekidan/.tmp/try-view-human && git init -q && git add -A && git commit -qm base && daihon view --out v0.html --visit-gap 2s && sleep 3` のあと、`perl -MFcntl=:flock -e 'mkdir ".kantoku"; mkdir ".kantoku/watch"; open my $f, ">>", ".kantoku/watch/watch.lock" or die; flock($f, LOCK_EX) or die; sleep 6' &` で Kantoku の見張りがつかむのと同じロックをつかんだまま（s3-c17 と同じつかみ方） `daihon check done-notify s2-c2 --pass` を実行し、起動したときのプロセス番号で perl が終わるのを待ってから `daihon approve persona two-machine-dev` を実行して、`daihon view --out v1.html --visit-gap 2s && textutil -convert txt -stdout v1.html > v1.txt` を実行する（見張りの最中に 1 件、見張りが終わってから 1 件、人の記録を付けてから） → `v1.txt` の「前回見たときからの変更」に、人の記録として `done-notify` の `s2-c2` の「通った」と `two-machine-dev` の承認が、それぞれ付いた時刻（時と分）とともに 1 件ずつ出て、`s2-c2` の記録にだけ、エージェントが動いていたあいだに付いたことを示す印が付いている
   - covers: r30
+- [auto] s2-c7: `rm -rf ~/Gekidan/.tmp/try-view-fix && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view-fix && cd ~/Gekidan/.tmp/try-view-fix && git init -q && git add -A && git commit -qm base && daihon view --out v0.html --visit-gap 2s && sleep 3` のあと、`(i=0; while [ ! -f worker-started ] && [ "${i}" -lt 60 ]; do sleep 1; i=$((i+1)); done; daihon check done-notify s2-c2 --pass > human-check.log 2>&1; touch human-recorded) &` で、開発役が動き出したら人として記録する係を修正ループの外から動かしておき、続けて `printf '%s\n' 'touch worker-started' 'i=0; while [ ! -f human-recorded ] && [ "${i}" -lt 30 ]; do sleep 1; i=$((i+1)); done' > ~/Gekidan/.tmp/try-view-fix-worker.sh && SAMPLE_CLI_FULL=1 PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:sh $HOME/Gekidan/.tmp/try-view-fix-worker.sh"` を実行し、修正ループが終わってから `daihon approve persona two-machine-dev` と `daihon view --out v1.html --visit-gap 2s && textutil -convert txt -stdout v1.html > v1.txt` を実行する（開発役は、人が記録し終えるまで待つだけの偽物。開発役が動いているあいだに 1 件、修正ループが終わってから 1 件、人の記録を付ける） → `v1.txt` の「前回見たときからの変更」に、人の記録として `done-notify` の `s2-c2` の「通った」と `two-machine-dev` の承認が、それぞれ付いた時刻（時と分）とともに 1 件ずつ出て、`s2-c2` の記録にだけ、エージェントが動いていたあいだに付いたことを示す印が付いている
+  - covers: r30, r31
 
 ### Step 3: ページを出し、ボタンで記録する
 - [auto] s3-c1: 続けて `daihon view --serve --port 18787` を起動したまま、`curl -s --max-time 5 http://127.0.0.1:18787/ > served.html && lsof -nP -iTCP:18787 -sTCP:LISTEN` を実行する → サーバの起動時の出力に `http://127.0.0.1:18787/` と、別の Mac から見るときの `ssh -N -L` の打ち方が出て、`served.html` に `session-rename` があり、待ち受けは `127.0.0.1:18787` の 1 行だけ（`*:18787` も LAN の IP も無い）
@@ -195,4 +198,7 @@ id: browser-view
   - 仮決め（Sakka）: エージェントが動いていたあいだのものだけでなく、前回見たときから付いた人の記録を全部出し、動いていたあいだのものに印を付ける。オーナーが押した覚えのない記録は、印が無くても見つけられるほうがよいため。印だけで足りるなら、印の無い記録を出さないように r30 を直す。
   - いまの Daihon には、記録した時点でエージェントが動いていたかを知る手だてが無い（とりまとめ役が確かめた事実）。人の記録の控え（git の管理フォルダの中の `daihon/human-records.log`）には時刻も入っていない。見分け方（記録するときに Kantoku の見張りのロックや修正ループの印を見て控えに残す、など）は作る側に任せた。s2-c6 は見張りのロック（s3-c17 と同じつかみ方）で確かめる。修正ループの開発役が動いているあいだ（見張りのロックを持っていないことがある）にも印が付くことは、チェックにしていない。
   - 落ちた確認は前から 1 件として出ているので、時刻と人の記録であることを同じ 1 件に添える形にした（s2-c1・s2-c3 の「4 件」が変わらないように）。
+- 2026-12-03（15 回目。オーナー、どれもお勧めどおり）: 13 回目の Sakka の問いのうち、このシナリオの 2 つへの答え。
+  - 4: 変更の欄には、前回見たときからの人の記録を全部出し、エージェントが動いていたあいだのものに印を付ける（上の仮決めのまま。r30 と s2-c6 は変えていない）。
+  - 5: Kantoku が「修正ループが動いている」印を残す。r31 と s2-c7 を足した。上の「修正ループの開発役が動いているあいだにも印が付くことは、チェックにしていない」は、これでチェックになった。s2-c7 は、rerun-before-done の s6-c1 と同じ形（開発役が動き出したら、修正ループの外から人として記録する）で、修正ループが終わったあとの記録には印が付かないことも見る。印の置き場所と名前、修正ループが途中で落ちたときに印が残らないようにする作りは、作る側に任せた（Kantoku の README に書く）。既存のチェックの定義は変えていない。
 - 修正ループの順番待ちの件数を進み具合の欄に出す件は、順番待ちを作る recheck-before-merge の側で確かめる（このシナリオを先に作っても通るように）。
