@@ -13,6 +13,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（8 回目）: browser-view の見た目の確認がもう一度落ち、オーナーが見本 v3 を置いた。browser-view と real-check-once を書き直した（同じカードを触るので持ち分を分けた）。作る順は rerun-before-done（穴の直し）→ stale-on-testbed → real-check-once と browser-view（一緒に、または real-check-once の直後に browser-view）→ linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux（オーナー）。watch-while-editing は Kantoku の直し 3 つ（recheck-before-merge・rerun-before-done・real-check-once）のあと（オーナー）。linux-ci-pass との前後は今回のオーナーの並びに無いので決めていない。互いに after で縛らない。
 2026-12-03（9 回目）: watch-while-editing は real-check-once と browser-view のすぐあと、linux-ci-pass の前に作る（オーナー。お勧めどおり）。作る順は rerun-before-done（足した分）→ recheck-before-merge（止まっている分）→ stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない。
 2026-12-03（10 回目）: script-lint（強いモデルが書いた再実行用スクリプトをモデルなしの検査に通す、「前回と同じ失敗か」を理由でも見分ける）を足した。作るのは recheck-before-merge のすぐあと、stale-on-testbed の前（オーナー）。recheck-before-merge は 12/3 に通った。作る順は rerun-before-done（足した分）→ recheck-before-merge（済み）→ script-lint → stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない（script-lint の after: watch-rerun は、再実行用スクリプトを使う作りが前提のため。watch-rerun は通っている）。
+2026-12-03（11 回目）: script-lint は recheck-before-merge のすぐあと、rerun-before-done の残りより前に作る（オーナー。お勧めどおり）。script-lint は 12/3 の修正ループで通った（Kantoku の dev に入っている）が、書き直しの上限と詰まりの知らせを足したので、もう一度回す。作る順は script-lint（足した分）→ rerun-before-done（残り）→ stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない。
+2026-12-03（12 回目）: 作る順を入れ替えた（オーナー。ビューアーはオーナーが実際に使うので先に確かめたい）。script-lint（足した分。続けて 2 回走らせて同じ結果になること）→ rerun-before-done（残り）→ real-check-once と browser-view の作り直し → view-choices-undo（取り消すと判断の選択肢のボタン。作り直しが長引かなければ続けて作る）→ stale-on-testbed → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。linux-ci-pass までがオーナーの並びで、そのあとは前の回のまま。view-choices-undo は browser-view から分けた行で、browser-view と real-check-once の上に足すので after で縛った（ほかは互いに after で縛らない）。
 
 ## シナリオ
 
@@ -114,6 +116,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `browser-view` [P2] @solo-dev: 別の Mac のブラウザで、自分がやることと台本の進み具合を読み、承認・人の確認・判断をその場で記録する
   - risk: multi-machine
   - after: spike:browser-view-access, script-diff, persona-approve
+- `view-choices-undo` [P2] @solo-dev: ページの判断を選択肢のボタンでその場で決め、押しまちがえた記録は右上の知らせから取り消す
+  - risk: multi-machine
+  - after: spike:browser-view-access, browser-view, real-check-once
 
 ### はじめて使う
 - `quick-start` [P1] @solo-dev: 好きな場所に clone し、数行のコマンドで見本の台本を 1 回見張って、未完成の所で止まるのを見る
@@ -156,3 +161,4 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 詳細はまだ書かない（作る順が Kantoku の直し 3 つのあとのため）。先行調査（`kantoku spike run`）と通し稽古にも似た見張りがあり、12/3 には `kantoku spike run` が「試作の箱の外のファイルが変わりました」と誤って注意した。この行に含めるかは決めていない。
   - 2026-12-03（9 回目。オーナー、お勧めどおり）: 先行調査（`kantoku spike run`）と通し稽古の同じ見張りも、この行に含める。行の説明に書き足した。作る順は real-check-once と browser-view のすぐあと、linux-ci-pass の前（冒頭の 9 回目）。
   - 同じ回のオーナーの答え: 見張りと人の記録が重なったときは、記録の側（ページのボタンと `daihon check`）が書く瞬間だけ短いロックを取って断らない形にする（browser-view の r29）。見張りの側の「変わったチェックをやり直す」は、この行ができるまでは今のままでよい。12/3 に、記録と見張りが重なって見張りのチェックがエラーになった（記録は残った）ことが 3 回あるが、それはこの行で扱う。
+- view-choices-undo: 2026-12-03（12 回目。オーナー）。browser-view の作り直しが長引いたときに次の回に分けてよい「取り消す」と「判断の選択肢のボタン」を、browser-view から別の行に分けた（Sakka の判断。browser-view の自動のチェックが全部通らないと、オーナーが確かめる見た目の確認が出ないため）。作るのは browser-view の作り直しのすぐあと。くわしくは browser-view と view-choices-undo の詳細のメモ。
