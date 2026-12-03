@@ -17,6 +17,7 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 - Gekidan と Sakka は `main` をそのまま使う。作業ブランチは `main` から切って `main` に merge する。
 - 作業ブランチは git worktree で分ける。worktree は親の Gekidan ではなく、各サブモジュールのリポジトリ側で切り、置き場所は `~/Gekidan/.worktrees/<リポジトリ>/<ブランチ名>` にする。
 - テストとビルドが通り、とりまとめ役がレビューしてから merge する。
+- 修正ループ（`kantoku fix`）の最後の判定が「merge しない」のとき、とりまとめ役は自分の判断だけで merge しない。判定が誤りだと思っても、merge せずに止めて、判定の行・落ちたとされたチェック・自分の見立てを添えてオーナーに知らせる（詰まりの知らせと同じ扱い）。門を通る側が門を開けない。
 - force push、履歴の書き換え、他人のブランチやタグの削除はしない。
 - 4 つとも公開リポジトリ。push の前に、鍵・トークン・個人の情報（本名、メールアドレス、自宅の IP アドレスやホスト名など）が入っていないか確かめる。
 - コミットの名義は `maromocooo <3402352+maromocooo@users.noreply.github.com>`。コミットや PR に Claude のセッションのリンクを入れない。
