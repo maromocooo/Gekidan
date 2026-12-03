@@ -1,0 +1,275 @@
+{
+  "daihon": 2,
+  "scenario": "script-lint",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T17:43:26+09:00",
+        "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T16:56:09+09:00",
+          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 落ちた: s2-c2 が passed になっていない: [{\"check\":\"s2-c2\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c2.sh\",\"summary\":\"再実行用ス（強いモデルの所見: 偽の強いモデルで見張ると、s2-c2 の 1 回目の悪い書き方（`$x` の後ろにかぎかっこ）が検査されずにそのまま置かれ、unbound variable で failed になった。s2-c2 のプロンプトは 1 つだけで、書き直しの知らせも出ず、s2-c2.sh には `${x}` が無く `$x」` が残っている）",
+            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
+            "exit_code": 1,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n落ちた: s2-c2 が passed になっていない: [{\"check\":\"s2-c2\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c2.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: ./.tmp/try-lint/daihon/state/scripts/session-start/s2-c2.sh: line 4: x�: unbound variable（強いモデルの所見: 偽物: s2-c2 の 1 回目）\",\"via\":\"script\"},{\"check\":\"s2-c2\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c2.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: ./.tmp/try-lint/daihon/state/scripts/session-start/s2-c2.sh: line 4: x�: unbound variable（強いモデルの所見: 偽物: s2-c2 の 1 回目）\",\"via\":\"script\"}]"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:02:49+09:00",
+          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:30:54+09:00",
+          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T17:43:26+09:00",
+        "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
+          "exit_code": 0,
+          "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T16:57:21+09:00",
+          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 落ちた: チェック s2-c2: を含むプロンプトが 2 つ無い（1 個）（強いモデルの所見: s1-c1 の手順を踏み直すと、`チェック s2-c2:` を含むプロンプトは 1 つだけ（書き直しの依頼が無い）で、そのプロンプトにも `${code}` を波かっこで囲む決まりが無かった）",
+            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
+            "exit_code": 1,
+            "log": "落ちた: チェック s2-c2: を含むプロンプトが 2 つ無い（1 個）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:02:49+09:00",
+          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:30:54+09:00",
+          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T17:43:26+09:00",
+        "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T17:03:59+09:00",
+          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
+          "evidence": {
+            "summary": "FAKE_MODE=syntax で見張ると s2-c2 は 1 回目が bash -n の検査（line 5: syntax error: unexpected end of file）に引っかかって書き直され passed になり、チェック s2-c2: を含むプロンプトは 2 つで 2 つ目に文法の誤りの知らせがあり、置かれた s2-c2.sh は bash -n を通った",
+            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:30:55+09:00",
+          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T17:53:27+09:00",
+        "def_hash": "sha256:c6c859ec1993758dd28fad7d440e12b6c3332e25d2d65623304a67c064ee3d0d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
+          "exit_code": 0,
+          "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを打ち切って終わり、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T17:15:12+09:00",
+          "def_hash": "sha256:c6c859ec1993758dd28fad7d440e12b6c3332e25d2d65623304a67c064ee3d0d",
+          "evidence": {
+            "summary": "FAKE_MODE=always-bad で見張ると、s2-c2 は 2 回書き直させたあと打ち切られて見張りは終わり、出力の s2-c2 に「検査に通らなかった」と引っかかった行 echo \"「$x」\" が出た。ls に s2-c2.sh は無く、jq は「なし」（passed ではない）",
+            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを打ち切って終わり、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:40:55+09:00",
+          "def_hash": "sha256:c6c859ec1993758dd28fad7d440e12b6c3332e25d2d65623304a67c064ee3d0d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを打ち切って終わり、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T17:53:27+09:00",
+        "def_hash": "sha256:2c188136254893e6353638fb125c90dbfc599460dad27cb3fcda4ca33b0994b6",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku watch（1 回目）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（2 回目）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 回目の 1 つだけ"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:40:56+09:00",
+          "def_hash": "sha256:2c188136254893e6353638fb125c90dbfc599460dad27cb3fcda4ca33b0994b6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（1 回目）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（2 回目）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 回目の 1 つだけ"
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T17:53:27+09:00",
+        "def_hash": "sha256:030c81b30b399285cf9469661452ff737eca321ae2e6205c7fafd20deeef7666",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
+          "exit_code": 0,
+          "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、理由が前回と違うので切り分けのプロンプトが 1 つ出て、その出力の欄に unbound variable がある"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:40:56+09:00",
+          "def_hash": "sha256:030c81b30b399285cf9469661452ff737eca321ae2e6205c7fafd20deeef7666",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、理由が前回と違うので切り分けのプロンプトが 1 つ出て、その出力の欄に unbound variable がある"
+          }
+        }
+      ]
+    },
+    "s3-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T17:53:28+09:00",
+        "def_hash": "sha256:4c8ed683247498b42c4526887ea36ccc831af1fcc335c6ff0946afa6616c6364",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
+          "exit_code": 0,
+          "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T17:18:58+09:00",
+          "def_hash": "sha256:4c8ed683247498b42c4526887ea36ccc831af1fcc335c6ff0946afa6616c6364",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 落ちた: s2-c2 が passed になっていない: [{\"check\":\"s2-c2\",\"diagnosis\":\"偽物: s2-c2 の 2 回目\",\"exit_code\":1,\"recorded_by\":\"script\",\"repair\":{\"outcome\":\"limited\",\"recent_repairs\":1,\"why\":\"偽物: s2-c2 の 2 回目\"},\"result\":\"（強いモデルの所見: 「もう一度落とす」は理由が前回と違うので切り分けに回り、偽物の作り直し（悪い書き方）は検査で書き直されて s2-c2 が passed になった。置かれた s2-c2.sh は bash -n を通り、`echo \"「${x}」\"` があって `$x」` は無い。`チェック s2-c2:` を含むプロンプトは 2 つで、1 つ目は `${code}` の決まりがある切り分けの依頼、2 つ目は引っかかった行と言語で分けた直し方がある）",
+            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
+            "exit_code": 1,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n落ちた: s2-c2 が passed になっていない: [{\"check\":\"s2-c2\",\"diagnosis\":\"偽物: s2-c2 の 2 回目\",\"exit_code\":1,\"recorded_by\":\"script\",\"repair\":{\"outcome\":\"limited\",\"recent_repairs\":1,\"why\":\"偽物: s2-c2 の 2 回目\"},\"result\":\"failed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c2.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: もう一度落とす。同じ定義のままスクリプトの作り直しが続いている（最近 3 回の見張りで 2 回目になる）ため作り直さない: 偽物: s2-c2 の 2 回目\",\"via\":\"script\"},{\"check\":\"s2-c2\",\"diagnosis\":\"偽物: s2-c2 の 2 回目\",\"exit_code\":1,\"recorded_by\":\"script\",\"repair\":{\"outcome\":\"limited\",\"recent_repairs\":1,\"why\":\"偽物: s2-c2 の 2 回目\"},\"result\":\"failed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c2.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: もう一度落とす。同じ定義のままスクリプトの作り直しが続いている（最近 3 回の見張りで 2 回目になる）ため作り直さない: 偽物: s2-c2 の 2 回目\",\"via\":\"script\"}]"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T17:40:57+09:00",
+          "def_hash": "sha256:4c8ed683247498b42c4526887ea36ccc831af1fcc335c6ff0946afa6616c6364",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
+          }
+        }
+      ]
+    }
+  }
+}
