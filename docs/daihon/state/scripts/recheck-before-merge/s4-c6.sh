@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: recheck-before-merge/s4-c6
-# def-hash: sha256:4f70a8a4b256030abd3d7ad5e151616c4e4c6ac9a6dba5ff86a2816402277e09
+# def-hash: sha256:c070d007a84bc69b2a68cf141dc6da8ac2e3776ffcb628a24b582462e4329990
 # 順番待ちが空になったあと（s4-c4 のあと）、kantoku manual の出力にも daihon view のページの
 # 進み具合の欄にも、修正ループの順番待ちの行が無い（「0 件」とも出ない）ことを確かめる。
 set -u
@@ -38,12 +38,12 @@ mkdir -p bin && cp "$TMP/tools/sample-cli-no-list" bin/sample-cli
 
 RUN_PATH="$PWD/bin:$SAMPLE_DIR:$PATH"
 
-# s4-c1〜s4-c4 と同じ前準備: session-start/s1-c2 を落ちた記録にして、修正ループを 2 回回し、
+# s4-c1〜s4-c4 と同じ前準備: session-start/s1-c2 を落ちた記録にして、SAMPLE_CLI_FULL=1 で修正ループを 2 回回し、
 # シナリオを指定しない --dry-run でタスクを作り、本物の sample-cli に戻して見張り直す
 PATH="$RUN_PATH" kantoku watch --root . --once --scenario session-start --no-model --force \
   > "$TMP/watch0.out" 2>&1
 for i in 1 2; do
-  PATH="$RUN_PATH" kantoku fix --root . --scenario session-handoff --yes --no-model \
+  SAMPLE_CLI_FULL=1 PATH="$RUN_PATH" kantoku fix --root . --scenario session-handoff --yes --no-model \
     --max-retries 1 --worker 'cmd:touch fixed.txt' > "$TMP/fix$i.out" 2>&1
 done
 KANTOKU_WORKER=none kantoku fix --root . --dry-run > "$TMP/dry.out" 2>&1

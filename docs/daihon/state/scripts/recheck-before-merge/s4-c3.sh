@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: recheck-before-merge/s4-c3
-# def-hash: sha256:09abd685cc95d379d514001a28416804651156759b9b09eea70068dcb8d25644
-# シナリオを指定しない kantoku fix --dry-run が順番待ちから session-start を選び、
-# タスクに s1-c2 と落ちた理由が書かれ、タスクを作っても順番待ちに session-start が残ることを確かめる。
+# def-hash: sha256:bf323d71a6956003c09c207204c159fc04f624c9eeedab3a3aa1f338276fcc2e
+# s4-c1・s4-c2 と同じ前準備（list だけ何も出さない偽物の sample-cli で session-start/s1-c2 を落とし、
+# SAMPLE_CLI_FULL=1 で session-handoff の修正ループを 2 回回す）のあと、シナリオを指定しない
+# kantoku fix --dry-run が順番待ちから session-start を選び、タスクに s1-c2 と落ちた理由が書かれ、
+# タスクを作っても順番待ちに session-start が残ることを確かめる。
 set -u
 
 ROOT="$(pwd)"
@@ -10,30 +12,25 @@ export PATH="$ROOT/.tools/bin:$HOME/.cargo/bin:$PATH"
 
 SAMPLE_DIR="$ROOT/Daihon/examples/sample-project"
 EXAMPLE="$ROOT/Daihon/examples/v2"
-command -v kantoku >/dev/null 2>&1 || { echo "kantoku が見つからない"; exit 77; }
-command -v git >/dev/null 2>&1 || { echo "git が見つからない"; exit 77; }
-[ -x "$SAMPLE_DIR/sample-cli" ] || { echo "sample-cli が見つからない"; exit 77; }
-[ -d "$EXAMPLE" ] || { echo "examples/v2 が見つからない"; exit 77; }
+for c in kantoku git grep; do
+  command -v "$c" >/dev/null 2>&1 || { echo "必要な道具がない: $c"; exit 77; }
+done
+[ -x "$SAMPLE_DIR/sample-cli" ] || { echo "見本の試験台（sample-cli）がない"; exit 77; }
+[ -d "$EXAMPLE" ] || { echo "見本の台本（examples/v2）がない"; exit 77; }
 
-mkdir -p "$ROOT/.tmp"
-TMP="$(mktemp -d "$ROOT/.tmp/verify-s4-c3.XXXXXX")" || exit 77
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/verify-s4-c3.XXXXXX")" || exit 77
 trap 'rm -rf "$TMP"' EXIT
-
-# list だけ何も出さない偽物の sample-cli
-mkdir -p "$TMP/tools"
-cat > "$TMP/tools/sample-cli-no-list" <<EOF
-#!/bin/sh
-[ "\$1" = list ] && exit 0
-exec "$SAMPLE_DIR/sample-cli" "\$@"
-EOF
-chmod +x "$TMP/tools/sample-cli-no-list"
 
 PROJ="$TMP/proj"
 cp -R "$EXAMPLE" "$PROJ" || exit 77
 cd "$PROJ" || exit 77
 git init -q && git add -A \
   && git -c user.name=verify -c user.email=verify@example.invalid commit -qm base || exit 77
-mkdir -p bin && cp "$TMP/tools/sample-cli-no-list" bin/sample-cli
+
+# list だけ何も出さない偽物の sample-cli を、修正ループの前から置いておく
+mkdir -p bin || exit 77
+printf '#!/bin/sh\n[ "$1" = list ] && exit 0\nexec "%s/sample-cli" "$@"\n' "$SAMPLE_DIR" > bin/sample-cli || exit 77
+chmod +x bin/sample-cli || exit 77
 
 RUN_PATH="$PWD/bin:$SAMPLE_DIR:$PATH"
 
@@ -41,7 +38,7 @@ RUN_PATH="$PWD/bin:$SAMPLE_DIR:$PATH"
 PATH="$RUN_PATH" kantoku watch --root . --once --scenario session-start --no-model --force \
   > "$TMP/watch.out" 2>&1
 for i in 1 2; do
-  PATH="$RUN_PATH" kantoku fix --root . --scenario session-handoff --yes --no-model \
+  SAMPLE_CLI_FULL=1 PATH="$RUN_PATH" kantoku fix --root . --scenario session-handoff --yes --no-model \
     --max-retries 1 --worker 'cmd:touch fixed.txt' > "$TMP/fix$i.out" 2>&1
 done
 
@@ -78,11 +75,18 @@ else
     || ng "タスクに落ちた理由が書かれていない"
 fi
 
-# 3. 順番待ちには session-start が残っている
+# 3. 順番待ちには session-start が残っている（タスクを作っただけでは消えない）
 if [ "$qrc" -ne 0 ]; then
   ng "kantoku fix --queue が終了コード ${qrc} で終わった（順番待ちが見られない）"
 elif ! grep -q 'session-start' "$TMP/queue.out"; then
   ng "順番待ちに session-start が残っていない"
 fi
 
-[ "$fail" -eq 0 ] && echo "OK" || exit 1
+if [ "$fail" -ne 0 ]; then
+  echo "--- 見張り（前準備）"; cat "$TMP/watch.out"
+  echo "--- 1 回目の kantoku fix"; cat "$TMP/fix1.out"
+  echo "--- 2 回目の kantoku fix"; cat "$TMP/fix2.out"
+  exit 1
+fi
+echo "通った: 順番待ちから session-start が選ばれ、タスクに s1-c2 と落ちた理由が書かれ、順番待ちに session-start が残った"
+exit 0

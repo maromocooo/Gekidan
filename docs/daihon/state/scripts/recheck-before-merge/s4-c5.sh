@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: recheck-before-merge/s4-c5
-# def-hash: sha256:ce33f6bee6a9645b10c277bdaf5501936163a8a5da9b6d8012506faacb615252
+# def-hash: sha256:764177e9e3ccb833186bf72983ba753ca9c51abb06b4e123c82571c49491a9f3
 # 順番待ちに session-start が 1 件あるとき、kantoku manual に順番待ちの件数が 1 行で出て
 # 人の確認の件数が増えておらず、daihon view のページの進み具合の欄にも順番待ち 1 件と出ることを確かめる。
 set -u
@@ -41,12 +41,12 @@ RUN_PATH="$PWD/bin:$SAMPLE_DIR:$PATH"
 # 人の確認の件数を比べるため、順番待ちに何も入っていないうちの kantoku manual を取っておく
 kantoku manual --root . > "$TMP/manual-before.out" 2>&1
 
-# s4-c1〜s4-c3 と同じ前準備: session-start/s1-c2 を落ちた記録にして、修正ループを 2 回回し、
+# s4-c1〜s4-c3 と同じ前準備: session-start/s1-c2 を落ちた記録にして、SAMPLE_CLI_FULL=1 で修正ループを 2 回回し、
 # シナリオを指定しない --dry-run でタスクを作る
 PATH="$RUN_PATH" kantoku watch --root . --once --scenario session-start --no-model --force \
   > "$TMP/watch.out" 2>&1
 for i in 1 2; do
-  PATH="$RUN_PATH" kantoku fix --root . --scenario session-handoff --yes --no-model \
+  SAMPLE_CLI_FULL=1 PATH="$RUN_PATH" kantoku fix --root . --scenario session-handoff --yes --no-model \
     --max-retries 1 --worker 'cmd:touch fixed.txt' > "$TMP/fix$i.out" 2>&1
 done
 KANTOKU_WORKER=none kantoku fix --root . --dry-run > "$TMP/dry.out" 2>&1

@@ -1,78 +1,74 @@
 #!/usr/bin/env bash
 # daihon-check: recheck-before-merge/s4-c1
-# def-hash: sha256:e0d28befe2c5bea46ac32ee155105ce017b7b01444933bea5e2e0b50544226cc
-# 前から落ちていたチェックは merge を止めず、修正ループの順番待ちに入ることを確かめる。
+# def-hash: sha256:62b3a8a040cadd41861afbb6bbcf0a759200cc2df5d51e7be6949c895efe8808
+# 見本の台本（Daihon/examples/v2）の写しに、list だけ何も出さない偽物の sample-cli を置き、
+# 見張りで session-start/s1-c2 を落ちた記録にしてから session-handoff の修正ループを回す。
+# 「merge してよい」・前から落ちていたチェック・順番待ちに入れたことを確かめる。
 set -u
 
-ROOT="$(pwd)"
+ROOT="$PWD"
 export PATH="$ROOT/.tools/bin:$HOME/.cargo/bin:$PATH"
 
-SAMPLE_DIR="$ROOT/Daihon/examples/sample-project"
-EXAMPLE="$ROOT/Daihon/examples/v2"
-command -v kantoku >/dev/null 2>&1 || { echo "kantoku が見つからない"; exit 77; }
-command -v git >/dev/null 2>&1 || { echo "git が見つからない"; exit 77; }
-[ -x "$SAMPLE_DIR/sample-cli" ] || { echo "sample-cli が見つからない"; exit 77; }
-[ -d "$EXAMPLE" ] || { echo "examples/v2 が見つからない"; exit 77; }
+for c in kantoku git awk grep; do
+  command -v "$c" >/dev/null 2>&1 || { echo "必要な道具がない: $c"; exit 77; }
+done
+[ -d "$ROOT/Daihon/examples/v2" ] || { echo "見本の台本がない"; exit 77; }
+SAMPLE="$ROOT/Daihon/examples/sample-project"
+[ -x "$SAMPLE/sample-cli" ] || { echo "見本の試験台がない"; exit 77; }
 
-mkdir -p "$ROOT/.tmp"
-TMP="$(mktemp -d "$ROOT/.tmp/verify-s4-c1.XXXXXX")" || exit 77
-trap 'rm -rf "$TMP"' EXIT
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/recheck-s4c1.XXXXXX")" || exit 77
+cleanup() { rm -rf "$WORK"; }
+trap cleanup EXIT
 
-# list だけ何も出さない偽物の sample-cli
-mkdir -p "$TMP/tools"
-cat > "$TMP/tools/sample-cli-no-list" <<EOF
-#!/bin/sh
-[ "\$1" = list ] && exit 0
-exec "$SAMPLE_DIR/sample-cli" "\$@"
-EOF
-chmod +x "$TMP/tools/sample-cli-no-list"
+OUT="$WORK/out.txt"
+fail() { echo "落ちた: $*"; echo "--- 出力 ---"; cat "$WORK/watch.txt" "$OUT" 2>/dev/null; exit 1; }
 
-PROJ="$TMP/proj"
-cp -R "$EXAMPLE" "$PROJ" || exit 77
-cd "$PROJ" || exit 77
+cp -R "$ROOT/Daihon/examples/v2" "$WORK/try" || exit 77
+cd "$WORK/try" || exit 77
 git init -q && git add -A \
-  && git -c user.name=verify -c user.email=verify@example.invalid commit -qm base || exit 77
-mkdir -p bin && cp "$TMP/tools/sample-cli-no-list" bin/sample-cli
+  && git -c user.name=check -c user.email=check@example.invalid commit -qm base || exit 77
 
-RUN_PATH="$PWD/bin:$SAMPLE_DIR:$PATH"
+# list だけ何も出さない偽物の sample-cli を、修正ループの前から置いておく
+mkdir -p bin || exit 77
+printf '#!/bin/sh\n[ "$1" = list ] && exit 0\nexec "%s/sample-cli" "$@"\n' "$SAMPLE" > bin/sample-cli || exit 77
+chmod +x bin/sample-cli || exit 77
 
-# 修正ループの前に session-start/s1-c2 を落ちた記録にする
-PATH="$RUN_PATH" kantoku watch --root . --once --scenario session-start --no-model --force \
-  > "$TMP/watch.out" 2>&1
+# 見張りで session-start/s1-c2 を落ちた記録にする
+PATH="$PWD/bin:$SAMPLE:$PATH" \
+  kantoku watch --root . --once --scenario session-start --no-model --force >"$WORK/watch.txt" 2>&1
+grep -q 'session-start/s1-c2: 落ちた' "$WORK/watch.txt" \
+  || fail "見張りで session-start/s1-c2 が落ちた記録にならない"
 
-PATH="$RUN_PATH" kantoku fix --root . --scenario session-handoff --yes --no-model \
-  --max-retries 1 --worker 'cmd:touch fixed.txt' > "$TMP/fix.out" 2>&1
+SAMPLE_CLI_FULL=1 PATH="$PWD/bin:$SAMPLE:$PATH" \
+  kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 \
+  --worker 'cmd:touch fixed.txt' >"$OUT" 2>&1
 rc=$?
-cat "$TMP/fix.out"
 
-fail=0
-ng() { echo "NG: $*"; fail=1; }
+[ "$rc" -eq 0 ] || fail "kantoku fix の終了コードが 0 でない（$rc）"
 
-# 1. 終了コード 0
-[ "$rc" -eq 0 ] || ng "kantoku fix の終了コードが 0 でない（$rc）"
+# 最後に「merge してよい」
+last=$(grep -v '^[[:space:]]*$' "$OUT" | tail -1)
+case "$last" in
+  *'merge してよい'*) ;;
+  *) fail "最後の行が「merge してよい」でない: $last" ;;
+esac
 
-# 2. 最後に「merge してよい」
-last="$(grep -v '^[[:space:]]*$' "$TMP/fix.out" | tail -n 1)"
-printf '%s\n' "$last" | grep -q 'merge してよい' || ng "最後の行に「merge してよい」がない: $last"
+# 指定の見出しの下（字下げされた「- 」の行）を取り出す
+section() {
+  awk -v h="$1" '
+    index($0, h) { on = 1; next }
+    on && /^[[:space:]]*- / { print; next }
+    on { exit }
+  ' "$OUT"
+}
 
-# 3. 「前から落ちていたチェック」に session-start/s1-c2 が理由の 1 行つきで出る
-if ! awk '
-  /前から落ちていたチェック/ { sec=1; next }
-  sec && !/^[[:space:]]*-/ { sec=0 }
-  sec && /session-start\/s1-c2[：:][[:space:]]*[^[:space:]]/ { found=1 }
-  END { exit found ? 0 : 1 }
-' "$TMP/fix.out"; then
-  ng "「前から落ちていたチェック」に session-start/s1-c2 が理由つきで出ていない"
-fi
+# 「前から落ちていたチェック」に session-start/s1-c2 が理由の 1 行つきで出る
+section '前から落ちていたチェック' | grep -Eq 'session-start/s1-c2[:：][[:space:]]*[^[:space:]]' \
+  || fail "「前から落ちていたチェック」に session-start/s1-c2 が理由つきで出ない"
 
-# 4. 修正ループの順番待ちに session-start（s1-c2）を入れたことが出る
-if ! awk '
-  prev_hit && /s1-c2/ { found=1 }
-  { prev_hit=0 }
-  /順番待ち/ && /session-start/ { if (/s1-c2/) found=1; else prev_hit=1 }
-  END { exit found ? 0 : 1 }
-' "$TMP/fix.out"; then
-  ng "修正ループの順番待ちに session-start（s1-c2）を入れたことが出ていない"
-fi
+# 修正ループの順番待ちに session-start（s1-c2）を入れたことが出る
+grep '順番待ち' "$OUT" | grep 'session-start' | grep 's1-c2' | grep -q '入れ' \
+  || fail "修正ループの順番待ちに session-start（s1-c2）を入れたことが出ない"
 
-[ "$fail" -eq 0 ] && echo "OK" || exit 1
+echo "通った: merge してよい（終了コード 0）。前から落ちていたチェックに session-start/s1-c2 が理由つきで出て、順番待ちに session-start（s1-c2）を入れたと出た"
+exit 0

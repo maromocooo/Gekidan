@@ -27,7 +27,7 @@ Gekidan のリポジトリに、GitHub Actions の macOS の環境で、Daihon�
   - covers: r3, r4
 
 ### Step 3: 落ちたチェックがあれば CI が落ちる
-- [auto] s3-c1: `rm -rf ~/Gekidan/.tmp/try-ownci && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-ownci && cd ~/Gekidan/.tmp/try-ownci && git init -q && git add -A && git commit -qm base && mkdir -p bin && printf '#!/bin/sh\n[ "$1" = list ] && exit 0\nexec "$HOME/Gekidan/Daihon/examples/sample-project/sample-cli" "$@"\n' > bin/sample-cli && chmod +x bin/sample-cli` のあと、s1-c1 の CI と同じ引数の `kantoku watch` を、`PATH="$PWD/bin:$HOME/Gekidan/Daihon/examples/sample-project:$PATH"` で実行して終了コードを控え、続けて `rm -rf bin` のあと同じ `kantoku watch` を `PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH"` で実行する（1 回目は `list` だけ何も出さない偽物の `sample-cli` を置く） → 1 回目は `session-start` の `s1-c2` が落ちて終了コードが 0 でない。2 回目は、スクリプトの古い `session-handoff/s1-c1` と人の確認が残っていても終了コード 0
+- [auto] s3-c1: `rm -rf ~/Gekidan/.tmp/try-ownci && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-ownci && cd ~/Gekidan/.tmp/try-ownci && git init -q && git add -A && git commit -qm base && mkdir -p bin && printf '#!/bin/sh\n[ "$1" = list ] && exit 0\nexec "$HOME/Gekidan/Daihon/examples/sample-project/sample-cli" "$@"\n' > bin/sample-cli && chmod +x bin/sample-cli` のあと、s1-c1 の CI と同じ引数の `kantoku watch` を、`SAMPLE_CLI_FULL=1 PATH="$PWD/bin:$HOME/Gekidan/Daihon/examples/sample-project:$PATH"` で実行して終了コードを控え、続けて `rm -rf bin` のあと同じ `kantoku watch` を `SAMPLE_CLI_FULL=1 PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH"` で実行する（1 回目は `list` だけ何も出さない偽物の `sample-cli` を置く。どちらも見本の試験台を全部ある状態で使う） → 1 回目は `session-start` の `s1-c2` が落ちて終了コードが 0 でない。2 回目は、スクリプトの古い `session-handoff/s1-c1` と人の確認が残っていても終了コード 0
   - covers: r4
 
 ### Step 4: README の印で分かる
@@ -47,3 +47,8 @@ Gekidan のリポジトリに、GitHub Actions の macOS の環境で、Daihon�
 - GitHub の公開の API は、CI の中から呼ぶと共有の IP で回数の上限に当たりやすい。CI の中では `GITHUB_TOKEN` を使ってよい（モデルの鍵ではない）。
 - Step 2・Step 4 は GitHub の上の状態を読むので、linux-ci-pass と同じく「いま手元から見える `origin` の先頭の commit」の run に絞った。API が読めないとき・run がまだ終わっていないときは、再実行用スクリプトは終了コード 77 で返す。s2-c2 のログは、Studio の `gh`（オーナーが読むだけの鍵でログイン済み）で読む。
 - 手元の台本全体のモデルなしの見張りは 3 分ほど（2026-12-02 の実測）。CI の時間の目標は決めていないので `numeric-target` は立てない。
+- 2026-12-03（オーナーの回答。どれもとりまとめ役のお勧めどおり）:
+  - 上の仮決めのうち「CI を落とすのは、見張りで落ちたチェックがあるときだけ」と、先行調査を挟んで期限を 2026-12-10 にすることは、オーナーが決めた。portable-scripts とは after で縛らない（作る順だけ portable-scripts が先）。
+  - Linux（ubuntu-latest）の job は、このシナリオが通ったあとで同じ CI に足す。そのため別の行 own-ci-linux にし、after で own-ci-watch に縛った。このシナリオの要件とチェックは macOS のままで、Linux の job が無くても通る。
+  - `~/Gekidan` にリンクを張って回すのは、それまでの仮決め。置き場所の前提は、最初の 10 分の体験の段（行 quick-start）で**必ず外す**（オーナー）。外したら、s3-c1 の `~/Gekidan` もその段で書き直す。
+- 2026-12-03: 見本の試験台 `sample-cli` の既定が「`handoff` と `watch` は未実装」に戻った（オーナー。全部ある状態は `SAMPLE_CLI_FULL=1` を付けたときだけ）。s3-c1 は 2 回目に見本の台本全体が通ることを見るので、2 回とも `SAMPLE_CLI_FULL=1` を付けた。まだ記録が無いので、確かめ直しの手間は増えない。
