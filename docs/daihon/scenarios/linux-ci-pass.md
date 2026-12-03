@@ -51,6 +51,7 @@ Kantoku のデスクトップのアプリ（画面のライブラリが要り、
 ## メモ
 - 範囲（「全部」がどこまでか）は、2026-12-03 にオーナーが確かめた: 3 つのリポジトリで Kantoku のクレートのテストまで。デスクトップのアプリと Gekidan 自身の台本は外（Gekidan 自身の台本は portable-scripts と own-ci-watch で扱う）。
 - 2026-12-03（オーナー）: README に「アプリは macOS のみ。見張りと CLI は Linux でも動く」とはっきり書く（r7、s3-c3）。書く README は、アプリのある Kantoku（`README.md` と `README.ja.md`）と、全体を束ねる Gekidan の `README.md`（とりまとめ役の案。Daihon と Sakka にはアプリが無いので書かない）。README を英語を主にする作業は別の段でオーナーが予定しているので、ここでは文の意味だけを確かめる。
+- 2026-12-03（オーナーの回答）: 書く README は上のとりまとめ役の案のまま（Kantoku の `README.md`・`README.ja.md` と、Gekidan の `README.md`）とオーナーが決めた。
 - 2026-12-03（オーナー）: Sakka の README の印も `branch=main` を明示する（r5 に書き足した。s3-c1 はもともと `branch=main` を確かめているので変えていない）。
 - 2026-12-03（オーナー）: 先行調査 headless-linux の結果が、CI の run を読んだのに `by: human`・名義「とりまとめ役」で記録されていた。人の確認でないものが「人」として残ると、オーナーがページで確かめたものと見分けがつかなくなる。そこで、CI の run を根拠に記録する口を r6 として足した（Step 4）。
   - 口の形（`by: ci` にするか別の持ち方にするか、どのコマンドで記録するか）は、オーナーの例（`by: ci` に run の URL を添える）を出発点に作る側が決める。`by` の値を足すなら形式の仕様（Daihon の `docs/scenario-format.md` 18.1・18.3）と形式チェックも合わせて直す。
