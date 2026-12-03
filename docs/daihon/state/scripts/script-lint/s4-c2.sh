@@ -89,7 +89,7 @@ cp -R "${root}/Daihon/examples/v2" "${work}" || fail "見本を写せない"
     kantoku watch --root . --once --scenario session-start --force --json
 ) > "${out_dir}/out.json" 2> "${out_dir}/err.txt" &
 watch_pid=$!
-( sleep 600; kill "${watch_pid}" 2>/dev/null && touch "${out_dir}/timed-out" ) &
+( sleep 600 & sp=$!; trap 'kill "${sp}" 2>/dev/null' TERM; wait "${sp}" && kill "${watch_pid}" 2>/dev/null && touch "${out_dir}/timed-out" ) > /dev/null 2>&1 &
 watchdog_pid=$!
 wait "${watch_pid}"
 watch_rc=$?
