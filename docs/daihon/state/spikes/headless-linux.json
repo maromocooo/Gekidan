@@ -1,0 +1,12 @@
+{
+  "daihon": 2,
+  "spike": "headless-linux",
+  "result": "go",
+  "by": "model",
+  "actor": "claude（とりまとめ役。CI の run を読んで記録）",
+  "at": "2026-12-03T13:33:07+09:00",
+  "def_hash": "sha256:03d0946c3deb8ccb274571cd5b75d5a5127f72cefb9ebfb1fd685fb45d5eda41",
+  "evidence": {
+    "summary": "人の確認ではない。CI の Linux（GitHub Actions の ubuntu-latest）で可。Kantoku の試し用ブランチ ci/linux の run 47035470131（https://github.com/maromocooo/Kantoku/actions/runs/47035470131）で、p1（cargo build -p kantoku-cli --release が終了コード 0、kantoku 0.1.0 ができた）、p2（見張りが終了コード 0、session-start.json の by: script の記録が 2 → 4）、p3（daemon start 0、status 0「デーモン: 稼働中」）、p4（daemon stop 0、status 3「デーモン: 停止中」）が、それぞれ別のステップで成功。sudo と apt は使っていない。1 つ前の run 47034751094 も同じ結果。実機の Ubuntu では確かめていない（watch-on-linux に着手するときに回す）"
+  }
+}

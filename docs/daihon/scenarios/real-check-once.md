@@ -20,13 +20,13 @@ id: real-check-once
 ### Step 1: 1 回だけ頼まれる
 - [auto] s1-c1: `rm -rf ~/Gekidan/.tmp/try-realonce && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-realonce && cd ~/Gekidan/.tmp/try-realonce && git init -q && git add -A && git commit -qm base && jq 'del(.checks["s1-c1"])' daihon/state/scenarios/done-notify.json > dn.json && mv dn.json daihon/state/scenarios/done-notify.json && kantoku manual --root .` を実行する（見本の `done-notify` の `s1-c1` から、土台確認の記録を外してから） → `done-notify` の `s1-c1` が 1 回だけ載り（「土台確認」と「人の確認」の 2 つに分かれない）、土台の確認も兼ねることが分かる印が付き、記録のコマンドは `--foundation` の無い `daihon check done-notify s1-c1 --pass` の形
   - covers: r1
-- [auto] s1-c2: 続けて `daihon view --out page.html && textutil -convert txt -stdout page.html > page.txt` を実行し、`page.txt` を読む → 「あなたがやること」の人の確認に、`done-notify` の「通知を許可していない状態で」で始まる確認が 1 回だけ出て、同じ操作が土台の確認としてもう一度出ていない
+- [auto] s1-c2: 続けて `daihon view --out page.html && sed -e 's/<[^>]*>/ /g' page.html > page.txt` を実行し、`page.txt` を読む → 「あなたがやること」の人の確認に、`done-notify` の「通知を許可していない状態で」で始まる確認が 1 回だけ出て、同じ操作が土台の確認としてもう一度出ていない
   - covers: r1
 
 ### Step 2: コマンド 1 回の記録で両方済む
 - [auto] s2-c1: 続けて `daihon check done-notify s1-c1 --pass --device 'macOS のノート PC'` のあと `jq '.checks["s1-c1"]' daihon/state/scenarios/done-notify.json` と `daihon status --json` を実行する → `s1-c1` に、`result`（`by: human` の `passed`）と `foundation`（`by: human` の `passed`、`evidence.target` が `product`）の両方が入り、`daihon status --json` の `done-notify` の `foundation_pending` は空
   - covers: r2
-- [auto] s2-c2: 続けて `kantoku manual --root .` と `daihon view --out page2.html && textutil -convert txt -stdout page2.html > page2.txt` を実行する → `kantoku manual` の人の確認に `done-notify` の `s1-c1` が出ず（人の確認として残るのは `s2-c2` だけ）、`page2.txt` の「あなたがやること」にも `s1-c1` の操作が出ない
+- [auto] s2-c2: 続けて `kantoku manual --root .` と `daihon view --out page2.html && sed -e 's/<[^>]*>/ /g' page2.html > page2.txt` を実行する → `kantoku manual` の人の確認に `done-notify` の `s1-c1` が出ず（人の確認として残るのは `s2-c2` だけ）、`page2.txt` の「あなたがやること」にも `s1-c1` の操作が出ない
   - covers: r2
 - [auto] s2-c3: 続けて `daihon check spike global-hotkey --go --reason '試作で ctrl+alt+r を受け取れた' --box prototypes/global-hotkey/ && daihon check hotkey-resume s2-c2 --pass --foundation --target prototypes/global-hotkey/ --device '内蔵キーボード'` のあと `jq '.checks["s2-c2"]' daihon/state/scenarios/hotkey-resume.json` を実行する → `s2-c2` には `foundation`（`target: prototypes/global-hotkey/`）だけが入り、`result` は無い（チェックは通ったにならない）
   - covers: r3
@@ -36,11 +36,11 @@ id: real-check-once
   - covers: r2
 
 ### Step 4: 条件つき可の先行調査を可に上げる
-- [auto] s4-c1: `cd ~/Gekidan/.tmp/try-realonce && daihon view --out page3.html && textutil -convert txt -stdout page3.html > page3.txt` を実行し、`page3.txt` を読む → 「判断」に先行調査 `notify-permission` の条件つき可が、条件の文「端末アプリごとに 1 回ずつ通知の許可が要る」と、今までの `sakka consult --spike notify-permission` の打ち方に加えて、条件が満たされたときの `daihon check spike notify-permission --go --reason '<根拠>'` の打ち方つきで出る
+- [auto] s4-c1: `cd ~/Gekidan/.tmp/try-realonce && daihon view --out page3.html && sed -e 's/<[^>]*>/ /g' page3.html > page3.txt` を実行し、`page3.txt` を読む → 「判断」に先行調査 `notify-permission` の条件つき可が、条件の文「端末アプリごとに 1 回ずつ通知の許可が要る」と、今までの `sakka consult --spike notify-permission` の打ち方に加えて、条件が満たされたときの `daihon check spike notify-permission --go --reason '<根拠>'` の打ち方つきで出る
   - covers: r4
 - [auto] s4-c3: 続けて `kantoku manual --root .` を実行する → 人の確認とは別の欄に、条件つき可の先行調査 `notify-permission` が、条件の文「端末アプリごとに 1 回ずつ通知の許可が要る」と `daihon check spike notify-permission --go --reason '<根拠>'` の打ち方つきで出て、人の確認の件数には数えられていない
   - covers: r7
-- [auto] s4-c2: 続けて `daihon check spike notify-permission --go --reason '2 つの端末アプリで許可したあと通知が出た'` のあと `jq '{result, by, summary: .evidence.summary, history: [.history[]?.result]}' daihon/state/spikes/notify-permission.json` と `daihon view --out page4.html && textutil -convert txt -stdout page4.html > page4.txt` を実行する → `jq` の出力は `result` が `go`、`by` が `human`、`summary` が「2 つの端末アプリで許可したあと通知が出た」、`history` の最後が `conditional`。`page4.txt` の「判断」に `notify-permission` が出ない
+- [auto] s4-c2: 続けて `daihon check spike notify-permission --go --reason '2 つの端末アプリで許可したあと通知が出た'` のあと `jq '{result, by, summary: .evidence.summary, history: [.history[]?.result]}' daihon/state/spikes/notify-permission.json` と `daihon view --out page4.html && sed -e 's/<[^>]*>/ /g' page4.html > page4.txt` を実行する → `jq` の出力は `result` が `go`、`by` が `human`、`summary` が「2 つの端末アプリで許可したあと通知が出た」、`history` の最後が `conditional`。`page4.txt` の「判断」に `notify-permission` が出ない
   - covers: r5
 - [auto] s4-c4: 続けて `kantoku manual --root .` を実行する → 条件つき可の先行調査の欄に `notify-permission` が出ない
   - covers: r7
@@ -58,4 +58,6 @@ id: real-check-once
 - ボタンを足す所は browser-view ではなくこのシナリオに置いた。browser-view（直す先は Daihon）を先に作って通し、そのあとこのシナリオを別の修正ループに渡せるようにするため。browser-view の s3-c10 は、ボタンが足されても落ちない書き方に直してある。
 - 可に上げる送信は、ページの記録の口に 5 つ目の種類として足す（今は承認・通った・落ちた・作り直しの 4 つ）。名前は作る側に任せる。
 - 可に上げるのは人（オーナー）で、根拠を 1 行残す（とりまとめ役の代理回答）。チェックが通ったら自動で可に上げることはしない。
+- 根拠が空の「可に上げる」は断るだけにする（r6、s5-c1。12/3 にオーナーが仮決めのままとした）。チェックは変えていない。
+- 2026-12-03（3 回目）: portable-scripts に合わせて、s1-c2・s2-c2・s4-c1・s4-c2 のページを文字にする道具を macOS にしかない `textutil` から `sed -e 's/<[^>]*>/ /g'` に変えた。どれもまだ記録が無いので、確かめ直しの手間は増えない。
 - 先行調査の段階で試作を使って土台確認だけを先に済ませる流れ（foundation-check）は今までどおり。

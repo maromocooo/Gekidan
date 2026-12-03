@@ -4,6 +4,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 優先度は 2026-12-02 の夜間作業の順（Daihon v2 → Kantoku の見張りとデーモン → Sakka → 残り）に合わせている。
 2026-12-03: 12/2 のドッグフーディングの改善点から 3 本を足した。作る順は recheck-before-merge → rerun-before-done → real-check-once（オーナー）。1 本ずつ修正ループに渡すので、互いに after で縛らない。
 2026-12-03（オーナーの回答のあと）: 作る順は browser-view（ビューアーの 5 つ）→ recheck-before-merge → rerun-before-done → real-check-once。real-check-once のボタンは browser-view のページに乗るが、browser-view には人の確認が残るので after では縛らない。
+2026-12-03（2 回目の回答のあと）: 作る順は browser-view（あなたがやることの小さな直し）→ recheck-before-merge → rerun-before-done → real-check-once → linux-ci-pass（オーナー）。互いに after で縛らない。daemon-auto-fix は次の段で、使用量の上限の決め方と一緒に作る（オーナー）。
+2026-12-03（3 回目の回答のあと）: 作る順は browser-view（s1-c15）→ recheck-before-merge → rerun-before-done → real-check-once → linux-ci-pass → portable-scripts → own-ci-watch（オーナー）。after で縛るのは、オーナーが言った watch-on-linux → linux-ci-pass だけ。own-ci-watch の先行調査への after は、リスクフラグの決まりによるもので、作る順の縛りではない。
 
 ## シナリオ
 
@@ -29,13 +31,22 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 - `watch-on-linux` [P1] @solo-dev: コードのある Linux の機械でも、画面なしで見張りを走らせる
   - risk: real-device
-  - after: spike:headless-linux, watch-once
+  - after: spike:headless-linux, watch-once, linux-ci-pass
+- `linux-ci-pass` [P1] @solo-dev: Kantoku・Daihon・Sakka の CI が Linux でビルドとテストまで通り、README の印で分かる
+  - risk: third-party-app
+  - after: spike:headless-linux
+- `portable-scripts` [P2] @solo-dev: Gekidan 自身の台本の再実行用スクリプトが、macOS 専用のコマンドなしで Linux でも回る
+- `own-ci-watch` [P2] @solo-dev: Gekidan の CI が macOS で自分の台本をモデルなしで見張り、README の印で分かる
+  - risk: third-party-app
+  - after: spike:own-script-macos-ci
 
 ### 修正ループ（Kantoku）
 - `recheck-before-merge` [P1] @solo-dev: 修正ループの最後に台本全体がモデルなしで見張り直され、merge してよいかが言い切られ、前からの落ちは順番待ちに入る
   - after: watch-rerun
 - `rerun-before-done` [P1] @solo-dev: 開発役が「終わった」と言う前に担当シナリオの再実行を自分で走らせ、見張りの待ちが減る
   - after: watch-rerun
+- `daemon-auto-fix` [P2] @solo-dev: デーモンが修正ループの順番待ちを見て、使用量の上限の中で修正ループを自動で回す
+  - after: recheck-before-merge, daemon-control
 
 ### 台本を書く（Sakka）
 - `write-script` [P1] @solo-dev: Sakka と対話して、新しいプロダクトの仕様・ペルソナ・シナリオ一覧を書く
@@ -101,3 +112,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - reason: 見張りとデーモンは Kantoku に一本化した。入口を 1 つにして実装の二重化を防ぐ（設計メモ 4 章・8 章）
 - `daihon-register` [P3] @solo-dev: Daihon の登録画面で、シナリオを手で 1 本ずつ登録する
   - reason: 台本は量が多いので Sakka が書く。登録とト書き作成は Sakka へ移す（設計メモ 2 章・4 章）
+
+## メモ
+- 2026-12-03: 先行調査 headless-linux は、実機の Ubuntu ではなく GitHub Actions の Linux（ubuntu-latest）で確かめる形に変えた（オーナー）。そのため watch-on-linux の `real-device` は headless-linux では確かめない。実機の Ubuntu での確認は watch-on-linux に着手するときに行う。
+- linux-ci-pass の `third-party-app` は、CI を GitHub Actions に頼るため。先行調査は headless-linux を共有する。linux-ci-pass は、オーナーが Linux で落ちる所を watch-on-linux まで待たずに直すために足した。
+- daemon-auto-fix は、使用量の上限の決め方と一緒に次の段で作る（オーナー）。詳細はまだ書かない。上限はプロダクトが守る設定で、速さや容量の目標ではないので `numeric-target` は立てない（Sakka の仮決め）。
+- 2026-12-03: watch-on-linux を linux-ci-pass のあとに縛った（オーナー）。Linux で落ちる所を CI で直してから実機の Ubuntu に進むため。
+- portable-scripts と own-ci-watch は P2（毎日の使い方には要らないが、OSS として公開するときに要る。Sakka の案）。portable-scripts はリスクフラグの条件に当たらない（Linux の機械も GitHub Actions も使わず、スクリプトの文字列と手元の macOS の見張りで確かめる）。own-ci-watch の `third-party-app` は GitHub Actions の macOS に頼るため。
