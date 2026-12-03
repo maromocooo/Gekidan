@@ -15,6 +15,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（10 回目）: script-lint（強いモデルが書いた再実行用スクリプトをモデルなしの検査に通す、「前回と同じ失敗か」を理由でも見分ける）を足した。作るのは recheck-before-merge のすぐあと、stale-on-testbed の前（オーナー）。recheck-before-merge は 12/3 に通った。作る順は rerun-before-done（足した分）→ recheck-before-merge（済み）→ script-lint → stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない（script-lint の after: watch-rerun は、再実行用スクリプトを使う作りが前提のため。watch-rerun は通っている）。
 2026-12-03（11 回目）: script-lint は recheck-before-merge のすぐあと、rerun-before-done の残りより前に作る（オーナー。お勧めどおり）。script-lint は 12/3 の修正ループで通った（Kantoku の dev に入っている）が、書き直しの上限と詰まりの知らせを足したので、もう一度回す。作る順は script-lint（足した分）→ rerun-before-done（残り）→ stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない。
 2026-12-03（12 回目）: 作る順を入れ替えた（オーナー。ビューアーはオーナーが実際に使うので先に確かめたい）。script-lint（足した分。続けて 2 回走らせて同じ結果になること）→ rerun-before-done（残り）→ real-check-once と browser-view の作り直し → view-choices-undo（取り消すと判断の選択肢のボタン。作り直しが長引かなければ続けて作る）→ stale-on-testbed → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。linux-ci-pass までがオーナーの並びで、そのあとは前の回のまま。view-choices-undo は browser-view から分けた行で、browser-view と real-check-once の上に足すので after で縛った（ほかは互いに after で縛らない）。
+2026-12-03（13 回目）: fix-in-parallel（修正ループを別々の作業場所で同時に回す）を足した。作る順は script-lint（足した分。初めて通ったときの 2 回目、時間の上限、裏に残ったプロセス。1 回の修正ループにまとめる）→ rerun-before-done の残り → real-check-once と browser-view の作り直し → watch-while-editing → fix-in-parallel → stale-on-testbed → linux-ci-pass（オーナー）。fix-in-parallel ができたら、stale-on-testbed と linux-ci-pass を最初の「2 本同時」として回す（オーナー）。view-choices-undo は今回のオーナーの並びに無いので、前の回のとおり browser-view の作り直しのすぐあと（長引けば次の回）のまま。portable-scripts → own-ci-watch → own-ci-linux は linux-ci-pass のあとのまま。after で縛ったのは fix-in-parallel → watch-while-editing だけ（オーナー）。
 
 ## シナリオ
 
@@ -63,6 +64,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-rerun
 - `rerun-before-done` [P1] @solo-dev: 開発役が「終わった」と言う前に担当シナリオの再実行を自分で走らせ、見張りの待ちが減る
   - after: watch-rerun
+- `fix-in-parallel` [P1] @solo-dev: 関係のないシナリオの修正ループを別々の作業場所で同時に回し、merge は 1 本ずつ入る
+  - after: watch-while-editing
 - `daemon-auto-fix` [P2] @solo-dev: デーモンが修正ループの順番待ちを見て、使用量の上限の中で修正ループを自動で回す
   - after: recheck-before-merge, daemon-control
 
@@ -161,4 +164,15 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 詳細はまだ書かない（作る順が Kantoku の直し 3 つのあとのため）。先行調査（`kantoku spike run`）と通し稽古にも似た見張りがあり、12/3 には `kantoku spike run` が「試作の箱の外のファイルが変わりました」と誤って注意した。この行に含めるかは決めていない。
   - 2026-12-03（9 回目。オーナー、お勧めどおり）: 先行調査（`kantoku spike run`）と通し稽古の同じ見張りも、この行に含める。行の説明に書き足した。作る順は real-check-once と browser-view のすぐあと、linux-ci-pass の前（冒頭の 9 回目）。
   - 同じ回のオーナーの答え: 見張りと人の記録が重なったときは、記録の側（ページのボタンと `daihon check`）が書く瞬間だけ短いロックを取って断らない形にする（browser-view の r29）。見張りの側の「変わったチェックをやり直す」は、この行ができるまでは今のままでよい。12/3 に、記録と見張りが重なって見張りのチェックがエラーになった（記録は残った）ことが 3 回あるが、それはこの行で扱う。
+- fix-in-parallel: 2026-12-03（13 回目。オーナー）。「修正ループを並列で回せるようにしたい。いまは 1 本ずつ順番なので、1 本 40 分でも進みが遅い」。作るのは watch-while-editing のあとなので、1 行と要件の案までにした。詳細（要件とチェック）は着手が近くなってから `scenarios/fix-in-parallel.md` に書く（詳細のファイルはステップとチェックが要り、空のステップのままだと「通った」と導かれてしまうので、要件の案はここに置く）。
+  - 要件の案（オーナーの言葉から。詳細を書くときに r1〜 として移す）:
+    - 依存（after）で互いにつながっておらず、直す場所が重ならないシナリオの修正ループを、別々の作業場所（worktree など）で同時に回せる。それ以外のシナリオは、先のものが終わるまで待つ
+    - 見張り（修正ループの中の見張り直しを含む）は、それぞれの作業場所で走り、ほかの作業場所の見張りを待たない（watch-while-editing が土台）
+    - merge は 1 本ずつ。あとから入るほうは、先に入った分を取り込んでから台本全体の見張り直しをやり直し、その結果で merge してよいかを言い切る。「merge してよい」の判定の意味は変えない
+    - 同時に回す数は設定で変えられ、既定は 2 本（使用量のため）
+    - 作業場所が分かれても、人の記録（`daihon check`・ページのボタン・承認）や状態が消えたり、ぶつかったりしない
+  - 詳細を書くときに効いてくる、いまの作り（とりまとめ役）: 修正ループは、とりまとめ役が 1 本ずつ起動している。開発役は作業中のフォルダ（サブモジュールの作業ブランチ）を直接直し、commit しない。見張りは作業中のフォルダの台本の `state/` に結果を書き、見張りのあいだ見張りのロックを持つ（同じフォルダで 2 本は走れない）。Gekidan の再実行用スクリプトは、`~/Gekidan/.tools/bin` の実行ファイルと `$HOME/Gekidan` という置き場所を使う（quick-start の段で外す予定）。道具の実行ファイルは、作業中のコードをビルドしたもの 1 組だけ。
+  - 「直す場所が重ならない」をどう決めるか（シナリオごとに直すリポジトリを書いておく、開発役の差分を見てあとで確かめる、など）と、人の記録と状態をどの作業場所に書くか（元の作業場所に 1 つにまとめる、など）は決めていない。詳細を書く前にオーナーに聞く。
+  - P1 は、修正ループの待ちが毎日の進みを止めるため（Sakka の案）。リスクフラグの条件にはどれも当たらない（1 台の機械の中で回す。変更を 1 本ずつ取り込んで確かめ直す形には merge queue などの前例がある。git の worktree に頼るのは、watch-while-editing と同じく `third-party-app` に数えない。同時に回す数は設定で、速さの目標ではないので `numeric-target` も立てない）。
+  - daemon-auto-fix（デーモンが順番待ちから自動で回す）とは別の行のままにした。fix-in-parallel は、とりまとめ役が起動しても、デーモンが起動しても使える土台。
 - view-choices-undo: 2026-12-03（12 回目。オーナー）。browser-view の作り直しが長引いたときに次の回に分けてよい「取り消す」と「判断の選択肢のボタン」を、browser-view から別の行に分けた（Sakka の判断。browser-view の自動のチェックが全部通らないと、オーナーが確かめる見た目の確認が出ないため）。作るのは browser-view の作り直しのすぐあと。くわしくは browser-view と view-choices-undo の詳細のメモ。

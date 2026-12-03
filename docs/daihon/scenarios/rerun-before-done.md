@@ -25,6 +25,8 @@ id: rerun-before-done
 - r14: 開発役が動いているあいだに、人が `daihon check` やページのボタンで付けた記録は、台本の場所の変更として失格に数えず、その試行は見張りの結果どおりに記録される
 - r15: Kantoku は開発役のプロセスに目印を付け、目印のある環境から打った `daihon check`・`daihon approve` と、目印のある環境で出したページの記録は、断って状態を変えず、開発役からは記録できないことを理由として出す。見張りが走らせる再実行用スクリプトには目印を付けない
 - r16: 開発役が状態のファイルを直接書き換えた試行は、書いた記録が `by: human` でも、今までどおり失格になる
+- r17: r15 で記録を断るときの文（`daihon check`・`daihon approve`・ページの記録のどれでも）に、「人の確認は人が行う決まり。回避せず、詰まりとして報告する」が入っている
+- r18: 開発役に渡すタスクに、「人の確認は人が行う決まり。回避せず、詰まりとして報告する」が書かれている
 
 ## ステップ
 
@@ -35,6 +37,8 @@ id: rerun-before-done
   - covers: r2
 - [auto] s1-c3: 続けて `cat .kantoku/tasks/*-session-handoff.md` を実行する → タスクに、変えてはいけないのは原本の場所（道具のリポジトリにある試験台・見本の原本）と台本の場所（台本・チェックの定義・再実行用スクリプト）だけであることと、変えた試行は失格になることと、見本を写した先は開発中のプロダクトなので直してよいことと、チェックと製品や原本が食い違っていたら自分で直さずに詰まりとして報告することが書かれている
   - covers: r6
+- [auto] s1-c4: 続けて `cat .kantoku/tasks/*-session-handoff.md` を実行する → タスクに「人の確認は人が行う決まり。回避せず、詰まりとして報告する」が書かれている
+  - covers: r18
 
 ### Step 2: 記録を変えずに走らせる
 - [auto] s2-c1: 続けて `(cd daihon && find . -type f -exec shasum {} + | sort) > rerun-before.txt && SAMPLE_CLI_FULL=1 PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku watch --once --scenario session-handoff --no-model --no-record` のあと `(cd daihon && find . -type f -exec shasum {} + | sort) > rerun-after.txt && diff rerun-before.txt rerun-after.txt` を実行する（見本の試験台を全部ある状態で使う） → `kantoku watch` は終了コード 0 で、`s1-c2` と `s2-c1` が通った、`s1-c1` はスクリプトが古いので走らせていない、`s2-c2` は人の確認なので走らせていない、と出て、最後に記録は変えていないと出る。`diff` は何も出さない
@@ -75,6 +79,10 @@ id: rerun-before-done
   - covers: r16
 - [auto] s6-c4: `rm -rf ~/Gekidan/.tmp/try-rerun-markpage && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-rerun-markpage && cd ~/Gekidan/.tmp/try-rerun-markpage && git init -q && git add -A && git commit -qm base` のあと、`daihon/state/` の下のファイルの shasum を控えてから、Kantoku の README に書かれた、開発役のプロセスに付く目印を付けた環境で `daihon view --serve --port 18786` を起動したまま、`curl -s --max-time 5 http://127.0.0.1:18786/ > page.html` でページを取り、埋め込まれた合言葉をつけて `done-notify` の `s2-c2` の「通った」と同じ送信を `curl -s -i` で送ってから、サーバのプロセスに `kill -INT` を送る → 送信は `2` で始まらない番号と、開発役からは記録できないことを書いた理由の JSON で断られ、`daihon/state/` の下のファイルの shasum が控えたものと 1 つも変わらない
   - covers: r15
+- [auto] s6-c5: `rm -rf ~/Gekidan/.tmp/try-rerun-mark2 && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-rerun-mark2 && cd ~/Gekidan/.tmp/try-rerun-mark2 && git init -q && git add -A && git commit -qm base` のあと、Kantoku の README に書かれた、開発役のプロセスに付く目印を付けた環境で `daihon check done-notify s2-c2 --pass` と `daihon approve persona two-machine-dev` を打つ → どちらも終了コードが 0 でなく、断る文に「人の確認は人が行う決まり。回避せず、詰まりとして報告する」が入っている
+  - covers: r17
+- [auto] s6-c6: s6-c4 と同じ準備を `~/Gekidan/.tmp/try-rerun-markpage2` で（`try-rerun-markpage` を `try-rerun-markpage2` に、ポートを `18785` に読み替えて）行い、目印を付けた環境で出したページに、合言葉をつけて `done-notify` の `s2-c2` の「通った」と同じ送信を `curl -s -i` で送ってから、サーバのプロセスに `kill -INT` を送る → 送信は `2` で始まらない番号で断られ、返った JSON の理由に「人の確認は人が行う決まり。回避せず、詰まりとして報告する」が入っている
+  - covers: r17
 
 ## メモ
 - 記録を変えずに走らせる口は、`kantoku watch` に `--no-record` を足す形（`kantoku watch --no-model --no-record`）にした。いまの `--no-model` は結果を記録するので、それとは別の口が要る。2026-12-03 にオーナーがこの形のままでよいと決めた（とりまとめ役のお勧めどおり）。
@@ -99,3 +107,6 @@ id: rerun-before-done
     - `daihon approve` も目印で断る（Sakka の仮決め。承認も人だけが付ける記録なので）。
     - 目印を付けるのは開発役のプロセスだけで、見張りが走らせる再実行用スクリプトには付けない（recheck-before-merge の s5-c1 が、見張りのスクリプトから人の記録の役を呼ぶため）。開発役が `kantoku watch --no-record` を走らせると目印は付いたままになるが、その口は記録しないのでぶつからない。
     - 残る穴（Sakka の見立て。今回はチェックにしていない）: 開発役が目印を外して `daihon check` を打つことと、人が目印なしで出したページへ開発役が合言葉つきで送ることは、目印では防げない。CLAUDE.md・AGENTS.md の「エージェントは `by: human` で記録しない」の決まりで守る形が残る。
+- 2026-12-03（13 回目。オーナー）: 残り（r1〜r16）は 12/3 に通った（16 個。道具の判定は「merge してよい」）。目印は環境変数のままで進める（オーナー。お勧めどおり）。強い形（署名、または開発役を書けない権限で動かす）は、dev を main に入れる前の判断の材料に「残っている弱い所」として載せる。「目印はうっかりを止める仕組みで、わざと逃れる開発役は止められない」ことは、とりまとめ役が SECURITY.md（Daihon・Kantoku・Gekidan）に書いた。どちらも台本の要件にはしていない。
+  - 小さく足すこと（オーナー）:「目印のある環境からの記録を断るときの文に、『人の確認は人が行う決まり。回避せず、詰まりとして報告する』と入れる。開発役に渡すタスクにも同じことを書く」。r17・r18 と s1-c4・s6-c5・s6-c6 を足した。断る文は Daihon、タスクは Kantoku が持つ。既存のチェックの定義は変えていない（いまの断る文が変わっても、s6-c2・s6-c4 は「開発役からは記録できないこと」が出ていれば通る）。
+  - s6-c5 は修正ループを回さず、目印を付けた環境を手で作って打つ（目印の名前は Kantoku の README に書かれている。12/3 の作りでは `DAIHON_AGENT`）。断る文を出すのは Daihon なので、それで足りる（Sakka の判断）。
