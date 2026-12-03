@@ -10,6 +10,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（5 回目の回答のあと）: stale-on-testbed（試験台や見本が変わったら検証待ちに戻る）を足した。作る順は rerun-before-done → stale-on-testbed → real-check-once → linux-ci-pass → portable-scripts → own-ci-watch（rerun-before-done のあとはオーナー。すぐあとに置いたのは Sakka の案）。
 2026-12-03（6 回目の回答のあと）: rerun-before-done で開発役が変えてはいけないものの範囲を、原本の場所と台本の場所に絞った（オーナー）。stale-on-testbed の言い回しもそろえた。own-ci-linux を portable-scripts のあとに縛った（オーナー）。
 2026-12-03（7 回目）: watch-while-editing（見張りの最中に作業中のフォルダを変えても結果が捨てられない）を足した。作るのは Kantoku の直し 3 つ（recheck-before-merge・rerun-before-done・real-check-once）のあと（オーナー）。あわせて、12/3 に動かして見つかった穴を埋める要件とチェックを rerun-before-done と recheck-before-merge に足した（とりまとめ役が見つけた穴）。作る順は rerun-before-done（足した分）→ recheck-before-merge（足した分）→ stale-on-testbed → real-check-once → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch。足した分の 2 つの順と、watch-while-editing を linux-ci-pass の前に置いたのは Sakka の案。互いに after で縛らない。
+2026-12-03（8 回目）: browser-view の見た目の確認がもう一度落ち、オーナーが見本 v3 を置いた。browser-view と real-check-once を書き直した（同じカードを触るので持ち分を分けた）。作る順は rerun-before-done（穴の直し）→ stale-on-testbed → real-check-once と browser-view（一緒に、または real-check-once の直後に browser-view）→ linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux（オーナー）。watch-while-editing は Kantoku の直し 3 つ（recheck-before-merge・rerun-before-done・real-check-once）のあと（オーナー）。linux-ci-pass との前後は今回のオーナーの並びに無いので決めていない。互いに after で縛らない。
 
 ## シナリオ
 
@@ -89,7 +90,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 
 ### 人の確認
-- `real-check-once` [P1] @solo-dev: 実機で 1 回確かめれば人の確認と土台の確認が両方済み、条件つき可の先行調査もページのボタンで可に上げられる
+- `real-check-once` [P1] @solo-dev: 実機で 1 回確かめれば、人の確認と土台の確認と先行調査の残りの条件がまとめて済む
 - `manual-batch` [P2] @solo-dev: 人の確認が要る項目が短いリストで 1 回だけ届き、結果を記録する
   - after: watch-once
 - `foundation-check` [P2] @solo-dev: 土台になる項目は、先行調査で動いた時点で 1 回だけ実機で確かめる
@@ -106,7 +107,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: progress-status
 - `tui-view` [P3] @solo-dev: Daihon の TUI で台本と進み具合を見て、実機で確かめた結果を記録する
   - after: progress-status
-- `browser-view` [P2] @solo-dev: 別の Mac のブラウザで、自分がやることと台本の進み具合を読み、承認と人の確認をその場で記録する
+- `browser-view` [P2] @solo-dev: 別の Mac のブラウザで、自分がやることと台本の進み具合を読み、承認・人の確認・判断をその場で記録する
   - risk: multi-machine
   - after: spike:browser-view-access, script-diff, persona-approve
 
