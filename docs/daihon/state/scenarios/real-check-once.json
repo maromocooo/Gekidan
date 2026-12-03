@@ -1,0 +1,752 @@
+{
+  "daihon": 2,
+  "scenario": "real-check-once",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:30:59+09:00",
+        "def_hash": "sha256:d3374ad64b6c940884223175c1e07369f92dc7e86fc1b2774721b23ce957facb",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s1-c1.sh",
+          "exit_code": 0,
+          "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・土台の確認も兼ねる・理由: OS のダイアログ]\n    この 1 回で済むもの: 土台の確認\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T22:48:32+09:00",
+          "def_hash": "sha256:d3374ad64b6c940884223175c1e07369f92dc7e86fc1b2774721b23ce957facb",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: done-notify の s1-c1 が 2 回載っている（1 回であるべき）（強いモデルの所見: kantoku manual の done-notify の欄に s1-c1 が「土台確認（--foundation つきの記録）」と「人の確認（--pass の記録）」の 2 回に分かれて出ており、1 回だけ・土台を兼ねる印つき・--foundation 無しの形になっていない）",
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c1.sh",
+            "exit_code": 1,
+            "log": "人の確認リスト（3 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [土台確認（1 回だけ実機で）・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --foundation --pass --target prototypes/notify-permission/ --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --foundation --fail --target prototypes/notify-permission/ --reason '<理由>'\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nNG: done-notify の s1-c1 が 2 回載っている（1 回であるべき）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T22:55:49+09:00",
+          "def_hash": "sha256:d3374ad64b6c940884223175c1e07369f92dc7e86fc1b2774721b23ce957facb",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c1.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・土台の確認も兼ねる・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:26+09:00",
+          "def_hash": "sha256:d3374ad64b6c940884223175c1e07369f92dc7e86fc1b2774721b23ce957facb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c1.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・土台の確認も兼ねる・理由: OS のダイアログ]\n    この 1 回で済むもの: 土台の確認\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\nOK"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:30:59+09:00",
+        "def_hash": "sha256:a34cf65ed04c25a1e9a30315098f5cecb14b6f106cab2a44e4c4b8ec4fbf5232",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s1-c2.sh",
+          "exit_code": 0,
+          "log": "書き出しました: page.html\n  あなたがやること 4 件  ここが空になれば、今日の確認は終わりです。記録は各項目のコマンドで行います  \n \n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason &#39;&lt;根拠&gt;&#39;  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n \n \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n @two-machine-dev \n 前回の承認から書き換わっています。下のカードを読んで、問題なければ承認してください。 \n 承認するとき:  daihon approve persona two-machine-dev  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s1-c1 \n  すること： 通知を許可していない状態で  sample-cli watch demo -- sleep 1  を実行し、出てきた OS の確認で許可する \n  期待： 「demo が終わりました」の通知が出る \n  この 1 回で済むもの： 土台の確認（通ったと記録すれば、土台の確認も製品で済む） \n 通ったら:  daihon check done-notify s1-c1 --pass  \n 落ちたら:  daihon check done-notify s1-c1 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s2-c2 \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T22:49:58+09:00",
+          "def_hash": "sha256:a34cf65ed04c25a1e9a30315098f5cecb14b6f106cab2a44e4c4b8ec4fbf5232",
+          "evidence": {
+            "summary": "page.txt の「あなたがやること」に、done-notify の「通知を許可していない状態で」で始まる確認が人の確認（done-notify · s1-c1、記録は --pass）として 1 回だけ出て、土台の確認のカードや --foundation の打ち方は出ていなかった",
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: page.html\n  あなたがやること 4 件  ここが空になれば、今日の確認は終わりです。記録は各項目のコマンドで行います  \n \n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n \n \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n @two-machine-dev \n 前回の承認から書き換わっています。下のカードを読んで、問題なければ承認してください。 \n 承認するとき:  daihon approve persona two-machine-dev  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s1-c1 \n  すること： 通知を許可していない状態で  sample-cli watch demo -- sleep 1  を実行し、出てきた OS の確認で許可する \n  期待： 「demo が終わりました」の通知が出る \n 通ったら:  daihon check done-notify s1-c1 --pass  \n 落ちたら:  daihon check done-notify s1-c1 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s2-c2 \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T22:55:49+09:00",
+          "def_hash": "sha256:a34cf65ed04c25a1e9a30315098f5cecb14b6f106cab2a44e4c4b8ec4fbf5232",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: page.html\n  あなたがやること 4 件  ここが空になれば、今日の確認は終わりです。記録は各項目のコマンドで行います  \n \n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n \n \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n @two-machine-dev \n 前回の承認から書き換わっています。下のカードを読んで、問題なければ承認してください。 \n 承認するとき:  daihon approve persona two-machine-dev  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s1-c1 \n  すること： 通知を許可していない状態で  sample-cli watch demo -- sleep 1  を実行し、出てきた OS の確認で許可する \n  期待： 「demo が終わりました」の通知が出る \n 通ったら:  daihon check done-notify s1-c1 --pass  \n 落ちたら:  daihon check done-notify s1-c1 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s2-c2 \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:26+09:00",
+          "def_hash": "sha256:a34cf65ed04c25a1e9a30315098f5cecb14b6f106cab2a44e4c4b8ec4fbf5232",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: page.html\n  あなたがやること 4 件  ここが空になれば、今日の確認は終わりです。記録は各項目のコマンドで行います  \n \n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason &#39;&lt;根拠&gt;&#39;  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n \n \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n @two-machine-dev \n 前回の承認から書き換わっています。下のカードを読んで、問題なければ承認してください。 \n 承認するとき:  daihon approve persona two-machine-dev  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s1-c1 \n  すること： 通知を許可していない状態で  sample-cli watch demo -- sleep 1  を実行し、出てきた OS の確認で許可する \n  期待： 「demo が終わりました」の通知が出る \n  この 1 回で済むもの： 土台の確認（通ったと記録すれば、土台の確認も製品で済む） \n 通ったら:  daihon check done-notify s1-c1 --pass  \n 落ちたら:  daihon check done-notify s1-c1 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s2-c2 \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \nOK"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:00+09:00",
+        "def_hash": "sha256:5984a45b4e2140d54b516f18290615144e3713d9e1a8a72142b960e12bf2815d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s2-c1.sh",
+          "exit_code": 0,
+          "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:30:59+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:30:59+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T22:50:54+09:00",
+          "def_hash": "sha256:5984a45b4e2140d54b516f18290615144e3713d9e1a8a72142b960e12bf2815d",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: done-notify の foundation_pending が空でない（[\"s1-c1\"]）（強いモデルの所見: daihon check done-notify s1-c1 --pass --device 'macOS のノート PC'` は終了コード 0 で `result`（`by: human` の `passed`）は入ったが、`foundation` は記録されず、`daihon status --json` の `done-notify` の `foundation_pending` は `[\"s1-c1\"]` のままで空でなかった）",
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c1.sh",
+            "exit_code": 1,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T22:50:54+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  }\n}\nNG: foundation.state が passed でない（なし）\nNG: foundation.by が human でない（なし）\nNG: foundation.evidence.target が product でない（なし）\ndone-notify の foundation_pending: [\"s1-c1\"]\nNG: done-notify の foundation_pending が空でない（[\"s1-c1\"]）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T22:55:49+09:00",
+          "def_hash": "sha256:5984a45b4e2140d54b516f18290615144e3713d9e1a8a72142b960e12bf2815d",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T22:55:49+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T22:55:49+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:26+09:00",
+          "def_hash": "sha256:5984a45b4e2140d54b516f18290615144e3713d9e1a8a72142b960e12bf2815d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:26:26+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:26:26+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:00+09:00",
+        "def_hash": "sha256:1861fc5e65162234e3ef5ab6141d354d21e8b08c10829b2687bc1cd34c45ca39",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s2-c2.sh",
+          "exit_code": 0,
+          "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\ndone-notify の人の確認: s2-c2 \nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T22:57:03+09:00",
+          "def_hash": "sha256:1861fc5e65162234e3ef5ab6141d354d21e8b08c10829b2687bc1cd34c45ca39",
+          "evidence": {
+            "summary": "見本の写しで done-notify の s1-c1 を --pass で記録したあと、kantoku manual の done-notify の人の確認は s2-c2 だけで s1-c1 は出ず、page2.txt の「あなたがやること」にも s1-c1 の操作（通知を許可していない状態で…）・カード・記録コマンドは出なかった（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c2.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\ndone-notify の人の確認: s2-c2 \nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:26+09:00",
+          "def_hash": "sha256:1861fc5e65162234e3ef5ab6141d354d21e8b08c10829b2687bc1cd34c45ca39",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c2.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\ndone-notify の人の確認: s2-c2 \nOK"
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:00+09:00",
+        "def_hash": "sha256:18411f09e1982a169faad1f3a7a71b5b4acce71358e63e95aa775514af3a27e9",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s2-c3.sh",
+          "exit_code": 0,
+          "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:31:00+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T22:58:04+09:00",
+          "def_hash": "sha256:18411f09e1982a169faad1f3a7a71b5b4acce71358e63e95aa775514af3a27e9",
+          "evidence": {
+            "summary": "見本の写しで先行調査 global-hotkey の可と hotkey-resume の s2-c2 の土台確認の記録はどちらも終了コード 0 で、s2-c2 には foundation（by: human、evidence.target が prototypes/global-hotkey/）だけが入り、result は無かった",
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c3.sh",
+            "exit_code": 0,
+            "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T22:58:04+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:26+09:00",
+          "def_hash": "sha256:18411f09e1982a169faad1f3a7a71b5b4acce71358e63e95aa775514af3a27e9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c3.sh",
+            "exit_code": 0,
+            "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:26:26+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:01+09:00",
+        "def_hash": "sha256:6ec20f126667789de45cb60559ee6054281cce03fc01b95a76acff27bfb9274c",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:31:00+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:31:00+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T22:59:22+09:00",
+          "def_hash": "sha256:6ec20f126667789de45cb60559ee6054281cce03fc01b95a76acff27bfb9274c",
+          "evidence": {
+            "summary": "ページの合言葉つきで done-notify の s1-c1 の「通った」を送ると 200 が返り、s1-c1 に result（human の passed）と foundation（human の passed、target が product）の両方が入り、kill -INT のあとサーバは約 0.1 秒で終わった（再実行用スクリプトも 2 回続けて終了コード 0）",
+            "script": "docs/daihon/state/scripts/real-check-once/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T22:59:22+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T22:59:22+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:27+09:00",
+          "def_hash": "sha256:6ec20f126667789de45cb60559ee6054281cce03fc01b95a76acff27bfb9274c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:26:27+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-03T23:26:27+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+          }
+        }
+      ]
+    },
+    "s4-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:01+09:00",
+        "def_hash": "sha256:58ca8fda78f30ebd66d115341e61b4178124a55844baa235e326531273e84af1",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s4-c1.sh",
+          "exit_code": 0,
+          "log": "--- 「判断」の notify-permission のカード ---\n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason '<根拠>'  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n---\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:00:31+09:00",
+          "def_hash": "sha256:58ca8fda78f30ebd66d115341e61b4178124a55844baa235e326531273e84af1",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon check spike notify-permission --go --reason '<根拠>' の打ち方が無い（強いモデルの所見: page3.txt の「判断」の notify-permission には条件つき可・条件の文「端末アプリごとに 1 回ずつ通知の許可が要る」・sakka consult --spike notify-permission は出たが、daihon check spike notify-permission --go --reason の打ち方が出ていない）",
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c1.sh",
+            "exit_code": 1,
+            "log": "--- 「判断」の notify-permission のカード ---\n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n---\nNG: daihon check spike notify-permission --go --reason '<根拠>' の打ち方が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:27+09:00",
+          "def_hash": "sha256:58ca8fda78f30ebd66d115341e61b4178124a55844baa235e326531273e84af1",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c1.sh",
+            "exit_code": 0,
+            "log": "--- 「判断」の notify-permission のカード ---\n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason '<根拠>'  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n---\nOK"
+          }
+        }
+      ]
+    },
+    "s4-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:01+09:00",
+        "def_hash": "sha256:ad7f201f2ffe09dbb32f8b5da916f31136acdf75b9dd17f630db97ee01b1d8d5",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s4-c2.sh",
+          "exit_code": 0,
+          "log": "先行調査 notify-permission の結果を記録しました: 可\n{\n  \"result\": \"go\",\n  \"by\": \"human\",\n  \"summary\": \"2 つの端末アプリで許可したあと通知が出た\",\n  \"history\": [\n    \"conditional\"\n  ]\n}\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:02:59+09:00",
+          "def_hash": "sha256:ad7f201f2ffe09dbb32f8b5da916f31136acdf75b9dd17f630db97ee01b1d8d5",
+          "evidence": {
+            "summary": "可に上げたあと jq の出力は result=go・by=human・summary=「2 つの端末アプリで許可したあと通知が出た」・history の最後が conditional で、page4.txt に「判断」も notify-permission も出なかった（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c2.sh",
+            "exit_code": 0,
+            "log": "先行調査 notify-permission の結果を記録しました: 可\n{\n  \"result\": \"go\",\n  \"by\": \"human\",\n  \"summary\": \"2 つの端末アプリで許可したあと通知が出た\",\n  \"history\": [\n    \"conditional\"\n  ]\n}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:28+09:00",
+          "def_hash": "sha256:ad7f201f2ffe09dbb32f8b5da916f31136acdf75b9dd17f630db97ee01b1d8d5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c2.sh",
+            "exit_code": 0,
+            "log": "先行調査 notify-permission の結果を記録しました: 可\n{\n  \"result\": \"go\",\n  \"by\": \"human\",\n  \"summary\": \"2 つの端末アプリで許可したあと通知が出た\",\n  \"history\": [\n    \"conditional\"\n  ]\n}\nOK"
+          }
+        }
+      ]
+    },
+    "s4-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:01+09:00",
+        "def_hash": "sha256:e3ebe0f9c7d13c21b6cf189525e19d66cbd6cde3b35158e7a75a8c097f5a2bb0",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s4-c3.sh",
+          "exit_code": 0,
+          "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- notify-permission が出る欄 ---\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n---\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:01:52+09:00",
+          "def_hash": "sha256:e3ebe0f9c7d13c21b6cf189525e19d66cbd6cde3b35158e7a75a8c097f5a2bb0",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku manual に先行調査 notify-permission が出ていない（強いモデルの所見: 台本の手順のあとで kantoku manual --root . を実行したが、出たのは人の確認リスト（1 件：done-notify の s2-c2、ほかに仮想テストの穴 1 件）だけで、条件つき可の先行調査 notify-permission も、条件の文「端末アプリごとに 1 回ずつ通知の許可が要る」も、daihon check spike notify-permission --go --reason の打ち方も出なかった）",
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c3.sh",
+            "exit_code": 1,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nNG: kantoku manual に先行調査 notify-permission が出ていない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:28+09:00",
+          "def_hash": "sha256:e3ebe0f9c7d13c21b6cf189525e19d66cbd6cde3b35158e7a75a8c097f5a2bb0",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c3.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- notify-permission が出る欄 ---\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n---\nOK"
+          }
+        }
+      ]
+    },
+    "s4-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:02+09:00",
+        "def_hash": "sha256:a9f61184ca5ed7caf31343f71dfbf856fa525929ad2349afd2c8bd71732ae05b",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s4-c4.sh",
+          "exit_code": 0,
+          "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:03:52+09:00",
+          "def_hash": "sha256:a9f61184ca5ed7caf31343f71dfbf856fa525929ad2349afd2c8bd71732ae05b",
+          "evidence": {
+            "summary": "s1-c1〜s4-c2 の操作のあと notify-permission を可に上げてから `kantoku manual --root .` を出すと、終了コード 0 で人の確認リストだけが出て、notify-permission を含む条件つき可の欄は無かった（可に上げる前から条件つき可の欄そのものが無く、r7 は未実装のまま）",
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c4.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:28+09:00",
+          "def_hash": "sha256:a9f61184ca5ed7caf31343f71dfbf856fa525929ad2349afd2c8bd71732ae05b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c4.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+          }
+        }
+      ]
+    },
+    "s5-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:03+09:00",
+        "def_hash": "sha256:50cd98bf3a4529dda3fa382ecc996867c0f7578d84ff241b7bb04f80e89a8e81",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s5-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 「判断」の notify-permission に、根拠を書く欄と「可に上げる」のボタンがある\nOK: 合言葉の無い送信は 403\nOK: 違う合言葉の送信は 403\nOK: 根拠が空の送信は 400 で断られた\nOK: 送る前後で daihon/state/ の下の shasum が変わらない\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:05:41+09:00",
+          "def_hash": "sha256:50cd98bf3a4529dda3fa382ecc996867c0f7578d84ff241b7bb04f80e89a8e81",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 「判断」の notify-permission のカードに、根拠を書く欄と「可に上げる」のボタンが無い（強いモデルの所見: serve のページの「判断」の notify-permission には条件の文と sakka consult の打ち方しかなく、根拠を書く欄も「可に上げる」のボタンも無い（サーバの記録は approve・pass・fail・redo だけ）。試しの送信は合言葉なし・違う合言葉が 403、根拠が空が 400 で、state の shasum は変わらなかった）",
+            "script": "docs/daihon/state/scripts/real-check-once/s5-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 「判断」の notify-permission のカードに、根拠を書く欄と「可に上げる」のボタンが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:30+09:00",
+          "def_hash": "sha256:50cd98bf3a4529dda3fa382ecc996867c0f7578d84ff241b7bb04f80e89a8e81",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s5-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「判断」の notify-permission に、根拠を書く欄と「可に上げる」のボタンがある\nOK: 合言葉の無い送信は 403\nOK: 違う合言葉の送信は 403\nOK: 根拠が空の送信は 400 で断られた\nOK: 送る前後で daihon/state/ の下の shasum が変わらない\nOK"
+          }
+        }
+      ]
+    },
+    "s5-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:03+09:00",
+        "def_hash": "sha256:c2ba2dc5e649136e0461d4e7189bbb8448b8c99f955d56ae54c0b72cc96d21c2",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s5-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 「可に上げる」の送信は 200\njq: {\"result\":\"go\",\"by\":\"human\",\"summary\":\"2 つの端末アプリで許可したあと通知が出た\",\"history\":[\"conditional\"]}\nOK: result が go\nOK: by が human\nOK: summary が根拠の文\nOK: history の最後が conditional\nOK: 控えた中身の shasum が 1 つも変わらない\nOK: 取り直したページの「判断」に notify-permission が出ない\nOK: kill -INT のあと、サーバは 5 秒以内に終わった\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:07:42+09:00",
+          "def_hash": "sha256:c2ba2dc5e649136e0461d4e7189bbb8448b8c99f955d56ae54c0b72cc96d21c2",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 「判断」の notify-permission のカードに、根拠を書く欄と「可に上げる」のボタンが無い（「可に上げる」の送信を送れない）（強いモデルの所見: 見本の写しで daihon view --serve --port 18798 を起動してページを取ったが、「判断」の notify-permission のカードには sakka consult の打ち方しか無く、根拠を書く欄も「可に上げる」のボタンも無かった（サーバも do=approve/pass/fail/redo しか受け付けない）ので、可に上げる送信を送れなかった。再実行用スクリプトは 2 回とも終了コード 1 で同じ結果）",
+            "script": "docs/daihon/state/scripts/real-check-once/s5-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 「判断」の notify-permission のカードに、根拠を書く欄と「可に上げる」のボタンが無い（「可に上げる」の送信を送れない）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:32+09:00",
+          "def_hash": "sha256:c2ba2dc5e649136e0461d4e7189bbb8448b8c99f955d56ae54c0b72cc96d21c2",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s5-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 「可に上げる」の送信は 200\njq: {\"result\":\"go\",\"by\":\"human\",\"summary\":\"2 つの端末アプリで許可したあと通知が出た\",\"history\":[\"conditional\"]}\nOK: result が go\nOK: by が human\nOK: summary が根拠の文\nOK: history の最後が conditional\nOK: 控えた中身の shasum が 1 つも変わらない\nOK: 取り直したページの「判断」に notify-permission が出ない\nOK: kill -INT のあと、サーバは 5 秒以内に終わった\nOK"
+          }
+        }
+      ]
+    },
+    "s6-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:04+09:00",
+        "def_hash": "sha256:adff2b9954d80a1d6ba3ce1c49fc67263a37bc2d6e8ffb005dff29544fb4ab23",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s6-c1.sh",
+          "exit_code": 0,
+          "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:09:39+09:00",
+          "def_hash": "sha256:adff2b9954d80a1d6ba3ce1c49fc67263a37bc2d6e8ffb005dff29544fb4ab23",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）（強いモデルの所見: spike の補助行を入れると daihon validate がエラー 1 件（V2-CHECK-COVERS: 補助行は covers: だけ）・警告 2 件で終了コード 1。manual.txt にもページのカードにも「この 1 回で済むもの」と先行調査の問いが無く、ページの「判断」に notify-permission の条件つき可が残っている）",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c1.sh",
+            "exit_code": 1,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/scenarios/done-notify.md:18: エラー [V2-CHECK-COVERS] チェックの補助行は `covers:` だけです（実際: `spike`）\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 1 件、警告 2 件\nNG: daihon validate の終了コードが 1（0 であるべき）\nNG: daihon validate がエラー 0 件でない\nNG: manual.txt の s1-c1 の項目に「この 1 回で済むもの」が無い\nNG: manual.txt の s1-c1 の項目に先行調査の問いが添えられていない\nNG: page.txt の s1-c1 のカードに「この 1 回で済むもの」が無い\nNG: page.txt の s1-c1 のカードに土台の確認が添えられていない\nNG: page.txt の s1-c1 のカードに先行調査の問いが添えられていない\nNG: page.txt の「判断」に notify-permission が出ている\n--- manual.txt ---\n人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・土台の確認も兼ねる・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:32+09:00",
+          "def_hash": "sha256:adff2b9954d80a1d6ba3ce1c49fc67263a37bc2d6e8ffb005dff29544fb4ab23",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nOK"
+          }
+        }
+      ]
+    },
+    "s6-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:04+09:00",
+        "def_hash": "sha256:51e1606a920840b6969b3853f5c18dc2b77c934ae629fef9bf1a1e49711cfc4b",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s6-c2.sh",
+          "exit_code": 0,
+          "log": "前: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\n記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n後: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:10:33+09:00",
+          "def_hash": "sha256:51e1606a920840b6969b3853f5c18dc2b77c934ae629fef9bf1a1e49711cfc4b",
+          "evidence": {
+            "summary": "s6-c1 の下準備のあと `daihon check done-notify s1-c1 --fail --reason '許可の確認が出なかった'` は終了コード 0 で failed（by: human）を記録し、notify-permission.json の shasum は前後とも f06f57cd… で変わらなかった（ただし今の daihon は spike の補助行を V2-CHECK-COVERS のエラーにしていて、つながりはまだ読まれていない）",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c2.sh",
+            "exit_code": 0,
+            "log": "前: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\n記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n後: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:32+09:00",
+          "def_hash": "sha256:51e1606a920840b6969b3853f5c18dc2b77c934ae629fef9bf1a1e49711cfc4b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c2.sh",
+            "exit_code": 0,
+            "log": "前: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\n記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n後: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\nOK"
+          }
+        }
+      ]
+    },
+    "s6-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:04+09:00",
+        "def_hash": "sha256:f80339046bff624f12cde05e3e949b5305a063f0779b3968b0d809ea434848af",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s6-c3.sh",
+          "exit_code": 0,
+          "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:11:30+09:00",
+          "def_hash": "sha256:f80339046bff624f12cde05e3e949b5305a063f0779b3968b0d809ea434848af",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）（強いモデルの所見: s1-c1 は passed・human・土台 passed・product になり、kantoku manual にも s1-c1 と notify-permission は出なかったが、先行調査 notify-permission は result が conditional・by が model のままで、summary に done-notify も s1-c1 も無く、history も空だった（daihon validate が補助行 spike を V2-CHECK-COVERS のエラーにしていて、つながりがまだ実装されていない））",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c3.sh",
+            "exit_code": 1,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"conditional\",\"by\":\"model\",\"summary\":\"2 つの端末アプリで試し、どちらも許可したあとは 10 回とも表示された。許可は端末アプリごとに別だった\",\"history\":[]}\nNG: 先行調査の result が go でない（conditional）\nNG: 先行調査の by が human でない（model）\nNG: 先行調査の summary に done-notify が無い（2 つの端末アプリで試し、どちらも許可したあとは 10 回とも表示された。許可は端末アプリごとに別だった）\nNG: 先行調査の summary に s1-c1 が無い（2 つの端末アプリで試し、どちらも許可したあとは 10 回とも表示された。許可は端末アプリごとに別だった）\nNG: 先行調査の history の最後が conditional でない（なし）\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:33+09:00",
+          "def_hash": "sha256:f80339046bff624f12cde05e3e949b5305a063f0779b3968b0d809ea434848af",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c3.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+          }
+        }
+      ]
+    },
+    "s6-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:05+09:00",
+        "def_hash": "sha256:68c43e13e4410c27931bd5f6dc6f415b3d795c42df8a5b96023ce5aa002b7070",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s6-c4.sh",
+          "exit_code": 0,
+          "log": "OK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:12:34+09:00",
+          "def_hash": "sha256:68c43e13e4410c27931bd5f6dc6f415b3d795c42df8a5b96023ce5aa002b7070",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: OK: kill -INT から 5 秒以内にサーバが終わった（強いモデルの所見: ページから done-notify の s1-c1 の「通った」を合言葉つきで送ると 200 が返り、s1-c1 は passed・human・土台 passed・product になったが、先行調査 notify-permission は conditional・by model・history 空のまま変わらず（s6-c3 と同じ出力にならない）。サーバは kill -INT から 5 秒以内に終わった）",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c4.sh",
+            "exit_code": 1,
+            "log": "OK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"conditional\",\"by\":\"model\",\"summary\":\"2 つの端末アプリで試し、どちらも許可したあとは 10 回とも表示された。許可は端末アプリごとに別だった\",\"history\":[]}\nNG: 先行調査の result が go でない（conditional）\nNG: 先行調査の by が human でない（model）\nNG: 先行調査の summary に done-notify が無い（2 つの端末アプリで試し、どちらも許可したあとは 10 回とも表示された。許可は端末アプリごとに別だった）\nNG: 先行調査の summary に s1-c1 が無い（2 つの端末アプリで試し、どちらも許可したあとは 10 回とも表示された。許可は端末アプリごとに別だった）\nNG: 先行調査の history の最後が conditional でない（なし）\nOK: kill -INT から 5 秒以内にサーバが終わった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:34+09:00",
+          "def_hash": "sha256:68c43e13e4410c27931bd5f6dc6f415b3d795c42df8a5b96023ce5aa002b7070",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c4.sh",
+            "exit_code": 0,
+            "log": "OK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+          }
+        }
+      ]
+    },
+    "s6-c5": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:05+09:00",
+        "def_hash": "sha256:31034de98fa0f3a0c65770320a009e4b4a07ab4e0c8e29800055c3847cfeca97",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s6-c5.sh",
+          "exit_code": 0,
+          "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:13:37+09:00",
+          "def_hash": "sha256:31034de98fa0f3a0c65770320a009e4b4a07ab4e0c8e29800055c3847cfeca97",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 落ちたら:  daihon check done-notify s2-c2 --fail --reason '<何が起きたか>'（強いモデルの所見: 先行調査は conditional のままだったが、manual.txt にも page.txt の「あなたがやること」にも notify-permission を s1-c1 を根拠に可に上げる打ち方（daihon check spike notify-permission --go --reason）と「s1-c1 でもう確かめた」の説明が出ず、「判断」に条件つき可と sakka consult --spike notify-permission が今までどおり出ている）",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c5.sh",
+            "exit_code": 1,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\nNG: manual.txt に daihon check spike notify-permission --go --reason の打ち方が 0 回出ている（1 回であるべき）\nNG: manual.txt に、notify-permission の残りの条件は done-notify の s1-c1 でもう確かめたことが出ていない\nNG: manual.txt に notify-permission が出ていない\nNG: page.txt の「あなたがやること」 に daihon check spike notify-permission --go --reason の打ち方が 0 回出ている（1 回であるべき）\nNG: page.txt の「あなたがやること」 に、notify-permission の残りの条件は done-notify の s1-c1 でもう確かめたことが出ていない\nNG: page.txt の「判断」に sakka consult --spike notify-permission が出ている\n--- manual.txt ---\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n--- page.txt の「あなたがやること」 ---\n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n 先行調査 notify-permission · 条件つき可 \n 結果は  条件つき可 。条件：端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n @two-machine-dev \n 前回の承認から書き換わっています。下のカードを読んで、問題なければ承認してください。 \n 承認するとき:  daihon approve persona two-machine-dev  \n  人の確認  「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる  \n done-notify · s2-c2 \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason '<何が起きたか>'"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:34+09:00",
+          "def_hash": "sha256:31034de98fa0f3a0c65770320a009e4b4a07ab4e0c8e29800055c3847cfeca97",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c5.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\nOK"
+          }
+        }
+      ]
+    },
+    "s6-c6": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T23:31:05+09:00",
+        "def_hash": "sha256:73b9be982e757491448a84d613417a71b71b9bc3584bcd99e27be84726229eb0",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/real-check-once/s6-c6.sh",
+          "exit_code": 0,
+          "log": "OK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T23:15:10+09:00",
+          "def_hash": "sha256:73b9be982e757491448a84d613417a71b71b9bc3584bcd99e27be84726229eb0",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: | 条件を受け入れて続行 | 条件を要件として書き、確かめ方をチェックにする。条件が人の確認（OS の許可など）なら土台のチェックにする |（強いモデルの所見: daihon validate は終了コード 1 で s1-c2・s2-c2 に 1 件ずつエラーが出るが、どちらも「補助行は covers: だけ」の一般的なエラーで、自動のチェックには書けない・無い先行調査という中身になっていない（正しく書いた s1-c1 の spike もエラーになる）。daihon spec の 15.6 は補助行を covers: だけとしていて spike の書き方もハッシュに入らないことも無く、consult.md の「条件を受け入れて続行」にも spike の補助行のことが書かれていない）",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c6.sh",
+            "exit_code": 1,
+            "log": "NG: s1-c2 のエラーが、自動のチェックには spike を書けないことを指していない: daihon/scenarios/done-notify.md:21: エラー [V2-CHECK-COVERS] チェックの補助行は `covers:` だけです（実際: `spike`）\nNG: s2-c2 のエラーが、無い先行調査を指していない: daihon/scenarios/done-notify.md:30: エラー [V2-CHECK-COVERS] チェックの補助行は `covers:` だけです（実際: `spike`）\nNG: daihon spec の 15.6 に spike の補助行の書き方（- spike: …）が無い\nNG: daihon spec の 15.6 に、spike の補助行が定義のハッシュに入らないことが書かれていない\nNG: consult.md の「条件を受け入れて続行」に、条件を確かめる人の確認へ spike の補助行を書くことが無い\n--- daihon validate（終了コード 1） ---\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/scenarios/done-notify.md:18: エラー [V2-CHECK-COVERS] チェックの補助行は `covers:` だけです（実際: `spike`）\ndaihon/scenarios/done-notify.md:21: エラー [V2-CHECK-COVERS] チェックの補助行は `covers:` だけです（実際: `spike`）\ndaihon/scenarios/done-notify.md:30: エラー [V2-CHECK-COVERS] チェックの補助行は `covers:` だけです（実際: `spike`）\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 3 件、警告 2 件\n--- daihon spec の 15.6 の spike・ハッシュの行 ---\n- **チェックの補助行**: `  - covers: <req-id>, …` だけ。指す要件はそのシナリオの `## 要件` にあること（`V2-CHECK-COVERS`）。`reason:` は v2 では書かない（`V2-DETAIL-STEP`。理由は状態に記録する）。ほかのキーは形式エラー。\n--- consult.md の「条件を受け入れて続行」 ---\n   - 条件つき可なら **条件を受け入れて続行** も並べる。\n| 条件を受け入れて続行 | 条件を要件として書き、確かめ方をチェックにする。条件が人の確認（OS の許可など）なら土台のチェックにする |"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T23:26:35+09:00",
+          "def_hash": "sha256:73b9be982e757491448a84d613417a71b71b9bc3584bcd99e27be84726229eb0",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c6.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        }
+      ]
+    }
+  }
+}
