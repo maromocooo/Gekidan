@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: real-check-once/s5-c2
-# def-hash: sha256:c2ba2dc5e649136e0461d4e7189bbb8448b8c99f955d56ae54c0b72cc96d21c2
+# def-hash: sha256:ebd25ab4b7de847e13fdcf7864c9e960f64ca0c4a47c81a312431ed28ee54079
 # 見本 Daihon/examples/v2 の写しで daihon view --serve --port 18798 を起動し、ページを取る（s5-c1 の続きと同じ状態）。
 # 中身（spec.md・personas/・scenarios.md・scenarios/・spikes/・triage.md）の shasum を控えてから、
-# 「判断」の notify-permission の「可に上げる」と同じ送信を、根拠と埋め込まれた合言葉つきで送り、
-# 2 で始まる番号・jq の出力・中身の shasum・取り直したページの「判断」・kill -INT から 5 秒以内に終わることを確かめる。
+# 「判断」の notify-permission の「可に上げる」が送るのと同じ記録（ボタンの data-* と根拠と合言葉。ページのスクリプトと同じく /record へ）を
+# curl -s -i で送り、2 で始まる番号・jq の出力・中身の shasum・取り直したページの「判断」・kill -INT から 5 秒以内に終わることを確かめる。
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
 root="$(pwd)"
@@ -44,7 +44,7 @@ cd "${w}" || exit 1
 git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false commit -qm base || exit 1
 
 log="${d}/server.log"
-daihon view --serve --port ${port} >"${log}" 2>&1 &
+daihon view --serve --port ${port} >"${log}" 2>&1 </dev/null &
 spid=$!
 up=0
 for _ in $(seq 1 40); do
@@ -60,63 +60,65 @@ curl -s --max-time 5 "${base}/" > page.html
 [ -s page.html ] || { echo "NG: curl でページを取れなかった"; exit 1; }
 
 # ページを読む。
-#   form <file> : 「判断」の notify-permission のカードの「可に上げる」のフォームを出す
-#                 （1 行目 REQ、2 行目 送り先、3 行目 根拠の欄の名前、4 行目 合言葉、以降 名前\t値）
+#   form <file>   : 「判断」の notify-permission のカードの「可に上げる」のボタンが送る記録を出す。
+#                   ページのスクリプトは、ボタンの data-* の全部（dataset の名前）と、同じ .rec の input.reason の根拠（reason）と、
+#                   <body> の data-token の合言葉（token）を /record へ送る。
+#                   出力: 1 行目 REQ、2 行目 送り先、3 行目 合言葉、以降 ボタンの data-*（名前\t値、reason と token を除く）
 #   decide <file> : 「判断」のカードに notify-permission が出ていれば PRESENT、出ていなければ ABSENT
 cat > "${d}/parse.py" <<'PY'
 import sys
 from html.parser import HTMLParser
 mode, path = sys.argv[1], sys.argv[2]
 html = open(path, encoding="utf-8", errors="replace").read()
+def ds(name):
+    parts = name[5:].split("-")
+    return parts[0] + "".join(x[:1].upper() + x[1:] for x in parts[1:])
 class P(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.depth = 0; self.tasks = []; self.task = None; self.form = None; self.btn = False; self.kind = False
+        self.body = {}; self.depth = 0; self.tasks = []; self.task = None
+        self.kind = False; self.rec = None; self.btn = None
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
+        cls = a.get("class", "").split()
+        if tag == "body":
+            self.body = a
         if tag == "div":
             self.depth += 1
-            if self.task is None and "task" in a.get("class", "").split():
-                self.task = {"depth": self.depth, "text": "", "kind": "", "forms": []}; self.tasks.append(self.task)
+            if self.task is None and "task" in cls:
+                self.task = {"depth": self.depth, "text": "", "kind": "", "recs": []}; self.tasks.append(self.task)
         if self.task is None:
             return
-        if tag == "span" and "task-kind" in a.get("class", "").split():
+        if tag == "span" and "task-kind" in cls:
             self.kind = True
-        if tag == "form":
-            self.form = {"action": a.get("action", ""), "fields": [], "text_fields": [], "button": ""}
-            self.task["forms"].append(self.form)
-        elif self.form is not None and tag in ("input", "textarea") and a.get("name"):
-            typ = a.get("type", "text" if tag == "input" else "textarea").lower()
-            if typ == "hidden":
-                self.form["fields"].append((a["name"], a.get("value", "")))
-            elif typ in ("text", "textarea", "search", ""):
-                self.form["text_fields"].append(a["name"])
+        elif tag == "span" and "rec" in cls:
+            self.rec = {"inputs": [], "buttons": []}; self.task["recs"].append(self.rec)
+        elif tag == "input" and self.rec is not None:
+            if a.get("type", "text").lower() == "text" and "reason" in cls:
+                self.rec["inputs"].append(a)
         elif tag == "button":
-            self.btn = True
-        if a.get("value"):
-            self.task["text"] += " " + a["value"] + " "
-    def handle_startendtag(self, tag, attrs):
-        self.handle_starttag(tag, attrs)
-        if tag == "div":
-            self.handle_endtag(tag)
+            self.btn = {"attrs": a, "text": ""}
+            if self.rec is not None:
+                self.rec["buttons"].append(self.btn)
     def handle_endtag(self, tag):
         if tag == "div":
             if self.task is not None and self.depth == self.task["depth"]:
-                self.task = None; self.form = None
+                self.task = None; self.rec = None
             self.depth -= 1
-        elif tag == "form":
-            self.form = None
-        elif tag == "button":
-            self.btn = False
         elif tag == "span":
-            self.kind = False
+            if self.kind:
+                self.kind = False
+            elif self.rec is not None and self.btn is None:
+                self.rec = None
+        elif tag == "button":
+            self.btn = None
     def handle_data(self, data):
         if self.task is not None:
             self.task["text"] += data
             if self.kind:
                 self.task["kind"] += data
-            if self.form is not None and self.btn:
-                self.form["button"] += data
+            if self.btn is not None:
+                self.btn["text"] += data
 p = P(); p.feed(html)
 cards = [t for t in p.tasks if "判断" in t["kind"] and "notify-permission" in t["text"]]
 if mode == "decide":
@@ -124,19 +126,19 @@ if mode == "decide":
 if not cards:
     print("MISSING\t「判断」に notify-permission のカードが無い"); sys.exit(0)
 for t in cards:
-    for f in t["forms"]:
-        if "可に上げる" in f["button"]:
-            if not f["text_fields"]:
-                print("MISSING\t「可に上げる」のフォームに根拠を書く欄が無い"); sys.exit(0)
-            tok = [v for k, v in f["fields"] if k == "token"]
-            if not tok or not tok[0]:
-                print("MISSING\t「可に上げる」のフォームに合言葉（token）が無い"); sys.exit(0)
-            print("REQ"); print(f["action"] or "/"); print(f["text_fields"][0]); print(tok[0])
-            for k, v in f["fields"]:
-                if k != "token" and k != f["text_fields"][0]:
-                    print(k + "\t" + v)
-            sys.exit(0)
-print("MISSING\t「判断」の notify-permission のカードに、根拠を書く欄と「可に上げる」のボタンが無い")
+    for r in t["recs"]:
+        for b in r["buttons"]:
+            a = b["attrs"]
+            if "可に上げる" in b["text"] and a.get("data-do"):
+                token = p.body.get("data-token", "")
+                if not token:
+                    print("MISSING\t合言葉（body の data-token）がページに無い"); sys.exit(0)
+                print("REQ"); print(p.body.get("data-record", "") or "/record"); print(token)
+                for k, v in a.items():
+                    if k.startswith("data-") and ds(k) not in ("reason", "token"):
+                        print(ds(k) + "\t" + v)
+                sys.exit(0)
+print("MISSING\t「判断」の notify-permission のカードに「可に上げる」のボタンが無い")
 PY
 
 # 中身の shasum を控える（daihon/ の下の spec.md・personas/・scenarios.md・scenarios/・spikes/・triage.md）
@@ -156,8 +158,8 @@ if [ "$(sed -n 1p "${d}/form.txt")" != "REQ" ]; then
   echo "NG: $(cut -f2 "${d}/form.txt" | head -1)（「可に上げる」の送信を送れない）"; exit 1
 fi
 action="$(sed -n 2p "${d}/form.txt")"
-rname="$(sed -n 3p "${d}/form.txt")"
-token="$(sed -n 4p "${d}/form.txt")"
+token="$(sed -n 3p "${d}/form.txt")"
+echo "ボタンの記録: $(sed -n '4,$p' "${d}/form.txt" | tr '\t\n' '= ')"
 case "${action}" in
   /*) url="${base}${action}" ;;
   *) echo "NG: 送り先がこのサーバの道筋ではない（${action}）"; exit 1 ;;
@@ -166,23 +168,25 @@ esac
 args=()
 while IFS=$'\t' read -r k v; do
   [ -n "${k}" ] && args+=(--data-urlencode "${k}=${v}")
-done < <(sed -n '5,$p' "${d}/form.txt")
+done < <(sed -n '4,$p' "${d}/form.txt")
+args+=(--data-urlencode "reason=${reason_text}")
 args+=(--data-urlencode "token=${token}")
-args+=(--data-urlencode "${rname}=${reason_text}")
 
 fail=0
-code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -X POST "${args[@]}" "${url}")"
+code="$(curl -s -i --max-time 5 -X POST -H 'Content-Type: application/x-www-form-urlencoded' "${args[@]}" "${url}" \
+  | head -1 | awk '{print $2}')"
 case "${code}" in
   2*) echo "OK: 「可に上げる」の送信は ${code}" ;;
   *) echo "NG: 「可に上げる」の送信が ${code:-番号なし}（2 で始まらない）"; fail=1 ;;
 esac
 
-out="$(jq -c '{result, by, summary: .evidence.summary, history: [.history[]?.result]}' daihon/state/spikes/notify-permission.json 2>&1)"
+sf=daihon/state/spikes/notify-permission.json
+out="$(jq -c '{result, by, summary: .evidence.summary, history: [.history[]?.result]}' "${sf}" 2>&1)"
 echo "jq: ${out}"
-jres="$(jq -r '.result' daihon/state/spikes/notify-permission.json 2>/dev/null)"
-jby="$(jq -r '.by' daihon/state/spikes/notify-permission.json 2>/dev/null)"
-jsum="$(jq -r '.evidence.summary' daihon/state/spikes/notify-permission.json 2>/dev/null)"
-jlast="$(jq -r '[.history[]?.result] | last // "（無い）"' daihon/state/spikes/notify-permission.json 2>/dev/null)"
+jres="$(jq -r '.result' "${sf}" 2>/dev/null)"
+jby="$(jq -r '.by' "${sf}" 2>/dev/null)"
+jsum="$(jq -r '.evidence.summary' "${sf}" 2>/dev/null)"
+jlast="$(jq -r '[.history[]?.result] | last // "(none)"' "${sf}" 2>/dev/null)"
 [ "${jres}" = "go" ] && echo "OK: result が go" || { echo "NG: result が ${jres}（go でない）"; fail=1; }
 [ "${jby}" = "human" ] && echo "OK: by が human" || { echo "NG: by が ${jby}（human でない）"; fail=1; }
 if [ "${jsum}" = "${reason_text}" ]; then echo "OK: summary が根拠の文"; else echo "NG: summary が「${jsum}」（「${reason_text}」でない）"; fail=1; fi
@@ -190,7 +194,7 @@ if [ "${jsum}" = "${reason_text}" ]; then echo "OK: summary が根拠の文"; el
 
 snap > "${d}/after.txt" || { echo "NG: shasum を取れなかった"; exit 1; }
 if diff "${d}/before.txt" "${d}/after.txt" >/dev/null; then
-  echo "OK: 控えた中身の shasum が 1 つも変わらない"
+  echo "OK: 控えた中身の shasum が 1 つも変わらない（$(wc -l < "${d}/before.txt" | tr -d ' ') 個）"
 else
   echo "NG: 中身の shasum が変わった"; diff "${d}/before.txt" "${d}/after.txt"; fail=1
 fi

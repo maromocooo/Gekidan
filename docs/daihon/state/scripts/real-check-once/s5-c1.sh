@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: real-check-once/s5-c1
-# def-hash: sha256:50cd98bf3a4529dda3fa382ecc996867c0f7578d84ff241b7bb04f80e89a8e81
+# def-hash: sha256:a4954e2036a64cb3cf58d17dcb54290ab9d22ef0209261022ba50d46b415a309
 # 見本 Daihon/examples/v2 の写しで daihon view --serve --port 18798 を起動し、ページを取って、
-# 「判断」の notify-permission のカードに根拠を書く欄と「可に上げる」のボタン（フォーム）があるかを見る。
-# そのフォームと同じ送信を、根拠つきで合言葉なし / 違う合言葉、埋め込まれた合言葉つきで根拠を空にして送り、
+# 「判断」の notify-permission のカードに根拠を書く入力の欄と「可に上げる」のボタンがあるかを見る。
+# そのボタンが送るのと同じ記録（ボタンの data-* と根拠と合言葉。ページのスクリプトと同じく /record へ）を、
+# 根拠つきで合言葉なし / 違う合言葉、埋め込まれた合言葉つきで根拠を空にして curl -s -i で送り、
 # 前の 2 つが 403、最後が 2 で始まらない番号で断られ、送る前後で daihon/state/ の下の shasum が変わらないことを確かめる。
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
@@ -44,7 +45,7 @@ cd "${w}" || exit 1
 git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false commit -qm base || exit 1
 
 log="${d}/server.log"
-daihon view --serve --port ${port} >"${log}" 2>&1 &
+daihon view --serve --port ${port} >"${log}" 2>&1 </dev/null &
 spid=$!
 up=0
 for _ in $(seq 1 40); do
@@ -63,114 +64,123 @@ curl -s --max-time 5 "${base}/" > page.html
 snap() { find daihon/state -type f -exec shasum {} + | LC_ALL=C sort -k2; }
 snap > "${d}/before.txt" || { echo "NG: shasum を取れなかった"; exit 1; }
 
-# 「判断」の notify-permission のカードから、根拠の欄と「可に上げる」のボタンのあるフォームを読み取る。
-# 出力: 1 行目 = 送り先、2 行目 = 根拠の欄の名前、3 行目 = 合言葉の値、以降 = 送る項目（名前\t値、根拠と合言葉を除く）
+# 「判断」（task-kind が 判断）の notify-permission のカードから、根拠を書く入力の欄と「可に上げる」のボタンを読み取る。
+# ページのスクリプトは、ボタンの data-* の全部（dataset の名前）と、同じ .rec の input.reason の根拠（reason）と、
+# <body> の data-token の合言葉（token）を /record へ送る。
+# 出力: 1 行目 REQ、2 行目 送り先、3 行目 合言葉、以降 ボタンの data-*（名前\t値、reason と token を除く）
 cat > "${d}/parse.py" <<'PY'
 import sys
 from html.parser import HTMLParser
 html = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+def ds(name):
+    parts = name[5:].split("-")
+    return parts[0] + "".join(x[:1].upper() + x[1:] for x in parts[1:])
 class P(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.depth = 0; self.tasks = []; self.task = None; self.form = None; self.btn = False
+        self.body = {}; self.depth = 0; self.tasks = []; self.task = None
+        self.kind = False; self.rec = None; self.btn = None
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
+        cls = a.get("class", "").split()
+        if tag == "body":
+            self.body = a
         if tag == "div":
             self.depth += 1
-            if self.task is None and "task" in a.get("class", "").split():
-                self.task = {"depth": self.depth, "text": "", "forms": []}; self.tasks.append(self.task)
+            if self.task is None and "task" in cls:
+                self.task = {"depth": self.depth, "text": "", "kind": "", "recs": []}; self.tasks.append(self.task)
         if self.task is None:
             return
-        if tag == "form":
-            self.form = {"action": a.get("action", ""), "fields": [], "text_fields": [], "button": ""}
-            self.task["forms"].append(self.form)
-        elif self.form is not None and tag in ("input", "textarea") and a.get("name"):
-            typ = a.get("type", "text" if tag == "input" else "textarea").lower()
-            if typ == "hidden":
-                self.form["fields"].append((a["name"], a.get("value", "")))
-            elif typ in ("text", "textarea", "search", ""):
-                self.form["text_fields"].append(a["name"])
+        if tag == "span" and "task-kind" in cls:
+            self.kind = True
+        elif tag == "span" and "rec" in cls:
+            self.rec = {"inputs": [], "buttons": []}; self.task["recs"].append(self.rec)
+        elif tag == "input" and self.rec is not None:
+            if a.get("type", "text").lower() == "text" and "reason" in cls:
+                self.rec["inputs"].append(a)
         elif tag == "button":
-            self.btn = True
-        for k in ("value",):
-            if a.get(k):
-                self.task["text"] += " " + a[k] + " "
-    def handle_startendtag(self, tag, attrs):
-        self.handle_starttag(tag, attrs)
-        if tag == "div":
-            self.handle_endtag(tag)
+            self.btn = {"attrs": a, "text": ""}
+            if self.rec is not None:
+                self.rec["buttons"].append(self.btn)
     def handle_endtag(self, tag):
         if tag == "div":
             if self.task is not None and self.depth == self.task["depth"]:
-                self.task = None; self.form = None
+                self.task = None; self.rec = None
             self.depth -= 1
-        elif tag == "form":
-            self.form = None
+        elif tag == "span":
+            if self.kind:
+                self.kind = False
+            elif self.rec is not None and self.btn is None:
+                self.rec = None
         elif tag == "button":
-            self.btn = False
+            self.btn = None
     def handle_data(self, data):
         if self.task is not None:
             self.task["text"] += data
-            if self.form is not None and self.btn:
-                self.form["button"] += data
+            if self.kind:
+                self.task["kind"] += data
+            if self.btn is not None:
+                self.btn["text"] += data
 p = P(); p.feed(html)
-cards = [t for t in p.tasks if "判断" in t["text"] and "notify-permission" in t["text"]]
+cards = [t for t in p.tasks if "判断" in t["kind"] and "notify-permission" in t["text"]]
 if not cards:
     print("MISSING\t「判断」に notify-permission のカードが無い"); sys.exit(0)
 for t in cards:
-    for f in t["forms"]:
-        if "可に上げる" in f["button"]:
-            if not f["text_fields"]:
-                print("MISSING\t「可に上げる」のフォームに根拠を書く欄が無い"); sys.exit(0)
-            tok = [v for k, v in f["fields"] if k == "token"]
-            if not tok or not tok[0]:
-                print("MISSING\t「可に上げる」のフォームに合言葉（token）が無い"); sys.exit(0)
-            print("REQ"); print(f["action"] or "/"); print(f["text_fields"][0]); print(tok[0])
-            for k, v in f["fields"]:
-                if k != "token" and k != f["text_fields"][0]:
-                    print(k + "\t" + v)
-            sys.exit(0)
-print("MISSING\t「判断」の notify-permission のカードに、根拠を書く欄と「可に上げる」のボタンが無い")
+    for r in t["recs"]:
+        for b in r["buttons"]:
+            a = b["attrs"]
+            if "可に上げる" in b["text"] and a.get("data-do"):
+                if not r["inputs"]:
+                    print("MISSING\t「可に上げる」のボタンのそばに根拠を書く入力の欄が無い"); sys.exit(0)
+                token = p.body.get("data-token", "")
+                if not token:
+                    print("MISSING\t合言葉（body の data-token）がページに無い"); sys.exit(0)
+                print("REQ"); print(p.body.get("data-record", "") or "/record"); print(token)
+                for k, v in a.items():
+                    if k.startswith("data-") and ds(k) not in ("reason", "token"):
+                        print(ds(k) + "\t" + v)
+                sys.exit(0)
+print("MISSING\t「判断」の notify-permission のカードに、根拠を書く入力の欄と「可に上げる」のボタンが無い")
 PY
 python3 -I "${d}/parse.py" page.html > "${d}/form.txt" || { echo "NG: ページを読み取れなかった"; exit 1; }
-kind="$(sed -n 1p "${d}/form.txt")"
-if [ "${kind}" != "REQ" ]; then
+if [ "$(sed -n 1p "${d}/form.txt")" != "REQ" ]; then
   echo "NG: $(cut -f2 "${d}/form.txt" | head -1)"; exit 1
 fi
-echo "OK: 「判断」の notify-permission に、根拠を書く欄と「可に上げる」のボタンがある"
+echo "OK: 「判断」の notify-permission のカードに、根拠を書く入力の欄と「可に上げる」のボタンがある"
 action="$(sed -n 2p "${d}/form.txt")"
-rname="$(sed -n 3p "${d}/form.txt")"
-token="$(sed -n 4p "${d}/form.txt")"
+token="$(sed -n 3p "${d}/form.txt")"
+echo "ボタンの記録: $(sed -n '4,$p' "${d}/form.txt" | tr '\t\n' '= ')"
 case "${action}" in
   /*) url="${base}${action}" ;;
   *) echo "NG: 送り先がこのサーバの道筋ではない（${action}）"; exit 1 ;;
 esac
 
-# send <合言葉（空なら付けない）> <根拠> → 番号を出す
+# send <合言葉（空なら付けない）> <根拠> → curl -s -i の応答の 1 行目の番号を出す
 send() {
-  args=()
+  local args=() k v
   while IFS=$'\t' read -r k v; do
     [ -n "${k}" ] && args+=(--data-urlencode "${k}=${v}")
-  done < <(sed -n '5,$p' "${d}/form.txt")
+  done < <(sed -n '4,$p' "${d}/form.txt")
+  args+=(--data-urlencode "reason=$2")
   [ -n "$1" ] && args+=(--data-urlencode "token=$1")
-  args+=(--data-urlencode "${rname}=$2")
-  curl -s -o /dev/null -w '%{http_code}' --max-time 5 -X POST "${args[@]}" "${url}"
+  curl -s -i --max-time 5 -X POST -H 'Content-Type: application/x-www-form-urlencoded' "${args[@]}" "${url}" \
+    | head -1 | awk '{print $2}'
 }
 
 fail=0
 c1="$(send "" "${reason_text}")"
-if [ "${c1}" = "403" ]; then echo "OK: 合言葉の無い送信は 403"; else echo "NG: 合言葉の無い送信が ${c1}（403 でない）"; fail=1; fi
+if [ "${c1}" = "403" ]; then echo "OK: 合言葉の無い送信は 403"; else echo "NG: 合言葉の無い送信が ${c1:-番号なし}（403 でない）"; fail=1; fi
 c2="$(send "wrong-${token}-x" "${reason_text}")"
-if [ "${c2}" = "403" ]; then echo "OK: 違う合言葉の送信は 403"; else echo "NG: 違う合言葉の送信が ${c2}（403 でない）"; fail=1; fi
+if [ "${c2}" = "403" ]; then echo "OK: 違う合言葉の送信は 403"; else echo "NG: 違う合言葉の送信が ${c2:-番号なし}（403 でない）"; fail=1; fi
 c3="$(send "${token}" "")"
 case "${c3}" in
-  2*|000|"") echo "NG: 根拠が空の送信が ${c3:-番号なし}（2 で始まらない番号で断られていない）"; fail=1 ;;
+  2*|"") echo "NG: 根拠が空の送信が ${c3:-番号なし}（2 で始まらない番号で断られていない）"; fail=1 ;;
   *) echo "OK: 根拠が空の送信は ${c3} で断られた" ;;
 esac
 
 snap > "${d}/after.txt" || { echo "NG: shasum を取れなかった"; exit 1; }
 if diff "${d}/before.txt" "${d}/after.txt" >/dev/null; then
-  echo "OK: 送る前後で daihon/state/ の下の shasum が変わらない"
+  echo "OK: 送る前後で daihon/state/ の下の shasum が 1 つも変わらない（$(wc -l < "${d}/before.txt" | tr -d ' ') 個）"
 else
   echo "NG: 送る前後で daihon/state/ の下の shasum が変わった"; diff "${d}/before.txt" "${d}/after.txt"; fail=1
 fi

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s3-c11
-# def-hash: sha256:1292ce49b2915120b6c96a8b85cebf4ff43f3b9f9b917ba2c07a6fff7a08e66e
+# def-hash: sha256:a58cc5cdbf27a5b601dd5c05408ab9753e07e09e722f4d5344f667fbb834b757
 #
 # s1-c1・s2-c1・s3-c1・s3-c2・s3-c3・s3-c6〜s3-c10 の下ごしらえ（Daihon/examples/v2 を一時ディレクトリに写して git にコミットし、
 # perl で台本を書き換えて `daihon check done-notify s2-c2 --fail` を記録し、`daihon view --serve --port 18787` を起動して
@@ -9,10 +9,11 @@
 # 詰まりの発見 f-20261202-session-handoff-9 を置く）をしてから、s3-c11 の操作を踏む:
 #   `git add -A && git commit -qm approved` のあと、daihon/personas/two-machine-dev.md の `## 環境` の下に
 #   `- 外出先ではタブレットも使う` を足し、curl でページを取り直す（s3-c5 の断られる送信は状態を変えない前提なので省く）
-# 確かめること（取り直したページで）:
-#   - 「あなたがやること」に two-machine-dev の承認がある
-#   - two-machine-dev のペルソナのカードに「前回の承認から書き換わった」の印がある
-#   - カードの「環境」の見出しに変更の印があり、ほかの見出し（人物像・目的・前提知識・我慢できないこと）には無い
+# 確かめること:
+#   - 足す前のページの「あなたがやること」には two-machine-dev の承認が無く、取り直したページには戻っている
+#   - その承認のカードに、環境が変わったことと「読んで承認する」のボタンがある
+#   - ページの中の <dialog> の two-machine-dev で、足した「外出先ではタブレットも使う」の行にだけ変更の印が付き、
+#     ほかの行（ペルソナのファイルの見出しと中身の行）には印が無い。その <dialog> の中に「承認する」のボタンがある
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
 
@@ -393,152 +394,237 @@ fi
 # s3-c11 の操作: commit してから two-machine-dev の「## 環境」の下に 1 行足し、ページを取り直す
 ( git add -A && $G commit -qm approved )
 rc=$?
-if [ "$rc" -ne 0 ]; then
+if [ "${rc}" -ne 0 ]; then
   echo "FAIL: git add -A && git commit -qm approved の終了コードが ${rc}" >&2
   exit 1
 fi
-PERSONA=daihon/personas/two-machine-dev.md
-if ! grep -q '^## 環境' "$PERSONA"; then
-  echo "FAIL: $PERSONA に「## 環境」の見出しが無い" >&2
+curl -s --max-time 5 "${BASE}/" > "${WORK}/before2.html"
+if [ ! -s "${WORK}/before2.html" ]; then
+  echo "FAIL: commit のあと curl でページを取れなかった" >&2
   exit 1
 fi
-perl -pi -e 's/^(## 環境\n)/$1- 外出先ではタブレットも使う\n/' "$PERSONA" || { echo "FAIL: ペルソナに 1 行足せなかった" >&2; exit 1; }
-if ! grep -q '^- 外出先ではタブレットも使う$' "$PERSONA"; then
+PERSONA=daihon/personas/two-machine-dev.md
+if ! grep -q '^## 環境' "${PERSONA}"; then
+  echo "FAIL: ${PERSONA} に「## 環境」の見出しが無い" >&2
+  exit 1
+fi
+perl -pi -e 's/^(## 環境\n)/$1- 外出先ではタブレットも使う\n/' "${PERSONA}" || { echo "FAIL: ペルソナに 1 行足せなかった" >&2; exit 1; }
+if ! grep -q '^- 外出先ではタブレットも使う$' "${PERSONA}"; then
   echo "FAIL: ペルソナに 1 行足せなかった" >&2
   exit 1
 fi
-curl -s --max-time 5 "$BASE/" > "$WORK/after2.html"
-if [ ! -s "$WORK/after2.html" ]; then
+curl -s --max-time 5 "${BASE}/" > "${WORK}/after2.html"
+if [ ! -s "${WORK}/after2.html" ]; then
   echo "FAIL: ペルソナを書き換えたあと curl でページを取り直せなかった" >&2
   exit 1
 fi
-[ -n "${KANTOKU_KEEP_PAGE:-}" ] && cp "$WORK/after2.html" "$KANTOKU_KEEP_PAGE"
 
 # 取り直したページを確かめる
-cat > "$WORK/check.py" <<'CHECK_PY'
+cat > "${WORK}/check.py" <<'CHECK_PY'
 import sys, re
 sys.path.insert(0, sys.argv[1])
 from parse import load, Node
 
-root, _ = load(sys.argv[2])
-persona_file = sys.argv[3]
-SECTIONS = re.findall(r"^## (.+?)\s*$", open(persona_file, encoding="utf-8").read(), re.M)
-
-order = []
-def walk(n):
-    for c in n.children:
-        if isinstance(c, Node):
-            order.append(c); walk(c)
-walk(root)
+before_root, _ = load(sys.argv[2])
+root, _ = load(sys.argv[3])
+persona_file = sys.argv[4]
+ADDED = "外出先ではタブレットも使う"
+PID = "two-machine-dev"
+PID_RE = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(PID) + r"(?![A-Za-z0-9-])")
 
 def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
+def nodes_of(r):
+    out = []
+    def walk(n):
+        for c in n.children:
+            if isinstance(c, Node):
+                out.append(c); walk(c)
+    walk(r)
+    return out
+
 def innermost(pred, nodes):
     hits = [n for n in nodes if pred(n)]
-    return [n for n in hits if not any(isinstance(c, Node) and pred(c) for c in n.iter())]
+    return [n for n in hits if not any(pred(c) for c in n.iter())]
+
+def buttons_in(n):
+    for b in n.iter():
+        if b.tag == "button":
+            yield norm(b.text())
+        elif b.tag == "input" and b.attrs.get("type", "").lower() in ("submit", "button"):
+            yield norm(b.attrs.get("value", ""))
 
 fail = 0
 def bad(msg):
     global fail
     print("FAIL: " + msg, file=sys.stderr); fail = 1
 
-# 1. 「あなたがやること」に two-machine-dev の承認
-heads = innermost(lambda n: n.tag not in ("script", "style", "title") and "あなたがやること" in n.text(), order)
-if not heads:
-    bad("取り直したページに「あなたがやること」の欄が無い")
-else:
+def todo_region(r):
+    order = nodes_of(r)
+    heads = innermost(lambda n: n.tag not in ("script", "style", "title", "dialog") and "あなたがやること" in n.text()
+                      and not any(a.tag == "dialog" for a in n.ancestors()), order)
+    if not heads:
+        return None
     head = heads[0]
     sec = next((a for a in head.ancestors() if a.tag == "section"), None)
     if sec is not None:
-        region = [n for n in sec.iter()]
-    else:
-        start = order.index(head)
-        region = []
-        for n in order[start:]:
-            if n is not head and n.tag in ("h1", "h2") and head not in n.ancestors() and n not in head.ancestors():
-                break
-            region.append(n)
+        return [n for n in sec.iter() if n.tag != "dialog" and not any(a.tag == "dialog" for a in n.ancestors())]
+    start = order.index(head)
+    region = []
+    for n in order[start:]:
+        if n is not head and n.tag in ("h1", "h2") and head not in n.ancestors() and n not in head.ancestors():
+            break
+        if n.tag == "dialog" or any(a.tag == "dialog" for a in n.ancestors()):
+            continue
+        region.append(n)
+    return region
+
+def approval_card(r):
+    # 「あなたがやること」の中で two-machine-dev を指す、承認の項目（カード）を探す
+    region = todo_region(r)
+    if region is None:
+        return None, False
     rset = set(id(n) for n in region)
     def is_item(n):
-        t = n.text()
-        return re.search(r"(?<![A-Za-z0-9-])two-machine-dev(?![A-Za-z0-9-])", t + " " + n.attrtext()) is not None
-    items = innermost(is_item, region)
-    ok = False
-    for it in items:
-        # 項目を、ほかの項目（あなたがやることの見出しを含む範囲）に出ない所まで広げて、承認の項目か見る
+        return PID_RE.search(n.text() + " " + n.attrtext()) is not None
+    for it in innermost(is_item, region):
         cur = it
         while cur.parent is not None and id(cur.parent) in rset and "あなたがやること" not in cur.parent.text() \
-                and not re.search(r"(sakka consult|s\d+-c\d+)", cur.parent.text()):
+                and not re.search(r"(sakka consult|(?<![A-Za-z0-9-])s\d+-c\d+(?![A-Za-z0-9-]))", cur.parent.text()):
             cur = cur.parent
-        t = norm(cur.text())
-        if "承認" in t:
-            ok = True; break
-    if ok:
-        print("OK: 「あなたがやること」に two-machine-dev の承認が戻っている")
-    else:
-        bad("「あなたがやること」に two-machine-dev の承認が無い")
+        if "承認" in norm(cur.text()):
+            return cur, True
+    return None, True
 
-# 2. ペルソナのカード
-def is_card(n):
-    if n.tag in ("script", "style"):
-        return False
-    hs = [h for h in n.iter() if re.fullmatch(r"h[1-6]", h.tag)]
-    return "@two-machine-dev" in norm(n.text()) and any("人物像" in h.text() for h in hs) and len([h for h in hs if "人物像" in h.text()]) == 1
-cards = innermost(is_card, order)
-if not cards:
-    bad("取り直したページに two-machine-dev のペルソナのカードが見つからない")
-    sys.exit(1)
-card = cards[0]
-ctext = norm(card.text())
-if "前回の承認から書き換わった" in ctext:
-    print("OK: two-machine-dev のペルソナのカードに「前回の承認から書き換わった」の印がある")
+# 1. 足す前は承認が無く、取り直したページには戻っている
+bcard, bfound = approval_card(before_root)
+if not bfound:
+    bad("足す前のページに「あなたがやること」の欄が無い")
+elif bcard is not None:
+    bad("足す前（承認して commit した直後）のページの「あなたがやること」にすでに two-machine-dev の承認がある: " + norm(bcard.text())[:160])
 else:
-    bad("two-machine-dev のペルソナのカードに「前回の承認から書き換わった」の印が無い: " + ctext[:160])
+    print("OK: 足す前のページの「あなたがやること」には two-machine-dev の承認が無い")
 
-# 3. 見出しごとの変更の印
-MARK_WORD = re.compile(r"(変更|変わった|書き換わ|更新|追加|changed|modified|updated)", re.I)
-MARK_ATTR = re.compile(r"(chg|change|changed|modified|diff|updated|dirty|\bnew\b|mark)", re.I)
-def heading_name(h):
-    t = norm(h.text())
-    names = [s for s in SECTIONS if s in t]
-    return max(names, key=len) if names else None
-def marked(h, name):
-    # 見出しの文字（名前を除く）に変更の言葉があるか、見出しや見出しの中の要素・
-    # その見出しだけを持つ包み（div など）・直後の兄弟の小さな印に、変更を表す class などがあるか
-    rest = norm(h.text()).replace(name, "")
+card, found = approval_card(root)
+if not found:
+    bad("取り直したページに「あなたがやること」の欄が無い")
+elif card is None:
+    bad("取り直したページの「あなたがやること」に two-machine-dev の承認が戻っていない")
+else:
+    ct = norm(card.text())
+    print("OK: 取り直したページの「あなたがやること」に two-machine-dev の承認が戻っている")
+    if "環境" in ct and re.search(r"(変わ|変更|書き換わ)", ct):
+        print("OK: 承認のカードに環境が変わったことが出ている")
+    else:
+        bad("承認のカードに環境が変わったことが出ていない: " + ct[:200])
+    if any("読んで承認する" in t for t in buttons_in(card)):
+        print("OK: 承認のカードに「読んで承認する」のボタンがある")
+    else:
+        bad("承認のカードに「読んで承認する」のボタンが無い: " + ct[:200])
+
+# 2. ページの中の <dialog> の two-machine-dev
+dlgs = [n for n in nodes_of(root) if n.tag == "dialog" and PID_RE.search(n.attrtext() + " " + n.text())]
+if not dlgs:
+    bad("取り直したページに two-machine-dev の <dialog> が無い")
+    sys.exit(1)
+dlg = dlgs[0]
+print("OK: ページの中に two-machine-dev の <dialog> がある")
+
+# ペルソナのファイルの行（見出しと中身）を、<dialog> の中の行の要素に対応づける
+def md_plain(line):
+    t = line.strip()
+    t = re.sub(r"^#+\s*", "", t)
+    t = re.sub(r"^[-*]\s+", "", t)
+    t = re.sub(r"`([^`]*)`", r"\1", t)
+    t = re.sub(r"\*\*([^*]*)\*\*", r"\1", t)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    return norm(t)
+
+lines = []
+src_lines = open(persona_file, encoding="utf-8").read().splitlines()
+if src_lines and src_lines[0].strip() == "---":
+    # 先頭の front matter（--- で挟んだ部分）はページに出す行ではないので外す
+    end = next((i for i in range(1, len(src_lines)) if src_lines[i].strip() == "---"), 0)
+    src_lines = src_lines[end + 1:]
+for raw in src_lines:
+    if not raw.strip() or raw.strip().startswith("<!--"):
+        continue
+    if raw.startswith("# "):
+        continue  # ペルソナの名前（モーダルの題）
+    p = md_plain(raw)
+    if p:
+        lines.append((p, raw.startswith("#")))
+
+LINE_TAGS = ("li", "p", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "td")
+dnodes = [n for n in dlg.iter()]
+MARK_WORD = re.compile(r"(変更|変わった|書き換わ|追加|更新|changed|modified|updated)", re.I)
+MARK_ATTR = re.compile(r"(chg|change|diff|modified|updated|added|\bnew\b|\bmark)", re.I)
+
+def line_elem(text, heading):
+    def pred(n):
+        if n.tag not in LINE_TAGS:
+            return False
+        if heading and not re.fullmatch(r"h[1-6]", n.tag) and n.tag not in ("dt",):
+            # 見出しの行は、見出しの要素（無ければ summary など）で探す
+            return False
+        t = norm(n.text())
+        return text in t
+    hits = innermost(pred, dnodes)
+    if hits:
+        return hits[0]
+    if heading:
+        return None
+    return None
+
+def marked(el, text):
+    rest = norm(el.text()).replace(text, "", 1)
     if MARK_WORD.search(rest):
         return True
-    nodes = [h] + list(h.iter())
-    p = h.parent
-    if p is not None and p is not card and len([x for x in p.iter() if re.fullmatch(r"h[1-6]", x.tag)]) == 1:
-        nodes.append(p)
-    for n in nodes:
+    for n in [el] + list(el.iter()):
+        if n.tag in ("mark", "ins"):
+            return True
         for k, v in n.attrs.items():
             if k in ("class", "title", "aria-label") or k.startswith("data-"):
                 if MARK_ATTR.search(v) or MARK_WORD.search(v):
                     return True
     return False
 
-seen = {}
-for h in card.iter():
-    if re.fullmatch(r"h[1-6]", h.tag):
-        name = heading_name(h)
-        if name and name not in seen:
-            seen[name] = marked(h, name)
-if "環境" not in seen:
-    bad("two-machine-dev のペルソナのカードに「環境」の見出しが無い")
-elif seen["環境"]:
-    print("OK: 「環境」の見出しに変更の印が付いている")
+added_ok = None
+others_marked, missing = [], []
+for text, heading in lines:
+    el = line_elem(text, heading)
+    if el is None:
+        if text == ADDED:
+            added_ok = False
+            bad("two-machine-dev の <dialog> に足した「" + ADDED + "」の行が無い")
+        elif not heading:
+            missing.append(text)
+        continue
+    m = marked(el, text)
+    if text == ADDED:
+        added_ok = m
+        if m:
+            print("OK: <dialog> の「" + ADDED + "」の行に変更の印が付いている")
+        else:
+            bad("<dialog> の「" + ADDED + "」の行に変更の印が付いていない: " + norm(el.text())[:120])
+    elif m:
+        others_marked.append(text)
+if added_ok is None:
+    bad("ペルソナのファイルに足した「" + ADDED + "」の行が見つからない")
+if missing:
+    print("NOTE: <dialog> に行の要素として見つからなかった行（印の確かめから外した）: " + " / ".join(missing), file=sys.stderr)
+if others_marked:
+    bad("<dialog> の、足した行のほかの行にも変更の印が付いている: " + " / ".join(others_marked))
 else:
-    bad("「環境」の見出しに変更の印が付いていない")
-others = [n for n, m in seen.items() if n != "環境" and m]
-if others:
-    bad("「環境」のほかの見出しにも変更の印が付いている: " + "・".join(others))
+    print("OK: <dialog> の、足した行のほかの行（" + str(len(lines) - 1 - len(missing)) + " 行）には変更の印が無い")
+
+if any(t == "承認する" or (("承認する" in t) and "読んで" not in t) for t in buttons_in(dlg)):
+    print("OK: two-machine-dev の <dialog> の中に「承認する」のボタンがある")
 else:
-    print("OK: ほかの見出し（" + "・".join(n for n in seen if n != "環境") + "）には印が付いていない")
+    bad("two-machine-dev の <dialog> の中に「承認する」のボタンが無い")
 sys.exit(fail)
 CHECK_PY
-python3 -I "$WORK/check.py" "$WORK" "$WORK/after2.html" "$PERSONA" || fail=1
+python3 -I "${WORK}/check.py" "${WORK}" "${WORK}/before2.html" "${WORK}/after2.html" "${PERSONA}" || fail=1
 
-exit "$fail"
+exit "${fail}"

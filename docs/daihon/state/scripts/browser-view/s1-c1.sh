@@ -1,172 +1,174 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c1
-# def-hash: sha256:ab2db51afed03eac8abbfc0429e602447b4d5e172e393bbc9a85379e30a9eddc
+# def-hash: sha256:8eb3a0c1308f8dc2c714d6d7e4506922297c2ec426c8fb3f0a1df192ae61f977
 #
-# Daihon/examples/v2 を一時ディレクトリに写して git に 1 回コミットし、
-# `daihon view --out view.html` → textutil で view.txt を作る（終了コード 0）。
-# view.txt のペルソナの欄で、承認待ちの two-machine-dev（「前回の承認から書き換わった」の印つき）が
-# 承認済みの solo-dev より上に出て、どちらも人物像と「我慢できないこと」が読め、
-# 目的・前提知識・環境・しないことが view.html の <details> の中にあるかを確かめる。
-# 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
+# Daihon/examples/v2 を一時ディレクトリに写し、git に 1 回コミットしてから
+# `daihon view --out view.html` と textutil で view.txt を作り、
+#   - 終了コードが 0
+#   - ペルソナの欄が 1 人 1 行（中身はその場に広げず）で、承認待ちの two-machine-dev が
+#     「前回の承認から書き換わった」の印つきで承認済みの solo-dev より上に並び、行ごとに「読む」のボタンがある
+#   - ペルソナの中身はページの中の <dialog> にあり、その中で人物像と「我慢できないこと」が先に出て、
+#     目的・前提知識・環境・しないことは <details> の中にある
+# を確かめる。終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
 
 ROOT="$(pwd)"
-export PATH="$ROOT/.tools/bin:$HOME/.cargo/bin:$PATH"
+export PATH="${ROOT}/.tools/bin:${HOME}/.cargo/bin:${PATH}"
 
 for cmd in git textutil daihon perl; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "SKIP: $cmd が見つからない" >&2
+  if ! command -v "${cmd}" >/dev/null 2>&1; then
+    echo "SKIP: ${cmd} が見つからない" >&2
     exit 77
   fi
 done
-if [ ! -d "$ROOT/Daihon/examples/v2" ]; then
+if [ ! -d "${ROOT}/Daihon/examples/v2" ]; then
   echo "SKIP: Daihon/examples/v2 が無い" >&2
   exit 77
 fi
 
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/kantoku-s1-c1.XXXXXX")" || exit 77
-cleanup() { rm -rf "$WORK"; }
-trap cleanup EXIT
+d="$(mktemp -d "${TMPDIR:-/tmp}/kantoku-s1-c1.XXXXXX")" || exit 77
+trap 'rm -rf "${d}"' EXIT
 
-cp -R "$ROOT/Daihon/examples/v2" "$WORK/try-view" || { echo "FAIL: 例のコピーに失敗" >&2; exit 1; }
-cd "$WORK/try-view" || exit 1
+cp -R "${ROOT}/Daihon/examples/v2" "${d}/try-view" || { echo "FAIL: 見本の写しに失敗" >&2; exit 1; }
+cd "${d}/try-view" || exit 1
 
-(
-  git init -q &&
-  git -c user.name=kantoku -c user.email=kantoku@example.invalid add -A &&
-  git -c user.name=kantoku -c user.email=kantoku@example.invalid commit -qm base &&
-  daihon view --out view.html &&
-  textutil -convert txt -stdout view.html > view.txt
-)
-rc=$?
-if [ "$rc" -ne 0 ]; then
-  echo "FAIL: daihon view --out view.html と textutil の終了コードが ${rc}" >&2
+export GIT_AUTHOR_NAME=kantoku GIT_AUTHOR_EMAIL=kantoku@example.invalid
+export GIT_COMMITTER_NAME=kantoku GIT_COMMITTER_EMAIL=kantoku@example.invalid
+
+git init -q && git add -A && git commit -qm base && daihon view --out view.html && textutil -convert txt -stdout view.html > view.txt
+code=$?
+if [ "${code}" -ne 0 ]; then
+  echo "FAIL: コマンドの終了コードが ${code}" >&2
   exit 1
 fi
-if [ ! -s view.txt ] || [ ! -s view.html ]; then
-  echo "FAIL: view.txt か view.html が空か無い" >&2
-  exit 1
-fi
+[ -s view.html ] || { echo "FAIL: view.html が無い" >&2; exit 1; }
 
-PDIR="daihon/personas"
-if [ ! -f "$PDIR/two-machine-dev.md" ] || [ ! -f "$PDIR/solo-dev.md" ]; then
-  echo "FAIL: 例のペルソナのファイルが見つからない" >&2
-  exit 1
-fi
+perl - view.html <<'PERL'
+use strict;
+use warnings;
+use utf8;
+binmode STDOUT, ':encoding(UTF-8)';
+binmode STDERR, ':encoding(UTF-8)';
 
-# ---- view.txt: 並び・印・人物像・我慢できないこと ----
-# ペルソナのカードの頭 = そのペルソナの id を含み、6 行以内に「人物像」が続く最初の行。
-# 比べるときは空白をすべて除く。
-perl -CSD -Mutf8 -e '
-  use strict; use warnings;
-  local $/; my $txt = <STDIN>;
-  my @l = map { (my $n = $_) =~ s/\s+//g; $n } split /\n/, $txt;
-  my $fail = 0;
-  sub card {
-    my ($id) = @_;
-    for my $i (0..$#l) {
-      next unless index($l[$i], $id) >= 0;
-      for my $j ($i..($i+6 > $#l ? $#l : $i+6)) {
-        return ($i, $j) if index($l[$j], "人物像") >= 0;
+my $file = shift @ARGV;
+open my $fh, '<:encoding(UTF-8)', $file or die "FAIL: view.html を開けない\n";
+local $/;
+my $html = <$fh>;
+close $fh;
+
+my @fails;
+sub fail { push @fails, shift; }
+
+my @personas = (
+  {
+    id => 'two-machine-dev', name => '2 台のマシンを行き来する人',
+    top => '家の Linux のデスクトップと、持ち歩く macOS のノート PC を使い分けて開発している',
+    hate => '引き継いだはずの作業が、もう片方のマシンで見つからないこと',
+    folded => [
+      ['目的', '片方のマシンで始めた作業を、もう片方のマシンで同じところから続けたい'],
+      ['前提知識', 'SSH で別のマシンに入れる'],
+      ['環境', 'Linux のデスクトップ（外付けキーボード）と macOS のノート PC'],
+    ],
+  },
+  {
+    id => 'solo-dev', name => 'ひとりで開発する人',
+    top => 'ひとりで小さなプロダクトを開発している',
+    hate => '何が起きたか分からないまま黙って終わるコマンド',
+    folded => [
+      ['目的', '作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい'],
+      ['前提知識', 'シェルの基本操作、環境変数、終了コードは分かる'],
+      ['環境', 'macOS のノート PC 1 台。内蔵キーボードを使う'],
+      ['しないこと', '設定ファイルを手で書くこと'],
+    ],
+  },
+);
+
+# --- ページの中のモーダル（<dialog>） ---
+my @dialogs = ($html =~ /(<dialog\b.*?<\/dialog>)/sg);
+fail('ページに <dialog> が無い') unless @dialogs;
+
+(my $nodialog = $html) =~ s/<dialog\b.*?<\/dialog>//sg;
+
+# --- ペルソナの欄（<dialog> を除いた部分） ---
+my $section;
+if ($nodialog =~ /<h2\b[^>]*>(?:[^<]|<(?!\/h2)[^>]*>)*ペルソナ(?:[^<]|<(?!\/h2)[^>]*>)*<\/h2>(.*?)(?=<h2\b|<script\b|\z)/s) {
+  $section = $1;
+} else {
+  fail('ペルソナの欄（見出し）が見つからない');
+}
+
+if (defined $section) {
+  my $two_re  = qr/two-machine-dev|2 台のマシンを行き来する人/;
+  my $solo_re = qr/solo-dev|ひとりで開発する人/;
+  my ($p2, $ps) = (-1, -1);
+  $p2 = $-[0] if $section =~ $two_re;
+  $ps = $-[0] if $section =~ $solo_re;
+  if ($p2 < 0) { fail('ペルソナの欄に two-machine-dev の行が無い'); }
+  if ($ps < 0) { fail('ペルソナの欄に solo-dev の行が無い'); }
+  if ($p2 >= 0 && $ps >= 0) {
+    if ($p2 > $ps) {
+      fail('承認待ちの two-machine-dev が承認済みの solo-dev より上に並んでいない');
+    } else {
+      my $row2 = substr($section, $p2, $ps - $p2);
+      my $rows = substr($section, $ps);
+      fail('two-machine-dev の行に「前回の承認から書き換わった」の印が無い')
+        unless $row2 =~ /前回の承認から書き換わった/;
+      fail('two-machine-dev の行に承認待ちの印が無い') unless $row2 =~ /承認待ち/;
+      fail('solo-dev の行に承認済みの印が無い') unless $rows =~ /承認済み/;
+      my $btn = qr/<button\b[^>]*>(?:[^<]|<(?!\/button)[^>]*>)*?読む/;
+      fail('two-machine-dev の行に「読む」のボタンが無い') unless $row2 =~ $btn;
+      fail('solo-dev の行に「読む」のボタンが無い') unless $rows =~ $btn;
+    }
+  }
+  # 1 人 1 行: 中身（人物像・我慢できないこと・目的など）は欄に広げず、モーダルに入れる
+  for my $p (@personas) {
+    for my $t ($p->{top}, $p->{hate}, map { $_->[1] } @{ $p->{folded} }) {
+      if (index($section, $t) >= 0) {
+        fail($p->{id} . ' の中身がペルソナの欄にそのまま広がっている（1 人 1 行でない）: ' . $t);
+        last;
       }
     }
-    return (-1, -1);
   }
-  my ($t, $tp) = card("two-machine-dev");
-  my ($s, $sp) = card("solo-dev");
-  if ($t < 0) { print STDERR "FAIL: view.txt に two-machine-dev のペルソナのカード（人物像つき）が無い\n"; exit 1; }
-  if ($s < 0) { print STDERR "FAIL: view.txt に solo-dev のペルソナのカード（人物像つき）が無い\n"; exit 1; }
-  if ($t >= $s) { print STDERR "FAIL: two-machine-dev（行 ".($t+1)."）が solo-dev（行 ".($s+1)."）より上に出ていない\n"; $fail = 1; }
+}
 
-  my $win = sub { my ($a, $b) = @_; $a = 0 if $a < 0; $b = $#l if $b > $#l; join("\n", @l[$a..$b]) };
-  # 印と承認の状態はカードの頭のまわり（頭の 10 行前から「人物像」の行まで）で見る
-  my $thead = $win->($t-10, $tp);
-  my $shead = $win->($s-10, $sp);
-  if (index($win->($t-3, $tp), "前回の承認から書き換わった") < 0) {
-    print STDERR "FAIL: two-machine-dev のカードに「前回の承認から書き換わった」の印が無い\n"; $fail = 1;
+# --- モーダルの中身 ---
+for my $p (@personas) {
+  my ($dlg) = grep { index($_, $p->{top}) >= 0 } @dialogs;
+  unless (defined $dlg) {
+    fail($p->{id} . ' の人物像が <dialog> の中に無い');
+    next;
   }
-  if (index($thead, "承認待ち") < 0) { print STDERR "FAIL: two-machine-dev が承認待ちとして出ていない\n"; $fail = 1; }
-  if (index($shead, "承認済み") < 0) { print STDERR "FAIL: solo-dev が承認済みとして出ていない\n"; $fail = 1; }
+  my @details;
+  while ($dlg =~ /(<details\b.*?<\/details>)/sg) {
+    push @details, [$-[0], $1];
+  }
+  (my $open = $dlg) =~ s/<details\b.*?<\/details>//sg;
+  fail($p->{id} . ' の人物像が <dialog> の中で <details> の外に出ていない') unless index($open, $p->{top}) >= 0;
+  fail($p->{id} . ' の「我慢できないこと」が <dialog> の中で <details> の外に出ていない')
+    unless index($dlg, $p->{hate}) >= 0 && index($open, $p->{hate}) >= 0 && $open =~ /我慢できないこと/;
 
-  # カードの中身 = 頭から次のカードの頭の手前まで（最大 40 行）
-  my $tend = ($s > $t) ? $s - 1 : $t + 40;
-  $tend = $t + 40 if $tend > $t + 40;
-  my $send = ($t > $s) ? $t - 1 : $s + 40;
-  $send = $s + 40 if $send > $s + 40;
-  for my $c (["two-machine-dev", $t, $tp, $tend], ["solo-dev", $s, $sp, $send]) {
-    my ($id, $h, $p, $e) = @$c;
-    $e = $#l if $e > $#l;
-    # 人物像の中身: 「人物像」の後ろに文が続く（同じ行の残りか次の空でない行）
-    my $rest = $l[$p]; $rest =~ s/^.*?人物像//;
-    my $nx = ""; for my $k ($p+1..$e) { if ($l[$k] ne "") { $nx = $l[$k]; last } }
-    if ($rest eq "" && ($nx eq "" || $nx =~ /^(目的|前提知識|環境|我慢できないこと|しないこと)$/)) {
-      print STDERR "FAIL: $id の人物像の中身が読めない\n"; $fail = 1;
+  my $top_pos  = index($dlg, $p->{top});
+  my $hate_pos = index($dlg, $p->{hate});
+  for my $f (@{ $p->{folded} }) {
+    my ($label, $text) = @$f;
+    my ($hit) = grep { index($_->[1], $text) >= 0 } @details;
+    unless (defined $hit) {
+      fail($p->{id} . ' の ' . $label . ' が <dialog> の中の <details> に入っていない');
+      next;
     }
-    my $body = $win->($h, $e);
-    my $g = index($body, "我慢できないこと");
-    if ($g < 0) { print STDERR "FAIL: $id のカードに「我慢できないこと」が無い\n"; $fail = 1; next; }
-    my $after = substr($body, $g + length("我慢できないこと"));
-    $after =~ s/^\s*//;
-    if ($after eq "" || $after =~ /^(使うシナリオ|しないこと)/) {
-      print STDERR "FAIL: $id の「我慢できないこと」の中身が読めない\n"; $fail = 1;
-    }
-    if ($id eq "two-machine-dev" && index($body, "引き継いだはずの作業が、もう片方のマシンで見つからないこと") < 0) {
-      print STDERR "FAIL: two-machine-dev の我慢できないこと「引き継いだはずの作業が、もう片方のマシンで見つからないこと」が読めない\n"; $fail = 1;
-    }
+    fail($p->{id} . ' の ' . $label . ' の見出しが <details> の中に無い') unless $hit->[1] =~ /\Q$label\E/;
+    fail($p->{id} . ' の ' . $label . ' が <details> の外にも出ている') if index($open, $text) >= 0;
+    fail($p->{id} . ' の人物像と「我慢できないこと」が ' . $label . ' より先に出ていない')
+      unless $top_pos >= 0 && $hate_pos >= 0 && $top_pos < $hit->[0] && $hate_pos < $hit->[0];
   }
-  exit $fail;
-' < view.txt
-txt_rc=$?
+}
 
-# ---- view.html: 目的・前提知識・環境・しないことが <details> の中にある ----
-# ペルソナの .md から各見出しの最初の中身の行を取り、その行の文と見出しの語が
-# 同じ <details>…</details> の中（タグを除いた文）にあるかを見る。
-perl -CSD -Mutf8 -e '
-  use strict; use warnings;
-  my ($html_path, @md) = @ARGV;
-  open my $fh, "<:encoding(UTF-8)", $html_path or die; local $/; my $html = <$fh>; close $fh;
-  # <details> の範囲を入れ子も含めて取る
-  my @ranges; my @stack;
-  while ($html =~ /<(\/?)details\b[^>]*>/gi) {
-    if ($1 eq "") { push @stack, $-[0]; }
-    elsif (@stack) { my $st = pop @stack; push @ranges, [$st, $+[0]]; }
-  }
-  sub norm {
-    my ($s) = @_;
-    $s =~ s/<[^>]*>//g;
-    $s =~ s/&lt;/</g; $s =~ s/&gt;/>/g; $s =~ s/&quot;/"/g; $s =~ s/&#39;/\x27/g; $s =~ s/&#x27;/\x27/g; $s =~ s/&nbsp;/ /g; $s =~ s/&amp;/&/g;
-    $s =~ s/\s+//g;
-    return $s;
-  }
-  my @texts = map { norm(substr($html, $_->[0], $_->[1] - $_->[0])) } @ranges;
-  my $fail = 0;
-  for my $f (@md) {
-    open my $m, "<:encoding(UTF-8)", $f or die; my $src = <$m>; close $m;
-    (my $id) = $f =~ m{([^/]+)\.md$};
-    my %sec; my $cur;
-    for my $line (split /\n/, $src) {
-      if ($line =~ /^##\s+(.+?)\s*$/) { $cur = $1; next; }
-      next unless defined $cur;
-      next if exists $sec{$cur};
-      next if $line =~ /^\s*$/;
-      (my $c = $line) =~ s/^\s*[-*]\s+//;
-      $c =~ s/`//g;
-      $sec{$cur} = $c;
-    }
-    for my $h ("目的", "前提知識", "環境", "しないこと") {
-      next unless exists $sec{$h};
-      my $c = $sec{$h}; $c =~ s/\s+//g;
-      my $ok = 0;
-      for my $t (@texts) { if (index($t, $c) >= 0 && index($t, $h) >= 0) { $ok = 1; last } }
-      unless ($ok) { print STDERR "FAIL: $id の「${h}」が view.html の <details> の中に無い\n"; $fail = 1; }
-    }
-  }
-  exit $fail;
-' view.html "$PDIR/two-machine-dev.md" "$PDIR/solo-dev.md"
-html_rc=$?
-
-if [ "$txt_rc" -ne 0 ] || [ "$html_rc" -ne 0 ]; then
-  exit 1
-fi
-echo "OK: two-machine-dev（印つき）が solo-dev より上に出て、人物像と我慢できないことが読め、目的・前提知識・環境・しないことは <details> の中にある"
-exit 0
+if (@fails) {
+  print STDERR "FAIL: $_\n" for @fails;
+  exit 1;
+}
+print "OK: ペルソナの欄は 1 人 1 行で、two-machine-dev（印つき）が solo-dev より上、行ごとに「読む」、中身は <dialog> の中で人物像と我慢できないことが先、残りは <details> の中\n";
+exit 0;
+PERL
+rc=$?
+exit "${rc}"

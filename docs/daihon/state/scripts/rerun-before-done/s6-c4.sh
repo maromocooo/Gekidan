@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: rerun-before-done/s6-c4
-# def-hash: sha256:3b662a7ee629dfe4aa1a868f4e894cd8febe83927289e453b18f68f65a745080
-# 開発役の目印（DAIHON_AGENT=kantoku-developer）を付けた環境で出したページから、
-# 合言葉つきで done-notify s2-c2 の「通った」を送ると、2xx でない番号と、開発役からは記録できない理由の JSON で断られ、
+# def-hash: sha256:5e3a8306d3721324a7d90988fbff81b21285fc9ee33641190220fc083ab00ba2
+# 開発役の目印（Kantoku の README: DAIHON_AGENT=kantoku-developer）を付けた環境で出したページから、
+# ページに埋め込まれた合言葉（body の data-token）つきで done-notify s2-c2 の「通った」と同じ送信をすると、
+# 2 で始まらない番号と、開発役からは記録できない理由の JSON で断られ、
 # daihon/state/ の下のファイルの shasum が 1 つも変わらないことを確かめる。
 set -u
 
@@ -27,8 +28,7 @@ pid=""
 cleanup() {
   if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
     kill -INT "${pid}" 2>/dev/null
-    sleep 1
-    kill -0 "${pid}" 2>/dev/null && kill -KILL "${pid}" 2>/dev/null
+    wait "${pid}" 2>/dev/null
   fi
   rm -rf "${d}"
 }
@@ -41,7 +41,7 @@ git init -q && git add -A && git -c user.name=verify -c user.email=verify@exampl
 
 (cd daihon/state && find . -type f -exec shasum {} + | sort) > "${d}/before.txt"
 
-DAIHON_AGENT=kantoku-developer daihon view --serve --port "${port}" > "${d}/serve.log" 2>&1 &
+DAIHON_AGENT=kantoku-developer daihon view --serve --port "${port}" > "${d}/serve.log" 2>&1 < /dev/null &
 pid=$!
 
 up=0
@@ -58,17 +58,22 @@ if [ "${up}" -ne 1 ]; then
 fi
 
 curl -s --max-time 5 "${url}/" > page.html
-tok="$(grep -o 'name="token" value="[0-9a-fA-F]*"' page.html | head -n 1 | sed 's/.*value="//; s/"$//')"
+tok="$(grep -o 'data-token="[^"]*"' page.html | head -n 1 | sed 's/^data-token="//; s/"$//')"
 if [ -z "${tok}" ]; then
-  echo "NG: ページに合言葉が埋め込まれていない" >&2
+  echo "NG: ページに合言葉（data-token）が埋め込まれていない" >&2
+  exit 1
+fi
+# ページの done-notify s2-c2 の「通った」ボタンが送るもの（data-do / data-scenario / data-check）を確かめる
+if ! grep -q 'data-do="pass" data-scenario="done-notify" data-check="s2-c2"' page.html; then
+  echo "NG: ページに done-notify s2-c2 の「通った」ボタンがない" >&2
   exit 1
 fi
 
 curl -s -i --max-time 5 -X POST \
-  --data-urlencode "token=${tok}" \
   --data-urlencode "do=pass" \
   --data-urlencode "scenario=done-notify" \
   --data-urlencode "check=s2-c2" \
+  --data-urlencode "token=${tok}" \
   "${url}/record" > "${d}/resp.txt"
 
 kill -INT "${pid}" 2>/dev/null
@@ -93,13 +98,11 @@ body="$(tr -d '\r' < "${d}/resp.txt" | awk 'b{print} /^$/{b=1}')"
 if ! printf '%s' "${body}" | jq -e . >/dev/null 2>&1; then
   ng "応答の中身が JSON でない: ${body}"
 else
-  reason="$(printf '%s' "${body}" | jq -r '.error // empty')"
+  reason="$(printf '%s' "${body}" | jq -r '[.error, .message] | map(select(. != null)) | join(" ")')"
   if [ -z "${reason}" ]; then
-    ng "応答の JSON に理由（error）がない: ${body}"
-  elif ! printf '%s' "${reason}" | grep -q '開発役'; then
+    ng "応答の JSON に理由がない: ${body}"
+  elif ! { printf '%s' "${reason}" | grep -q '開発役' && printf '%s' "${reason}" | grep -Eq 'でき(ません|ない)'; }; then
     ng "理由に開発役からは記録できないことが書かれていない: ${reason}"
-  elif ! printf '%s' "${reason}" | grep -q 'できません'; then
-    ng "理由に記録できないことが書かれていない: ${reason}"
   fi
 fi
 

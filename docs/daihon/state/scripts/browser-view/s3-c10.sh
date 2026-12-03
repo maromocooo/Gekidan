@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s3-c10
-# def-hash: sha256:37349a1c25ee54b907f2b8fdf13c1fb4f12ddde091cf6fb4c4d4398d5f5b9ffa
+# def-hash: sha256:c50c8234d0995dc52113b0823c0b0830931789d43bdab507efb9341cce732f1e
 #
 # s1-c1・s2-c1・s3-c1・s3-c2・s3-c3・s3-c6〜s3-c9 の下ごしらえ（Daihon/examples/v2 を一時ディレクトリに写して git にコミットし、
 # perl で台本を書き換えて `daihon check done-notify s2-c2 --fail` を記録し、`daihon view --serve --port 18787` を起動して
@@ -10,11 +10,14 @@
 #   kind を stuck にしたものを f-20261202-session-handoff-9.json として置き、curl でページを取り直す
 #   （s3-c5 の断られる送信は状態を変えない前提なので省く）
 # 確かめること:
-#   - 取り直したページの「あなたがやること」に、判断として詰まりの知らせ（f-20261202-session-handoff-9）が
-#     `sakka consult --finding f-20261202-session-handoff-9` の打ち方つきで出て、その項目に記録のボタン（フォーム・記録の送信ボタン）が無い
-#   - 同じく判断として、先行調査 notify-permission の条件つき可が `sakka consult --spike notify-permission` の打ち方つきで出る
+#   - 取り直したページの「あなたがやること」に、判断として詰まりの知らせ（f-20261202-session-handoff-9）の項目があり、
+#     何が起きたか（閉じた「くわしく」の外）に発見の要約「仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない」が出て、
+#     `sakka consult --finding f-20261202-session-handoff-9` の打ち方が、その項目の閉じた「くわしく」（open の無い <details>）の中にある
+#   - 同じく判断として、先行調査 notify-permission の条件つき可の項目があり、
+#     `sakka consult --spike notify-permission` の打ち方が、その項目の閉じた「くわしく」の中にある
 #   - シナリオの一覧（最初に出る状態ごとの並び）で、session-handoff の行が、発見を置く前のページでは「作業中」に、
 #     取り直したページでは「手が要る」に入っている（textutil で文字にしたページで見る）
+# 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
 
@@ -405,7 +408,6 @@ from parse import load, Node
 
 root, _ = load(sys.argv[2])
 
-# 文書順に並べる（要素の開始と文字）
 order = []
 def walk(n):
     for c in n.children:
@@ -414,8 +416,8 @@ def walk(n):
 walk(root)
 pos = {id(n): i for i, n in enumerate(order)}
 
-def own_text(n):
-    return "".join(c for c in n.children if isinstance(c, str))
+def norm(s):
+    return re.sub(r"\s+", " ", s).strip()
 
 # 「あなたがやること」の見出し: その文字を含むいちばん内側の要素（script・style を除く）
 heads = [n for n in order if n.tag not in ("script", "style", "title") and "あなたがやること" in n.text()
@@ -429,69 +431,100 @@ sec = next((a for a in head.ancestors() if a.tag == "section"), None)
 if sec is not None:
     region = set(id(n) for n in sec.iter())
 else:
-    start = pos[id(head)]
     region = set()
-    for n in order[start:]:
+    for n in order[pos[id(head)]:]:
         if n is not head and n.tag in ("h1", "h2") and head not in n.ancestors() and n not in head.ancestors():
             break
         region.add(id(n))
 
-def norm(s):
-    return re.sub(r"\s+", " ", s).strip()
-
 CONSULT_RE = re.compile(r"sakka\s+consult\s+--[a-z-]+\s+[A-Za-z0-9._-]+")
 
-def find_item(cmd):
-    # 打ち方を含むいちばん内側の要素を欄の中から探し、ほかの相談の打ち方を含まない範囲まで広げたものを 1 項目とする
-    hits = [n for n in order if id(n) in region and cmd in norm(n.text())
-            and not any(isinstance(c, Node) and cmd in norm(c.text()) for c in n.children)]
+def find_item(key):
+    # key を含むいちばん内側の要素を欄の中から探し、ほかの相談の打ち方を含まない範囲まで広げたものを 1 項目とする
+    hits = [n for n in order if id(n) in region and key in norm(n.text())
+            and not any(isinstance(c, Node) and key in norm(c.text()) for c in n.children)]
     if not hits:
-        return None
-    item = hits[0]
+        return None, None
+    inner = hits[0]
+    item = inner
     while item.parent is not None and id(item.parent) in region and item.parent is not sec:
         p = item.parent
-        others = {m for m in CONSULT_RE.findall(norm(p.text())) if m != cmd}
+        others = {m for m in CONSULT_RE.findall(norm(p.text())) if m != key}
         if others or "あなたがやること" in p.text():
             break
         item = p
-    return item
+    return item, inner
 
-REC_WORD = re.compile(r"(承認する|通った|落ちた|作り直し|あとで|記録|送信|approve|pass|fail|redo|later|record|submit)", re.I)
-def record_buttons(item):
-    found = []
-    for n in [item] + list(item.iter()):
-        if n.tag == "form":
-            found.append("<form>")
-        elif n.tag == "button" or (n.tag == "input" and n.attrs.get("type", "").lower() in ("submit", "button", "image")):
-            label = n.text().strip() if n.tag == "button" else n.attrs.get("value", "")
-            attrs = " ".join(f"{k}={v}" for k, v in n.attrs.items())
-            if REC_WORD.search(label) or REC_WORD.search(attrs) or n.attrs.get("type", "").lower() == "submit" \
-               or re.search(r"(token|csrf|合言葉)", attrs, re.I):
-                found.append(f"<{n.tag}> {label or attrs}")
-    return found
+def closed_kuwashiku(inner, item):
+    # inner の祖先（item まで）に、open の無い <details> で <summary> に「くわしく」があるものがあるか
+    for a in [inner] + list(inner.ancestors()):
+        if a.tag == "details" and "open" not in a.attrs:
+            summ = next((c for c in a.children if isinstance(c, Node) and c.tag == "summary"), None)
+            if summ is not None and "くわしく" in summ.text():
+                return True
+        if a is item:
+            break
+    return False
+
+def text_outside_details(n):
+    out = []
+    def w(x):
+        for c in x.children:
+            if isinstance(c, str): out.append(c)
+            elif c.tag in ("script", "style"): continue
+            elif c.tag == "details":
+                # 閉じた details は summary だけが見える
+                if "open" in c.attrs:
+                    w(c)
+                else:
+                    for s in c.children:
+                        if isinstance(s, Node) and s.tag == "summary": w(s)
+            else: w(c)
+    w(n)
+    return norm("".join(out))
+
+def judged(item):
+    if "判断" in item.text():
+        return True
+    # 項目の外に「判断」の小見出しがあり、それが項目より前にある
+    start = pos[id(item)]
+    for n in order[:start]:
+        if id(n) in region and n.tag not in ("script", "style") and norm(n.text()).startswith("判断") and len(norm(n.text())) < 20:
+            return True
+    return False
 
 fail = 0
-def check(name, cmd, must, no_button):
+def bad(msg):
     global fail
-    item = find_item(cmd)
-    if item is None:
-        print(f"FAIL: 「あなたがやること」に {name} の打ち方 `{cmd}` が無い", file=sys.stderr); fail = 1; return
-    t = norm(item.text())
-    miss = [w for w in must if w not in t]
-    if miss:
-        print(f"FAIL: 「あなたがやること」の {name} の項目に {'・'.join(miss)} が無い: {t[:200]}", file=sys.stderr); fail = 1
-    else:
-        print(f"OK: 「あなたがやること」に判断として {name} が `{cmd}` の打ち方つきで出ている")
-    if not no_button:
-        return
-    btn = record_buttons(item)
-    if btn:
-        print(f"FAIL: {name} の項目に記録のボタンがある: {', '.join(btn)}", file=sys.stderr); fail = 1
-    else:
-        print(f"OK: {name} の項目に記録のボタンが無い")
+    print("FAIL: " + msg, file=sys.stderr); fail = 1
 
-check("詰まりの知らせ f-20261202-session-handoff-9", "sakka consult --finding f-20261202-session-handoff-9", ["判断", "詰まり"], True)
-check("先行調査 notify-permission の条件つき可", "sakka consult --spike notify-permission", ["判断", "notify-permission", "条件つき可"], False)
+def check(name, cmd, must_visible, must_any):
+    item, inner = find_item(cmd)
+    if item is None:
+        bad(f"「あなたがやること」に {name} の打ち方 `{cmd}` が無い"); return
+    t = norm(item.text())
+    if judged(item):
+        print(f"OK: {name} が「あなたがやること」に判断として出ている")
+    else:
+        bad(f"{name} の項目が判断として出ていない: {t[:200]}")
+    miss = [w for w in must_any if w not in t]
+    if miss:
+        bad(f"{name} の項目に {'・'.join(miss)} が無い: {t[:200]}")
+    vis = text_outside_details(item)
+    vmiss = [w for w in must_visible if w not in vis]
+    if vmiss:
+        bad(f"{name} の項目の見える所（閉じた「くわしく」の外）に {'・'.join(vmiss)} が無い: {vis[:200]}")
+    elif must_visible:
+        print(f"OK: {name} の項目の何が起きたかに {'・'.join(must_visible)} が出ている")
+    if closed_kuwashiku(inner, item):
+        print(f"OK: {name} の `{cmd}` は閉じた「くわしく」の中にある")
+    else:
+        bad(f"{name} の `{cmd}` が閉じた「くわしく」（open の無い <details>、見出しに「くわしく」）の中に無い（<{inner.tag} class=\"{inner.attrs.get('class','')}\"> にそのまま出ている）")
+
+check("詰まりの知らせ f-20261202-session-handoff-9", "sakka consult --finding f-20261202-session-handoff-9",
+      ["仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"], [])
+check("先行調査 notify-permission の条件つき可", "sakka consult --spike notify-permission",
+      [], ["条件つき可"])
 sys.exit(fail)
 CHECK_PY
 python3 -I "$WORK/check.py" "$WORK" "$WORK/after.html" || fail=1
