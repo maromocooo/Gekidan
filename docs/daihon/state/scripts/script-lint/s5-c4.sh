@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: script-lint/s5-c4
-# def-hash: sha256:35fbfe8ac5d1868dd5d795c09309eb4439aa0c78dd77a0a7b821910daefc9b88
-# 時間の上限の設定を足さない試験台で、裏に sleep 120 を置いたまま終わるスクリプトを書く偽の強いモデル
-# （FAKE_MODE=bg）で見張り、残ったプロセスが出力の口を握っていても見張りがすぐ終わり、
-# 残ったプロセスがどれも止められていて、置く前の 2 回とも走ったかを確かめる。
+# def-hash: sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae
+# 時間の上限の設定を足さない試験台で、FAKE_MODE=good の偽の強いモデルで s2-c2 を passed にしてから、
+# 本文を「sleep 120 を裏に置いたまま終わる」形に置き換え、モデルなしの見張りを 1 回走らせる。
+# s2-c2 が passed のままで、見張りが 30 秒より早く終わり、裏に残ったプロセスがどれも止められ、
+# スクリプトが 1 回だけ走った（bg.pids が 1 行）ことを確かめる。
 # 試験台は定義どおり（リポジトリのルート）/.tmp/try-lint12。偽の強いモデル（s5-c2 と同じ形）と
 # bg.pids・プロンプト・見張りの出力は毎回新しい一時ディレクトリに置き、終わりに試験台ごと消す。
 set -uo pipefail
@@ -47,17 +48,10 @@ pfile="${pdir}/$(printf '%04d' "${n}").txt"
 cat > "${pfile}"
 check=$(grep -m1 '^チェック [^:]*:' "${pfile}" | sed 's/^チェック \([^:]*\):.*/\1/')
 count=$(grep -l "^チェック ${check}:" "${pdir}"/*.txt | wc -l | tr -d ' ')
-mode="${FAKE_MODE:-good}"
 root=$(grep -m1 '^リポジトリ: ' "${pfile}" | sed 's/^リポジトリ: //')
 rel=$(grep -m1 '書く場所（リポジトリのルートから）: ' "${pfile}" | sed 's/.*書く場所（リポジトリのルートから）: //')
 case "${rel}" in /*) draft="${rel}" ;; *) draft="${root}/${rel}" ;; esac
-good_body='set -euo pipefail; d="$(mktemp -d)"; trap '"'"'rm -rf "${d}"'"'"' EXIT; echo ok'
-case "${mode}" in
-  # bg.pids の絶対パスは、見張りから受け継ぐ環境変数 BG_PIDS で渡す（Kantoku は、ホームや一時フォルダの
-  # 絶対パスをそのまま書いたスクリプトを置かないため。走るときには同じ絶対パスに書く）
-  bg) body='set -euo pipefail; sleep 120 & echo "$!" >> "${BG_PIDS}"; echo ok' ;;
-  *) body="${good_body}" ;;
-esac
+body='set -euo pipefail; d="$(mktemp -d)"; trap '"'"'rm -rf "${d}"'"'"' EXIT; echo ok'
 mkdir -p "$(dirname -- "${draft}")"
 {
   echo '#!/usr/bin/env bash'
@@ -80,43 +74,59 @@ cp -R "${root}/Daihon/examples/v2" "${work}" || fail "見本を写せない"
   git -c user.name=kantoku-test -c user.email=kantoku-test@example.invalid commit -qm base
 ) || fail "試験台を作れない"
 
-rm -f "${d}/bg.pids"
-export BG_PIDS="${d}/bg.pids"
+state_file="${work}/daihon/state/scenarios/session-start.json"
+script="${work}/daihon/state/scripts/session-start/s2-c2.sh"
 
-# --- 見張り: FAKE_MODE=bg。かかった秒数を測る ------------------------------------
-# 見張りの出力はファイルに受ける（残ったプロセスが口を握っていたら、見張りの終わりで分かる）
-start=$(date +%s)
+# --- 1 回目の見張り: FAKE_MODE=good で s2-c2 を passed にする ---------------------
 (
   cd "${work}" &&
-  FAKE_MODE=bg \
+  FAKE_MODE=good \
   KANTOKU_STRONG_MODEL="cmd:sh ${d}/fake-runs.sh" \
   PATH="${root}/Daihon/examples/sample-project:${PATH}" \
   kantoku watch --root . --once --scenario session-start --force --json \
-    > "${d}/out.json" 2> "${d}/err.txt"
+    > "${d}/out1.json" 2> "${d}/err1.txt"
 )
-code=$?
+st1="$(jq -r '.checks["s2-c2"].result.state' "${state_file}" 2>/dev/null || true)"
+[ "${st1}" = passed ] || fail "準備の見張りで s2-c2 が passed にならない（${st1}）: $(tail -n 3 "${d}/err1.txt")"
+[ -f "${script}" ] || fail "準備の見張りのあと s2-c2.sh が無い"
+
+# --- 本文を、裏に sleep 120 を置いたまま終わる形に置き換える（先頭の 3 行は残す） ------
+rm -f "${d}/bg.pids"
+{
+  head -n 3 "${script}"
+  printf '%s\n' "sleep 120 & echo \"\${!}\" >> \"${d}/bg.pids\"; echo ok"
+} > "${d}/new.sh" || fail "置き換える本文を作れない"
+cp "${d}/new.sh" "${script}" || fail "s2-c2.sh を置き換えられない"
+
+# --- 2 回目の見張り: モデルなし。かかった秒数を測る -------------------------------
+# 見張りの出力はファイルに受ける（残ったプロセスが口を握っていたら、見張りの終わりが遅れる）
+start=$(date +%s)
+(
+  cd "${work}" &&
+  PATH="${root}/Daihon/examples/sample-project:${PATH}" \
+  kantoku watch --root . --once --scenario session-start --force --no-model --json \
+    > "${d}/out2.json" 2> "${d}/err2.txt"
+)
 elapsed=$(( $(date +%s) - start ))
-echo "kantoku watch の終了コード: ${code}（確かめるのは下の期待だけ）"
 echo "elapsed=${elapsed}"
 
-# --- 期待 1: s2-c2 が passed ----------------------------------------------------
-s2c2_json="$(jq -c '[.. | objects | select(.check? == "s2-c2" and .scenario? == "session-start")]' "${d}/out.json" 2>/dev/null)" \
-  || fail "見張りの出力が JSON として読めない"
-[ "$(printf '%s' "${s2c2_json}" | jq '[.[] | select(.result == "passed")] | length')" -ge 1 ] \
-  || fail "s2-c2 が passed になっていない: ${s2c2_json} / $(tail -n 3 "${d}/err.txt")"
+# --- 期待 1: s2-c2 が passed のまま --------------------------------------------
+st2="$(jq -r '.checks["s2-c2"].result.state' "${state_file}" 2>/dev/null || true)"
+echo "s2-c2 の状態: ${st2}"
+[ "${st2}" = passed ] || fail "モデルなしの見張りのあと s2-c2 が passed ではない（${st2}）: $(tail -n 3 "${d}/err2.txt")"
 
 # --- 期待 2: elapsed は 30 より小さい ---------------------------------------------
 [ "${elapsed}" -lt 30 ] || fail "見張りに ${elapsed} 秒かかった（30 秒より小さくない）"
 
-# --- 期待 3: bg.pids の pid はどれも生きていない ------------------------------------
+# --- 期待 3: bg.pids の pid はどれも生きていない（while は何も出さない） --------------
 [ -f "${d}/bg.pids" ] || fail "bg.pids が無い（スクリプトが走っていない）"
 alive="$(while read -r p; do kill -0 "${p}" 2>/dev/null && echo "alive ${p}"; done < "${d}/bg.pids")"
 [ -z "${alive}" ] || fail "裏に残ったプロセスが止められていない: ${alive}"
 
-# --- 期待 4: wc -l は 2 以上 ------------------------------------------------------
+# --- 期待 4: wc -l は 1（前回が「通った」なので 1 回だけ走らせた） -------------------
 lines="$(wc -l < "${d}/bg.pids" | tr -d ' ')"
 echo "wc -l: ${lines}"
-[ "${lines}" -ge 2 ] || fail "bg.pids の行数が 2 より少ない（${lines}）"
+[ "${lines}" = 1 ] || fail "bg.pids の行数が 1 ではない（${lines}）"
 
-echo "通った: s2-c2 は passed、見張りは ${elapsed} 秒で終わり、裏に残った ${lines} 個のプロセスはどれも止められていた"
+echo "通った: s2-c2 は passed のまま、見張りは ${elapsed} 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った"
 exit 0
