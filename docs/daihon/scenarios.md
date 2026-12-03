@@ -2,6 +2,7 @@
 
 Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細（要件と手順）は、着手が近いものだけ `scenarios/<id>.md` に書く。
 優先度は 2026-12-02 の夜間作業の順（Daihon v2 → Kantoku の見張りとデーモン → Sakka → 残り）に合わせている。
+2026-12-03: 12/2 のドッグフーディングの改善点から 3 本を足した。作る順は recheck-before-merge → rerun-before-done → real-check-once（オーナー）。1 本ずつ修正ループに渡すので、互いに after で縛らない。
 
 ## シナリオ
 
@@ -28,6 +29,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `watch-on-linux` [P1] @solo-dev: コードのある Linux の機械でも、画面なしで見張りを走らせる
   - risk: real-device
   - after: spike:headless-linux, watch-once
+
+### 修正ループ（Kantoku）
+- `recheck-before-merge` [P1] @solo-dev: 修正ループの最後に台本全体がモデルなしで見張り直され、merge してよいかが言い切られる
+  - after: watch-rerun
+- `rerun-before-done` [P1] @solo-dev: 開発役が「終わった」と言う前に担当シナリオの再実行を自分で走らせ、見張りの待ちが減る
+  - after: watch-rerun
 
 ### 台本を書く（Sakka）
 - `write-script` [P1] @solo-dev: Sakka と対話して、新しいプロダクトの仕様・ペルソナ・シナリオ一覧を書く
@@ -59,6 +66,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 
 ### 人の確認
+- `real-check-once` [P1] @solo-dev: 実機で 1 回確かめれば人の確認と土台の確認が両方済み、条件つき可の先行調査も可に上げられる
 - `manual-batch` [P2] @solo-dev: 人の確認が要る項目が短いリストで 1 回だけ届き、結果を記録する
   - after: watch-once
 - `foundation-check` [P2] @solo-dev: 土台になる項目は、先行調査で動いた時点で 1 回だけ実機で確かめる
