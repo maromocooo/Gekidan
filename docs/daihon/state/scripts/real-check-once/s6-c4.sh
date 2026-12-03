@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: real-check-once/s6-c4
-# def-hash: sha256:68c43e13e4410c27931bd5f6dc6f415b3d795c42df8a5b96023ce5aa002b7070
+# def-hash: sha256:e96549e2036e9d0d1487e9ae0ce79ab972c93f75356cbf70c2cb3ceafc65e592
 # 見本の done-notify の s1-c1 から土台確認の記録を外し、s1-c1 を先行調査 notify-permission につないだ写しで
-# daihon view --serve --port 18799 を起動し、ページに埋め込まれた合言葉つきで done-notify の s1-c1 の「通った」と
-# 同じ送信（ページのフォームの中身）を curl で送る。確かめること: 送信の番号が 2 で始まる / s6-c3 と同じ 2 つの jq の
-# 出力（s1-c1 は passed・human・土台 passed・product、先行調査は go・human・summary に done-notify と s1-c1・
-# history の最後が conditional）/ kill -INT から 5 秒以内にサーバが終わる。
+# daihon view --serve --port 18799 を起動し、ページに埋め込まれた合言葉つきで done-notify の s1-c1 の「通った」の
+# ボタンと同じ送信（ボタンの data-* と合言葉を /record へ）を curl で送る。確かめること: 送信の番号が 2 で始まる /
+# s6-c3 と同じ 2 つの jq の出力（s1-c1 は passed・human・土台 passed・product、先行調査は go・human・
+# summary に done-notify と s1-c1・history の最後が conditional）/ kill -INT から 5 秒以内にサーバが終わる。
 # 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
 set -u
 root="$(pwd)"
@@ -62,37 +62,41 @@ fi
 curl -s --max-time 5 "${base}/" > page.html
 [ -s page.html ] || { echo "NG: curl でページを取れなかった"; exit 1; }
 
-# ページから done-notify の s1-c1 の「通った」のフォーム（送り先と項目）を読み取る
+# ページの done-notify の s1-c1 の「通った」のボタンが送るものを読み取る
+# （ページのスクリプトと同じく、ボタンの data-* の全部（dataset の名前）と、<body> の data-token の合言葉を送る）
 cat > "${d}/parse.py" <<'PY'
-import sys
+import sys, re
 from html.parser import HTMLParser
 from urllib.parse import urlencode
 html = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+def ds(name):
+    return re.sub(r"-([a-z])", lambda m: m.group(1).upper(), name)
 class P(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.forms = []; self.cur = None; self.btn = None
+        self.body = {}; self.buttons = []; self.cur = None
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
-        if tag == "form":
-            self.cur = {"attrs": a, "fields": [], "text": ""}; self.forms.append(self.cur)
-        elif self.cur is not None and tag in ("input", "textarea", "select") and a.get("name"):
-            self.cur["fields"].append((a["name"], a.get("value", "")))
-        elif self.cur is not None and tag == "button":
-            self.btn = True
+        if tag == "body":
+            self.body = a
+        elif tag == "button":
+            self.cur = {"attrs": a, "text": ""}; self.buttons.append(self.cur)
     def handle_endtag(self, tag):
-        if tag == "form": self.cur = None
-        elif tag == "button": self.btn = None
+        if tag == "button": self.cur = None
     def handle_data(self, data):
-        if self.cur is not None and self.btn: self.cur["text"] += data
+        if self.cur is not None: self.cur["text"] += data
 p = P(); p.feed(html)
-for f in p.forms:
-    kv = dict(f["fields"])
-    if kv.get("scenario") == "done-notify" and kv.get("check") == "s1-c1" and "通った" in f["text"]:
-        if not kv.get("token"):
-            print("MISSING\t合言葉（token）がフォームに無い"); sys.exit(0)
-        print("REQ\t" + (f["attrs"].get("action") or "/") + "\t" + urlencode(f["fields"])); sys.exit(0)
-print("MISSING\tdone-notify の s1-c1 の「通った」のフォームがページに無い")
+token = p.body.get("data-token", "")
+action = p.body.get("data-record", "") or "/record"
+for b in p.buttons:
+    a = b["attrs"]
+    if a.get("data-scenario") == "done-notify" and a.get("data-check") == "s1-c1" and "通った" in b["text"] and a.get("data-do"):
+        if not token:
+            print("MISSING\t合言葉（data-token）がページに無い"); sys.exit(0)
+        fields = [(ds(k[5:]), v) for k, v in a.items() if k.startswith("data-")]
+        fields.append(("token", token))
+        print("REQ\t" + action + "\t" + urlencode(fields)); sys.exit(0)
+print("MISSING\tdone-notify の s1-c1 の「通った」のボタンがページに無い")
 PY
 IFS=$'\t' read -r kind action body < <(python3 -I "${d}/parse.py" page.html)
 if [ "${kind}" != "REQ" ]; then
@@ -106,10 +110,12 @@ esac
 fail=0
 ng() { echo "NG: $*"; fail=1; }
 
-code="$(curl -s -o "${d}/resp" -w '%{http_code}' --max-time 5 -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data-binary "${body}" "${url}")"
+resp="$(curl -s -i --max-time 5 -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data-binary "${body}" "${url}")"
+echo "${resp}"
+code="$(printf '%s\n' "${resp}" | awk 'NR==1{print $2}')"
 case "${code}" in
   2*) echo "OK: 「通った」の送信に ${code} が返った" ;;
-  *) ng "「通った」の送信に ${code} が返った（2 で始まらない）" ;;
+  *) ng "「通った」の送信に ${code:-応答なし} が返った（2 で始まらない）" ;;
 esac
 
 # s6-c3 と同じ 1 つ目の jq
