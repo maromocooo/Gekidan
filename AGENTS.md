@@ -52,4 +52,5 @@ export PATH="$HOME/Gekidan/.tools/bin:$HOME/Gekidan/.tools/node/bin:$HOME/.cargo
 
 - `~/Gekidan/.tools/bin/` の `daihon`・`kantoku`・`sakka` は、各サブモジュールの `target/release/` を指すリンク。見張り（`kantoku watch`）はこの実行ファイルで確かめるので、サブモジュールのコードを変えたら、そのフォルダで `cargo build --release` を打って作り直す。
 - Kantoku の修正ループ（`kantoku fix`）の開発役として呼ばれたときは、`~/Gekidan` の中のサブモジュールのフォルダ（`Daihon/` など）を、いま checkout されているブランチのまま直接直す。worktree は作らない。ブランチの切り替え、commit、push はしない（とりまとめ役がレビューして行う）。台本（`docs/daihon/`）は書き換えない。
+- 修正ループの開発役は、試験台・見本（`Daihon/examples/` など）・チェックの定義（台本）・再実行用スクリプト（台本の `state/scripts/`）を変えない。チェックと製品や試験台が食い違っていたら、自分で合わせずに、詰まりとして報告する（どこがどう食い違うかを書く）。試験台や見本を変えるのは、オーナーの指示があるときだけ。
 - 一時ファイルは `~/Gekidan/.tmp/` の下に作る。
