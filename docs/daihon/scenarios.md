@@ -18,6 +18,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（13 回目）: fix-in-parallel（修正ループを別々の作業場所で同時に回す）を足した。作る順は script-lint（足した分。初めて通ったときの 2 回目、時間の上限、裏に残ったプロセス。1 回の修正ループにまとめる）→ rerun-before-done の残り → real-check-once と browser-view の作り直し → watch-while-editing → fix-in-parallel → stale-on-testbed → linux-ci-pass（オーナー）。fix-in-parallel ができたら、stale-on-testbed と linux-ci-pass を最初の「2 本同時」として回す（オーナー）。view-choices-undo は今回のオーナーの並びに無いので、前の回のとおり browser-view の作り直しのすぐあと（長引けば次の回）のまま。portable-scripts → own-ci-watch → own-ci-linux は linux-ci-pass のあとのまま。after で縛ったのは fix-in-parallel → watch-while-editing だけ（オーナー）。
 2026-12-03（15 回目）: fix-stop-on-script（開発役が「台本の側の食い違い」と報告したら、残りの試行を回さずに修正ループを止め、詰まりとして Sakka に渡す）を足した（オーナー）。あわせて、13 回目の問いへの答えを script-lint（r20・r21）と browser-view（r31）に足した。いつ作るか（次の修正ループの切れ目、real-check-once と browser-view の作り直しの前か、後か）は、とりまとめ役がオーナーに聞く。browser-view の r31 は、browser-view の作り直しと一緒に作ればよい。
 2026-12-03（16 回目）: 作る順は script-lint（足した分）→ fix-stop-on-script → real-check-once と browser-view の作り直し（オーナー）。fix-stop-on-script と script-lint に、15 回目の問いへの答え（どれもお勧めどおり）を足した。互いに after で縛らない。
+2026-12-04 未明: browser-view の作り直し（先に出す分）・real-check-once・rerun-before-done・script-lint・fix-stop-on-script は済んだ（とりまとめ役が確かめた事実）。作る順は watch-while-editing → fix-in-parallel → stale-on-testbed → linux-ci-pass（オーナーが 12/3 夜に決めた）。watch-while-editing の詳細を書いた。fix-in-parallel は、作る直前にオーナーが 2 つ（直す場所が重ならないことの決め方、人の記録と状態の置き場）を確かめ直すので、朝まで作らない。view-choices-undo は前の回のとおり「browser-view の作り直しのすぐあとの回」のままで、watch-while-editing との前後はオーナーの並びに無いので決めていない。portable-scripts → own-ci-watch → own-ci-linux は linux-ci-pass のあとのまま。after で縛ったのは前の回までのまま（fix-in-parallel → watch-while-editing など）。
 
 ## シナリオ
 
@@ -168,6 +169,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 詳細はまだ書かない（作る順が Kantoku の直し 3 つのあとのため）。先行調査（`kantoku spike run`）と通し稽古にも似た見張りがあり、12/3 には `kantoku spike run` が「試作の箱の外のファイルが変わりました」と誤って注意した。この行に含めるかは決めていない。
   - 2026-12-03（9 回目。オーナー、お勧めどおり）: 先行調査（`kantoku spike run`）と通し稽古の同じ見張りも、この行に含める。行の説明に書き足した。作る順は real-check-once と browser-view のすぐあと、linux-ci-pass の前（冒頭の 9 回目）。
   - 同じ回のオーナーの答え: 見張りと人の記録が重なったときは、記録の側（ページのボタンと `daihon check`）が書く瞬間だけ短いロックを取って断らない形にする（browser-view の r29）。見張りの側の「変わったチェックをやり直す」は、この行ができるまでは今のままでよい。12/3 に、記録と見張りが重なって見張りのチェックがエラーになった（記録は残った）ことが 3 回あるが、それはこの行で扱う。
+  - 2026-12-04 未明: 詳細を `scenarios/watch-while-editing.md` に書いた（次に作るシナリオ。とりまとめ役の依頼）。上の「詳細はまだ書かない」は、このときまでのこと。12/3〜12/4 にできたもの（状態を書く瞬間だけのロック、書く前の読み直し、人の記録の控えと目印、修正ループの印）と、残っている見方（強いモデル・先行調査・通し稽古の前後でリポジトリの変更を比べて捨てる）は詳細のメモ。仮決め（12/4 未明。オーナーの確認待ち）が 5 つあり、詳細のメモに書いた。
 - fix-in-parallel: 2026-12-03（13 回目。オーナー）。「修正ループを並列で回せるようにしたい。いまは 1 本ずつ順番なので、1 本 40 分でも進みが遅い」。作るのは watch-while-editing のあとなので、1 行と要件の案までにした。詳細（要件とチェック）は着手が近くなってから `scenarios/fix-in-parallel.md` に書く（詳細のファイルはステップとチェックが要り、空のステップのままだと「通った」と導かれてしまうので、要件の案はここに置く）。
   - 要件の案（オーナーの言葉から。詳細を書くときに r1〜 として移す）:
     - 依存（after）で互いにつながっておらず、直す場所が重ならないシナリオの修正ループを、別々の作業場所（worktree など）で同時に回せる。それ以外のシナリオは、先のものが終わるまで待つ
