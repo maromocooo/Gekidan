@@ -12,6 +12,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（7 回目）: watch-while-editing（見張りの最中に作業中のフォルダを変えても結果が捨てられない）を足した。作るのは Kantoku の直し 3 つ（recheck-before-merge・rerun-before-done・real-check-once）のあと（オーナー）。あわせて、12/3 に動かして見つかった穴を埋める要件とチェックを rerun-before-done と recheck-before-merge に足した（とりまとめ役が見つけた穴）。作る順は rerun-before-done（足した分）→ recheck-before-merge（足した分）→ stale-on-testbed → real-check-once → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch。足した分の 2 つの順と、watch-while-editing を linux-ci-pass の前に置いたのは Sakka の案。互いに after で縛らない。
 2026-12-03（8 回目）: browser-view の見た目の確認がもう一度落ち、オーナーが見本 v3 を置いた。browser-view と real-check-once を書き直した（同じカードを触るので持ち分を分けた）。作る順は rerun-before-done（穴の直し）→ stale-on-testbed → real-check-once と browser-view（一緒に、または real-check-once の直後に browser-view）→ linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux（オーナー）。watch-while-editing は Kantoku の直し 3 つ（recheck-before-merge・rerun-before-done・real-check-once）のあと（オーナー）。linux-ci-pass との前後は今回のオーナーの並びに無いので決めていない。互いに after で縛らない。
 2026-12-03（9 回目）: watch-while-editing は real-check-once と browser-view のすぐあと、linux-ci-pass の前に作る（オーナー。お勧めどおり）。作る順は rerun-before-done（足した分）→ recheck-before-merge（止まっている分）→ stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない。
+2026-12-03（10 回目）: script-lint（強いモデルが書いた再実行用スクリプトをモデルなしの検査に通す、「前回と同じ失敗か」を理由でも見分ける）を足した。作るのは recheck-before-merge のすぐあと、stale-on-testbed の前（オーナー）。recheck-before-merge は 12/3 に通った。作る順は rerun-before-done（足した分）→ recheck-before-merge（済み）→ script-lint → stale-on-testbed → real-check-once と browser-view → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。互いに after で縛らない（script-lint の after: watch-rerun は、再実行用スクリプトを使う作りが前提のため。watch-rerun は通っている）。
 
 ## シナリオ
 
@@ -37,6 +38,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 - `first-verify` [P1] @solo-dev: 初めて確かめるチェックは、強いモデルが手順を踏んでスクリプトを残す
   - after: watch-once
+- `script-lint` [P1] @solo-dev: 強いモデルが書いた再実行用スクリプトはモデルなしの検査を通ってから使われ、書き方の落ちは製品の落ちと見分けられる
+  - after: watch-rerun
 - `agent-cannot-check` [P1] @solo-dev: 作業エージェントが自分で「通った」を付けた変更は取り込まれない
   - after: watch-once
 - `watch-on-linux` [P1] @solo-dev: コードのある Linux の機械でも、画面なしで見張りを走らせる
