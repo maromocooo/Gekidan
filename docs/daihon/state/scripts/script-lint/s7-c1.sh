@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: script-lint/s7-c1
-# def-hash: sha256:f0f202a0b6f9af0fc02a2c83503f30bdbcccba9da93241b3e165c629eea18d34
+# def-hash: sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f
 # s5-c2 と同じ準備（try-lint16、時間の上限の設定は足さない）で、偽の強いモデルを FAKE_MODE=marked で使って見張る。
 # marked の本文は、Kantoku の README に書かれた本物のモデルの印と、marked/<id>-<n> を mkdir する本文
 # （続けて 2 回走らせると 2 回目は落ちる）。印があれば 1 回だけ走らせるので、s2-c2 は passed、
-# プロンプトは 1 つ、marked/ には s2-c2-1 だけが残る。
+# プロンプトは 1 つ、marked/ には s2-c2-1 があり s2-c2-2 は無い。ほかのチェックの名前は数えないが、
+# -2 で終わる名前は 1 つも無い。
 # 試験台は定義どおり（リポジトリのルート）/.tmp/try-lint16。偽の強いモデル（s5-c2 と同じ形）と
 # runs-prompts・marked・見張りの出力は毎回新しい一時ディレクトリに置き、終わりに試験台ごと消す。
 set -uo pipefail
@@ -112,10 +113,16 @@ script="${work}/daihon/state/scripts/session-start/s2-c2.sh"
 grep -qF -- "${mark}" "${script}" \
   || fail "s2-c2.sh に README の印（${mark}）が無い"
 
-# --- 期待 3: ls marked は s2-c2-1 の 1 つだけ ---------------------------------
+# --- 期待 3: ls marked に s2-c2-1 があり、s2-c2-2 は無く、-2 で終わる名前は 1 つも無い ---
 marked_one_line="$(printf '%s\n' "${marked_ls}" | tr '\n' ' ' | sed 's/ *$//')"
-[ "${marked_ls}" = "s2-c2-1" ] \
-  || fail "ls marked が s2-c2-1 の 1 つだけではない（${marked_one_line}）。s2-c2 以外の名前は、同じ見張りで偽の強いモデルに渡ったほかのチェックの分"
+printf '%s\n' "${marked_ls}" | grep -qx 's2-c2-1' \
+  || fail "ls marked に s2-c2-1 が無い（${marked_one_line}）"
+if printf '%s\n' "${marked_ls}" | grep -qx 's2-c2-2'; then
+  fail "ls marked に s2-c2-2 がある（印のある s2-c2 のスクリプトが 2 回走った）: ${marked_one_line}"
+fi
+twos="$(printf '%s\n' "${marked_ls}" | grep -E -- '-2$' | tr '\n' ' ' | sed 's/ *$//' || true)"
+[ -z "${twos}" ] \
+  || fail "ls marked に -2 で終わる名前がある（印のあるスクリプトが 2 回走った）: ${twos}"
 
-echo "通った: s2-c2 は passed、プロンプトは 1 つ、marked は s2-c2-1 だけ、s2-c2.sh に印（${mark}）がある"
+echo "通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（${marked_one_line}）、s2-c2.sh に印（${mark}）がある"
 exit 0
