@@ -5,6 +5,7 @@ id: recheck-before-merge
 ## 概要
 修正ループは担当のシナリオだけを見張り直すので、開発役の直しがほかのシナリオを壊しても気づかない。2026-12-02 には 2 回、担当のシナリオは通ったのに別のシナリオのチェックが落ちていて、どちらも、とりまとめ役が手で台本全体を見張り直して見つけた。
 修正ループの最後に、台本全体をモデルを使わずに見張り直し、merge してよいか、だめならどのチェックのせいかを言い切る。merge そのものは今までどおり、人かとりまとめ役が差分を読んでから行う。
+修正ループの前から落ちていたチェックは、その直しのせいではないので merge を止めない。その代わり、誰も直さずに溜まっていかないよう、修正ループの順番待ちに自動で入れ、次の修正ループで先に直す。
 
 ## 要件
 - r1: 担当のシナリオが通ったあと、修正ループが続けて台本全体をモデルなしで見張り直し、その結果を見張り役の記録として残す（人が別に見張りを打たなくてよい）
@@ -13,6 +14,10 @@ id: recheck-before-merge
 - r4: モデルが要るチェック（再実行用スクリプトがない・古い）は落ちたに数えず、件数と id を別に出す
 - r5: 担当のシナリオが通らずに終わったときは、台本全体を見張り直さずに、理由つきで「merge しない」と出す
 - r6: 判定は終了コードと `--json` の出力でも分かり、merge してよいときだけ終了コード 0 になる
+- r7: 台本全体の見張り直しで前から落ちていた自動のチェックが見つかると、merge してよいかに関わらず、そのシナリオが修正ループの順番待ちに自動で入り、入れたことが出る
+- r8: 順番待ちは 1 つのコマンドで見られ、シナリオごとに、1 行の説明・落ちているチェックと理由の 1 行・入った日時が、入った順に出る。同じシナリオは 2 度入らず、空なら空と出る
+- r9: シナリオを指定しない修正ループは、順番待ちの一番古いシナリオを先に選び、順番待ちから選んだことが出る
+- r10: 順番待ちのシナリオは、落ちていたチェックがどれも落ちていなくなる（見張りで通る、定義が変わる、シナリオを見送る）と、順番待ちから消える。タスクを作っただけでは消えない
 
 ## ステップ
 
@@ -32,8 +37,25 @@ id: recheck-before-merge
 - [auto] s3-c1: `printf '#!/bin/sh\n[ "$1" = resume ] && exit 1\nexec "$HOME/Gekidan/Daihon/examples/sample-project/sample-cli" "$@"\n' > ~/Gekidan/.tmp/try-recheck-tools/sample-cli-no-resume && chmod +x ~/Gekidan/.tmp/try-recheck-tools/sample-cli-no-resume && printf 'mkdir -p bin\ncp "$HOME/Gekidan/.tmp/try-recheck-tools/sample-cli-no-resume" bin/sample-cli\n' > ~/Gekidan/.tmp/try-recheck-tools/break-resume.sh && rm -rf ~/Gekidan/.tmp/try-recheck3 && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-recheck3 && cd ~/Gekidan/.tmp/try-recheck3 && git init -q && git add -A && git commit -qm base` のあと `PATH="$PWD/bin:$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:sh $HOME/Gekidan/.tmp/try-recheck-tools/break-resume.sh"` と `git status --porcelain -- daihon/state/scenarios/session-start.json` を実行する → `kantoku fix` は最後に「merge しない」と、理由として担当の `session-handoff` が通っていないことを出し、終了コードが 0 でない。台本全体の見張り直しは走らず、`git status` は何も出さない（`session-start` の記録が変わっていない）
   - covers: r5
 
+### Step 4: 前から落ちていたチェックは修正ループの順番待ちに入る
+- [auto] s4-c1: `mkdir -p ~/Gekidan/.tmp/try-recheck-tools && printf '#!/bin/sh\n[ "$1" = list ] && exit 0\nexec "$HOME/Gekidan/Daihon/examples/sample-project/sample-cli" "$@"\n' > ~/Gekidan/.tmp/try-recheck-tools/sample-cli-no-list && chmod +x ~/Gekidan/.tmp/try-recheck-tools/sample-cli-no-list && rm -rf ~/Gekidan/.tmp/try-recheck5 && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-recheck5 && cd ~/Gekidan/.tmp/try-recheck5 && git init -q && git add -A && git commit -qm base && mkdir -p bin && cp ~/Gekidan/.tmp/try-recheck-tools/sample-cli-no-list bin/sample-cli` のあと `PATH="$PWD/bin:$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku watch --root . --once --scenario session-start --no-model --force` で `session-start` の `s1-c2` を落ちた記録にしてから、同じ PATH で `kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker 'cmd:touch fixed.txt'` を実行する（`list` だけ何も出さない偽物の `sample-cli` を、修正ループの前から置いておく） → `kantoku fix` は最後に「merge してよい」と出て終了コード 0。「前から落ちていたチェック」に `session-start/s1-c2` が理由の 1 行つきで出て、修正ループの順番待ちに `session-start`（`s1-c2`）を入れたことが出る
+  - covers: r3, r7
+- [auto] s4-c2: 続けて同じ `kantoku fix` をもう 1 度実行してから、`kantoku fix --root . --queue` を実行する → 順番待ちは 1 件だけで、`session-start` の説明「作業セッションを作り、一覧で確かめる」と、`s1-c2` と落ちた理由の 1 行と、入った日時が出る（2 回目の修正ループで同じシナリオが 2 度入っていない）
+  - covers: r8
+- [auto] s4-c3: 続けて `KANTOKU_WORKER=none kantoku fix --root . --dry-run` を（`--scenario` を付けずに）実行し、`cat .kantoku/tasks/*-session-start.md` と `kantoku fix --root . --queue` を実行する → `kantoku fix` が順番待ちから `session-start` を選んだと出て、タスクに `s1-c2` と落ちた理由が書かれ、順番待ちには `session-start` が残っている（タスクを作っただけでは消えない）
+  - covers: r9, r10
+- [auto] s4-c4: 続けて `rm -rf bin && PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku watch --root . --once --scenario session-start --no-model --force` のあと `kantoku fix --root . --queue` を実行する（本物の `sample-cli` に戻して見張り直す） → 見張りで `s1-c2` が通り、`kantoku fix --queue` は順番待ちが空だと出る
+  - covers: r8, r10
+
 ## メモ
-- 前から落ちていたチェックだけなら merge を止めない、としたのは、とりまとめ役の代理回答による仮決め。オーナーの「落ちたら merge しない」を字どおりに読むと前からの落ちも止める側になるので、オーナーに確かめる。
+- 2026-12-03（オーナーの回答。とりまとめ役のお勧めどおり）: 前から落ちていたチェックだけなら merge を止めず、理由つきで別に出す（12/2 の仮決めをオーナーが認めた）。オーナーの追加で、前から落ちていたチェックは修正ループの順番待ちに自動で入れる（r7〜r10、Step 4）。誰も直さずに溜まっていかないようにするため。
+- 台本全体の見張り直しを省く引数は付けない（オーナー）。
+- 順番待ちの作り（Sakka の仮決め）:
+  - 置き場所は Kantoku の実行時ディレクトリ `.kantoku/`（台本ディレクトリには書かない。形式の仕様に無いファイルで、機械ごと）。見せるのは `kantoku fix --queue`。
+  - 入れるのは前から落ちていた自動のチェックだけ。前から落ちていた人の確認は、修正ループでは通ったと確かめられないので入れず、今までどおりページの「作り直しを頼む」で扱う（s1-c1 の `done-notify/s2-c2` は順番待ちに入らない）。
+  - 修正ループのあいだに落ちるようになったチェックは、作業ブランチの中だけの落ちなので入れない。
+  - 消すのは、順番待ちを読むとき（`kantoku fix` と `kantoku fix --queue`）に、落ちていたチェックがもう落ちていないと分かったとき。
+  - `--json` の出力には、順番待ちに入れたものを `queued` として足す。
 - 「前から」は、修正ループを始めた時点の状態で落ちていたかで決める。
 - 台本全体のモデルなしの見張り直しは、Gekidan の台本（auto 約 170 個）で 3 分ほど（2026-12-02 の実測）。数値の目標ではないので、リスクフラグは立てない。
 - `--json` のキーの名前（`merge`・`newly_failed`・`already_failed`・`needs_model`）は Sakka の仮決め。
