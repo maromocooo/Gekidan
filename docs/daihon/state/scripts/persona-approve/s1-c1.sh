@@ -35,7 +35,7 @@ printf '%s\n' "$OUT"
 
 fail() { echo "failed: $1" >&2; exit 1; }
 
-[ "$CODE" -eq 0 ] || fail "daihon status の終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "daihon status の終了コードが ${CODE}（期待は 0）"
 
 # 「ペルソナ」の見出しから次の空行までを取り出す
 SECTION="$(printf '%s\n' "$OUT" | awk '

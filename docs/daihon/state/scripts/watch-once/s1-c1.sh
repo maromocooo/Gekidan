@@ -43,7 +43,7 @@ CODE=$?
 END="$(date +%s)"
 
 if [ "$CODE" -ne 0 ]; then
-  echo "kantoku watch の終了コードが $CODE（期待は 0）" >&2
+  echo "kantoku watch の終了コードが ${CODE}（期待は 0）" >&2
   tail -n 20 "$TMP/err.log" >&2
   exit 1
 fi

@@ -153,7 +153,7 @@ my $sec_end = sub {
 };
 
 my @starts = grep { index($L[$_], $TITLE) == 0 } 0 .. $#L;
-if (!@starts) { print STDERR "FAIL: view.txt に「$TITLE」の欄が無い\n"; exit 1 }
+if (!@starts) { print STDERR "FAIL: view.txt に「${TITLE}」の欄が無い\n"; exit 1 }
 
 my $fail = 0;
 my %kind = (
@@ -190,10 +190,10 @@ for my $s (@starts) {
     push @miss, $id unless $found;
   }
   if (!@miss) { ($ok_section, $sec_lo, $sec_hi) = (1, $s, $e); last }
-  push @why, "「$TITLE」（" . ($s + 1) . " 行目から）に " . join("・", map {
-    $_ eq "session-archive" ? "$_（見送り・理由「片づけるほどセッションを溜める人がいない」）"
+  push @why, "「${TITLE}」（" . ($s + 1) . " 行目から）に " . join("・", map {
+    $_ eq "session-archive" ? "${_}（見送り・理由「片づけるほどセッションを溜める人がいない」）"
     : $_ eq "done-notify"   ? "done-notify の s2-c2（落ちた・理由「本文の字が小さい」）"
-    : "$_（$kind{$_}[0]）"
+    : "${_}（$kind{$_}[0]）"
   } @miss) . " が見つからない";
 }
 if ($ok_section) {
@@ -219,8 +219,8 @@ for my $m (["session-rename", "追加"], ["session-start", "変更"]) {
     next if index($w, $id) < 0 || index($w, $desc{$id}) < 0;
     if (index($w, $mark) >= 0) { $ok = 1; last }
   }
-  if ($ok) { print "OK: シナリオの一覧で $id の行に「$mark」の印\n" }
-  else { print STDERR "FAIL: シナリオの一覧で $id の行（説明「$desc{$id}」）に「$mark」の印が見つからない\n"; $fail = 1 }
+  if ($ok) { print "OK: シナリオの一覧で $id の行に「${mark}」の印\n" }
+  else { print STDERR "FAIL: シナリオの一覧で $id の行（説明「$desc{$id}」）に「${mark}」の印が見つからない\n"; $fail = 1 }
 }
 exit($fail ? 1 : 0);
 PERL

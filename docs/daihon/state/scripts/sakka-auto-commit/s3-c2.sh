@@ -32,11 +32,11 @@ LINE='+ session-rename [P3] @solo-dev: セッションの名前を後から変�
 
 H_NO="$(printf '%s\n' "$OUT" | grep -nF -- "$HEADING" | head -n1 | cut -d: -f1)"
 if [ -z "$H_NO" ]; then
-  echo "落ちた: 見出し「$HEADING」が出ていない"
+  echo "落ちた: 見出し「${HEADING}」が出ていない"
   exit 1
 fi
 if ! printf '%s\n' "$OUT" | tail -n +"$((H_NO + 1))" | grep -qF -- "$LINE"; then
-  echo "落ちた: 見出しのあとに「$LINE」が出ていない"
+  echo "落ちた: 見出しのあとに「${LINE}」が出ていない"
   exit 1
 fi
 

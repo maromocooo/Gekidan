@@ -44,7 +44,7 @@ fail() { echo "failed: $1" >&2; exit 1; }
 
 daihon status --json >"$WORK/status.json" 2>"$WORK/status.err"
 CODE=$?
-[ "$CODE" -eq 0 ] || { cat "$WORK/status.err" >&2; fail "daihon status --json の終了コードが $CODE（期待は 0）"; }
+[ "$CODE" -eq 0 ] || { cat "$WORK/status.err" >&2; fail "daihon status --json の終了コードが ${CODE}（期待は 0）"; }
 
 # rio-herdr-cross-machine / s1-c1 の record.by と record.evidence.source を取り出す
 if [ "$JSON_TOOL" = python3 ]; then

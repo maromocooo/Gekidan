@@ -104,7 +104,7 @@ perl -CSD -Mutf8 -e '
   (my $after = $cnt_line) =~ s/^.*?あなたがやること//;
   my $nx = ""; for my $k ($head+1..$#l) { if ($l[$k] ne "") { $nx = $l[$k]; last } }
   unless ($after =~ /\d/ || $nx =~ /^[（(]?\d+(件|つ|個)?[）)]?$/ || $nx =~ /^\d+件/) {
-    print STDERR "FAIL: 「あなたがやること」に件数が付いていない（「$cnt_line」）\n"; $fail = 1;
+    print STDERR "FAIL: 「あなたがやること」に件数が付いていない（「${cnt_line}」）\n"; $fail = 1;
   }
 
   # ---- 欄の範囲: 見出しから次のほかの欄の見出しの手前まで ----
@@ -135,7 +135,7 @@ perl -CSD -Mutf8 -e '
   my $ei = -1; for my $i (0..$#sec) { if (index($sec[$i], $exp) >= 0) { $ei = $i; last } }
   my $oi = -1; for my $i (0..$#sec) { if (index($sec[$i], $op) >= 0) { $oi = $i; last } }
   if ($ei < 0) { print STDERR "FAIL: 「あなたがやること」に done-notify の期待「題名に demo、本文に「失敗」と終了コードが、読める大きさで出ている」が無い\n"; $fail = 1 }
-  if ($oi < 0) { print STDERR "FAIL: 「あなたがやること」に done-notify の s2-c2 のすること（$op）が無い\n"; $fail = 1 }
+  if ($oi < 0) { print STDERR "FAIL: 「あなたがやること」に done-notify の s2-c2 のすること（${op}）が無い\n"; $fail = 1 }
   if ($ei >= 0 && $oi >= 0) {
     my $split = 0;
     for my $i (0..$#sec) {

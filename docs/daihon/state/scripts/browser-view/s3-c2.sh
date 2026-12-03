@@ -114,7 +114,7 @@ for _ in $(seq 1 40); do
   sleep 0.25
 done
 if [ "$up" -ne 1 ]; then
-  echo "FAIL: 下ごしらえ（s3-c1 の daihon view --serve --port $PORT）が待ち受けを始めなかった。サーバの出力:" >&2
+  echo "FAIL: 下ごしらえ（s3-c1 の daihon view --serve --port ${PORT}）が待ち受けを始めなかった。サーバの出力:" >&2
   cat "$SERVER_LOG" >&2
   exit 1
 fi

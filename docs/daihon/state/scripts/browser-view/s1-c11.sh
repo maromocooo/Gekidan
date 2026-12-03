@@ -75,7 +75,7 @@ fi
 # 部品は「セッション」「知らせと呼び出し」
 for p in 'セッション' '知らせと呼び出し'; do
   if ! printf '%s' "$PART_TAB" | grep -qF -- "$p" && ! grep -qF -- "data-part=\"$p\"" view.html; then
-    ng "部品ごとの並びに「$p」が無い"
+    ng "部品ごとの並びに「${p}」が無い"
   fi
 done
 # 優先度は P0〜P3
@@ -108,7 +108,7 @@ if [ -n "$PRIO_TAB" ] && selected "$PRIO_TAB"; then ng "最初から優先度ご
 for g in '手が要る' '作業中' 'まだ' '通った'; do
   grep -Eq "class=\"group-title\"[^>]*>(<[^>]*>)*[^<]*${g}" "$FLAT" \
     || perl -0ne 'exit(!(/<h[1-6][^>]*>[^<]*'"$g"'/))' "$FLAT" \
-    || ng "最初の並びに状態の見出し「$g」が無い"
+    || ng "最初の並びに状態の見出し「${g}」が無い"
 done
 
 # --- 各行は開閉できる（<details>） ---

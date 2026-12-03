@@ -27,6 +27,6 @@ echo "$guard_file に Daihon/examples が書かれている"
 
 git ls-files --error-unmatch "$guard_file" >/dev/null 2>&1
 rc=$?
-[ "$rc" -eq 0 ] || { echo "git ls-files --error-unmatch $guard_file の終了コードが $rc（git で追跡されていない）" >&2; exit 1; }
+[ "$rc" -eq 0 ] || { echo "git ls-files --error-unmatch $guard_file の終了コードが ${rc}（git で追跡されていない）" >&2; exit 1; }
 echo "git ls-files --error-unmatch $guard_file の終了コードは 0"
 exit 0

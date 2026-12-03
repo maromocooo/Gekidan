@@ -47,7 +47,7 @@ OUT="$(daihon check sample-project-workflow s1-c1 --pass 2>&1)"
 CODE=$?
 printf '%s\n' "$OUT"
 
-[ "$CODE" -eq 0 ] || fail "終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "終了コードが ${CODE}（期待は 0）"
 
 AFTER="$(grep -E '\[auto\] s1-c1:' "$TARGET" || true)"
 COUNT="$(printf '%s\n' "$AFTER" | grep -c 's1-c1:' || true)"

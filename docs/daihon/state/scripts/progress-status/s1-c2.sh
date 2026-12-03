@@ -36,7 +36,7 @@ printf '%s\n' "$OUT"
 
 fail() { echo "failed: $1" >&2; exit 1; }
 
-[ "$CODE" -eq 0 ] || fail "終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "終了コードが ${CODE}（期待は 0）"
 
 # 見出しの行から次の空行までを 1 つの節として取り出す
 section() {

@@ -94,7 +94,7 @@ perl -CSD -Mutf8 -e '
     $head{$name} = $i; push @heads, [$i, $name];
   }
   for my $h ("手が要る", "作業中", "まだ", "見送り") {
-    unless (exists $head{$h}) { print STDERR "FAIL: シナリオの欄に「$h」の見出しが無い\n"; $fail = 1 }
+    unless (exists $head{$h}) { print STDERR "FAIL: シナリオの欄に「${h}」の見出しが無い\n"; $fail = 1 }
   }
   exit 1 if $fail && !(exists $head{"手が要る"} && exists $head{"作業中"} && exists $head{"まだ"} && exists $head{"見送り"});
 
@@ -122,8 +122,8 @@ perl -CSD -Mutf8 -e '
     my $i = $idline->($id, $sc + 1);
     if ($i < 0) { print STDERR "FAIL: シナリオの欄に $id が無い\n"; $fail = 1; next }
     my $u = $under->($i);
-    if ($u eq $g) { print "OK: $id は「$g」の下\n" }
-    else { print STDERR "FAIL: $id が「$g」ではなく「" . ($u eq "" ? "見出しの外" : $u) . "」の下に出る\n"; $fail = 1 }
+    if ($u eq $g) { print "OK: $id は「${g}」の下\n" }
+    else { print STDERR "FAIL: $id が「${g}」ではなく「" . ($u eq "" ? "見出しの外" : $u) . "」の下に出る\n"; $fail = 1 }
   }
 
   # ---- 見送り: 「見送り」の見出しの下に id と理由 ----
@@ -139,7 +139,7 @@ perl -CSD -Mutf8 -e '
     my $i = $idline->($id, $dh + 1);
     if ($i < 0) { print STDERR "FAIL: 「見送り」の見出しの下に $id が無い\n"; $fail = 1; next }
     my $u = $under->($i);
-    if ($u ne "見送り") { print STDERR "FAIL: $id が「見送り」ではなく「$u」の下に出る\n"; $fail = 1; next }
+    if ($u ne "見送り") { print STDERR "FAIL: $id が「見送り」ではなく「${u}」の下に出る\n"; $fail = 1; next }
     my $lo = $i - 3 > $dh ? $i - 3 : $dh + 1;
     my $hi = $i + 4 < $end - 1 ? $i + 4 : $end - 1;
     my $win = join("", @l[$lo .. $hi]);

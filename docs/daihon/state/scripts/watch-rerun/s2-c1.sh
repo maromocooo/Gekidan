@@ -65,7 +65,7 @@ cat "$WORK/out3.json"
 echo
 echo "---"
 
-[ "$CODE" -eq 0 ] || fail "書き換え後の kantoku watch の終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "書き換え後の kantoku watch の終了コードが ${CODE}（期待は 0）"
 jq -e . "$WORK/out3.json" >/dev/null 2>&1 || fail "書き換え後の出力が JSON として読めない"
 jq -e '.skipped_run == false' "$WORK/out3.json" >/dev/null || fail "--force なのに見張りを飛ばした"
 jq -e '(.model_calls // 0) == 0' "$WORK/out3.json" >/dev/null || fail "--no-model なのに model_calls が 0 でない"
@@ -88,7 +88,7 @@ jq -e '.[] | select(.id == "s1-c2") | .status == "stale"' <<<"$ST" >/dev/null \
 jq -e '.[] | select(.id == "s1-c1") | .status == "passed"' <<<"$ST" >/dev/null \
   || fail "daihon status で s1-c1 が passed でない"
 H_AFTER="$(jq '.[] | select(.id == "s1-c2") | .h' <<<"$ST")"
-[ "$H_BEFORE" = "$H_AFTER" ] || fail "s1-c2 の履歴が増えた（$H_BEFORE → $H_AFTER）。古いスクリプトで記録された疑い"
+[ "$H_BEFORE" = "$H_AFTER" ] || fail "s1-c2 の履歴が増えた（$H_BEFORE → ${H_AFTER}）。古いスクリプトで記録された疑い"
 
 echo "ok: s1-c2 は stale_script で再実行されず（履歴 $H_AFTER 件のまま）、s1-c1 は再実行で passed、daihon status で s1-c2 は stale"
 exit 0

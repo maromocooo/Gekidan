@@ -51,12 +51,12 @@ st() {
 C12="$(st s1-c2)"; C13="$(st s1-c3)"; C21="$(st s2-c1)"
 echo "done-notify: s1-c2=$C12 s1-c3=$C13 s2-c1=$C21"
 
-[ "$C12" = "stale" ]  || fail "s1-c2 が stale ではない（$C12）"
-[ "$C13" = "passed" ] || fail "s1-c3 が passed ではない（$C13）"
-[ "$C21" = "passed" ] || fail "s2-c1 が passed ではない（$C21）"
+[ "$C12" = "stale" ]  || fail "s1-c2 が stale ではない（${C12}）"
+[ "$C13" = "passed" ] || fail "s1-c3 が passed ではない（${C13}）"
+[ "$C21" = "passed" ] || fail "s2-c1 が passed ではない（${C21}）"
 
 STALE="$(printf '%s\n' "$JSON" | jq -c '.scenarios[] | select(.id == "done-notify") | .stale_checks')"
-[ "$STALE" = '["s1-c2"]' ] || fail "done-notify の stale_checks が $STALE（期待は [\"s1-c2\"]）"
+[ "$STALE" = '["s1-c2"]' ] || fail "done-notify の stale_checks が ${STALE}（期待は [\"s1-c2\"]）"
 
 echo "ok: done-notify の s1-c2 が stale、s1-c3 と s2-c1 は passed のまま"
 exit 0

@@ -53,7 +53,7 @@ fi
 # 3) 最後に「merge しない」と出る
 last="$(grep -v '^[[:space:]]*$' "$WORK/fix.log" | tail -n 1)"
 if ! printf '%s\n' "$last" | grep -q 'merge しない'; then
-  echo "kantoku fix の最後に「merge しない」と出ていない（最後の行: $last）" >&2
+  echo "kantoku fix の最後に「merge しない」と出ていない（最後の行: ${last}）" >&2
   fail=1
 fi
 

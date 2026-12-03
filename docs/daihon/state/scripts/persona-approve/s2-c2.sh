@@ -50,7 +50,7 @@ OUT="$(daihon approve persona nobody 2>&1)"
 CODE=$?
 printf '%s\n' "$OUT"
 
-[ "$CODE" -eq 1 ] || fail "daihon approve persona nobody の終了コードが $CODE（期待は 1）"
+[ "$CODE" -eq 1 ] || fail "daihon approve persona nobody の終了コードが ${CODE}（期待は 1）"
 
 printf '%s\n' "$OUT" | grep -q 'nobody' \
   || fail "出力に nobody が出ていない: $OUT"
