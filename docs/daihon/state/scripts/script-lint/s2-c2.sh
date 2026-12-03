@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: script-lint/s2-c2
-# def-hash: sha256:c6c859ec1993758dd28fad7d440e12b6c3332e25d2d65623304a67c064ee3d0d
+# def-hash: sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e
 # 偽の強いモデル（FAKE_MODE=always-bad）が毎回悪い書き方を返すとき、見張りが書き直しを
-# 数回で打ち切って終わり、スクリプトを置かず、s2-c2 を passed にしないかを確かめる。
+# 2 回で打ち切って終わり、スクリプトを置かず、s2-c2 を passed にせず、詰まりとして
+# 知らせ（.kantoku/notifications.jsonl）と発見（daihon/state/findings）を残すかを確かめる。
 # 定義どおり、試験の場所は（リポジトリのルート）/.tmp/try-lint3 と /.tmp/try-lint-tools。
 # 偽の強いモデルは s1-c1 で作るものと同じ中身を、ここでも書いておく（s1-c1 を先に走らせなくてよいように）。
 set -uo pipefail
@@ -23,7 +24,7 @@ watchdog_pid=""
 cleanup() {
   [ -n "${watchdog_pid}" ] && kill "${watchdog_pid}" 2>/dev/null
   [ -n "${watch_pid}" ] && kill "${watch_pid}" 2>/dev/null
-  rm -rf "${out_dir}"
+  rm -rf "${out_dir}" "${work}"
 }
 trap cleanup EXIT
 
@@ -108,10 +109,17 @@ wait "${watchdog_pid}" 2>/dev/null
 watchdog_pid=""
 echo "kantoku watch の終了コード: ${watch_rc}（確かめるのは下の期待だけ）"
 
-# --- 期待 1: 見張りは終わる（書き直しを打ち切る） ------------------------------
+# --- 期待 1: 見張りは終わる ----------------------------------------------------
 [ ! -e "${out_dir}/timed-out" ] || fail "kantoku watch が 600 秒たっても終わらない（書き直しを打ち切っていない）"
 
-# --- 期待 2: 見張りの出力の s2-c2 に、検査に通らなかったことと引っかかった行が出る --
+# --- 期待 2: チェック s2-c2: を含むプロンプトがちょうど 3 つ ----------------------
+n_prompts=0
+if [ -d "${tools}/prompts" ]; then
+  n_prompts="$(grep -lF 'チェック s2-c2:' "${tools}/prompts"/* 2>/dev/null | wc -l | tr -d ' ')"
+fi
+[ "${n_prompts}" -eq 3 ] || fail "チェック s2-c2: を含むプロンプトが 3 つではない（${n_prompts} 個）"
+
+# --- 期待 3: 見張りの出力の s2-c2 に、検査に通らなかったことと引っかかった行が出る --
 s2c2_text="$(
   jq -r '.. | objects | select(.check? == "s2-c2" and .scenario? == "session-start") | (.summary // "")' "${out_dir}/out.json" 2>/dev/null
   grep 's2-c2' "${out_dir}/err.txt" 2>/dev/null
@@ -122,17 +130,43 @@ printf '%s\n' "${s2c2_text}" | grep -q '検査に通らな' \
 printf '%s\n' "${s2c2_text}" | grep -qF -- "${bad_line}" \
   || fail "見張りの出力の s2-c2 に、引っかかった行 ${bad_line} が出ていない: ${s2c2_text}"
 
-# --- 期待 3: ls daihon/state/scripts/session-start に s2-c2.sh が無い -------------
+# --- 期待 4: ls daihon/state/scripts/session-start に s2-c2.sh が無い -------------
 listing="$(cd "${work}" && ls daihon/state/scripts/session-start 2>/dev/null)"
 if printf '%s\n' "${listing}" | grep -qx 's2-c2.sh'; then
   fail "daihon/state/scripts/session-start に s2-c2.sh が置かれている"
 fi
 
-# --- 期待 4: jq の結果が passed ではない ----------------------------------------
+# --- 期待 5: jq の結果が passed ではない ----------------------------------------
 state="$(cd "${work}" && jq -r '.checks["s2-c2"].result.state // "なし"' daihon/state/scenarios/session-start.json 2>/dev/null)"
 [ "${state}" != "passed" ] || fail "s2-c2 の記録が passed になっている"
 
-# 試験台は後のチェックで使わないので片づける（落ちたときは調べられるよう残す）。
-rm -rf "${work}"
-echo "通った: 見張りは書き直しを打ち切って終わり、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は ${state:-（空）}"
+# --- 期待 6: notifications.jsonl に kind が stuck の、s2-c2 の知らせがある ------------
+notif="${work}/.kantoku/notifications.jsonl"
+[ -f "${notif}" ] || fail ".kantoku/notifications.jsonl が無い（詰まりの知らせが出ていない）"
+stuck_bodies="$(jq -r 'select(.kind? == "stuck") | (.body // "")' "${notif}" 2>/dev/null)"
+[ -n "${stuck_bodies}" ] || fail "notifications.jsonl に kind が stuck の知らせが無い"
+found_notice=""
+while IFS= read -r body; do
+  printf '%s' "${body}" | grep -qF 's2-c2' || continue
+  printf '%s' "${body}" | grep -q '書き直' || continue
+  printf '%s' "${body}" | grep -q '検査に通らな' || continue
+  printf '%s' "${body}" | grep -qF -- "${bad_line}" || continue
+  found_notice=1
+  break
+done < <(jq -r 'select(.kind? == "stuck") | (.body // "") | gsub("\n"; " ")' "${notif}" 2>/dev/null)
+[ -n "${found_notice}" ] \
+  || fail "kind が stuck の知らせの本文に、s2-c2・2 回書き直しても検査に通らなかったこと・引っかかった行のどれかが無い: ${stuck_bodies}"
+
+# --- 期待 7: daihon/state/findings に kind が stuck で check が s2-c2 の発見がある ----
+found_finding=""
+for f in "${work}"/daihon/state/findings/*; do
+  [ -f "${f}" ] || continue
+  if jq -e 'select(.kind? == "stuck" and .check? == "s2-c2")' "${f}" >/dev/null 2>&1; then
+    found_finding=1
+    break
+  fi
+done
+[ -n "${found_finding}" ] || fail "daihon/state/findings に kind が stuck で check が s2-c2 の発見が無い"
+
+echo "通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は ${state}、詰まりの知らせと発見がある"
 exit 0

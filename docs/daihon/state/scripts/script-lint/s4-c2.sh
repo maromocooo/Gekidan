@@ -1,0 +1,159 @@
+#!/usr/bin/env bash
+# daihon-check: script-lint/s4-c2
+# def-hash: sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f
+# 前の回の残りに頼るスクリプトを毎回書く偽の強いモデル（FAKE_MODE=always-once）で、
+# 見張りが「続けて 2 回走らせて結果が違った」書き直しを 2 回で打ち切って終わり、スクリプトを置かず、
+# s2-c2 を passed にせず、詰まりの知らせ（.kantoku/notifications.jsonl）と発見（daihon/state/findings）を残すかを確かめる。
+# 試験の場所は定義どおり（リポジトリのルート）/.tmp/try-lint6 と /.tmp/try-lint-tools。
+# 偽の強いモデルは s4-c1 で作るものと同じ中身を、ここでも書いておく（s4-c1 を先に走らせなくてよいように）。
+set -uo pipefail
+
+root="$(pwd)"
+export PATH="${root}/.tools/bin:${HOME}/.cargo/bin:${PATH}"
+command -v kantoku >/dev/null 2>&1 || { echo "kantoku が見つからない" >&2; exit 77; }
+command -v jq >/dev/null 2>&1 || { echo "jq が見つからない" >&2; exit 77; }
+command -v git >/dev/null 2>&1 || { echo "git が見つからない" >&2; exit 77; }
+[ -d "${root}/Daihon/examples/v2" ] || { echo "Daihon/examples/v2 が無い" >&2; exit 77; }
+[ -x "${root}/Daihon/examples/sample-project/sample-cli" ] || { echo "sample-cli が無い" >&2; exit 77; }
+
+tools="${root}/.tmp/try-lint-tools"
+work="${root}/.tmp/try-lint6"
+out_dir="$(mktemp -d "${TMPDIR:-/tmp}/s4-c2.XXXXXX")"
+watch_pid=""
+watchdog_pid=""
+cleanup() {
+  [ -n "${watchdog_pid}" ] && kill "${watchdog_pid}" 2>/dev/null
+  [ -n "${watch_pid}" ] && kill "${watch_pid}" 2>/dev/null
+  rm -rf "${out_dir}" "${work}"
+}
+trap cleanup EXIT
+
+fail() { echo "落ちた: $*" >&2; exit 1; }
+
+# --- 偽の強いモデル（s4-c1 と同じ中身） ---------------------------------------
+mkdir -p "${tools}"
+cat > "${tools}/fake-residue.sh" <<'FAKE'
+#!/bin/sh
+# 偽の強いモデル（試験用）。標準入力のプロンプトを residue-prompts/ に通し番号で残し、
+# 同じチェックについて何回目か（n）で、下書きに書く本文を FAKE_MODE に応じて変える。
+# once: 1 回目は residue/<id>-<n> を mkdir する（続けて 2 回走らせると 2 回目は File exists）、
+#       2 回目からは毎回新しい一時フォルダを使う。always-once: 毎回 1 回目と同じ形。
+tools_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+pdir="${tools_dir}/residue-prompts"
+mkdir -p "${pdir}"
+n=$(ls "${pdir}" | wc -l | tr -d ' ')
+n=$((n + 1))
+pfile="${pdir}/$(printf '%04d' "${n}").txt"
+cat > "${pfile}"
+check=$(grep -m1 '^チェック [^:]*:' "${pfile}" | sed 's/^チェック \([^:]*\):.*/\1/')
+count=$(grep -l "^チェック ${check}:" "${pdir}"/*.txt | wc -l | tr -d ' ')
+mode="${FAKE_MODE:-once}"
+root=$(grep -m1 '^リポジトリ: ' "${pfile}" | sed 's/^リポジトリ: //')
+rel=$(grep -m1 '書く場所（リポジトリのルートから）: ' "${pfile}" | sed 's/.*書く場所（リポジトリのルートから）: //')
+case "${rel}" in /*) draft="${rel}" ;; *) draft="${root}/${rel}" ;; esac
+once_body="set -euo pipefail; mkdir ${tools_dir}/residue/${check}-${count}; echo ok"
+good_body='set -euo pipefail; d="$(mktemp -d)"; trap '"'"'rm -rf "${d}"'"'"' EXIT; mkdir "${d}/work"; echo ok'
+case "${mode}" in
+  always-once) body="${once_body}" ;;
+  *) if [ "${count}" -le 1 ]; then body="${once_body}"; else body="${good_body}"; fi ;;
+esac
+mkdir -p "$(dirname -- "${draft}")"
+{
+  echo '#!/usr/bin/env bash'
+  grep -m1 '^# daihon-check: ' "${pfile}"
+  grep -m1 '^# def-hash: ' "${pfile}"
+  printf '%s\n' "${body}"
+} > "${draft}"
+echo "KANTOKU_VERIFY_RESULT: passed"
+echo "KANTOKU_VERIFY_CAUSE: script"
+echo "KANTOKU_VERIFY_SUMMARY: 偽物: ${check} の ${count} 回目"
+FAKE
+
+# --- 試験台を作る（residue-prompts と residue も作り直す） -----------------------
+rm -rf "${work}" "${tools}/residue-prompts" "${tools}/residue" || fail "前回の試験台を消せない"
+mkdir -p "${tools}/residue" || fail "residue を作れない"
+cp -R "${root}/Daihon/examples/v2" "${work}" || fail "見本を写せない"
+(
+  cd "${work}" &&
+  printf '%s\n' '- [auto] s2-c2: 空の SAMPLE_CLI_HOME で sample-cli init alpha を実行する → 終了コード 0 で終わる' >> daihon/scenarios/session-start.md &&
+  git init -q && git add -A &&
+  git -c user.name=kantoku-test -c user.email=kantoku-test@example.invalid commit -qm base
+) || fail "試験台の git を作れない"
+
+# --- 見張る（終わるかを見るため、時間切れの見張り番をつける） -------------------
+(
+  cd "${work}" &&
+  exec env FAKE_MODE=always-once \
+    KANTOKU_STRONG_MODEL="cmd:sh ${tools}/fake-residue.sh" \
+    PATH="${root}/Daihon/examples/sample-project:${PATH}" \
+    kantoku watch --root . --once --scenario session-start --force --json
+) > "${out_dir}/out.json" 2> "${out_dir}/err.txt" &
+watch_pid=$!
+( sleep 600; kill "${watch_pid}" 2>/dev/null && touch "${out_dir}/timed-out" ) &
+watchdog_pid=$!
+wait "${watch_pid}"
+watch_rc=$?
+watch_pid=""
+kill "${watchdog_pid}" 2>/dev/null
+wait "${watchdog_pid}" 2>/dev/null
+watchdog_pid=""
+echo "kantoku watch の終了コード: ${watch_rc}（確かめるのは下の期待だけ）"
+
+# --- 期待 1: 見張りは終わる ----------------------------------------------------
+[ ! -e "${out_dir}/timed-out" ] || fail "kantoku watch が 600 秒たっても終わらない（書き直しを打ち切っていない）"
+
+# --- 期待 2: チェック s2-c2: を含むプロンプトがちょうど 3 つ ----------------------
+n_prompts=0
+if [ -d "${tools}/residue-prompts" ]; then
+  n_prompts="$(grep -lF 'チェック s2-c2:' "${tools}/residue-prompts"/* 2>/dev/null | wc -l | tr -d ' ')"
+fi
+[ "${n_prompts}" -eq 3 ] || fail "residue-prompts/ でチェック s2-c2: を含むプロンプトが 3 つではない（${n_prompts} 個）"
+
+# --- 期待 3: 見張りの出力の s2-c2 に、2 回続けて走らせて結果が違ったことが出る -------
+s2c2_text="$(
+  jq -r '.. | objects | select(.check? == "s2-c2" and .scenario? == "session-start") | (.summary // "")' "${out_dir}/out.json" 2>/dev/null
+  grep 's2-c2' "${out_dir}/err.txt" 2>/dev/null
+)"
+[ -n "${s2c2_text}" ] || fail "見張りの出力に s2-c2 が無い"
+printf '%s\n' "${s2c2_text}" | grep -Eq '違|異な|同じにならな' \
+  || fail "見張りの出力の s2-c2 に、2 回続けて走らせて結果が違ったことが出ていない: ${s2c2_text}"
+
+# --- 期待 4: ls daihon/state/scripts/session-start に s2-c2.sh が無い -------------
+listing="$(cd "${work}" && ls daihon/state/scripts/session-start 2>/dev/null)"
+if printf '%s\n' "${listing}" | grep -qx 's2-c2.sh'; then
+  fail "daihon/state/scripts/session-start に s2-c2.sh が置かれている"
+fi
+
+# --- 期待 5: jq の結果が passed ではない ----------------------------------------
+state="$(cd "${work}" && jq -r '.checks["s2-c2"].result.state // "なし"' daihon/state/scenarios/session-start.json 2>/dev/null)"
+[ "${state}" != "passed" ] || fail "s2-c2 の記録が passed になっている"
+
+# --- 期待 6: notifications.jsonl に kind が stuck の、s2-c2 の知らせがある ------------
+notif="${work}/.kantoku/notifications.jsonl"
+[ -f "${notif}" ] || fail ".kantoku/notifications.jsonl が無い（詰まりの知らせが出ていない）"
+stuck_bodies="$(jq -r 'select(.kind? == "stuck") | (.body // "")' "${notif}" 2>/dev/null)"
+[ -n "${stuck_bodies}" ] || fail "notifications.jsonl に kind が stuck の知らせが無い"
+found_notice=""
+while IFS= read -r body; do
+  printf '%s' "${body}" | grep -qF 's2-c2' || continue
+  printf '%s' "${body}" | grep -q '書き直' || continue
+  printf '%s' "${body}" | grep -Eq '違|異な|同じにならな' || continue
+  found_notice=1
+  break
+done < <(jq -r 'select(.kind? == "stuck") | (.body // "") | gsub("\n"; " ")' "${notif}" 2>/dev/null)
+[ -n "${found_notice}" ] \
+  || fail "kind が stuck の知らせの本文に、s2-c2・2 回書き直しても続けて 2 回走らせた結果が同じにならなかったことのどれかが無い: ${stuck_bodies}"
+
+# --- 期待 7: daihon/state/findings に kind が stuck で check が s2-c2 の発見がある ----
+found_finding=""
+for f in "${work}"/daihon/state/findings/*; do
+  [ -f "${f}" ] || continue
+  if jq -e 'select(.kind? == "stuck" and .check? == "s2-c2")' "${f}" >/dev/null 2>&1; then
+    found_finding=1
+    break
+  fi
+done
+[ -n "${found_finding}" ] || fail "daihon/state/findings に kind が stuck で check が s2-c2 の発見が無い"
+
+echo "通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は ${state}、詰まりの知らせと発見がある"
+exit 0
