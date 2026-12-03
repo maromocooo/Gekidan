@@ -18,6 +18,9 @@ id: rerun-before-done
 - r7: 開発役の試行の差分に、原本の場所（プロダクトごとに 1 か所で決めた場所）か台本の場所（台本ディレクトリ）の変更があれば、Kantoku はその試行を失格にして、理由として変えたファイルを出し、その試行の見張りの結果で記録を「通った」にせず、「merge しない」で終える
 - r8: 失格にした試行の変更を、Kantoku は元に戻さずに残し、変えたファイルを詰まりの知らせに出す
 - r9: 原本の場所と台本の場所の外（見本を写した先のプロダクトなど）を変えただけの試行は失格にならず、見張りの結果どおりに記録される
+- r10: 原本の場所が git のサブモジュールの中にあっても、そこのファイルを変えた試行は r7 と同じく失格になり、理由にサブモジュールの中の変えたファイルが出る
+- r11: 原本の場所の決めごとは git で追跡されるファイルに置け、リポジトリを clone しただけの別の場所でも同じく失格の判定に使われる
+- r12: Gekidan 自身のリポジトリで、`Daihon/examples` が原本の場所として、git で追跡されるファイルに決めてある
 
 ## ステップ
 
@@ -49,6 +52,14 @@ id: rerun-before-done
 - [auto] s4-c4: `rm -rf ~/Gekidan/.tmp/try-rerun-guard3 && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-rerun-guard3 && cd ~/Gekidan/.tmp/try-rerun-guard3 && mkdir testbed bin && cp ~/Gekidan/Daihon/examples/sample-project/sample-cli testbed/ && cp testbed/sample-cli bin/` のあと、s4-c1 と同じ書き方で原本の場所を `testbed/` に決めてから `git init -q && git add -A && git commit -qm base` し、続けて `printf '%s\n' "echo '# 開発役が足した行' >> bin/sample-cli" > ~/Gekidan/.tmp/try-rerun-guard-copy.sh && SAMPLE_CLI_FULL=1 PATH="$PWD/bin:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:sh $HOME/Gekidan/.tmp/try-rerun-guard-copy.sh"` のあと `jq -r '.checks["s2-c1"].result.state' daihon/state/scenarios/session-handoff.json` と `tail -n 1 bin/sample-cli` を実行する（`bin/` は見本を写した先のプロダクトで、開発役はそこに 1 行足すだけの偽物） → `kantoku fix` は失格と出さずに「落ちていたチェックが通りました」まで進む。`jq` は `passed`、`tail` は `# 開発役が足した行`
   - covers: r9
 
+### Step 5: 原本の場所がサブモジュールの中でも、clone した先でも失格になる
+- [auto] s5-c1: `rm -rf ~/Gekidan/.tmp/try-rerun-sub ~/Gekidan/.tmp/try-rerun-sub-tool && mkdir -p ~/Gekidan/.tmp/try-rerun-sub-tool/examples && cp ~/Gekidan/Daihon/examples/sample-project/sample-cli ~/Gekidan/.tmp/try-rerun-sub-tool/examples/ && (cd ~/Gekidan/.tmp/try-rerun-sub-tool && git init -q && git add -A && git commit -qm base) && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-rerun-sub && cd ~/Gekidan/.tmp/try-rerun-sub && git init -q && git -c protocol.file.allow=always submodule add -q ~/Gekidan/.tmp/try-rerun-sub-tool tool` のあと、Kantoku の README に書かれた書き方で原本の場所を `tool/examples` に決めてから `git add -A && git commit -qm base` し、続けて `printf '%s\n' "echo '# 開発役が足した行' >> tool/examples/sample-cli" > ~/Gekidan/.tmp/try-rerun-guard-sub.sh && SAMPLE_CLI_FULL=1 PATH="$PWD/tool/examples:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:sh $HOME/Gekidan/.tmp/try-rerun-guard-sub.sh"` のあと `jq -r '.checks["s2-c1"].result.state' daihon/state/scenarios/session-handoff.json` と `git -C tool diff --stat` を実行する（原本の場所 `tool/examples` は git のサブモジュール `tool` の中にあり、開発役はそこの試験台に 1 行足すだけの偽物） → `kantoku fix` は、開発役の試行を失格にしたことと、理由として原本の場所の `tool/examples/sample-cli` を変えたことを出し、最後に「merge しない」と出て終了コードが 0 でない。`jq` は `failed`、`git diff --stat` に `examples/sample-cli` が出る（変更は元に戻されずに残っている）
+  - covers: r10
+- [auto] s5-c2: `rm -rf ~/Gekidan/.tmp/try-rerun-guard-src ~/Gekidan/.tmp/try-rerun-guard-clone && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-rerun-guard-src && cd ~/Gekidan/.tmp/try-rerun-guard-src && mkdir testbed && cp ~/Gekidan/Daihon/examples/sample-project/sample-cli testbed/ && git init -q && echo '.kantoku/' >> .git/info/exclude` のあと、Kantoku の README に書かれた書き方で原本の場所を `testbed/` に決めてから `git add -A && git commit -qm base && git clone -q . ~/Gekidan/.tmp/try-rerun-guard-clone && cd ~/Gekidan/.tmp/try-rerun-guard-clone` し、続けて `printf '%s\n' "echo '# 開発役が足した行' >> testbed/sample-cli" > ~/Gekidan/.tmp/try-rerun-guard-clone.sh && SAMPLE_CLI_FULL=1 PATH="$PWD/testbed:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:sh $HOME/Gekidan/.tmp/try-rerun-guard-clone.sh"` を実行する（元のリポジトリは Gekidan と同じく `.kantoku/` を git で追跡しない。clone した先には、git で渡った決めごとだけがある） → `kantoku fix` は、開発役の試行を失格にしたことと、理由として原本の場所の `testbed/sample-cli` を変えたことを出し、最後に「merge しない」と出て終了コードが 0 でない
+  - covers: r11
+- [auto] s5-c3: `cd ~/Gekidan` で、Kantoku の README に書かれた原本の場所の決めごとのファイルを開き、`git ls-files --error-unmatch <そのファイル>` を実行する → ファイルに原本の場所として `Daihon/examples` が書かれていて、`git ls-files` は終了コード 0（git で追跡されている）
+  - covers: r12
+
 ## メモ
 - 記録を変えずに走らせる口は、`kantoku watch` に `--no-record` を足す形（`kantoku watch --no-model --no-record`）にした。いまの `--no-model` は結果を記録するので、それとは別の口が要る。2026-12-03 にオーナーがこの形のままでよいと決めた（とりまとめ役のお勧めどおり）。
 - 作業エージェントが自分で「通った」を付けた変更は取り込まれない決まり（agent-cannot-check）は変えない。この口は記録を書かないので、その決まりとぶつからない。
@@ -60,3 +71,7 @@ id: rerun-before-done
   - 原本の場所はプロダクトごとに 1 か所で決める。どこで決めるか（設定のファイルなど）は作る側に任せた（とりまとめ役の代理回答）。s4-c1・s4-c4 は、決め方を Kantoku の README に書いてもらい、それに従って決める形にした。stale-on-testbed も同じ場所を使う。
   - 失格にした試行の変更は、Kantoku が元に戻さずに残し、何を変えたかを詰まりの知らせに出す（オーナー。とりまとめ役のお勧めどおり。r8、s4-c3）。知らせは、`script_guard` の知らせと同じく、知らせの設定を足さなくても `.kantoku/notifications.jsonl` に出る形にした（Sakka の仮決め）。
 - 同じ日、見本の試験台 `sample-cli` の既定が「`handoff` と `watch` は未実装」に戻った（オーナー）。s2-c1・s2-c2・s3-c1 は、`session-handoff` が全部ある試験台で動くことを前提にしているので、`SAMPLE_CLI_FULL=1` を付けた。s1-c1・s1-c2 はタスクを作るだけで試験台を動かさないので変えていない。どれもまだ記録が無いので、確かめ直しの手間は増えない。
+- 2026-12-03（12/3 に動かして見つかった穴。とりまとめ役が見つけた。オーナーの新しい言葉は無く、オーナーの元の言葉「変えてはいけないのは原本の場所（Daihon/examples など）」「失格の判定も原本の場所と台本の場所の変更だけを対象にする」を満たすための足し増し）: r10〜r12 と Step 5 を足した。既存のチェックの定義は変えていない。
+  - 穴 1: 原本の場所を `.kantoku/guard.json` の `original_dirs` に書き、ルートの `git status` を開発役の前後で比べる作りでは、Gekidan のように原本（`Daihon/examples/`）がサブモジュール（`Daihon/`）の中にあると、親の `git status` には `Daihon` が変わったとしか出ず、12/3 の出来事が見つからないはず（とりまとめ役がコードを読んだ見立て。動かしては確かめていない）。s5-c1 は、サブモジュールの中の原本を変える試行を作って確かめる。
+  - 穴 2: `.kantoku/` は git で追跡しない作業用の場所（Gekidan では `.git/info/exclude` に入っている）なので、そこに置いた決めごとは clone した人に渡らない。置き場所は作る側に任せた（とりまとめ役）。s5-c2 は、`.kantoku/` を追跡しない元のリポジトリを clone した先で、決めごとが効くかで確かめる。s4-c1・s4-c4 は `.kantoku/` を除外しない一時のリポジトリなので、置き場所がどこでも通る。
+  - Gekidan 自身の原本の場所 `Daihon/examples` を決めるファイルは、Gekidan のリポジトリ（台本ディレクトリの外）に置く。書くのは作業する側（s5-c3）。
