@@ -1,0 +1,35 @@
+{
+  "daihon": 2,
+  "scenario": "recheck-before-merge",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "failed",
+        "by": "script",
+        "at": "2026-12-03T13:25:53+09:00",
+        "def_hash": "sha256:dda4b034ffff7fe0e30e76a8b8260e68935b66deb2bf86a6c367d12551c2a40d",
+        "evidence": {
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: 相談: sakka consult --finding f-20261203-session-handoff-stuck-1",
+          "script": "docs/daihon/state/scripts/recheck-before-merge/s1-c1.sh",
+          "exit_code": 1,
+          "log": "落ちた: kantoku fix の終了コードが 0 でない（1）\n----- kantoku fix の出力 -----\n  │ 試行 1/1: 開発役（cmd:touch）に .kantoku/tasks/20261203-132552-session-handoff.md を渡します\n  │ 試行 1/1: 見張りで session-handoff を確かめ直します\nsession-handoff: 1 回試しても通りませんでした\n  試行 1（cmd:touch）: 通らない — s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  詰まりの知らせ: ./.tmp/verify-recheck-s1c1.fASNUY/try-recheck/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261203-session-handoff-stuck-1"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T13:03:35+09:00",
+          "def_hash": "sha256:dda4b034ffff7fe0e30e76a8b8260e68935b66deb2bf86a6c367d12551c2a40d",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 相談: sakka consult --finding f-20261203-session-handoff-stuck-1（強いモデルの所見: kantoku fix は担当の session-handoff を通せず（s2-c1 の実機の記録が「落ちた」のまま）「1 回試しても通りませんでした」で終了コード 1。「落ちていたチェックが通りました」・台本全体の見張り直し・「merge してよい」・落ちたチェックの分け方はどれも出なかった）",
+            "script": "docs/daihon/state/scripts/recheck-before-merge/s1-c1.sh",
+            "exit_code": 1,
+            "log": "落ちた: kantoku fix の終了コードが 0 でない（1）\n----- kantoku fix の出力 -----\n  │ 試行 1/1: 開発役（cmd:touch）に .kantoku/tasks/20261203-130335-session-handoff.md を渡します\n  │ 試行 1/1: 見張りで session-handoff を確かめ直します\nsession-handoff: 1 回試しても通りませんでした\n  試行 1（cmd:touch）: 通らない — s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  詰まりの知らせ: ./.tmp/verify-recheck-s1c1.FpShUn/try-recheck/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261203-session-handoff-stuck-1"
+          }
+        }
+      ]
+    }
+  }
+}
