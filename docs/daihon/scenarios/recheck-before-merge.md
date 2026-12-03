@@ -18,7 +18,7 @@ id: recheck-before-merge
 - r8: 順番待ちは 1 つのコマンドで見られ、シナリオごとに、1 行の説明・落ちているチェックと理由の 1 行・入った日時が、入った順に出る。同じシナリオは 2 度入らず、空なら空と出る
 - r9: シナリオを指定しない修正ループは、順番待ちの一番古いシナリオを先に選び、順番待ちから選んだことが出る
 - r10: 順番待ちのシナリオは、落ちていたチェックがどれも落ちていなくなる（見張りで通る、定義が変わる、シナリオを見送る）と、順番待ちから消える。タスクを作っただけでは消えない
-- r11: 順番待ちに 1 件以上あるときは、`kantoku manual` に順番待ちの件数が 1 行で出て（人の確認の件数には数えない）、ページの進み具合の欄にも順番待ちの件数が出る
+- r11: 順番待ちに 1 件以上あるときは、`kantoku manual` に順番待ちの件数が 1 行で出て（人の確認の件数には数えない）、ページの進み具合の欄にも順番待ちの件数が出る。順番待ちが空のときは、どちらにも順番待ちについて何も出さない（0 件とも出さない）
 
 ## ステップ
 
@@ -45,10 +45,12 @@ id: recheck-before-merge
   - covers: r8
 - [auto] s4-c3: 続けて `KANTOKU_WORKER=none kantoku fix --root . --dry-run` を（`--scenario` を付けずに）実行し、`cat .kantoku/tasks/*-session-start.md` と `kantoku fix --root . --queue` を実行する → `kantoku fix` が順番待ちから `session-start` を選んだと出て、タスクに `s1-c2` と落ちた理由が書かれ、順番待ちには `session-start` が残っている（タスクを作っただけでは消えない）
   - covers: r9, r10
-- [auto] s4-c5: 続けて `kantoku manual --root .` と `daihon view --out queue.html && textutil -convert txt -stdout queue.html > queue.txt` を実行する → `kantoku manual` に修正ループの順番待ちが 1 件あることが 1 行で出て、人の確認の件数は増えていない。`queue.txt` の進み具合の欄に、修正ループの順番待ちが 1 件と出る
+- [auto] s4-c5: 続けて `kantoku manual --root .` と `daihon view --out queue.html && sed -e 's/<[^>]*>/ /g' queue.html > queue.txt` を実行する → `kantoku manual` に修正ループの順番待ちが 1 件あることが 1 行で出て、人の確認の件数は増えていない。`queue.txt` の進み具合の欄に、修正ループの順番待ちが 1 件と出る
   - covers: r11
 - [auto] s4-c4: 続けて `rm -rf bin && PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku watch --root . --once --scenario session-start --no-model --force` のあと `kantoku fix --root . --queue` を実行する（本物の `sample-cli` に戻して見張り直す） → 見張りで `s1-c2` が通り、`kantoku fix --queue` は順番待ちが空だと出る
   - covers: r8, r10
+- [auto] s4-c6: 続けて `kantoku manual --root .` と `daihon view --out queue2.html && sed -e 's/<[^>]*>/ /g' queue2.html > queue2.txt` を実行する → `kantoku manual` の出力にも `queue2.txt` の進み具合の欄にも、修正ループの順番待ちの行が無い（「0 件」とも出ない）
+  - covers: r11
 
 ## メモ
 - 2026-12-03（オーナーの回答。とりまとめ役のお勧めどおり）: 前から落ちていたチェックだけなら merge を止めず、理由つきで別に出す（12/2 の仮決めをオーナーが認めた）。オーナーの追加で、前から落ちていたチェックは修正ループの順番待ちに自動で入れる（r7〜r10、Step 4）。誰も直さずに溜まっていかないようにするため。
@@ -62,7 +64,9 @@ id: recheck-before-merge
 - 「前から」は、修正ループを始めた時点の状態で落ちていたかで決める。
 - 2026-12-03（2 回目の回答。オーナー）:
   - デーモンは今回は順番待ちを見て修正ループを自動で回さない（仮決めのまま）。自動で回すのは、使用量の上限の決め方と一緒に、次の段の daemon-auto-fix で作る。
-  - 順番待ちの件数は `kantoku manual` に 1 行出すのに加えて、ページの進み具合の欄にも出す（r11、s4-c5）。ページを組み立てるのは Daihon、順番待ちは Kantoku の `.kantoku/` にあるが、どちらの道具がどう読むかは作る側が決める。順番待ちが空のときの出し方は決めていない（チェックも置いていない）。
+  - 順番待ちの件数は `kantoku manual` に 1 行出すのに加えて、ページの進み具合の欄にも出す（r11、s4-c5）。ページを組み立てるのは Daihon、順番待ちは Kantoku の `.kantoku/` にあるが、どちらの道具がどう読むかは作る側が決める。順番待ちが空のときの出し方は、3 回目の回答で決めた（下）。
   - 既存のチェックの定義は変えていない。足したのは r11 と s4-c5。
 - 台本全体のモデルなしの見張り直しは、Gekidan の台本（auto 87 個前後）で 3 分ほど（2026-12-02 の実測。12/3 に、ログの行を 2 重に数えていた個数を直した）。数値の目標ではないので、リスクフラグは立てない。
+- 2026-12-03（3 回目の回答。オーナーがお勧めどおりとした）: 順番待ちが空のときは、`kantoku manual` にもページの進み具合の欄にも何も出さない。r11 に書き足し、s4-c6 を足した。
+- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（s4-c5 はまだ記録が無いので、確かめ直しの手間は増えない）。`sed` で文字にすると、`textutil` と違って `<style>`・`<script>` の中身も残る。
 - `--json` のキーの名前（`merge`・`newly_failed`・`already_failed`・`needs_model`）は Sakka の仮決め。

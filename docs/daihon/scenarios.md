@@ -5,6 +5,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03: 12/2 のドッグフーディングの改善点から 3 本を足した。作る順は recheck-before-merge → rerun-before-done → real-check-once（オーナー）。1 本ずつ修正ループに渡すので、互いに after で縛らない。
 2026-12-03（オーナーの回答のあと）: 作る順は browser-view（ビューアーの 5 つ）→ recheck-before-merge → rerun-before-done → real-check-once。real-check-once のボタンは browser-view のページに乗るが、browser-view には人の確認が残るので after では縛らない。
 2026-12-03（2 回目の回答のあと）: 作る順は browser-view（あなたがやることの小さな直し）→ recheck-before-merge → rerun-before-done → real-check-once → linux-ci-pass（オーナー）。互いに after で縛らない。daemon-auto-fix は次の段で、使用量の上限の決め方と一緒に作る（オーナー）。
+2026-12-03（3 回目の回答のあと）: 作る順は browser-view（s1-c15）→ recheck-before-merge → rerun-before-done → real-check-once → linux-ci-pass → portable-scripts → own-ci-watch（オーナー）。after で縛るのは、オーナーが言った watch-on-linux → linux-ci-pass だけ。own-ci-watch の先行調査への after は、リスクフラグの決まりによるもので、作る順の縛りではない。
 
 ## シナリオ
 
@@ -30,10 +31,14 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 - `watch-on-linux` [P1] @solo-dev: コードのある Linux の機械でも、画面なしで見張りを走らせる
   - risk: real-device
-  - after: spike:headless-linux, watch-once
+  - after: spike:headless-linux, watch-once, linux-ci-pass
 - `linux-ci-pass` [P1] @solo-dev: Kantoku・Daihon・Sakka の CI が Linux でビルドとテストまで通り、README の印で分かる
   - risk: third-party-app
   - after: spike:headless-linux
+- `portable-scripts` [P2] @solo-dev: Gekidan 自身の台本の再実行用スクリプトが、macOS 専用のコマンドなしで Linux でも回る
+- `own-ci-watch` [P2] @solo-dev: Gekidan の CI が macOS で自分の台本をモデルなしで見張り、README の印で分かる
+  - risk: third-party-app
+  - after: spike:own-script-macos-ci
 
 ### 修正ループ（Kantoku）
 - `recheck-before-merge` [P1] @solo-dev: 修正ループの最後に台本全体がモデルなしで見張り直され、merge してよいかが言い切られ、前からの落ちは順番待ちに入る
@@ -112,3 +117,5 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - 2026-12-03: 先行調査 headless-linux は、実機の Ubuntu ではなく GitHub Actions の Linux（ubuntu-latest）で確かめる形に変えた（オーナー）。そのため watch-on-linux の `real-device` は headless-linux では確かめない。実機の Ubuntu での確認は watch-on-linux に着手するときに行う。
 - linux-ci-pass の `third-party-app` は、CI を GitHub Actions に頼るため。先行調査は headless-linux を共有する。linux-ci-pass は、オーナーが Linux で落ちる所を watch-on-linux まで待たずに直すために足した。
 - daemon-auto-fix は、使用量の上限の決め方と一緒に次の段で作る（オーナー）。詳細はまだ書かない。上限はプロダクトが守る設定で、速さや容量の目標ではないので `numeric-target` は立てない（Sakka の仮決め）。
+- 2026-12-03: watch-on-linux を linux-ci-pass のあとに縛った（オーナー）。Linux で落ちる所を CI で直してから実機の Ubuntu に進むため。
+- portable-scripts と own-ci-watch は P2（毎日の使い方には要らないが、OSS として公開するときに要る。Sakka の案）。portable-scripts はリスクフラグの条件に当たらない（Linux の機械も GitHub Actions も使わず、スクリプトの文字列と手元の macOS の見張りで確かめる）。own-ci-watch の `third-party-app` は GitHub Actions の macOS に頼るため。
