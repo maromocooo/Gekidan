@@ -24,7 +24,13 @@ id: write-script
   - covers: r3
 - [manual:feel] s1-c4: s1-c3 の対話をする → 最初にペルソナ（使う人）についての問いから始まり、一度に聞かれるのは 1〜2 問で、各問いに 2〜4 個の選択肢とおすすめの理由が付いていて、長い質問票を読まされたと感じない
   - covers: r4
+  - title: Sakka の問いかけが、ペルソナから始まり少しずつ聞かれるか
+  - steps: 台本のないリポジトリで Sakka に挨拶の CLI の台本を頼む, 問いにおすすめで答えて終える
+  - ok: 最初の問いが使う人について、一度に 1〜2 問で、各問いに 2〜4 個の選択肢とおすすめの理由が付き、長い質問票を読まされたと感じない
 
 ### Step 2: 状態に書き込んだら知らせる
 - [auto] s2-c1: `rm -rf ~/Gekidan/.tmp/try-write && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-write && cd ~/Gekidan/.tmp/try-write && git init -q && git add -A && git commit -qm base && SAKKA_AGENT_CMD="sh -c 'echo >> daihon/state/approvals.json'" sakka write --root .` を実行する（状態に書き込む偽の Sakka）→ 締めに「注意: Sakka が書かない場所（state/）が対話のあいだに変わりました」と、`daihon/state/approvals.json` が出る
   - covers: r5
+
+## メモ
+- 2026-12-04（未明。とりまとめ役の依頼）: 人の確認 s1-c4 に `title`・`steps`・`ok` を足した（形式の警告 `V2-CHECK-TITLE` を消すため。人の記録は無いので、確かめ直しの手間は増えない）。仮決め（12/4 未明。オーナーの確認待ち）: 文は Sakka が書いた。
