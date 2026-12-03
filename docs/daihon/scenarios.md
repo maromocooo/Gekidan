@@ -17,6 +17,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（12 回目）: 作る順を入れ替えた（オーナー。ビューアーはオーナーが実際に使うので先に確かめたい）。script-lint（足した分。続けて 2 回走らせて同じ結果になること）→ rerun-before-done（残り）→ real-check-once と browser-view の作り直し → view-choices-undo（取り消すと判断の選択肢のボタン。作り直しが長引かなければ続けて作る）→ stale-on-testbed → watch-while-editing → linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux。linux-ci-pass までがオーナーの並びで、そのあとは前の回のまま。view-choices-undo は browser-view から分けた行で、browser-view と real-check-once の上に足すので after で縛った（ほかは互いに after で縛らない）。
 2026-12-03（13 回目）: fix-in-parallel（修正ループを別々の作業場所で同時に回す）を足した。作る順は script-lint（足した分。初めて通ったときの 2 回目、時間の上限、裏に残ったプロセス。1 回の修正ループにまとめる）→ rerun-before-done の残り → real-check-once と browser-view の作り直し → watch-while-editing → fix-in-parallel → stale-on-testbed → linux-ci-pass（オーナー）。fix-in-parallel ができたら、stale-on-testbed と linux-ci-pass を最初の「2 本同時」として回す（オーナー）。view-choices-undo は今回のオーナーの並びに無いので、前の回のとおり browser-view の作り直しのすぐあと（長引けば次の回）のまま。portable-scripts → own-ci-watch → own-ci-linux は linux-ci-pass のあとのまま。after で縛ったのは fix-in-parallel → watch-while-editing だけ（オーナー）。
 2026-12-03（15 回目）: fix-stop-on-script（開発役が「台本の側の食い違い」と報告したら、残りの試行を回さずに修正ループを止め、詰まりとして Sakka に渡す）を足した（オーナー）。あわせて、13 回目の問いへの答えを script-lint（r20・r21）と browser-view（r31）に足した。いつ作るか（次の修正ループの切れ目、real-check-once と browser-view の作り直しの前か、後か）は、とりまとめ役がオーナーに聞く。browser-view の r31 は、browser-view の作り直しと一緒に作ればよい。
+2026-12-03（16 回目）: 作る順は script-lint（足した分）→ fix-stop-on-script → real-check-once と browser-view の作り直し（オーナー）。fix-stop-on-script と script-lint に、15 回目の問いへの答え（どれもお勧めどおり）を足した。互いに after で縛らない。
 
 ## シナリオ
 
@@ -67,7 +68,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-rerun
 - `fix-in-parallel` [P1] @solo-dev: 関係のないシナリオの修正ループを別々の作業場所で同時に回し、merge は 1 本ずつ入る
   - after: watch-while-editing
-- `fix-stop-on-script` [P1] @solo-dev: 開発役が台本の側の食い違いと報告したら修正ループはすぐ止まり、Sakka が違うと仕分けたら戻る
+- `fix-stop-on-script` [P1] @solo-dev: 開発役が台本の側の食い違いと報告したら修正ループはすぐ止まり、Sakka が仕分けたら戻る
   - after: recheck-before-merge
 - `daemon-auto-fix` [P2] @solo-dev: デーモンが修正ループの順番待ちを見て、使用量の上限の中で修正ループを自動で回す
   - after: recheck-before-merge, daemon-control
