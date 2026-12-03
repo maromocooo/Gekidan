@@ -32,7 +32,7 @@ OUT="$(kantoku daemon status 2>&1)"
 CODE=$?
 printf '%s\n' "$OUT"
 
-[ "$CODE" -eq 3 ] || fail "終了コードが $CODE（期待は 3）"
+[ "$CODE" -eq 3 ] || fail "終了コードが ${CODE}（期待は 3）"
 printf '%s\n' "$OUT" | grep -q 'デーモン: 停止中' \
   || fail "出力に「デーモン: 停止中」がない"
 printf '%s\n' "$OUT" | grep -qF "$WORK/state" \
@@ -41,7 +41,7 @@ printf '%s\n' "$OUT" | grep -qF "$WORK/state" \
 # JSON でも止まっていることを確かめる（同じ終了コード 3）
 JSON="$(kantoku daemon status --json 2>/dev/null)"
 JCODE=$?
-[ "$JCODE" -eq 3 ] || fail "--json の終了コードが $JCODE（期待は 3）"
+[ "$JCODE" -eq 3 ] || fail "--json の終了コードが ${JCODE}（期待は 3）"
 printf '%s\n' "$JSON" | grep -Eq '"running"[[:space:]]*:[[:space:]]*false' \
   || fail "--json の running が false になっていない"
 

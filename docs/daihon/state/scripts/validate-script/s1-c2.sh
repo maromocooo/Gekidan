@@ -38,7 +38,7 @@ cat "$TMP/err" >&2
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
-[ "$code" -eq 0 ] || fail "終了コードが 0 ではない（$code）"
+[ "$code" -eq 0 ] || fail "終了コードが 0 ではない（${code}）"
 
 ALL="$TMP/all"
 cat "$TMP/out" "$TMP/err" >"$ALL"

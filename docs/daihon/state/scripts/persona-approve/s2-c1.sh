@@ -58,7 +58,7 @@ OUT="$(daihon status 2>&1)"
 CODE=$?
 printf '%s\n' "$OUT"
 
-[ "$CODE" -eq 0 ] || fail "daihon status の終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "daihon status の終了コードが ${CODE}（期待は 0）"
 
 SOLO="$(persona_line "$OUT" solo-dev)"
 [ -n "$SOLO" ] || fail "ペルソナの欄に @solo-dev の行がない"

@@ -69,7 +69,7 @@ printf '%s\n' "$A" | head -n 1 | grep -q '人の確認待ち' \
 DETAIL="$(printf '%s\n' "$A" | sed -n 2p)"
 STALE="$(printf '%s\n' "$DETAIL" | grep -o '検証待ち（定義が変わった）: [^ ／]*' | sed 's/^検証待ち（定義が変わった）: //')"
 [ -n "$STALE" ] || fail "done-notify の詳細行に「検証待ち（定義が変わった）」がない"
-[ "$STALE" = "s1-c2" ] || fail "done-notify の検証待ちのチェックが「$STALE」（期待は s1-c2 だけ）"
+[ "$STALE" = "s1-c2" ] || fail "done-notify の検証待ちのチェックが「${STALE}」（期待は s1-c2 だけ）"
 
 echo "ok: done-notify が「人の確認待ち」から「作業中」に変わり、検証待ちのチェックとして s1-c2 が出た"
 exit 0

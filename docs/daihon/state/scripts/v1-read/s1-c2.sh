@@ -35,7 +35,7 @@ printf '%s\n' "$OUT"
 
 fail() { echo "failed: $1" >&2; exit 1; }
 
-[ "$CODE" -eq 0 ] || fail "daihon status の終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "daihon status の終了コードが ${CODE}（期待は 0）"
 
 # シナリオの見出し行: "  [P0] <id>  <状態>  <1 行>"
 line_of() {

@@ -36,7 +36,7 @@ CODE=$?
 printf '%s\n' "$OUT"
 
 if [ "$CODE" -ne 1 ]; then
-  echo "NG: 終了コードが 1 ではありません（$CODE）" >&2
+  echo "NG: 終了コードが 1 ではありません（${CODE}）" >&2
   exit 1
 fi
 if ! printf '%s\n' "$OUT" | grep -F "$TARGET:$LINE:" | grep -qF 'V2-CHECK-SYNTAX'; then

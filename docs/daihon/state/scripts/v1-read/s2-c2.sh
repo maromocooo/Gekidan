@@ -42,7 +42,7 @@ find . | LC_ALL=C sort > "$WORK/before.txt"
 OUT="$(daihon check sample-project-workflow s1-c1 --pass 2>&1)"
 CODE=$?
 printf '%s\n' "$OUT"
-[ "$CODE" -eq 0 ] || fail "前段の daihon check の終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "前段の daihon check の終了コードが ${CODE}（期待は 0）"
 
 # s2-c2 の操作: 続けて test -e daihon/state; echo $?
 RESULT="$(test -e daihon/state; echo $?)"

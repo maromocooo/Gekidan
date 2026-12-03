@@ -55,7 +55,7 @@ perl -pi -e 's/^### Step 1: 初めて通知を出す/### Step 1: 通知を初め
 grep -q '^### Step 1: 通知を初めて出す' "$MD" || fail "Step 1 の題名が書き換わっていない"
 # 変わったのが題名の 1 行だけであることを確かめる
 CHANGED="$(diff "$WORK/done-notify.orig.md" "$MD" | grep -c '^[<>]')"
-[ "$CHANGED" -eq 2 ] || fail "題名以外の行も変わっている（差分の行数 $CHANGED）"
+[ "$CHANGED" -eq 2 ] || fail "題名以外の行も変わっている（差分の行数 ${CHANGED}）"
 
 # --- daihon status（人が読む表示） ---
 AFTER="$(daihon status)"
@@ -87,7 +87,7 @@ stale = [c["id"] for st in s["steps"] for c in st["checks"] if c.get("status") =
 print(s.get("status", "") + " " + (",".join(stale) if stale else "-"))
 ')" || fail "JSON を読めない"
   echo "JSON: $RES"
-  [ "$RES" = "ready_for_manual -" ] || fail "JSON での done-notify が「ready_for_manual・stale なし」ではない（$RES）"
+  [ "$RES" = "ready_for_manual -" ] || fail "JSON での done-notify が「ready_for_manual・stale なし」ではない（${RES}）"
 fi
 
 echo "ok: Step 1 の題名を変えても done-notify は「人の確認待ち」のままで、検証待ちのチェックは出なかった"

@@ -44,7 +44,7 @@ SAMPLE_CLI_FULL=1 PATH="$PWD/bin:$SAMPLE:$PATH" \
   --worker 'cmd:touch fixed.txt' >"$OUT" 2>&1
 rc=$?
 
-[ "$rc" -eq 0 ] || fail "kantoku fix の終了コードが 0 でない（$rc）"
+[ "$rc" -eq 0 ] || fail "kantoku fix の終了コードが 0 でない（${rc}）"
 
 # 最後に「merge してよい」
 last=$(grep -v '^[[:space:]]*$' "$OUT" | tail -1)

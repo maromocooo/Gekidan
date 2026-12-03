@@ -184,7 +184,7 @@ my $sec_end = sub {
 };
 
 my @starts = grep { $L[$_] =~ $TITLE_RE } 0 .. $#L;
-if (!@starts) { print STDERR "FAIL: $txtf に「$TITLE_NAME」の欄が無い\n"; exit 1 }
+if (!@starts) { print STDERR "FAIL: $txtf に「${TITLE_NAME}」の欄が無い\n"; exit 1 }
 
 my $fail = 0;
 my ($sec_lo, $sec_hi) = ($starts[0], $sec_end->($starts[0]));
@@ -210,7 +210,7 @@ if ($mode eq "none") {
       my $w = $L[$i];
       $w .= "\n" . $L[$i + 1] if $i < $#L && !$is_head->($L[$i + 1]) && !$has_other_desc->($L[$i + 1], $id);
       my $rest = $w; $rest =~ s/\Q$desc{$id}\E//;
-      if ($rest =~ /(追加|変更|見送った)/) { push @marked, "$id（" . ($i + 1) . " 行目・「$1」）" }
+      if ($rest =~ /(追加|変更|見送った)/) { push @marked, "${id}（" . ($i + 1) . " 行目・「$1」）" }
     }
   }
   if (@marked) { print STDERR "FAIL: view3.txt の一覧に印の付いた行がある: " . join("、", @marked) . "\n"; $fail = 1 }
@@ -241,7 +241,7 @@ for my $id (@order) {
     next unless $w =~ $kind{$id}[1];
     $found = 1; last;
   }
-  push @miss, "$id（$kind{$id}[0]）" unless $found;
+  push @miss, "${id}（$kind{$id}[0]）" unless $found;
 }
 if (@miss) { print STDERR "FAIL: since.txt の HEAD と比べた変更に " . join("・", @miss) . " が見つからない\n"; $fail = 1 }
 else { print "OK: since.txt の HEAD と比べた変更に session-rename（追加）・session-start（変更）・session-archive（見送り）\n" }
@@ -262,8 +262,8 @@ for my $m (["session-rename", "追加"], ["session-start", "変更"]) {
     next if index($w, $id) < 0 || index($w, $desc{$id}) < 0;
     if (index($w, $mark) >= 0) { $ok = 1; last }
   }
-  if ($ok) { print "OK: since.txt のシナリオの一覧で $id の行に「$mark」の印\n" }
-  else { print STDERR "FAIL: since.txt のシナリオの一覧で $id の行（説明「$desc{$id}」）に「$mark」の印が見つからない\n"; $fail = 1 }
+  if ($ok) { print "OK: since.txt のシナリオの一覧で $id の行に「${mark}」の印\n" }
+  else { print STDERR "FAIL: since.txt のシナリオの一覧で $id の行（説明「$desc{$id}」）に「${mark}」の印が見つからない\n"; $fail = 1 }
 }
 exit($fail ? 1 : 0);
 PERL

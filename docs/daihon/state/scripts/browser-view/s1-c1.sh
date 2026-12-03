@@ -158,7 +158,7 @@ perl -CSD -Mutf8 -e '
       my $c = $sec{$h}; $c =~ s/\s+//g;
       my $ok = 0;
       for my $t (@texts) { if (index($t, $c) >= 0 && index($t, $h) >= 0) { $ok = 1; last } }
-      unless ($ok) { print STDERR "FAIL: $id の「$h」が view.html の <details> の中に無い\n"; $fail = 1; }
+      unless ($ok) { print STDERR "FAIL: $id の「${h}」が view.html の <details> の中に無い\n"; $fail = 1; }
     }
   }
   exit $fail;

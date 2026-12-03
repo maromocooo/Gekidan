@@ -38,7 +38,7 @@ CODE=$?
 cat "$WORK/stderr" >&2
 printf '%s\n' "$OUT"
 
-[ "$CODE" -eq 0 ] || fail "kantoku watch の終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "kantoku watch の終了コードが ${CODE}（期待は 0）"
 printf '%s' "$OUT" | jq -e . >/dev/null 2>&1 || fail "出力が JSON として読めない"
 
 check() {

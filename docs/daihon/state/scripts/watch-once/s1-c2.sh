@@ -37,7 +37,7 @@ cp -R "$EXAMPLE" "$WORK" || exit 77
 ) >"$TMP/out.json" 2>"$TMP/err.log"
 CODE=$?
 if [ "$CODE" -ne 0 ]; then
-  echo "前提の kantoku watch の終了コードが $CODE（期待は 0）" >&2
+  echo "前提の kantoku watch の終了コードが ${CODE}（期待は 0）" >&2
   tail -n 20 "$TMP/err.log" >&2
   exit 1
 fi

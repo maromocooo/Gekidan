@@ -44,7 +44,7 @@ fail() {
   exit 1
 }
 
-[ "$CODE" -eq 0 ] || fail "終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "終了コードが ${CODE}（期待は 0）"
 jq -e 'type == "object"' "$WORK/out.json" >/dev/null 2>&1 || fail "標準出力が JSON のオブジェクトになっていない"
 
 # done-notify の Step 1 にあるチェックの記録（record）を取り出す

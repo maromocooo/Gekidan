@@ -35,7 +35,7 @@ printf '%s\n' "$OUT"
 
 fail() { echo "failed: $1" >&2; exit 1; }
 
-[ "$CODE" -eq 0 ] || fail "終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "終了コードが ${CODE}（期待は 0）"
 
 printf '%s\n' "$OUT" | grep -q 'エラー 0 件、警告 2 件' \
   || fail "集計行に「エラー 0 件、警告 2 件」がない"

@@ -33,7 +33,7 @@ GIT_CONFIG_GLOBAL="$CFG" SAKKA_AGENT_CMD="sh -c 'cp ~/Gekidan/.tmp/try-autocommi
 rc=$?
 
 # 期待 1: 終了コード 0
-[ "$rc" -eq 0 ] || fail "終了コードが $rc（期待は 0）"
+[ "$rc" -eq 0 ] || fail "終了コードが ${rc}（期待は 0）"
 
 # 期待 2: .git ができ、show-toplevel がそのフォルダを指す
 [ -e "$TRY/.git" ] || fail "$TRY/.git ができていない"

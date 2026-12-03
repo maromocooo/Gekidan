@@ -34,7 +34,7 @@ CODE=$?
 printf '%s\n' "$OUT"
 
 if [ "$CODE" -ne 0 ]; then
-  echo "FAIL: 終了コードが 0 ではありません（$CODE）" >&2
+  echo "FAIL: 終了コードが 0 ではありません（${CODE}）" >&2
   exit 1
 fi
 if ! printf '%s\n' "$OUT" | grep -F "$TARGET:$LINE:" | grep -q 'V2-CHECK-MANUAL-REASON'; then

@@ -41,7 +41,7 @@ STATE="daihon/state/scenarios/session-start.json"
 PATH="$SAMPLE:$PATH" kantoku watch --root . --once --scenario session-start --force --no-model --json \
   >"$WORK/out1.json" 2>"$WORK/err1.log"
 CODE=$?
-[ "$CODE" -eq 0 ] || { tail -n 20 "$WORK/err1.log" >&2; fail "前提の kantoku watch の終了コードが $CODE（期待は 0）"; }
+[ "$CODE" -eq 0 ] || { tail -n 20 "$WORK/err1.log" >&2; fail "前提の kantoku watch の終了コードが ${CODE}（期待は 0）"; }
 jq -e '.skipped_run == false' "$WORK/out1.json" >/dev/null 2>&1 || fail "前提の見張り（--force）が走っていない"
 [ -f "$STATE" ] || fail "$STATE がない"
 cp "$STATE" "$WORK/state-before.json"
@@ -55,7 +55,7 @@ echo "--- 2 回目の出力"
 cat "$WORK/out2.json"
 echo "---"
 
-[ "$CODE" -eq 0 ] || fail "2 回目の kantoku watch の終了コードが $CODE（期待は 0）"
+[ "$CODE" -eq 0 ] || fail "2 回目の kantoku watch の終了コードが ${CODE}（期待は 0）"
 jq -e . "$WORK/out2.json" >/dev/null 2>&1 || fail "2 回目の出力が JSON として読めない"
 jq -e '.skipped_run == true' "$WORK/out2.json" >/dev/null 2>&1 || fail "skipped_run が true でない（見張りを飛ばしていない）"
 jq -e '(.model_calls // 0) == 0' "$WORK/out2.json" >/dev/null 2>&1 || fail "飛ばしたのに model_calls が 0 でない"
