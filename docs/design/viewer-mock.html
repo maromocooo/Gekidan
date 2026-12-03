@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gekidan の台本（見本）</title>
+<title>Gekidan の台本（見本 v3）</title>
 <style>
   :root {
     --bg: #f6f5f1; --card: #ffffff; --ink: #1f1f1d; --sub: #6b6a64; --faint: #a3a29b;
@@ -23,10 +23,11 @@
   h2 { font-size: 15px; margin: 32px 0 10px; color: var(--sub); font-weight: 600; letter-spacing: .04em; }
   h2 .count { color: var(--ink); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  code.raw-text { display: block; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f4f3ef; border-radius: 6px; padding: 6px 8px; margin-top: 4px; white-space: pre-wrap; word-break: break-all; color: #55544e; }
 
   /* あなたがやること */
   .todo { border: 2px solid var(--accent); background: var(--accent-bg); border-radius: 14px; padding: 18px 20px; }
-  .todo-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .todo-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
   .todo-head strong { font-size: 18px; }
   .todo-head span { color: var(--sub); font-size: 13px; }
   .task { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
@@ -35,18 +36,34 @@
   .k-manual { background: var(--wait-bg); color: var(--wait); }
   .k-decide { background: var(--bad-bg); color: var(--bad); }
   .task-title { font-weight: 600; }
+  .example { font-size: 11px; color: var(--faint); margin-left: 8px; }
   .task-body { color: var(--sub); font-size: 14px; margin-top: 4px; }
   .task-body b { color: var(--ink); font-weight: 600; }
+  .covers { font-size: 12px; color: var(--sub); margin-top: 6px; }
+  .covers span { display: inline-block; background: var(--ok-bg); color: var(--ok); border-radius: 999px; padding: 0 8px; margin: 2px 4px 0 0; font-weight: 600; }
+  .steps { margin: 8px 0 0; padding-left: 22px; font-size: 14px; }
+  .expect { font-size: 14px; margin-top: 4px; color: var(--sub); }
+  .expect b { color: var(--ink); }
   .actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  button { font: inherit; font-size: 13px; border-radius: 8px; border: 1px solid var(--line); background: #fff; padding: 5px 12px; cursor: pointer; }
+  button { font: inherit; font-size: 13px; border-radius: 8px; border: 1px solid var(--line); background: #fff; padding: 5px 12px; cursor: pointer; color: var(--ink); }
   button.pass { border-color: var(--ok); color: var(--ok); }
   button.fail { border-color: var(--bad); color: var(--bad); }
   button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.link { border: 0; background: none; color: var(--sub); padding: 5px 4px; text-decoration: underline; }
   button:hover { filter: brightness(.96); }
+  .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .options button { text-align: left; padding: 8px 10px; }
+  .options button b { display: block; }
+  .options button small { display: block; color: var(--sub); font-size: 12px; line-height: 1.5; }
   .reason { display: none; margin-top: 8px; }
   .reason textarea { width: 100%; min-height: 54px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
   .recorded { font-size: 13px; font-weight: 600; }
-  .cmd { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--faint); margin-top: 6px; word-break: break-all; }
+  .task[hidden] { display: none; }
+  #toast { position: fixed; top: 16px; right: 16px; z-index: 50; max-width: 440px; background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 14px; font-size: 14px; line-height: 1.6; box-shadow: 0 6px 24px rgba(0,0,0,.18); display: flex; gap: 12px; align-items: baseline; }
+  #toast[hidden] { display: none; }
+  #toast.bad { background: var(--bad); }
+  #toast button.link { color: #fff; white-space: nowrap; }
+  .more { display: none; margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 12px; color: var(--sub); }
 
   /* 前回からの変更 */
   .changes { padding: 6px 16px; }
@@ -54,8 +71,7 @@
   .change:last-child { border-bottom: 0; }
   .tag { flex: none; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 7px; height: fit-content; margin-top: 3px; }
   .t-add { background: var(--ok-bg); color: var(--ok); }
-  .t-spike { background: var(--work-bg); color: var(--work); }
-  .t-fail { background: var(--bad-bg); color: var(--bad); }
+  .t-change { background: var(--work-bg); color: var(--work); }
 
   /* 進み具合 */
   .progress { padding: 16px 18px; }
@@ -66,7 +82,7 @@
   .legend b { color: var(--ink); }
 
   /* シナリオ */
-  .tabs { display: flex; gap: 6px; margin: 0 0 10px; }
+  .tabs { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
   .tabs button { border-radius: 999px; }
   .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   .group { margin-top: 14px; }
@@ -74,44 +90,51 @@
   .dot { width: 9px; height: 9px; border-radius: 50%; }
   details.sc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; }
   details.sc > summary { list-style: none; cursor: pointer; padding: 10px 14px; display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: center; }
-  details.sc > summary::-webkit-details-marker { display: none; }
+  details summary::-webkit-details-marker { display: none; }
   .sc-main { min-width: 0; }
   .sc-desc { font-weight: 600; font-size: 15px; }
   .sc-sub { font-size: 12px; color: var(--faint); margin-top: 1px; }
   .prio { display: inline-block; font-size: 10px; font-weight: 700; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; color: var(--sub); }
   .prio.p0 { border-color: var(--accent); color: var(--accent); }
-  .waiting { font-size: 12px; color: var(--wait); margin-top: 2px; }
   .mini { text-align: right; font-size: 12px; color: var(--sub); }
   .mini .track { height: 6px; background: var(--none-bg); border-radius: 999px; overflow: hidden; margin-top: 4px; }
   .mini .fill { height: 100%; border-radius: 999px; }
   .detail { border-top: 1px solid var(--line); padding: 12px 16px 14px; font-size: 14px; }
-  .detail h4 { margin: 8px 0 4px; font-size: 12px; color: var(--sub); letter-spacing: .04em; }
-  .detail ul { margin: 0; padding-left: 18px; }
-  .check { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
-  .check:last-child { border-bottom: 0; }
+  .sum { margin-bottom: 6px; }
+  .hint { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
+  details.req { border-top: 1px dashed var(--line); }
+  details.req > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 78px 1fr auto; gap: 10px; padding: 8px 0; align-items: baseline; }
+  .req-n { font-size: 12px; color: var(--faint); white-space: nowrap; }
+  .req-body { padding: 0 0 8px 88px; }
+  .check { padding: 6px 0; border-top: 1px dotted var(--line); }
+  .check:first-child { border-top: 0; }
   .st { font-size: 12px; font-weight: 700; }
   .st.ok { color: var(--ok); } .st.bad { color: var(--bad); } .st.wait { color: var(--wait); } .st.none { color: var(--none); }
   .why { font-size: 12px; color: var(--sub); }
+  details.raw > summary { list-style: none; cursor: pointer; font-size: 12px; color: var(--faint); text-decoration: underline; margin-top: 2px; }
   details.folded > summary { list-style: none; cursor: pointer; font-size: 13px; color: var(--sub); padding: 8px 4px; }
-  details.folded > summary::-webkit-details-marker { display: none; }
 
   /* ペルソナ */
-  .persona { padding: 16px 18px; }
-  .persona-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .persona-head strong { font-size: 16px; }
+  .persona-row { padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .persona-row strong { font-size: 15px; }
   .badge-pending { font-size: 11px; font-weight: 700; background: var(--bad-bg); color: var(--bad); border-radius: 999px; padding: 1px 9px; }
-  .persona p { margin: 8px 0; color: #3c3b37; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
-  .cols h4 { margin: 10px 0 2px; font-size: 12px; color: var(--sub); }
-  .cols ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; max-width: 720px; width: calc(100% - 32px); color: var(--ink); }
+  dialog::backdrop { background: rgba(0, 0, 0, .35); }
+  .dlg-body { padding: 18px 22px; max-height: 70vh; overflow: auto; }
+  .dlg-body h3 { margin: 0 0 4px; font-size: 17px; }
+  .dlg-body p { margin: 8px 0; }
+  .dlg-body h4 { margin: 12px 0 2px; font-size: 12px; color: var(--sub); }
+  .dlg-body ul { margin: 0; padding-left: 18px; font-size: 14px; }
   .hate { background: var(--bad-bg); border-radius: 8px; padding: 8px 12px; margin-top: 10px; }
-  .hate h4 { margin: 0 0 2px; font-size: 12px; color: var(--bad); }
-  .hate ul { margin: 0; padding-left: 18px; font-size: 14px; }
-  .more { font-size: 13px; color: var(--sub); margin-top: 8px; }
+  .hate h4 { margin: 0 0 2px; color: var(--bad); }
+  .changed { background: var(--work-bg); border-radius: 6px; padding: 0 4px; }
+  .dlg-foot { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 22px; border-top: 1px solid var(--line); background: #faf9f6; border-radius: 0 0 14px 14px; }
+
   @media (max-width: 700px) {
     details.sc > summary { grid-template-columns: 1fr; }
     .mini { text-align: left; }
-    .cols { grid-template-columns: 1fr; }
+    .options { grid-template-columns: 1fr; }
+    .req-body { padding-left: 12px; }
   }
 </style>
 </head>
@@ -120,80 +143,106 @@
 
 <header>
   <h1>Gekidan の台本</h1>
-  <div class="meta">前回見たとき（12/2 9:40）と比べています · ペルソナ 1 人 · シナリオ 32 本</div>
+  <div class="meta">前回見たとき（12/3 12:30）と比べています · ペルソナ 1 人 · シナリオ 38 本</div>
 </header>
-<div class="mock-note">これは見た目の見本です。数字と中身は 12/2 時点の Gekidan の台本をもとにした例で、ボタンは押した感じを試せるだけです（記録はしません）。</div>
+<div class="mock-note">見本 v3（12/3）。v1 から変えた所：ボタンを押してもページは切り替わらず、その場でカードが消えて右上に知らせが出る（押しまちがいは知らせの「取り消す」で戻せる）／ 人の確認と判断は要点だけ（全文は「くわしく」）／ 1 回の操作で済むものは 1 枚にまとめる ／ ペルソナは押すとその場で開く ／ シナリオの詳細は要件が主役で、コマンドは「手順を見る」を押したときだけ。数字と中身は例で、ボタンは押した感じを試せるだけです（記録はしません）。</div>
 
 <!-- 1. あなたがやること -->
 <section class="todo">
-  <div class="todo-head"><strong>あなたがやること 4 件</strong><span>ここが空になれば、今日の確認は終わりです</span></div>
+  <div class="todo-head"><strong id="todo-count">あなたがやること 4 件</strong><span id="todo-sub">ここが空になれば、今日の確認は終わりです</span></div>
 
+  <!-- 人の確認：1 回の操作で複数が済む -->
   <div class="task">
-    <span class="task-kind k-decide">判断</span><span class="task-title">台本ビューアーの見た目が、確認で落ちました</span>
-    <div class="task-body">あなたが「データを並べただけで、人が読む形になっていない」と記録しました。<b>作り直しを頼みますか？</b></div>
+    <span class="task-kind k-manual">人の確認</span><span class="task-title">Air のブラウザで、この台本のページを開けるか</span>
+    <div class="covers">この 1 回で済むもの：<span>土台の確認</span><span>先行調査「Air から Studio のページを開けるか」の残りの条件</span></div>
+    <ol class="steps">
+      <li>Air で転送を張り、localhost:8787 を開く</li>
+      <li>Studio の LAN の IP（:8787）でも開いてみる</li>
+    </ol>
+    <div class="expect"><b>こうなれば OK：</b>localhost では台本が出て、LAN の IP ではつながらない</div>
     <div class="actions">
-      <button class="primary" onclick="done(this,'作り直しを頼みました（Sakka が要件を書き直し、修正ループに回ります）')">作り直しを頼む</button>
-      <button onclick="done(this,'あとで決めます')">あとで</button>
+      <button class="pass" onclick="done(this,'✓ 通ったと記録しました。土台の確認も済み、先行調査は「可」に上がりました')">通った</button>
+      <button class="fail" onclick="askReason(this)">落ちた</button>
+      <button class="link" onclick="toggleMore(this)">くわしく ▸</button>
+    </div>
+    <div class="reason"><textarea placeholder="何が起きたか（1 行でよい）"></textarea>
+      <div class="actions"><button class="fail" onclick="failWith(this)">落ちたと記録する</button></div></div>
+    <div class="more">
+      browser-view · s4-c1 · 土台の確認 ／ 先行調査 browser-view-access（条件つき可）の条件 p3
+      <code class="raw-text">すること：Studio で daihon view --serve を動かし、Air で ssh -N -L 8787:127.0.0.1:8787 &lt;Studio&gt; を張って、Air のブラウザで http://localhost:8787/ を開く
+期待：Studio のページが出る。Air から http://&lt;Studio の LAN の IP&gt;:8787/ を開くと、つながらない</code>
     </div>
   </div>
 
+  <!-- 人の確認：見た目 -->
   <div class="task">
+    <span class="task-kind k-manual">人の確認</span><span class="task-title">このページが、人が読む形になっているか</span>
+    <ol class="steps"><li>このページをひととおり眺める（詳細も 1 つ開いてみる）</li></ol>
+    <div class="expect"><b>こうなれば OK：</b>やることが最初に分かる。詳細は要点だけで、全文は開いたときだけ出る</div>
+    <div class="actions">
+      <button class="pass" onclick="done(this,'✓ 通ったと記録しました')">通った</button>
+      <button class="fail" onclick="askReason(this)">落ちた</button>
+      <button class="link" onclick="toggleMore(this)">くわしく ▸</button>
+    </div>
+    <div class="reason"><textarea placeholder="何が起きたか（1 行でよい）"></textarea>
+      <div class="actions"><button class="fail" onclick="failWith(this)">落ちたと記録する</button></div></div>
+    <div class="more">
+      browser-view · s4-c2
+      <code class="raw-text">（ここに、台本に書かれた「すること」と「期待」の全文が出ます）</code>
+    </div>
+  </div>
+
+  <!-- 承認：その場で開く -->
+  <div class="task" id="persona-task">
     <span class="task-kind k-persona">承認</span><span class="task-title">ペルソナ「ひとりで複数のプロダクトを AI に作らせる開発者」</span>
-    <div class="task-body">前回の承認から書き換わっています（環境に「Air から Studio を使う」が加わった）。下のカードを読んで、問題なければ承認してください。</div>
+    <div class="task-body">前回の承認から、<b>環境の 1 行</b>が変わりました。</div>
     <div class="actions">
-      <button class="pass" onclick="done(this,'✓ 承認しました',`daihon approve persona solo-dev`)">承認する</button>
-      <button onclick="location.hash='persona'">カードを読む ↓</button>
+      <button class="primary" onclick="openPersona()">読んで承認する</button>
     </div>
   </div>
 
+  <!-- 判断：何が起きたか・決めてほしいこと・選択肢 -->
   <div class="task">
-    <span class="task-kind k-manual">人の確認</span><span class="task-title">別の Mac から開けて、LAN には出ていない</span>
-    <div class="task-body"><b>すること：</b>Air のブラウザで localhost:8787 を開き、続けて &lt;Studio の LAN の IP&gt;:8787 を開く<br><b>期待：</b>localhost では台本が出て、LAN の IP ではつながらない</div>
-    <div class="actions">
-      <button class="pass" onclick="done(this,'✓ 通ったと記録しました',`daihon check browser-view s4-c1 --pass --device 'MacBook Air のブラウザ'`)">通った</button>
-      <button class="fail" onclick="askReason(this)">落ちた</button>
+    <span class="task-kind k-decide">判断</span><span class="task-title">Codex では、Sakka のスキルが読み込まれませんでした</span><span class="example">例（まだ起きていません）</span>
+    <div class="task-body">Claude Code と agy では読み込めました。<br><b>決めてほしいこと：</b>Codex をどう扱うか</div>
+    <div class="options">
+      <button onclick="done(this,'「貼り付けで使う」に決めました。Sakka が台本に書きます')"><b>貼り付けで使う</b><small>Codex では、Sakka の指示文を貼って使う。対応は 3 つのまま</small></button>
+      <button onclick="done(this,'「対応を絞る」に決めました。Sakka が台本に書きます')"><b>対応を絞る</b><small>Claude Code と agy だけを対応にして、README にそう書く</small></button>
+      <button onclick="done(this,'Sakka との相談を始めます')"><b>Sakka と相談する</b><small>ほかの案を Sakka と考える</small></button>
     </div>
-    <div class="reason"><textarea placeholder="何が起きたか（1 行でよい）"></textarea>
-      <div class="actions"><button class="fail" onclick="failWith(this,'browser-view','s4-c1')">落ちたと記録する</button></div></div>
-  </div>
-
-  <div class="task">
-    <span class="task-kind k-manual">人の確認</span><span class="task-title">台本を書き換えると、開き直してすぐ出る</span>
-    <div class="task-body"><b>すること：</b>Studio で台本の 1 行を書き換え、Air でページを開き直す<br><b>期待：</b>待たされたと感じずに（目安 2 秒以内）、書き換えた行が出る</div>
-    <div class="actions">
-      <button class="pass" onclick="done(this,'✓ 通ったと記録しました',`daihon check browser-view s4-c3 --pass --device 'MacBook Air のブラウザ'`)">通った</button>
-      <button class="fail" onclick="askReason(this)">落ちた</button>
+    <div class="actions"><button class="link" onclick="toggleMore(this)">くわしく ▸</button></div>
+    <div class="more">
+      先行調査 agent-skill-load · 条件つき可（p1・p3 は通過、p2 が不通過）
+      <code class="raw-text">（ここに、合格条件ごとの結果と根拠、ログの場所が出ます）
+ターミナルで相談するとき：sakka consult --spike agent-skill-load</code>
     </div>
-    <div class="reason"><textarea placeholder="何が起きたか（1 行でよい）"></textarea>
-      <div class="actions"><button class="fail" onclick="failWith(this,'browser-view','s4-c3')">落ちたと記録する</button></div></div>
   </div>
 </section>
 
 <!-- 2. 前回からの変更 -->
-<h2>前回見たときからの変更 <span class="count">4</span></h2>
+<h2>前回見たときからの変更 <span class="count">3</span></h2>
 <div class="card changes">
-  <div class="change"><span class="tag t-add">追加</span><div>Sakka が書き終えるたび、台本の変更が自動で commit される<div class="sc-sub">sakka-auto-commit · P1 · いま作業中</div></div></div>
-  <div class="change"><span class="tag t-add">追加</span><div>別の Mac のブラウザから、台本を読みやすく見る<div class="sc-sub">browser-view · P2</div></div></div>
-  <div class="change"><span class="tag t-spike">先行調査</span><div>Air から Studio のページを見られるか → <b>条件つき可</b>（ssh の転送は人の確認に回した）<div class="sc-sub">browser-view-access</div></div></div>
-  <div class="change"><span class="tag t-fail">落ちた</span><div>台本ビューアーの見た目の確認が落ちた<div class="sc-sub">browser-view · s4-c2 · あなたが記録</div></div></div>
+  <div class="change"><span class="tag t-add">追加</span><div>修正ループの最後に、台本全体が見張り直されて、merge してよいかが出る<div class="sc-sub">recheck-before-merge · P1 · 通った</div></div></div>
+  <div class="change"><span class="tag t-add">追加</span><div>Kantoku・Daihon・Sakka が、Linux の CI でビルドとテストまで通る<div class="sc-sub">linux-ci-pass · P1</div></div></div>
+  <div class="change"><span class="tag t-change">変更</span><div>ペルソナの環境：「Air から Studio を使う」が加わった<div class="sc-sub">solo-dev · 承認し直しが要る</div></div></div>
 </div>
 
 <!-- 3. 進み具合 -->
 <h2>進み具合</h2>
 <div class="card progress">
-  <div class="bar" title="32 本">
-    <div style="width:28.1%;background:var(--ok)"></div>
-    <div style="width:3.1%;background:var(--work)"></div>
-    <div style="width:3.1%;background:var(--accent)"></div>
-    <div style="width:59.4%;background:#d9d6cc"></div>
-    <div style="width:6.3%;background:repeating-linear-gradient(45deg,#e7e5df 0 4px,#f3f2ee 4px 8px)"></div>
+  <div class="bar" title="38 本">
+    <div style="width:29%;background:var(--ok)"></div>
+    <div style="width:3%;background:var(--work)"></div>
+    <div style="width:3%;background:var(--accent)"></div>
+    <div style="width:57%;background:#d9d6cc"></div>
+    <div style="width:8%;background:repeating-linear-gradient(45deg,#e7e5df 0 4px,#f3f2ee 4px 8px)"></div>
   </div>
   <div class="legend">
-    <span><i style="background:var(--ok)"></i>通った <b>9</b></span>
+    <span><i style="background:var(--ok)"></i>通った <b>11</b></span>
     <span><i style="background:var(--work)"></i>作業中 <b>1</b></span>
     <span><i style="background:var(--accent)"></i>手が要る <b>1</b></span>
-    <span><i style="background:#d9d6cc"></i>まだ確かめていない <b>19</b></span>
-    <span><i style="background:#e7e5df"></i>詳細なし <b>2</b></span>
+    <span><i style="background:#d9d6cc"></i>まだ確かめていない <b>22</b></span>
+    <span><i style="background:#e7e5df"></i>詳細なし <b>3</b></span>
     <span style="margin-left:auto">見送り 6 本</span>
   </div>
 </div>
@@ -208,154 +257,239 @@
 
 <div class="group">
   <div class="group-title"><span class="dot" style="background:var(--accent)"></span>手が要る 1</div>
-  <details class="sc" open>
+  <details class="sc">
     <summary>
       <div class="sc-main">
-        <div class="sc-desc">別の Mac のブラウザから、台本を読みやすく見る</div>
-        <div class="sc-sub"><span class="prio">P2</span>browser-view · 人の確認 2 件があなた待ち、1 件が落ちた</div>
+        <div class="sc-desc">別の Mac のブラウザで、やることと進み具合を読み、その場で記録する</div>
+        <div class="sc-sub"><span class="prio">P2</span>browser-view · 人の確認 2 件があなた待ち</div>
       </div>
-      <div class="mini">11 / 14<div class="track"><div class="fill" style="width:78%;background:var(--accent)"></div></div></div>
+      <div class="mini">29 / 31<div class="track"><div class="fill" style="width:93%;background:var(--accent)"></div></div></div>
     </summary>
     <div class="detail">
-      <h4>要件（抜粋）</h4>
-      <ul>
-        <li>ペルソナとシナリオの一覧が、人が読む形で出る</li>
-        <li>前回見たときからの変更と、承認待ちが目立つ</li>
-        <li>見るだけ。LAN には出さず、別の Mac からは転送で見る</li>
-      </ul>
-      <h4>確認</h4>
-      <div class="check"><span class="st ok">通った</span><div>11 個の自動の確認<div class="why">見張りがスクリプトを再実行して確かめた（12/2 10:52）</div></div></div>
-      <div class="check"><span class="st bad">落ちた</span><div>最初の画面で、承認待ちと変わった行の印がスクロールせずに見える<div class="why">あなた（Air のブラウザ）：データを並べただけで人が読む形になっていない</div></div></div>
-      <div class="check"><span class="st wait">あなた待ち</span><div>別の Mac から開けて、LAN には出ていない</div></div>
-      <div class="check"><span class="st wait">あなた待ち</span><div>台本を書き換えると、開き直してすぐ出る</div></div>
+      <div class="sum">自動の確認 29 個はすべて通りました。残りは、あなたの確認 2 個です（上の「あなたがやること」にあります）。</div>
+      <div class="hint">要件を押すと、その要件を確かめている確認が出ます。</div>
+      <details class="req">
+        <summary><span class="st ok">通った</span><span>承認と人の確認を、ページのボタンで記録できる。台本の中身は書き換わらない</span><span class="req-n">確認 6</span></summary>
+        <div class="req-body"><div class="check">（開くと、下の「通し稽古」の例と同じ形で確認が並びます）</div></div>
+      </details>
+      <details class="req">
+        <summary><span class="st wait">あなた待ち</span><span>最初の画面で、やることが分かり、人が読む形になっている</span><span class="req-n">確認 5</span></summary>
+        <div class="req-body"><div class="check">（同上）</div></div>
+      </details>
     </div>
   </details>
 </div>
 
 <div class="group">
-  <div class="group-title"><span class="dot" style="background:var(--work)"></span>作業中 1</div>
-  <details class="sc">
-    <summary>
-      <div class="sc-main">
-        <div class="sc-desc">Sakka が書き終えるたび、台本の変更が自動で commit される</div>
-        <div class="sc-sub"><span class="prio">P1</span>sakka-auto-commit · 開発役が実装中（feat/auto-commit）</div>
-      </div>
-      <div class="mini">0 / 12<div class="track"><div class="fill" style="width:3%;background:var(--work)"></div></div></div>
-    </summary>
-    <div class="detail">開いたときは、browser-view と同じく要件と確認の一覧が出ます。</div>
-  </details>
-</div>
+  <div class="group-title"><span class="dot" style="background:#b8b5aa"></span>まだ確かめていない 22 · 詳細なし 3</div>
 
-<div class="group">
-  <div class="group-title"><span class="dot" style="background:#b8b5aa"></span>まだ確かめていない 19 · 詳細なし 2</div>
-  <details class="sc">
+  <!-- 詳細の例：要件が主役。コマンドは「手順を見る」の中 -->
+  <details class="sc" open>
     <summary>
       <div class="sc-main">
-        <div class="sc-desc">Sakka と対話して、新しいプロダクトの仕様・ペルソナ・シナリオ一覧を書く</div>
-        <div class="sc-sub"><span class="prio">P1</span>write-script · 自動の確認はまだ見張りにかけていない</div>
+        <div class="sc-desc">自動の確認が全部通ったら、Yakusha が 1 回通し稽古をし、発見が Sakka に渡る</div>
+        <div class="sc-sub"><span class="prio">P2</span>rehearsal · まだ見張りにかけていない</div>
       </div>
       <div class="mini">0 / 5<div class="track"><div class="fill" style="width:0"></div></div></div>
     </summary>
-    <div class="detail">（詳細）</div>
+    <div class="detail">
+      <div class="sum">まだ見張りにかけていません。確認は 5 個で、すべて自動です（あなたの手は要りません）。</div>
+      <div class="hint">要件を押すと、その要件を確かめている確認が出ます。</div>
+
+      <details class="req" open>
+        <summary><span class="st none">まだ</span><span>自動の確認が全部通り、ペルソナが承認されるまでは、通し稽古をしない。理由と次の一手が出る</span><span class="req-n">確認 2</span></summary>
+        <div class="req-body">
+          <div class="check">
+            <span class="st none">まだ</span>　自動の確認が残っていると、通し稽古を断って、次の一手を出す
+            <details class="raw"><summary>手順を見る</summary>
+              <code class="raw-text">s1-c1 · 自動
+rm -rf ~/Gekidan/.tmp/try-rehearse &amp;&amp; cp -R ~/Gekidan/Daihon/examples/v2 … &amp;&amp; KANTOKU_STRONG_MODEL=none kantoku rehearse --root . session-start を実行する
+→ 終了コード 5 で「通し稽古をしません（session-start）」と、auto のチェックがまだ全部は通っていない（通った 3 / 4）ことと、次の一手 kantoku watch --root … --once --scenario session-start が出る</code>
+            </details>
+          </div>
+          <div class="check">
+            <span class="st none">まだ</span>　ペルソナが承認後に変わっていると、通し稽古を断って、承認のしかたを出す
+            <details class="raw"><summary>手順を見る</summary>
+              <code class="raw-text">s1-c2 · 自動
+続けて KANTOKU_STRONG_MODEL=none kantoku rehearse --root . session-handoff を実行する
+→ 終了コード 5 で、ペルソナ two-machine-dev が承認後に変更ありであることと、次の一手 daihon approve persona two-machine-dev が出る</code>
+            </details>
+          </div>
+        </div>
+      </details>
+
+      <details class="req">
+        <summary><span class="st none">まだ</span><span>Yakusha に渡すのは、ペルソナとシナリオの 1 行と概要だけ。手順・要件・チェックは渡さない</span><span class="req-n">確認 1</span></summary>
+        <div class="req-body">
+          <div class="check"><span class="st none">まだ</span>　Yakusha 向けに渡す中身に、手順やチェックが入っていない
+            <details class="raw"><summary>手順を見る</summary><code class="raw-text">s1-c3 · 自動（全文）</code></details>
+          </div>
+        </div>
+      </details>
+
+      <details class="req">
+        <summary><span class="st none">まだ</span><span>通し稽古の結果が残り、見つかったことは Sakka への発見になる</span><span class="req-n">確認 1</span></summary>
+        <div class="req-body">
+          <div class="check"><span class="st none">まだ</span>　本物のモデルで通し稽古をすると、結果と発見が残る
+            <details class="raw"><summary>手順を見る</summary><code class="raw-text">s2-c1 · 自動（全文）</code></details>
+          </div>
+        </div>
+      </details>
+
+      <details class="req">
+        <summary><span class="st none">まだ</span><span>モデルを使わない見張りでは、通し稽古は走らない</span><span class="req-n">確認 1</span></summary>
+        <div class="req-body">
+          <div class="check"><span class="st none">まだ</span>　通し稽古つきの見張りにモデルなしを指定すると、断られる
+            <details class="raw"><summary>手順を見る</summary><code class="raw-text">s1-c4 · 自動（全文）</code></details>
+          </div>
+        </div>
+      </details>
+    </div>
   </details>
-  <details class="sc">
-    <summary>
-      <div class="sc-main">
-        <div class="sc-desc">Sakka が見せる今回の差分と、ペルソナとシナリオの 1 行だけを読む</div>
-        <div class="sc-sub"><span class="prio">P1</span>review-changes</div>
-        <div class="waiting">「Sakka と対話して台本を書く」が通るのを待っている</div>
-      </div>
-      <div class="mini">0 / 4<div class="track"><div class="fill" style="width:0"></div></div></div>
-    </summary>
-    <div class="detail">（詳細）</div>
-  </details>
-  <details class="sc">
-    <summary>
-      <div class="sc-main">
-        <div class="sc-desc">コードのある Linux の機械でも、画面なしで見張りを走らせる</div>
-        <div class="sc-sub"><span class="prio">P1</span>watch-on-linux · 詳細なし</div>
-        <div class="waiting">先行調査「Linux で画面なしの kantoku が動くか」の結果を待っている</div>
-      </div>
-      <div class="mini">—<div class="track"></div></div>
-    </summary>
-    <div class="detail">（詳細はまだ書かれていません。先行調査が終わると Sakka が書きます）</div>
-  </details>
-  <details class="folded"><summary>ほか 18 本を開く ▸</summary><div style="padding:4px 4px 8px;color:var(--sub);font-size:13px">（同じ形の行が続きます）</div></details>
+
+  <details class="folded"><summary>ほか 24 本を開く ▸</summary><div style="padding:4px 4px 8px;color:var(--sub);font-size:13px">（同じ形の行が続きます）</div></details>
 </div>
 
 <div class="group">
   <details class="folded">
-    <summary><span class="group-title" style="display:inline-flex;margin:0"><span class="dot" style="background:var(--ok)"></span>通った 9 ▸</span>　台本の形式チェック、進み具合の一覧、見張りの再実行、デーモン ほか</summary>
+    <summary><span class="group-title" style="display:inline-flex;margin:0"><span class="dot" style="background:var(--ok)"></span>通った 11 ▸</span>　形式チェック、進み具合の一覧、見張りの再実行、デーモン ほか</summary>
     <details class="sc">
       <summary>
         <div class="sc-main">
           <div class="sc-desc">2 回目からの見張りは、モデルを使わずに再実行だけで済む</div>
-          <div class="sc-sub"><span class="prio p0">P0</span>watch-rerun · 見張りがスクリプトで確かめた（12/2 3:31）</div>
+          <div class="sc-sub"><span class="prio p0">P0</span>watch-rerun</div>
         </div>
         <div class="mini">3 / 3<div class="track"><div class="fill" style="width:100%;background:var(--ok)"></div></div></div>
       </summary>
-      <div class="detail">（詳細）</div>
+      <div class="detail">
+        <div class="sum">確認 3 個はすべて通りました。最後に確かめたのは 12/3 14:20（見張りがスクリプトを再実行）。</div>
+        <details class="req">
+          <summary><span class="st ok">通った</span><span>再実行用のスクリプトがあるチェックは、モデルを呼ばずに確かめられる</span><span class="req-n">確認 1</span></summary>
+          <div class="req-body">
+            <div class="check"><span class="st ok">通った</span>　モデルなしの見張りで、スクリプトのあるチェックが通る
+              <div class="why">見張りがスクリプトを再実行して確かめた（12/3 14:20）</div>
+              <details class="raw"><summary>手順を見る</summary><code class="raw-text">s1-c1 · 自動（全文）</code></details>
+            </div>
+          </div>
+        </details>
+      </div>
     </details>
-    <div style="padding:2px 4px 8px;color:var(--sub);font-size:13px">（ほか 8 本）</div>
+    <div style="padding:2px 4px 8px;color:var(--sub);font-size:13px">（ほか 10 本）</div>
   </details>
 </div>
 
-<!-- 5. ペルソナ -->
-<h2 id="persona">ペルソナ</h2>
-<div class="card persona">
-  <div class="persona-head">
-    <strong>ひとりで複数のプロダクトを AI に作らせる開発者</strong>
-    <span class="sc-sub">@solo-dev</span>
-    <span class="badge-pending">未承認 · 前回の承認から書き換わった</span>
-  </div>
-  <p>実装の大半は AI のエージェントに任せ、自分は「何を作るか」を決めることと、できたものを確かめることに時間を使う。エージェントは夜や外出中にも動かしておき、朝や合間にまとめて結果を見る。</p>
+<!-- 5. ペルソナ：一覧は 1 行。押すとその場で開く -->
+<h2>ペルソナ</h2>
+<div class="card persona-row">
+  <strong>ひとりで複数のプロダクトを AI に作らせる開発者</strong>
+  <span class="badge-pending" id="persona-badge">未承認 · 環境の 1 行が変わった</span>
+  <span style="margin-left:auto"><button onclick="openPersona()">読む</button></span>
+</div>
 
-  <div class="hate">
-    <h4>我慢できないこと</h4>
-    <ul>
-      <li>開発が想定からずれていくのに、どこがずれたか見えないこと。テストがあるだけで「通った」と言われること</li>
-      <li>台本が読み切れない量に膨らむこと。何が変わったか分からないこと</li>
-      <li>難所で何時間も黙って止まっていること</li>
-      <li>見張りを回すほど使用量が増えること</li>
-      <li>人の確認の依頼が、ばらばらに何度も来ること</li>
-    </ul>
-  </div>
+</div>
 
-  <details class="folded"><summary>目的・前提知識・環境・しないことを開く ▸</summary>
-    <div class="cols">
-      <div><h4>目的</h4><ul><li>全部を読まずに、シナリオどおりか確かめたい</li><li>対話で決めたことが台本になってほしい</li><li>詰まったら早めに、判断できる形で知りたい</li><li>人が確かめないと危ない所だけ、まとめて確かめたい</li></ul></div>
-      <div><h4>環境 <span class="tag t-add" style="margin-left:4px">変更</span></h4><ul><li>手元は MacBook Air。コードは Mac Studio と Ubuntu にあり、Air から Studio を使う</li><li>Kantoku のアプリも使うが、CLI とエージェントだけで回すこともある</li></ul></div>
-      <div><h4>前提知識</h4><ul><li>シェル、git、終了コード、JSON は分かる</li><li>コーディングエージェントを日常的に使う</li><li>v2 の細かい形式やオプションは覚えていない</li></ul></div>
-      <div><h4>しないこと</h4><ul><li>台本を一から自分で書くこと（直すことはある）</li><li>手順やチェックの細部を毎回読むこと</li><li>エージェントの自己申告をそのまま信じること</li></ul></div>
+<!-- ペルソナのモーダル -->
+<dialog id="persona-dialog">
+  <div class="dlg-body">
+    <h3>ひとりで複数のプロダクトを AI に作らせる開発者</h3>
+    <div class="sc-sub">@solo-dev · 使うシナリオ 38 本</div>
+    <p>実装の大半は AI のエージェントに任せ、自分は「何を作るか」を決めることと、できたものを確かめることに時間を使う。エージェントは夜や外出中にも動かしておき、朝や合間にまとめて結果を見る。</p>
+    <div class="hate">
+      <h4>我慢できないこと</h4>
+      <ul>
+        <li>開発が想定からずれていくのに、どこがずれたか見えないこと。テストがあるだけで「通った」と言われること</li>
+        <li>台本が読み切れない量に膨らむこと。何が変わったか分からないこと</li>
+        <li>難所で何時間も黙って止まっていること</li>
+        <li>見張りを回すほど使用量が増えること</li>
+        <li>人の確認の依頼が、ばらばらに何度も来ること</li>
+      </ul>
     </div>
-  </details>
-  <div class="more">このペルソナが使うシナリオ：32 本すべて</div>
-</div>
+    <h4>環境</h4>
+    <ul>
+      <li><span class="changed">手元は MacBook Air。コードは Mac Studio と Ubuntu にあり、Air から Studio を使う</span>　← 前回の承認から変わった所</li>
+      <li>Kantoku のアプリも使うが、CLI とエージェントだけで回すこともある</li>
+    </ul>
+    <details class="folded"><summary>目的・前提知識・しないことを開く ▸</summary>
+      <h4>目的</h4><ul><li>全部を読まずに、シナリオどおりか確かめたい</li><li>対話で決めたことが台本になってほしい</li><li>詰まったら早めに、判断できる形で知りたい</li><li>人が確かめないと危ない所だけ、まとめて確かめたい</li></ul>
+      <h4>前提知識</h4><ul><li>シェル、git、終了コード、JSON は分かる</li><li>コーディングエージェントを日常的に使う</li><li>v2 の細かい形式やオプションは覚えていない</li></ul>
+      <h4>しないこと</h4><ul><li>台本を一から自分で書くこと（直すことはある）</li><li>手順やチェックの細部を毎回読むこと</li><li>エージェントの自己申告をそのまま信じること</li></ul>
+    </details>
+  </div>
+  <div class="dlg-foot">
+    <button onclick="document.getElementById('persona-dialog').close()">閉じる</button>
+    <button class="pass" onclick="approvePersona()">承認する</button>
+  </div>
+</dialog>
 
-</div>
+<!-- 知らせ（右上） -->
+<div id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span><button id="toast-undo" class="link">取り消す</button></div>
 
 <script>
-  function done(btn, msg, cmd) {
-    const actions = btn.closest('.actions');
-    actions.innerHTML = '<span class="recorded">' + msg + '</span>' + (cmd ? '<div class="cmd" style="width:100%">（裏で記録するコマンド：' + cmd + '）</div>' : '');
-    const reason = actions.parentElement.querySelector('.reason');
+  // 記録してもページは切り替えない。カードをその場で消し、右上に知らせを出す。
+  var toastTimer = null;
+  function updateCount() {
+    var n = document.querySelectorAll('.todo .task:not([hidden])').length;
+    document.getElementById('todo-count').textContent = n > 0 ? 'あなたがやること ' + n + ' 件' : 'あなたがやること：ありません';
+    document.getElementById('todo-sub').textContent = n > 0 ? 'ここが空になれば、今日の確認は終わりです' : '今日の確認は終わりです';
+  }
+  function setBadge(approved) {
+    var badge = document.getElementById('persona-badge');
+    badge.textContent = approved ? '承認済み' : '未承認 · 環境の 1 行が変わった';
+    badge.style.background = approved ? 'var(--ok-bg)' : '';
+    badge.style.color = approved ? 'var(--ok)' : '';
+  }
+  function toast(msg, bad, task) {
+    var el = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    el.className = bad ? 'bad' : '';
+    el.hidden = false;
+    document.getElementById('toast-undo').onclick = function () {
+      task.hidden = false;
+      if (task.id === 'persona-task') setBadge(false);
+      updateCount();
+      el.hidden = true;
+    };
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 8000);
+  }
+  function record(task, msg, bad) {
+    var reason = task.querySelector('.reason');
     if (reason) reason.style.display = 'none';
+    task.hidden = true;
+    updateCount();
+    toast(msg, bad, task);
+  }
+  function done(btn, msg) {
+    record(btn.closest('.task'), msg, false);
   }
   function askReason(btn) {
     btn.closest('.task').querySelector('.reason').style.display = 'block';
   }
-  function failWith(btn, scenario, check) {
-    const task = btn.closest('.task');
-    const text = task.querySelector('textarea').value.trim() || '（理由なし）';
-    task.querySelector('.reason').style.display = 'none';
-    const actions = task.querySelector('.actions');
-    actions.innerHTML = '<span class="recorded" style="color:var(--bad)">✗ 落ちたと記録しました：' + text.replace(/</g,'&lt;') + '</span>'
-      + '<div class="cmd" style="width:100%">（裏で記録するコマンド：daihon check ' + scenario + ' ' + check + ' --fail --reason \'' + text.replace(/</g,'&lt;') + '\'）</div>';
+  function failWith(btn) {
+    var task = btn.closest('.task');
+    var text = task.querySelector('textarea').value.trim() || '（理由なし）';
+    record(task, '✗ 落ちたと記録しました：' + text, true);
   }
-  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-  }));
+  function toggleMore(btn) {
+    var more = btn.closest('.task').querySelector('.more');
+    var open = more.style.display === 'block';
+    more.style.display = open ? 'none' : 'block';
+    btn.textContent = open ? 'くわしく ▸' : 'くわしく ▾';
+  }
+  function openPersona() {
+    document.getElementById('persona-dialog').showModal();
+  }
+  function approvePersona() {
+    document.getElementById('persona-dialog').close();
+    setBadge(true);
+    record(document.getElementById('persona-task'), '✓ ペルソナを承認しました', false);
+  }
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
 </script>
 </body>
 </html>

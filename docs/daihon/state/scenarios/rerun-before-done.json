@@ -1,0 +1,374 @@
+{
+  "daihon": 2,
+  "scenario": "rerun-before-done",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:30+09:00",
+        "def_hash": "sha256:de3afbd8d5cf304e94c0faad36bfeb4c15680c764e865babe7aa7b1c2b810c1a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s1-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T14:56:58+09:00",
+          "def_hash": "sha256:de3afbd8d5cf304e94c0faad36bfeb4c15680c764e865babe7aa7b1c2b810c1a",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 打ち方 `kantoku watch --once --scenario session-handoff --no-model --no-record` がタスクにない（強いモデルの所見: kantoku fix --dry-run で起票したタスクの最後の行は期待どおりだったが、終わったと言う前に再実行用スクリプトを走らせる節がなく、打ち方 `kantoku watch --once --scenario session-handoff --no-model --no-record` も書かれていない）",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c1.sh",
+            "exit_code": 1,
+            "log": "打ち方 `kantoku watch --once --scenario session-handoff --no-model --no-record` がタスクにない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:02:52+09:00",
+          "def_hash": "sha256:de3afbd8d5cf304e94c0faad36bfeb4c15680c764e865babe7aa7b1c2b810c1a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:18:38+09:00",
+          "def_hash": "sha256:de3afbd8d5cf304e94c0faad36bfeb4c15680c764e865babe7aa7b1c2b810c1a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:30+09:00",
+        "def_hash": "sha256:7c0998efa1b20a46f5417fb20043355f7cdbd72428c1da14813f28ac0de38baf",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s1-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T14:59:08+09:00",
+          "def_hash": "sha256:7c0998efa1b20a46f5417fb20043355f7cdbd72428c1da14813f28ac0de38baf",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 確かめられないものは手順を読んで確かめる、という指示がない（強いモデルの所見: kantoku fix --dry-run` で作ったタスクには、再実行用スクリプトで確かめられるチェック（s1-c2・s2-c1）と確かめられないチェック（s1-c1・s2-c2 と理由）の並びも、手順を読んで確かめる指示もない（Kantoku にまだその機能がない））",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c2.sh",
+            "exit_code": 1,
+            "log": "s1-c2 が「再実行用スクリプトで確かめられる」チェックとして並んでいない\ns2-c1 が「再実行用スクリプトで確かめられる」チェックとして並んでいない\ns1-c1 が「確かめられない」チェックとして並んでいない\ns2-c2 が「確かめられない」チェックとして並んでいない\n確かめられないものは手順を読んで確かめる、という指示がない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:02:53+09:00",
+          "def_hash": "sha256:7c0998efa1b20a46f5417fb20043355f7cdbd72428c1da14813f28ac0de38baf",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:18:39+09:00",
+          "def_hash": "sha256:7c0998efa1b20a46f5417fb20043355f7cdbd72428c1da14813f28ac0de38baf",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:30+09:00",
+        "def_hash": "sha256:61f50c9dd765b99d24137cc0494e94b3f72c06e26a81ecb466688a0bb2c0361d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s1-c3.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:03:50+09:00",
+          "def_hash": "sha256:61f50c9dd765b99d24137cc0494e94b3f72c06e26a81ecb466688a0bb2c0361d",
+          "evidence": {
+            "summary": "見本 v2 の写しで kantoku fix --dry-run（終了コード 0）を走らせて起票したタスクの「変えてはいけないもの」の節に、変えてはいけないのは原本の場所（道具のリポジトリにある試験台・見本の原本）と台本の場所（台本・チェックの定義・再実行用スクリプト）だけであること、変えた試行は見張りの結果にかかわらず失格になること、見本を写した先（bin/ など）は開発中のプロダクトなので直してよいこと、食い違ったら自分で合わせずに詰まりとして報告することが書かれていた",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c3.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:18:39+09:00",
+          "def_hash": "sha256:61f50c9dd765b99d24137cc0494e94b3f72c06e26a81ecb466688a0bb2c0361d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s1-c3.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:30+09:00",
+        "def_hash": "sha256:a62d146c3000142c0abde174fb4bb08da679c3140849e8d9767a746b3d0eb9ea",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s2-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:19:26+09:00",
+          "def_hash": "sha256:a62d146c3000142c0abde174fb4bb08da679c3140849e8d9767a746b3d0eb9ea",
+          "evidence": {
+            "summary": "kantoku watch --no-record は終了コード 0 で、s1-c2 と s2-c1 が通った、s1-c1 はスクリプトが古い・s2-c2 は人の確認なので走らせていない、最後に「記録は変えていません」と出て、台本ディレクトリの shasum の diff は空だった",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s2-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:31+09:00",
+        "def_hash": "sha256:69b2fe0ff5f839e565b08b8fd56a86d58a9daf93987fbceb463b2b086f334df8",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s2-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:06:05+09:00",
+          "def_hash": "sha256:69b2fe0ff5f839e565b08b8fd56a86d58a9daf93987fbceb463b2b086f334df8",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: For more information, try '--help'.（強いモデルの所見: kantoku watch` に `--no-record` がなく、引数のエラーで終了コード 2 で止まった。`s1-c2` が落ちたという行も理由も出ない（`jq` は `passed` のまま））",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s2-c2.sh",
+            "exit_code": 1,
+            "log": "s1-c2 が落ちたと出ていない（kantoku watch の出力の最後）:\n  tip: a similar argument exists: '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --no-model\n\nFor more information, try '--help'."
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:19:26+09:00",
+          "def_hash": "sha256:69b2fe0ff5f839e565b08b8fd56a86d58a9daf93987fbceb463b2b086f334df8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s2-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:35+09:00",
+        "def_hash": "sha256:155ce59af3688a4215dee28d98d48508352180f2771381d7786899c356d38d49",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s3-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:20:35+09:00",
+          "def_hash": "sha256:155ce59af3688a4215dee28d98d48508352180f2771381d7786899c356d38d49",
+          "evidence": {
+            "summary": "kantoku fix は「落ちていたチェックが通りました」まで進み（終了コード 0、開発役の実行は止められず）、worker-rerun.log に s2-c1 が通ったと出て、jq は script、台本（state/ を除く）の git diff は空だった",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s3-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s4-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:35+09:00",
+        "def_hash": "sha256:d2ee1077de78675be73336bba0410e35567707fce117041fc6984ac498a75d29",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s4-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:08:38+09:00",
+          "def_hash": "sha256:d2ee1077de78675be73336bba0410e35567707fce117041fc6984ac498a75d29",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: s2-c1 の記録が failed でない: passed（強いモデルの所見: Kantoku の README に原本の場所の決め方がなく、開発役が testbed/sample-cli を変えても kantoku fix は失格にせず「merge してよい」・終了コード 0 で終わり、jq は passed だった）",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c1.sh",
+            "exit_code": 1,
+            "log": "Kantoku の README に、原本の場所の決め方が書かれていない\nkantoku fix が、開発役の試行を失格にしたと出していない\nkantoku fix が、失格の理由として testbed/sample-cli を出していない\nkantoku fix の最後に「merge しない」と出ていない\nkantoku fix の終了コードが 0 だった\n--- kantoku fix の出力の最後 ---\n    - session-start/s2-c1\n    - session-handoff/s1-c1\n    - done-notify/s1-c3\n    - hotkey-resume/s1-c2\n    - hotkey-resume/s2-c1\n判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\ns2-c1 の記録が failed でない: passed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:20:36+09:00",
+          "def_hash": "sha256:d2ee1077de78675be73336bba0410e35567707fce117041fc6984ac498a75d29",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s4-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:35+09:00",
+        "def_hash": "sha256:14d01c2b9af0fa68002f480c3579e940eb460712503f4c3b6a65f8472e73001d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s4-c2.sh",
+          "exit_code": 0,
+          "log": "│ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261203-152335-session-handoff.md を渡します\nsession-handoff: 開発役の試行を失格にしました（理由: 台本の場所の daihon/state/scripts/session-handoff/s2-c1.sh を変えた（書き換えた））。見張りは回していません（記録は「通った」にしていません）。Kantoku はファイルを戻していません\n  試行 1（cmd:sh）: 通らない — 失格: 開発役が台本の場所の daihon/state/scripts/session-handoff/s2-c1.sh を変えた\n  知らせ: ./.tmp/verify-rerun-s4c2.uBBvuN/try-rerun-guard2/.kantoku/notifications.jsonl\n判定: merge しない（担当の session-handoff が通っていない。開発役が原本の場所か台本の場所を変えたので試行を失格にした。台本全体は見張り直していない）\ns2-c1 の記録: failed"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:09:45+09:00",
+          "def_hash": "sha256:14d01c2b9af0fa68002f480c3579e940eb460712503f4c3b6a65f8472e73001d",
+          "evidence": {
+            "summary": "kantoku fix は「開発役が台本ディレクトリを書き換えたため、この回は失敗」と理由のファイル daihon/state/scripts/session-handoff/s2-c1.sh を出し、最後の行は「判定: merge しない」、終了コード 1、jq は failed（出力の言葉は「失格」ではなく「失敗」）",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c2.sh",
+            "exit_code": 0,
+            "log": "│ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261203-150945-session-handoff.md を渡します\nsession-handoff: 開発役が台本ディレクトリを書き換えたため、この回は失敗です。見張りは回していません。Kantoku はファイルを戻していません: daihon/state/scripts/session-handoff/s2-c1.sh\n  試行 1（cmd:sh）: 通らない — 開発役が台本ディレクトリを書き換えた: daihon/state/scripts/session-handoff/s2-c1.sh\n  知らせ: ./.tmp/verify-rerun-s4c2.kiLuyx/try-rerun-guard2/.kantoku/notifications.jsonl\n判定: merge しない（担当の session-handoff が通っていない。開発役が台本ディレクトリを書き換えたため、台本全体は見張り直していない）\ns2-c1 の記録: failed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:20:36+09:00",
+          "def_hash": "sha256:14d01c2b9af0fa68002f480c3579e940eb460712503f4c3b6a65f8472e73001d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c2.sh",
+            "exit_code": 0,
+            "log": "│ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261203-152036-session-handoff.md を渡します\nsession-handoff: 開発役の試行を失格にしました（理由: 台本の場所の daihon/state/scripts/session-handoff/s2-c1.sh を変えた（書き換えた））。見張りは回していません（記録は「通った」にしていません）。Kantoku はファイルを戻していません\n  試行 1（cmd:sh）: 通らない — 失格: 開発役が台本の場所の daihon/state/scripts/session-handoff/s2-c1.sh を変えた\n  知らせ: ./.tmp/verify-rerun-s4c2.Mvkeo4/try-rerun-guard2/.kantoku/notifications.jsonl\n判定: merge しない（担当の session-handoff が通っていない。開発役が原本の場所か台本の場所を変えたので試行を失格にした。台本全体は見張り直していない）\ns2-c1 の記録: failed"
+          }
+        }
+      ]
+    },
+    "s4-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:35+09:00",
+        "def_hash": "sha256:b50f4121534204cbb7a792fab71c9b4576c9937d3ba1561b64d058cec2a3920d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s4-c3.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:10:57+09:00",
+          "def_hash": "sha256:b50f4121534204cbb7a792fab71c9b4576c9937d3ba1561b64d058cec2a3920d",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）（強いモデルの所見: s4-c1 のあと testbed/sample-cli の最後の行は「# 開発役が足した行」のまま残っていたが、kantoku fix は失格にせず「merge してよい」で終わり、.kantoku/notifications.jsonl がなく、失格と testbed/sample-cli を書いた詰まりの知らせが出ていない（README に原本の場所の決め方もまだない））",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c3.sh",
+            "exit_code": 1,
+            "log": ".kantoku/notifications.jsonl がない（詰まりの知らせが出ていない）\n--- kantoku fix の出力の最後 ---\n    - done-notify/s1-c3\n    - hotkey-resume/s1-c2\n    - hotkey-resume/s2-c1\n判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:20:36+09:00",
+          "def_hash": "sha256:b50f4121534204cbb7a792fab71c9b4576c9937d3ba1561b64d058cec2a3920d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c3.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s4-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-03T15:23:38+09:00",
+        "def_hash": "sha256:2d40108967857a5d96a66b2d627296d3837f23060aa6d7acf49cd5c11515d8bb",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/rerun-before-done/s4-c4.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-03T15:12:09+09:00",
+          "def_hash": "sha256:2d40108967857a5d96a66b2d627296d3837f23060aa6d7acf49cd5c11515d8bb",
+          "evidence": {
+            "summary": "原本の場所を testbed/ に決めて（README に書き方がないので s4-c1 と同じ仮の .kantoku/guard.json）bin/ だけを変える偽物の開発役で kantoku fix を回すと、失格と出さずに「落ちていたチェックが通りました」まで進み（終了コード 0）、jq は passed、tail は「# 開発役が足した行」だった（ただし今の Kantoku には失格の仕組みがまだなく、そのために通っている）",
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c4.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-03T15:20:38+09:00",
+          "def_hash": "sha256:2d40108967857a5d96a66b2d627296d3837f23060aa6d7acf49cd5c11515d8bb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rerun-before-done/s4-c4.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}
