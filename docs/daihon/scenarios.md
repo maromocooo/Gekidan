@@ -7,6 +7,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（2 回目の回答のあと）: 作る順は browser-view（あなたがやることの小さな直し）→ recheck-before-merge → rerun-before-done → real-check-once → linux-ci-pass（オーナー）。互いに after で縛らない。daemon-auto-fix は次の段で、使用量の上限の決め方と一緒に作る（オーナー）。
 2026-12-03（3 回目の回答のあと）: 作る順は browser-view（s1-c15）→ recheck-before-merge → rerun-before-done → real-check-once → linux-ci-pass → portable-scripts → own-ci-watch（オーナー）。after で縛るのは、オーナーが言った watch-on-linux → linux-ci-pass だけ。own-ci-watch の先行調査への after は、リスクフラグの決まりによるもので、作る順の縛りではない。
 2026-12-03（4 回目の回答のあと）: 作る順の次は rerun-before-done（recheck-before-merge は 12/3 にできた）。own-ci-linux（own-ci-watch のあとで Linux の job を足す）と quick-start（最初の 10 分の体験の段）を 1 行ずつ足した。詳細はまだ書かない。
+2026-12-03（5 回目の回答のあと）: stale-on-testbed（試験台や見本が変わったら検証待ちに戻る）を足した。作る順は rerun-before-done → stale-on-testbed → real-check-once → linux-ci-pass → portable-scripts → own-ci-watch（rerun-before-done のあとはオーナー。すぐあとに置いたのは Sakka の案）。
 
 ## シナリオ
 
@@ -15,6 +16,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `progress-status` [P0] @solo-dev: どのシナリオがどこまで通ったか、誰が何を根拠に付けたかを一覧で見る
 - `script-diff` [P0] @solo-dev: 前回から足した・変えた・見送ったシナリオだけを 1 行ずつ見る
 - `stale-on-edit` [P0] @solo-dev: Sakka が手順を書き換えたチェックは、検証待ちに戻る
+- `stale-on-testbed` [P1] @solo-dev: 試験台や見本が変わったら、それを使うチェックの「通った」は見張りを待たずに検証待ちに戻る
+  - after: rerun-before-done
 - `persona-approve` [P0] @solo-dev: ペルソナを読んで承認する。書き換わったら未承認に戻る
 - `v1-read` [P0] @solo-dev: v1 の台本のプロダクトも、移さずにそのまま今までどおり回せる
 - `v1-migrate` [P1] @solo-dev: v1 の台本を v2 に移し、Sakka に v2 の形へ書き直してもらう
@@ -132,3 +135,6 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - **この段で、`~/Gekidan` という置き場所の前提を必ず外す**（オーナー）。外すのは、Gekidan 自身の台本のチェックの文と再実行用スクリプトの `~/Gekidan`・`$HOME/Gekidan`、道具の置き場所 `~/Gekidan/.tools/bin`、CI でそこにリンクを張っている所（own-ci-watch の仮決め）。行の説明の「好きな場所に clone し」がこれを指す。
   - 詳細は、dev を main に入れる段のあと、着手が近くなってから書く。チェックの文を書き直すと多くのチェックが検証待ちに戻るので、そのときにまとめて確かめ直す。
   - P1 は、OSS として使い始める人にはこれが入口になるため（Sakka の案）。リスクフラグの条件にはどれも当たらない（数行で終わることは目標だが、時間の数値の目標は決めていない。決めたら `numeric-target` を立てる）。
+- stale-on-testbed: オーナーの改善点（2026-12-03）。stale-on-edit に足さず別の行にしたのは、stale-on-edit の 1 行が「Sakka が手順を書き換えた」ときだけを言っていて、通過済みの P0 にチェックを足すと「通った」でなくなるため（Sakka の案）。
+  - after: rerun-before-done は、試験台・見本の場所の決め方を rerun-before-done の r7 で作り、それを使うため（作る順の縛りだけではない）。
+  - P1 は rerun-before-done と同じ（「通った」が当てになることは毎日の使い方に要る。Sakka の案）。リスクフラグの条件にはどれも当たらない（入力の変化で以前の結果を捨てる仕組みは、ビルドやテストの結果を貯めておく道具にある）。
