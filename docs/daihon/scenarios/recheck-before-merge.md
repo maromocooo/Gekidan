@@ -9,9 +9,9 @@ id: recheck-before-merge
 
 ## 要件
 - r1: 担当のシナリオが通ったあと、修正ループが続けて台本全体をモデルなしで見張り直し、その結果を見張り役の記録として残す（人が別に見張りを打たなくてよい）
-- r2: 修正ループの最後に「merge してよい」か「merge しない」のどちらかが必ず出て、修正ループの前は落ちていなかったのに落ちるようになったチェックが 1 つでもあれば「merge しない」になる
+- r2: 修正ループの最後に「merge してよい」か「merge しない」のどちらかが必ず出て、修正ループの前は落ちていなかったのに、修正ループの見張りが自分で確かめ直して落ちたと分かったチェックが 1 つでもあれば「merge しない」になる（数えるものは r12）
 - r3: 落ちたチェックは「修正ループのあいだに落ちるようになったもの」と「前から落ちていたもの」に分けて、落ちた理由の 1 行つきで出る。前から落ちていたものだけなら merge を止めない
-- r4: モデルが要るチェック（再実行用スクリプトがない・古い）は落ちたに数えず、件数と id を別に出す
+- r4: モデルが要るチェック（再実行用スクリプトがない・古い）は落ちたに数えず、別に出す（端末には件数だけ、id は `--json` の出力だけ。r13）
 - r5: 担当のシナリオが通らずに終わったときは、台本全体を見張り直さずに、理由つきで「merge しない」と出す
 - r6: 判定は終了コードと `--json` の出力でも分かり、merge してよいときだけ終了コード 0 になる
 - r7: 台本全体の見張り直しで前から落ちていた自動のチェックが見つかると、merge してよいかに関わらず、そのシナリオが修正ループの順番待ちに自動で入り、入れたことが出る
@@ -19,13 +19,13 @@ id: recheck-before-merge
 - r9: シナリオを指定しない修正ループは、順番待ちの一番古いシナリオを先に選び、順番待ちから選んだことが出る
 - r10: 順番待ちのシナリオは、落ちていたチェックがどれも落ちていなくなる（見張りで通る、定義が変わる、シナリオを見送る）と、順番待ちから消える。タスクを作っただけでは消えない
 - r11: 順番待ちに 1 件以上あるときは、`kantoku manual` に順番待ちの件数が 1 行で出て（人の確認の件数には数えない）、ページの進み具合の欄にも順番待ちの件数が出る。順番待ちが空のときは、どちらにも順番待ちについて何も出さない（0 件とも出さない）
-- r12: 修正ループのあいだに人が付けた記録（`by: human`）で落ちたチェックは、r2 の「落ちるようになったチェック」に数えず merge を止めない。判定のときの記録を読み直して、「修正ループのあいだに人が記録したもの」として理由の 1 行つきで別に出し、`--json` の出力にも別に出す
-- r13: モデルが要るチェックが 10 件を超えるときは、端末には件数だけを 1 行で出し、id の一覧は `--json` の出力にだけ出す（10 件以下なら、今までどおり端末にも id を出す）。判定の「merge してよい」か「merge しない」は、端末の出力の最後の行に出る
+- r12: r2 の「落ちるようになったチェック」に数えるのは、修正ループの見張りが自分で確かめ直した結果だけ。修正ループのあいだに人が付けた記録（ページのボタンや `daihon check`）の変化は merge を止める側に数えず、判定のときの記録を読み直して、「修正ループのあいだに人が記録したもの」として理由の 1 行つきで別に出し、`--json` の出力にも別に出す。修正ループの見張りが確かめ直していない、ほかの所から付いた記録の変化も数えない
+- r13: モデルが要るチェックは、件数にかかわらず、端末には件数だけを 1 行で出し、id の一覧は `--json` の出力にだけ出す。判定の「merge してよい」か「merge しない」は、端末の出力の最後の行に出る
 
 ## ステップ
 
 ### Step 1: ほかを壊さない直しなら merge してよい
-- [auto] s1-c1: `rm -rf ~/Gekidan/.tmp/try-recheck && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-recheck && cd ~/Gekidan/.tmp/try-recheck && git init -q && git add -A && git commit -qm base && daihon check done-notify s2-c2 --fail --reason '本文の文字が小さい'` のあと `SAMPLE_CLI_FULL=1 PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker 'cmd:touch fixed.txt'` を実行する（見本の試験台を全部ある状態で使う） → 「落ちていたチェックが通りました」のあとに台本全体を見張り直したことが出て、最後に「merge してよい」と出て終了コード 0。「前から落ちていたチェック」に `done-notify/s2-c2` が理由「本文の文字が小さい」つきで出て、「修正ループのあいだに落ちるようになったチェック」は無しと出て、モデルが要るチェックは件数つきで別に出て `session-handoff/s1-c1` を含む
+- [auto] s1-c1: `rm -rf ~/Gekidan/.tmp/try-recheck && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-recheck && cd ~/Gekidan/.tmp/try-recheck && git init -q && git add -A && git commit -qm base && daihon check done-notify s2-c2 --fail --reason '本文の文字が小さい'` のあと `SAMPLE_CLI_FULL=1 PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker 'cmd:touch fixed.txt'` を実行する（見本の試験台を全部ある状態で使う） → 「落ちていたチェックが通りました」のあとに台本全体を見張り直したことが出て、最後に「merge してよい」と出て終了コード 0。「前から落ちていたチェック」に `done-notify/s2-c2` が理由「本文の文字が小さい」つきで出て、「修正ループのあいだに落ちるようになったチェック」は無しと出て、モデルが要るチェックは件数の 1 行だけで別に出る（id は並ばない）
   - covers: r1, r2, r3, r4
 - [auto] s1-c2: 続けて（s1-c1 の修正ループは `SAMPLE_CLI_FULL=1` つき）`jq '.checks["s1-c2"].result | {state, by, at}' daihon/state/scenarios/session-start.json` を実行する → `state` が `passed`、`by` が `script` で、`at` が今日の日付（担当でない `session-start` も修正ループの中で見張り直されて記録が付いた）
   - covers: r1
@@ -60,8 +60,8 @@ id: recheck-before-merge
 - [auto] s5-c2: `rm -rf ~/Gekidan/.tmp/try-recheck6j && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-recheck6j && cd ~/Gekidan/.tmp/try-recheck6j && git init -q && git add -A && git commit -qm base && mkdir -p bin && cp ~/Gekidan/.tmp/try-recheck-tools/sample-cli-human bin/sample-cli && TRY_ROOT="$PWD" SAMPLE_CLI_FULL=1 PATH="$PWD/bin:$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker 'cmd:touch fixed.txt' --json > fix.json` のあと `jq '{newly_failed, human_recorded}' fix.json` を実行する（s5-c1 で作った偽物をそのまま使う） → `kantoku fix` の終了コードが 0 で、`jq` の出力は `newly_failed` が空、`human_recorded` に `done-notify/s2-c2` がある
   - covers: r12
 
-### Step 6: モデルが要るチェックが多いときは、端末には件数だけを出す
-- [auto] s6-c1: `rm -rf ~/Gekidan/.tmp/try-recheck7 && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-recheck7 && cd ~/Gekidan/.tmp/try-recheck7 && printf '\n### Step 3: 数を増やすためのチェック\n' >> daihon/scenarios/session-start.md && for i in 1 2 3 4 5 6 7 8 9 10 11 12; do printf -- '- [auto] s3-c%s: sample-cli list を実行する → 終了コード 0 で終わる\n' "$i" >> daihon/scenarios/session-start.md; done && git init -q && git add -A && git commit -qm base` のあと `SAMPLE_CLI_FULL=1 PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker 'cmd:touch fixed.txt' > fix.txt`、`tail -n 1 fix.txt`、`grep -c 'session-start/s3-c' fix.txt` を実行し、続けて同じ修正ループを `--json > fix.json` を付けてもう 1 度実行してから `jq '.needs_model | length' fix.json` を実行する（見本の写しに、再実行用スクリプトの無い自動のチェックを 12 個足す） → `kantoku fix` はどちらも終了コード 0。`fix.txt` にモデルが要るチェックの件数（12 以上）が 1 行で出て、`tail` は「merge してよい」の判定の行、`grep -c` は `0`（id の一覧は端末に出ない）。`jq` は 12 以上
+### Step 6: モデルが要るチェックは、端末には件数だけを出す
+- [auto] s6-c1: `rm -rf ~/Gekidan/.tmp/try-recheck7 && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-recheck7 && cd ~/Gekidan/.tmp/try-recheck7 && printf '\n### Step 3: 少しだけ足したチェック\n' >> daihon/scenarios/session-start.md && for i in 1 2 3; do printf -- '- [auto] s3-c%s: sample-cli list を実行する → 終了コード 0 で終わる\n' "$i" >> daihon/scenarios/session-start.md; done && git init -q && git add -A && git commit -qm base` のあと `SAMPLE_CLI_FULL=1 PATH="$HOME/Gekidan/Daihon/examples/sample-project:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker 'cmd:touch fixed.txt' > fix.txt`、`tail -n 1 fix.txt`、`grep -c 'session-start/s3-c' fix.txt` を実行し、続けて同じ修正ループを `--json > fix.json` を付けてもう 1 度実行してから `jq '.needs_model | length' fix.json` を実行する（見本の写しに、再実行用スクリプトの無い自動のチェックを 3 個だけ足す。モデルが要るチェックが少ないときも、端末に id を並べないことを確かめる） → `kantoku fix` はどちらも終了コード 0。`fix.txt` にモデルが要るチェックの件数が 1 行で出て、`tail` は「merge してよい」の判定の行、`grep -c` は `0`（足した 3 個の id は端末に出ない）。`jq` は 3 以上
   - covers: r13
 
 ## メモ
@@ -92,4 +92,9 @@ id: recheck-before-merge
   - 「人が記録したもの」は、修正ループを始めた時点の記録と判定のときの記録を比べ、`by: human` の記録が変わったチェックとする（Sakka の仮決め）。見張りの途中で読んだ記録ではなく、判定のときに読み直すので、見張りが一度読んだあとに人が記録しても拾える（s5-c1 はこの場合を作る）。
   - s5-c1 の偽物の `sample-cli` は、人が記録する役を担う試験用の仕掛けで、一時の写しの中でだけ `daihon check` を打つ。Gekidan 自身の台本に `by: human` を付けるものではない。開発役が終わったあとに記録するので、rerun-before-done の失格（台本の場所の変更）には当たらない。
   - `--json` のキー `human_recorded` は Sakka の仮決め。
-  - r13: 12/3 の判定の出力で、モデルが要るチェックが 100 行を超えて並び、最後の判定の行が読みにくかった（とりまとめ役の案）。案は「端末には件数だけ」だったが、通過済みの s1-c1 が端末に id（`session-handoff/s1-c1`）が出ることを確かめているので、記録のあるチェックの定義を変えないよう、10 件以下なら今までどおり id も出す形にした（10 件は Sakka の仮決め）。s6-c1 は、見本の写しに自動のチェックを 12 個足して 10 件を超えさせる。
+  - r13: 12/3 の判定の出力で、モデルが要るチェックが 100 行を超えて並び、最後の判定の行が読みにくかった（とりまとめ役の案）。案は「端末には件数だけ」だったが、通過済みの s1-c1 が端末に id（`session-handoff/s1-c1`）が出ることを確かめているので、記録のあるチェックの定義を変えないよう、10 件以下なら今までどおり id も出す形にした（10 件は Sakka の仮決め）。s6-c1 は、見本の写しに自動のチェックを 12 個足して 10 件を超えさせる。→ 同じ日のあとの回答で覆った（下）。
+- 2026-12-03（オーナーの回答。9 回目の Sakka の回）:
+  - r12 を、除くものを挙げる書き方から、数えるものを決める書き方に直した（オーナーの決まり「修正ループの見張りが自分で確かめ直した結果だけを数える」）。人がボタンや `daihon check` で付けた記録の変化は merge を止める側に数えず、「修正ループのあいだに人が記録したもの」として別に出す（ここはオーナーの言葉どおり）。人の記録のほかに、修正ループの見張りが確かめ直していない記録の変化（同じ時間に別の見張りから付いた記録など）も数えない、という読みはとりまとめ役の読みで、Sakka もそう書いた。そうした変化を端末にどう出すか（出さないか、別の欄か）は決めていないので、作る側に任せる。r2 も r12 を指す言い方にそろえた。s5-c1・s5-c2 は新しい決まりでもそのまま当てはまるので、定義は変えていない。
+  - モデルが要るチェックは、件数にかかわらず端末には件数だけを出す（オーナー。とりまとめ役のお勧めどおり）。r4・r13 を書き直し、s1-c1（id が端末に出ることを確かめていた所）と s6-c1（10 件を超えさせていた所）の定義を変えた。s1-c1 は通過済みだったが、検証待ちに戻ってよいとオーナーが言った。s6-c1 は、足すチェックを 3 個にして、件数が少ないときも端末に id が並ばないことを確かめる形にした（足したあとのモデルが要るチェックは、12/3 の開発役の報告から数えて 9 件ほどで、前の決まりなら id が並んでいた件数）。
+  - 12/3 の詰まり（`f-20261203-recheck-before-merge-stuck-1`）は、製品ではなく s6-c1 の再実行用スクリプトの書き方で落ちていた（`「$count_line」` を macOS の bash 3.2 が日本語のロケールで読み違える。12/2 の sakka-auto-commit と同じ）。s6-c1 の定義が変わったので、スクリプトは次の見張りで作り直される。「変数は `${…}` の形で書く」は portable-scripts の r7 にあり、作る順を前に動かすかはとりまとめ役がオーナーに聞く。
+  - r12 の「人の記録」と、rerun-before-done の r14〜r16（開発役からは人の記録ができない目印）の関係: 目印を付けるのは開発役のプロセスだけで、見張りが走らせる再実行用スクリプトには付かない。s5-c1 の偽物の `sample-cli` は見張りのスクリプトから呼ばれるので、目印が付かず、人の記録として通る。
