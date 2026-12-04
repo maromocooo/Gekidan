@@ -16,6 +16,7 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 - Daihon と Kantoku は `dev` で作業する。`main` は、公開して案内した状態を指す。`main` に入れるのは区切りごとで、毎回オーナーの OK をもらう。入れ方は早送りだけで、履歴は書き換えない。Sakka と Gekidan は、今までどおり `main` で作業する。
 - 作業ブランチは、Daihon と Kantoku では `dev` から切って `dev` に、Gekidan と Sakka では `main` から切って `main` に merge する。
 - Gekidan の `main` は、初めての人が clone する入口。Quick start の CI が落ちたら、次の作業より先に直す。
+- Gekidan の `main` のサブモジュールは、Daihon と Kantoku の `dev` の先頭を指してよい。ただし、指してよいのは、修正ループの判定が「merge してよい」で、CI も通った commit だけ。サブモジュールを push したら、CI が通るのを確かめてから、Gekidan の `main` に入れる。
 - 作業ブランチは git worktree で分ける。worktree は親の Gekidan ではなく、各サブモジュールのリポジトリ側で切り、置き場所は `~/Gekidan/.worktrees/<リポジトリ>/<ブランチ名>` にする。
 - テストとビルドが通り、とりまとめ役がレビューしてから merge する。
 - 修正ループ（`kantoku fix`）の最後の判定が「merge しない」のとき、とりまとめ役は自分の判断だけで merge しない。判定が誤りだと思っても、merge せずに止めて、判定の行・落ちたとされたチェック・自分の見立てを添えてオーナーに知らせる（詰まりの知らせと同じ扱い）。門を通る側が門を開けない。
