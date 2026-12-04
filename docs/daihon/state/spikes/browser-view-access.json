@@ -1,20 +1,33 @@
 {
   "daihon": 2,
   "spike": "browser-view-access",
-  "result": "conditional",
-  "by": "model",
-  "actor": "claude",
-  "at": "2026-12-02T10:03:04+09:00",
+  "result": "go",
+  "by": "human",
+  "actor": "owner",
+  "at": "2026-12-04T10:23:59+09:00",
   "def_hash": "sha256:d6ab81e9ef118ca918300587a6fd26c3980ba27acbb1663be78c802a80808f42",
-  "conditions": "Studio に自分自身への公開鍵が登録されておらず、ssh -L の転送（p3）を試せなかった。Air から Studio へ `ssh -N -L 8787:127.0.0.1:8787 <Studio>` を張り、Air のブラウザで開けることを、browser-view の土台確認で人が 1 回確かめれば可。",
-  "criteria": {
-    "p1": "met",
-    "p2": "met",
-    "p3": "untested",
-    "p4": "met"
-  },
   "evidence": {
-    "summary": "自分自身への ssh は BatchMode で Permission denied (publickey) になり転送を張れなかった。試したあとサーバと ssh を止め、18787・18788 番が空いたことを確かめた。"
+    "summary": "12/2 に Air のブラウザで転送ごしに開けることを確かめた",
+    "env": "real"
   },
-  "box": "prototypes/browser-view-access/"
+  "history": [
+    {
+      "result": "conditional",
+      "by": "model",
+      "actor": "claude",
+      "at": "2026-12-02T10:03:04+09:00",
+      "def_hash": "sha256:d6ab81e9ef118ca918300587a6fd26c3980ba27acbb1663be78c802a80808f42",
+      "conditions": "Studio に自分自身への公開鍵が登録されておらず、ssh -L の転送（p3）を試せなかった。Air から Studio へ `ssh -N -L 8787:127.0.0.1:8787 <Studio>` を張り、Air のブラウザで開けることを、browser-view の土台確認で人が 1 回確かめれば可。",
+      "criteria": {
+        "p1": "met",
+        "p2": "met",
+        "p3": "untested",
+        "p4": "met"
+      },
+      "evidence": {
+        "summary": "自分自身への ssh は BatchMode で Permission denied (publickey) になり転送を張れなかった。試したあとサーバと ssh を止め、18787・18788 番が空いたことを確かめた。"
+      },
+      "box": "prototypes/browser-view-access/"
+    }
+  ]
 }

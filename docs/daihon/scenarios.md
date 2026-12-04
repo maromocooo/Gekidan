@@ -19,6 +19,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-03（15 回目）: fix-stop-on-script（開発役が「台本の側の食い違い」と報告したら、残りの試行を回さずに修正ループを止め、詰まりとして Sakka に渡す）を足した（オーナー）。あわせて、13 回目の問いへの答えを script-lint（r20・r21）と browser-view（r31）に足した。いつ作るか（次の修正ループの切れ目、real-check-once と browser-view の作り直しの前か、後か）は、とりまとめ役がオーナーに聞く。browser-view の r31 は、browser-view の作り直しと一緒に作ればよい。
 2026-12-03（16 回目）: 作る順は script-lint（足した分）→ fix-stop-on-script → real-check-once と browser-view の作り直し（オーナー）。fix-stop-on-script と script-lint に、15 回目の問いへの答え（どれもお勧めどおり）を足した。互いに after で縛らない。
 2026-12-04 未明: browser-view の作り直し（先に出す分）・real-check-once・rerun-before-done・script-lint・fix-stop-on-script は済んだ（とりまとめ役が確かめた事実）。作る順は watch-while-editing → fix-in-parallel → stale-on-testbed → linux-ci-pass（オーナーが 12/3 夜に決めた）。watch-while-editing の詳細を書いた。fix-in-parallel は、作る直前にオーナーが 2 つ（直す場所が重ならないことの決め方、人の記録と状態の置き場）を確かめ直すので、朝まで作らない。view-choices-undo は前の回のとおり「browser-view の作り直しのすぐあとの回」のままで、watch-while-editing との前後はオーナーの並びに無いので決めていない。portable-scripts → own-ci-watch → own-ci-linux は linux-ci-pass のあとのまま。after で縛ったのは前の回までのまま（fix-in-parallel → watch-while-editing など）。
+2026-12-04（朝）: 12/4 未明までに script-lint・fix-stop-on-script・real-check-once・browser-view の作り直し・rerun-before-done の足した分・watch-while-editing・view-choices-undo が済み、オーナーの人の記録で browser-view と view-choices-undo の全部のチェックが通った（とりまとめ役が確かめた事実）。オーナーの小さな直し 2 つを view-jump-to-todo（「あなた待ち」からカードに飛ぶ）と view-change-summary（変更を何が変わったかの 1 行と件数で読む）に、新しいシナリオを view-ask（ページの中で台本について聞ける）にした。作る順は、いますぐ view-jump-to-todo → view-change-summary（公開の線とは別。どちらを先にするかと、2 本に分けたのは Sakka の案）。そのあと公開の線: fix-in-parallel（オーナーの確認 2 つを待っている）→ stale-on-testbed と linux-ci-pass（最初の 2 本同時）→ portable-scripts → own-ci-watch → own-ci-linux → dev を main に入れる判断の材料 → quick-start → README の英語化。view-ask は公開の線のあと（オーナー。例のアプリとの前後は決まっていない）。互いに after で縛らない（新しい 3 本の after は、上に足す土台の browser-view などへのもので、作る順の縛りではない）。
 
 ## シナリオ
 
@@ -127,6 +128,13 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `view-choices-undo` [P2] @solo-dev: ページの判断を選択肢のボタンでその場で決め、押しまちがえた記録は右上の知らせから取り消す
   - risk: multi-machine
   - after: spike:browser-view-access, browser-view, real-check-once
+- `view-jump-to-todo` [P2] @solo-dev: シナリオの詳細の「あなた待ち」を押すと、一番上の「あなたがやること」のそのカードに飛ぶ
+  - after: browser-view, real-check-once
+- `view-change-summary` [P2] @solo-dev: 「前回見たときからの変更」で、手順を変えたシナリオを、何が変わったかの 1 行と件数で読む
+  - after: browser-view, script-diff
+- `view-ask` [P2] @solo-dev: ページの文を選んで聞くと、右下の小さな窓で別のエージェントが答え、続けて質問もできる
+  - risk: multi-machine, third-party-app
+  - after: spike:browser-view-access, spike:ask-agent-readonly, browser-view, view-choices-undo
 
 ### はじめて使う
 - `quick-start` [P1] @solo-dev: 好きな場所に clone し、数行のコマンドで見本の台本を 1 回見張って、未完成の所で止まるのを見る
@@ -188,3 +196,5 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - P1 は、試行を無駄に使うと修正ループ 1 本ぶんの時間（12/3 は 1 本 40〜60 分）がそのまま待ちになるため（Sakka の案）。リスクフラグの条件にはどれも当たらない（1 台の機械の中で、開発役の報告の 1 行を見て止めるだけ。開発役のモデルに頼ることは `third-party-app` に数えない。失敗を見つけたら残りを走らせずに止める形は、CI の fail-fast などに前例がある）。
   - 詳細は `scenarios/fix-stop-on-script.md`。
 - view-choices-undo: 2026-12-03（12 回目。オーナー）。browser-view の作り直しが長引いたときに次の回に分けてよい「取り消す」と「判断の選択肢のボタン」を、browser-view から別の行に分けた（Sakka の判断。browser-view の自動のチェックが全部通らないと、オーナーが確かめる見た目の確認が出ないため）。作るのは browser-view の作り直しのすぐあと。くわしくは browser-view と view-choices-undo の詳細のメモ。
+- view-jump-to-todo・view-change-summary: 2026-12-04（朝。オーナー）の、公開の線に入れなくてよい小さな直し 2 つ。browser-view と view-choices-undo は全部のチェックが人の記録まで通っているので、そこに足さず、定義も変えずに、別のシナリオにした。直し 2 は形式（詳細の見出し `## 変更の要約`）・Sakka のスキル・ページにまたがるので、直し 1 を先に通せるように 2 本に分けた（Sakka の判断。とりまとめ役の代理回答のとおり）。リスクフラグの条件にはどれも当たらない（1 台の機械の中のページの直しで、ページの中のリンクと変更の記録には前例がある）。P2 は browser-view と同じ（Sakka の案）。くわしくは各詳細のメモ。
+- view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
