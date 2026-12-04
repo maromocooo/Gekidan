@@ -1,0 +1,131 @@
+# README の Quick start を、Linux（ubuntu-latest）でそのとおりに打つ CI。
+#
+# - コマンドは README.md の Quick start の節のコードブロックから読み出す（ここに写さない）。
+# - clone の行だけは、CI が取ったその commit を clone する形に置き換える。
+#   サブモジュールは .gitmodules の URL（https）から取る。ssh の鍵もモデルの鍵も使わない。
+# - 管理者の権限は使わない。足りない部品を OS に入れることもしない（runner にある git・Rust・python3 だけ）。
+# - 見張りは見本の試験台のわざと作っていない所で止まるので、最後の行（見張り）の終了コードは問わず、
+#   出力に session-start の s1-c1・s1-c2 が通ったことと、session-handoff の s1-c2 が落ちたことが出るかを確かめる。
+name: Quick start
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quick-start-linux:
+    name: README の Quick start（Linux）
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - name: ビルドの置き場を決める（actions/cache で残し、2 回目からは変わった所だけをビルドする）
+        run: echo "CARGO_TARGET_DIR=$RUNNER_TEMP/cargo-target" >> "$GITHUB_ENV"
+
+      - name: Gekidan を取る（サブモジュールは取らない。Quick start の中で取る）
+        uses: actions/checkout@v7
+        with:
+          path: src
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: cargo の取得物とビルドの置き場を残す
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ${{ runner.temp }}/cargo-target
+          key: ${{ runner.os }}-quick-start-${{ github.sha }}
+          restore-keys: ${{ runner.os }}-quick-start-
+
+      - name: README の Quick start のコマンドを読み出す
+        working-directory: src
+        run: |
+          awk '
+            BEGIN { insec = 0; fence = 0; lvl = 0 }
+            {
+              line = $0
+              if (!fence && match(line, /^#+[ \t]/)) {
+                l = RLENGTH - 1
+                title = substr(line, RLENGTH + 1)
+                if (insec && l <= lvl) { insec = 0 }
+                if (!insec && tolower(title) ~ /^quick[ -]?start/) { insec = 1; lvl = l; next }
+              }
+              if (line ~ /^[ \t]*(```|~~~)/) { if (!fence && insec) { nblk++ }; fence = !fence; next }
+              if (insec && fence && nblk == 1) print line
+            }
+          ' README.md | grep -v '^[[:space:]]*$' | grep -v '^[[:space:]]*#' > "$RUNNER_TEMP/quick-start.txt" || true
+          echo "Quick start のコマンド:"
+          sed 's/^/  /' "$RUNNER_TEMP/quick-start.txt"
+          [ -s "$RUNNER_TEMP/quick-start.txt" ] || { echo "::error::README.md に Quick start のコマンドが無い"; exit 1; }
+
+      - name: Quick start を、checkout とは別の場所で上から順に打つ
+        env:
+          SRC: ${{ github.workspace }}/src
+          SHA: ${{ github.sha }}
+        run: |
+          elsewhere="$RUNNER_TEMP/elsewhere"
+          mkdir -p "$elsewhere"
+          n="$(grep -c . "$RUNNER_TEMP/quick-start.txt")"
+          # show_cmd 文字列: 打つ前に「$ <コマンド>」と出す行（単一引用符で囲む）
+          show_cmd() { printf "echo '\$ %s'\n" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+          {
+            echo 'set -u'
+            i=0
+            while IFS= read -r line; do
+              i=$((i + 1))
+              t="$(printf '%s' "${line}" | sed -e 's/^[[:space:]]*//')"
+              case "${t}" in
+                'git clone'*)
+                  # CI が取ったその commit を clone し、サブモジュールは .gitmodules の URL（https）から取る
+                  show_cmd "${t}  （CI が取った commit を clone する形に置き換え）"
+                  echo 'git clone -q --no-checkout "$SRC" Gekidan && git -C Gekidan checkout -q "$SHA" && git -C Gekidan submodule update --init --recursive'
+                  echo 'rc=$?; [ "$rc" -eq 0 ] || exit "$rc"'
+                  ;;
+                *)
+                  show_cmd "${t}"
+                  # 行の終わりに注釈（# …）があってもよいように、終了コードは次の行で見る
+                  printf '%s\n' "${line}"
+                  if [ "$i" -lt "$n" ]; then
+                    echo 'rc=$?; [ "$rc" -eq 0 ] || exit "$rc"'
+                  else
+                    echo 'echo "（最後の行の終了コード: $?）"'
+                  fi
+                  ;;
+              esac
+            done < "$RUNNER_TEMP/quick-start.txt"
+          } > "$RUNNER_TEMP/quick-start.sh"
+          cd "$elsewhere"
+          bash "$RUNNER_TEMP/quick-start.sh" 2>&1 | tee "$RUNNER_TEMP/quick-start.log"
+          exit "${PIPESTATUS[0]}"
+
+      - name: 見張りの出力と、追跡しているファイルを確かめる
+        run: |
+          log="$RUNNER_TEMP/quick-start.log"
+          clone="$RUNNER_TEMP/elsewhere/Gekidan"
+          fail=0
+          need() { # $1 説明 $2 シナリオ $3 チェック $4 結果
+            if grep -F -- "$2/$3:" "$log" | grep -Eq -- "$4"; then echo "OK: $1"; else echo "::error::$1 が出ていない"; fail=1; fi
+          }
+          need "session-start の s1-c1 が通った" session-start s1-c1 '通った|passed'
+          need "session-start の s1-c2 が通った" session-start s1-c2 '通った|passed'
+          need "session-handoff の s1-c2 が落ちた" session-handoff s1-c2 '落ちた|failed'
+          if tail -n 10 "$log" | grep -q '試験台' && tail -n 10 "$log" | grep -q 'わざと'; then
+            echo "OK: 最後の数行に、見本の試験台でわざと作っていない所だと出ている"
+          else
+            echo "::error::最後の数行に、見本の試験台でわざと作っていない所だという説明が無い"; fail=1
+          fi
+          for b in daihon kantoku sakka; do
+            if [ -x "$CARGO_TARGET_DIR/release/$b" ]; then echo "OK: $b がある"; else echo "::error::$CARGO_TARGET_DIR/release/$b が無い"; fail=1; fi
+          done
+          git -C "$clone" rev-parse --git-dir >/dev/null 2>&1 || { echo "::error::clone（$clone）ができていない"; exit 1; }
+          changed="$(git -C "$clone" status --porcelain --ignore-submodules=none; git -C "$clone" submodule foreach --quiet --recursive 'git status --porcelain')"
+          if [ -z "$changed" ]; then echo "OK: clone の中の追跡しているファイルは変わっていない"; else echo "::error::追跡しているファイルが変わった: $changed"; fail=1; fi
+          exit "$fail"
