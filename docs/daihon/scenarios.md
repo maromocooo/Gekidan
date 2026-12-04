@@ -165,6 +165,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 
 ### 公開のあとの手入れ
 - `deps-vuln-bump` [P1] @solo-dev: 指摘された依存のクレート（lru・libsqlite3-sys）が直った版に上がり、今までどおり動く
+- `yaml-crate-swap` [P1] @solo-dev: 台本を読む YAML の部品（serde_yml）が保守されている別の部品に替わり、台本は今までどおり読める
+  - after: deps-vuln-bump
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
