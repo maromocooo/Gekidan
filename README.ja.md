@@ -33,9 +33,12 @@ Gekidan 自身の開発で（いまのところ macOS と Claude Code だけで�
 - 修正ループ `kantoku fix` は、Gekidan の開発でこれまでに 30 本ほど回した。毎回、最後に台本全体を見張り直して merge してよいかを言い切り、その判定に従った（`recheck-before-merge`・`rerun-before-done`）。
 - `sakka write` は Gekidan 自身の台本を書いて台本の変更だけを commit し、`daihon view` のページで承認と人の確認を記録している（`sakka-auto-commit`・`browser-view`）。
 
+手で 1 回通した所:
+
+- 空のプロジェクトでメンテナが Sakka と対話して新しい台本を書き、見張り、修正ループで通す所までは、macOS と Claude Code で 1 回、手で通した（2026-12-04）。Gekidan 自身の台本のチェックとしては、まだ確かめていない（`write-script` と `review-changes` はまだ通っていない）。
+
 まだ確かめていない所:
 
-- 空のプロジェクトで人が Sakka と対話して新しい台本を書き、見張り、修正ループで通す所までは、macOS と Claude Code で 1 回、手で通した（2026-12-04）。Gekidan 自身の台本のチェックとしては、まだ確かめていない（`write-script` と `review-changes` はまだ通っていない）。
 - Sakka・見張り・修正ループは Claude Code（`claude`）でしか動かしておらず、`codex` や `agy` のようなほかのエージェントでは動かしていない。
 - 機能としてはあるが、Gekidan の台本ではまだ確かめていない所: Yakusha の通し稽古（`rehearsal`。通し稽古はまだ一度も走らせていない）、判定モデル（`judge-select`）、デスクトップのアプリで台本を見る画面（`app-view`）、Linux の実機での見張り（`watch-on-linux`。ビルドとテストと Quick start は CI の Linux で通っている）。
 
@@ -85,7 +88,7 @@ daihon view --serve                    # 自分がやることと進み具合を
 - ほかのエージェントを使うときは `codex` か `agy` を選びます。Sakka は `sakka install` に `--target`、`sakka write` に `--agent` を付け（たとえば `sakka install --target codex` と `sakka write --agent codex`）、見張りの強いモデルは `KANTOKU_STRONG_MODEL` で選びます（たとえば `KANTOKU_STRONG_MODEL=codex`）。
 - 見張りで落ちたあとに `kantoku fix` を打つと、シナリオの落ちたチェックからタスクを起こし、開発役に渡す前に `[y/N]` で確認を聞きます（開発役は既定で `claude`。`--worker` で替えられます）。最後に台本全体を見張り直し、出力の最後の行に merge してよいかの判定が出ます。
 - 人が自分で行うことがあります。ペルソナを読んで `daihon approve persona` に id を付けて承認すること（コマンドは Sakka が出します）と、`[manual]` のチェックを実機で自分で確かめることです。`daihon view --serve` のページには、どちらにもボタンがあります。
-- まだ確かめていないこと: 上のコマンドは、人が空のプロジェクトで Sakka と対話して台本を書き、見張り、修正ループで通す所までを、macOS と Claude Code で 1 回、手で通しました（2026-12-04）。ただし Gekidan 自身の台本のチェック（`write-script`・`review-changes`）としては、まだ確かめていません。Claude Code 以外のエージェントで Sakka・見張り・修正ループを動かすことも、まだ確かめていません。
+- まだ確かめていないこと: 上のコマンドは、メンテナが空のプロジェクトで Sakka と対話して台本を書き、見張り、修正ループで通す所までを、macOS と Claude Code で 1 回、手で通しました（2026-12-04）。ただし Gekidan 自身の台本のチェック（`write-script`・`review-changes`）としては、まだ確かめていません。Claude Code 以外のエージェントで Sakka・見張り・修正ループを動かすことも、まだ確かめていません。
 
 ## 取得（開発する人向け）
 

@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T22:12:48+09:00",
-        "def_hash": "sha256:b12deb81a168e645fe786e7c37b68cc45014eaaa0e8f302dceebd37f38dc3583",
+        "at": "2026-12-04T22:41:29+09:00",
+        "def_hash": "sha256:f7f1a7d26b35977e4a199defba79723fe914744f1d22b354e609b4875b8104ac",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-own-project/s1-c1.sh",
           "exit_code": 0,
-          "log": "OK: Project status の節は期待どおり"
+          "log": "info: list 1 has 3 items\ninfo: list 2 has 1 items\ninfo: list 3 has 2 items\n通った: README.md の ## Project status の節は期待どおり"
         }
       },
       "history": [
@@ -119,6 +119,42 @@
             "exit_code": 0,
             "log": "OK: Project status の節は期待どおり"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:12:48+09:00",
+          "def_hash": "sha256:b12deb81a168e645fe786e7c37b68cc45014eaaa0e8f302dceebd37f38dc3583",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: Project status の節は期待どおり"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:30:37+09:00",
+          "def_hash": "sha256:f7f1a7d26b35977e4a199defba79723fe914744f1d22b354e609b4875b8104ac",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 落ちた: README.md の ## Project status の節が期待に合いません（強いモデルの所見: README.md の Project status の節は、最初のコードブロックの `daihon status`・`docs/daihon/`・`Japanese` はあるが、コードブロックの外の箇条書きの並びが 2 つ（期待は 3 つ）で、2 つ目の並びの直前の行が `Tried once by hand:` ではなく `Not verified yet:`。手で通した項目（2026-12-04・macOS・Claude Code・`write-script`・`review-changes`）と `codex`・`agy` は同じ 2 つ目の並びにある）",
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: number of lists outside code blocks is 2 (want 3)\ninfo: list 1 has 3 items\ninfo: list 2 has 3 items\nNG: line before list 2 does not start with Tried once by hand: (got: Not verified yet:)\n落ちた: README.md の ## Project status の節が期待に合いません"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:32:16+09:00",
+          "def_hash": "sha256:f7f1a7d26b35977e4a199defba79723fe914744f1d22b354e609b4875b8104ac",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c1.sh",
+            "exit_code": 0,
+            "log": "info: list 1 has 3 items\ninfo: list 2 has 1 items\ninfo: list 3 has 2 items\n通った: README.md の ## Project status の節は期待どおり"
+          }
         }
       ]
     },
@@ -126,7 +162,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T22:12:48+09:00",
+        "at": "2026-12-04T22:41:29+09:00",
         "def_hash": "sha256:964f2d12e1288763df3ba788a7ba623676852a3ea40d78cee1f41a9f5756ad59",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-own-project/s1-c2.sh",
@@ -236,6 +272,79 @@
             "exit_code": 0,
             "log": "1 つ目の並びのインラインコード: ['kantoku watch', 'watch-once', 'watch-rerun', 'kantoku fix', 'recheck-before-merge', 'rerun-before-done', 'sakka write', 'daihon view', 'sakka-auto-commit', 'browser-view']\n集めたシナリオの id: ['watch-once', 'watch-rerun', 'recheck-before-merge', 'rerun-before-done', 'sakka-auto-commit', 'browser-view']\n  watch-once -> passed\n  watch-rerun -> passed\n  recheck-before-merge -> passed\n  rerun-before-done -> passed\n  sakka-auto-commit -> passed\n  browser-view -> passed\nどれも passed"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:12:48+09:00",
+          "def_hash": "sha256:964f2d12e1288763df3ba788a7ba623676852a3ea40d78cee1f41a9f5756ad59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c2.sh",
+            "exit_code": 0,
+            "log": "1 つ目の並びのインラインコード: ['kantoku watch', 'watch-once', 'watch-rerun', 'kantoku fix', 'recheck-before-merge', 'rerun-before-done', 'sakka write', 'daihon view', 'sakka-auto-commit', 'browser-view']\n集めたシナリオの id: ['watch-once', 'watch-rerun', 'recheck-before-merge', 'rerun-before-done', 'sakka-auto-commit', 'browser-view']\n  watch-once -> passed\n  watch-rerun -> passed\n  recheck-before-merge -> passed\n  rerun-before-done -> passed\n  sakka-auto-commit -> passed\n  browser-view -> passed\nどれも passed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:30:37+09:00",
+          "def_hash": "sha256:964f2d12e1288763df3ba788a7ba623676852a3ea40d78cee1f41a9f5756ad59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c2.sh",
+            "exit_code": 0,
+            "log": "1 つ目の並びのインラインコード: ['kantoku watch', 'watch-once', 'watch-rerun', 'kantoku fix', 'recheck-before-merge', 'rerun-before-done', 'sakka write', 'daihon view', 'sakka-auto-commit', 'browser-view']\n集めたシナリオの id: ['watch-once', 'watch-rerun', 'recheck-before-merge', 'rerun-before-done', 'sakka-auto-commit', 'browser-view']\n  watch-once -> passed\n  watch-rerun -> passed\n  recheck-before-merge -> passed\n  rerun-before-done -> passed\n  sakka-auto-commit -> passed\n  browser-view -> passed\nどれも passed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:32:16+09:00",
+          "def_hash": "sha256:964f2d12e1288763df3ba788a7ba623676852a3ea40d78cee1f41a9f5756ad59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c2.sh",
+            "exit_code": 0,
+            "log": "1 つ目の並びのインラインコード: ['kantoku watch', 'watch-once', 'watch-rerun', 'kantoku fix', 'recheck-before-merge', 'rerun-before-done', 'sakka write', 'daihon view', 'sakka-auto-commit', 'browser-view']\n集めたシナリオの id: ['watch-once', 'watch-rerun', 'recheck-before-merge', 'rerun-before-done', 'sakka-auto-commit', 'browser-view']\n  watch-once -> passed\n  watch-rerun -> passed\n  recheck-before-merge -> passed\n  rerun-before-done -> passed\n  sakka-auto-commit -> passed\n  browser-view -> passed\nどれも passed"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T22:41:29+09:00",
+        "def_hash": "sha256:d79cd4e61e831e7ca490ca9c1c8f03ba055813026f52f75868e9d05d5aba049f",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/readme-own-project/s1-c3.sh",
+          "exit_code": 0,
+          "log": "ok: Project status の 2 つ目の並びの 2026-12-04 の項目: maintainer あり\nok: Project status の 2 つ目の並びの 2026-12-04 の項目: person なし\nok: Quick start の次の節の最後の項目: maintainer あり\nok: Quick start の次の節の最後の項目: person なし\n通った: どちらの項目にも maintainer があり、person が無い"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:31:30+09:00",
+          "def_hash": "sha256:d79cd4e61e831e7ca490ca9c1c8f03ba055813026f52f75868e9d05d5aba049f",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 落ちた: maintainer / person の書き方が期待に合いません（強いモデルの所見: README.md の Project status の 2 つ目の並びの 2026-12-04 の項目も、Using it in your own project の最後の項目も「a person went through …」と書いてあり、どちらにも maintainer の語が無く person の語がある）",
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c3.sh",
+            "exit_code": 1,
+            "log": "NG: Project status の 2 つ目の並びの 2026-12-04 の項目: maintainer の語がありません: - A person went through it once by hand on 2026-12-04, on macOS with Claude Code: writing a new script with Sakka in a dialogue from an empty project, watching it, and passing it with the fix loop. It is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes` do not pass yet).\nNG: Project status の 2 つ目の並びの 2026-12-04 の項目: person の語があります: - A person went through it once by hand on 2026-12-04, on macOS with Claude Code: writing a new script with Sakka in a dialogue from an empty project, watching it, and passing it with the fix loop. It is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes` do not pass yet).\nNG: Quick start の次の節の最後の項目: maintainer の語がありません: - Not verified yet: a person went through the commands above once by hand on 2026-12-04, on macOS with Claude Code (writing a script with Sakka in a dialogue on an empty project, watching it, and passing it with the fix loop), but this is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes`). Running Sakka, the watcher or the fix loop with an agent other than Claude Code is not verified either.\nNG: Quick start の次の節の最後の項目: person の語があります: - Not verified yet: a person went through the commands above once by hand on 2026-12-04, on macOS with Claude Code (writing a script with Sakka in a dialogue on an empty project, watching it, and passing it with the fix loop), but this is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes`). Running Sakka, the watcher or the fix loop with an agent other than Claude Code is not verified either.\n落ちた: maintainer / person の書き方が期待に合いません"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:32:16+09:00",
+          "def_hash": "sha256:d79cd4e61e831e7ca490ca9c1c8f03ba055813026f52f75868e9d05d5aba049f",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/readme-own-project/s1-c3.sh",
+            "exit_code": 0,
+            "log": "ok: Project status の 2 つ目の並びの 2026-12-04 の項目: maintainer あり\nok: Project status の 2 つ目の並びの 2026-12-04 の項目: person なし\nok: Quick start の次の節の最後の項目: maintainer あり\nok: Quick start の次の節の最後の項目: person なし\n通った: どちらの項目にも maintainer があり、person が無い"
+          }
         }
       ]
     },
@@ -243,7 +352,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T22:12:48+09:00",
+        "at": "2026-12-04T22:41:30+09:00",
         "def_hash": "sha256:c55f51dea89406781d98bd4a3366678bb32e3551269ad1f5cf970bb31dc62319",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-own-project/s2-c1.sh",
@@ -344,6 +453,28 @@
             "exit_code": 0,
             "log": "見出し: Using it in your own project\nコマンドの行数: 6\n箇条書きの項目: 5\nOK: 期待どおり"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:12:48+09:00",
+          "def_hash": "sha256:c55f51dea89406781d98bd4a3366678bb32e3551269ad1f5cf970bb31dc62319",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s2-c1.sh",
+            "exit_code": 0,
+            "log": "見出し: Using it in your own project\nコマンドの行数: 6\n箇条書きの項目: 5\nOK: 期待どおり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:32:16+09:00",
+          "def_hash": "sha256:c55f51dea89406781d98bd4a3366678bb32e3551269ad1f5cf970bb31dc62319",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s2-c1.sh",
+            "exit_code": 0,
+            "log": "見出し: Using it in your own project\nコマンドの行数: 6\n箇条書きの項目: 5\nOK: 期待どおり"
+          }
         }
       ]
     },
@@ -351,12 +482,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T22:12:49+09:00",
+        "at": "2026-12-04T22:41:30+09:00",
         "def_hash": "sha256:48831de84d8ed382737da22f447b09b412882aef4604f1fd6bd4b4bc42d76c92",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-own-project/s2-c2.sh",
           "exit_code": 0,
-          "log": "--- 節のコマンド ---\nexport PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"\nsakka install --target claude\nsakka write\nkantoku watch --once\nkantoku fix --root . --scenario <id>\ndaihon view --serve\n（PATH の行は飛ばす: export PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"）\n--- $ sakka install --target claude\n作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.YFQaBaOuSy/own-project/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 名前を渡して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: 8dd2f22 sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n形式チェック（v2・daihon）: エラー 0 件、警告 0 件\n最新の commit が変えたファイル:\n.daihon.toml\ndaihon/personas/solo-dev.md\ndaihon/scenarios.md\ndaihon/scenarios/hello-own.md\ndaihon/spec.md\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n[2026-12-04 22:12:49] 合格（daihon-core）: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 0）\n（kantoku fix の行は飛ばす（s2-c3 で確かめる）: kantoku fix --root . --scenario <id>）\n--- $ daihon view --out \"$TMPDIR/tmp.YFQaBaOuSy/own-project/page.html\"\n書き出しました: $TMPDIR/tmp.YFQaBaOuSy/own-project/page.html\n（終了コード 0）\nOK: 節のコマンドで、スキル・台本・commit・見張り・ページが期待どおり"
+          "log": "--- 節のコマンド ---\nexport PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"\nsakka install --target claude\nsakka write\nkantoku watch --once\nkantoku fix --root . --scenario <id>\ndaihon view --serve\n（PATH の行は飛ばす: export PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"）\n--- $ sakka install --target claude\n作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.agxGfgBHRy/own-project/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 名前を渡して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: 2ae40e5 sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n形式チェック（v2・daihon）: エラー 0 件、警告 0 件\n最新の commit が変えたファイル:\n.daihon.toml\ndaihon/personas/solo-dev.md\ndaihon/scenarios.md\ndaihon/scenarios/hello-own.md\ndaihon/spec.md\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n[2026-12-04 22:41:30] 合格（daihon-core）: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 0）\n（kantoku fix の行は飛ばす（s2-c3 で確かめる）: kantoku fix --root . --scenario <id>）\n--- $ daihon view --out \"$TMPDIR/tmp.agxGfgBHRy/own-project/page.html\"\n書き出しました: $TMPDIR/tmp.agxGfgBHRy/own-project/page.html\n（終了コード 0）\nOK: 節のコマンドで、スキル・台本・commit・見張り・ページが期待どおり"
         }
       },
       "history": [
@@ -440,6 +571,28 @@
             "exit_code": 0,
             "log": "--- 節のコマンド ---\nexport PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"\nsakka install --target claude\nsakka write\nkantoku watch --once\nkantoku fix --root . --scenario <id>\ndaihon view --serve\n（PATH の行は飛ばす: export PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"）\n--- $ sakka install --target claude\n作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.HifK6zgBQC/own-project/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 名前を渡して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: 7e87aba sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n形式チェック（v2・daihon）: エラー 0 件、警告 0 件\n最新の commit が変えたファイル:\n.daihon.toml\ndaihon/personas/solo-dev.md\ndaihon/scenarios.md\ndaihon/scenarios/hello-own.md\ndaihon/spec.md\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n[2026-12-04 22:04:24] 合格（daihon-core）: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 0）\n（kantoku fix の行は飛ばす（s2-c3 で確かめる）: kantoku fix --root . --scenario <id>）\n--- $ daihon view --out \"$TMPDIR/tmp.HifK6zgBQC/own-project/page.html\"\n書き出しました: $TMPDIR/tmp.HifK6zgBQC/own-project/page.html\n（終了コード 0）\nOK: 節のコマンドで、スキル・台本・commit・見張り・ページが期待どおり"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:12:49+09:00",
+          "def_hash": "sha256:48831de84d8ed382737da22f447b09b412882aef4604f1fd6bd4b4bc42d76c92",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s2-c2.sh",
+            "exit_code": 0,
+            "log": "--- 節のコマンド ---\nexport PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"\nsakka install --target claude\nsakka write\nkantoku watch --once\nkantoku fix --root . --scenario <id>\ndaihon view --serve\n（PATH の行は飛ばす: export PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"）\n--- $ sakka install --target claude\n作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.YFQaBaOuSy/own-project/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 名前を渡して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: 8dd2f22 sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n形式チェック（v2・daihon）: エラー 0 件、警告 0 件\n最新の commit が変えたファイル:\n.daihon.toml\ndaihon/personas/solo-dev.md\ndaihon/scenarios.md\ndaihon/scenarios/hello-own.md\ndaihon/spec.md\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n[2026-12-04 22:12:49] 合格（daihon-core）: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 0）\n（kantoku fix の行は飛ばす（s2-c3 で確かめる）: kantoku fix --root . --scenario <id>）\n--- $ daihon view --out \"$TMPDIR/tmp.YFQaBaOuSy/own-project/page.html\"\n書き出しました: $TMPDIR/tmp.YFQaBaOuSy/own-project/page.html\n（終了コード 0）\nOK: 節のコマンドで、スキル・台本・commit・見張り・ページが期待どおり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:32:17+09:00",
+          "def_hash": "sha256:48831de84d8ed382737da22f447b09b412882aef4604f1fd6bd4b4bc42d76c92",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s2-c2.sh",
+            "exit_code": 0,
+            "log": "--- 節のコマンド ---\nexport PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"\nsakka install --target claude\nsakka write\nkantoku watch --once\nkantoku fix --root . --scenario <id>\ndaihon view --serve\n（PATH の行は飛ばす: export PATH=\"$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH\"）\n--- $ sakka install --target claude\n作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.yE2U1EcQZ1/own-project/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 名前を渡して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: 1246e0f sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n形式チェック（v2・daihon）: エラー 0 件、警告 0 件\n最新の commit が変えたファイル:\n.daihon.toml\ndaihon/personas/solo-dev.md\ndaihon/scenarios.md\ndaihon/scenarios/hello-own.md\ndaihon/spec.md\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n[2026-12-04 22:32:17] 合格（daihon-core）: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello-own/s1-c1: モデル待ち — 再実行用スクリプトがなく、強いモデルが設定されていない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 0）\n（kantoku fix の行は飛ばす（s2-c3 で確かめる）: kantoku fix --root . --scenario <id>）\n--- $ daihon view --out \"$TMPDIR/tmp.yE2U1EcQZ1/own-project/page.html\"\n書き出しました: $TMPDIR/tmp.yE2U1EcQZ1/own-project/page.html\n（終了コード 0）\nOK: 節のコマンドで、スキル・台本・commit・見張り・ページが期待どおり"
+          }
         }
       ]
     },
@@ -447,12 +600,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T22:12:51+09:00",
+        "at": "2026-12-04T22:41:32+09:00",
         "def_hash": "sha256:20c905394fc00032c331fb54864a3ff156565e37c600f800906da9fbbbb8b2ab",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-own-project/s2-c3.sh",
           "exit_code": 0,
-          "log": "…ェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.9WYOHi9m7Q/own-project-fix/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 実行して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: fbaaf94 sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n[2026-12-04 22:12:50] 不合格（daihon-core）: 通った 0・落ちた 1（モデル呼び出し 1 回）\n    hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 1）\n--- $ echo y | kantoku fix --root . --scenario hello-own\n[標準出力]\nタスクを起票しました: .kantoku/tasks/20261204-221250-hello-own.md\n  シナリオ: hello-own — 実行して、あいさつを 1 行出す\n  落ちたチェック s1-c1: `bin/hello` を実行する\n    理由: bin/hello が無いか hello と出ない\n開発役（cmd:fake-worker.sh）に着手させますか？ [y/N] hello-own: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:fake-worker.sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 0・落ちた 0・モデルが要る 1・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 1 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n判定: merge してよい（担当の hello-own が通り、ほかに落ちているチェックはない）\n[標準エラー]\n  │ 試行 1/3: 開発役（cmd:fake-worker.sh）に .kantoku/tasks/20261204-221250-hello-own.md を渡します\n  │ 試行 1/3: 見張りで hello-own を確かめ直します\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 通った — bin/hello が hello と出した\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n（終了コード 0）\nOK: kantoku fix が確認を聞き、にせの開発役が呼ばれて bin/hello ができ、標準出力の最後が判定の行"
+          "log": "…ェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.E4mTe214g0/own-project-fix/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 実行して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: cbcf2eb sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n[2026-12-04 22:41:31] 不合格（daihon-core）: 通った 0・落ちた 1（モデル呼び出し 1 回）\n    hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 1）\n--- $ echo y | kantoku fix --root . --scenario hello-own\n[標準出力]\nタスクを起票しました: .kantoku/tasks/20261204-224131-hello-own.md\n  シナリオ: hello-own — 実行して、あいさつを 1 行出す\n  落ちたチェック s1-c1: `bin/hello` を実行する\n    理由: bin/hello が無いか hello と出ない\n開発役（cmd:fake-worker.sh）に着手させますか？ [y/N] hello-own: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:fake-worker.sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 0・落ちた 0・モデルが要る 1・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 1 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n判定: merge してよい（担当の hello-own が通り、ほかに落ちているチェックはない）\n[標準エラー]\n  │ 試行 1/3: 開発役（cmd:fake-worker.sh）に .kantoku/tasks/20261204-224131-hello-own.md を渡します\n  │ 試行 1/3: 見張りで hello-own を確かめ直します\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 通った — bin/hello が hello と出した\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n（終了コード 0）\nOK: kantoku fix が確認を聞き、にせの開発役が呼ばれて bin/hello ができ、標準出力の最後が判定の行"
         }
       },
       "history": [
@@ -490,6 +643,28 @@
             "exit_code": 0,
             "log": "…ェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.G1GuS9ZFui/own-project-fix/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 実行して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: 82e38c7 sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n[2026-12-04 22:04:25] 不合格（daihon-core）: 通った 0・落ちた 1（モデル呼び出し 1 回）\n    hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 1）\n--- $ echo y | kantoku fix --root . --scenario hello-own\n[標準出力]\nタスクを起票しました: .kantoku/tasks/20261204-220425-hello-own.md\n  シナリオ: hello-own — 実行して、あいさつを 1 行出す\n  落ちたチェック s1-c1: `bin/hello` を実行する\n    理由: bin/hello が無いか hello と出ない\n開発役（cmd:fake-worker.sh）に着手させますか？ [y/N] hello-own: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:fake-worker.sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 0・落ちた 0・モデルが要る 1・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 1 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n判定: merge してよい（担当の hello-own が通り、ほかに落ちているチェックはない）\n[標準エラー]\n  │ 試行 1/3: 開発役（cmd:fake-worker.sh）に .kantoku/tasks/20261204-220425-hello-own.md を渡します\n  │ 試行 1/3: 見張りで hello-own を確かめ直します\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 通った — bin/hello が hello と出した\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n（終了コード 0）\nOK: kantoku fix が確認を聞き、にせの開発役が呼ばれて bin/hello ができ、標準出力の最後が判定の行"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:12:51+09:00",
+          "def_hash": "sha256:20c905394fc00032c331fb54864a3ff156565e37c600f800906da9fbbbb8b2ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s2-c3.sh",
+            "exit_code": 0,
+            "log": "…ェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.9WYOHi9m7Q/own-project-fix/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 実行して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: fbaaf94 sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n[2026-12-04 22:12:50] 不合格（daihon-core）: 通った 0・落ちた 1（モデル呼び出し 1 回）\n    hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 1）\n--- $ echo y | kantoku fix --root . --scenario hello-own\n[標準出力]\nタスクを起票しました: .kantoku/tasks/20261204-221250-hello-own.md\n  シナリオ: hello-own — 実行して、あいさつを 1 行出す\n  落ちたチェック s1-c1: `bin/hello` を実行する\n    理由: bin/hello が無いか hello と出ない\n開発役（cmd:fake-worker.sh）に着手させますか？ [y/N] hello-own: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:fake-worker.sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 0・落ちた 0・モデルが要る 1・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 1 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n判定: merge してよい（担当の hello-own が通り、ほかに落ちているチェックはない）\n[標準エラー]\n  │ 試行 1/3: 開発役（cmd:fake-worker.sh）に .kantoku/tasks/20261204-221250-hello-own.md を渡します\n  │ 試行 1/3: 見張りで hello-own を確かめ直します\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 通った — bin/hello が hello と出した\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n（終了コード 0）\nOK: kantoku fix が確認を聞き、にせの開発役が呼ばれて bin/hello ができ、標準出力の最後が判定の行"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:32:18+09:00",
+          "def_hash": "sha256:20c905394fc00032c331fb54864a3ff156565e37c600f800906da9fbbbb8b2ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s2-c3.sh",
+            "exit_code": 0,
+            "log": "…ェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\n（終了コード 0）\n--- $ sakka write\nSakka: `$TMPDIR/tmp.JkpKmnPhkA/own-project-fix/fake-agent.sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ hello-own [P0] @solo-dev: 実行して、あいさつを 1 行出す\n+ ペルソナ @solo-dev\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\n台本の変更を commit しました: 4ac9e04 sakka: hello-own, @solo-dev（write）（push はしていません）\n（終了コード 0）\n--- $ kantoku watch --once\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n[2026-12-04 22:32:17] 不合格（daihon-core）: 通った 0・落ちた 1（モデル呼び出し 1 回）\n    hello-own/s1-c1: 落ちた — bin/hello が無いか hello と出ない\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n（終了コード 1）\n--- $ echo y | kantoku fix --root . --scenario hello-own\n[標準出力]\nタスクを起票しました: .kantoku/tasks/20261204-223217-hello-own.md\n  シナリオ: hello-own — 実行して、あいさつを 1 行出す\n  落ちたチェック s1-c1: `bin/hello` を実行する\n    理由: bin/hello が無いか hello と出ない\n開発役（cmd:fake-worker.sh）に着手させますか？ [y/N] hello-own: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:fake-worker.sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 0・落ちた 0・モデルが要る 1・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 1 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n判定: merge してよい（担当の hello-own が通り、ほかに落ちているチェックはない）\n[標準エラー]\n  │ 試行 1/3: 開発役（cmd:fake-worker.sh）に .kantoku/tasks/20261204-223217-hello-own.md を渡します\n  │ 試行 1/3: 見張りで hello-own を確かめ直します\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: 強いモデル（cmd:fake-strong.sh）に確かめさせています\n  │ hello-own/s1-c1: 通った — bin/hello が hello と出した\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ hello-own/s1-c1: 確かめています\n  │ hello-own/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n（終了コード 0）\nOK: kantoku fix が確認を聞き、にせの開発役が呼ばれて bin/hello ができ、標準出力の最後が判定の行"
+          }
         }
       ]
     },
@@ -497,12 +672,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T22:12:51+09:00",
-        "def_hash": "sha256:8bc0f06e967f746b1c28ce90e4516d47d9cb83a4175690c68376a36dfc5649b9",
+        "at": "2026-12-04T22:41:32+09:00",
+        "def_hash": "sha256:bf153b7757c552965652375a68e476bef974fb8f3125113cdf708758a830e271",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-own-project/s3-c1.sh",
           "exit_code": 0,
-          "log": "README.md の節: ## Using it in your own project\nREADME.ja.md の節: ## 自分のプロジェクトで使い始める\nQuick start の次の節のコードブロックの外のインラインコード（README.md）: `--agent` `--target` `--worker` `[manual]` `[y/N]` `/path/to/Gekidan` `agy` `claude` `codex` `daihon approve persona` `daihon view --serve` `kantoku fix` `KANTOKU_STRONG_MODEL` `KANTOKU_STRONG_MODEL=codex` `review-changes` `sakka install --target codex` `sakka install` `sakka write --agent codex` `sakka write` `write-script` \nREADME.ja.md の Quick start の次の節の最後の項目に 2026-12-04 がある\n並びの数: README.md 2 / README.ja.md 2\n1 個目の並びの項目の数: README.md 3 / README.ja.md 3\n1 個目の並びのインラインコード: `browser-view` `daihon view` `kantoku fix` `kantoku watch` `recheck-before-merge` `rerun-before-done` `sakka write` `sakka-auto-commit` `watch-once` `watch-rerun` \n2 個目の並びの項目の数: README.md 3 / README.ja.md 3\n2 個目の並びのインラインコード: `agy` `app-view` `claude` `codex` `judge-select` `rehearsal` `review-changes` `watch-on-linux` `write-script` \nOK: README.ja.md は README.md と同じコマンド・同じ名前の並びを持ち、最後の項目に 2026-12-04 がある"
+          "log": "README.md の節: ## Using it in your own project\nREADME.ja.md の節: ## 自分のプロジェクトで使い始める\nQuick start の次の節のコードブロックは、注釈と行末の空白を除いて同じ行の並び\nQuick start の次の節のコードブロックの外のインラインコード（README.md）: `--agent` `--target` `--worker` `[manual]` `[y/N]` `/path/to/Gekidan` `agy` `claude` `codex` `daihon approve persona` `daihon view --serve` `kantoku fix` `KANTOKU_STRONG_MODEL` `KANTOKU_STRONG_MODEL=codex` `review-changes` `sakka install --target codex` `sakka install` `sakka write --agent codex` `sakka write` `write-script` \nREADME.ja.md の Quick start の次の節の箇条書きの最後の項目に 2026-12-04 がある\n並びの数: README.md 3 / README.ja.md 3\n1 個目の並びの項目の数: README.md 3 / README.ja.md 3\n1 個目の並びのインラインコード（README.md）: `browser-view` `daihon view` `kantoku fix` `kantoku watch` `recheck-before-merge` `rerun-before-done` `sakka write` `sakka-auto-commit` `watch-once` `watch-rerun` \n2 個目の並びの項目の数: README.md 1 / README.ja.md 1\n2 個目の並びのインラインコード（README.md）: `review-changes` `write-script` \n3 個目の並びの項目の数: README.md 2 / README.ja.md 2\n3 個目の並びのインラインコード（README.md）: `agy` `app-view` `claude` `codex` `judge-select` `rehearsal` `watch-on-linux` \n通った: README.ja.md は README.md と同じコマンド・同じ名前の 3 つの並びを持ち、Quick start の次の節の最後の項目に 2026-12-04 がある"
         }
       },
       "history": [
@@ -585,6 +760,30 @@
             "script": "docs/daihon/state/scripts/readme-own-project/s3-c1.sh",
             "exit_code": 0,
             "log": "README.md の節: ## Using it in your own project\nREADME.ja.md の節: ## 自分のプロジェクトで使い始める\nQuick start の次の節のコードブロックの外のインラインコード（README.md）: `--agent` `--target` `--worker` `[manual]` `[y/N]` `/path/to/Gekidan` `agy` `claude` `codex` `daihon approve persona` `daihon view --serve` `kantoku fix` `KANTOKU_STRONG_MODEL` `KANTOKU_STRONG_MODEL=codex` `review-changes` `sakka install --target codex` `sakka install` `sakka write --agent codex` `sakka write` `write-script` \nREADME.ja.md の Quick start の次の節の最後の項目に 2026-12-04 がある\n並びの数: README.md 2 / README.ja.md 2\n1 個目の並びの項目の数: README.md 3 / README.ja.md 3\n1 個目の並びのインラインコード: `browser-view` `daihon view` `kantoku fix` `kantoku watch` `recheck-before-merge` `rerun-before-done` `sakka write` `sakka-auto-commit` `watch-once` `watch-rerun` \n2 個目の並びの項目の数: README.md 3 / README.ja.md 3\n2 個目の並びのインラインコード: `agy` `app-view` `claude` `codex` `judge-select` `rehearsal` `review-changes` `watch-on-linux` `write-script` \nOK: README.ja.md は README.md と同じコマンド・同じ名前の並びを持ち、最後の項目に 2026-12-04 がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T22:12:51+09:00",
+          "def_hash": "sha256:8bc0f06e967f746b1c28ce90e4516d47d9cb83a4175690c68376a36dfc5649b9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-own-project/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md の節: ## Using it in your own project\nREADME.ja.md の節: ## 自分のプロジェクトで使い始める\nQuick start の次の節のコードブロックの外のインラインコード（README.md）: `--agent` `--target` `--worker` `[manual]` `[y/N]` `/path/to/Gekidan` `agy` `claude` `codex` `daihon approve persona` `daihon view --serve` `kantoku fix` `KANTOKU_STRONG_MODEL` `KANTOKU_STRONG_MODEL=codex` `review-changes` `sakka install --target codex` `sakka install` `sakka write --agent codex` `sakka write` `write-script` \nREADME.ja.md の Quick start の次の節の最後の項目に 2026-12-04 がある\n並びの数: README.md 2 / README.ja.md 2\n1 個目の並びの項目の数: README.md 3 / README.ja.md 3\n1 個目の並びのインラインコード: `browser-view` `daihon view` `kantoku fix` `kantoku watch` `recheck-before-merge` `rerun-before-done` `sakka write` `sakka-auto-commit` `watch-once` `watch-rerun` \n2 個目の並びの項目の数: README.md 3 / README.ja.md 3\n2 個目の並びのインラインコード: `agy` `app-view` `claude` `codex` `judge-select` `rehearsal` `review-changes` `watch-on-linux` `write-script` \nOK: README.ja.md は README.md と同じコマンド・同じ名前の並びを持ち、最後の項目に 2026-12-04 がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:33:11+09:00",
+          "def_hash": "sha256:bf153b7757c552965652375a68e476bef974fb8f3125113cdf708758a830e271",
+          "evidence": {
+            "summary": "README.ja.md の「自分のプロジェクトで使い始める」節のコードブロックは README.md と注釈・行末の空白を除いて同じ 6 行で、コードブロックの外のインラインコードも同じ 20 個、最後の項目に 2026-12-04 がある。「いまの段階」の 3 つの並びも Project status と項目の数（3・1・2）とインラインコードの名前の集まりが一致した",
+            "script": "docs/daihon/state/scripts/readme-own-project/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md の節: ## Using it in your own project\nREADME.ja.md の節: ## 自分のプロジェクトで使い始める\nQuick start の次の節のコードブロックは、注釈と行末の空白を除いて同じ行の並び\nQuick start の次の節のコードブロックの外のインラインコード（README.md）: `--agent` `--target` `--worker` `[manual]` `[y/N]` `/path/to/Gekidan` `agy` `claude` `codex` `daihon approve persona` `daihon view --serve` `kantoku fix` `KANTOKU_STRONG_MODEL` `KANTOKU_STRONG_MODEL=codex` `review-changes` `sakka install --target codex` `sakka install` `sakka write --agent codex` `sakka write` `write-script` \nREADME.ja.md の Quick start の次の節の箇条書きの最後の項目に 2026-12-04 がある\n並びの数: README.md 3 / README.ja.md 3\n1 個目の並びの項目の数: README.md 3 / README.ja.md 3\n1 個目の並びのインラインコード（README.md）: `browser-view` `daihon view` `kantoku fix` `kantoku watch` `recheck-before-merge` `rerun-before-done` `sakka write` `sakka-auto-commit` `watch-once` `watch-rerun` \n2 個目の並びの項目の数: README.md 1 / README.ja.md 1\n2 個目の並びのインラインコード（README.md）: `review-changes` `write-script` \n3 個目の並びの項目の数: README.md 2 / README.ja.md 2\n3 個目の並びのインラインコード（README.md）: `agy` `app-view` `claude` `codex` `judge-select` `rehearsal` `watch-on-linux` \n通った: README.ja.md は README.md と同じコマンド・同じ名前の 3 つの並びを持ち、Quick start の次の節の最後の項目に 2026-12-04 がある"
           }
         }
       ]
