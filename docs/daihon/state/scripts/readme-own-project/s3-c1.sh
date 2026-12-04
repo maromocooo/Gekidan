@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # daihon-check: readme-own-project/s3-c1
-# def-hash: sha256:db318106daf6dc161825e7728d264d34273a5e2f65e565bd7a6561ae23a531dd
-# README.ja.md が README.md と同じコマンド・同じ名前を持つことを確かめる。
+# def-hash: sha256:8bc0f06e967f746b1c28ce90e4516d47d9cb83a4175690c68376a36dfc5649b9
+# README.ja.md が README.md と同じコマンド・同じ名前を持ち、Quick start の次の節の最後の項目に日付があることを確かめる。
 set -u
 
 for f in README.md README.ja.md; do
@@ -51,6 +51,21 @@ elif ! diff "${d}/en_code.txt" "${d}/ja_code.txt" > "${d}/code.diff"; then
 fi
 
 # 節を取り出す
+# Quick start の次の節のコードブロックの外のインラインコードの名前の集まり
+outside_codes() {
+  awk '
+    /^[[:space:]]*(```|~~~)/ { incode = !incode; next }
+    !incode { print }
+  ' "$1" | grep -oE '`[^`]+`' | sort -u || true
+}
+outside_codes "${d}/en_next.md" > "${d}/en_next_codes.txt"
+outside_codes "${d}/ja_next.md" > "${d}/ja_next_codes.txt"
+echo "Quick start の次の節のコードブロックの外のインラインコード（README.md）: $(tr '\n' ' ' < "${d}/en_next_codes.txt")"
+if ! diff "${d}/en_next_codes.txt" "${d}/ja_next_codes.txt" > "${d}/next_codes.diff"; then
+  ng "Quick start の次の節のコードブロックの外のインラインコードの名前の集まりが違います"
+  cat "${d}/next_codes.diff"
+fi
+
 section() {
   awk -v h="$2" '
     /^## / { if (f) exit; s=$0; sub(/[[:space:]]+$/, "", s); if (s == "## " h) f=1; next }
@@ -72,6 +87,17 @@ list_items() {
     END { flush_item() }
   ' "$1"
 }
+
+# README.ja.md の Quick start の次の節の、箇条書きの最後の項目に 2026-12-04 がある
+list_items "${d}/ja_next.md" > "${d}/ja_next_items.tsv"
+ja_last="$(tail -n 1 "${d}/ja_next_items.tsv" | cut -f3-)"
+if [ -z "${ja_last}" ]; then
+  ng "README.ja.md の Quick start の次の節に箇条書きがありません"
+elif ! printf '%s\n' "${ja_last}" | grep -qF '2026-12-04'; then
+  ng "README.ja.md の Quick start の次の節の箇条書きの最後の項目に 2026-12-04 がありません"
+else
+  echo "README.ja.md の Quick start の次の節の最後の項目に 2026-12-04 がある"
+fi
 
 section README.md "Project status" > "${d}/en_status.md"
 section README.ja.md "いまの段階" > "${d}/ja_status.md"
@@ -108,5 +134,5 @@ fi
 if [ "${fail}" -ne 0 ]; then
   exit 1
 fi
-echo "OK: README.ja.md は README.md と同じコマンドと同じ名前の並びを持つ"
+echo "OK: README.ja.md は README.md と同じコマンド・同じ名前の並びを持ち、最後の項目に 2026-12-04 がある"
 exit 0
