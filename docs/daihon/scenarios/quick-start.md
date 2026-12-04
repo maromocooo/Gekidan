@@ -5,7 +5,7 @@ id: quick-start
 ## 概要
 Gekidan を初めて知った人が、好きな場所に clone して、数行のコマンドだけで見本の台本を 1 回見張れるようにする。見本の試験台には、わざと作っていない所があり、見張りがそこを見つけて止まるのを見るのが、最初の体験の中身になる（オーナー）。
 今は、サブモジュールの取得に GitHub の ssh の鍵が要り、道具のビルドと置き場所は手元で手作業で決めていて、見張りの打ち方も README に無い。決まった置き場所や手で張ったリンクに頼らず、モデルも鍵も使わずに、clone からここまでが通るようにする。
-公開の線の条件 2 で、Mac と、Linux の CI の両方で確かめる（オーナー）。
+公開の線の条件 2 で、Mac と、Linux の CI の両方で確かめる（オーナー）。このシナリオでは、Mac での確認と、Linux の CI の設定の中身までを確かめる。CI が実際に走って通ったかは push のあとでしか分からないので、このシナリオが通って merge と push が済んだあとに、quick-start-ci で確かめる。
 
 ## 要件
 - r1: サブモジュールの URL が https で、GitHub に ssh の鍵を登録していない人も、サブモジュールごと clone できる
@@ -14,8 +14,7 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - r4: Quick start の見張りは、見本の台本（`Daihon/examples/v2`）を clone の中の git で無視している作業用のフォルダに写し、試験台の `sample-cli` を使える状態で、モデルなしで 1 回見張る。`session-start` の自動の確認は再実行用スクリプトで通り、`session-handoff` は試験台の未完成の `handoff` のところで落ち、出力の最後に、止まったチェックと、そこが見本の試験台でわざと作っていない所であることが出る
 - r5: Quick start を打ち終えても、clone の中（サブモジュールの中を含む）の git で追跡しているファイルは変わらない（見本の原本は変わらない）
 - r6: README の Quick start の節に、見張りが止まった所は見本の試験台でわざと作っていない所であることが書いてある
-- r7: Gekidan に GitHub Actions の Linux（ubuntu-latest）で走る CI があり、README の Quick start のコマンドを README から読み出して打つ（clone の行は、CI が取ったその commit を clone する形にしてよい。サブモジュールは `.gitmodules` の URL から https で取る）。CI は `main` への push と pull request のたびに走り、`permissions: contents: read` で、`pull_request_target` を使わず、使うアクションは `actions/checkout` と `actions/cache` だけで、`sudo` と `apt` を使わない
-- r8: `main` の先頭の commit に対する CI の run が成功していて、Quick start を打つステップも成功している
+- r7: Gekidan に GitHub Actions の Linux（ubuntu-latest）で走る CI の設定があり、README の Quick start のコマンドを README から読み出して打つ（clone の行は、CI が取ったその commit を clone する形にしてよい。サブモジュールは `.gitmodules` の URL から https で取る）。CI は `main` への push と pull request のたびに走り、`permissions: contents: read` で、`pull_request_target` を使わず、使うアクションは `actions/checkout` と `actions/cache` だけで、`sudo` と `apt` を使わない
 - r9: Quick start のコマンドは、`CARGO_TARGET_DIR` が設定されていれば、cargo がそこに作った実行ファイルを使う（ふだんからビルドの置き場を変えている人の手元でも動き、置き場を残せば 2 回目からは変わった所だけがビルドされる）
 
 ## ステップ
@@ -33,28 +32,29 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
   - covers: r4, r5
   - title: Quick start のあとも、追跡しているファイルが変わらない
 
-### Step 3: Linux の CI でも通る
-- [auto] s3-c1: リポジトリのルートで `git fetch -q origin && git ls-tree --name-only origin/main .github/workflows/` を実行し、出たファイルのうち `ubuntu-latest` で走るものを `git show origin/main:<そのファイル>` で読む → `runs-on: ubuntu-latest` で、`on:` に `main` への `push` と `pull_request` があり、`pull_request_target` は無く、`permissions:` が `contents: read` だけで、`uses:` は `actions/checkout` と `actions/cache` だけ。README の Quick start のコマンドを README から読み出して打つ手順があり、`sudo` と `apt` はどこにも無い
+### Step 3: Linux の CI の設定
+- [auto] s3-c1: リポジトリのルートで `ls .github/workflows/` を実行し、出たファイルのうち `ubuntu-latest` で走るものを作業中のフォルダのまま読む（`origin` や `git show` は使わない。commit していない変更を含む） → `runs-on: ubuntu-latest` で、`on:` に `main` への `push` と `pull_request` があり、`pull_request_target` は無く、`permissions:` が `contents: read` だけで、`uses:` は `actions/checkout` と `actions/cache` だけ。README の Quick start のコマンドを README から読み出して打つ手順があり、`sudo` と `apt` はどこにも無い
   - covers: r7
-  - title: Gekidan の CI が、README の Quick start を Linux で打つ
-- [auto] s3-c2: Gekidan の `origin` の URL から GitHub の所有者とリポジトリの名前を取り、GitHub の公開の API（認証なし）で、`origin/main` の先頭の commit（`git rev-parse origin/main`）に対する、s3-c1 のファイルの push の run と、その job のステップを読む → その commit の run があって `conclusion` が `success` で、Quick start を打つステップが `success`（`skipped` ではない）
-  - covers: r3, r8
-  - title: Linux の CI で、Quick start のステップが成功している
+  - title: Gekidan の CI の設定が、README の Quick start を Linux で打つ形になっている
 
 ## メモ
 - 2026-12-04（昼）: 詳細を書いた（公開の線の条件 2。とりまとめ役の依頼）。オーナーの言葉は「好きな場所に clone して、数行のコマンドで見本の台本を 1 回見張れる（quick-start）。Mac と、Linux の CI の両方で確かめる」。
 - 範囲（とりまとめ役の読み。代理回答で、オーナーの言葉ではない）: 条件 2 に要るのは、見本の台本と道具が置き場所によらず動くこと。Gekidan 自身の台本（`docs/daihon/`）のチェックの文と再実行用スクリプトから `~/Gekidan` を外すことは、ここに入れず、別の行 own-script-anywhere に分けた。一覧のメモの「この段で `~/Gekidan` の前提を必ず外す」（オーナー）は消していない。分け方をオーナーに確かめる（聞きたかったこと）。
 - 仮決め（Sakka）: 「数行」を 5 行以内（clone と `cd` を含む）にした。速さや容量の目標ではないので `numeric-target` は立てない。ビルドの時間の目標も決めていない。
 - 仮決め（Sakka）: セットアップのスクリプトの名前、道具を置く場所（clone の中のどこか）、見本の写しを置く作業用のフォルダの場所は作る側が決め、README に書く。チェックは README に書かれたコマンドと場所を見る。
-- `third-party-app` は、Linux の確認を GitHub Actions に頼り、clone を GitHub に頼るため。先行調査は、GitHub Actions の Linux で kantoku をビルドして見本の台本を見張れることを確かめた headless-linux（可）を共有する。https でのサブモジュールの clone は GitHub の決まった動きで、s3-c2 の run でも確かめる。
+- `third-party-app` は、Linux の確認を GitHub Actions に頼り、clone を GitHub に頼るため。先行調査は、GitHub Actions の Linux で kantoku をビルドして見本の台本を見張れることを確かめた headless-linux（可）を共有する。https でのサブモジュールの clone は GitHub の決まった動きで、quick-start-ci の CI の run でも確かめる。push のあとの確認を quick-start-ci に分けたあとも、clone の入口を GitHub に頼り、GitHub Actions の設定を書くので、このフラグは残した（Sakka の判断）。
 - Mac の確認（Step 2）は、ネットワークから clone せず、作業中の中身を写して確かめる。ネットワークから clone すると push していない変更を確かめられず、修正ループの中で通せないため（とりまとめ役が確かめた事実）。手元の作業は `~/Gekidan` の中だけなので、写す先は `.tmp/` の下。写す道具（`rsync` など）は作る側に任せる。`.tmp/` はオーナーの別の台本があるので写さない。
   - 写しはただのフォルダなので、セットアップのスクリプトは、サブモジュールの git が無くても動く必要がある（`git submodule` を打つなら、無いときに止まらないように）。
   - 写しは毎回作り直すが、ビルドの置き場（`CARGO_TARGET_DIR`）は `.tmp/qs-mac/cargo-target` に残して使い回す。写すときに更新日時を保つので、中身が同じファイルは作り直されず、2 回目からは変わった所だけがビルドされる。cargo の取得の置き場（`~/.cargo`）も共有される。写す先の場所を毎回同じにするのも、置き場を使い回すため。
   - `CARGO_TARGET_DIR` を絶対パスにするのは、相対パスだと cargo が打った場所から数え、写しの中に置き場ができてしまうため。
 - 時間の見直し（2026-12-04 昼。とりまとめ役が確かめた事実と代理回答による）: 再実行用スクリプトは、採用の前に 2 回続けて走って 1 回 60 秒まで、見張りでは 1 本 300 秒まで。s2-c1 は 1 回の修正ループで少なくとも 3 回（採用の前の 2 回と、merge の前の見張り直し）走る。何も無い所から 3 つをビルドすると 60 秒を超える見込み（Linux の CI で kantoku-cli だけで 2 分 17 秒。Mac は計っていない）なので、ビルドの置き場を残して 2 回目から速くする形にした。上限（60 秒・300 秒）はこのシナリオのために変えない（代理回答）。
   - 置き場が空のとき（初めての確認、`.tmp/` を片づけたあと）の 1 回目は、何も無い所からのビルドになる。初めての確認は強いモデルが手順を踏むので、そこで置き場ができ、採用の前の 2 回は置き場がある状態で走る見込み（計ってはいない）。
-  - 何も無い所からのビルド（r3 の「clone の中でビルドしてそのまま使う」）は、Linux の CI（s3-c2）が確かめる。そのため r3 を s3-c2 でも覆うようにした。
-- Linux の確認（Step 3）は push のあとの GitHub の上の状態を読むので、外の状態に頼る。linux-ci-pass と同じく、API が読めないとき・その commit の run がまだ終わっていないときは、再実行用スクリプトは落ちたにせず終了コード 77 で返す。
+  - 何も無い所からのビルド（r3 の「clone の中でビルドしてそのまま使う」）は、Linux の CI が確かめる。はじめは s3-c2 で覆っていたが、push のあとの確認を quick-start-ci に分けたので、そちらの r2 で確かめる（このシナリオの r3 は s2-c1 が覆う）。
+- 2026-12-04（昼の見直し。とりまとめ役が確かめた事実と代理回答による）: はじめの Step 3 は `origin/main` の CI の設定（s3-c1）と、その commit の run（s3-c2）を読んでいた。修正ループの開発役は commit も push もせず、判定が「merge しない」のあいだ、とりまとめ役は merge も push もしない。Gekidan の CI は `main` への push と pull request でだけ走り、pull request を作る権限はいまは無い。そのため、この 2 つは push の前には通らず、このシナリオが門を通れなかった。
+  - s3-c1 は、作業中のフォルダの CI の設定を読む形に直した（id はそのまま。確かめる中身は同じで、読む場所だけを変えた）。
+  - s3-c2 と r8 は、新しい行 quick-start-ci に移した（その行の s1-c2 と r2）。s3-c2・r8 の id は、このシナリオでは使い回さない。
+  - オーナーの「Mac と、Linux の CI の両方で確かめる」は、Mac をこのシナリオ、Linux の CI を quick-start-ci で確かめる。公開の線の条件 2 は、2 つとも通って満たされる。
+  - 記録は 1 つも無かったので、検証待ちに戻ったものは無い。
 - CI が README から Quick start を読み出して打つのは、README と CI の打ち方がずれないようにするため（Sakka の案）。
 - Gekidan の CI はまだ無い。ここで最初の CI（Linux の job）ができる。own-ci-watch（macOS で自分の台本を見張る job）は、別の job として同じファイルにも別のファイルにも足せる（own-ci-watch の s1-c1 は `macos-latest` で走るファイルを探す）。CI の決まり（`permissions: contents: read`、`pull_request_target` を使わない、管理者の権限を使わない、アクションは `actions/checkout` と `actions/cache` だけ）はオーナーの決めごと。
 - `.gitmodules` を https にしても、オーナーの手元の clone のサブモジュールの `origin` は変わらない（`git submodule sync` を打たないかぎり）。push の先は今のまま。
@@ -63,3 +63,4 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 
 ## 変更の要約
 - 2026-12-04: Mac の確認はビルドの置き場を残して使い回し、2 回目から速くした
+- 2026-12-04: CI の設定は手元のファイルで確かめ、CI の実行の確認は別の行に移した
