@@ -1,0 +1,57 @@
+---
+id: quick-start
+---
+
+## 概要
+Gekidan を初めて知った人が、好きな場所に clone して、数行のコマンドだけで見本の台本を 1 回見張れるようにする。見本の試験台には、わざと作っていない所があり、見張りがそこを見つけて止まるのを見るのが、最初の体験の中身になる（オーナー）。
+今は、サブモジュールの取得に GitHub の ssh の鍵が要り、道具のビルドと置き場所は手元で手作業で決めていて、見張りの打ち方も README に無い。決まった置き場所や手で張ったリンクに頼らず、モデルも鍵も使わずに、clone からここまでが通るようにする。
+公開の線の条件 2 で、Mac と、Linux の CI の両方で確かめる（オーナー）。
+
+## 要件
+- r1: サブモジュールの URL が https で、GitHub に ssh の鍵を登録していない人も、サブモジュールごと clone できる
+- r2: Gekidan の `README.md` に Quick start の節があり、コマンドは 1 つのコードブロックに 5 行以内（空行と注釈を除く）で、clone から見本の台本の見張りまでが並ぶ。前もって要るもの（git と Rust）が節の中に書いてあり、`sudo`・決まった置き場所（`~/Gekidan`・`$HOME/Gekidan`）・モデルの鍵は出てこない
+- r3: Quick start のコマンドは、clone した場所がどこでも、`daihon`・`kantoku`・`sakka` を clone の中でビルドしてそのまま使う。前もって PATH に道具を置いたり、手でリンクを張ったりしなくてよい
+- r4: Quick start の見張りは、見本の台本（`Daihon/examples/v2`）を clone の中の git で無視している作業用のフォルダに写し、試験台の `sample-cli` を使える状態で、モデルなしで 1 回見張る。`session-start` の自動の確認は再実行用スクリプトで通り、`session-handoff` は試験台の未完成の `handoff` のところで落ち、出力の最後に、止まったチェックと、そこが見本の試験台でわざと作っていない所であることが出る
+- r5: Quick start を打ち終えても、clone の中（サブモジュールの中を含む）の git で追跡しているファイルは変わらない（見本の原本は変わらない）
+- r6: README の Quick start の節に、見張りが止まった所は見本の試験台でわざと作っていない所であることが書いてある
+- r7: Gekidan に GitHub Actions の Linux（ubuntu-latest）で走る CI があり、README の Quick start のコマンドを README から読み出して打つ（clone の行は、CI が取ったその commit を clone する形にしてよい。サブモジュールは `.gitmodules` の URL から https で取る）。CI は `main` への push と pull request のたびに走り、`permissions: contents: read` で、`pull_request_target` を使わず、使うアクションは `actions/checkout` と `actions/cache` だけで、`sudo` と `apt` を使わない
+- r8: `main` の先頭の commit に対する CI の run が成功していて、Quick start を打つステップも成功している
+
+## ステップ
+
+### Step 1: README と clone の入口
+- [auto] s1-c1: リポジトリのルートで `cat .gitmodules` を実行し、`README.md` の Quick start の節を読む → `.gitmodules` の 3 つの `url` がどれも `https://github.com/maromocooo/` で始まる。Quick start の節に、git と Rust が要ることが書いてあり、コマンドのコードブロックは 1 つで、空行と `#` で始まる注釈を除いて 5 行以内、最初の行が `git clone --recurse-submodules https://github.com/maromocooo/Gekidan.git` で、`sudo`・`~/Gekidan`・`$HOME/Gekidan`・`ANTHROPIC`・`OPENAI` はどこにも無い。コードブロックのあとに、見張りが止まった所は見本の試験台でわざと作っていない所だと書いてある
+  - covers: r1, r2, r6
+  - title: clone の入口が https で、Quick start が数行にまとまっている
+
+### Step 2: Mac で、好きな場所から見本を見張る
+- [auto] s2-c1: リポジトリのルートで、作業中の中身（commit していない変更を含み、git で無視しているもの（`target/` など）と `.tmp/` を除く。サブモジュールの中も同じ）を `.tmp/qs-mac/elsewhere/gk` に写し、写しの中で `git init -q && git add -A && git commit -qm base` を実行してから、PATH から `.tools/bin` を外して（`command -v kantoku` が何も出さない状態で）、README の Quick start のコマンドのうち `git clone` と `cd` の行を除いた残りを、写しの一番上のフォルダで上から順に打つ（clone の代わりに写しを使うので、サブモジュールはただのフォルダになる） → ビルドと見張りが最後まで走り、見張りの出力に、`session-start` の `s1-c1` と `s1-c2` が通ったことと、`session-handoff` の `s1-c2` が落ちたことが出て、最後の数行に、止まったチェックと、そこが見本の試験台でわざと作っていない所であることが出る
+  - covers: r3, r4
+  - title: 好きな場所の写しで、数行のコマンドで見本が見張れて未完成の所で止まる
+- [auto] s2-c2: 続けて写しの中で `git status --porcelain` を実行し、README に書かれた作業用のフォルダの見本の写しで `jq -r '.checks["s1-c1"].result.by' daihon/state/scenarios/session-start.json` を実行する → `git status --porcelain` は何も出さない（追跡しているファイルは変わっていない）。`jq` は `script`
+  - covers: r4, r5
+  - title: Quick start のあとも、追跡しているファイルが変わらない
+
+### Step 3: Linux の CI でも通る
+- [auto] s3-c1: リポジトリのルートで `git fetch -q origin && git ls-tree --name-only origin/main .github/workflows/` を実行し、出たファイルのうち `ubuntu-latest` で走るものを `git show origin/main:<そのファイル>` で読む → `runs-on: ubuntu-latest` で、`on:` に `main` への `push` と `pull_request` があり、`pull_request_target` は無く、`permissions:` が `contents: read` だけで、`uses:` は `actions/checkout` と `actions/cache` だけ。README の Quick start のコマンドを README から読み出して打つ手順があり、`sudo` と `apt` はどこにも無い
+  - covers: r7
+  - title: Gekidan の CI が、README の Quick start を Linux で打つ
+- [auto] s3-c2: Gekidan の `origin` の URL から GitHub の所有者とリポジトリの名前を取り、GitHub の公開の API（認証なし）で、`origin/main` の先頭の commit（`git rev-parse origin/main`）に対する、s3-c1 のファイルの push の run と、その job のステップを読む → その commit の run があって `conclusion` が `success` で、Quick start を打つステップが `success`（`skipped` ではない）
+  - covers: r8
+  - title: Linux の CI で、Quick start のステップが成功している
+
+## メモ
+- 2026-12-04（昼）: 詳細を書いた（公開の線の条件 2。とりまとめ役の依頼）。オーナーの言葉は「好きな場所に clone して、数行のコマンドで見本の台本を 1 回見張れる（quick-start）。Mac と、Linux の CI の両方で確かめる」。
+- 範囲（とりまとめ役の読み。代理回答で、オーナーの言葉ではない）: 条件 2 に要るのは、見本の台本と道具が置き場所によらず動くこと。Gekidan 自身の台本（`docs/daihon/`）のチェックの文と再実行用スクリプトから `~/Gekidan` を外すことは、ここに入れず、別の行 own-script-anywhere に分けた。一覧のメモの「この段で `~/Gekidan` の前提を必ず外す」（オーナー）は消していない。分け方をオーナーに確かめる（聞きたかったこと）。
+- 仮決め（Sakka）: 「数行」を 5 行以内（clone と `cd` を含む）にした。速さや容量の目標ではないので `numeric-target` は立てない。ビルドの時間の目標も決めていない。
+- 仮決め（Sakka）: セットアップのスクリプトの名前、道具を置く場所（clone の中のどこか）、見本の写しを置く作業用のフォルダの場所は作る側が決め、README に書く。チェックは README に書かれたコマンドと場所を見る。
+- `third-party-app` は、Linux の確認を GitHub Actions に頼り、clone を GitHub に頼るため。先行調査は、GitHub Actions の Linux で kantoku をビルドして見本の台本を見張れることを確かめた headless-linux（可）を共有する。https でのサブモジュールの clone は GitHub の決まった動きで、s3-c2 の run でも確かめる。
+- Mac の確認（Step 2）は、ネットワークから clone せず、作業中の中身を写して確かめる。ネットワークから clone すると push していない変更を確かめられず、修正ループの中で通せないため（とりまとめ役が確かめた事実）。手元の作業は `~/Gekidan` の中だけなので、写す先は `.tmp/` の下。写す道具（`rsync` など）は作る側に任せる。`.tmp/` はオーナーの別の台本があるので写さない。
+  - 写しはただのフォルダなので、セットアップのスクリプトは、サブモジュールの git が無くても動く必要がある（`git submodule` を打つなら、無いときに止まらないように）。
+  - 写しの中でのビルドは毎回はじめからなので時間がかかる（Kantoku と Sakka は `daihon-core` を GitHub の `dev` から取るので、ネットワークも使う）。cargo の取得の置き場（`~/.cargo`）は共有される。
+- Linux の確認（Step 3）は push のあとの GitHub の上の状態を読むので、外の状態に頼る。linux-ci-pass と同じく、API が読めないとき・その commit の run がまだ終わっていないときは、再実行用スクリプトは落ちたにせず終了コード 77 で返す。
+- CI が README から Quick start を読み出して打つのは、README と CI の打ち方がずれないようにするため（Sakka の案）。
+- Gekidan の CI はまだ無い。ここで最初の CI（Linux の job）ができる。own-ci-watch（macOS で自分の台本を見張る job）は、別の job として同じファイルにも別のファイルにも足せる（own-ci-watch の s1-c1 は `macos-latest` で走るファイルを探す）。CI の決まり（`permissions: contents: read`、`pull_request_target` を使わない、管理者の権限を使わない、アクションは `actions/checkout` と `actions/cache` だけ）はオーナーの決めごと。
+- `.gitmodules` を https にしても、オーナーの手元の clone のサブモジュールの `origin` は変わらない（`git submodule sync` を打たないかぎり）。push の先は今のまま。
+- 見本の試験台は、既定では `handoff` と `watch` が未実装（`SAMPLE_CLI_FULL=1` のときだけ使える）。モデルなしの見張りでは、`session-handoff` の `s1-c1` は定義が変わってスクリプトが古いのでモデルが要るに数えられ、`s1-c2` が未完成の `handoff` で落ちる。`done-notify` の自動の確認も未完成の `watch` で落ちるので、出力の最後の「止まったチェック」に並んでよい。
+- このシナリオの新しいチェックは、`~/Gekidan` を文に書かず、リポジトリのルート（再実行用スクリプトのカレントディレクトリ）からの場所で書いた（own-script-anywhere の向き。fix-in-parallel のオーナーの答え (3) のため）。
