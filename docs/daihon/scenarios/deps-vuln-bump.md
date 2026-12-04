@@ -49,7 +49,7 @@ YAML の部品の入れ替え（Issue #20）と、保守されていないとい
 - [auto] s3-c3: 続けて同じ写しと状態のフォルダのまま、一時フォルダに `Daihon/examples/v2` を写して `git init` と最初の commit をし、`kantoku daemon start` のあと `kantoku watch --root <写した見本> --interval 1m --no-model` と `kantoku status --root <写した見本> --json` を実行し、`kantoku watch --root <写した見本> --stop` と `kantoku daemon stop` で片づける → 定期の見張りが登録されて間隔 `1m` が出て、止めたあとも写しの中の見本の行は表ごとに同じ数だけ残っている
   - covers: r8
   - title: 前の版で作ったデータベースに、新しい版が記録を書き足せる
-- [auto] s3-c4: リポジトリのルートで `Kantoku/crates/kantoku-core/tests/data/before-rusqlite-upgrade.db` をバイト列として読む → `/Users/`・`/home/`・`@` のどれも出てこない
+- [auto] s3-c4: 一時フォルダ（`mktemp -d`）に `Kantoku/crates/kantoku-core/tests/data/before-rusqlite-upgrade.db` を写し、その写しを `python3` の `sqlite3` モジュールで読み取り専用（`mode=ro`）に開いて、`sqlite_master` の `sql` の文と、全部の表の全部の行の文字列の値を読む → 読めた文と値のどれにも `/Users/`・`/home/`・`@` が出てこない
   - covers: r9
   - title: データベースの見本に、実在のパスやメールアドレスが入っていない
 
@@ -67,6 +67,9 @@ YAML の部品の入れ替え（Issue #20）と、保守されていないとい
 - リスクフラグの条件にはどれも当たらない（手元のファイルとビルドとネットワークなしの実行だけ。crates.io から版を取るのは作る側の作業で、製品が他社のサービスに頼るわけではない）。先行調査は作らない。P1 は、公開したリポジトリに GitHub から脆弱性の知らせが出るため（とりまとめ役のお勧めを採った）。
 - `after` は付けていない。オーナーの言う「2 の直し」がどのシナリオに当たるか、台本の材料からは分からなかった（聞きたかったこと）。
 - いま通っている他のシナリオのチェックの文は変えていない。
+- 「2 の直し」（オーナーの言葉）は README の直し（readme-own-project）のことで、12/4 22:45 に merge 済み。なので `after` は要らない（とりまとめ役が確かめた事実。12/4 23:00）。
+- 前の版のデータベースの見本をリポジトリに置くこと、`rust-version` を上げずに詰まりとして知らせること、優先度 P1 は、Sakka のお勧めのまま進める（とりまとめ役の仮決め。オーナーにはまとめで知らせる）。
 
 ## 変更の要約
 - 2026-12-04: 指摘された依存の版上げと、上げたあとも動くことの確かめを書いた
+- 2026-12-04: 見本に個人の情報が無いかを、データベースとして開いて文字の値だけで確かめる形に直した
