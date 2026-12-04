@@ -44,7 +44,7 @@ id: yaml-crate-swap
 - [auto] s3-c2: 一時フォルダ（`mktemp -d`）に `Daihon/examples/v2` を写してそこに移り、`daihon validate` と `daihon status --json` を実行する → `validate` は終了コード 0 で、エラー 0 件・警告 2 件（`V2-LIST-RISK-NOSPIKE` と `V2-STATE-SCRIPT`）。`status` では `session-start` が `in_progress`、`session-handoff` が `failed`、`done-notify` が `ready_for_manual`、`hotkey-resume` が `pending`、`session-archive` が `undetailed`、`cloud-sync` と `session-share-link` が `declined`。ペルソナの `solo-dev` が `approved`、`two-machine-dev` が `changed` で、先行調査の `deadline` は `notify-permission` が `2026-12-05`、`global-hotkey` が `2026-12-09`
   - covers: r6
   - title: v2 の見本の形式チェックの結果と状態が、替える前と同じ
-- [auto] s3-c3: 一時フォルダ（`mktemp -d`）に `Daihon/examples` を写してそこに移り、`daihon status --json` を実行する → 3 本のシナリオの `summary` と `priority` が、`scenarios/` の各ファイルの front matter の `title`・`priority` と同じ文字で、`rio-herdr-cross-machine` が `failed`、その `s1-c1` の記録が `by` `legacy`・`actor` `codex`・`at` `2026-11-25T09:30:00+09:00`、`sample-project-workflow` が `pending`、`rio-herdr-reconnect-latency` の依存に `rio-herdr-cross-machine` が出る
+- [auto] s3-c3: 一時フォルダ（`mktemp -d`）に `Daihon/examples` を写してそこに移り、`daihon status --json` を実行する → 3 本のシナリオの `title` と `priority` が、`scenarios/` の各ファイルの front matter の `title`・`priority` と同じ文字で、`rio-herdr-cross-machine` が `failed`、その `s1-c1` の記録が `by` `legacy`・`actor` `codex`・`at` `2026-11-25T09:30:00+09:00`、`sample-project-workflow` が `pending`、`rio-herdr-reconnect-latency` の依存に `rio-herdr-cross-machine` が出る
   - covers: r7
   - title: v1 の見本が、日時やト書きの依存まで替える前と同じに読める
 - [auto] s3-c4: `Kantoku` のフォルダで `daihon validate` を実行する → 終了コード 0 で、`V2-` で始まる指摘も「YAML front matter の構文エラー」も 1 つも出ない
@@ -83,6 +83,8 @@ id: yaml-crate-swap
 - 優先度 P1 は、オーナーが deps-vuln-bump の次の修正ループと決めたため（聞きたかったこと）。`after: deps-vuln-bump` は、同じ `Cargo.lock` を触るので、前の回が `dev` に入ってから始めるため。
 - `chrono` は入れない（Issue #35）。`paste` は deps-vuln-bump で依存から消えた。
 - いま通っている他のシナリオのチェックの文は変えていない。
+- 2026-12-04（23 時ごろ）: 修正ループが開発役の「台本」の報告で止まった（発見 `f-20261204-yaml-crate-swap-stuck-1`）。s3-c3 が v1 の `daihon status --json` に無い `summary` の項目を求めていた。v1 の行（`Daihon/src/main.rs` の `StatusSummaryRow`）は入れ替えの前から `title` を出し、`summary` は無い（とりまとめ役が確かめた事実。12/4 23:58。見本の写しで打った出力でも同じ）。12/4 の昼に Sakka は見本に `daihon` を打てず、項目の名前を確かめずに書いていた。s3-c3 の `summary` を `title` に直しただけで、ほかの期待（`failed`、記録の `legacy`・`codex`・日時、`pending`、依存）は強いモデルの所見で合っていたので変えていない。通っている 11 個のチェックの文も変えていない。
 
 ## 変更の要約
 - 2026-12-04: YAML の部品の入れ替えと、替えたあとも台本が同じに読めることの確かめを書いた
+- 2026-12-04: v1 の見本の確かめで、見る項目の名前を実際の出力（題名）に直した
