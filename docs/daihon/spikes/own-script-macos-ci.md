@@ -1,6 +1,6 @@
 ---
 id: own-script-macos-ci
-deadline: 2026-12-10
+deadline: 2027-01-08
 risk:
   - third-party-app
 ---

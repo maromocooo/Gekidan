@@ -1,6 +1,6 @@
 ---
 id: agent-skill-load
-deadline: 2026-12-16
+deadline: 2027-01-08
 risk:
   - third-party-app
 ---
