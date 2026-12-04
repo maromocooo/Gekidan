@@ -1,0 +1,436 @@
+{
+  "daihon": 2,
+  "scenario": "deps-vuln-bump",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:25:24+09:00",
+        "def_hash": "sha256:00418804923eae63324dc4b300471ea7738a8a4bcb8cf511a73e0d9f48590a3e",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c1.sh",
+          "exit_code": 0,
+          "log": "見つかった Cargo.lock:\nDaihon/Cargo.lock\nKantoku/Cargo.lock\nSakka/Cargo.lock\n== Daihon/Cargo.lock\nlru 0.18.5\n== Kantoku/Cargo.lock\nlibsqlite3-sys 0.40.0\n== Sakka/Cargo.lock\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:47:57+09:00",
+          "def_hash": "sha256:00418804923eae63324dc4b300471ea7738a8a4bcb8cf511a73e0d9f48590a3e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: == Sakka/Cargo.lock（強いモデルの所見: 3 つの Cargo.lock はそろっていて Kantoku の libsqlite3-sys はちょうど 1 つだが、Daihon/Cargo.lock の lru が 0.12.5（0.18.2 未満）、Kantoku/Cargo.lock の libsqlite3-sys が 0.30.1（0.39.0 未満）で、指摘された版のまま残っている）",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c1.sh",
+            "exit_code": 1,
+            "log": "見つかった Cargo.lock:\nDaihon/Cargo.lock\nKantoku/Cargo.lock\nSakka/Cargo.lock\n== Daihon/Cargo.lock\nlru 0.12.5\nNG: Daihon/Cargo.lock の lru 0.12.5 は 0.18.2 より古い\n== Kantoku/Cargo.lock\nlibsqlite3-sys 0.30.1\nNG: Kantoku/Cargo.lock の libsqlite3-sys 0.30.1 は 0.39.0 より古い\n== Sakka/Cargo.lock"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:01:43+09:00",
+          "def_hash": "sha256:00418804923eae63324dc4b300471ea7738a8a4bcb8cf511a73e0d9f48590a3e",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c1.sh",
+            "exit_code": 0,
+            "log": "見つかった Cargo.lock:\nDaihon/Cargo.lock\nKantoku/Cargo.lock\nSakka/Cargo.lock\n== Daihon/Cargo.lock\nlru 0.18.5\n== Kantoku/Cargo.lock\nlibsqlite3-sys 0.40.0\n== Sakka/Cargo.lock\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:12:39+09:00",
+          "def_hash": "sha256:00418804923eae63324dc4b300471ea7738a8a4bcb8cf511a73e0d9f48590a3e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c1.sh",
+            "exit_code": 0,
+            "log": "見つかった Cargo.lock:\nDaihon/Cargo.lock\nKantoku/Cargo.lock\nSakka/Cargo.lock\n== Daihon/Cargo.lock\nlru 0.18.5\n== Kantoku/Cargo.lock\nlibsqlite3-sys 0.40.0\n== Sakka/Cargo.lock\nOK"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:25:24+09:00",
+        "def_hash": "sha256:02d581ab5279949355f22419e8c1712186eae13c819f89c512fd16539a5a2694",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c2.sh",
+          "exit_code": 0,
+          "log": "OK: Daihon で cargo metadata の終了コードが 0\nOK: Daihon の Cargo.lock の git status が前後で同じ: []\nOK: Kantoku で cargo metadata の終了コードが 0\nOK: Kantoku の Cargo.lock の git status が前後で同じ: []\nOK: Sakka で cargo metadata の終了コードが 0\nOK: Sakka の Cargo.lock の git status が前後で同じ: []"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:48:28+09:00",
+          "def_hash": "sha256:02d581ab5279949355f22419e8c1712186eae13c819f89c512fd16539a5a2694",
+          "evidence": {
+            "summary": "Daihon・Kantoku・Sakka のそれぞれで cargo metadata --format-version 1 --locked --offline が終了コード 0 で終わり、実行の前後で git status --porcelain -- Cargo.lock の出力は 3 つとも空のまま変わらなかった",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: Daihon で cargo metadata の終了コードが 0\nOK: Daihon の Cargo.lock の git status が前後で同じ: []\nOK: Kantoku で cargo metadata の終了コードが 0\nOK: Kantoku の Cargo.lock の git status が前後で同じ: []\nOK: Sakka で cargo metadata の終了コードが 0\nOK: Sakka の Cargo.lock の git status が前後で同じ: []"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:01:43+09:00",
+          "def_hash": "sha256:02d581ab5279949355f22419e8c1712186eae13c819f89c512fd16539a5a2694",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: Daihon で cargo metadata の終了コードが 0\nOK: Daihon の Cargo.lock の git status が前後で同じ: [ M Cargo.lock]\nOK: Kantoku で cargo metadata の終了コードが 0\nOK: Kantoku の Cargo.lock の git status が前後で同じ: [ M Cargo.lock]\nOK: Sakka で cargo metadata の終了コードが 0\nOK: Sakka の Cargo.lock の git status が前後で同じ: []"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:12:39+09:00",
+          "def_hash": "sha256:02d581ab5279949355f22419e8c1712186eae13c819f89c512fd16539a5a2694",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: Daihon で cargo metadata の終了コードが 0\nOK: Daihon の Cargo.lock の git status が前後で同じ: [ M Cargo.lock]\nOK: Kantoku で cargo metadata の終了コードが 0\nOK: Kantoku の Cargo.lock の git status が前後で同じ: [ M Cargo.lock]\nOK: Sakka で cargo metadata の終了コードが 0\nOK: Sakka の Cargo.lock の git status が前後で同じ: []"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:25:24+09:00",
+        "def_hash": "sha256:93bb7a391c51929cf92542b3e62e6d80b4ce45167acaf49a047da235879becce",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c3.sh",
+          "exit_code": 0,
+          "log": "== Daihon\ndaihon\tnull\t./Daihon/Cargo.toml\ndaihon-core\tnull\t./Daihon/crates/daihon-core/Cargo.toml\n== Kantoku\nkantoku-app\t1.80\t./Kantoku/src-tauri/Cargo.toml\nkantoku-core\t1.89\t./Kantoku/crates/kantoku-core/Cargo.toml\nkantoku-judge\t1.89\t./Kantoku/crates/kantoku-judge/Cargo.toml\nkantoku-cli\t1.80\t./Kantoku/crates/kantoku-cli/Cargo.toml\nOK: rust_version は期待どおり"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:48:57+09:00",
+          "def_hash": "sha256:93bb7a391c51929cf92542b3e62e6d80b4ce45167acaf49a047da235879becce",
+          "evidence": {
+            "summary": "cargo metadata --no-deps の結果、Kantoku は kantoku-core と kantoku-judge が 1.89、kantoku-cli とデスクトップのアプリ本体 kantoku-app（src-tauri）が 1.80、Daihon の daihon と daihon-core はどちらも null だった",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c3.sh",
+            "exit_code": 0,
+            "log": "== Daihon\ndaihon\tnull\t./Daihon/Cargo.toml\ndaihon-core\tnull\t./Daihon/crates/daihon-core/Cargo.toml\n== Kantoku\nkantoku-app\t1.80\t./Kantoku/src-tauri/Cargo.toml\nkantoku-core\t1.89\t./Kantoku/crates/kantoku-core/Cargo.toml\nkantoku-judge\t1.89\t./Kantoku/crates/kantoku-judge/Cargo.toml\nkantoku-cli\t1.80\t./Kantoku/crates/kantoku-cli/Cargo.toml\nOK: rust_version は期待どおり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:01:44+09:00",
+          "def_hash": "sha256:93bb7a391c51929cf92542b3e62e6d80b4ce45167acaf49a047da235879becce",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c3.sh",
+            "exit_code": 0,
+            "log": "== Daihon\ndaihon\tnull\t./Daihon/Cargo.toml\ndaihon-core\tnull\t./Daihon/crates/daihon-core/Cargo.toml\n== Kantoku\nkantoku-app\t1.80\t./Kantoku/src-tauri/Cargo.toml\nkantoku-core\t1.89\t./Kantoku/crates/kantoku-core/Cargo.toml\nkantoku-judge\t1.89\t./Kantoku/crates/kantoku-judge/Cargo.toml\nkantoku-cli\t1.80\t./Kantoku/crates/kantoku-cli/Cargo.toml\nOK: rust_version は期待どおり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:12:40+09:00",
+          "def_hash": "sha256:93bb7a391c51929cf92542b3e62e6d80b4ce45167acaf49a047da235879becce",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s1-c3.sh",
+            "exit_code": 0,
+            "log": "== Daihon\ndaihon\tnull\t./Daihon/Cargo.toml\ndaihon-core\tnull\t./Daihon/crates/daihon-core/Cargo.toml\n== Kantoku\nkantoku-app\t1.80\t./Kantoku/src-tauri/Cargo.toml\nkantoku-core\t1.89\t./Kantoku/crates/kantoku-core/Cargo.toml\nkantoku-judge\t1.89\t./Kantoku/crates/kantoku-judge/Cargo.toml\nkantoku-cli\t1.80\t./Kantoku/crates/kantoku-cli/Cargo.toml\nOK: rust_version は期待どおり"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:25:27+09:00",
+        "def_hash": "sha256:88b7577cdb50279232531b28cd8a4a40ec976d3428b4549b2d8974fe52c87e83",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c1.sh",
+          "exit_code": 0,
+          "log": "build=0 test=0 test_result_lines=14"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:50:24+09:00",
+          "def_hash": "sha256:88b7577cdb50279232531b28cd8a4a40ec976d3428b4549b2d8974fe52c87e83",
+          "evidence": {
+            "summary": "Daihon で cargo build と cargo test（--workspace --offline --locked）はどちらも終了コード 0 で、test result: の 14 行はどれも 0 failed だった（見張り役から受け継いだ DAIHON_INTERNAL_RUN=1 があると v2_cli の 1 件が落ちるので、スクリプトではこの変数を外して確かめる）",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c1.sh",
+            "exit_code": 0,
+            "log": "build=0 test=0 test_result_lines=14"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:01:46+09:00",
+          "def_hash": "sha256:88b7577cdb50279232531b28cd8a4a40ec976d3428b4549b2d8974fe52c87e83",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c1.sh",
+            "exit_code": 0,
+            "log": "build=0 test=0 test_result_lines=14"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:12:42+09:00",
+          "def_hash": "sha256:88b7577cdb50279232531b28cd8a4a40ec976d3428b4549b2d8974fe52c87e83",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c1.sh",
+            "exit_code": 0,
+            "log": "build=0 test=0 test_result_lines=14"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:25:28+09:00",
+        "def_hash": "sha256:7d96692c235b568fb964cc8469ca7ba06be86823ad9b30a2437b3e3897b2715f",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0 sent_q=yes\nok: 画面に session-start が出ている\nok: 画面に session-handoff が出ている\nok: 画面に done-notify が出ている"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:51:55+09:00",
+          "def_hash": "sha256:7d96692c235b568fb964cc8469ca7ba06be86823ad9b30a2437b3e3897b2715f",
+          "evidence": {
+            "summary": "一時フォルダに写した examples/v2 で、作り直した daihon tui を幅 120・高さ 40 の疑似端末で開いて q を押すと終了コード 0 で閉じ、描かれた画面に session-start・session-handoff・done-notify の 3 つとも出ていた（再実行用スクリプトも 2 回続けて 0）",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0 sent_q=yes\nok: 画面に session-start が出ている\nok: 画面に session-handoff が出ている\nok: 画面に done-notify が出ている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:01:46+09:00",
+          "def_hash": "sha256:7d96692c235b568fb964cc8469ca7ba06be86823ad9b30a2437b3e3897b2715f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0 sent_q=yes\nok: 画面に session-start が出ている\nok: 画面に session-handoff が出ている\nok: 画面に done-notify が出ている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:12:43+09:00",
+          "def_hash": "sha256:7d96692c235b568fb964cc8469ca7ba06be86823ad9b30a2437b3e3897b2715f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0 sent_q=yes\nok: 画面に session-start が出ている\nok: 画面に session-handoff が出ている\nok: 画面に done-notify が出ている"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:26:05+09:00",
+        "def_hash": "sha256:b0f579705ad82aabfb5906d8008ea03d9d4638dedff7f09791fc46b8bb932d17",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c1.sh",
+          "exit_code": 0,
+          "log": "build と test はどちらも終了コード 0。test result: の行 21 本がすべて 0 failed"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:54:26+09:00",
+          "def_hash": "sha256:b0f579705ad82aabfb5906d8008ea03d9d4638dedff7f09791fc46b8bb932d17",
+          "evidence": {
+            "summary": "Kantoku で cargo build --workspace --offline --locked と cargo test -p kantoku-core --offline --locked はどちらも終了コード 0 で、test result: の行 20 本はすべて 0 failed だった（再実行用スクリプトも 2 回続けて 0 で通り、約 15 秒）",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c1.sh",
+            "exit_code": 0,
+            "log": "build と test はどちらも終了コード 0。test result: の行 20 本がすべて 0 failed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:02:04+09:00",
+          "def_hash": "sha256:b0f579705ad82aabfb5906d8008ea03d9d4638dedff7f09791fc46b8bb932d17",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c1.sh",
+            "exit_code": 0,
+            "log": "build と test はどちらも終了コード 0。test result: の行 21 本がすべて 0 failed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:13:03+09:00",
+          "def_hash": "sha256:b0f579705ad82aabfb5906d8008ea03d9d4638dedff7f09791fc46b8bb932d17",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c1.sh",
+            "exit_code": 0,
+            "log": "build と test はどちらも終了コード 0。test result: の行 21 本がすべて 0 failed"
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:26:06+09:00",
+        "def_hash": "sha256:989667ea48ab7989955620ea9c54c1ff5f84b5bea301042826c4da875caa7416",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c2.sh",
+          "exit_code": 0,
+          "log": "OK: start/status/stop が 0、running=true、user_version=2、表ごとの行数が見本と同じ"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T22:55:42+09:00",
+          "def_hash": "sha256:989667ea48ab7989955620ea9c54c1ff5f84b5bea301042826c4da875caa7416",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: FAIL: 見本 Kantoku/crates/kantoku-core/tests/data/before-rusqlite-upgrade.db がない（強いモデルの所見: 見本 Kantoku/crates/kantoku-core/tests/data/before-rusqlite-upgrade.db がリポジトリに無く（Kantoku の Cargo.lock も rusqlite 0.32.1・libsqlite3-sys 0.30.1 のまま）、写しを作れないため daemon start/status/stop の確認まで進めない）",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c2.sh",
+            "exit_code": 1,
+            "log": "FAIL: 見本 Kantoku/crates/kantoku-core/tests/data/before-rusqlite-upgrade.db がない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:02:05+09:00",
+          "def_hash": "sha256:989667ea48ab7989955620ea9c54c1ff5f84b5bea301042826c4da875caa7416",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: start/status/stop が 0、running=true、user_version=2、表ごとの行数が見本と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:13:04+09:00",
+          "def_hash": "sha256:989667ea48ab7989955620ea9c54c1ff5f84b5bea301042826c4da875caa7416",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: start/status/stop が 0、running=true、user_version=2、表ごとの行数が見本と同じ"
+          }
+        }
+      ]
+    },
+    "s3-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:26:07+09:00",
+        "def_hash": "sha256:b95058683f1fc6569ea81d59f42e55d32ce66d49e58b00f91d2f1a8d96d15b09",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c3.sh",
+          "exit_code": 0,
+          "log": "OK: 定期の見張りが登録されて間隔 1m が出て、止めたあとも写しの表ごとの行数が見本と同じ"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T23:03:21+09:00",
+          "def_hash": "sha256:b95058683f1fc6569ea81d59f42e55d32ce66d49e58b00f91d2f1a8d96d15b09",
+          "evidence": {
+            "summary": "見本のデータベースの写しと状態のフォルダのまま、写した見本で daemon start・watch --interval 1m --no-model・status --json・watch --stop・daemon stop を順に実行し、どれも終了コード 0 で、status に periodic.registered=true と interval \"1m\" が出て、止めたあとも写しの表ごとの行数が見本と同じだった",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 定期の見張りが登録されて間隔 1m が出て、止めたあとも写しの表ごとの行数が見本と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:13:05+09:00",
+          "def_hash": "sha256:b95058683f1fc6569ea81d59f42e55d32ce66d49e58b00f91d2f1a8d96d15b09",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 定期の見張りが登録されて間隔 1m が出て、止めたあとも写しの表ごとの行数が見本と同じ"
+          }
+        }
+      ]
+    },
+    "s3-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T23:26:07+09:00",
+        "def_hash": "sha256:ed6b7a50ed14e95ab421f48bbd5fe5e492e024b2e863c74e419229cb59e7adaf",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c4.sh",
+          "exit_code": 0,
+          "log": "表 12 個、sql の文 21 個、文字列の値 151 個を読んだ\nOK: /Users/・/home/・@ はどこにも出てこない"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T23:03:53+09:00",
+          "def_hash": "sha256:ed6b7a50ed14e95ab421f48bbd5fe5e492e024b2e863c74e419229cb59e7adaf",
+          "evidence": {
+            "summary": "見本 before-rusqlite-upgrade.db の写しを python3 の sqlite3 で mode=ro に開き、表 12 個の sqlite_master の sql の文 21 個と全部の行の文字列の値 151 個を読んだが、/Users/・/home/・@ はどこにも出てこなかった",
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c4.sh",
+            "exit_code": 0,
+            "log": "表 12 個、sql の文 21 個、文字列の値 151 個を読んだ\nOK: /Users/・/home/・@ はどこにも出てこない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T23:13:05+09:00",
+          "def_hash": "sha256:ed6b7a50ed14e95ab421f48bbd5fe5e492e024b2e863c74e419229cb59e7adaf",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/deps-vuln-bump/s3-c4.sh",
+            "exit_code": 0,
+            "log": "表 12 個、sql の文 21 個、文字列の値 151 個を読んだ\nOK: /Users/・/home/・@ はどこにも出てこない"
+          }
+        }
+      ]
+    }
+  }
+}
