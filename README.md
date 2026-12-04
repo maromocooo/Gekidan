@@ -74,3 +74,12 @@ Each role may write only its own part of the script.
 | People | Results they verified on a real device, and persona approvals |
 
 For how to use each tool, see the README of each repository.
+
+## License
+
+You may use this project under either of the following licenses, at your option:
+
+- MIT License ([LICENSE-MIT](LICENSE-MIT))
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+
+Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in this project, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.

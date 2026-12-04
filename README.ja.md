@@ -74,3 +74,12 @@ git submodule update --remote   # Daihon と Kantoku は dev、Sakka は main �
 | 人 | 実機で確かめた結果の記録と、ペルソナの承認 |
 
 使い方は、各サブモジュールの README を見てください。
+
+## ライセンス
+
+次のどちらかのライセンスを選んで使えます。
+
+- MIT License（[LICENSE-MIT](LICENSE-MIT)）
+- Apache License, Version 2.0（[LICENSE-APACHE](LICENSE-APACHE)）
+
+とくに断りがない限り、このプロジェクトに取り込まれることを意図して送られた貢献（Apache-2.0 のライセンスで定めるもの）は、追加の条件なしに、上の 2 つのライセンスの両方で提供されるものとします。
