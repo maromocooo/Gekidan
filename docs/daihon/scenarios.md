@@ -45,8 +45,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 - `watch-while-editing` [P1] @solo-dev: 見張り（先行調査と通し稽古を含む）の最中に作業中のフォルダを変えても、結果が捨てられない
   - after: watch-once
-- `copy-link-build-only` [P1] @solo-dev: 見張りの写しでリンクにするのはビルドの置き場だけで、写しの中で書いたものが作業中のフォルダに漏れない
-  - after: watch-while-editing
+- `copy-link-build-only` [P1] @solo-dev: 見張りの写しに持ち込むのはビルドの置き場だけで、写しの中で書いたものが作業中のフォルダに漏れない
+  - after: watch-while-editing, copy-build-no-stale
 - `first-verify` [P1] @solo-dev: 初めて確かめるチェックは、強いモデルが手順を踏んでスクリプトを残す
   - after: watch-once
 - `script-lint` [P1] @solo-dev: 強いモデルが書いた再実行用スクリプトはモデルなしの検査を通ってから使われ、書き方の落ちは製品の落ちと見分けられる
@@ -167,6 +167,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `deps-vuln-bump` [P1] @solo-dev: 指摘された依存のクレート（lru・libsqlite3-sys）が直った版に上がり、今までどおり動く
 - `yaml-crate-swap` [P1] @solo-dev: 台本を読む YAML の部品（serde_yml）が保守されている別の部品に替わり、台本は今までどおり読める
   - after: deps-vuln-bump
+- `copy-build-no-stale` [P1] @solo-dev: 見張りの写しでビルドやテストを走らせても、写しが消えたあと作業中のフォルダの cargo test が落ちない
+  - after: watch-while-editing
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
@@ -267,4 +269,6 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 詳細は `scenarios/fix-stop-on-script.md`。
 - view-choices-undo: 2026-12-03（12 回目。オーナー）。browser-view の作り直しが長引いたときに次の回に分けてよい「取り消す」と「判断の選択肢のボタン」を、browser-view から別の行に分けた（Sakka の判断。browser-view の自動のチェックが全部通らないと、オーナーが確かめる見た目の確認が出ないため）。作るのは browser-view の作り直しのすぐあと。くわしくは browser-view と view-choices-undo の詳細のメモ。
 - view-jump-to-todo・view-change-summary: 2026-12-04（朝。オーナー）の、公開の線に入れなくてよい小さな直し 2 つ。browser-view と view-choices-undo は全部のチェックが人の記録まで通っているので、そこに足さず、定義も変えずに、別のシナリオにした。直し 2 は形式（詳細の見出し `## 変更の要約`）・Sakka のスキル・ページにまたがるので、直し 1 を先に通せるように 2 本に分けた（Sakka の判断。とりまとめ役の代理回答のとおり）。リスクフラグの条件にはどれも当たらない（1 台の機械の中のページの直しで、ページの中のリンクと変更の記録には前例がある）。P2 は browser-view と同じ（Sakka の案）。くわしくは各詳細のメモ。
+- copy-build-no-stale: 2026-12-05（未明）。GitHub の Issue #37。オーナー「次に作るのは #37、その次が #1 でお願いします。どちらも『merge してよい』の信頼に関わるためです」。yaml-crate-swap の修正ループで、見張りの写しの中の `cargo test` が共有のビルドの置き場に「消えた写しの場所を覚えた生成物」を残し、製品は壊れていないのに判定が「merge しない」になった。watch-while-editing は全部のチェックが通っているので、そこに足さず、定義も変えずに別の行にした（view-jump-to-todo と同じ扱い）。P1 はオーナーの言葉のため（とりまとめ役の代理回答）。リスクフラグの条件にはどれも当たらない（1 台の機械の中で、Cargo という手元のビルドの道具の振る舞い。git と同じく `third-party-app` に数えない。直し方が効くかは新しいチェックが落ちる・通るで分かるので、先行調査は作らない）。くわしくは詳細のメモ。
+  - copy-link-build-only との食い違い（Sakka の判断。とりまとめ役のお勧めどおり）: copy-link-build-only を after でこの行に縛り、copy-link-build-only の行の説明・r1・r3・r4・s1-c1・s2-c1 のうち「`target` がシンボリックリンクである」ことを見ていた所を、「ビルドの置き場が写しにあり、すでにビルドしたものが使える」という振る舞いの形に直した（リンクにするか、写しごとの置き場にするかを縛らないため）。copy-link-build-only は 2 個とも記録が無いので、確かめ直しの手間は増えない。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
