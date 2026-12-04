@@ -163,6 +163,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `license-dual` [P1] @solo-dev: 4 つのリポジトリを、使う人が MIT か Apache-2.0 を選べるライセンスで公開する
   - after: readme-english
 
+### 公開のあとの手入れ
+- `deps-vuln-bump` [P1] @solo-dev: 指摘された依存のクレート（lru・libsqlite3-sys）が直った版に上がり、今までどおり動く
+
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
   - reason: 見張り役のモードで足りる。モードをあとでアプリに切り出すのは簡単だが、作ったアプリを畳むのは手間がかかる（設計メモ 2 章）
