@@ -16,6 +16,8 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - r6: README の Quick start の節に、見張りが止まった所は見本の試験台でわざと作っていない所であることが書いてある
 - r7: Gekidan に GitHub Actions の Linux（ubuntu-latest）で走る CI の設定があり、README の Quick start のコマンドを README から読み出して打つ（clone の行は、CI が取ったその commit を clone する形にしてよい。サブモジュールは `.gitmodules` の URL から https で取る）。CI は `main` への push と pull request のたびに走り、`permissions: contents: read` で、`pull_request_target` を使わず、使うアクションは `actions/checkout` と `actions/cache` だけで、`sudo` と `apt` を使わない
 - r9: Quick start のコマンドは、`CARGO_TARGET_DIR` が設定されていれば、cargo がそこに作った実行ファイルを使う（ふだんからビルドの置き場を変えている人の手元でも動き、置き場を残せば 2 回目からは変わった所だけがビルドされる）
+- r10: Quick start の見張りの出力の最後の案内に、「スクリプトの作り直しが要る」と出たチェック `session-handoff/s1-c1` の名前と、それも見本の一部（チェックの定義を変えたあとの見え方を見せるため、わざと古い再実行用スクリプトを置いている）であることが 1 行で出る
+- r11: 英語と日本語の README の Quick start の節（コマンドのコードブロックのあと）に、`session-handoff` の `s1-c1` の「スクリプトの作り直しが要る」も見本の一部で、わざと古い再実行用スクリプトを置いていることが 1 行で書いてある
 
 ## ステップ
 
@@ -23,6 +25,9 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - [auto] s1-c1: リポジトリのルートで `cat .gitmodules` を実行し、`README.md` の Quick start の節を読む → `.gitmodules` の 3 つの `url` がどれも `https://github.com/maromocooo/` で始まる。Quick start の節に、git と Rust が要ることが書いてあり、コマンドのコードブロックは 1 つで、空行と `#` で始まる注釈を除いて 5 行以内、最初の行が `git clone --recurse-submodules https://github.com/maromocooo/Gekidan.git` で、`sudo`・`~/Gekidan`・`$HOME/Gekidan`・`ANTHROPIC`・`OPENAI` はどこにも無い。コードブロックのあとの段落に、見本の試験台の名前 `sample-cli` と、未完成の所 `handoff` がどちらもコードとして書いてあり、見張りがそこで止まるのはわざとだと英文で書いてある（英語の README なので、日本語の言い回しでは探さない）
   - covers: r1, r2, r6
   - title: clone の入口が https で、Quick start が数行にまとまっている
+- [auto] s1-c2: リポジトリのルートで、`README.md` と `README.ja.md` の Quick start の節を読む → どちらも、節の中のコマンドのコードブロックの外に `s1-c1`（`session-handoff/s1-c1` の形でもよい）がコードとして書いてある。`README.ja.md` では、その `s1-c1` のある文に「わざと」の語がある（英語の `README.md` は言い回しでは探さず、コードの名前で見る）
+  - covers: r11
+  - title: README の Quick start に、作り直しが要る s1-c1 も見本の一部だと書いてある
 
 ### Step 2: Mac で、好きな場所から見本を見張る
 - [auto] s2-c1: リポジトリのルートで、前の写し `.tmp/qs-mac/elsewhere/gk` を消してから、作業中の中身（commit していない変更を含み、git で無視しているもの（`target/` など）と `.tmp/` を除く。サブモジュールの中も同じ）を更新日時を保ったまま（`rsync -a` や `cp -p` など）同じ場所に写し、写しの中で `git init -q && git add -A && git commit -qm base` を実行してから、PATH から `.tools/bin` を外し（`command -v kantoku` が何も出さない状態で）、`CARGO_TARGET_DIR` をリポジトリのルートの `.tmp/qs-mac/cargo-target` の絶対パスにして（この置き場は消さずに残す）、README の Quick start のコマンドのうち `git clone` と `cd` の行を除いた残りを、写しの一番上のフォルダで上から順に打つ（clone の代わりに写しを使うので、サブモジュールはただのフォルダになる） → ビルドと見張りが最後まで走り、`.tmp/qs-mac/cargo-target/release/` に `daihon`・`kantoku`・`sakka` があって、写しの中には `target` という名前のフォルダができていない。見張りの出力に、`session-start` の `s1-c1` と `s1-c2` が通ったことと、`session-handoff` の `s1-c2` が落ちたことが出て、最後の数行に、止まったチェックと、そこが見本の試験台でわざと作っていない所であることが出る
@@ -31,6 +36,9 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - [auto] s2-c2: 続けて写しの中で `git status --porcelain` を実行し、作業用のフォルダの見本の写し `.quick-start/example/` で `jq -r '.checks["s1-c1"].result.by' daihon/state/scenarios/session-start.json` を実行する → `README.md` の Quick start の節のコードブロックの外に `.quick-start/example/` がコードとして書いてある（日本語の言い回しでは探さず、パスで探す）。`git status --porcelain` は何も出さない（追跡しているファイルは変わっていない）。`jq` は `script`
   - covers: r4, r5
   - title: Quick start のあとも、追跡しているファイルが変わらない
+- [auto] s2-c3: 続けて写しの一番上のフォルダで、PATH から `.tools/bin` を外し、`CARGO_TARGET_DIR` を `s2-c1` と同じ絶対パスにしたまま、`scripts/watch-example.sh` をもう一度打つ（ビルドは打たない） → 終了コードは 1 で、出力のうち、見張りのあとに出る最後の案内（`==> 見張りが止まったチェック:` の行から最後まで）に `session-handoff/s1-c1` が出て、その行か、すぐ下の行に「見本」か「わざと」の語がある
+  - covers: r10
+  - title: 見本の見張りの最後の案内に、作り直しが要る s1-c1 も見本の一部だと出る
 
 ### Step 3: Linux の CI の設定
 - [auto] s3-c1: リポジトリのルートで `ls .github/workflows/` を実行し、出たファイルのうち `ubuntu-latest` で走るものを作業中のフォルダのまま読む（`origin` や `git show` は使わない。commit していない変更を含む） → `runs-on: ubuntu-latest` で、`on:` に `main` への `push` と `pull_request` があり、`pull_request_target` は無く、`permissions:` が `contents: read` だけで、`uses:` は `actions/checkout` と `actions/cache` だけ。README の Quick start のコマンドを README から読み出して打つ手順があり、`sudo` と `apt` はどこにも無い
@@ -64,8 +72,13 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
   - 見本の写しの場所は、はじめ作る側に任せていた（上の仮決め）が、README に `.quick-start/example/` と決まったので、s2-c2 ではその場所を名指しし、README にそのパスが書いてあることも確かめる形にした。
   - s1-c1・s2-c2 は定義が変わったので検証待ちに戻る。次の見張りで強いモデルが英語の `README.md` で確かめ直し、スクリプトを書き直す。モデルなしの見張り直しでは「モデルが要る」に数えられ、落ちたには数えない（recheck-before-merge の r4）。
 - このシナリオの新しいチェックは、`~/Gekidan` を文に書かず、リポジトリのルート（再実行用スクリプトのカレントディレクトリ）からの場所で書いた（own-script-anywhere の向き。fix-in-parallel のオーナーの答え (3) のため）。
+- 2026-12-05（Issue #32）: Quick start の見張りで出る `session-handoff/s1-c1` の「スクリプトの作り直しが要る」は、見本がわざと置いている古いスクリプト（形式の仕様書と Daihon のテストが、見本の警告 `V2-STATE-SCRIPT` と「`s1-c1` が古い」を期待している）。直さずに、`scripts/watch-example.sh` の最後の案内と、英語・日本語の README の Quick start の段落に 1 行足すことにした（オーナーの 12/5 の判断「見本はそのままにして、案内を 1 行足す」）。見本・試験台・Kantoku の見張りの出力の文は変えない。r10・r11 と s1-c2・s2-c3 を足した。
+  - いま通っている 4 個のチェックの文は変えていない（とくに s2-c1 はビルドを含む重いチェックなので）。
+  - s2-c3 は s2-c2 と同じ「続けて写しの中で」の形にし、ビルドの済んだ写しで `scripts/watch-example.sh` だけを打ち直す（数秒で終わる。とりまとめ役が確かめた事実）。案内が記録からチェックを拾う形か、決め打ちの文かは作る側に任せる（代理回答）。
+  - 言い回しで縛るのは最小にした: スクリプトの案内は「見本」か「わざと」、日本語の README は「わざと」。英語の README はコードの名前 `s1-c1` だけで見る（このシナリオの流儀）。
 
 ## 変更の要約
 - 2026-12-04: Mac の確認はビルドの置き場を残して使い回し、2 回目から速くした
 - 2026-12-04: CI の設定は手元のファイルで確かめ、CI の実行の確認は別の行に移した
 - 2026-12-04: 英語の README を読む形にし、日本語の言い回しでなく名前と場所で見るようにした
+- 2026-12-05: 作り直しが要る古いスクリプトも見本の一部だと、最後の案内と README に出る確認を足した
