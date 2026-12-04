@@ -1,126 +1,157 @@
 #!/usr/bin/env bash
 # daihon-check: readme-own-project/s2-c1
-# def-hash: sha256:be0c912e2ad6321c72358f7a21c4542a9cf4dcc8a2c9f8b5eb2f46e15ca9f5b2
-# README.md の Quick start の次の節（自分のプロジェクトで使い始める節）の形を確かめる。
+# def-hash: sha256:c55f51dea89406781d98bd4a3366678bb32e3551269ad1f5cf970bb31dc62319
+# README.md の Quick start の次の節を、コードの名前と日付と行の並びで確かめる。
 set -u
 
 f="README.md"
 if [ ! -f "${f}" ]; then
-  echo "NG: ${f} がありません"
+  echo "README.md が無い"
   exit 1
 fi
 
 d="$(mktemp -d)"
 trap 'rm -rf "${d}"' EXIT
 
+# 節を取り出す（コードブロックの中の ## は見出しとみなさない）
+awk '
+  /^[ \t]*(```|~~~)/ { fence = !fence }
+  !fence && /^## / {
+    if (state == 2) exit
+    if (state == 1) { state = 2; print; next }
+    if ($0 ~ /^## Quick start[ \t]*$/) { state = 1; next }
+  }
+  state == 2 { print }
+' "${f}" > "${d}/section"
+
+if [ ! -s "${d}/section" ]; then
+  echo "## Quick start の次の ## 見出しの節が見つからない"
+  exit 1
+fi
+
 fail=0
 ng() { echo "NG: $*"; fail=1; }
 
-# Quick start の次の "## " 見出しの節（コードブロックの中の見出しは数えない）を取り出す
-awk '
-  BEGIN { inq = 0; ins = 0; fence = 0 }
+heading="$(head -n 1 "${d}/section" | sed 's/^## *//')"
+echo "見出し: ${heading}"
+case "${heading}" in
+  "Quick start"*) ng "見出しが Quick start で始まる" ;;
+esac
+
+# コードブロックの中身、外の文、ブロックの数
+awk -v code="${d}/code" -v out="${d}/outside" -v cnt="${d}/count" '
+  NR == 1 { next }
+  /^[ \t]*(```|~~~)/ { if (!fence) n++; fence = !fence; next }
+  fence { print > code; next }
+  { print > out }
+  END { print n + 0 > cnt }
+' "${d}/section"
+touch "${d}/code" "${d}/outside"
+
+nblocks="$(cat "${d}/count")"
+[ "${nblocks}" = "1" ] || ng "コードブロックの数が ${nblocks} 個（1 個であるべき）"
+
+# 空行と # で始まる注釈を除いた行
+grep -v -E '^[[:space:]]*$' "${d}/code" | grep -v -E '^[[:space:]]*#' | sed -E 's/^[[:space:]]+//' > "${d}/cmds"
+ncmd="$(wc -l < "${d}/cmds" | tr -d ' ')"
+echo "コマンドの行数: ${ncmd}"
+[ "${ncmd}" -le 6 ] || ng "コマンドの行が ${ncmd} 行（6 行以内であるべき）"
+
+step="$(sed -E 's/^[[:space:]]+//' "${d}/code" | awk '
+  BEGIN { step = 0 }
   {
-    line = $0
-    isfence = (line ~ /^[ \t]*(```|~~~)/)
-    if (!fence && line ~ /^## /) {
-      if (ins) { exit }
-      if (inq) { ins = 1; print line; next }
-      if (line ~ /^## Quick start/) { inq = 1 }
-      if (isfence) { fence = !fence }
-      next
+    l = $0
+    if (step == 0 && l ~ /PATH/ && index(l, "scripts/tools-dir.sh") > 0) { step = 1; next }
+    if (step == 1 && l ~ /^sakka install/ && l ~ /--target[ \t]+claude([ \t]|$)/) { step = 2; next }
+    if (step == 2 && l ~ /^sakka write/) { step = 3; next }
+    if (step == 3 && l ~ /^kantoku watch/) { step = 4; next }
+    if (step == 4 && l ~ /^kantoku fix/ && l ~ /--root[ \t]+\.([ \t]|$)/ && l ~ /--scenario/) { step = 5; next }
+    if (step == 5 && l ~ /^daihon view/) { step = 6; next }
+  }
+  END { print step }
+')"
+case "${step}" in
+  6) : ;;
+  0) ng "scripts/tools-dir.sh を含む PATH の行が無い" ;;
+  1) ng "PATH の行のあとに sakka install（--target claude つき）の行が無い" ;;
+  2) ng "sakka install のあとに sakka write の行が無い" ;;
+  3) ng "sakka write のあとに kantoku watch の行が無い" ;;
+  4) ng "kantoku watch のあとに kantoku fix（--root . と --scenario つき）の行が無い" ;;
+  5) ng "kantoku fix のあとに daihon view の行が無い" ;;
+esac
+
+# 節のどこにも無いもの
+for w in 'sudo' '~/Gekidan' '$HOME/Gekidan' 'ANTHROPIC' 'OPENAI' 'stand-in'; do
+  if grep -F -q -- "${w}" "${d}/section"; then
+    ng "節に ${w} がある"
+  fi
+done
+
+# インラインコードを取り出す（1 行に 1 つ）
+spans() {
+  awk '{
+    s = $0
+    while (match(s, /`+/)) {
+      tick = substr(s, RSTART, RLENGTH)
+      rest = substr(s, RSTART + RLENGTH)
+      e = index(rest, tick)
+      if (e == 0) break
+      c = substr(rest, 1, e - 1)
+      gsub(/^ +| +$/, "", c)
+      print c
+      s = substr(rest, e + RLENGTH)
     }
-    if (ins) { print line }
-    if (isfence) { fence = !fence }
-  }
-' "${f}" > "${d}/sec.md"
+  }'
+}
 
-if [ ! -s "${d}/sec.md" ]; then
-  echo "NG: ## Quick start の次の ## 見出しの節が見つかりません"
-  exit 1
-fi
+# インラインコードの集まりに、名前が語のまとまりとして出ているか
+has_code() {
+  # $1 = インラインコードの一覧ファイル, $2 = 名前
+  awk -v w="$2" '
+    { c = " " $0 " "; if (index(c, " " w " ") > 0) { found = 1 } }
+    END { exit found ? 0 : 1 }
+  ' "$1"
+}
 
-heading="$(head -n 1 "${d}/sec.md")"
-echo "節の見出し: ${heading}"
-title="${heading#\#\# }"
-case "${title}" in
-  "Quick start"*) ng "節の見出しが Quick start で始まっています: ${heading}" ;;
-esac
-
-# コードブロックの中身と外を分ける。ブロックの数も数える
-awk -v incode="${d}/code.txt" -v outside="${d}/out.txt" '
-  BEGIN { fence = 0; n = 0; printf "" > incode; printf "" > outside }
-  NR == 1 { print > outside; next }
-  /^[ \t]*(```|~~~)/ {
-    if (!fence) { fence = 1; n++ } else { fence = 0 }
-    next
-  }
-  { if (fence) { print n "\t" $0 > incode } else { print > outside } }
-  END { print n }
-' "${d}/sec.md" > "${d}/nblocks.txt"
-nblocks="$(cat "${d}/nblocks.txt")"
-if [ "${nblocks}" != "1" ]; then
-  ng "節のコードブロックが 1 つではありません（${nblocks} 個）"
-fi
-
-# 空行と # で始まる注釈を除いたコマンドの行
-cut -f2- "${d}/code.txt" | sed -e 's/^[ \t]*//' -e 's/[ \t]*$//' | grep -v '^$' | grep -v '^#' > "${d}/cmds.txt" || true
-ncmd="$(wc -l < "${d}/cmds.txt" | tr -d ' ')"
-echo "コマンドの行: ${ncmd} 行"
-if [ "${ncmd}" -gt 5 ]; then
-  ng "コマンドの行が 5 行を超えています（${ncmd} 行）"
-fi
-
-# PATH の行と、そのあとに sakka install / sakka write / kantoku watch / daihon view がこの順にある
-order="$(awk '
-  BEGIN { st = 0 }
-  {
-    if (st == 0 && index($0, "PATH") > 0 && index($0, "scripts/tools-dir.sh") > 0) { st = 1; next }
-    if (st == 1 && index($0, "sakka install") == 1 && index($0, "--target claude") > 0) { st = 2; next }
-    if (st == 2 && index($0, "sakka write") == 1) { st = 3; next }
-    if (st == 3 && index($0, "kantoku watch") == 1) { st = 4; next }
-    if (st == 4 && index($0, "daihon view") == 1) { st = 5; next }
-  }
-  END { print st }
-' "${d}/cmds.txt")"
-case "${order}" in
-  5) : ;;
-  0) ng "scripts/tools-dir.sh を含む PATH の行がありません" ;;
-  1) ng "PATH の行のあとに sakka install（--target claude つき）で始まる行がありません" ;;
-  2) ng "sakka install のあとに sakka write で始まる行がありません" ;;
-  3) ng "sakka write のあとに kantoku watch で始まる行がありません" ;;
-  4) ng "kantoku watch のあとに daihon view で始まる行がありません" ;;
-  *) ng "コマンドの並びを読めません" ;;
-esac
-
-# 節のどこにも出てはいけない語
-for w in 'sudo' '~/Gekidan' '$HOME/Gekidan' 'ANTHROPIC' 'OPENAI'; do
-  if grep -F -q -- "${w}" "${d}/sec.md"; then
-    ng "節に ${w} があります"
-  fi
+spans < "${d}/outside" > "${d}/spans"
+for w in 'claude' 'codex' 'agy' '--agent' 'KANTOKU_STRONG_MODEL' 'daihon approve persona' 'write-script' 'review-changes'; do
+  has_code "${d}/spans" "${w}" || ng "コードブロックの外に ${w} のインラインコードが無い"
 done
 
-# コードブロックの外のインラインコード
-grep -o '`[^`]*`' "${d}/out.txt" | sed -e 's/^`//' -e 's/`$//' > "${d}/inline.txt" || true
-for name in 'claude' 'codex' 'agy' '--agent' 'KANTOKU_STRONG_MODEL' 'daihon approve persona' 'write-script'; do
-  # インラインコードの中に、その名前が区切り（行頭・行末・空白・=）で区切られて出ていればよい
-  if ! awk -v nm="${name}" '
-      {
-        s = $0
-        while ((i = index(s, nm)) > 0) {
-          pre = (i == 1) ? "" : substr(s, i - 1, 1)
-          post = substr(s, i + length(nm), 1)
-          if ((pre == "" || pre == " " || pre == "=") && (post == "" || post == " " || post == "=")) { found = 1; exit }
-          s = substr(s, i + 1)
-        }
-      }
-      END { exit(found ? 0 : 1) }
-    ' "${d}/inline.txt"; then
-    ng "コードブロックの外に ${name} のインラインコードがありません"
-  fi
-done
+# 箇条書きの項目（1 項目を 1 行に）
+awk '
+  /^[ \t]*[-*+][ \t]/ { if (item != "") print item; item = $0; next }
+  /^[ \t]*$/ { if (item != "") print item; item = ""; next }
+  /^#/ { if (item != "") print item; item = ""; next }
+  { if (item != "") item = item " " $0 }
+  END { if (item != "") print item }
+' "${d}/outside" > "${d}/items"
+nitems="$(wc -l < "${d}/items" | tr -d ' ')"
+echo "箇条書きの項目: ${nitems}"
 
-if [ "${fail}" -ne 0 ]; then
-  exit 1
+ok_fix=0
+while IFS= read -r it; do
+  printf '%s\n' "${it}" | spans > "${d}/ispans"
+  if has_code "${d}/ispans" 'kantoku fix' && has_code "${d}/ispans" '[y/N]' && printf '%s\n' "${it}" | grep -q 'merge'; then
+    ok_fix=1
+  fi
+done < "${d}/items"
+[ "${ok_fix}" = "1" ] || ng "kantoku fix と [y/N] のインラインコードと merge の語が同じ項目にある箇条書きが無い"
+
+if [ "${nitems}" -ge 1 ]; then
+  last="$(tail -n 1 "${d}/items")"
+  printf '%s\n' "${last}" | spans > "${d}/lspans"
+  has_code "${d}/lspans" 'write-script' || ng "箇条書きの最後の項目に write-script のインラインコードが無い"
+  has_code "${d}/lspans" 'review-changes' || ng "箇条書きの最後の項目に review-changes のインラインコードが無い"
+  for w in '2026-12-04' 'macOS' 'Claude Code'; do
+    printf '%s\n' "${last}" | grep -F -q -- "${w}" || ng "箇条書きの最後の項目に ${w} が無い"
+  done
+else
+  ng "コードブロックの外に箇条書きが無い"
 fi
-echo "OK: ${heading} の節は期待どおり"
-exit 0
+
+if [ "${fail}" = "0" ]; then
+  echo "OK: 期待どおり"
+  exit 0
+fi
+exit 1

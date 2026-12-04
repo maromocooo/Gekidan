@@ -35,7 +35,7 @@ Gekidan 自身の開発で（いまのところ macOS と Claude Code だけで�
 
 まだ確かめていない所:
 
-- 空のプロジェクトから、人が Sakka と対話して新しい台本を書くこと（`write-script` と `review-changes` はまだ通っていない）。
+- 空のプロジェクトで人が Sakka と対話して新しい台本を書き、見張り、修正ループで通す所までは、macOS と Claude Code で 1 回、手で通した（2026-12-04）。Gekidan 自身の台本のチェックとしては、まだ確かめていない（`write-script` と `review-changes` はまだ通っていない）。
 - Sakka・見張り・修正ループは Claude Code（`claude`）でしか動かしておらず、`codex` や `agy` のようなほかのエージェントでは動かしていない。
 - 機能としてはあるが、Gekidan の台本ではまだ確かめていない所: Yakusha の通し稽古（`rehearsal`。通し稽古はまだ一度も走らせていない）、判定モデル（`judge-select`）、デスクトップのアプリで台本を見る画面（`app-view`）、Linux の実機での見張り（`watch-on-linux`。ビルドとテストと Quick start は CI の Linux で通っている）。
 
@@ -74,16 +74,18 @@ Quick start のあと、ビルドした道具を自分のプロジェクトで�
 
 ```bash
 export PATH="$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH"   # daihon・kantoku・sakka を PATH に入れる
-sakka install --target claude   # Sakka のスキルを .claude/skills/sakka/ に入れる
-sakka write                     # Sakka と対話して台本を書く。形式チェックが通ると台本の変更だけが commit される
-kantoku watch --once            # 台本を 1 回見張る
-daihon view --serve             # 自分がやることと進み具合を http://127.0.0.1:8787 のページで見る
+sakka install --target claude          # Sakka のスキルを .claude/skills/sakka/ に入れる
+sakka write                            # Sakka と対話して台本を書く。形式チェックが通ると台本の変更だけが commit される
+kantoku watch --once                   # 台本を 1 回見張る
+kantoku fix --root . --scenario <id>   # 落ちたシナリオに要るものを開発役に作らせ、見張り直す
+daihon view --serve                    # 自分がやることと進み具合を http://127.0.0.1:8787 のページで見る
 ```
 
 - エージェントの CLI が要ります。既定は Claude Code（`claude`）です。Sakka と見張りがこれを呼び、その CLI に自分でログインしたものを使うので、上のコマンドのために別の鍵は要りません。
 - ほかのエージェントを使うときは `codex` か `agy` を選びます。Sakka は `sakka install` に `--target`、`sakka write` に `--agent` を付け（たとえば `sakka install --target codex` と `sakka write --agent codex`）、見張りの強いモデルは `KANTOKU_STRONG_MODEL` で選びます（たとえば `KANTOKU_STRONG_MODEL=codex`）。
+- 見張りで落ちたあとに `kantoku fix` を打つと、シナリオの落ちたチェックからタスクを起こし、開発役に渡す前に `[y/N]` で確認を聞きます（開発役は既定で `claude`。`--worker` で替えられます）。最後に台本全体を見張り直し、出力の最後の行に merge してよいかの判定が出ます。
 - 人が自分で行うことがあります。ペルソナを読んで `daihon approve persona` に id を付けて承認すること（コマンドは Sakka が出します）と、`[manual]` のチェックを実機で自分で確かめることです。`daihon view --serve` のページには、どちらにもボタンがあります。
-- まだ確かめていないこと: 人が Sakka と対話して台本を書くこと（Gekidan 自身の台本のシナリオ `write-script`）と、Claude Code 以外のエージェントで Sakka や見張りを動かすこと。上のコマンドを空のプロジェクトで上から順に打ったのは、代わりのにせのエージェントでだけです。
+- まだ確かめていないこと: 上のコマンドは、人が空のプロジェクトで Sakka と対話して台本を書き、見張り、修正ループで通す所までを、macOS と Claude Code で 1 回、手で通しました（2026-12-04）。ただし Gekidan 自身の台本のチェック（`write-script`・`review-changes`）としては、まだ確かめていません。Claude Code 以外のエージェントで Sakka・見張り・修正ループを動かすことも、まだ確かめていません。
 
 ## 取得（開発する人向け）
 

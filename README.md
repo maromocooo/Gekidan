@@ -35,7 +35,7 @@ Used heavily while building Gekidan itself (so far only on macOS and with Claude
 
 Not verified yet:
 
-- A person writing a new script with Sakka in a dialogue, from an empty project (`write-script` and `review-changes` do not pass yet).
+- A person went through it once by hand on 2026-12-04, on macOS with Claude Code: writing a new script with Sakka in a dialogue from an empty project, watching it, and passing it with the fix loop. It is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes` do not pass yet).
 - Sakka, the watcher and the fix loop have run only with Claude Code (`claude`), not with other agents such as `codex` or `agy`.
 - These exist as features but are not verified through Gekidan's own script yet: Yakusha's rehearsal (`rehearsal`; no rehearsal has been run yet), the judge model (`judge-select`), the script view in the desktop app (`app-view`), and watching on a real Linux machine (`watch-on-linux`; builds, tests and the Quick start do pass on Linux in CI).
 
@@ -74,16 +74,18 @@ Run the following in your project's Git repository (it may have no script yet). 
 
 ```bash
 export PATH="$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH"   # put daihon, kantoku and sakka on your PATH
-sakka install --target claude   # put the Sakka skill in .claude/skills/sakka/
-sakka write                     # write the script with Sakka in a dialogue; when it validates, only the script changes are committed
-kantoku watch --once            # watch the script once
-daihon view --serve             # see what you have to do and the progress as a page at http://127.0.0.1:8787
+sakka install --target claude          # put the Sakka skill in .claude/skills/sakka/
+sakka write                            # write the script with Sakka in a dialogue; when it validates, only the script changes are committed
+kantoku watch --once                   # watch the script once
+kantoku fix --root . --scenario <id>   # have the developer agent build what a failing scenario needs, then watch again
+daihon view --serve                    # see what you have to do and the progress as a page at http://127.0.0.1:8787
 ```
 
 - You need an agent CLI. The default is Claude Code (`claude`). Sakka and the watcher call it; they use your own sign-in of that CLI, and the commands above need no key of their own.
 - To use another agent, pick `codex` or `agy`: for Sakka, give `--target` to `sakka install` and `--agent` to `sakka write` (for example `sakka install --target codex` and `sakka write --agent codex`); for the strong model of the watcher, set `KANTOKU_STRONG_MODEL` (for example `KANTOKU_STRONG_MODEL=codex`).
+- After a watch fails, `kantoku fix` files a task from the failing checks of the scenario and asks `[y/N]` before handing it to the developer agent (`claude` by default; `--worker` picks another). At the end it watches the whole script again, and the last line of its output is the verdict: whether to merge.
 - Some things only you do: read each persona and approve it with `daihon approve persona` followed by its id (Sakka prints the command), and verify the `[manual]` checks on a real device yourself. The page of `daihon view --serve` has buttons for both.
-- Not verified yet: a person writing a script with Sakka in a dialogue (the scenario `write-script` in Gekidan's own script), and running Sakka or the watcher with an agent other than Claude Code. The commands above have been run in order on an empty project only with stand-in agents.
+- Not verified yet: a person went through the commands above once by hand on 2026-12-04, on macOS with Claude Code (writing a script with Sakka in a dialogue on an empty project, watching it, and passing it with the fix loop), but this is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes`). Running Sakka, the watcher or the fix loop with an agent other than Claude Code is not verified either.
 
 ## Getting the latest code (for developers)
 

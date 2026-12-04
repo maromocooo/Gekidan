@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: readme-own-project/s2-c2
-# def-hash: sha256:464bc54d2cd2c57a0792d475e282b578964e1bd09bef002bbdac1a523282def5
+# def-hash: sha256:48831de84d8ed382737da22f447b09b412882aef4604f1fd6bd4b4bc42d76c92
 # README.md の「自分のプロジェクトで使い始める節」のコマンドを、空の git のフォルダで
-# にせのエージェントを使って上から順に打ち、スキル・台本・commit・見張り・ページを確かめる。
+# にせのエージェントを使って上から順に打ち（PATH の行と kantoku fix の行は除く）、スキル・台本・commit・見張り・ページを確かめる。
 # 定義の `.tmp/own-project/` に当たる作業用フォルダは、毎回 mktemp で新しく作って最後に消す。
 set -u
 
@@ -150,7 +150,7 @@ export SAKKA_AGENT_CMD="${agent}"
 export KANTOKU_STRONG_MODEL=none
 unset SAKKA_AGENT SAKKA_AGENT_ONESHOT_CMD 2>/dev/null || true
 
-# --- PATH の行を除いたコマンドを app の中で上から順に打つ ---
+# --- PATH の行と kantoku fix の行を除いたコマンドを app の中で上から順に打つ ---
 ran_write=0
 ran_watch=0
 ran_view=0
@@ -159,6 +159,7 @@ while IFS= read -r cmd; do
   n=$((n + 1))
   case "${cmd}" in
     *PATH*) echo "（PATH の行は飛ばす: ${cmd}）"; continue ;;
+    "kantoku fix"*) echo "（kantoku fix の行は飛ばす（s2-c3 で確かめる）: ${cmd}）"; continue ;;
   esac
   case "${cmd}" in
     "daihon view"*)
