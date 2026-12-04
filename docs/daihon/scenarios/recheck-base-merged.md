@@ -31,7 +31,7 @@ merge していない変更が無いときの判定は、今までどおりに�
   - title: merge したあとの回は、今までどおりの基準で判定する
 
 ### Step 3: 前の回で直したものを、merge しないうちに壊しても見逃さない
-- [auto] s3-c1: s1-c1 で作った偽物を使い、リポジトリのルートで `ROOT=$(pwd); T=$ROOT/.tmp/try-rbase-tools; rm -rf "$ROOT/.tmp/try-rbase3" && cp -R Daihon/examples/v2 "$ROOT/.tmp/try-rbase3" && cd "$ROOT/.tmp/try-rbase3" && mkdir -p bin && cp "$T/sample-cli-no-list" bin/sample-cli && git init -q && git add -A && git commit -qm base && PATH="$PWD/bin:$ROOT/Daihon/examples/sample-project:$PATH" kantoku watch --root . --once --scenario session-start --no-model --force` で、壊れた `sample-cli` を merge 済みにして `session-start/s1-c2` を落ちた記録にしてから、同じ PATH と `SAMPLE_CLI_FULL=1` で、開発役を `cmd:rm -rf bin` にした 1 回目の修正ループを回し（直す。判定は「merge してよい」）、commit せずに残したまま、開発役を `cmd:sh $T/break-list.sh` にした 2 回目の修正ループを回す（同じものをまた壊す） → 2 回目の `kantoku fix` は最後の行が「merge しない」で、終了コードが 0 でない。`session-start/s1-c2` は「修正ループのあいだに落ちるようになったチェック」に出て、「前から落ちていたチェック」には出ない（最後に merge した時点では落ちていたが、この修正ループを始めた時点では通っていた）
+- [auto] s3-c1: s1-c1 で作った偽物を使い、リポジトリのルートで `ROOT=$(pwd); T=$ROOT/.tmp/try-rbase-tools; rm -rf "$ROOT/.tmp/try-rbase3" && cp -R Daihon/examples/v2 "$ROOT/.tmp/try-rbase3" && cd "$ROOT/.tmp/try-rbase3" && mkdir -p bin && cp "$T/sample-cli-no-list" bin/sample-cli && git init -q && git add -A && git commit -qm base && PATH="$PWD/bin:$ROOT/Daihon/examples/sample-project:$PATH" kantoku watch --root . --once --scenario session-start --no-model --force` で、壊れた `sample-cli` を merge 済みにして `session-start/s1-c2` を落ちた記録にしてから、同じ PATH で `SAMPLE_CLI_FULL=1` を付けずに `kantoku fix --root . --scenario session-start --yes --no-model --max-retries 1 --worker "cmd:rm -rf bin"` で 1 回目の修正ループを回し（直す。`SAMPLE_CLI_FULL=1` が無いので `session-handoff/s2-c1` は落ちた記録のまま残る。1 回目の判定はこのチェックでは見ない）、commit せずに残したまま、同じ PATH と `SAMPLE_CLI_FULL=1` で `--scenario session-handoff`、開発役を `cmd:sh $T/break-list.sh` にした 2 回目の修正ループを回す（`session-handoff` に落ちたチェックがあるので開発役が走り、`session-start` で直したものをまた壊す） → 1 回目の `kantoku fix` で `session-start` の落ちていたチェックが通る。2 回目の `kantoku fix` は最後の行が「merge しない」で、終了コードが 0 でない。`session-start/s1-c2` は「修正ループのあいだに落ちるようになったチェック」に出て、「前から落ちていたチェック」には出ない（最後に merge した時点では落ちていたが、この修正ループを始めた時点では通っていた）
   - covers: r1
   - title: 前の回で直して merge 前にまた壊したものも、落ちるようになったに数える
 
@@ -50,3 +50,7 @@ merge していない変更が無いときの判定は、今までどおりに�
 - このシナリオのチェックは、`~/Gekidan` を文に書かず、リポジトリのルート（再実行用スクリプトのカレントディレクトリ）からの場所で書いた（quick-start のメモと同じ）。
 - `--json` のキー `queued` は recheck-before-merge の仮決めのまま。基準に使った時点を `--json` にどう出すかは作る側に任せた（チェックでは見ていない）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中の判定の直し）。P1 は recheck-before-merge と同じ（merge の門が誤って開くのを防ぐため。Sakka の案）。いつ作るか（公開の前か後か）は、とりまとめ役がオーナーに聞いている。
+- 2026-12-05（夜）: 修正ループが s3-c1 で止まった（開発役が台本の側と報告）。`kantoku fix --scenario` は担当シナリオに落ちた自動のチェックが無いと開発役を呼ばない（前からの動き）ので、元の文では 1 回目で `session-handoff` が直り、2 回目に開発役が走らなかった。とりまとめ役が手で確かめた流れ（1 回目は `session-start` を `SAMPLE_CLI_FULL=1` なしで直し、`session-handoff` を落ちたまま残す。2 回目は `session-handoff` を `SAMPLE_CLI_FULL=1` ありで回して開発役に壊させる）に s3-c1 を直した。1 回目の判定は `SAMPLE_CLI_FULL=1` が無いので「merge しない」になるが、このチェックの要点ではないので期待に入れていない。見出しと Step 3 の意味、ほかのチェックは変えていない。
+
+## 変更の要約
+- 2026-12-05: 前の回で直して壊す確認を、2 回目に開発役が必ず走る流れに直した
