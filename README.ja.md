@@ -27,6 +27,20 @@ daihon status                                          # シナリオごとに�
 daihon view --out "${TMPDIR:-/tmp}/gekidan-view.html"  # 同じ進み具合を 1 枚の HTML で見る
 ```
 
+Gekidan 自身の開発で（いまのところ macOS と Claude Code だけで）使い込んでいて、Gekidan の台本で通っている所:
+
+- 見張り `kantoku watch` は、モデルなしでチェックを再実行し、誰が何を根拠に付けたかを残す（`watch-once`・`watch-rerun`）。
+- 修正ループ `kantoku fix` は、Gekidan の開発でこれまでに 30 本ほど回した。毎回、最後に台本全体を見張り直して merge してよいかを言い切り、その判定に従った（`recheck-before-merge`・`rerun-before-done`）。
+- `sakka write` は Gekidan 自身の台本を書いて台本の変更だけを commit し、`daihon view` のページで承認と人の確認を記録している（`sakka-auto-commit`・`browser-view`）。
+
+まだ確かめていない所:
+
+- 空のプロジェクトから、人が Sakka と対話して新しい台本を書くこと（`write-script` と `review-changes` はまだ通っていない）。
+- Sakka・見張り・修正ループは Claude Code（`claude`）でしか動かしておらず、`codex` や `agy` のようなほかのエージェントでは動かしていない。
+- 機能としてはあるが、Gekidan の台本ではまだ確かめていない所: Yakusha の通し稽古（`rehearsal`。通し稽古はまだ一度も走らせていない）、判定モデル（`judge-select`）、デスクトップのアプリで台本を見る画面（`app-view`）、Linux の実機での見張り（`watch-on-linux`。ビルドとテストと Quick start は CI の Linux で通っている）。
+
+道具の出す文（`daihon`・`kantoku`・`sakka` の出力と、Sakka のスキルの文）は、ほとんどが日本語です。
+
 ## このリポジトリにあるもの
 
 - `docs/gekidan-design.md` — 全体の設計メモ。【方針】【合意】【仮決め】のラベルつき
@@ -52,6 +66,24 @@ scripts/watch-example.sh   # 見本の台本を .quick-start/example/ に写し�
 
 - 見本の写しと見張りの記録は `.quick-start/example/` にあります（git で無視しているフォルダ。記録は `.quick-start/example/daihon/state/`）。見本の原本（`Daihon/examples/v2`）と、clone の中の追跡しているファイルは変わりません。
 - ビルドしたものは `CARGO_TARGET_DIR` があればそこ、なければ clone の一番上の `target/` の `release/` にあります（`scripts/tools-dir.sh` で場所が出ます）。置き場を残せば、2 回目からは変わった所だけがビルドされます。
+
+## 自分のプロジェクトで使い始める
+
+Quick start のあと、ビルドした道具を自分のプロジェクトで使えます。
+自分のプロジェクトの git のリポジトリ（台本がまだ無くてかまいません）で、次を打ちます。`/path/to/Gekidan` は、自分の clone のフォルダに置き換えます。
+
+```bash
+export PATH="$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH"   # daihon・kantoku・sakka を PATH に入れる
+sakka install --target claude   # Sakka のスキルを .claude/skills/sakka/ に入れる
+sakka write                     # Sakka と対話して台本を書く。形式チェックが通ると台本の変更だけが commit される
+kantoku watch --once            # 台本を 1 回見張る
+daihon view --serve             # 自分がやることと進み具合を http://127.0.0.1:8787 のページで見る
+```
+
+- エージェントの CLI が要ります。既定は Claude Code（`claude`）です。Sakka と見張りがこれを呼び、その CLI に自分でログインしたものを使うので、上のコマンドのために別の鍵は要りません。
+- ほかのエージェントを使うときは `codex` か `agy` を選びます。Sakka は `sakka install` に `--target`、`sakka write` に `--agent` を付け（たとえば `sakka install --target codex` と `sakka write --agent codex`）、見張りの強いモデルは `KANTOKU_STRONG_MODEL` で選びます（たとえば `KANTOKU_STRONG_MODEL=codex`）。
+- 人が自分で行うことがあります。ペルソナを読んで `daihon approve persona` に id を付けて承認すること（コマンドは Sakka が出します）と、`[manual]` のチェックを実機で自分で確かめることです。`daihon view --serve` のページには、どちらにもボタンがあります。
+- まだ確かめていないこと: 人が Sakka と対話して台本を書くこと（Gekidan 自身の台本のシナリオ `write-script`）と、Claude Code 以外のエージェントで Sakka や見張りを動かすこと。上のコマンドを空のプロジェクトで上から順に打ったのは、代わりのにせのエージェントでだけです。
 
 ## 取得（開発する人向け）
 

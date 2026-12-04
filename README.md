@@ -27,6 +27,20 @@ daihon status                                          # each scenario: how far 
 daihon view --out "${TMPDIR:-/tmp}/gekidan-view.html"  # the same progress as one HTML page
 ```
 
+Used heavily while building Gekidan itself (so far only on macOS and with Claude Code), and passing in its own script:
+
+- The watcher `kantoku watch` re-runs checks without a model and records who marked each check and on what evidence (`watch-once`, `watch-rerun`).
+- The fix loop `kantoku fix` has been run about 30 times while building Gekidan. Each time it re-watched the whole script at the end and said whether to merge, and that verdict was followed (`recheck-before-merge`, `rerun-before-done`).
+- `sakka write` writes Gekidan's own script and commits only the script changes, and the page of `daihon view` records approvals and checks by people (`sakka-auto-commit`, `browser-view`).
+
+Not verified yet:
+
+- A person writing a new script with Sakka in a dialogue, from an empty project (`write-script` and `review-changes` do not pass yet).
+- Sakka, the watcher and the fix loop have run only with Claude Code (`claude`), not with other agents such as `codex` or `agy`.
+- These exist as features but are not verified through Gekidan's own script yet: Yakusha's rehearsal (`rehearsal`; no rehearsal has been run yet), the judge model (`judge-select`), the script view in the desktop app (`app-view`), and watching on a real Linux machine (`watch-on-linux`; builds, tests and the Quick start do pass on Linux in CI).
+
+Most of the text the tools print (the output of `daihon`, `kantoku` and `sakka`, and the text of the Sakka skill) is in Japanese.
+
 ## What is in this repository
 
 - `docs/gekidan-design.md` is the overall design memo (Japanese), with labels for policies, agreements, provisional decisions and proposals.
@@ -52,6 +66,24 @@ Seeing the watcher find the unfinished parts and stop there is the point of this
 
 - The copy of the sample and the watch records are in `.quick-start/example/` (a folder ignored by Git; the records are in `.quick-start/example/daihon/state/`). The original sample (`Daihon/examples/v2`) and the tracked files in the clone do not change.
 - The build output goes to `CARGO_TARGET_DIR` if it is set, otherwise to `target/release/` at the top of the clone (`scripts/tools-dir.sh` prints the folder). Keep it, and the second build only rebuilds what changed.
+
+## Using it in your own project
+
+After the Quick start, you can use the tools you built on a project of your own.
+Run the following in your project's Git repository (it may have no script yet). Replace `/path/to/Gekidan` with the folder of your clone.
+
+```bash
+export PATH="$(/path/to/Gekidan/scripts/tools-dir.sh):$PATH"   # put daihon, kantoku and sakka on your PATH
+sakka install --target claude   # put the Sakka skill in .claude/skills/sakka/
+sakka write                     # write the script with Sakka in a dialogue; when it validates, only the script changes are committed
+kantoku watch --once            # watch the script once
+daihon view --serve             # see what you have to do and the progress as a page at http://127.0.0.1:8787
+```
+
+- You need an agent CLI. The default is Claude Code (`claude`). Sakka and the watcher call it; they use your own sign-in of that CLI, and the commands above need no key of their own.
+- To use another agent, pick `codex` or `agy`: for Sakka, give `--target` to `sakka install` and `--agent` to `sakka write` (for example `sakka install --target codex` and `sakka write --agent codex`); for the strong model of the watcher, set `KANTOKU_STRONG_MODEL` (for example `KANTOKU_STRONG_MODEL=codex`).
+- Some things only you do: read each persona and approve it with `daihon approve persona` followed by its id (Sakka prints the command), and verify the `[manual]` checks on a real device yourself. The page of `daihon view --serve` has buttons for both.
+- Not verified yet: a person writing a script with Sakka in a dialogue (the scenario `write-script` in Gekidan's own script), and running Sakka or the watcher with an agent other than Claude Code. The commands above have been run in order on an empty project only with stand-in agents.
 
 ## Getting the latest code (for developers)
 
