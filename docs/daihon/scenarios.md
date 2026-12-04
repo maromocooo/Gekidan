@@ -159,6 +159,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `readme-own-project` [P1] @solo-dev: Gekidan の README で使い込んだ所とまだの所を読み、続けて自分のプロジェクトで使い始める
   - after: readme-english
 
+### 公開の準備
+- `license-dual` [P1] @solo-dev: 4 つのリポジトリを、使う人が MIT か Apache-2.0 を選べるライセンスで公開する
+  - after: readme-english
+
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
   - reason: 見張り役のモードで足りる。モードをあとでアプリに切り出すのは簡単だが、作ったアプリを畳むのは手間がかかる（設計メモ 2 章）
