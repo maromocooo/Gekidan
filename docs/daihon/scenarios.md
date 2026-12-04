@@ -150,6 +150,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `quick-start` [P1] @solo-dev: 好きな場所に clone し、数行のコマンドで見本の台本を 1 回見張って、未完成の所で止まるのを見る
   - risk: third-party-app
   - after: spike:headless-linux
+- `quick-start-ci` [P1] @solo-dev: push したあとの Gekidan の Linux の CI で、README の Quick start が通ったのを見る
+  - risk: third-party-app
+  - after: spike:headless-linux, quick-start
 - `readme-english` [P1] @solo-dev: 4 つのリポジトリの README を英語で読んで、何ができて、どう始めて、どこまで確かめ済みかが分かる
   - after: quick-start
 
@@ -183,9 +186,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 2026-12-04（昼）: 公開の線の条件 2（オーナー「Mac と、Linux の CI の両方で確かめる」）のため、詳細を `scenarios/quick-start.md` に書いた。上の「dev を main に入れる段のあと」「チェックの文を書き直すと多くのチェックが検証待ちに戻る」は、このときまでのこと。
     - Linux の CI で確かめるので `third-party-app` を立て、先行調査 headless-linux（可）を共有した。上の「どれにも当たらない」は、このときまでのこと。
     - 範囲を分けた（とりまとめ役の代理回答。オーナーの言葉ではない）: quick-start は、見本の台本と道具が置き場所によらず動くこと（道具の置き場所 `~/Gekidan/.tools/bin` に頼らないことを含む）まで。Gekidan 自身の台本のチェックの文と再実行用スクリプトから `~/Gekidan` を外すこと、CI でリンクを張っている所（own-ci-watch の仮決め）は、新しい行 own-script-anywhere に移した。上のオーナーの「必ず外す」は消していない。分け方をオーナーに確かめる。
+    - 2026-12-04（昼の見直し。とりまとめ役の依頼と代理回答による）: `origin/main` を読むチェック 2 つは、修正ループの中では push の前なので通らず、quick-start が門を通れなかった。CI の設定の確認は作業中のフォルダのファイルを読む形に直して quick-start に残し、push のあとでしか分からない確認は新しい行 quick-start-ci に分けた（くわしくは各詳細のメモ）。
 - 公開の線（2026-12-04 昼。オーナー）: 「ここまでできたら、Daihon と Kantoku の dev を main に入れて、公開を案内します」。
   1. browser-view と view-choices-undo の人の確認が通っている（済み）。
-  2. 好きな場所に clone して、数行のコマンドで見本の台本を 1 回見張れる。Mac と、Linux の CI の両方で確かめる → quick-start。
+  2. 好きな場所に clone して、数行のコマンドで見本の台本を 1 回見張れる。Mac と、Linux の CI の両方で確かめる → quick-start（Mac と CI の設定）と quick-start-ci（push したあとの Linux の CI の run）。
   3. README が英語を主にして読める（4 つのリポジトリ）→ readme-english。
   4. Kantoku のアプリを、ふだんとは別のデータベースで起動して、画面が開くことをオーナーが確かめる → app-separate-db。
   5. v1 の台本のプロジェクトで、`daihon status` が今までどおり動く → v1-read（通っている）。v1-read の s1-c2・s1-c3 が、v1 の見本（`Daihon/examples`）で `daihon status` と `--json` の中身を見ていて、s1-c1 が実物の v1 のプロジェクト（Kantoku）を形式チェックしているので、足りると見た（Sakka の読み）。実物の v1 のプロジェクトでも `daihon status` を確かめるなら、v1-read に足さず（「通った」でなくなるため）、別の小さな行にする。
