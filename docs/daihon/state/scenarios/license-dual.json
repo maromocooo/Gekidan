@@ -1,0 +1,198 @@
+{
+  "daihon": 2,
+  "scenario": "license-dual",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T15:52:00+09:00",
+        "def_hash": "sha256:66cd5ff4681921e72aa5b51f22fbedd6d40cde8a73e04f556096c4abac269116",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/license-dual/s1-c1.sh",
+          "exit_code": 0,
+          "log": "8 つともあり、LICENSE-MIT 4 つ・LICENSE-APACHE 4 つがそれぞれバイト単位で同じ"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T15:39:38+09:00",
+          "def_hash": "sha256:66cd5ff4681921e72aa5b51f22fbedd6d40cde8a73e04f556096c4abac269116",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 無い: Sakka/LICENSE-APACHE（強いモデルの所見: ルートでも Daihon・Kantoku・Sakka でも LICENSE-MIT と LICENSE-APACHE が 8 つとも無く、cmp で比べる前に落ちた（再実行用スクリプトは 2 回とも終了コード 1））",
+            "script": "docs/daihon/state/scripts/license-dual/s1-c1.sh",
+            "exit_code": 1,
+            "log": "無い: LICENSE-MIT\n無い: Daihon/LICENSE-MIT\n無い: Kantoku/LICENSE-MIT\n無い: Sakka/LICENSE-MIT\n無い: LICENSE-APACHE\n無い: Daihon/LICENSE-APACHE\n無い: Kantoku/LICENSE-APACHE\n無い: Sakka/LICENSE-APACHE"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T15:41:37+09:00",
+          "def_hash": "sha256:66cd5ff4681921e72aa5b51f22fbedd6d40cde8a73e04f556096c4abac269116",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/license-dual/s1-c1.sh",
+            "exit_code": 0,
+            "log": "8 つともあり、LICENSE-MIT 4 つ・LICENSE-APACHE 4 つがそれぞれバイト単位で同じ"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T15:52:00+09:00",
+        "def_hash": "sha256:58b41b96761c04470f11fce4cf953222458953d1a507dd794608099f246b8f61",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/license-dual/s1-c2.sh",
+          "exit_code": 0,
+          "log": "OK: wc -l が 202\nOK: 5 つの行がこの順にある\nOK: maromocooo は無い\nOK: @ は無い"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T15:40:15+09:00",
+          "def_hash": "sha256:58b41b96761c04470f11fce4cf953222458953d1a507dd794608099f246b8f61",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: LICENSE-APACHE がリポジトリのルートに無い（強いモデルの所見: リポジトリのルートに LICENSE-APACHE が無く（サブモジュールにも LICENSE で始まるファイルは無い）、行の数・5 つの行の順番・maromocooo と @ が無いことのどれも確かめられないので落ちた）",
+            "script": "docs/daihon/state/scripts/license-dual/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: LICENSE-APACHE がリポジトリのルートに無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T15:41:37+09:00",
+          "def_hash": "sha256:58b41b96761c04470f11fce4cf953222458953d1a507dd794608099f246b8f61",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/license-dual/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: wc -l が 202\nOK: 5 つの行がこの順にある\nOK: maromocooo は無い\nOK: @ は無い"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T15:52:01+09:00",
+        "def_hash": "sha256:b7225b5d9280a8cd72322bc2e3df1dfd4ffe80db203e80ddd4369693ccc98615",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/license-dual/s1-c3.sh",
+          "exit_code": 0,
+          "log": "OK: LICENSE-MIT の著作権の行は Copyright (c) 2026 maromocooo の 1 行だけ、2 つの文を含み、@ は無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T15:41:59+09:00",
+          "def_hash": "sha256:b7225b5d9280a8cd72322bc2e3df1dfd4ffe80db203e80ddd4369693ccc98615",
+          "evidence": {
+            "summary": "ルートの LICENSE-MIT は、Copyright で始まる行が `Copyright (c) 2026 maromocooo` の 1 行だけで、Permission… と THE SOFTWARE IS PROVIDED \"AS IS\"… の 2 つの文を含み、@ はどこにも無い（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/license-dual/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: LICENSE-MIT の著作権の行は Copyright (c) 2026 maromocooo の 1 行だけ、2 つの文を含み、@ は無い"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T15:52:01+09:00",
+        "def_hash": "sha256:d2ad8ec25a76bf2ced1ab6154019fb14018397094deee8a3043f75d77a9a51bb",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/license-dual/s2-c1.sh",
+          "exit_code": 0,
+          "log": "== Daihon\ndaihon\tMIT OR Apache-2.0\tnull\ndaihon-core\tMIT OR Apache-2.0\tnull\n== Kantoku\nkantoku-app\tMIT OR Apache-2.0\tnull\nkantoku-core\tMIT OR Apache-2.0\tnull\nkantoku-judge\tMIT OR Apache-2.0\tnull\nkantoku-cli\tMIT OR Apache-2.0\tnull\n== Sakka\nsakka\tMIT OR Apache-2.0\tnull\nOK: 7 つのパッケージがどれも license = MIT OR Apache-2.0、license_file = null"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T15:42:28+09:00",
+          "def_hash": "sha256:d2ad8ec25a76bf2ced1ab6154019fb14018397094deee8a3043f75d77a9a51bb",
+          "evidence": {
+            "summary": "Daihon（daihon・daihon-core）、Kantoku（kantoku-app・kantoku-core・kantoku-judge・kantoku-cli）、Sakka（sakka）の合わせて 7 つのパッケージが出て、どれも license が MIT OR Apache-2.0、license_file が null だった（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/license-dual/s2-c1.sh",
+            "exit_code": 0,
+            "log": "== Daihon\ndaihon\tMIT OR Apache-2.0\tnull\ndaihon-core\tMIT OR Apache-2.0\tnull\n== Kantoku\nkantoku-app\tMIT OR Apache-2.0\tnull\nkantoku-core\tMIT OR Apache-2.0\tnull\nkantoku-judge\tMIT OR Apache-2.0\tnull\nkantoku-cli\tMIT OR Apache-2.0\tnull\n== Sakka\nsakka\tMIT OR Apache-2.0\tnull\nOK: 7 つのパッケージがどれも license = MIT OR Apache-2.0、license_file = null"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T15:52:01+09:00",
+        "def_hash": "sha256:12117bc3bd5b4b2c09ee0e8466de924e8e88e37b49ec68e4bf8ce96a70204b1c",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/license-dual/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK: Kantoku/package.json の license は「MIT OR Apache-2.0」"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T15:42:58+09:00",
+          "def_hash": "sha256:12117bc3bd5b4b2c09ee0e8466de924e8e88e37b49ec68e4bf8ce96a70204b1c",
+          "evidence": {
+            "summary": "Kantoku/package.json を JSON として読み、一番上の license の値が「MIT OR Apache-2.0」であることを確かめた（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/license-dual/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: Kantoku/package.json の license は「MIT OR Apache-2.0」"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-04T15:52:02+09:00",
+        "def_hash": "sha256:b8bd9a2e9df93e002e1a0c86610834fc981010184c10e9fee2a966c682112423",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/license-dual/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: README.md: ## License / MIT・Apache あり / ./LICENSE-MIT・./LICENSE-APACHE へのリンクとファイルあり\nOK: README.ja.md: ## ライセンス / MIT・Apache あり / ./LICENSE-MIT・./LICENSE-APACHE へのリンクとファイルあり\nOK: Daihon/README.md: ## License / MIT・Apache あり / Daihon/LICENSE-MIT・Daihon/LICENSE-APACHE へのリンクとファイルあり\nOK: Daihon/README.ja.md: ## ライセンス / MIT・Apache あり / Daihon/LICENSE-MIT・Daihon/LICENSE-APACHE へのリンクとファイルあり\nOK: Kantoku/README.md: ## License / MIT・Apache あり / Kantoku/LICENSE-MIT・Kantoku/LICENSE-APACHE へのリンクとファイルあり\nOK: Kantoku/README.ja.md: ## ライセンス / MIT・Apache あり / Kantoku/LICENSE-MIT・Kantoku/LICENSE-APACHE へのリンクとファイルあり\nOK: Sakka/README.md: ## License / MIT・Apache あり / Sakka/LICENSE-MIT・Sakka/LICENSE-APACHE へのリンクとファイルあり\nOK: Sakka/README.ja.md: ## ライセンス / MIT・Apache あり / Sakka/LICENSE-MIT・Sakka/LICENSE-APACHE へのリンクとファイルあり"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T15:43:42+09:00",
+          "def_hash": "sha256:b8bd9a2e9df93e002e1a0c86610834fc981010184c10e9fee2a966c682112423",
+          "evidence": {
+            "summary": "8 つの README とも、コードブロックの外の最後の見出しが README.md では「## License」、README.ja.md では「## ライセンス」で、節に MIT と Apache の語と、同じフォルダの LICENSE-MIT・LICENSE-APACHE への相対リンクがあり、リンク先のファイルも同じフォルダにあった（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/license-dual/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md: ## License / MIT・Apache あり / ./LICENSE-MIT・./LICENSE-APACHE へのリンクとファイルあり\nOK: README.ja.md: ## ライセンス / MIT・Apache あり / ./LICENSE-MIT・./LICENSE-APACHE へのリンクとファイルあり\nOK: Daihon/README.md: ## License / MIT・Apache あり / Daihon/LICENSE-MIT・Daihon/LICENSE-APACHE へのリンクとファイルあり\nOK: Daihon/README.ja.md: ## ライセンス / MIT・Apache あり / Daihon/LICENSE-MIT・Daihon/LICENSE-APACHE へのリンクとファイルあり\nOK: Kantoku/README.md: ## License / MIT・Apache あり / Kantoku/LICENSE-MIT・Kantoku/LICENSE-APACHE へのリンクとファイルあり\nOK: Kantoku/README.ja.md: ## ライセンス / MIT・Apache あり / Kantoku/LICENSE-MIT・Kantoku/LICENSE-APACHE へのリンクとファイルあり\nOK: Sakka/README.md: ## License / MIT・Apache あり / Sakka/LICENSE-MIT・Sakka/LICENSE-APACHE へのリンクとファイルあり\nOK: Sakka/README.ja.md: ## ライセンス / MIT・Apache あり / Sakka/LICENSE-MIT・Sakka/LICENSE-APACHE へのリンクとファイルあり"
+          }
+        }
+      ]
+    }
+  }
+}

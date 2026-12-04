@@ -21,6 +21,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-04 未明: browser-view の作り直し（先に出す分）・real-check-once・rerun-before-done・script-lint・fix-stop-on-script は済んだ（とりまとめ役が確かめた事実）。作る順は watch-while-editing → fix-in-parallel → stale-on-testbed → linux-ci-pass（オーナーが 12/3 夜に決めた）。watch-while-editing の詳細を書いた。fix-in-parallel は、作る直前にオーナーが 2 つ（直す場所が重ならないことの決め方、人の記録と状態の置き場）を確かめ直すので、朝まで作らない。view-choices-undo は前の回のとおり「browser-view の作り直しのすぐあとの回」のままで、watch-while-editing との前後はオーナーの並びに無いので決めていない。portable-scripts → own-ci-watch → own-ci-linux は linux-ci-pass のあとのまま。after で縛ったのは前の回までのまま（fix-in-parallel → watch-while-editing など）。
 2026-12-04（朝）: 12/4 未明までに script-lint・fix-stop-on-script・real-check-once・browser-view の作り直し・rerun-before-done の足した分・watch-while-editing・view-choices-undo が済み、オーナーの人の記録で browser-view と view-choices-undo の全部のチェックが通った（とりまとめ役が確かめた事実）。オーナーの小さな直し 2 つを view-jump-to-todo（「あなた待ち」からカードに飛ぶ）と view-change-summary（変更を何が変わったかの 1 行と件数で読む）に、新しいシナリオを view-ask（ページの中で台本について聞ける）にした。作る順は、いますぐ view-jump-to-todo → view-change-summary（公開の線とは別。どちらを先にするかと、2 本に分けたのは Sakka の案）。そのあと公開の線: fix-in-parallel（オーナーの確認 2 つを待っている）→ stale-on-testbed と linux-ci-pass（最初の 2 本同時）→ portable-scripts → own-ci-watch → own-ci-linux → dev を main に入れる判断の材料 → quick-start → README の英語化。view-ask は公開の線のあと（オーナー。例のアプリとの前後は決まっていない）。互いに after で縛らない（新しい 3 本の after は、上に足す土台の browser-view などへのもので、作る順の縛りではない）。
 2026-12-04（昼）: オーナーが公開の線を 5 つの条件に短くした（メモの「公開の線」）。作る順は、いますぐ view-jump-to-todo の足した分 → view-change-summary（線とは別。オーナー）。そのあと線の中: quick-start → readme-english → app-separate-db →（条件 5 は v1-read で足りると見た。Sakka の読み）→ dev を main に入れる判断の材料。readme-english を quick-start のあとにしたのは、README の Quick start の節を quick-start が作るため（after でも縛った）。app-separate-db との前後はとりまとめ役の並びのまま（順は任せる、とオーナー）。fix-in-parallel を線の中に残すかは、オーナーが見積もりを見て決める。残すなら、オーナーの (3) のとおり own-script-anywhere を先に作り（after で縛った）、quick-start のあとに own-script-anywhere → fix-in-parallel を置く。recheck-base-merged・copy-link-build-only・fix-stop-owner-return（朝の報告でオーナーが「お勧めどおり」とした 3 つ）をいつ作るか（公開の前か後か）は、とりまとめ役がオーナーに聞いている。12/4 朝の並び（fix-in-parallel → stale-on-testbed と linux-ci-pass → portable-scripts → own-ci-watch → own-ci-linux → … → quick-start → README の英語化）は、この回の並びで置き換えた。線の外に出す候補の行は、オーナーが決めるまでそのまま残す（候補の案はメモの「公開の線」）。
+2026-12-04（夕）: オーナーが線の外を決めた（候補の表のとおり、戻すものは無い。fix-in-parallel と own-script-anywhere も線の外。recheck-base-merged・copy-link-build-only・fix-stop-owner-return は公開のあと）。readme-own-project（Gekidan の README の Project status を具体的にし、Quick start の次に「自分のプロジェクトで使い始める」節を足す）を足した。線の中の残りは app-separate-db（オーナーの人の確認待ち）と readme-own-project で、どちらも公開の案内の前に作る。dev を main に入れるのは readme-own-project を待たなくてよいが、案内の前に入れる（オーナー）。互いに after で縛らない（readme-own-project の after: readme-english は、README の英語の土台の上に足すため）。
 
 ## シナリオ
 
@@ -155,6 +156,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: spike:headless-linux, quick-start
 - `readme-english` [P1] @solo-dev: 4 つのリポジトリの README を英語で読んで、何ができて、どう始めて、どこまで確かめ済みかが分かる
   - after: quick-start
+- `readme-own-project` [P1] @solo-dev: Gekidan の README で使い込んだ所とまだの所を読み、続けて自分のプロジェクトで使い始める
+  - after: readme-english
+
+### 公開の準備
+- `license-dual` [P1] @solo-dev: 4 つのリポジトリを、使う人が MIT か Apache-2.0 を選べるライセンスで公開する
+  - after: readme-english
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
@@ -195,13 +202,21 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   5. v1 の台本のプロジェクトで、`daihon status` が今までどおり動く → v1-read（通っている）。v1-read の s1-c2・s1-c3 が、v1 の見本（`Daihon/examples`）で `daihon status` と `--json` の中身を見ていて、s1-c1 が実物の v1 のプロジェクト（Kantoku）を形式チェックしているので、足りると見た（Sakka の読み）。実物の v1 のプロジェクトでも `daihon status` を確かめるなら、v1-read に足さず（「通った」でなくなるため）、別の小さな行にする。
   - 線の外に出す候補（Sakka の案。オーナーが決めるまで行はそのまま）: 12/4 朝の並びのうち 5 つの条件に要らないもの = stale-on-testbed、linux-ci-pass（r7 の README の一文は readme-english でも入れる。Linux の CI での確認は quick-start が Gekidan の CI で行う）、watch-on-linux、portable-scripts、own-ci-watch、own-ci-linux、daemon-auto-fix、view-ask（オーナーがすでに線のあとと言った）。fix-in-parallel と own-script-anywhere はオーナーが見積もりを見て決める（とりまとめ役のお勧めは線の外）。recheck-base-merged・copy-link-build-only・fix-stop-owner-return の時期は、とりまとめ役がオーナーに聞いている。
   - 線の外に出すと決まったら、出した行は消さずに残し（GitHub の Issue に積むのは行の外の話）、先行調査の期限（own-script-macos-ci は 12/10、agent-skill-load は 12/16）を延ばすかを決める。今回は期限を変えていない。
+  - 2026-12-04（夕。オーナー）: 「線の外の表は、そのままで OK です。戻すものはありません。」上の候補はどれも線の外（公開のあと）。fix-in-parallel も線の外に出した（オーナー）。own-script-anywhere は fix-in-parallel の土台なので、一緒に公開のあと（Sakka の読み）。recheck-base-merged・copy-link-build-only・fix-stop-owner-return は「3 つとも、公開のあとで作って OK です」（オーナー）。行はどれも消さずに残した。
+  - 2026-12-04（夕。オーナー「先行調査の期限は、案のとおり Sakka に延ばしてもらってください」）: own-script-macos-ci（12/10）と agent-skill-load（12/16）の期限を、ask-agent-readonly と同じ 2027-01-08 に延ばした（日付はとりまとめ役の代理回答。どちらも線の外に回るため）。公開の線が終わる見込みの日が決まったら、3 つまとめて直す。問いと合格条件は変えていない（記録した結果は無く、定義も変わらない）。
+  - 2026-12-04（夕。オーナー）: 条件 5 は「v1-read の通過で足ります」。上の Sakka の読みのとおりで、別の小さな行は足さない。
+  - 2026-12-04（夕。オーナー）: 線の中に readme-own-project を足した（Project status を台本の状態の事実に合わせて具体的にすることと、Quick start の次の「自分のプロジェクトで使い始める」節）。公開を案内する前に作る。dev を main に入れるのは、これを待たなくてよい。
+  - 2026-12-04（夕。オーナー）: 仮決め 5 つ（一覧の行のリンクは開かずに飛ぶだけ／Quick start の「数行」は 5 行以内／README に確かめ済みの範囲を正直に書く／push のあとの CI の確認は quick-start-ci に分ける／アプリの確認は `npm run tauri dev` で起動する）は、そのままでよい。
+  - 台本の外に積むもの（オーナーが Issue でよいとしたもの。この台本には書かない）: 道具の出す文を英語にすること、`kantoku watch --ignore-dependencies`（開発役が要件の外に足した口）を台本に後追いで足すこと。
 - readme-english・app-separate-db: 2026-12-04（昼）。公開の線の条件 3・4 のために足し、詳細も書いた。くわしくは各詳細のメモ。どちらもリスクフラグの条件に当たらない。P1 は公開の線の条件のため（Sakka の案）。readme-english は linux-ci-pass の r7（アプリは macOS のみ、見張りと CLI は Linux でも動く）を同じ文で受け持つ。
+- readme-own-project: 2026-12-04（夕）。オーナーの答えのうち、Gekidan の README の 2 つの直し（Project status を具体的にする、Quick start の次に「自分のプロジェクトで使い始める」節を足す）を、修正ループ 1 本で作れるように 1 行にまとめた。readme-english は全部のチェックが通っているので、そこに足さず、定義も変えなかった（Sakka の判断。入れ方は任せる、とのとりまとめ役の依頼）。リスクフラグの条件にはどれも当たらない。P1 は公開の案内の前に要るため（Sakka の案）。くわしくは詳細のメモ。
 - recheck-base-merged・copy-link-build-only・fix-stop-owner-return: 2026-12-04（昼）。朝の報告でオーナーが「お勧めどおり」とした 3 つ（修正ループの判定の穴、写しのリンクを絞る、fix-stop-on-script の 2 つ）。recheck-before-merge・watch-while-editing・fix-stop-on-script は全部のチェックが通っているので、そこに足さず（足すと「通った」でなくなる）、定義も変えずに、別の小さなシナリオにした（view-jump-to-todo と同じ扱い。Sakka の判断。入れ方は任せる、とのとりまとめ役の依頼）。詳細も書いた。fix-stop-owner-return の `multi-machine` は、Air のブラウザからページのボタンを押すため（view-choices-undo と同じ。先行調査は browser-view-access を共有）。ほかの 2 本はリスクフラグの条件に当たらない。P1・P1・P2 の理由は各詳細のメモ。
 - own-script-anywhere: 2026-12-04（昼）。オーナーの fix-in-parallel の答え (3)「quick-start のうち ~/Gekidan の前提を外す部分を、fix-in-parallel の前に作ってください」のうち、Gekidan 自身の台本の分を受ける行（quick-start との分け方は quick-start のメモ）。fix-in-parallel を after でこの行に縛った（2 つの作業場所でスクリプトが重なっても動くことが、並べて回す前提のため）。詳細はまだ書かない（fix-in-parallel を線の中に残すかを、オーナーが見積もりを見て決める）。
   - 数（12/4 昼。とりまとめ役が確かめた事実）: 自動のチェック 320 個のうち 207 個が通っていて、そのうち 124 個が文の中に `~/Gekidan` を含む（製品のファイルや実行ファイル・`--root` を指すもの 14、見本を `~/Gekidan/Daihon/examples` から写すもの 78、作業用フォルダだけのもの 32）。文を全部書き換えると 124 個が検証待ちに戻り、強いモデルの確かめ直しは 3〜4 時間（1 個あたり中央値 79 秒、平均 121 秒）。ポートはどれも 1 つのシナリオの中だけで使われ、作業用フォルダの名前が 2 つのシナリオで重なるのは 2 組（`try-rerun`、`fake-bin`）。
   - 要件の案（詳細を書くときに r として移す）: Gekidan 自身の台本のチェックの文と再実行用スクリプトが、`~/Gekidan`・`$HOME/Gekidan` を直接指さず、リポジトリのルート（再実行用スクリプトのカレントディレクトリ）から辿る。道具の実行ファイルは、決まった置き場所ではなく、PATH かルートからの場所で決める。同じスクリプトが 2 つの作業場所で同時に走っても、ぶつからない（置き場所・作業用フォルダ・ポート）。ポートと作業用フォルダは、台本全体の見張り直しだけを 1 本ずつにすれば（約 4 分）直さずに済むなら、安いほうでよい（オーナー）。
   - 12/4 昼に書いた新しいチェック（quick-start・readme-english・app-separate-db の自動の確認、recheck-base-merged・copy-link-build-only・fix-stop-owner-return）は、はじめから `~/Gekidan` を文に書かず、ルートからの場所で書いた（書き換えの数を増やさないため。Sakka の判断）。
   - P2 は、自分のプロダクトに Gekidan を使うだけなら要らず、fix-in-parallel と、ほかの人が Gekidan 自身の台本を回すときに要るため（Sakka の案）。リスクフラグの条件にはどれも当たらない（スクリプトの文字列と手元の見張りで確かめる）。
+  - 2026-12-04（夕。オーナー）: fix-in-parallel と一緒に線の外（公開のあと）。作るときは、オーナーが選んだ B の形（書き換えは 14 個だけ、残りは Kantoku が作業場所ごとに置き場を差し替える）にする。全部を書き換える A は portable-scripts と一緒にやる（くわしくは fix-in-parallel のメモ）。
 - stale-on-testbed: オーナーの改善点（2026-12-03）。stale-on-edit に足さず別の行にしたのは、stale-on-edit の 1 行が「Sakka が手順を書き換えた」ときだけを言っていて、通過済みの P0 にチェックを足すと「通った」でなくなるため（Sakka の案）。
   - after: rerun-before-done は、原本の場所（試験台・見本の原本を置く場所）の決め方を rerun-before-done の r7 で作り、それを使うため（作る順の縛りだけではない）。
   - P1 は rerun-before-done と同じ（「通った」が当てになることは毎日の使い方に要る。Sakka の案）。リスクフラグの条件にはどれも当たらない（入力の変化で以前の結果を捨てる仕組みは、ビルドやテストの結果を貯めておく道具にある）。
@@ -235,6 +250,11 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
     - 同じ再実行用スクリプトが 2 つの作業場所で同時に走っても、ぶつからない（置き場所・作業用フォルダ・ポート）。オーナーの数（main の 59a53cd の台本）: 再実行用スクリプト 204 本のうち、70 本が `~/Gekidan` か `$HOME/Gekidan` を直接指し、32 本が `~/Gekidan/.tmp/` の決まった名前の作業用フォルダを使い、20 本が決まったポート（17 本は 18787）を使う。このままだと、2 つの作業場所で見張りが重なったときに、どちらも元の `~/Gekidan` の実行ファイルを確かめ、作業用フォルダを消し合い、ポートを取り合う。前提を外す作業は own-script-anywhere（after で縛った）
   - 作る前に要ること（オーナー）: own-script-anywhere を先に作る。チェックの文を変えると検証待ちに戻るので、作り始める前に、何個が戻り、確かめ直しにどのくらいかかるかの見積もりを出す（とりまとめ役が 12/4 昼に出した。数は own-script-anywhere のメモ）。最初の 2 本同時（stale-on-testbed と linux-ci-pass）が、上の決まりで本当に重ならないかも先に確かめる。
     - 12/4 昼にとりまとめ役が確かめた事実: フォルダやクレートの粒度で見ると、stale-on-testbed と linux-ci-pass は重なる（どちらも `daihon-core` の状態・`daihon status`・ページを直す）。linux-ci-pass の r6（CI の run を根拠にした記録の口）を切り出せば、残りは重ならない。
+  - 2026-12-04（夕。オーナー）: 「fix-in-parallel は線の外に出します。公開のあとに作るときは、案のとおり B を土台にして、A は portable-scripts と一緒にやる形で OK です。最初の 2 本同時の組は、linux-ci-pass から r6 を切り出してから組んでください。」公開のあとに作るときの順と形:
+    - B（土台。own-script-anywhere の作り方）: Gekidan 自身の台本のチェックの文のうち、製品のファイルや実行ファイル・`--root` を `~/Gekidan` で指している 14 個だけを書き換え、残り（見本を写すもの、作業用フォルダだけのもの）は、Kantoku が作業場所ごとに置き場を差し替える。検証待ちに戻るのは 14 個（とりまとめ役が確かめた数）。
+    - A: `~/Gekidan` を含む文を全部（通っている 124 個）書き換えるのは、portable-scripts と一緒にやる（portable-scripts はどのみちチェックの文を書き換える回のため）。
+    - 最初の 2 本同時の組（stale-on-testbed と linux-ci-pass）を組む前に、linux-ci-pass の r6（CI の run を根拠にした記録の口）を別の行に切り出す。r6 は stale-on-testbed と同じ `daihon-core` の状態・`daihon status`・ページを直すため。切り出すのは組を組むときにする（とりまとめ役の代理回答。公開の前の台本の変更を小さくするため。linux-ci-pass は 11 個とも記録が無いので、切り出しても検証待ちに戻るものは無い）。
+    - 要件の案と、作る前に要ること（上）は変えていない。詳細は、作る直前に書く。
 - fix-stop-on-script: 2026-12-03（15 回目。オーナー）。「開発役が『製品ではなく台本の側の食い違い』と報告したときは、残りの試行を回さずに、その時点で修正ループを止めて、詰まりとして Sakka に渡す。開発役の報告に『原因は製品か、台本か、分からないか』の欄を持たせて、『台本』なら即座に止める。Sakka が仕分けて、台本の側ではないと判断したときは、修正ループに戻す」。12/3 の recheck-before-merge の s6-c1 と script-lint の s7-c1 で、開発役は 2 回目の試行で食い違いと報告したのに、3 回目まで回った。
   - rerun-before-done に足さず別の行にしたのは、rerun-before-done の 1 行が「終わったと言う前に再実行を自分で走らせる」ことで、止まり方と Sakka から戻る道はそこに入らないため。rerun-before-done の r6（食い違ったら自分で直さずに詰まりとして報告する）は変えず、この行はその報告に原因の欄を足して、止まり方を決める（Sakka の判断）。
   - after: recheck-before-merge は、Sakka が仕分けたあとに戻す先を、recheck-before-merge の修正ループの順番待ちにしたため（作る順の縛りではない。recheck-before-merge は通っている）。
