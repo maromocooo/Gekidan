@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T12:11:48+09:00",
-        "def_hash": "sha256:5d0d35c3ed92b1d2621fdd26b6dc647a989378a7ce1699735c56c4c4ab2ea8c3",
+        "at": "2026-12-04T12:45:22+09:00",
+        "def_hash": "sha256:988ec32c134fd3feb2ba4c7089ef691db98e35e9dc262c8fac69bd8999ede9c2",
         "evidence": {
           "script": "docs/daihon/state/scripts/quick-start/s1-c1.sh",
           "exit_code": 0,
-          "log": "OK: url https://github.com/maromocooo/Daihon.git\nOK: url https://github.com/maromocooo/Kantoku.git\nOK: url https://github.com/maromocooo/Sakka.git\nOK: コードブロックは 1 つ\nOK: git と Rust が書いてある\nOK: コマンドは 4 行\nOK: 最初の行が clone の行\nOK: 止まった所はわざと作っていない所だと書いてある"
+          "log": "[submodule \"Daihon\"]\n\tpath = Daihon\n\turl = https://github.com/maromocooo/Daihon.git\n\tbranch = dev\n[submodule \"Kantoku\"]\n\tpath = Kantoku\n\turl = https://github.com/maromocooo/Kantoku.git\n\tbranch = dev\n[submodule \"Sakka\"]\n\tpath = Sakka\n\turl = https://github.com/maromocooo/Sakka.git\n\tbranch = main\nOK: .gitmodules の url 3 つは https://github.com/maromocooo/、Quick start はコマンド 4 行で条件を満たす"
         }
       },
       "history": [
@@ -39,6 +39,42 @@
             "exit_code": 0,
             "log": "OK: url https://github.com/maromocooo/Daihon.git\nOK: url https://github.com/maromocooo/Kantoku.git\nOK: url https://github.com/maromocooo/Sakka.git\nOK: コードブロックは 1 つ\nOK: git と Rust が書いてある\nOK: コマンドは 4 行\nOK: 最初の行が clone の行\nOK: 止まった所はわざと作っていない所だと書いてある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:11:48+09:00",
+          "def_hash": "sha256:5d0d35c3ed92b1d2621fdd26b6dc647a989378a7ce1699735c56c4c4ab2ea8c3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: url https://github.com/maromocooo/Daihon.git\nOK: url https://github.com/maromocooo/Kantoku.git\nOK: url https://github.com/maromocooo/Sakka.git\nOK: コードブロックは 1 つ\nOK: git と Rust が書いてある\nOK: コマンドは 4 行\nOK: 最初の行が clone の行\nOK: 止まった所はわざと作っていない所だと書いてある"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-04T12:28:38+09:00",
+          "def_hash": "sha256:5d0d35c3ed92b1d2621fdd26b6dc647a989378a7ce1699735c56c4c4ab2ea8c3",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: コードブロックのあとに、止まった所が見本の試験台でわざと作っていない所だという説明が無い",
+            "script": "docs/daihon/state/scripts/quick-start/s1-c1.sh",
+            "exit_code": 1,
+            "log": "OK: url https://github.com/maromocooo/Daihon.git\nOK: url https://github.com/maromocooo/Kantoku.git\nOK: url https://github.com/maromocooo/Sakka.git\nOK: コードブロックは 1 つ\nOK: git と Rust が書いてある\nOK: コマンドは 4 行\nOK: 最初の行が clone の行\nNG: コードブロックのあとに、止まった所が見本の試験台でわざと作っていない所だという説明が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T12:32:55+09:00",
+          "def_hash": "sha256:988ec32c134fd3feb2ba4c7089ef691db98e35e9dc262c8fac69bd8999ede9c2",
+          "evidence": {
+            "summary": ".gitmodules の url 3 つはどれも https://github.com/maromocooo/ で始まり、Quick start には Git と Rust が書いてあり、コードブロックは 1 つでコマンドは 4 行、最初の行は指定の git clone、禁止の語は無く、ブロックのあとの段落に `sample-cli` と `handoff` と「left unfinished on purpose」がある",
+            "script": "docs/daihon/state/scripts/quick-start/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[submodule \"Daihon\"]\n\tpath = Daihon\n\turl = https://github.com/maromocooo/Daihon.git\n\tbranch = dev\n[submodule \"Kantoku\"]\n\tpath = Kantoku\n\turl = https://github.com/maromocooo/Kantoku.git\n\tbranch = dev\n[submodule \"Sakka\"]\n\tpath = Sakka\n\turl = https://github.com/maromocooo/Sakka.git\n\tbranch = main\nOK: .gitmodules の url 3 つは https://github.com/maromocooo/、Quick start はコマンド 4 行で条件を満たす"
+          }
         }
       ]
     },
@@ -46,12 +82,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T12:11:57+09:00",
+        "at": "2026-12-04T12:45:30+09:00",
         "def_hash": "sha256:78d0a6c197b030da99b6899eaef671bf655c585e7f7dbba5a5747c1d23257074",
         "evidence": {
           "script": "docs/daihon/state/scripts/quick-start/s2-c1.sh",
           "exit_code": 0,
-          "log": "打つコマンド（2 行）:\n  scripts/build-tools.sh     # daihon・kantoku・sakka を clone の中でビルドする（CARGO_TARGET_DIR があればそこに）\n  scripts/watch-example.sh   # 見本の台本を .quick-start/example/ に写して、モデルなしで 1 回見張る\n写した: 762 ファイル → .tmp/qs-mac/elsewhere/gk\n---- 出力の最後の 20 行 ----\n    session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n    session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.zjgURMrlEg/state/notifications.log: No such file or directory\n    hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n\n==> 見張りが止まったチェック:\n      done-notify/s1-c2\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: cargo-target/release/daihon がある\nOK: cargo-target/release/kantoku がある\nOK: cargo-target/release/sakka がある\nOK: 写しの中に target フォルダは無い\nOK: session-start s1-c1 が通った\nOK: session-start s1-c2 が通った\nOK: session-handoff s1-c2 が落ちた\nOK: 最後の数行に止まったチェック（session-handoff s1-c2）が出ている\nOK: 最後の数行に、見本の試験台でわざと作っていない所だと出ている"
+          "log": "打つコマンド（2 行）:\n  scripts/build-tools.sh     # build daihon, kantoku and sakka inside the clone (or in CARGO_TARGET_DIR if set)\n  scripts/watch-example.sh   # copy the sample script to .quick-start/example/ and watch it once without a model\n写した: 773 ファイル → .tmp/qs-mac/elsewhere/gk\n---- 出力の最後の 20 行 ----\n    session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n    session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.MkUSnt4g9g/state/notifications.log: No such file or directory\n    hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n\n==> 見張りが止まったチェック:\n      done-notify/s1-c2\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: cargo-target/release/daihon がある\nOK: cargo-target/release/kantoku がある\nOK: cargo-target/release/sakka がある\nOK: 写しの中に target フォルダは無い\nOK: session-start s1-c1 が通った\nOK: session-start s1-c2 が通った\nOK: session-handoff s1-c2 が落ちた\nOK: 最後の数行に止まったチェック（session-handoff s1-c2）が出ている\nOK: 最後の数行に、見本の試験台でわざと作っていない所だと出ている"
         }
       },
       "history": [
@@ -79,6 +115,39 @@
             "exit_code": 0,
             "log": "打つコマンド（2 行）:\n  scripts/build-tools.sh     # daihon・kantoku・sakka を clone の中でビルドする（CARGO_TARGET_DIR があればそこに）\n  scripts/watch-example.sh   # 見本の台本を .quick-start/example/ に写して、モデルなしで 1 回見張る\n写した: 760 ファイル → .tmp/qs-mac/elsewhere/gk\n---- 出力の最後の 20 行 ----\n    session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n    session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.X45Rg0rAmE/state/notifications.log: No such file or directory\n    hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n\n==> 見張りが止まったチェック:\n      done-notify/s1-c2\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: cargo-target/release/daihon がある\nOK: cargo-target/release/kantoku がある\nOK: cargo-target/release/sakka がある\nOK: 写しの中に target フォルダは無い\nOK: session-start s1-c1 が通った\nOK: session-start s1-c2 が通った\nOK: session-handoff s1-c2 が落ちた\nOK: 最後の数行に止まったチェック（session-handoff s1-c2）が出ている\nOK: 最後の数行に、見本の試験台でわざと作っていない所だと出ている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:11:57+09:00",
+          "def_hash": "sha256:78d0a6c197b030da99b6899eaef671bf655c585e7f7dbba5a5747c1d23257074",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start/s2-c1.sh",
+            "exit_code": 0,
+            "log": "打つコマンド（2 行）:\n  scripts/build-tools.sh     # daihon・kantoku・sakka を clone の中でビルドする（CARGO_TARGET_DIR があればそこに）\n  scripts/watch-example.sh   # 見本の台本を .quick-start/example/ に写して、モデルなしで 1 回見張る\n写した: 762 ファイル → .tmp/qs-mac/elsewhere/gk\n---- 出力の最後の 20 行 ----\n    session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n    session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.zjgURMrlEg/state/notifications.log: No such file or directory\n    hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n\n==> 見張りが止まったチェック:\n      done-notify/s1-c2\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: cargo-target/release/daihon がある\nOK: cargo-target/release/kantoku がある\nOK: cargo-target/release/sakka がある\nOK: 写しの中に target フォルダは無い\nOK: session-start s1-c1 が通った\nOK: session-start s1-c2 が通った\nOK: session-handoff s1-c2 が落ちた\nOK: 最後の数行に止まったチェック（session-handoff s1-c2）が出ている\nOK: 最後の数行に、見本の試験台でわざと作っていない所だと出ている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:28:47+09:00",
+          "def_hash": "sha256:78d0a6c197b030da99b6899eaef671bf655c585e7f7dbba5a5747c1d23257074",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start/s2-c1.sh",
+            "exit_code": 0,
+            "log": "打つコマンド（2 行）:\n  scripts/build-tools.sh     # build daihon, kantoku and sakka inside the clone (or in CARGO_TARGET_DIR if set)\n  scripts/watch-example.sh   # copy the sample script to .quick-start/example/ and watch it once without a model\n写した: 770 ファイル → .tmp/qs-mac/elsewhere/gk\n---- 出力の最後の 20 行 ----\n    session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n    session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.HTpGrtstN5/state/notifications.log: No such file or directory\n    hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n\n==> 見張りが止まったチェック:\n      done-notify/s1-c2\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: cargo-target/release/daihon がある\nOK: cargo-target/release/kantoku がある\nOK: cargo-target/release/sakka がある\nOK: 写しの中に target フォルダは無い\nOK: session-start s1-c1 が通った\nOK: session-start s1-c2 が通った\nOK: session-handoff s1-c2 が落ちた\nOK: 最後の数行に止まったチェック（session-handoff s1-c2）が出ている\nOK: 最後の数行に、見本の試験台でわざと作っていない所だと出ている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:32:59+09:00",
+          "def_hash": "sha256:78d0a6c197b030da99b6899eaef671bf655c585e7f7dbba5a5747c1d23257074",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start/s2-c1.sh",
+            "exit_code": 0,
+            "log": "打つコマンド（2 行）:\n  scripts/build-tools.sh     # build daihon, kantoku and sakka inside the clone (or in CARGO_TARGET_DIR if set)\n  scripts/watch-example.sh   # copy the sample script to .quick-start/example/ and watch it once without a model\n写した: 770 ファイル → .tmp/qs-mac/elsewhere/gk\n---- 出力の最後の 20 行 ----\n    session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n    session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.Z2mJPMMjMc/state/notifications.log: No such file or directory\n    hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n\n==> 見張りが止まったチェック:\n      done-notify/s1-c2\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: cargo-target/release/daihon がある\nOK: cargo-target/release/kantoku がある\nOK: cargo-target/release/sakka がある\nOK: 写しの中に target フォルダは無い\nOK: session-start s1-c1 が通った\nOK: session-start s1-c2 が通った\nOK: session-handoff s1-c2 が落ちた\nOK: 最後の数行に止まったチェック（session-handoff s1-c2）が出ている\nOK: 最後の数行に、見本の試験台でわざと作っていない所だと出ている"
+          }
         }
       ]
     },
@@ -86,12 +155,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T12:12:04+09:00",
-        "def_hash": "sha256:45c193b0fad8b52b90fdd37e760ad9a0d9cd3959c9579de7fc782fafe91aba6a",
+        "at": "2026-12-04T12:45:37+09:00",
+        "def_hash": "sha256:8b4ac25608efa64a9bbd5b25082db4bf37fb03372e8071b5b533211b431f4fcb",
         "evidence": {
           "script": "docs/daihon/state/scripts/quick-start/s2-c2.sh",
           "exit_code": 0,
-          "log": "README に書かれた作業用のフォルダ: .quick-start/example\n写した: 762 ファイル\n---- Quick start の出力の最後の 5 行 ----\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: git status --porcelain は何も出さない\nOK: jq は script を出した"
+          "log": "OK: README の Quick start の節のコードブロックの外に `.quick-start/example/` がコードとして書いてある\n写した: 773 ファイル\n---- Quick start の出力の最後の 5 行 ----\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: git status --porcelain は何も出さない\nOK: jq は script を出した"
         }
       },
       "history": [
@@ -107,6 +176,42 @@
             "exit_code": 0,
             "log": "README に書かれた作業用のフォルダ: .quick-start/example\n写した: 760 ファイル\n---- Quick start の出力の最後の 5 行 ----\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: git status --porcelain は何も出さない\nOK: jq は script を出した"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:12:04+09:00",
+          "def_hash": "sha256:45c193b0fad8b52b90fdd37e760ad9a0d9cd3959c9579de7fc782fafe91aba6a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start/s2-c2.sh",
+            "exit_code": 0,
+            "log": "README に書かれた作業用のフォルダ: .quick-start/example\n写した: 762 ファイル\n---- Quick start の出力の最後の 5 行 ----\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: git status --porcelain は何も出さない\nOK: jq は script を出した"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-04T12:28:47+09:00",
+          "def_hash": "sha256:45c193b0fad8b52b90fdd37e760ad9a0d9cd3959c9579de7fc782fafe91aba6a",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: README の Quick start に作業用のフォルダ（見本の写しの場所）が書かれていない",
+            "script": "docs/daihon/state/scripts/quick-start/s2-c2.sh",
+            "exit_code": 1,
+            "log": "NG: README の Quick start に作業用のフォルダ（見本の写しの場所）が書かれていない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-04T12:34:28+09:00",
+          "def_hash": "sha256:8b4ac25608efa64a9bbd5b25082db4bf37fb03372e8071b5b533211b431f4fcb",
+          "evidence": {
+            "summary": "README の Quick start の節のコードブロックの外に `.quick-start/example/` がコードとして書いてあり、写しで Quick start を打ったあと `git status --porcelain` は何も出さず、`.quick-start/example/` での `jq` は `script` を出した（再実行用スクリプトは続けて 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/quick-start/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README の Quick start の節のコードブロックの外に `.quick-start/example/` がコードとして書いてある\n写した: 770 ファイル\n---- Quick start の出力の最後の 5 行 ----\n      done-notify/s2-c1\n      session-handoff/s1-c2\n      session-handoff/s2-c1\n    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。\n    記録は .quick-start/example/daihon/state/ にあります（見本の原本は変わっていません）。\n----\nOK: git status --porcelain は何も出さない\nOK: jq は script を出した"
+          }
         }
       ]
     },
@@ -114,7 +219,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-04T12:12:04+09:00",
+        "at": "2026-12-04T12:45:37+09:00",
         "def_hash": "sha256:b517885fb0bcbb59e731eb6264c65b35d6b884666019e98756982e52738522eb",
         "evidence": {
           "script": "docs/daihon/state/scripts/quick-start/s3-c1.sh",
@@ -131,6 +236,39 @@
           "def_hash": "sha256:b517885fb0bcbb59e731eb6264c65b35d6b884666019e98756982e52738522eb",
           "evidence": {
             "summary": ".github/workflows/quick-start.yml は runs-on: ubuntu-latest で、on に main への push と pull_request があり、pull_request_target は無く、permissions は contents: read だけ、uses は actions/checkout@v7 と actions/cache@v6 だけで、README.md の Quick start のコードブロックを awk で読み出して bash で打つ手順があり、sudo と apt はどこにも無い",
+            "script": "docs/daihon/state/scripts/quick-start/s3-c1.sh",
+            "exit_code": 0,
+            "log": "quick-start.yml\n== .github/workflows/quick-start.yml\nOK: runs-on: ubuntu-latest\nOK: on: に main への push がある\nOK: on: に pull_request がある\nOK: pull_request_target は無い\nOK: permissions: は contents: read だけ\nOK: uses: は actions/checkout と actions/cache だけ: actions/checkout@v7 actions/cache@v6 \nOK: README.md の Quick start を読み出して打つ手順がある\nOK: sudo と apt はどこにも無い\nOK: すべて確かめた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:12:04+09:00",
+          "def_hash": "sha256:b517885fb0bcbb59e731eb6264c65b35d6b884666019e98756982e52738522eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start/s3-c1.sh",
+            "exit_code": 0,
+            "log": "quick-start.yml\n== .github/workflows/quick-start.yml\nOK: runs-on: ubuntu-latest\nOK: on: に main への push がある\nOK: on: に pull_request がある\nOK: pull_request_target は無い\nOK: permissions: は contents: read だけ\nOK: uses: は actions/checkout と actions/cache だけ: actions/checkout@v7 actions/cache@v6 \nOK: README.md の Quick start を読み出して打つ手順がある\nOK: sudo と apt はどこにも無い\nOK: すべて確かめた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:28:47+09:00",
+          "def_hash": "sha256:b517885fb0bcbb59e731eb6264c65b35d6b884666019e98756982e52738522eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start/s3-c1.sh",
+            "exit_code": 0,
+            "log": "quick-start.yml\n== .github/workflows/quick-start.yml\nOK: runs-on: ubuntu-latest\nOK: on: に main への push がある\nOK: on: に pull_request がある\nOK: pull_request_target は無い\nOK: permissions: は contents: read だけ\nOK: uses: は actions/checkout と actions/cache だけ: actions/checkout@v7 actions/cache@v6 \nOK: README.md の Quick start を読み出して打つ手順がある\nOK: sudo と apt はどこにも無い\nOK: すべて確かめた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-04T12:34:28+09:00",
+          "def_hash": "sha256:b517885fb0bcbb59e731eb6264c65b35d6b884666019e98756982e52738522eb",
+          "evidence": {
             "script": "docs/daihon/state/scripts/quick-start/s3-c1.sh",
             "exit_code": 0,
             "log": "quick-start.yml\n== .github/workflows/quick-start.yml\nOK: runs-on: ubuntu-latest\nOK: on: に main への push がある\nOK: on: に pull_request がある\nOK: pull_request_target は無い\nOK: permissions: は contents: read だけ\nOK: uses: は actions/checkout と actions/cache だけ: actions/checkout@v7 actions/cache@v6 \nOK: README.md の Quick start を読み出して打つ手順がある\nOK: sudo と apt はどこにも無い\nOK: すべて確かめた"

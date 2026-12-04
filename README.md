@@ -1,61 +1,76 @@
 # Gekidan
 
-Gekidan（劇団）は、シナリオ駆動で開発するための道具をまとめたエコシステムです。
-「ユーザーがこう使う」という台本を先に書き、開発がその台本どおりに進んでいるかを見張ります。
+**English** | [日本語](README.ja.md)
 
-| 名前 | 役割 | 置き場所 |
+Gekidan (劇団, *"theater company"*) is an ecosystem of tools for scenario-driven development with coding agents.
+You first write a script of how users will actually use the product, and then the tools watch whether development follows that script.
+
+| Name | Role | Where |
 |---|---|---|
-| [Daihon](https://github.com/maromocooo/Daihon)（台本） | 台本の形式と、読み書き・形式チェックの共通クレート | `Daihon/` |
-| [Sakka](https://github.com/maromocooo/Sakka)（作家） | ユーザーと対話しながら台本を書くエージェント | `Sakka/` |
-| [Kantoku](https://github.com/maromocooo/Kantoku)（監督） | 開発を動かし、見張る。デーモンと通知もここ | `Kantoku/` |
-| Yakusha（役者） | ペルソナとして使ってみる AI ユーザー。Kantoku の見張り役のモード | `Kantoku/` の中 |
+| [Daihon](https://github.com/maromocooo/Daihon) (台本, *"script"*) | The script format and the shared crate that reads, writes and validates it (`daihon-core`), plus the `daihon` command to see progress | `Daihon/` |
+| [Sakka](https://github.com/maromocooo/Sakka) (作家, *"playwright"*) | The agent that writes the script with you in a dialogue: spec, personas, scenarios, requirements and steps | `Sakka/` |
+| [Kantoku](https://github.com/maromocooo/Kantoku) (監督, *"director"*) | Runs and watches the development: the watcher, the fix loop, the daemon, notices and the desktop app | `Kantoku/` |
+| Yakusha (役者, *"actor"*) | An AI user that plays a persona and tries the product without seeing the steps; it is a mode of the Kantoku watcher | inside `Kantoku/` |
 
-このリポジトリは親で、3 つをサブモジュールとして束ねています。
+This repository is the parent: it bundles the three repositories as Git submodules.
 
-## このリポジトリにあるもの
+The desktop app (the Kantoku app) runs on macOS only; the watcher and the command-line tools (`daihon`, `kantoku`, `sakka`) also run on Linux.
 
-- `docs/gekidan-design.md` — 全体の設計メモ。【方針】【合意】【仮決め】のラベルつき
-- `docs/daihon/` — Gekidan 自身の台本（Daihon v2 形式。macOS では `daihon/` がサブモジュールの `Daihon/` とぶつかるので `docs/` の下に置き、`.daihon.toml` で指す）。Gekidan を使う人の使い方をシナリオにしたもので、開発の受け入れ条件
-- `CLAUDE.md`／`AGENTS.md` — エージェントが作業するときの決まり（中身は同じ）
+## Project status
+
+Gekidan is a young project. Some parts are verified and some parts are not verified yet.
+You can see how far it has come in Gekidan's own script (`docs/daihon/`). After building the tools (see Quick start below), run this at the repository root:
+
+```bash
+export PATH="$(scripts/tools-dir.sh):$PATH"            # use the tools built by scripts/build-tools.sh
+daihon status                                          # each scenario: how far it passed, who marked it and on what evidence
+daihon view --out "${TMPDIR:-/tmp}/gekidan-view.html"  # the same progress as one HTML page
+```
+
+## What is in this repository
+
+- `docs/gekidan-design.md` is the overall design memo (Japanese), with labels for policies, agreements, provisional decisions and proposals.
+- `docs/daihon/` is Gekidan's own script (Daihon v2 format). On macOS a folder named `daihon/` would clash with the submodule `Daihon/`, so it lives under `docs/` and `.daihon.toml` points to it. Its scenarios describe how people use Gekidan, and they are the acceptance criteria for development.
+- `CLAUDE.md` and `AGENTS.md` are the rules for agents working in this repository (both have the same contents, in Japanese).
 
 ## Quick start
 
-前もって要るのは git と Rust（`cargo`。[rustup](https://rustup.rs) で入ります）と、見本の試験台を動かす python3 だけです。
-好きな場所で次を打つと、`daihon`・`kantoku`・`sakka` を clone の中でビルドし、見本の台本を 1 回見張ります。
-モデルも API の鍵も GitHub の ssh の鍵も使いません。PATH に道具を置いたり、リンクを張ったりする必要もありません。
+You need only Git, Rust (`cargo`; install it with [rustup](https://rustup.rs)) and `python3` for the sample test bed.
+Run the following anywhere: it builds `daihon`, `kantoku` and `sakka` inside the clone and watches the sample script once.
+It uses no model, no API key and no SSH key for GitHub. You do not need to put the tools on your `PATH` or make any links.
 
 ```bash
 git clone --recurse-submodules https://github.com/maromocooo/Gekidan.git
 cd Gekidan
-scripts/build-tools.sh     # daihon・kantoku・sakka を clone の中でビルドする（CARGO_TARGET_DIR があればそこに）
-scripts/watch-example.sh   # 見本の台本を .quick-start/example/ に写して、モデルなしで 1 回見張る
+scripts/build-tools.sh     # build daihon, kantoku and sakka inside the clone (or in CARGO_TARGET_DIR if set)
+scripts/watch-example.sh   # copy the sample script to .quick-start/example/ and watch it once without a model
 ```
 
-見張りは `session-start` の自動の確認を再実行用スクリプトで通し、`session-handoff` などのチェックで落ちて止まります。
-止まった所は、見本の試験台（`sample-cli`）でわざと作っていない所（`handoff` と `watch`）です。
-見張りが未完成の所を見つけて止まるのを見るのが、この見本の目的です。出力の最後に、止まったチェックが出ます。
+The watch passes the automatic checks of `session-start` with their re-run scripts, and then stops at failing checks such as `session-handoff`.
+It stops where the sample test bed (`sample-cli`) is left unfinished on purpose (`handoff` and `watch`).
+Seeing the watcher find the unfinished parts and stop there is the point of this sample. The end of the output shows the checks it stopped at.
 
-- 見本の写しと見張りの記録は `.quick-start/example/` にあります（git で無視しているフォルダ。記録は `.quick-start/example/daihon/state/`）。見本の原本（`Daihon/examples/v2`）と、clone の中の追跡しているファイルは変わりません。
-- ビルドしたものは `CARGO_TARGET_DIR` があればそこ、なければ clone の一番上の `target/` の `release/` にあります（`scripts/tools-dir.sh` で場所が出ます）。置き場を残せば、2 回目からは変わった所だけがビルドされます。
+- The copy of the sample and the watch records are in `.quick-start/example/` (a folder ignored by Git; the records are in `.quick-start/example/daihon/state/`). The original sample (`Daihon/examples/v2`) and the tracked files in the clone do not change.
+- The build output goes to `CARGO_TARGET_DIR` if it is set, otherwise to `target/release/` at the top of the clone (`scripts/tools-dir.sh` prints the folder). Keep it, and the second build only rebuilds what changed.
 
-## 取得（開発する人向け）
+## Getting the latest code (for developers)
 
 ```bash
-git submodule update --remote   # Daihon と Kantoku は dev、Sakka は main の先頭に合わせる
+git submodule update --remote   # move Daihon and Kantoku to the tip of dev, and Sakka to the tip of main
 ```
 
-サブモジュールの URL は https です。ssh で push したい人は、`git -C <名前> remote set-url --push origin git@github.com:maromocooo/<名前>.git` で、手元の push の先だけ ssh にできます。
+The submodule URLs use HTTPS. To push over SSH, run `git -C <name> remote set-url --push origin git@github.com:maromocooo/<name>.git` to change only your local push URL.
 
-## 書き込める範囲
+## Who writes what in the script
 
-台本に書き込めるのは、役割ごとに決まっています。
+Each role may write only its own part of the script.
 
-| | 台本に書き込める範囲 |
+| | What it may write in the script |
 |---|---|
-| Sakka | 中身（仕様・シナリオ・要件・手順・ペルソナ） |
-| Kantoku | 状態（チェックと検証結果）だけ |
-| Yakusha | 書き込めない（発見は Sakka に渡す） |
-| 作業エージェント | 書き込めない |
-| 人 | 実機で確かめた結果の記録と、ペルソナの承認 |
+| Sakka | The contents (spec, scenarios, requirements, steps, personas) |
+| Kantoku | Only the state (checks and their verification results) |
+| Yakusha | Nothing (it hands its findings to Sakka) |
+| Coding agents | Nothing |
+| People | Results they verified on a real device, and persona approvals |
 
-使い方は、各サブモジュールの README を見てください。
+For how to use each tool, see the README of each repository.
