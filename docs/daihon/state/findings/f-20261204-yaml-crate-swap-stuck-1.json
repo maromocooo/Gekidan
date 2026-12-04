@@ -1,0 +1,15 @@
+{
+  "daihon": 2,
+  "id": "f-20261204-yaml-crate-swap-stuck-1",
+  "at": "2026-12-04T23:52:27.461+09:00",
+  "from": "watcher",
+  "kind": "stuck",
+  "summary": "止まっている: 台本を読む YAML の部品（serde_yml）が保守されている別の部品に替わり、台本は今までどおり読める（開発役が原因を台本の側と報告した: s3-c3 はチェックが v1 の `daihon status --json` に `summary` の項目があることを求めているが、v1 の行（Daihon/src/main.rs の StatusSummaryRow）は入れ替えの前…）",
+  "detail": "■ 止まっている: 台本を読む YAML の部品（serde_yml）が保守されている別の部品に替わり、台本は今までどおり読める（yaml-crate-swap）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 2/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s3-c3 はチェックが v1 の `daihon status --json` に `summary` の項目があることを求めているが、v1 の行（Daihon/src/main.rs の StatusSummaryRow）は入れ替えの前から `title` しか…\n\n■ 試したこと\n  1. 試行 1: 開発役（claude）が Daihon の YAML の部品を serde_yml から serde_norway 0.9.42 に替え（Cargo.toml・Cargo.lock・コード 3 ファイル・README を直し、release を作り直した）、再実行用スクリプトの s1-c1〜c3 が通ること… → だめ: s3-c3: 再実行用スクリプトが終了コード 1 で落ちた: OK: rio-herdr-reconnect-latency の依存に rio-herdr-cross-machine が出る（強いモデルの所見: 写した Daihon/examples で daihon status --json を実行すると、3 本の…\n  2. 試行 2: 開発役（claude）が s3-c3 はチェックが v1 の `daihon status --json` に `summary` の項目があることを求めているが、v1 の行（Daihon/src/main.rs の StatusSummaryRow）は入れ替えの前から `title` しか出さず、r7「替… → だめ: 開発役が原因を台本の側と報告した: s3-c3 はチェックが v1 の `daihon status --json` に `summary` の項目があることを求めているが、v1 の行（Daihon/src/main.rs の StatusSummaryRow）は入れ替えの前から `title` しか出さず、r7「替え…\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s3-c3 はチェックが v1 の `daihon status --json` に `summary` の項目があることを求めているが、v1 の行（Daihon/src/main.rs の StatusSummaryRow）は入れ替えの前から `title` しか出さず、r7「替…（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - stale-on-testbed（試験台や見本が変わったら、それを使うチェックの「通った」は見張りを待たずに検証待ちに戻る）は止めていない\n  - v1-migrate（v1 の台本を v2 に移し、Sakka に v2 の形へ書き直してもらう）は止めていない\n  - copy-link-build-only（見張りの写しでリンクにするのはビルドの置き場だけで、写しの中で書いたものが作業中のフォルダに漏れない）は止めていない\n\n相談: sakka consult --finding f-20261204-yaml-crate-swap-stuck-1\n",
+  "suggestion": "別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す（影響: 台本は変わらない。理由は次のタスクに載る） / 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る（影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオはない）",
+  "scenario": "yaml-crate-swap",
+  "kantoku_fix_stop": {
+    "cause": "script",
+    "report": "s3-c3 はチェックが v1 の `daihon status --json` に `summary` の項目があることを求めているが、v1 の行（Daihon/src/main.rs の StatusSummaryRow）は入れ替えの前から `title` しか出さず、r7「替える前と同じに読める」と食い違うので製品は直さずに詰まりとして返す（ほかの 11 本は通った。s2-c1 は修正ループから引き継いだ環境変数 DAIHON_INTERNAL_RUN をテストの補助関数で外して直した）"
+  }
+}
