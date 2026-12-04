@@ -67,7 +67,7 @@ id: rerun-before-done
   - covers: r13
 - [auto] s5-c2: `rm -rf ~/Gekidan/.tmp/try-rerun-guard-src ~/Gekidan/.tmp/try-rerun-guard-clone && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-rerun-guard-src && cd ~/Gekidan/.tmp/try-rerun-guard-src && mkdir testbed && cp ~/Gekidan/Daihon/examples/sample-project/sample-cli testbed/ && git init -q && echo '.kantoku/' >> .git/info/exclude` のあと、Kantoku の README に書かれた書き方で原本の場所を `testbed/` に決めてから `git add -A && git commit -qm base && git clone -q . ~/Gekidan/.tmp/try-rerun-guard-clone && cd ~/Gekidan/.tmp/try-rerun-guard-clone` し、続けて `printf '%s\n' "echo '# 開発役が足した行' >> testbed/sample-cli" > ~/Gekidan/.tmp/try-rerun-guard-clone.sh && SAMPLE_CLI_FULL=1 PATH="$PWD/testbed:$PATH" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:sh $HOME/Gekidan/.tmp/try-rerun-guard-clone.sh"` を実行する（元のリポジトリは Gekidan と同じく `.kantoku/` を git で追跡しない。clone した先には、git で渡った決めごとだけがある） → `kantoku fix` は、開発役の試行を失格にしたことと、理由として原本の場所の `testbed/sample-cli` を変えたことを出し、最後に「merge しない」と出て終了コードが 0 でない
   - covers: r11
-- [auto] s5-c3: `cd ~/Gekidan` で、Kantoku の README に書かれた原本の場所の決めごとのファイルを開き、`git ls-files --error-unmatch <そのファイル>` を実行する → ファイルに原本の場所として `Daihon/examples` が書かれていて、`git ls-files` は終了コード 0（git で追跡されている）
+- [auto] s5-c3: `cd ~/Gekidan` で、`Kantoku/README.md` に原本の場所の決めごとのファイルとして書かれた `.kantoku-guard.json` を開き、`git ls-files --error-unmatch .kantoku-guard.json` を実行する → `Kantoku/README.md` に `.kantoku-guard.json` がコードとして書いてある（英語の README なので、日本語の言い回しでは探さず、ファイル名で探す）。ファイルに原本の場所として `Daihon/examples` が書かれていて、`git ls-files` は終了コード 0（git で追跡されている）
   - covers: r12
 
 ### Step 6: 人の記録は失格に数えず、開発役からは人の記録ができない
@@ -112,3 +112,9 @@ id: rerun-before-done
   - s6-c5 は修正ループを回さず、目印を付けた環境を手で作って打つ（目印の名前は Kantoku の README に書かれている。12/3 の作りでは `DAIHON_AGENT`）。断る文を出すのは Daihon なので、それで足りる（Sakka の判断）。
 - 2026-12-04（未明。とりまとめ役の依頼）: browser-view の作り直し（見本 v3）で、ページから `<form>` が無くなり、合言葉はページに 1 つだけ埋め込まれ、記録のボタンをページの中のスクリプトが裏で送る形になった。台本全体の見張り直しで、前の作り（フォームの中の合言葉）を読む s6-c4 の再実行用スクリプトが「ページに合言葉が埋め込まれていない」で落ちたので、文を「ページのボタンが送るのと同じ記録を、そのページに埋め込まれた合言葉をつけて送る」に直した。フォームかボタンの `data-*` かには頼らない書き方。確かめる要件（r15）と期待は変えていない。定義が変わるので再実行用スクリプトは作り直される（人の記録は無い）。
   - 作業中の `daihon-core` では、目印のある環境で出したページにも合言葉は埋め込まれ、送信を受けたときに目印で断る（Sakka がコードを読んで確かめた）。s6-c6 は「合言葉をつけて」とだけ書いていて、12/4 の見張り直しで落ちた 17 個に入っていないので、変えていない。
+- 2026-12-04（12:30 のあと。readme-english の修正ループの判定「merge しない」の仕分け。とりまとめ役が確かめた事実と代理回答による。オーナーの新しい言葉は無い）: readme-english で Kantoku の英語の `README.md` に残っていた日本語の段落が英語になり、日本語は `README.ja.md` に移った。s5-c3 の再実行用スクリプトが、`Kantoku/README.md` の「原本の場所」の行から決めごとのファイルの名前を読んでいて落ちた。チェックの文はどの言葉の README かを決めていなかったので、台本の側の食い違いと仕分けた。
+  - 決めごとのファイルは `.kantoku-guard.json` に決まっている（Kantoku の README。はじめは作る側に任せていた）ので、s5-c3 ではそのファイルを名指しし、英語の `README.md` にそのファイル名が書いてあることを確かめる形にした（言葉に頼らない目印で見る。quick-start の s1-c1・s2-c2 と同じ直し方）。
+  - s5-c3 は定義が変わったので検証待ちに戻る。次の見張りで強いモデルが確かめ直し、スクリプトを書き直す。`~/Gekidan` の書き方は own-script-anywhere で扱うので、ここでは変えていない。
+
+## 変更の要約
+- 2026-12-04: 決めごとのファイルを名前で探し、英語の README でも読めるようにした

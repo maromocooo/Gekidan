@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: quick-start/s2-c2
-# def-hash: sha256:45c193b0fad8b52b90fdd37e760ad9a0d9cd3959c9579de7fc782fafe91aba6a
+# def-hash: sha256:8b4ac25608efa64a9bbd5b25082db4bf37fb03372e8071b5b533211b431f4fcb
 # s2-c1 の手順（作業中の中身を写し、写しで git init・commit し、PATH から道具を外して
 # README の Quick start のコマンドを git clone と cd を除いて打つ）を毎回新しい写しでやり直し、
-# 続けて写しの中で git status --porcelain が何も出さないことと、README に書かれた作業用のフォルダの
-# 見本の写しで session-start の s1-c1 の result.by が script であることを確かめる。
+# README の Quick start の節のコードブロックの外に `.quick-start/example/` がコードとして書いてあること（パスで探す）、
+# 続けて写しの中で git status --porcelain が何も出さないこと、作業用のフォルダの見本の写し
+# .quick-start/example/ で session-start の s1-c1 の result.by が script であることを確かめる。
 # ビルドの置き場 .tmp/qs-mac/cargo-target は s2-c1 と同じものを使い、消さずに残す（ビルドの貯め置き）。
 set -u
 
@@ -65,21 +66,26 @@ done < "${d}/code"
 n_cmds="$(grep -c . "${d}/cmds" || true)"
 [ "${n_cmds}" -gt 0 ] || { echo "NG: Quick start に git clone と cd 以外のコマンドが無い"; exit 1; }
 
-# README に書かれた作業用のフォルダ（コードブロックの外で「見本の写し」と書かれた行の、かっこで囲んだパス）
-work_rel="$(awk '
+# README の Quick start の節のコードブロックの外に、`.quick-start/example/` がコードとして書いてある（パスで探す）
+work_rel=".quick-start/example"
+if awk -v p="${work_rel}" '
   /^[ \t]*(```|~~~)/ { fence = !fence; next }
-  !fence && index($0, "見本の写し") > 0 {
+  !fence {
     s = $0
     while (match(s, /`[^`]+`/)) {
       tok = substr(s, RSTART + 1, RLENGTH - 2)
       s = substr(s, RSTART + RLENGTH)
-      if (tok ~ /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\/?$/ && tok ~ /\//) { print tok; exit }
+      if (tok == p || index(tok, p "/") == 1) { found = 1 }
     }
   }
-' "${d}/section")"
-work_rel="${work_rel%/}"
-[ -n "${work_rel}" ] || { echo "NG: README の Quick start に作業用のフォルダ（見本の写しの場所）が書かれていない"; exit 1; }
-echo "README に書かれた作業用のフォルダ: ${work_rel}"
+  END { exit(found ? 0 : 1) }
+' "${d}/section"; then
+  readme_ok=1
+  echo "OK: README の Quick start の節のコードブロックの外に \`${work_rel}/\` がコードとして書いてある"
+else
+  readme_ok=0
+  echo "NG: README の Quick start の節のコードブロックの外に \`${work_rel}/\` がコードとして書かれていない"
+fi
 
 # ---- 2. 作業中の中身を更新日時を保って写す（git で無視しているものと .tmp/ を除く。サブモジュールの中も同じ） ----
 list_files() { # $1 = リポジトリのフォルダ（root からの相対。root 自身は空）
@@ -160,6 +166,7 @@ echo "----"
 
 fail=0
 ng() { echo "NG: $*"; fail=1; }
+[ "${readme_ok}" -eq 1 ] || fail=1
 
 # ---- 5. 続けて写しの中で git status --porcelain ----
 if ! (cd "${copy}" && git status --porcelain) > "${d}/status" 2> "${d}/status.err"; then

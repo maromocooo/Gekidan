@@ -20,7 +20,7 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 ## ステップ
 
 ### Step 1: README と clone の入口
-- [auto] s1-c1: リポジトリのルートで `cat .gitmodules` を実行し、`README.md` の Quick start の節を読む → `.gitmodules` の 3 つの `url` がどれも `https://github.com/maromocooo/` で始まる。Quick start の節に、git と Rust が要ることが書いてあり、コマンドのコードブロックは 1 つで、空行と `#` で始まる注釈を除いて 5 行以内、最初の行が `git clone --recurse-submodules https://github.com/maromocooo/Gekidan.git` で、`sudo`・`~/Gekidan`・`$HOME/Gekidan`・`ANTHROPIC`・`OPENAI` はどこにも無い。コードブロックのあとに、見張りが止まった所は見本の試験台でわざと作っていない所だと書いてある
+- [auto] s1-c1: リポジトリのルートで `cat .gitmodules` を実行し、`README.md` の Quick start の節を読む → `.gitmodules` の 3 つの `url` がどれも `https://github.com/maromocooo/` で始まる。Quick start の節に、git と Rust が要ることが書いてあり、コマンドのコードブロックは 1 つで、空行と `#` で始まる注釈を除いて 5 行以内、最初の行が `git clone --recurse-submodules https://github.com/maromocooo/Gekidan.git` で、`sudo`・`~/Gekidan`・`$HOME/Gekidan`・`ANTHROPIC`・`OPENAI` はどこにも無い。コードブロックのあとの段落に、見本の試験台の名前 `sample-cli` と、未完成の所 `handoff` がどちらもコードとして書いてあり、見張りがそこで止まるのはわざとだと英文で書いてある（英語の README なので、日本語の言い回しでは探さない）
   - covers: r1, r2, r6
   - title: clone の入口が https で、Quick start が数行にまとまっている
 
@@ -28,7 +28,7 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - [auto] s2-c1: リポジトリのルートで、前の写し `.tmp/qs-mac/elsewhere/gk` を消してから、作業中の中身（commit していない変更を含み、git で無視しているもの（`target/` など）と `.tmp/` を除く。サブモジュールの中も同じ）を更新日時を保ったまま（`rsync -a` や `cp -p` など）同じ場所に写し、写しの中で `git init -q && git add -A && git commit -qm base` を実行してから、PATH から `.tools/bin` を外し（`command -v kantoku` が何も出さない状態で）、`CARGO_TARGET_DIR` をリポジトリのルートの `.tmp/qs-mac/cargo-target` の絶対パスにして（この置き場は消さずに残す）、README の Quick start のコマンドのうち `git clone` と `cd` の行を除いた残りを、写しの一番上のフォルダで上から順に打つ（clone の代わりに写しを使うので、サブモジュールはただのフォルダになる） → ビルドと見張りが最後まで走り、`.tmp/qs-mac/cargo-target/release/` に `daihon`・`kantoku`・`sakka` があって、写しの中には `target` という名前のフォルダができていない。見張りの出力に、`session-start` の `s1-c1` と `s1-c2` が通ったことと、`session-handoff` の `s1-c2` が落ちたことが出て、最後の数行に、止まったチェックと、そこが見本の試験台でわざと作っていない所であることが出る
   - covers: r3, r4, r9
   - title: 好きな場所の写しで、数行のコマンドで見本が見張れて未完成の所で止まる
-- [auto] s2-c2: 続けて写しの中で `git status --porcelain` を実行し、README に書かれた作業用のフォルダの見本の写しで `jq -r '.checks["s1-c1"].result.by' daihon/state/scenarios/session-start.json` を実行する → `git status --porcelain` は何も出さない（追跡しているファイルは変わっていない）。`jq` は `script`
+- [auto] s2-c2: 続けて写しの中で `git status --porcelain` を実行し、作業用のフォルダの見本の写し `.quick-start/example/` で `jq -r '.checks["s1-c1"].result.by' daihon/state/scenarios/session-start.json` を実行する → `README.md` の Quick start の節のコードブロックの外に `.quick-start/example/` がコードとして書いてある（日本語の言い回しでは探さず、パスで探す）。`git status --porcelain` は何も出さない（追跡しているファイルは変わっていない）。`jq` は `script`
   - covers: r4, r5
   - title: Quick start のあとも、追跡しているファイルが変わらない
 
@@ -59,8 +59,13 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - Gekidan の CI はまだ無い。ここで最初の CI（Linux の job）ができる。own-ci-watch（macOS で自分の台本を見張る job）は、別の job として同じファイルにも別のファイルにも足せる（own-ci-watch の s1-c1 は `macos-latest` で走るファイルを探す）。CI の決まり（`permissions: contents: read`、`pull_request_target` を使わない、管理者の権限を使わない、アクションは `actions/checkout` と `actions/cache` だけ）はオーナーの決めごと。
 - `.gitmodules` を https にしても、オーナーの手元の clone のサブモジュールの `origin` は変わらない（`git submodule sync` を打たないかぎり）。push の先は今のまま。
 - 見本の試験台は、既定では `handoff` と `watch` が未実装（`SAMPLE_CLI_FULL=1` のときだけ使える）。モデルなしの見張りでは、`session-handoff` の `s1-c1` は定義が変わってスクリプトが古いのでモデルが要るに数えられ、`s1-c2` が未完成の `handoff` で落ちる。`done-notify` の自動の確認も未完成の `watch` で落ちるので、出力の最後の「止まったチェック」に並んでよい。
+- 2026-12-04（12:30 のあと。readme-english の修正ループの判定「merge しない」の仕分け。とりまとめ役が確かめた事実と代理回答による。オーナーの新しい言葉は無い）: readme-english で `README.md` が英語になり、日本語は `README.ja.md` に移った。s1-c1 と s2-c2 の再実行用スクリプトが、英語の `README.md` を日本語の語（「試験台」「わざと」「止ま」、「見本の写し」）で探して落ちた。チェックの文はどの言葉の README かを決めていなかったので、台本の側の食い違いと仕分けた。
+  - 直し方は、英語の `README.md` を読むと決め、言葉に頼らない目印（`sample-cli`・`handoff`・`.quick-start/example/` のコード）で見る形にした（代理回答の (b)）。CI が読むのも、公開の入口も英語の `README.md` なので、同じものを確かめるため。日本語の `README.ja.md` を読む形（代理回答の (a)）は、入口と違うものを見ることになるので選ばなかった（Sakka の判断）。README を日本語に戻す直しはしない（オーナーの条件 3）。
+  - 見本の写しの場所は、はじめ作る側に任せていた（上の仮決め）が、README に `.quick-start/example/` と決まったので、s2-c2 ではその場所を名指しし、README にそのパスが書いてあることも確かめる形にした。
+  - s1-c1・s2-c2 は定義が変わったので検証待ちに戻る。次の見張りで強いモデルが英語の `README.md` で確かめ直し、スクリプトを書き直す。モデルなしの見張り直しでは「モデルが要る」に数えられ、落ちたには数えない（recheck-before-merge の r4）。
 - このシナリオの新しいチェックは、`~/Gekidan` を文に書かず、リポジトリのルート（再実行用スクリプトのカレントディレクトリ）からの場所で書いた（own-script-anywhere の向き。fix-in-parallel のオーナーの答え (3) のため）。
 
 ## 変更の要約
 - 2026-12-04: Mac の確認はビルドの置き場を残して使い回し、2 回目から速くした
 - 2026-12-04: CI の設定は手元のファイルで確かめ、CI の実行の確認は別の行に移した
+- 2026-12-04: 英語の README を読む形にし、日本語の言い回しでなく名前と場所で見るようにした
