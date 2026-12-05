@@ -1,0 +1,142 @@
+{
+  "daihon": 2,
+  "scenario": "fix-cwd-and-next",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T09:53:22+09:00",
+        "def_hash": "sha256:d7f3907517bbd17b82f77cdf025061be60d8859186308f1c90694a5f8ed684ab",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-cwd-and-next/s1-c1.sh",
+          "exit_code": 0,
+          "log": "OK: kantoku fix --help\nOK: kantoku status --help\nOK: kantoku manual --help\nOK: kantoku rehearse --help\nOK: kantoku spike run --help\nOK: kantoku spike list --help\nOK: kantoku notify --help\nOK: kantoku judge log --help"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T09:37:32+09:00",
+          "def_hash": "sha256:d7f3907517bbd17b82f77cdf025061be60d8859186308f1c90694a5f8ed684ab",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku judge log --help の Usage 行に --root がある: Usage: kantoku judge log [OPTIONS] --root <DIR>（強いモデルの所見: 8 つの `--help` はどれも終了コード 0 だったが、どの `Usage:` 行にも `--root <DIR>` が必ず渡す引数として並んでいる（例: `Usage: kantoku fix [OPTIONS] --root <DIR>`）。ソースでも root はまだ省けない作り）",
+            "script": "docs/daihon/state/scripts/fix-cwd-and-next/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: kantoku fix --help の Usage 行に --root がある: Usage: kantoku fix [OPTIONS] --root <DIR>\nNG: kantoku status --help の Usage 行に --root がある: Usage: kantoku status [OPTIONS] --root <DIR>\nNG: kantoku manual --help の Usage 行に --root がある: Usage: kantoku manual [OPTIONS] --root <DIR>\nNG: kantoku rehearse --help の Usage 行に --root がある: Usage: kantoku rehearse [OPTIONS] --root <DIR> <SCENARIO>\nNG: kantoku spike run --help の Usage 行に --root がある: Usage: kantoku spike run [OPTIONS] --root <DIR> [SPIKE]\nNG: kantoku spike list --help の Usage 行に --root がある: Usage: kantoku spike list [OPTIONS] --root <DIR>\nNG: kantoku notify --help の Usage 行に --root がある: Usage: kantoku notify [OPTIONS] --root <DIR>\nNG: kantoku judge log --help の Usage 行に --root がある: Usage: kantoku judge log [OPTIONS] --root <DIR>"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:40:37+09:00",
+          "def_hash": "sha256:d7f3907517bbd17b82f77cdf025061be60d8859186308f1c90694a5f8ed684ab",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-cwd-and-next/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: kantoku fix --help\nOK: kantoku status --help\nOK: kantoku manual --help\nOK: kantoku rehearse --help\nOK: kantoku spike run --help\nOK: kantoku spike list --help\nOK: kantoku notify --help\nOK: kantoku judge log --help"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T09:53:22+09:00",
+        "def_hash": "sha256:08078433b336453b7023426feae1ca6d02fbda5d7f964939c7d55aec99d47bf1",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-cwd-and-next/s1-c2.sh",
+          "exit_code": 0,
+          "log": "spike list: 終了コード 0（--root なし） / 0（--root .）\nmanual: 終了コード 0（--root なし） / 0（--root .）\nok: 2 組とも --root の有る無しで同じで、spike list は終了コード 0 で global-hotkey と notify-permission を出す"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T09:38:27+09:00",
+          "def_hash": "sha256:08078433b336453b7023426feae1ca6d02fbda5d7f964939c7d55aec99d47bf1",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku spike list の標準出力に notify-permission が無い（強いモデルの所見: 見本の写しの中で `kantoku spike list` と `kantoku manual` を `--root` なしで打つと、どちらも `--root <DIR>` が必須だというエラーで終了コード 2・標準出力が空になった。`--root .` を付けると終了コード 0 で出力が出るので、2 組とも有る無しで食い違い、`spike list` に `global-hotkey`・`notify-permission` も出ない）",
+            "script": "docs/daihon/state/scripts/fix-cwd-and-next/s1-c2.sh",
+            "exit_code": 1,
+            "log": "…6\n> 先行調査（2 件、2026-12-05 時点）\n> \n> - global-hotkey [未決] 期限 2026-12-09\n>   問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n>   待っているシナリオ: hotkey-resume\n> \n> - notify-permission [条件つき可] 期限 2026-12-05\n>   問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n>   条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n>   再現の箱: prototypes/notify-permission/\n>   待っているシナリオ: done-notify\n>   → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n> \n> 先に片づける先行調査: global-hotkey\n>   着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n> 次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）\nNG: manual の終了コードが違う（なし 2 / あり 0）\nerror: the following required arguments were not provided:\n  --root <DIR>\n\nUsage: kantoku manual --root <DIR>\n\nNG: manual の標準出力が --root の有る無しで違う\n0a1,25\n> 人の確認リスト（2 件、仮想テストの穴 1 件）\n> \n> ■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n>   ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n>     発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n> \n> ■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n>   - s1-c1 [人の確認・理由: OS のダイアログ]\n>     操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n>     期待: 「demo が終わりました」の通知が出る\n>     通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n>     落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n>       （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n>   - s2-c2 [人の確認・理由: 見た目]\n>     操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n>     期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n>     通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n>     落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n>       （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nNG: kantoku spike list の終了コードが 2\nNG: kantoku spike list の標準出力に global-hotkey が無い\nNG: kantoku spike list の標準出力に notify-permission が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:40:37+09:00",
+          "def_hash": "sha256:08078433b336453b7023426feae1ca6d02fbda5d7f964939c7d55aec99d47bf1",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-cwd-and-next/s1-c2.sh",
+            "exit_code": 0,
+            "log": "spike list: 終了コード 0（--root なし） / 0（--root .）\nmanual: 終了コード 0（--root なし） / 0（--root .）\nok: 2 組とも --root の有る無しで同じで、spike list は終了コード 0 で global-hotkey と notify-permission を出す"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T09:53:25+09:00",
+        "def_hash": "sha256:50a780cc0b2264fda408745e04aa604888d460541ec15de00996bc1a15514101",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-cwd-and-next/s2-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: 0\nok: 終了コード 0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、直前の行に commit と git status があり、git status --short に fixed.txt が出る"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T09:41:44+09:00",
+          "def_hash": "sha256:50a780cc0b2264fda408745e04aa604888d460541ec15de00996bc1a15514101",
+          "evidence": {
+            "summary": "見本の写しで --root なしの kantoku fix が終了コード 0、最後の空でない行が「判定: merge してよい（…）」で、その直前の行に commit と git status の両方があり、git status --short に fixed.txt が出た",
+            "script": "docs/daihon/state/scripts/fix-cwd-and-next/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 0\nok: 終了コード 0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、直前の行に commit と git status があり、git status --short に fixed.txt が出る"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T09:53:28+09:00",
+        "def_hash": "sha256:ebad31800fe45e46172ab0197b644c8b77d2e8423fa26a11719019be4b0b720a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-cwd-and-next/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 終了コード 1、最後の行: 判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2）、git status に bin/ あり"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T09:42:47+09:00",
+          "def_hash": "sha256:ebad31800fe45e46172ab0197b644c8b77d2e8423fa26a11719019be4b0b720a",
+          "evidence": {
+            "summary": "--root なしの kantoku fix は終了コード 1 で、標準出力の最後の空でない行は「判定: merge しない（…session-start/s1-c2）」、どの行にも git status は無く、git status --short に bin/ が出た（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/fix-cwd-and-next/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 1、最後の行: 判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2）、git status に bin/ あり"
+          }
+        }
+      ]
+    }
+  }
+}
