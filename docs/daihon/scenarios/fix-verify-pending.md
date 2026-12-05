@@ -11,12 +11,13 @@ id: fix-verify-pending
 - r1: `kantoku fix --scenario <id>` で、そのシナリオに落ちている自動のチェックが無く、検証待ち（記録が無い、または定義が変わって記録が古い）の自動のチェックがあるときは、開発役を呼ぶ前に、そのシナリオの検証待ちのチェックを強いモデルで確かめる（依存が満たされていなくても確かめる）。確かめたチェックが、「検証待ち」の語とともに `<シナリオ>/<チェック>` の形で出る
 - r2: r1 で確かめて落ちたチェックがあれば、そのまま修正ループ（開発役の作業と見張り直し）に入る
 - r3: r1 で確かめて全部通ったら、開発役を呼ばずに、今までの修正ループの締めと同じく台本全体をモデルなしで見張り直して判定を出す。出力の最後の行は判定の行
-- r4: `--no-model` か `--dry-run` のとき、または強いモデルが使えないときは、r1 の検証待ちのチェックが確かめられないまま残る。そのときは開発役を呼ばず、`--dry-run` ではタスクも作らない。出力は「落ちている auto のチェックはありません」の 1 行だけで終わらず、確かめられずに残ったチェックが「検証待ち」の語とともに `<シナリオ>/<チェック>` の形で出る。「merge してよい」の判定は出さない。終了コードは今までどおり 0
+- r4: `--no-model` のとき、または強いモデルが使えないときは、r1 の検証待ちのチェックを確かめず、開発役も呼ばずに、今までどおり台本全体をモデルなしで見張り直して判定を出す（recheck-before-merge の r2 のとおり。出力の最後の行は判定の行で、終了コードも今までどおり判定で決まる）。判定の行より前に、名指ししたシナリオの確かめられずに残ったチェックが「検証待ち」の語とともに `<シナリオ>/<チェック>` の形で出る。判定の行は頭（`判定: merge してよい`・`判定: merge しない`）を変えずに、その行の中で、名指ししたシナリオの検証待ちを確かめていないことを「検証待ち」と「確かめていない」の語で言う
 - r5: `--scenario` を付けない `kantoku fix` の選び方は変えない（検証待ちのチェックしかないシナリオは選ばない）。落ちているチェックのあるシナリオが無く、検証待ちの自動のチェックのあるシナリオがあるときは、そのシナリオの id を並べた 1 行が、「検証待ち」の語と `kantoku fix --scenario` の打ち方つきで出る
 - r6: `kantoku watch --once --scenario <id>` で名指ししたシナリオを、依存が満たされていないために 1 つも確かめなかったときは、結果の行（最初の `[` で始まる行）が `合格` でも `不合格` でも始まらず、その行に「確かめていない」の語がある。終了コードは今までどおり 0
 - r7: r6 のとき、満たされていない依存ごとに、通っていないもの（依存先のシナリオの、通っていない自動のチェックを `<シナリオ>/<チェック>` の形で。先行調査なら `spike:<id>`）と、次の一手として、依存を無視して確かめる `kantoku watch --once --scenario <id> --ignore-dependencies` の行が出る。その行の `kantoku watch` から行末までは、見張りを打ったのと同じフォルダでそのまま打てる
 - r8: 名指ししない見張りで、依存が満たされていないために確かめなかったシナリオの行（「確かめていない — 依存が満たされていない: …」）に、r7 と同じ形で、通っていないチェックの id（先行調査なら `spike:<id>`）が出る。見張りの結果の行と終了コードは今までどおり
 - r9: Kantoku の README（英語と日本語）の `kantoku fix` の説明に、名指ししたシナリオの検証待ちのチェックを先に確かめることと、`--no-model`・`--dry-run` では確かめずに検証待ちが残ったと出ることが書いてある。英語の README にはひらがなとカタカナを書かない
+- r10: `--dry-run` のときは r1 の検証待ちのチェックを確かめず、開発役を呼ばず、タスクも作らず、判定も出さない（今までどおり）。出力は「落ちている auto のチェックはありません」の 1 行だけで終わらず、確かめずに残ったチェックが「検証待ち」の語とともに `<シナリオ>/<チェック>` の形で出る。終了コードは今までどおり 0
 
 ## ステップ
 
@@ -27,12 +28,12 @@ id: fix-verify-pending
 - [auto] s1-c2: リポジトリのルートで、s1-c1 と同じ偽物を新しい `T=$(mktemp -d "$ROOT/.tmp/try-fixpending-tools.XXXXXX")` に作り、s1-c1 と同じ準備を `$ROOT/.tmp/try-fixpending2` で行って、偽の強いモデルを `FAKE_MODE=fail` で使って s1-c1 と同じ `kantoku fix` を実行する（標準出力は `$ROOT/.tmp/try-fixpending2-out.txt` へ） → 標準出力の最後の空でない行が `判定: merge しない` で始まり、それより前に `検証待ち` と `session-start/s1-c3` をどちらも含む行と、`session-start/s1-c3` が落ちたと出る行がある。`wc -l < "$T/calls"` は `1`（確かめて落ちたので、開発役が 1 回呼ばれた）
   - covers: r1, r2
   - title: 先に確かめて落ちたら、そのまま修正ループに入る
-- [auto] s1-c3: リポジトリのルートで、s1-c1 と同じ偽物を新しい `T=$(mktemp -d "$ROOT/.tmp/try-fixpending-tools.XXXXXX")` に作り、s1-c1 と同じ準備を `$ROOT/.tmp/try-fixpending3` で行って、偽の強いモデルを既定の `FAKE_MODE` のまま環境に置いたうえで、`KANTOKU_STRONG_MODEL="cmd:sh $T/fake-strong.sh" PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-start --yes --no-model --max-retries 1 --worker "cmd:sh $T/worker.sh" > "$ROOT/.tmp/try-fixpending3-a.txt"; echo "a=$?"` と `KANTOKU_WORKER=none KANTOKU_STRONG_MODEL="cmd:sh $T/fake-strong.sh" kantoku fix --scenario session-start --dry-run > "$ROOT/.tmp/try-fixpending3-b.txt"; echo "b=$?"` を実行し、`ls .kantoku/tasks/ 2>/dev/null` を実行する → `a=0` と `b=0`。2 つの標準出力のどちらにも、`検証待ち` と `session-start/s1-c3` をどちらも含む行があり、`判定: merge してよい` で始まる行は無い。`$T/prompts/` は無いか空で（強いモデルは呼ばれていない）、`$T/calls` は無い。`ls` の出力に `session-start` を含む名前は無い（`--dry-run` でタスクを作っていない）
+- [auto] s1-c3: リポジトリのルートで、s1-c1 と同じ偽物を新しい `T=$(mktemp -d "$ROOT/.tmp/try-fixpending-tools.XXXXXX")` に作り、s1-c1 と同じ準備を `$ROOT/.tmp/try-fixpending3` で行って、偽の強いモデルを既定の `FAKE_MODE` のまま環境に置いたうえで、`SAMPLE_CLI_FULL=1 KANTOKU_STRONG_MODEL="cmd:sh $T/fake-strong.sh" PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-start --yes --no-model --max-retries 1 --worker "cmd:sh $T/worker.sh" > "$ROOT/.tmp/try-fixpending3-a.txt"; echo "a=$?"` と `KANTOKU_WORKER=none KANTOKU_STRONG_MODEL="cmd:sh $T/fake-strong.sh" kantoku fix --scenario session-start --dry-run > "$ROOT/.tmp/try-fixpending3-b.txt"; echo "b=$?"` を実行し、`ls .kantoku/tasks/ 2>/dev/null` を実行する → `a=0` と `b=0`。2 つの標準出力のどちらにも、`検証待ち` と `session-start/s1-c3` をどちらも含む行がある。`try-fixpending3-a.txt` は、最後の空でない行が `判定: merge してよい` で始まってその行に `検証待ち` と `確かめていない` もあり、`検証待ち` と `session-start/s1-c3` をどちらも含む行はそれより前にある（モデルを使わない打ち方でも判定は出る）。`try-fixpending3-b.txt` には `判定: ` で始まる行が無い（`--dry-run` は判定を出さない）。`$T/prompts/` は無いか空で（強いモデルは呼ばれていない）、`$T/calls` は無い。`ls` の出力に `session-start` を含む名前は無い（`--dry-run` でタスクを作っていない）
+  - covers: r4, r10
+  - title: モデルを使わない打ち方では確かめず、検証待ちが残ったと添えて判定を出す（下見は判定なし）
+- [auto] s1-c4: リポジトリのルートで、s1-c1 と同じ偽物を新しい `T=$(mktemp -d "$ROOT/.tmp/try-fixpending-tools.XXXXXX")` に作り、s1-c1 と同じ準備を `$ROOT/.tmp/try-fixpending4` で行って、`SAMPLE_CLI_FULL=1 KANTOKU_STRONG_MODEL=none PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-start --yes --max-retries 1 --worker "cmd:sh $T/worker.sh" > "$ROOT/.tmp/try-fixpending4-out.txt"; echo "exit=$?"` を実行する（強いモデルを設定していない） → `exit=0`。標準出力の最後の空でない行が `判定: merge してよい` で始まってその行に `検証待ち` と `確かめていない` もあり、それより前に `検証待ち` と `session-start/s1-c3` をどちらも含む行がある。`$T/calls` は無い
   - covers: r4
-  - title: モデルを使わない打ち方では確かめず、検証待ちが残ったと出る
-- [auto] s1-c4: リポジトリのルートで、s1-c1 と同じ偽物を新しい `T=$(mktemp -d "$ROOT/.tmp/try-fixpending-tools.XXXXXX")` に作り、s1-c1 と同じ準備を `$ROOT/.tmp/try-fixpending4` で行って、`KANTOKU_STRONG_MODEL=none PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-start --yes --max-retries 1 --worker "cmd:sh $T/worker.sh" > "$ROOT/.tmp/try-fixpending4-out.txt"; echo "exit=$?"` を実行する（強いモデルを設定していない） → `exit=0`。標準出力に、`検証待ち` と `session-start/s1-c3` をどちらも含む行があり、`判定: merge してよい` で始まる行は無い。`$T/calls` は無い
-  - covers: r4
-  - title: 強いモデルが使えないときも、検証待ちが残ったと出る
+  - title: 強いモデルが使えないときも、検証待ちが残ったと添えて判定を出す
 - [auto] s1-c5: リポジトリのルートで `ROOT=$(pwd); rm -rf "$ROOT/.tmp/try-fixpending5" && cp -R Daihon/examples/v2 "$ROOT/.tmp/try-fixpending5" && cd "$ROOT/.tmp/try-fixpending5" && jq 'del(.checks["s2-c1"])' daihon/state/scenarios/session-handoff.json > s.json && mv s.json daihon/state/scenarios/session-handoff.json && git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` のあと、`KANTOKU_WORKER=none kantoku fix --dry-run > "$ROOT/.tmp/try-fixpending5-out.txt"; echo "exit=$?"` を（`--scenario` を付けずに）実行する（写しの `session-handoff` の落ちた記録を消して、どのシナリオにも落ちたチェックが無い形にする。`session-start` の `s1-c3` と `session-handoff` の `s1-c1`・`s2-c1` は検証待ち） → `exit=0`。標準出力に `落ちている auto のチェックはありません` がある。`検証待ち` と `session-start` と `session-handoff` と `kantoku fix --scenario` をどれも含む行が 1 行ある。`ls .kantoku/tasks/ 2>/dev/null` の出力は空（どのシナリオも選んでいない）
   - covers: r5
   - title: 名指ししないときは選ばずに、検証待ちのあるシナリオを 1 行で知らせる
@@ -61,7 +62,7 @@ id: fix-verify-pending
   - 検証待ちを先に確かめるのは `--scenario` を付けたときだけ（r1）。付けないときは選び方を変えず、1 行知らせるだけ（r5）。Gekidan 自身の台本には検証待ちのチェックが多く、名指ししない修正ループが強いモデルを大量に使い始めないようにするため。
   - 先に確かめて全部通ったら、開発役を呼ばずに判定まで出す（r3）。12/5 は判定の打ち直しも手でやったため。どちらが小さい変更かは分からない（作る側が決める範囲ではないので要件にした）。
   - 名指しして依存のせいで確かめなかったときの終了コードは 0 のまま（r6）。CI や `scripts/watch-example.sh` が終了コードを読んでいるかもしれないため。名指ししない見張りの結果の行と終了コードは変えない（r8・s2-c3）。
-  - `--no-model`・`--dry-run`・強いモデルが使えないときの終了コードも 0 のまま（r4）。何もしていないので、今までの「何もしなかった」と同じ扱いにした。
+  - `--no-model`・`--dry-run`・強いモデルが使えないときの終了コードも 0 のまま（r4）。何もしていないので、今までの「何もしなかった」と同じ扱いにした。→ 同じ日の夜に覆した（下の「2026-12-05（夜）」）。`--dry-run` の終了コード 0 だけが残る（r10）。
 - 先に確かめるのは、落ちているチェックが無いときだけ。落ちているチェックと検証待ちのチェックが両方あるときは今までどおり（開発役のあとの見張り直しで、強いモデルが使えれば検証待ちも確かめられる）。fix-review-hints の「着手前に確かめていなかったチェック」（r2）は、この形のときの話なので意味は変わらない。
 - r1 の「強いモデルで確かめる」は、今の見張りの初回の検証と同じ（first-verify・script-lint の決まりどおり、置く前の検査と 2 回の走らせを通ったスクリプトだけを置く）。修正ループの中の見張り直しと同じく、依存が満たされていなくても確かめる（`ignore_dependencies`）。
 - r7 の「通っていないもの」は、依存先のシナリオの自動のチェックのうち、通った記録が無いもの（落ちた・記録が無い・定義が変わって古い）。人の確認だけが残っている依存先は「人の確認待ち」で依存を満たすので、ここには出ない。言い回しと並べ方は作る側に任せ、チェックは id と語で見る。端末の行の例（Sakka の案）: `[<日時>] 確かめていない: session-handoff は依存（session-start）が通っていないので確かめませんでした`、`    session-handoff: 確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）`、`    依存を無視して確かめる: kantoku watch --once --scenario session-handoff --ignore-dependencies`。
@@ -73,6 +74,14 @@ id: fix-verify-pending
 - 直す前の道具では、s1-c1〜s1-c4 は「`session-start` に落ちている auto のチェックはありません」で終わって `検証待ち` の行が無いので落ちる。s1-c5 は `検証待ち` の行が無いので落ちる。s2-c1 は結果の行が `合格` で始まるので落ちる。s2-c2 は s2-c1 の行が無いので落ちる。s2-c3 は `session-start/s1-c3` が無いので落ちる。s3-c1 は README に当たる行が無いので落ちる（12/5 に Sakka が確かめた）。
 - 作る側への注意: Kantoku の単体テスト（`agent_runs_cli.rs` の「落ちている auto のチェックはありません」を見るもの）は、検証待ちの無い形なら今のまま通るはず。Gekidan 自身の台本の再実行用スクリプトで、この 1 行や「確かめる [auto] のチェックがありませんでした」を見ているものは無い（Sakka が確かめた）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中の出力と選び方の直し）。先行調査は作らない。
+- 2026-12-05（夜）: 前の r4 の「判定は出さない」が recheck-before-merge の r2（判定は必ず出る）と食い違っていた。r4 どおりに作った修正ループの見張り直しで、`recheck-base-merged/s1-c1`・`recheck-base-merged/s1-c2`・`recheck-base-merged/s2-c1`・`recheck-before-merge/s6-c1` が落ちるようになり、判定は「merge しない」で止まった（とりまとめ役は merge していない。とりまとめ役が手で再現した事実）。落ちていない回の判定も、前の回が壊したものを見逃さない仕事をしている。
+  - 決めたこと（Sakka。とりまとめ役の代理回答のお勧めどおり。元に戻しやすいほう）: 前からある決まりを残し、`--no-model` と強いモデルが使えないときは今までどおり判定を出す（r4）。`--dry-run` は前の道具でも判定を出さないので、今のまま r10 に分けた。前からあるシナリオのチェックの文は変えていない。
+  - 判定の行は頭を変えず、括弧の中で言う（例: `判定: merge してよい（担当の session-start は検証待ちの s1-c3 を確かめていない。ほかに落ちているチェックはない）`）。すぐ上の行にしなかったのは、上にはモデルが要るチェックの件数の行（recheck-before-merge の r13）があり、並び順の決まりがぶつかるため。前からあるチェックは判定の行の頭と `tail -n 1` を見るだけで、括弧の中は見ていない（Sakka が再実行用スクリプトを読んで確かめた）。
+  - r4 で id を出すのは名指ししたシナリオの検証待ちだけ。r13（モデルが要るチェックは端末に件数だけ）の例外になるが、r1 の「確かめたチェックを id で出す」と同じ数の少ない一覧で、recheck-before-merge/s6-c1 が見る `session-start/s3-c*` は名指ししたシナリオでないので出ない。
+  - s1-c3 の 1 回目と s1-c4 には `SAMPLE_CLI_FULL=1` を足した。s1-c1 と同じ準備で、違いは s1-c3 が確かめられずに残る（モデルが要るチェックで、落ちるようになったものには数えない）ことだけなので、判定は s1-c1 と同じ「merge してよい」になるはず。とりまとめ役もこの組み合わせそのものは打っていない。
+  - 前の道具（Kantoku の c1dbe75）では、判定は出るが `検証待ち` と `session-start/s1-c3` を含む行が無く、判定の行に `確かめていない` も無いので、s1-c3・s1-c4 は落ちる。今の作業中のコードでは、判定が出ないので落ちる。
+  - r9 と s3-c1 は変えていない（「`--no-model`・`--dry-run` では確かめずに検証待ちが残ったと出る」は今の決まりでも正しい）。作る側への注意: README に「`--no-model` では判定を出さない」と書いていたら直す。
 
 ## 変更の要約
 - 2026-12-05: 修正ループが検証待ちを先に確かめることと、依存で飛ばしたことの見え方の確かめを書いた
+- 2026-12-05: モデルなしの打ち方でも判定を出す形に戻し、確かめていない検証待ちを判定の行に添えた
