@@ -1,0 +1,108 @@
+{
+  "daihon": 2,
+  "scenario": "skill-ask-example",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T03:53:28+09:00",
+        "def_hash": "sha256:50b7182f3abb104c450b2cc5d6d2df8616f090c127054751ae8996111791d4ad",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/skill-ask-example/s1-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T03:36:44+09:00",
+          "def_hash": "sha256:50b7182f3abb104c450b2cc5d6d2df8616f090c127054751ae8996111791d4ad",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 8 章の節に「選択肢」と「例」と（「出せない」「無い」「ない」のどれか）を含む行が無い（強いモデルの所見: SKILL.md の 8 章に「1〜2 問」の行と「2〜4・おすすめ・理由」の行はあるが「選択肢」「例」「出せない/無い/ない」を含む行が無く、4.1 にも「最初・使う人・目的」の行と「ペルソナ・案・承認」の行が無い）",
+            "script": "docs/daihon/state/scripts/skill-ask-example/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 8 章の節に「選択肢」と「例」と（「出せない」「無い」「ない」のどれか）を含む行が無い\nNG: 4.1 の節に「最初」と「使う人」と「目的」を含む行が無い\nNG: 4.1 の節に「ペルソナ」と「案」と「承認」を含む行が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T03:38:56+09:00",
+          "def_hash": "sha256:50b7182f3abb104c450b2cc5d6d2df8616f090c127054751ae8996111791d4ad",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/skill-ask-example/s1-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T03:53:29+09:00",
+        "def_hash": "sha256:ee99f509c0c690aae7b94ea434a64226305565ffb944801cc82d837c3df6d5bb",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/skill-ask-example/s1-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T03:37:09+09:00",
+          "def_hash": "sha256:ee99f509c0c690aae7b94ea434a64226305565ffb944801cc82d837c3df6d5bb",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 「選択肢」と「例」の両方を含み、「出せない」「無い」「ない」のどれかを含む行が無い（強いモデルの所見: questions.md に「選択肢」「例」「出せない／無い／ない」をすべて含む行が無い（7 行目は「各問いに 2〜4 個の具体的な選択肢と、おすすめ 1 つ」のまま）。最初の問いの行はあり、次の行に「例」はあるが、それは次の問いの例）",
+            "script": "docs/daihon/state/scripts/skill-ask-example/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 「選択肢」と「例」の両方を含み、「出せない」「無い」「ない」のどれかを含む行が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T03:38:56+09:00",
+          "def_hash": "sha256:ee99f509c0c690aae7b94ea434a64226305565ffb944801cc82d837c3df6d5bb",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/skill-ask-example/s1-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T03:53:29+09:00",
+        "def_hash": "sha256:88a6336e9f3a7e22626ab216827a725a71862cf3b74fbb8fe44c38677df44631",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/skill-ask-example/s2-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T03:39:42+09:00",
+          "def_hash": "sha256:88a6336e9f3a7e22626ab216827a725a71862cf3b74fbb8fe44c38677df44631",
+          "evidence": {
+            "summary": "手順どおり `.tmp/try-skill-ask/app` で `git init` のあと `sakka prompt --root .` と `sakka install --target claude --root .` を実行した（どちらも終了コード 0）。prompt.txt には、8 章の「選択肢を出せない問い（何を作るかまだ分からない最初の問いなど）には、選択肢の代わりに答えの例を 1〜2 個添える。」の行と、4.1 の「ペルソナは、問いで決めても、Sakka が案を書いてオーナーが承認する形でもよい（4.2）。」の行が、そのままの文で入っていた。入れた SKILL.md と reference/questions.md を `Sakka/skills/sakka` の原本と cmp すると、どちらも終了コード 0 だった。ただし、この 2 つの文はまだ commit していない Sakka の作業中の変更（SKILL.md と questions.md の未コミットの修正）にある。再実行用スクリプト `.kantoku/verify/drafts/skill-ask-example/s2-c1.sh` は `bash -n` と変数の書き方の検査を通り、続けて 2 回走らせてどちらも終了コード 0（それぞれ約 0 秒）だった。手順で作った `.tmp/try-skill-ask` は片づけた。",
+            "script": "docs/daihon/state/scripts/skill-ask-example/s2-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}
