@@ -1,0 +1,316 @@
+{
+  "daihon": 2,
+  "scenario": "write-no-leftovers",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:56:36+09:00",
+        "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+          "exit_code": 0,
+          "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:20:58+09:00",
+          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 台本の変更を commit しました: 0dcf33b sakka: session-start, session-handoff, session-archive, done-notify, hotkey-resume, cloud-sync, session-share-link, @solo-dev ほか 3 件（write）（push はしていません）（強いモデルの所見: sakka write` は終了コード 0 で台本と `.daihon.toml` を commit した。ただし `.gitignore` は commit に入らず、`git status` に `?? .gitignore` が残った。`out1.txt` にも `.claude/skills/sakka`・`commit`・`.gitignore` を 1 行に含む行は無かった（`Sakka/src` に `.gitignore` を扱うコードが無く、まだ作られていないと見られる）。再実行用スクリプトは 2 回とも終了コード 1 で、同じ結果だった。）",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+            "exit_code": 1,
+            "log": "…\nFAIL: out1.txt に .claude/skills/sakka と commit と .gitignore を 1 行に含む行が無い\n--- ls-tree\n.daihon.toml\ndaihon/personas/solo-dev.md\ndaihon/personas/two-machine-dev.md\ndaihon/scenarios.md\ndaihon/scenarios/done-notify.md\ndaihon/scenarios/hotkey-resume.md\ndaihon/scenarios/session-handoff.md\ndaihon/scenarios/session-start.md\ndaihon/spec.md\ndaihon/spikes/global-hotkey.md\ndaihon/spikes/notify-permission.md\ndaihon/triage.md\n--- status\n?? .claude/skills/sakka/SKILL.md\n?? .claude/skills/sakka/reference/consult.md\n?? .claude/skills/sakka/reference/migrate.md\n?? .claude/skills/sakka/reference/questions.md\n?? .gitignore\n--- out1.txt\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/triage.md:5: 警告 [V2-TRIAGE-UNKNOWN] 発見 `f-20261202-session-start-1` のファイルがありません\ndaihon/triage.md:6: 警告 [V2-TRIAGE-UNKNOWN] 発見 `f-20261201-notify-permission-1` のファイルがありません\n形式チェック（v2）: エラー 0 件、警告 3 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ session-start [P0] @solo-dev: 作業セッションを作り、一覧で確かめる\n+ session-handoff [P0] @two-machine-dev: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n+ session-archive [P3] @solo-dev @two-machine-dev: 終わったセッションを片づけて、一覧を短く保つ\n+ done-notify [P1] @solo-dev: 長い作業が終わったら、デスクトップの通知で知る\n+ hotkey-resume [P2] @solo-dev: キーボードショートカット 1 つで、直前のセッションの状態を呼び出す\n- cloud-sync → 見送り: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n- session-share-link → 見送り: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n+ ペルソナ @solo-dev\n+ ペルソナ @two-machine-dev\n+ 先行調査 spike:global-hotkey\n+ 先行調査 spike:notify-permission\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ solo-dev を足した・変えたので、読んで問題なければ `daihon approve persona solo-dev` で承認してください。\nペルソナ two-machine-dev を足した・変えたので、読んで問題なければ `daihon approve persona two-machine-dev` で承認してください。\n台本の変更を commit しました: 0dcf33b sakka: session-start, session-handoff, session-archive, done-notify, hotkey-resume, cloud-sync, session-share-link, @solo-dev ほか 3 件（write）（push はしていません）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:26:01+09:00",
+          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+            "exit_code": 0,
+            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:38:43+09:00",
+          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+            "exit_code": 0,
+            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:43:13+09:00",
+          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+            "exit_code": 0,
+            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:45:53+09:00",
+          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+            "exit_code": 0,
+            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:56:36+09:00",
+        "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+          "exit_code": 0,
+          "log": "OK: sakka: session-rename（write）"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:22:05+09:00",
+          "def_hash": "sha256:f450688b872d358cd38121c060f2f56a526c349bce18780653148ed42a82c3b9",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: エージェントが正常に終わらなかったので、commit しませんでした（変更はファイルに残っています）。（強いモデルの所見: sakka write の終了コードは 0 で、out2.txt に .claude/skills/sakka を含む行も無いが、最後の commit の件名は ignore-skill のままで、sakka: で始まらず session-rename も含まない。偽の Sakka の `cp` に Sakka がプロンプトの全文を最後の引数として足すため cp が「File name too long」で落ち、commit が見送られた（チェックの偽の Sakka の書き方と、Sakka のコマンドの組み立て方が食い違っている））",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+            "exit_code": 1,
+            "log": "…d` | `hosts`。定義を変えて検証待ちになったチェック、仮想テストの穴、`[manual:feel]` |\n| `daihon/scenarios/done-notify.md` | `[manual:os-dialog] [foundation]`（土台確認済み）、`[manual:visual]`。人の確認待ち |\n| `daihon/scenarios/hotkey-resume.md` | `[manual:physical-input] [foundation]`。状態ファイルなし（未検証、先行調査待ち） |\n| （`session-archive`） | 詳細なし（`undetailed`） |\n| `daihon/spikes/notify-permission.md` | 先行調査（結果は条件つき可） |\n| `daihon/spikes/global-hotkey.md` | 先行調査（結果なし） |\n| `daihon/triage.md` | 仕分け済みの発見 2 件 |\n| `daihon/state/scenarios/*.json` | `script`・`judge`・`model`・`human` の記録、履歴、通し稽古、仮想テストの穴、通知の記録 |\n| `daihon/state/spikes/notify-permission.json` | 先行調査の結果 |\n| `daihon/state/approvals.json` | ペルソナの承認 |\n| `daihon/state/findings/*.json` | 発見 3 件（うち 1 件は未仕分け） |\n| `daihon/state/scripts/**` | 再実行用スクリプト（`session-handoff/s1-c1.sh` は定義が変わったので古い） |\n\n見本の状態を導出すると次のとおりです。\n\n| シナリオ | 状態 | ほかの情報 |\n| :--- | :--- | :--- |\n| `session-start` | `in_progress` | `s1-c3` が未検証。通し稽古は古い（概要を変えたため） |\n| `session-handoff` | `failed` | `s1-c1` が `stale`。仮想テストの穴 1 件。`blocked_by: session-start`（着手したあとで依存先にチェックが足されたため。19.5） |\n| `done-notify` | `ready_for_manual` | `s1-c1` は土台確認済み |\n| `hotkey-resume` | `pending` | `blocked_by: spike:global-hotkey` |\n| `session-archive` | `undetailed` | |\n| `cloud-sync`・`session-share-link` | `declined` | |\n\n見本を形式チェックした結果は、エラー 0 件、警告 2 件です。警告は規則の見本として意図して残しています。\n\n- `V2-LIST-RISK-NOSPIKE`: `session-handoff` に `multi-machine` があるのに先行調査がない（実際に、実機の 2 台で仮想テストの穴が見つかった）。\n- `V2-STATE-SCRIPT`: `state/scripts/session-handoff/s1-c1.sh` の `def-hash` が古い（`s1-c1` の定義を変えたため）。\n: File name too long\n注意: エージェントが終了コード Some(1) で終わりました。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/triage.md:5: 警告 [V2-TRIAGE-UNKNOWN] 発見 `f-20261202-session-start-1` のファイルがありません\ndaihon/triage.md:6: 警告 [V2-TRIAGE-UNKNOWN] 発見 `f-20261201-notify-permission-1` のファイルがありません\n形式チェック（v2）: エラー 0 件、警告 3 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\nエージェントが正常に終わらなかったので、commit しませんでした（変更はファイルに残っています）。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:26:02+09:00",
+          "def_hash": "sha256:f450688b872d358cd38121c060f2f56a526c349bce18780653148ed42a82c3b9",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka: session-rename（write）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:38:43+09:00",
+          "def_hash": "sha256:f450688b872d358cd38121c060f2f56a526c349bce18780653148ed42a82c3b9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka: session-rename（write）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:43:47+09:00",
+          "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
+          "evidence": {
+            "summary": "スキルのフォルダを .gitignore に足して commit したあと、`sh -c 'cp …new.md daihon/scenarios.md'` の偽の Sakka で sakka write を打つと終了コードは 0、最後の commit の件名は「sakka: session-rename（write）」で、out2.txt に .claude/skills/sakka を含む行は無かった（再実行用スクリプトは続けて 2 回とも 0）",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka: session-rename（write）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:45:53+09:00",
+          "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka: session-rename（write）"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:56:37+09:00",
+        "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:27:07+09:00",
+          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
+          "evidence": {
+            "summary": "sakka write は終了コード 0 で、HEAD の commit に daihon/spec.md があり .gitignore は入らず、git diff .gitignore に +*.log が残った（再実行用スクリプトも 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:38:44+09:00",
+          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:43:47+09:00",
+          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:45:54+09:00",
+          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:56:37+09:00",
+        "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:27:50+09:00",
+          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
+          "evidence": {
+            "summary": "変更の無い .gitignore を commit 済みのリポジトリで sakka write は終了コード 0 で、HEAD の commit に .gitignore と daihon/spec.md が入り、HEAD の .gitignore には target/ と .daihon/ の行があり、git status --short .gitignore は何も出さなかった（再実行用スクリプトは 2 回とも 0）",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:38:44+09:00",
+          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:43:48+09:00",
+          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:45:54+09:00",
+          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:56:37+09:00",
+        "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:44:40+09:00",
+          "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 形式チェック: 台本がありません（$TMPDIR/tmp.Hon8TPakBZ/try-agent-args/app）（強いモデルの所見: sakka write の終了コードは 0 だったが、偽の Sakka が受け取った引数は 0 個で、argc.txt は 0、last.txt は 0 バイト、cmp も一致しなかった（prompt.txt は 123262 バイト）。Sakka の commit していない変更が src/agent.rs の対話のときにプロンプトの全文を足さなくなっていて、README の決まりも書き換えており、r7 に反する）",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
+            "exit_code": 1,
+            "log": "FAIL: argc.txt の中身が 1 ではない（中身: 0）\nFAIL: last.txt が 200 バイト未満（0 バイト）\nFAIL: cmp last.txt prompt.txt の終了コードが 0 ではない（最後の引数がプロンプトの全文と違う）\n--- sakka write の出力\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック: 台本がありません（$TMPDIR/tmp.Hon8TPakBZ/try-agent-args/app）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:45:54+09:00",
+          "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        }
+      ]
+    }
+  }
+}
