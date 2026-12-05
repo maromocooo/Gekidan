@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T09:33:30+09:00",
+        "at": "2026-12-05T09:50:57+09:00",
         "def_hash": "sha256:0a5126c8c205e4971635b154999fd1b0308cc84ea6d1e215a125ba44e67dfe6f",
         "evidence": {
           "script": "docs/daihon/state/scripts/app-separate-db/s1-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-04T12:47:31+09:00",
-          "def_hash": "sha256:0a5126c8c205e4971635b154999fd1b0308cc84ea6d1e215a125ba44e67dfe6f",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku/README.ja.md: ふだんのデータベースに触らないことが書いていない（強いモデルの所見: Kantoku/README.md と README.ja.md のどちらにも、`KANTOKU_DB_PATH` で場所を変えられることしか書いておらず、`KANTOKU_DB_PATH=` を付けてアプリ（`npm run tauri dev` かビルドしたアプリ）を起動するコマンドも、そのときふだんのデータベース（com.kantoku.desktop/kantoku.db）に触らないという説明もない）",
-            "script": "docs/daihon/state/scripts/app-separate-db/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: Kantoku/README.md: KANTOKU_DB_PATH= を指定してアプリを起動するコマンド（npm run tauri dev かビルドしたアプリ）が見つからない\nOK: Kantoku/README.md: ふだんのデータベースの場所が書いてある\nNG: Kantoku/README.md: ふだんのデータベースに触らないことが書いていない\nNG: Kantoku/README.ja.md: KANTOKU_DB_PATH= を指定してアプリを起動するコマンド（npm run tauri dev かビルドしたアプリ）が見つからない\nOK: Kantoku/README.ja.md: ふだんのデータベースの場所が書いてある\nNG: Kantoku/README.ja.md: ふだんのデータベースに触らないことが書いていない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -237,6 +224,17 @@
             "exit_code": 0,
             "log": "OK: Kantoku/README.md: KANTOKU_DB_PATH= を指定してアプリを起動するコマンドがある\nOK: Kantoku/README.md: ふだんのデータベースの場所が書いてある\nOK: Kantoku/README.md: ふだんのデータベースに触らないことが書いてある\nOK: Kantoku/README.ja.md: KANTOKU_DB_PATH= を指定してアプリを起動するコマンドがある\nOK: Kantoku/README.ja.md: ふだんのデータベースの場所が書いてある\nOK: Kantoku/README.ja.md: ふだんのデータベースに触らないことが書いてある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:33:30+09:00",
+          "def_hash": "sha256:0a5126c8c205e4971635b154999fd1b0308cc84ea6d1e215a125ba44e67dfe6f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/app-separate-db/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: Kantoku/README.md: KANTOKU_DB_PATH= を指定してアプリを起動するコマンドがある\nOK: Kantoku/README.md: ふだんのデータベースの場所が書いてある\nOK: Kantoku/README.md: ふだんのデータベースに触らないことが書いてある\nOK: Kantoku/README.ja.md: KANTOKU_DB_PATH= を指定してアプリを起動するコマンドがある\nOK: Kantoku/README.ja.md: ふだんのデータベースの場所が書いてある\nOK: Kantoku/README.ja.md: ふだんのデータベースに触らないことが書いてある"
+          }
         }
       ]
     },
@@ -244,7 +242,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T09:34:02+09:00",
+        "at": "2026-12-05T09:51:28+09:00",
         "def_hash": "sha256:90256be4213e46d0ac4640b393b1dde799a20758f750f18d068b40018f8914b6",
         "evidence": {
           "script": "docs/daihon/state/scripts/app-separate-db/s1-c2.sh",
@@ -253,19 +251,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-04T12:51:42+09:00",
-          "def_hash": "sha256:90256be4213e46d0ac4640b393b1dde799a20758f750f18d068b40018f8914b6",
-          "evidence": {
-            "summary": "依存を npm ci で入れたあと、`cd Kantoku && npm run build` とリポジトリのルートでの `cargo build --manifest-path Kantoku/src-tauri/Cargo.toml` を実行し、どちらも終了コード 0 だった（依存なしでは tsc がなく 127。再実行用スクリプトは一時フォルダで続けて 2 回走らせ、2 回とも 0、各 31 秒）",
-            "script": "docs/daihon/state/scripts/app-separate-db/s1-c2.sh",
-            "exit_code": 0,
-            "log": "npm run build の終了コード: 0\ncargo build の終了コード: 0\nどちらも終了コード 0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -468,6 +453,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-05T09:22:36+09:00",
+          "def_hash": "sha256:90256be4213e46d0ac4640b393b1dde799a20758f750f18d068b40018f8914b6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/app-separate-db/s1-c2.sh",
+            "exit_code": 0,
+            "log": "npm run build の終了コード: 0\ncargo build の終了コード: 0\nどちらも終了コード 0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:34:02+09:00",
           "def_hash": "sha256:90256be4213e46d0ac4640b393b1dde799a20758f750f18d068b40018f8914b6",
           "evidence": {
             "script": "docs/daihon/state/scripts/app-separate-db/s1-c2.sh",
