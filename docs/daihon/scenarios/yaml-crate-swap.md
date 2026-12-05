@@ -10,7 +10,7 @@ id: yaml-crate-swap
 ## 要件
 - r1: Daihon の `Cargo.lock` に `serde_yml` と `libyml` が無く、`daihon-core` の `Cargo.toml` の依存にも `serde_yml` が無い
 - r2: 替えた先の YAML の部品は、unsound や保守されていないという指摘が出ていないもの。作者が deprecated と付けた `serde_yaml` や、保守の止まった `yaml-rust` には替えない
-- r3: Daihon の `Cargo.lock` が `Cargo.toml` と食い違っておらず、ネットワークなしで依存がそろい、Daihon のパッケージの `rust-version` を上げていない
+- r3: Daihon の `Cargo.lock` が `Cargo.toml` と食い違っておらず、ネットワークなしで依存がそろい、Daihon のパッケージの `rust-version` を決めた値（rust-version-true で直したあとの `1.89`）から変えていない
 - r4: Daihon が `Cargo.lock` を書き換えずにビルドでき、Daihon にいまある確かめがどれも落ちない
 - r5: Gekidan 自身の台本が、替える前と同じに読める（形式チェックのエラーが無く、front matter の値が書かれたとおりに出る）
 - r6: v2 の見本の台本で、形式チェックの結果と各シナリオの状態が、替える前と同じになる
@@ -25,9 +25,9 @@ id: yaml-crate-swap
 - [auto] s1-c1: `Daihon/Cargo.lock` の `[[package]]` の `name` を全部並べ、`Daihon/crates/daihon-core/Cargo.toml` の `[dependencies]` のキーを並べる → `Cargo.lock` に `serde_yml`・`libyml`・`serde_yaml`・`yaml-rust` のどれも無く、`daihon-core` の依存のキーにも `serde_yml` が無い
   - covers: r1, r2
   - title: Daihon の依存から serde_yml と libyml が消え、古い YAML の部品にも替えていない
-- [auto] s1-c2: `Daihon` のフォルダで `cargo metadata --format-version 1 --locked --offline` を実行し、続けて `cargo metadata --no-deps --offline --format-version 1` の `packages` の `name` と `rust_version` を並べる → 1 つ目が終了コード 0 で、実行の前後で `git status --porcelain -- Cargo.lock` の出力が同じで、Daihon の 2 つのパッケージの `rust_version` はどちらも `null`
+- [auto] s1-c2: `Daihon` のフォルダで `cargo metadata --format-version 1 --locked --offline` を実行し、続けて `cargo metadata --no-deps --offline --format-version 1` の `packages` の `name` と `rust_version` を並べる → 1 つ目が終了コード 0 で、実行の前後で `git status --porcelain -- Cargo.lock` の出力が同じで、Daihon の 2 つのパッケージ（`daihon`・`daihon-core`）の `rust_version` はどちらも `1.89`（`1.89.0` の形でもよい）
   - covers: r3
-  - title: Cargo.lock が Cargo.toml と合っていて、rust-version を上げていない
+  - title: Cargo.lock が Cargo.toml と合っていて、rust-version を決めた値から変えていない
 - [auto] s1-c3: `Daihon/crates/daihon-core/README.md` を読む → `serde_yml` の文字がどこにも出てこない
   - covers: r10
   - title: daihon-core の README に古い部品の名前が残っていない
@@ -84,7 +84,9 @@ id: yaml-crate-swap
 - `chrono` は入れない（Issue #35）。`paste` は deps-vuln-bump で依存から消えた。
 - いま通っている他のシナリオのチェックの文は変えていない。
 - 2026-12-04（23 時ごろ）: 修正ループが開発役の「台本」の報告で止まった（発見 `f-20261204-yaml-crate-swap-stuck-1`）。s3-c3 が v1 の `daihon status --json` に無い `summary` の項目を求めていた。v1 の行（`Daihon/src/main.rs` の `StatusSummaryRow`）は入れ替えの前から `title` を出し、`summary` は無い（とりまとめ役が確かめた事実。12/4 23:58。見本の写しで打った出力でも同じ）。12/4 の昼に Sakka は見本に `daihon` を打てず、項目の名前を確かめずに書いていた。s3-c3 の `summary` を `title` に直しただけで、ほかの期待（`failed`、記録の `legacy`・`codex`・日時、`pending`、依存）は強いモデルの所見で合っていたので変えていない。通っている 11 個のチェックの文も変えていない。
+- 2026-12-06: rust-version-true（Issue #36。上のメモの「別の Issue」）で、Daihon の 2 つのパッケージに `rust-version` を `1.89` と書き足した。s1-c2 は直す前の値（`null`）を期待に書いていて、#36 の修正ループの見張り直しで落ちた。s1-c2 の後半の期待の値だけを `1.89` に合わせ、r3 を「決めた値から変えていない」と読み替えた（Sakka の判断）。前半の `Cargo.lock` の所は変えていない。上のメモの「Daihon の `rust-version` を書き足さないことは r3 と s1-c2 で見る」は、この日から当てはまらない。
 
 ## 変更の要約
 - 2026-12-04: YAML の部品の入れ替えと、替えたあとも台本が同じに読めることの確かめを書いた
 - 2026-12-04: v1 の見本の確かめで、見る項目の名前を実際の出力（題名）に直した
+- 2026-12-06: 要る Rust の版の確かめを、宣言を直したあとの値（1.89）に合わせた
