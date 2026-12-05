@@ -177,6 +177,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: sakka-auto-commit
 - `fix-review-hints` [P1] @solo-dev: merge してよいの前に、直しの証拠でないチェックと、書き換えた既存の README やテストが出る
   - after: recheck-before-merge
+- `fix-verify-pending` [P1] @solo-dev: 直して検証待ちのチェックは修正ループが先に確かめ、依存で飛ばした見張りは通っていない所と次の一手が出る
+  - after: recheck-before-merge
+- `watch-fail-reason` [P1] @solo-dev: 再実行用スクリプトが落ちた理由に、無関係な OK の行でなく失敗らしい行が出る
+  - after: watch-rerun
+- `view-example` [P1] @solo-dev: Quick start のあと、1 つのコマンドで見本の台本のページを見る
+  - after: quick-start
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
