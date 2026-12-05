@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T02:01:53+09:00",
+        "at": "2026-12-06T02:24:01+09:00",
         "def_hash": "sha256:ee9d8b62efbd9b009457d93aa76606e6c6c39314798201b0d597d5553a45f481",
         "evidence": {
           "script": "docs/daihon/state/scripts/persona-approve/s1-c1.sh",
@@ -15,17 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T03:46:32+09:00",
-          "def_hash": "sha256:ee9d8b62efbd9b009457d93aa76606e6c6c39314798201b0d597d5553a45f481",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/persona-approve/s1-c1.sh",
-            "exit_code": 0,
-            "log": "試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: ペルソナの欄で @solo-dev は承認済み、@two-machine-dev は承認後に変更あり"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +223,17 @@
             "exit_code": 0,
             "log": "試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: ペルソナの欄で @solo-dev は承認済み、@two-machine-dev は承認後に変更あり"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T02:01:53+09:00",
+          "def_hash": "sha256:ee9d8b62efbd9b009457d93aa76606e6c6c39314798201b0d597d5553a45f481",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/persona-approve/s1-c1.sh",
+            "exit_code": 0,
+            "log": "試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: ペルソナの欄で @solo-dev は承認済み、@two-machine-dev は承認後に変更あり"
+          }
         }
       ]
     },
@@ -241,26 +241,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T02:01:54+09:00",
+        "at": "2026-12-06T02:24:02+09:00",
         "def_hash": "sha256:6b43059edced8722eaed0c38bc1c5a98bde44dcb0ed771cf747e23b094d4f31f",
         "evidence": {
           "script": "docs/daihon/state/scripts/persona-approve/s1-c2.sh",
           "exit_code": 0,
-          "log": "…（中身が変わったら未承認に戻ります）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: approve と status は終了コード 0、@two-machine-dev は承認済み、approvals.json の at は 2026-12-06T02:01:54+09:00（実行時刻）"
+          "log": "…（中身が変わったら未承認に戻ります）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: approve と status は終了コード 0、@two-machine-dev は承認済み、approvals.json の at は 2026-12-06T02:24:02+09:00（実行時刻）"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T03:46:33+09:00",
-          "def_hash": "sha256:6b43059edced8722eaed0c38bc1c5a98bde44dcb0ed771cf747e23b094d4f31f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/persona-approve/s1-c2.sh",
-            "exit_code": 0,
-            "log": "…（中身が変わったら未承認に戻ります）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: approve と status は終了コード 0、@two-machine-dev は承認済み、approvals.json の at は 2026-12-05T03:46:33+09:00（実行時刻）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +458,17 @@
             "exit_code": 0,
             "log": "…（中身が変わったら未承認に戻ります）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: approve と status は終了コード 0、@two-machine-dev は承認済み、approvals.json の at は 2026-12-06T01:29:00+09:00（実行時刻）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T02:01:54+09:00",
+          "def_hash": "sha256:6b43059edced8722eaed0c38bc1c5a98bde44dcb0ed771cf747e23b094d4f31f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/persona-approve/s1-c2.sh",
+            "exit_code": 0,
+            "log": "…（中身が変わったら未承認に戻ります）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: approve と status は終了コード 0、@two-machine-dev は承認済み、approvals.json の at は 2026-12-06T02:01:54+09:00（実行時刻）"
+          }
         }
       ]
     },
@@ -476,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T02:01:54+09:00",
+        "at": "2026-12-06T02:24:02+09:00",
         "def_hash": "sha256:e5e75b65fb67842b92d083df9de0f408a78587a067141a0686e1b833bd60d4ec",
         "evidence": {
           "script": "docs/daihon/state/scripts/persona-approve/s2-c1.sh",
@@ -485,17 +485,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T03:46:33+09:00",
-          "def_hash": "sha256:e5e75b65fb67842b92d083df9de0f408a78587a067141a0686e1b833bd60d4ec",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/persona-approve/s2-c1.sh",
-            "exit_code": 0,
-            "log": "試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認後に変更あり（承認するとき: daihon approve persona solo-dev）\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: solo-dev.md を書き換えたあと、ペルソナの欄で @solo-dev が「承認後に変更あり」と出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +693,17 @@
             "exit_code": 0,
             "log": "試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認後に変更あり（承認するとき: daihon approve persona solo-dev）\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: solo-dev.md を書き換えたあと、ペルソナの欄で @solo-dev が「承認後に変更あり」と出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T02:01:54+09:00",
+          "def_hash": "sha256:e5e75b65fb67842b92d083df9de0f408a78587a067141a0686e1b833bd60d4ec",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/persona-approve/s2-c1.sh",
+            "exit_code": 0,
+            "log": "試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認後に変更あり（承認するとき: daihon approve persona solo-dev）\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nok: solo-dev.md を書き換えたあと、ペルソナの欄で @solo-dev が「承認後に変更あり」と出た"
+          }
         }
       ]
     },
@@ -711,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T02:01:54+09:00",
+        "at": "2026-12-06T02:24:02+09:00",
         "def_hash": "sha256:284db6b4e6b14cc83279661c4eb6c51a28cb52f03d0177a539245a0c6f4fc662",
         "evidence": {
           "script": "docs/daihon/state/scripts/persona-approve/s2-c2.sh",
@@ -720,17 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T03:46:33+09:00",
-          "def_hash": "sha256:284db6b4e6b14cc83279661c4eb6c51a28cb52f03d0177a539245a0c6f4fc662",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/persona-approve/s2-c2.sh",
-            "exit_code": 0,
-            "log": "エラー: 受け付けられません: ペルソナ `nobody` がありません\nok: daihon approve persona nobody は終了コード 1 で「ペルソナ `nobody` がありません」と出し、approvals.json は変わらなかった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -933,6 +922,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T01:29:00+09:00",
+          "def_hash": "sha256:284db6b4e6b14cc83279661c4eb6c51a28cb52f03d0177a539245a0c6f4fc662",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/persona-approve/s2-c2.sh",
+            "exit_code": 0,
+            "log": "エラー: 受け付けられません: ペルソナ `nobody` がありません\nok: daihon approve persona nobody は終了コード 1 で「ペルソナ `nobody` がありません」と出し、approvals.json は変わらなかった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T02:01:54+09:00",
           "def_hash": "sha256:284db6b4e6b14cc83279661c4eb6c51a28cb52f03d0177a539245a0c6f4fc662",
           "evidence": {
             "script": "docs/daihon/state/scripts/persona-approve/s2-c2.sh",
