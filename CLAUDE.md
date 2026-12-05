@@ -55,7 +55,7 @@ export PATH="$HOME/Gekidan/.tools/bin:$HOME/Gekidan/.tools/node/bin:$HOME/.cargo
 ```
 
 - `~/Gekidan/.tools/bin/` の `daihon`・`kantoku`・`sakka` は、各サブモジュールの `target/release/` を指すリンク。見張り（`kantoku watch`）はこの実行ファイルで確かめるので、サブモジュールのコードを変えたら、そのフォルダで `cargo build --release` を打って作り直す。
-- Kantoku の修正ループ（`kantoku fix`）の開発役として呼ばれたときは、`~/Gekidan` の中のサブモジュールのフォルダ（`Daihon/` など）を、いま checkout されているブランチのまま直接直す。worktree は作らない。ブランチの切り替え、commit、push はしない（とりまとめ役がレビューして行う）。台本（`docs/daihon/`）は書き換えない。
-- 開発役は git stash・git reset・git clean を使わない。前からあった失敗かどうかを確かめたいときは、作業中のフォルダを触らずに、別の写し（git worktree）で確かめる。
+- Kantoku の修正ループ（`kantoku fix`）の開発役として呼ばれたときは、`~/Gekidan` の中のサブモジュールのフォルダ（`Daihon/` など）を、いま checkout されているブランチのまま直接直す。直すための worktree は作らない。確かめるためなら作ってよい（前からあった失敗かどうかを確かめたいときは、作業中のフォルダを触らずに、別の写しで確かめる）。ブランチの切り替え、commit、push はしない（とりまとめ役がレビューして行う）。台本（`docs/daihon/`）は書き換えない。
+- 開発役は git stash・git reset・git clean を使わない。
 - 修正ループの開発役が変えてはいけないのは、試験台の原本（`Daihon/examples/` など、道具のリポジトリにある見本）と、台本・チェックの定義・再実行用スクリプト（台本の `state/scripts/`）。チェックと製品や試験台が食い違っていたら、自分で合わせずに、詰まりとして報告する（どこがどう食い違うかを書く）。見本を一時フォルダに写して修正ループを回すときの、写した先（`bin/sample-cli` など）は、開発中のプロダクトそのものなので、開発役が直してよい。原本を変えるのは、オーナーの指示があるときだけ。
 - 一時ファイルは `~/Gekidan/.tmp/` の下に作る。
