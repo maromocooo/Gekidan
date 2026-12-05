@@ -66,6 +66,7 @@ scripts/watch-example.sh   # 見本の台本を .quick-start/example/ に写し�
 見張りは `session-start` の自動の確認を再実行用スクリプトで通し、`session-handoff` などのチェックで落ちて止まります。
 止まった所は、見本の試験台（`sample-cli`）でわざと作っていない所（`handoff` と `watch`）です。
 見張りが未完成の所を見つけて止まるのを見るのが、この見本の目的です。出力の最後に、止まったチェックが出ます。
+`session-handoff/s1-c1` に「スクリプトの作り直しが要る」と出るのも見本の一部で、チェックの定義を変えたあとの見え方を見せるため、わざと古い再実行用スクリプトを置いています。
 
 - 見本の写しと見張りの記録は `.quick-start/example/` にあります（git で無視しているフォルダ。記録は `.quick-start/example/daihon/state/`）。見本の原本（`Daihon/examples/v2`）と、clone の中の追跡しているファイルは変わりません。
 - ビルドしたものは `CARGO_TARGET_DIR` があればそこ、なければ clone の一番上の `target/` の `release/` にあります（`scripts/tools-dir.sh` で場所が出ます）。置き場を残せば、2 回目からは変わった所だけがビルドされます。
