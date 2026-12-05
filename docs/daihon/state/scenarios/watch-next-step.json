@@ -1,0 +1,142 @@
+{
+  "daihon": 2,
+  "scenario": "watch-next-step",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:15:26+09:00",
+        "def_hash": "sha256:f9876a183210e55e97b821f1164c132004b24ce9ba834af59f509679245d6c81",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/watch-next-step/s1-c1.sh",
+          "exit_code": 0,
+          "log": "OK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T09:58:47+09:00",
+          "def_hash": "sha256:f9876a183210e55e97b821f1164c132004b24ce9ba834af59f509679245d6c81",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）（強いモデルの所見: 終了コードは 1 だったが、最初の結果の行が「不合格（daihon-core）:」で始まり、最後の行に「本物のモデルを呼ぶ印（`# kantoku: real-model`）…: 0 個」が出て、最後の 3 行に `kantoku fix --scenario done-notify` の行も `daihon view` の行も無かった）",
+            "script": "docs/daihon/state/scripts/watch-next-step/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 最初の [ の行が「[<日時>] 不合格: 」で始まらない: [2026-12-05 09:58:47] 不合格（daihon-core）: 通った 2・落ちた 2・モデル待ち 3（モデル呼び出し 0 回）\nNG: 最初の [ の行に daihon-core がある: [2026-12-05 09:58:47] 不合格（daihon-core）: 通った 2・落ちた 2・モデル待ち 3（モデル呼び出し 0 回）\nNG: 標準出力に real-model がある\nNG: 標準出力に「本物のモデル」がある\nNG: 最後の 3 行に kantoku fix と --scenario done-notify を含む行が無い\nNG: 最後の 3 行に daihon view を含む行が無い\n--- 標準出力 ---\n[2026-12-05 09:58:47] 不合格（daihon-core）: 通った 2・落ちた 2・モデル待ち 3（モデル呼び出し 0 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.YGsIl4Dnj0/state/notifications.log: No such file or directory\n    session-handoff: 確かめていない — 依存が満たされていない: session-start\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:03:09+09:00",
+          "def_hash": "sha256:f9876a183210e55e97b821f1164c132004b24ce9ba834af59f509679245d6c81",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/watch-next-step/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:15:31+09:00",
+        "def_hash": "sha256:1b2ea90117828358a147f29f059cc7899802a8df49825f36c62eba79ed23cc64",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/watch-next-step/s1-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 判定: merge してよい（担当の done-notify が通り、ほかに落ちているチェックはない）\n実行するコマンド: kantoku fix --scenario done-notify --yes --no-model --max-retries 1 --worker cmd:true"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:00:05+09:00",
+          "def_hash": "sha256:1b2ea90117828358a147f29f059cc7899802a8df49825f36c62eba79ed23cc64",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）（強いモデルの所見: s1-c1 の見張りの標準出力（終了コード 1、落ちたは done-notify の 2 件）に `kantoku fix` を含む行が無く、打つコマンドを取り出せない（結果の行は今も「不合格（daihon-core）」で、Issue #24〜#26 の変更が入っていない）。`kantoku fix --scenario done-notify` を手で入れて打つと最後の行は「判定: merge してよい」になった）",
+            "script": "docs/daihon/state/scripts/watch-next-step/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: s1-c1 の標準出力に kantoku fix を含む行が無い\n--- s1-c1 の標準出力 ---\n[2026-12-05 10:00:05] 不合格（daihon-core）: 通った 2・落ちた 2・モデル待ち 3（モデル呼び出し 0 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: grep: $TMPDIR/tmp.bgQ2VFme5e/state/notifications.log: No such file or directory\n    session-handoff: 確かめていない — 依存が満たされていない: session-start\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:03:19+09:00",
+          "def_hash": "sha256:1b2ea90117828358a147f29f059cc7899802a8df49825f36c62eba79ed23cc64",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/watch-next-step/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 判定: merge してよい（担当の done-notify が通り、ほかに落ちているチェックはない）\n実行するコマンド: kantoku fix --scenario done-notify --yes --no-model --max-retries 1 --worker cmd:true"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:15:32+09:00",
+        "def_hash": "sha256:329a4db6e673eddce3ccc40fc1f499487b84f9e69f7efffb71f5ad1db69fc8b8",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/watch-next-step/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:04:10+09:00",
+          "def_hash": "sha256:329a4db6e673eddce3ccc40fc1f499487b84f9e69f7efffb71f5ad1db69fc8b8",
+          "evidence": {
+            "summary": "見本を一時フォルダに写して s1-c1 と同じ見張り（終了コード 1）を打ち、続けて `kantoku watch --once --no-model --force --scenario session-start` を打った。標準出力は「[<日時>] 合格: 通った 2・落ちた 0・モデル待ち 2…」で始まり、その行に `daihon-core` は無かった。チェックごとの行に「落ちた」は無く、`kantoku fix` を含む行も `daihon view` を含む行も無かった。再実行用スクリプト（.kantoku/verify/drafts/watch-next-step/s2-c1.sh）は `bash -n` と変数の書き方の検査を通った。続けて 2 回走らせ、2 回とも終了コード 0（各 0.9 秒ほど）だった。",
+            "script": "docs/daihon/state/scripts/watch-next-step/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-05T10:15:33+09:00",
+        "def_hash": "sha256:5ee3f0ccb9c64341fd54043806f1e2326461542530d30366a90f096dc88cbb8b",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/watch-next-step/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 終了コード 1、標準出力は JSON、runner あり、kantoku fix --scenario なし"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-05T10:04:50+09:00",
+          "def_hash": "sha256:5ee3f0ccb9c64341fd54043806f1e2326461542530d30366a90f096dc88cbb8b",
+          "evidence": {
+            "summary": "見本を写した一時フォルダで `kantoku watch --once --no-model --force --json` を走らせたところ、終了コードは 1 で、標準出力は全体が 1 つの JSON として読め（`jq -e .` が成功）、runner を数える jq は `true` を出し、`kantoku fix --scenario` の並びは無かった",
+            "script": "docs/daihon/state/scripts/watch-next-step/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 1、標準出力は JSON、runner あり、kantoku fix --scenario なし"
+          }
+        }
+      ]
+    }
+  }
+}
