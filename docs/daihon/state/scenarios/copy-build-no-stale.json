@@ -6,26 +6,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T00:13:46+09:00",
+        "at": "2026-12-06T00:47:15+09:00",
         "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
           "exit_code": 0,
-          "log": "[2026-12-06 00:13:45] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.qNJaSH6a7v/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.qNJaSH6a7v/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
+          "log": "[2026-12-06 00:47:14] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.rCO4O4Nm9e/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.rCO4O4Nm9e/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T02:56:41+09:00",
-          "def_hash": "sha256:9e0f5aebc679e9c686b14033087922004587566384c44fcc4b92adcfbb62c552",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
-            "exit_code": 0,
-            "log": "running 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n\n[2026-12-05 02:56:40] 合格（daihon-core）: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n見張りの終了コード: 0\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.LPAjdodbnx/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n   Compiling greet v0.1.0 ($TMPDIR/tmp.LPAjdodbnx/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -236,6 +225,17 @@
             "exit_code": 0,
             "log": "[2026-12-05 21:04:38] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.yYQTNEZflt/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.yYQTNEZflt/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T00:13:46+09:00",
+          "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[2026-12-06 00:13:45] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.qNJaSH6a7v/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.qNJaSH6a7v/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
+          }
         }
       ]
     },
@@ -243,26 +243,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T00:13:50+09:00",
+        "at": "2026-12-06T00:47:18+09:00",
         "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
           "exit_code": 0,
-          "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-06 00:13:48] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-06 00:13:49] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.NlP0UHU93z/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.NlP0UHU93z/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
+          "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-06 00:47:16] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-06 00:47:17] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.mXoEbtbecM/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.mXoEbtbecM/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T02:56:43+09:00",
-          "def_hash": "sha256:622bcd24e459177b5c9637236e705b4a56c921c2002a60dc495ae542250bb7dd",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…out; finished in 0.21s\n\n--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-05 02:56:42] 合格（daihon-core）: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-05 02:56:43] 合格（daihon-core）: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 0 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n--- 見張りのあとの cargo test --offline（終了コード 0）\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.C7EreucqQe/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n   Compiling greet v0.1.0 ($TMPDIR/tmp.C7EreucqQe/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -473,6 +462,17 @@
             "exit_code": 0,
             "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-05 21:04:41] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-05 21:04:42] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.pCqlQ0ifs7/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.pCqlQ0ifs7/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T00:13:50+09:00",
+          "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
+            "exit_code": 0,
+            "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-06 00:13:48] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-06 00:13:49] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.NlP0UHU93z/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.NlP0UHU93z/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
+          }
         }
       ]
     },
@@ -480,7 +480,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T00:13:50+09:00",
+        "at": "2026-12-06T00:47:18+09:00",
         "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
@@ -489,18 +489,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T02:56:43+09:00",
-          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
-            "exit_code": 0,
-            "log": "B: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -703,6 +691,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-05T21:04:43+09:00",
+          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
+            "exit_code": 0,
+            "log": "B: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T00:13:50+09:00",
           "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
           "evidence": {
             "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
