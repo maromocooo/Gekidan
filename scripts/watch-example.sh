@@ -46,6 +46,9 @@ chmod +x "${work}/bin/sample-cli"
 
 echo "==> 見本の写し: ${work#"${root}/"}"
 echo "==> モデルなしで 1 回見張ります（依存が満たされていないシナリオも確かめる）"
+# 見張りの出力を写しの外に控える（「スクリプトの作り直しが要る」は記録に残らないので、出力から拾う）
+log="$(mktemp "${TMPDIR:-/tmp}/watch-example.XXXXXX")"
+trap 'rm -f "${log}"' EXIT
 rc=0
 (
   cd "${work}"
@@ -54,7 +57,17 @@ rc=0
     unset "${v}"
   done
   PATH="${bin}:${work}/bin:${PATH}" "${bin}/kantoku" watch --root . --once --no-model --ignore-dependencies
-) || rc=$?
+) 2>&1 | tee "${log}" || rc=$?
+
+# 「スクリプトの作り直しが要る」と出たチェック（定義が変わって、古い再実行用スクリプトを使わなかったもの）
+stale="$(
+  sed -n 's/^[[:space:]│]*\([A-Za-z0-9_.-]*\/[A-Za-z0-9_.-]*\): スクリプトの作り直しが要る.*/\1/p' "${log}" \
+    | awk '!seen[$0]++ { out = out (out == "" ? "" : "・") $0 } END { if (out != "") print out }'
+)"
+stale_note() {
+  [ -n "${stale}" ] || return 0
+  echo "    ${stale}: 「スクリプトの作り直しが要る」と出たのも見本の一部です（チェックの定義を変えたあとの見え方を見せるため、わざと古い再実行用スクリプトを置いています）。"
+}
 
 # 見張りの記録（daihon/state/scenarios/*.json）から、この見張りで再実行用スクリプトが落ちたチェックを出す
 stopped="$(
@@ -75,8 +88,10 @@ if [ -n "${stopped}" ]; then
   echo "==> 見張りが止まったチェック:"
   printf '%s\n' "${stopped}" | sed 's/^/      /'
   echo "    ここは見本の試験台（sample-cli）でわざと作っていない所（handoff と watch）です。未完成の所で止まれば成功です。"
+  stale_note
 else
   echo "==> 落ちたチェックはありませんでした（見本の試験台には、わざと作っていない所があるはずです）。"
+  stale_note
 fi
 echo "    記録は ${work#"${root}/"}/daihon/state/ にあります（見本の原本は変わっていません）。"
 exit "${rc}"

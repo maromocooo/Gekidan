@@ -66,6 +66,7 @@ scripts/watch-example.sh   # copy the sample script to .quick-start/example/ and
 The watch passes the automatic checks of `session-start` with their re-run scripts, and then stops at failing checks such as `session-handoff`.
 It stops where the sample test bed (`sample-cli`) is left unfinished on purpose (`handoff` and `watch`).
 Seeing the watcher find the unfinished parts and stop there is the point of this sample. The end of the output shows the checks it stopped at.
+The watch also reports `session-handoff/s1-c1` as needing its re-run script rewritten (the message is printed in Japanese, the language of the sample script); this is part of the sample too: an outdated re-run script is left there on purpose to show how a check looks after its definition changed.
 
 - The copy of the sample and the watch records are in `.quick-start/example/` (a folder ignored by Git; the records are in `.quick-start/example/daihon/state/`). The original sample (`Daihon/examples/v2`) and the tracked files in the clone do not change.
 - The build output goes to `CARGO_TARGET_DIR` if it is set, otherwise to `target/release/` at the top of the clone (`scripts/tools-dir.sh` prints the folder). Keep it, and the second build only rebuilds what changed.

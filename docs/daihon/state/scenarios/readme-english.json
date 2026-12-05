@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T03:55:14+09:00",
+        "at": "2026-12-05T09:34:28+09:00",
         "def_hash": "sha256:292069d44c311f88424a57200d740f4b6fb319fdda7d2affa331f1130e3fa248",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-english/s1-c1.sh",
@@ -15,42 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-04T12:14:07+09:00",
-          "def_hash": "sha256:292069d44c311f88424a57200d740f4b6fb319fdda7d2affa331f1130e3fa248",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: OK: Kantoku/README.ja.md にひらがながある（強いモデルの所見: README.ja.md（ルート）と Sakka/README.ja.md が無く、ルートと Sakka の README.md は日本語で ja へのリンクも無い。Kantoku/README.md はコードブロックの外の 98〜152 行目に日本語が混じっている（Daihon は全部満たしている））",
-            "script": "docs/daihon/state/scripts/readme-english/s1-c1.sh",
-            "exit_code": 1,
-            "log": "… too (the watch output says 「初めて通ったので、続けてもう 1 回走らせ」). Right after a new script passed its two runs before placing, there is no third run. When the second run fails, it is taken as the script's fault (it leans on what an earlier run left behind), not the product's: the diagnosis is skipped and the strong model is asked, within the same watch, to rewrite the script with both exit codes, both last output lines and the rule that a script gives the same result however many times it is run (the rewrite goes through the lint and the run-twice check before the old script is moved away and replaced, and counts toward the same 2 rewrites). With `--no-model` it cannot be rewritten, so the check fails with that as its reason instead of passing.\n  152: - `fix` (successor of `daihon fix`) files a task in `.kantoku/tasks/` (the worker context plus each failing check's operation, expectation and reason; `--dry-run` stops here), asks, lets the developer work, then re-runs the watch on that scenario, up to `--max-retries`. If the developer changed the script location (the script directory: content, check definitions, `state/` and its re-run scripts) or the original location (see below), that attempt is disqualified whatever a watch would say: the watch is not run (nothing is recorded as passed), the changed files are printed as the reason, a `script_guard` stuck notice listing them is written to `.kantoku/notifications.jsonl`, the loop stops and the verdict is \"merge しない\" (exit code non-zero); Kantoku does not revert the files. Changes anywhere else (e.g. a copy of a sample the loop works on) are the product and are watched as usual. The task tells the developer these rules, and how to run `kantoku watch --once --scenario <id> --no-model --no-record` before finishing, with the checks split into those its re-run scripts can check and those they cannot (no script, stale script, manual) with reasons.\nOK: Kantoku/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Kantoku/README.ja.md にひらがながある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T12:18:36+09:00",
-          "def_hash": "sha256:292069d44c311f88424a57200d740f4b6fb319fdda7d2affa331f1130e3fa248",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/readme-english/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: README.md のコードブロックの外にひらがな・カタカナが無い\nOK: README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: README.ja.md にひらがながある\nOK: Daihon/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Daihon/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Daihon/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Daihon/README.ja.md にひらがながある\nOK: Sakka/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Sakka/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Sakka/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Sakka/README.ja.md にひらがながある\nOK: Kantoku/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Kantoku/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Kantoku/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Kantoku/README.ja.md にひらがながある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T12:28:48+09:00",
-          "def_hash": "sha256:292069d44c311f88424a57200d740f4b6fb319fdda7d2affa331f1130e3fa248",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/readme-english/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: README.md のコードブロックの外にひらがな・カタカナが無い\nOK: README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: README.ja.md にひらがながある\nOK: Daihon/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Daihon/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Daihon/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Daihon/README.ja.md にひらがながある\nOK: Sakka/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Sakka/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Sakka/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Sakka/README.ja.md にひらがながある\nOK: Kantoku/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Kantoku/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Kantoku/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Kantoku/README.ja.md にひらがながある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -237,6 +201,41 @@
             "exit_code": 0,
             "log": "OK: README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: README.md のコードブロックの外にひらがな・カタカナが無い\nOK: README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: README.ja.md にひらがながある\nOK: Daihon/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Daihon/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Daihon/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Daihon/README.ja.md にひらがながある\nOK: Sakka/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Sakka/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Sakka/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Sakka/README.ja.md にひらがながある\nOK: Kantoku/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Kantoku/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Kantoku/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Kantoku/README.ja.md にひらがながある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T03:55:14+09:00",
+          "def_hash": "sha256:292069d44c311f88424a57200d740f4b6fb319fdda7d2affa331f1130e3fa248",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: README.md のコードブロックの外にひらがな・カタカナが無い\nOK: README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: README.ja.md にひらがながある\nOK: Daihon/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Daihon/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Daihon/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Daihon/README.ja.md にひらがながある\nOK: Sakka/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Sakka/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Sakka/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Sakka/README.ja.md にひらがながある\nOK: Kantoku/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Kantoku/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Kantoku/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Kantoku/README.ja.md にひらがながある"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-05T09:23:03+09:00",
+          "def_hash": "sha256:292069d44c311f88424a57200d740f4b6fb319fdda7d2affa331f1130e3fa248",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: OK: Kantoku/README.ja.md にひらがながある",
+            "script": "docs/daihon/state/scripts/readme-english/s1-c1.sh",
+            "exit_code": 1,
+            "log": "OK: README.md の先頭 15 行に README.ja.md へのリンクがある\nNG: README.md のコードブロックの外にひらがな・カタカナがある\n  69: The watch also reports `session-handoff/s1-c1` as needing its re-run script rewritten (「スクリプトの作り直しが要る」); this is part of the sample too: an outdated re-run script is left there on purpose to show how a check looks after its definition changed.\nOK: README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: README.ja.md にひらがながある\nOK: Daihon/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Daihon/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Daihon/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Daihon/README.ja.md にひらがながある\nOK: Sakka/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Sakka/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Sakka/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Sakka/README.ja.md にひらがながある\nOK: Kantoku/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Kantoku/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Kantoku/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Kantoku/README.ja.md にひらがながある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:25:21+09:00",
+          "def_hash": "sha256:292069d44c311f88424a57200d740f4b6fb319fdda7d2affa331f1130e3fa248",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/readme-english/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: README.md のコードブロックの外にひらがな・カタカナが無い\nOK: README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: README.ja.md にひらがながある\nOK: Daihon/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Daihon/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Daihon/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Daihon/README.ja.md にひらがながある\nOK: Sakka/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Sakka/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Sakka/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Sakka/README.ja.md にひらがながある\nOK: Kantoku/README.md の先頭 15 行に README.ja.md へのリンクがある\nOK: Kantoku/README.md のコードブロックの外にひらがな・カタカナが無い\nOK: Kantoku/README.ja.md の先頭 15 行に README.md へのリンクがある\nOK: Kantoku/README.ja.md にひらがながある"
+          }
         }
       ]
     },
@@ -244,7 +243,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T03:55:14+09:00",
+        "at": "2026-12-05T09:34:28+09:00",
         "def_hash": "sha256:4680125bdf11eb7b42dd6424f367dfcdadc78e0e939b535d5fd51b025f7c78f6",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-english/s1-c2.sh",
@@ -253,42 +252,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-04T12:14:57+09:00",
-          "def_hash": "sha256:4680125bdf11eb7b42dd6424f367dfcdadc78e0e939b535d5fd51b025f7c78f6",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku/README.md に https://github.com/maromocooo/Gekidan へのリンクがない（強いモデルの所見: ルートの README.md は日本語で英語の説明が無く（Daihon・Sakka・Kantoku へのリンクと Quick start の節はある）、Gekidan へのリンクは Sakka/README.md にしか無く、Daihon/README.md と Kantoku/README.md には無い）",
-            "script": "docs/daihon/state/scripts/readme-english/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: README.md の本文にひらがなかカタカナがある（英語で書かれていない）:\n3: Gekidan（劇団）は、シナリオ駆動で開発するための道具をまとめたエコシステムです。\n4: 「ユーザーがこう使う」という台本を先に書き、開発がその台本どおりに進んでいるかを見張ります。\n6: | 名前 | 役割 | 置き場所 |\nOK: README.md の本文に Gekidan の英語の説明がある\nOK: README.md の本文に Daihon の英語の説明がある\nNG: README.md の本文に Sakka の英語の説明が見当たらない\nNG: README.md の本文に Kantoku の英語の説明が見当たらない\nNG: README.md の本文に Yakusha の英語の説明が見当たらない\nOK: README.md に https://github.com/maromocooo/Daihon へのリンクがある\nOK: README.md に https://github.com/maromocooo/Sakka へのリンクがある\nOK: README.md に https://github.com/maromocooo/Kantoku へのリンクがある\nOK: README.md に Quick start の節がある\nNG: Daihon/README.md に https://github.com/maromocooo/Gekidan へのリンクがない\nOK: Sakka/README.md に Gekidan へのリンクがある\nNG: Kantoku/README.md に https://github.com/maromocooo/Gekidan へのリンクがない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T12:18:36+09:00",
-          "def_hash": "sha256:4680125bdf11eb7b42dd6424f367dfcdadc78e0e939b535d5fd51b025f7c78f6",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/readme-english/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: README.md の本文にひらがな・カタカナが無い\nOK: README.md の本文に Gekidan の英語の説明がある\nOK: README.md の本文に Daihon の英語の説明がある\nOK: README.md の本文に Sakka の英語の説明がある\nOK: README.md の本文に Kantoku の英語の説明がある\nOK: README.md の本文に Yakusha の英語の説明がある\nOK: README.md に https://github.com/maromocooo/Daihon へのリンクがある\nOK: README.md に https://github.com/maromocooo/Sakka へのリンクがある\nOK: README.md に https://github.com/maromocooo/Kantoku へのリンクがある\nOK: README.md に Quick start の節がある\nOK: Daihon/README.md に Gekidan へのリンクがある\nOK: Sakka/README.md に Gekidan へのリンクがある\nOK: Kantoku/README.md に Gekidan へのリンクがある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T12:28:48+09:00",
-          "def_hash": "sha256:4680125bdf11eb7b42dd6424f367dfcdadc78e0e939b535d5fd51b025f7c78f6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/readme-english/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: README.md の本文にひらがな・カタカナが無い\nOK: README.md の本文に Gekidan の英語の説明がある\nOK: README.md の本文に Daihon の英語の説明がある\nOK: README.md の本文に Sakka の英語の説明がある\nOK: README.md の本文に Kantoku の英語の説明がある\nOK: README.md の本文に Yakusha の英語の説明がある\nOK: README.md に https://github.com/maromocooo/Daihon へのリンクがある\nOK: README.md に https://github.com/maromocooo/Sakka へのリンクがある\nOK: README.md に https://github.com/maromocooo/Kantoku へのリンクがある\nOK: README.md に Quick start の節がある\nOK: Daihon/README.md に Gekidan へのリンクがある\nOK: Sakka/README.md に Gekidan へのリンクがある\nOK: Kantoku/README.md に Gekidan へのリンクがある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -475,6 +438,41 @@
             "exit_code": 0,
             "log": "OK: README.md の本文にひらがな・カタカナが無い\nOK: README.md の本文に Gekidan の英語の説明がある\nOK: README.md の本文に Daihon の英語の説明がある\nOK: README.md の本文に Sakka の英語の説明がある\nOK: README.md の本文に Kantoku の英語の説明がある\nOK: README.md の本文に Yakusha の英語の説明がある\nOK: README.md に https://github.com/maromocooo/Daihon へのリンクがある\nOK: README.md に https://github.com/maromocooo/Sakka へのリンクがある\nOK: README.md に https://github.com/maromocooo/Kantoku へのリンクがある\nOK: README.md に Quick start の節がある\nOK: Daihon/README.md に Gekidan へのリンクがある\nOK: Sakka/README.md に Gekidan へのリンクがある\nOK: Kantoku/README.md に Gekidan へのリンクがある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T03:55:14+09:00",
+          "def_hash": "sha256:4680125bdf11eb7b42dd6424f367dfcdadc78e0e939b535d5fd51b025f7c78f6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の本文にひらがな・カタカナが無い\nOK: README.md の本文に Gekidan の英語の説明がある\nOK: README.md の本文に Daihon の英語の説明がある\nOK: README.md の本文に Sakka の英語の説明がある\nOK: README.md の本文に Kantoku の英語の説明がある\nOK: README.md の本文に Yakusha の英語の説明がある\nOK: README.md に https://github.com/maromocooo/Daihon へのリンクがある\nOK: README.md に https://github.com/maromocooo/Sakka へのリンクがある\nOK: README.md に https://github.com/maromocooo/Kantoku へのリンクがある\nOK: README.md に Quick start の節がある\nOK: Daihon/README.md に Gekidan へのリンクがある\nOK: Sakka/README.md に Gekidan へのリンクがある\nOK: Kantoku/README.md に Gekidan へのリンクがある"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-05T09:23:03+09:00",
+          "def_hash": "sha256:4680125bdf11eb7b42dd6424f367dfcdadc78e0e939b535d5fd51b025f7c78f6",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: OK: Kantoku/README.md に Gekidan へのリンクがある",
+            "script": "docs/daihon/state/scripts/readme-english/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: README.md の本文にひらがなかカタカナがある（英語で書かれていない）:\n58: The watch also reports `session-handoff/s1-c1` as needing its re-run script rewritten (「スクリプトの作り直しが要る」); this is part of the sample too: an outdated re-run script is left there on purpose to show how a check looks after its definition changed.\nOK: README.md の本文に Gekidan の英語の説明がある\nOK: README.md の本文に Daihon の英語の説明がある\nOK: README.md の本文に Sakka の英語の説明がある\nOK: README.md の本文に Kantoku の英語の説明がある\nOK: README.md の本文に Yakusha の英語の説明がある\nOK: README.md に https://github.com/maromocooo/Daihon へのリンクがある\nOK: README.md に https://github.com/maromocooo/Sakka へのリンクがある\nOK: README.md に https://github.com/maromocooo/Kantoku へのリンクがある\nOK: README.md に Quick start の節がある\nOK: Daihon/README.md に Gekidan へのリンクがある\nOK: Sakka/README.md に Gekidan へのリンクがある\nOK: Kantoku/README.md に Gekidan へのリンクがある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:25:21+09:00",
+          "def_hash": "sha256:4680125bdf11eb7b42dd6424f367dfcdadc78e0e939b535d5fd51b025f7c78f6",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/readme-english/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の本文にひらがな・カタカナが無い\nOK: README.md の本文に Gekidan の英語の説明がある\nOK: README.md の本文に Daihon の英語の説明がある\nOK: README.md の本文に Sakka の英語の説明がある\nOK: README.md の本文に Kantoku の英語の説明がある\nOK: README.md の本文に Yakusha の英語の説明がある\nOK: README.md に https://github.com/maromocooo/Daihon へのリンクがある\nOK: README.md に https://github.com/maromocooo/Sakka へのリンクがある\nOK: README.md に https://github.com/maromocooo/Kantoku へのリンクがある\nOK: README.md に Quick start の節がある\nOK: Daihon/README.md に Gekidan へのリンクがある\nOK: Sakka/README.md に Gekidan へのリンクがある\nOK: Kantoku/README.md に Gekidan へのリンクがある"
+          }
         }
       ]
     },
@@ -482,7 +480,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T03:55:16+09:00",
+        "at": "2026-12-05T09:34:29+09:00",
         "def_hash": "sha256:f3a1d7fcea6dad560561bab1ab033fe8f9f4f426d060ed8cafdb743c1960724d",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-english/s2-c1.sh",
@@ -491,30 +489,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-04T12:19:57+09:00",
-          "def_hash": "sha256:f3a1d7fcea6dad560561bab1ab033fe8f9f4f426d060ed8cafdb743c1960724d",
-          "evidence": {
-            "summary": "8 つの README のコードブロックから daihon・kantoku・sakka のコマンド 94 行（組は 23 通り：daihon の init・init-integration・validate・status・context・check・approve・diff・view・tui、kantoku の daemon・watch・status・notify・manual・spike・judge・rehearse・fix、sakka の install・prompt・summary・write）を取り出し、どれも各道具の --help の Commands: の一覧にあって、無いものは 0 個だった",
-            "script": "docs/daihon/state/scripts/readme-english/s2-c1.sh",
-            "exit_code": 0,
-            "log": "daihon のサブコマンド: init validate tui status context check approve diff view spec migrate init-integration help \nkantoku のサブコマンド: daemon watch status notify manual spike judge rehearse fix help \nsakka のサブコマンド: write prompt install summary consult validate add help \n集めた語: 94 個（異なる組: daihon approve,daihon check,daihon context,daihon diff,daihon init,daihon init-integration,daihon status,daihon tui,daihon validate,daihon view,kantoku daemon,kantoku fix,kantoku judge,kantoku manual,kantoku notify,kantoku rehearse,kantoku spike,kantoku status,kantoku watch,sakka install,sakka prompt,sakka summary,sakka write）\n--help のサブコマンドに無いもの: 0 個\nOK: 集めた語はどれも、その道具の --help にサブコマンドとして出ている"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T12:28:49+09:00",
-          "def_hash": "sha256:f3a1d7fcea6dad560561bab1ab033fe8f9f4f426d060ed8cafdb743c1960724d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/readme-english/s2-c1.sh",
-            "exit_code": 0,
-            "log": "daihon のサブコマンド: init validate tui status context check approve diff view spec migrate init-integration help \nkantoku のサブコマンド: daemon watch status notify manual spike judge rehearse fix help \nsakka のサブコマンド: write prompt install summary consult validate add help \n集めた語: 94 個（異なる組: daihon approve,daihon check,daihon context,daihon diff,daihon init,daihon init-integration,daihon status,daihon tui,daihon validate,daihon view,kantoku daemon,kantoku fix,kantoku judge,kantoku manual,kantoku notify,kantoku rehearse,kantoku spike,kantoku status,kantoku watch,sakka install,sakka prompt,sakka summary,sakka write）\n--help のサブコマンドに無いもの: 0 個\nOK: 集めた語はどれも、その道具の --help にサブコマンドとして出ている"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -701,6 +675,39 @@
             "exit_code": 0,
             "log": "daihon のサブコマンド: init validate tui status context check approve diff view spec migrate init-integration help \nkantoku のサブコマンド: daemon watch status notify manual spike judge rehearse fix help \nsakka のサブコマンド: write prompt install summary consult validate add help \n集めた語: 104 個（異なる組: daihon approve,daihon check,daihon context,daihon diff,daihon init,daihon init-integration,daihon status,daihon tui,daihon validate,daihon view,kantoku daemon,kantoku fix,kantoku judge,kantoku manual,kantoku notify,kantoku rehearse,kantoku spike,kantoku status,kantoku watch,sakka install,sakka prompt,sakka summary,sakka write）\n--help のサブコマンドに無いもの: 0 個\nOK: 集めた語はどれも、その道具の --help にサブコマンドとして出ている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T03:55:16+09:00",
+          "def_hash": "sha256:f3a1d7fcea6dad560561bab1ab033fe8f9f4f426d060ed8cafdb743c1960724d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s2-c1.sh",
+            "exit_code": 0,
+            "log": "daihon のサブコマンド: init validate tui status context check approve diff view spec migrate init-integration help \nkantoku のサブコマンド: daemon watch status notify manual spike judge rehearse fix help \nsakka のサブコマンド: write prompt install summary consult validate add help \n集めた語: 104 個（異なる組: daihon approve,daihon check,daihon context,daihon diff,daihon init,daihon init-integration,daihon status,daihon tui,daihon validate,daihon view,kantoku daemon,kantoku fix,kantoku judge,kantoku manual,kantoku notify,kantoku rehearse,kantoku spike,kantoku status,kantoku watch,sakka install,sakka prompt,sakka summary,sakka write）\n--help のサブコマンドに無いもの: 0 個\nOK: 集めた語はどれも、その道具の --help にサブコマンドとして出ている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:23:04+09:00",
+          "def_hash": "sha256:f3a1d7fcea6dad560561bab1ab033fe8f9f4f426d060ed8cafdb743c1960724d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s2-c1.sh",
+            "exit_code": 0,
+            "log": "daihon のサブコマンド: init validate tui status context check approve diff view spec migrate init-integration help \nkantoku のサブコマンド: daemon watch status notify manual spike judge rehearse fix help \nsakka のサブコマンド: write prompt install summary consult validate add help \n集めた語: 104 個（異なる組: daihon approve,daihon check,daihon context,daihon diff,daihon init,daihon init-integration,daihon status,daihon tui,daihon validate,daihon view,kantoku daemon,kantoku fix,kantoku judge,kantoku manual,kantoku notify,kantoku rehearse,kantoku spike,kantoku status,kantoku watch,sakka install,sakka prompt,sakka summary,sakka write）\n--help のサブコマンドに無いもの: 0 個\nOK: 集めた語はどれも、その道具の --help にサブコマンドとして出ている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:25:22+09:00",
+          "def_hash": "sha256:f3a1d7fcea6dad560561bab1ab033fe8f9f4f426d060ed8cafdb743c1960724d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s2-c1.sh",
+            "exit_code": 0,
+            "log": "daihon のサブコマンド: init validate tui status context check approve diff view spec migrate init-integration help \nkantoku のサブコマンド: daemon watch status notify manual spike judge rehearse fix help \nsakka のサブコマンド: write prompt install summary consult validate add help \n集めた語: 104 個（異なる組: daihon approve,daihon check,daihon context,daihon diff,daihon init,daihon init-integration,daihon status,daihon tui,daihon validate,daihon view,kantoku daemon,kantoku fix,kantoku judge,kantoku manual,kantoku notify,kantoku rehearse,kantoku spike,kantoku status,kantoku watch,sakka install,sakka prompt,sakka summary,sakka write）\n--help のサブコマンドに無いもの: 0 個\nOK: 集めた語はどれも、その道具の --help にサブコマンドとして出ている"
+          }
         }
       ]
     },
@@ -708,7 +715,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T03:55:16+09:00",
+        "at": "2026-12-05T09:34:30+09:00",
         "def_hash": "sha256:ff331d9ed06877d144c0ced04a77fdad1d2c85c421b7dedc65228c45dca65a65",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-english/s3-c1.sh",
@@ -717,30 +724,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-04T12:20:40+09:00",
-          "def_hash": "sha256:ff331d9ed06877d144c0ced04a77fdad1d2c85c421b7dedc65228c45dca65a65",
-          "evidence": {
-            "summary": "README.md・README.ja.md の 17 行目と Kantoku/README.md・Kantoku/README.ja.md の 25 行目に、デスクトップのアプリは macOS のみで見張りと CLI は Linux でも動く、という一文（英語では同じ意味の英文）がそれぞれある",
-            "script": "docs/daihon/state/scripts/readme-english/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.md: The desktop app (the Kantoku app) runs on macOS only; the watcher and the command-line tools (`daihon`, `kantoku`, `sakka`) also run on Linux.\nOK: README.ja.md: デスクトップのアプリ（Kantoku のアプリ）は macOS のみで、見張りと CLI（`daihon`・`kantoku`・`sakka`）は Linux でも動きます\nOK: Kantoku/README.md: **Platforms:** the desktop app runs on macOS only; the watcher and the CLI (`kantoku`) also run on Linux.\nOK: Kantoku/README.ja.md: **動く環境：** デスクトップのアプリは macOS のみで、見張りと CLI（`kantoku`）は Linux でも動きます"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T12:28:49+09:00",
-          "def_hash": "sha256:ff331d9ed06877d144c0ced04a77fdad1d2c85c421b7dedc65228c45dca65a65",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/readme-english/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.md: The desktop app (the Kantoku app) runs on macOS only; the watcher and the command-line tools (`daihon`, `kantoku`, `sakka`) also run on Linux.\nOK: README.ja.md: デスクトップのアプリ（Kantoku のアプリ）は macOS のみで、見張りと CLI（`daihon`・`kantoku`・`sakka`）は Linux でも動きます\nOK: Kantoku/README.md: **Platforms:** the desktop app runs on macOS only; the watcher and the CLI (`kantoku`) also run on Linux.\nOK: Kantoku/README.ja.md: **動く環境：** デスクトップのアプリは macOS のみで、見張りと CLI（`kantoku`）は Linux でも動きます"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -927,6 +910,39 @@
             "exit_code": 0,
             "log": "OK: README.md: The desktop app (the Kantoku app) runs on macOS only; the watcher and the command-line tools (`daihon`, `kantoku`, `sakka`) also run on Linux.\nOK: README.ja.md: デスクトップのアプリ（Kantoku のアプリ）は macOS のみで、見張りと CLI（`daihon`・`kantoku`・`sakka`）は Linux でも動きます\nOK: Kantoku/README.md: **Platforms:** the desktop app runs on macOS only; the watcher and the CLI (`kantoku`) also run on Linux.\nOK: Kantoku/README.ja.md: **動く環境：** デスクトップのアプリは macOS のみで、見張りと CLI（`kantoku`）は Linux でも動きます"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T03:55:16+09:00",
+          "def_hash": "sha256:ff331d9ed06877d144c0ced04a77fdad1d2c85c421b7dedc65228c45dca65a65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md: The desktop app (the Kantoku app) runs on macOS only; the watcher and the command-line tools (`daihon`, `kantoku`, `sakka`) also run on Linux.\nOK: README.ja.md: デスクトップのアプリ（Kantoku のアプリ）は macOS のみで、見張りと CLI（`daihon`・`kantoku`・`sakka`）は Linux でも動きます\nOK: Kantoku/README.md: **Platforms:** the desktop app runs on macOS only; the watcher and the CLI (`kantoku`) also run on Linux.\nOK: Kantoku/README.ja.md: **動く環境：** デスクトップのアプリは macOS のみで、見張りと CLI（`kantoku`）は Linux でも動きます"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:23:05+09:00",
+          "def_hash": "sha256:ff331d9ed06877d144c0ced04a77fdad1d2c85c421b7dedc65228c45dca65a65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md: The desktop app (the Kantoku app) runs on macOS only; the watcher and the command-line tools (`daihon`, `kantoku`, `sakka`) also run on Linux.\nOK: README.ja.md: デスクトップのアプリ（Kantoku のアプリ）は macOS のみで、見張りと CLI（`daihon`・`kantoku`・`sakka`）は Linux でも動きます\nOK: Kantoku/README.md: **Platforms:** the desktop app runs on macOS only; the watcher and the CLI (`kantoku`) also run on Linux.\nOK: Kantoku/README.ja.md: **動く環境：** デスクトップのアプリは macOS のみで、見張りと CLI（`kantoku`）は Linux でも動きます"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:25:22+09:00",
+          "def_hash": "sha256:ff331d9ed06877d144c0ced04a77fdad1d2c85c421b7dedc65228c45dca65a65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md: The desktop app (the Kantoku app) runs on macOS only; the watcher and the command-line tools (`daihon`, `kantoku`, `sakka`) also run on Linux.\nOK: README.ja.md: デスクトップのアプリ（Kantoku のアプリ）は macOS のみで、見張りと CLI（`daihon`・`kantoku`・`sakka`）は Linux でも動きます\nOK: Kantoku/README.md: **Platforms:** the desktop app runs on macOS only; the watcher and the CLI (`kantoku`) also run on Linux.\nOK: Kantoku/README.ja.md: **動く環境：** デスクトップのアプリは macOS のみで、見張りと CLI（`kantoku`）は Linux でも動きます"
+          }
         }
       ]
     },
@@ -934,7 +950,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T03:55:16+09:00",
+        "at": "2026-12-05T09:34:30+09:00",
         "def_hash": "sha256:7e67616617a88fe169663ba7c6838559a07f4d31da05e58c5c20fe23ec4897d1",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-english/s3-c2.sh",
@@ -943,30 +959,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-04T12:21:10+09:00",
-          "def_hash": "sha256:7e67616617a88fe169663ba7c6838559a07f4d31da05e58c5c20fe23ec4897d1",
-          "evidence": {
-            "summary": "README.md の「Project status」の節に「Gekidan is a young project.」と「Some parts are verified and some parts are not verified yet.」が英語であり、台本（docs/daihon/）で進み具合を見るコマンドとして daihon status と daihon view がコードブロックに書いてある",
-            "script": "docs/daihon/state/scripts/readme-english/s3-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 若いプロジェクトであることが英語で書いてある: Gekidan is a young project\nOK: 確かめ済みの所があることが英語で書いてある\nOK: まだ確かめていない所があることが英語で書いてある\nOK: docs/daihon が書いてある\nOK: 進み具合を見るコマンドが書いてある: daihon status daihon view"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T12:28:49+09:00",
-          "def_hash": "sha256:7e67616617a88fe169663ba7c6838559a07f4d31da05e58c5c20fe23ec4897d1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/readme-english/s3-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 若いプロジェクトであることが英語で書いてある: Gekidan is a young project\nOK: 確かめ済みの所があることが英語で書いてある\nOK: まだ確かめていない所があることが英語で書いてある\nOK: docs/daihon が書いてある\nOK: 進み具合を見るコマンドが書いてある: daihon status daihon view"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1147,6 +1139,39 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-05T03:20:33+09:00",
+          "def_hash": "sha256:7e67616617a88fe169663ba7c6838559a07f4d31da05e58c5c20fe23ec4897d1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 若いプロジェクトであることが英語で書いてある: Gekidan is a young project\nOK: 確かめ済みの所があることが英語で書いてある\nOK: まだ確かめていない所があることが英語で書いてある\nOK: docs/daihon が書いてある\nOK: 進み具合を見るコマンドが書いてある: daihon status daihon view"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T03:55:16+09:00",
+          "def_hash": "sha256:7e67616617a88fe169663ba7c6838559a07f4d31da05e58c5c20fe23ec4897d1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 若いプロジェクトであることが英語で書いてある: Gekidan is a young project\nOK: 確かめ済みの所があることが英語で書いてある\nOK: まだ確かめていない所があることが英語で書いてある\nOK: docs/daihon が書いてある\nOK: 進み具合を見るコマンドが書いてある: daihon status daihon view"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:23:05+09:00",
+          "def_hash": "sha256:7e67616617a88fe169663ba7c6838559a07f4d31da05e58c5c20fe23ec4897d1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-english/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 若いプロジェクトであることが英語で書いてある: Gekidan is a young project\nOK: 確かめ済みの所があることが英語で書いてある\nOK: まだ確かめていない所があることが英語で書いてある\nOK: docs/daihon が書いてある\nOK: 進み具合を見るコマンドが書いてある: daihon status daihon view"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T09:25:22+09:00",
           "def_hash": "sha256:7e67616617a88fe169663ba7c6838559a07f4d31da05e58c5c20fe23ec4897d1",
           "evidence": {
             "script": "docs/daihon/state/scripts/readme-english/s3-c2.sh",
