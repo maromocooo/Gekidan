@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T10:55:02+09:00",
+        "at": "2026-12-05T11:22:56+09:00",
         "def_hash": "sha256:f7d9ac4231fd45bee69edca04d7062ca0f5d6544d03fa722caec9fbf7c22a0cc",
         "evidence": {
           "script": "docs/daihon/state/scripts/quick-start-ci/s1-c1.sh",
@@ -15,17 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T16:11:19+09:00",
-          "def_hash": "sha256:f7d9ac4231fd45bee69edca04d7062ca0f5d6544d03fa722caec9fbf7c22a0cc",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/quick-start-ci/s1-c1.sh",
-            "exit_code": 0,
-            "log": "workflows:\n  .github/workflows/quick-start.yml\n== .github/workflows/quick-start.yml（ubuntu-latest で走る）\nOK: runs-on: ubuntu-latest\nOK: on: に main への push がある\nOK: on: に pull_request がある\nOK: pull_request_target は無い\nOK: permissions: は contents: read だけ\nuses:\n  actions/checkout@v7\n  actions/cache@v6\nOK: uses: は actions/checkout と actions/cache だけ\nOK: README の Quick start のコマンドを README から読み出して打つ手順がある\nOK: sudo は無い\nOK: apt は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +223,17 @@
             "exit_code": 0,
             "log": "workflows:\n  .github/workflows/quick-start.yml\n== .github/workflows/quick-start.yml（ubuntu-latest で走る）\nOK: runs-on: ubuntu-latest\nOK: on: に main への push がある\nOK: on: に pull_request がある\nOK: pull_request_target は無い\nOK: permissions: は contents: read だけ\nuses:\n  actions/checkout@v7\n  actions/cache@v6\nOK: uses: は actions/checkout と actions/cache だけ\nOK: README の Quick start のコマンドを README から読み出して打つ手順がある\nOK: sudo は無い\nOK: apt は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:55:02+09:00",
+          "def_hash": "sha256:f7d9ac4231fd45bee69edca04d7062ca0f5d6544d03fa722caec9fbf7c22a0cc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start-ci/s1-c1.sh",
+            "exit_code": 0,
+            "log": "workflows:\n  .github/workflows/quick-start.yml\n== .github/workflows/quick-start.yml（ubuntu-latest で走る）\nOK: runs-on: ubuntu-latest\nOK: on: に main への push がある\nOK: on: に pull_request がある\nOK: pull_request_target は無い\nOK: permissions: は contents: read だけ\nuses:\n  actions/checkout@v7\n  actions/cache@v6\nOK: uses: は actions/checkout と actions/cache だけ\nOK: README の Quick start のコマンドを README から読み出して打つ手順がある\nOK: sudo は無い\nOK: apt は無い"
+          }
         }
       ]
     },
@@ -241,26 +241,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-05T10:55:03+09:00",
+        "at": "2026-12-05T11:22:58+09:00",
         "def_hash": "sha256:05d3076fac1269444a702c297ae97893ba6287ccdd9e4117a931692e495b51ca",
         "evidence": {
           "script": "docs/daihon/state/scripts/quick-start-ci/s1-c2.sh",
           "exit_code": 0,
-          "log": "GitHub のリポジトリ: maromocooo/Gekidan\norigin/main の先頭: f58c1ca9ad34203e81d30ffd18e4ccddc9d18207\n--- .github/workflows/quick-start.yml ---\nrun 47460589316: status=completed conclusion=success\nOK: run 47460589316 の conclusion が success\nOK: ステップ「Quick start を、checkout とは別の場所で上から順に打つ」（job: README の Quick start（Linux））が success\n通った: f58c1ca9ad34203e81d30ffd18e4ccddc9d18207 の push の run が success で、Quick start を打つステップも success"
+          "log": "GitHub のリポジトリ: maromocooo/Gekidan\norigin/main の先頭: 7d065fc0c787c9c64462753f9b5938eb8c7512b1\n--- .github/workflows/quick-start.yml ---\nrun 47464619740: status=completed conclusion=success\nOK: run 47464619740 の conclusion が success\nOK: ステップ「Quick start を、checkout とは別の場所で上から順に打つ」（job: README の Quick start（Linux））が success\n通った: 7d065fc0c787c9c64462753f9b5938eb8c7512b1 の push の run が success で、Quick start を打つステップも success"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-04T16:11:20+09:00",
-          "def_hash": "sha256:05d3076fac1269444a702c297ae97893ba6287ccdd9e4117a931692e495b51ca",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/quick-start-ci/s1-c2.sh",
-            "exit_code": 0,
-            "log": "GitHub のリポジトリ: maromocooo/Gekidan\norigin/main の先頭: 2d6fd5958dd91fd4056877360e17526ea77b80f2\n--- .github/workflows/quick-start.yml ---\nrun 47284985372: status=completed conclusion=success\nOK: run 47284985372 の conclusion が success\nOK: ステップ「Quick start を、checkout とは別の場所で上から順に打つ」（job: README の Quick start（Linux））が success\n通った: 2d6fd5958dd91fd4056877360e17526ea77b80f2 の push の run が success で、Quick start を打つステップも success"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -463,6 +452,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-05T10:37:10+09:00",
+          "def_hash": "sha256:05d3076fac1269444a702c297ae97893ba6287ccdd9e4117a931692e495b51ca",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/quick-start-ci/s1-c2.sh",
+            "exit_code": 0,
+            "log": "GitHub のリポジトリ: maromocooo/Gekidan\norigin/main の先頭: f58c1ca9ad34203e81d30ffd18e4ccddc9d18207\n--- .github/workflows/quick-start.yml ---\nrun 47460589316: status=completed conclusion=success\nOK: run 47460589316 の conclusion が success\nOK: ステップ「Quick start を、checkout とは別の場所で上から順に打つ」（job: README の Quick start（Linux））が success\n通った: f58c1ca9ad34203e81d30ffd18e4ccddc9d18207 の push の run が success で、Quick start を打つステップも success"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-05T10:55:03+09:00",
           "def_hash": "sha256:05d3076fac1269444a702c297ae97893ba6287ccdd9e4117a931692e495b51ca",
           "evidence": {
             "script": "docs/daihon/state/scripts/quick-start-ci/s1-c2.sh",

@@ -87,7 +87,7 @@ daihon view --serve                    # 自分がやることと進み具合を
 
 - エージェントの CLI が要ります。既定は Claude Code（`claude`）です。Sakka と見張りがこれを呼び、その CLI に自分でログインしたものを使うので、上のコマンドのために別の鍵は要りません。
 - ほかのエージェントを使うときは `codex` か `agy` を選びます。Sakka は `sakka install` に `--target`、`sakka write` に `--agent` を付け（たとえば `sakka install --target codex` と `sakka write --agent codex`）、見張りの強いモデルは `KANTOKU_STRONG_MODEL` で選びます（たとえば `KANTOKU_STRONG_MODEL=codex`）。
-- 見張りで落ちたあとに `kantoku fix` を打つと、シナリオの落ちたチェックからタスクを起こし、開発役に渡す前に `[y/N]` で確認を聞きます（開発役は既定で `claude`。`--worker` で替えられます）。最後に台本全体を見張り直し、出力の最後の行に merge してよいかの判定が出ます。
+- 見張りで落ちたあとに `kantoku fix` を打つと、シナリオの落ちたチェックからタスクを起こし、開発役に渡す前に `[y/N]` で確認を聞きます（開発役は既定で `claude`。`--worker` で替えられます）。最後に台本全体を見張り直し、出力の最後の行に merge してよいかの判定が出ます。判定は台本のチェックが通ったことを言うだけで差分の中身は見ないので、merge の前に差分を自分で読んでください。
 - 人が自分で行うことがあります。ペルソナを読んで `daihon approve persona` に id を付けて承認すること（コマンドは Sakka が出します）と、`[manual]` のチェックを実機で自分で確かめることです。`daihon view --serve` のページには、どちらにもボタンがあります。
 - まだ確かめていないこと: 上のコマンドは、メンテナが空のプロジェクトで Sakka と対話して台本を書き、見張り、修正ループで通す所までを、macOS と Claude Code で 1 回、手で通しました（2026-12-04）。ただし Gekidan 自身の台本のチェック（`write-script`・`review-changes`）としては、まだ確かめていません。Claude Code 以外のエージェントで Sakka・見張り・修正ループを動かすことも、まだ確かめていません。
 
