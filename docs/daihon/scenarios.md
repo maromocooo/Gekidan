@@ -175,6 +175,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: watch-once
 - `write-no-leftovers` [P1] @solo-dev: 新しいプロジェクトで台本を書くと .gitignore も一緒に commit され、スキルのフォルダの扱いが出る
   - after: sakka-auto-commit
+- `fix-review-hints` [P1] @solo-dev: merge してよいの前に、直しの証拠でないチェックと、書き換えた既存の README やテストが出る
+  - after: recheck-before-merge
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
