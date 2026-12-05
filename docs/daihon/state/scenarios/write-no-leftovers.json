@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T03:51:21+09:00",
+        "at": "2026-12-06T04:33:02+09:00",
         "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
@@ -15,28 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:43:13+09:00",
-          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
-            "exit_code": 0,
-            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:45:53+09:00",
-          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
-            "exit_code": 0,
-            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +212,28 @@
             "exit_code": 0,
             "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T03:51:21+09:00",
+          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+            "exit_code": 0,
+            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T04:13:29+09:00",
+          "def_hash": "sha256:ffb8314309d6bc4b0c2cbad0735f55c2af24b9899d775a1cfa96ec275067df6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c1.sh",
+            "exit_code": 0,
+            "log": "作成: .claude/skills/sakka/SKILL.md\n作成: .claude/skills/sakka/reference/questions.md\n作成: .claude/skills/sakka/reference/consult.md\n作成: .claude/skills/sakka/reference/migrate.md\nSakka のスキルを .claude/skills/sakka に入れました。エージェントで「台本を書きたい」と頼むと使われます（形式の仕様は `daihon spec` で読みます）。\nOK"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T03:51:22+09:00",
+        "at": "2026-12-06T04:33:03+09:00",
         "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
@@ -250,30 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-05T10:43:47+09:00",
-          "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
-          "evidence": {
-            "summary": "スキルのフォルダを .gitignore に足して commit したあと、`sh -c 'cp …new.md daihon/scenarios.md'` の偽の Sakka で sakka write を打つと終了コードは 0、最後の commit の件名は「sakka: session-rename（write）」で、out2.txt に .claude/skills/sakka を含む行は無かった（再実行用スクリプトは続けて 2 回とも 0）",
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: sakka: session-rename（write）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:45:53+09:00",
-          "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: sakka: session-rename（write）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -471,6 +447,28 @@
             "exit_code": 0,
             "log": "OK: sakka: session-rename（write）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T03:51:22+09:00",
+          "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka: session-rename（write）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T04:13:29+09:00",
+          "def_hash": "sha256:c45b12ca3e37c6ee058dd756a08a76742f53eaf2c53529d77c992ffa3eca122a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka: session-rename（write）"
+          }
         }
       ]
     },
@@ -478,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T03:51:22+09:00",
+        "at": "2026-12-06T04:33:03+09:00",
         "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
@@ -487,28 +485,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:43:47+09:00",
-          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:45:54+09:00",
-          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -706,6 +682,28 @@
             "exit_code": 0,
             "log": "OK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T03:51:22+09:00",
+          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T04:13:30+09:00",
+          "def_hash": "sha256:0196fb0ca1a78d40a730eb2b7507d2e48677db8628db173141d2bc6e4d0b7cb8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
         }
       ]
     },
@@ -713,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T03:51:22+09:00",
+        "at": "2026-12-06T04:33:04+09:00",
         "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
@@ -722,28 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:43:48+09:00",
-          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
-            "exit_code": 0,
-            "log": "OK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:45:54+09:00",
-          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
-            "exit_code": 0,
-            "log": "OK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -941,6 +917,28 @@
             "exit_code": 0,
             "log": "OK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T03:51:22+09:00",
+          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T04:13:30+09:00",
+          "def_hash": "sha256:f6e6a8e9bfd594221ae23430f128060638e10b0d6a5a71b3b367c3ccf9ac2267",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
         }
       ]
     },
@@ -948,7 +946,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T03:51:23+09:00",
+        "at": "2026-12-06T04:33:04+09:00",
         "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
@@ -957,31 +955,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-05T10:44:40+09:00",
-          "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: 形式チェック: 台本がありません（$TMPDIR/tmp.Hon8TPakBZ/try-agent-args/app）（強いモデルの所見: sakka write の終了コードは 0 だったが、偽の Sakka が受け取った引数は 0 個で、argc.txt は 0、last.txt は 0 バイト、cmp も一致しなかった（prompt.txt は 123262 バイト）。Sakka の commit していない変更が src/agent.rs の対話のときにプロンプトの全文を足さなくなっていて、README の決まりも書き換えており、r7 に反する）",
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
-            "exit_code": 1,
-            "log": "FAIL: argc.txt の中身が 1 ではない（中身: 0）\nFAIL: last.txt が 200 バイト未満（0 バイト）\nFAIL: cmp last.txt prompt.txt の終了コードが 0 ではない（最後の引数がプロンプトの全文と違う）\n--- sakka write の出力\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\n形式チェック: 台本がありません（$TMPDIR/tmp.Hon8TPakBZ/try-agent-args/app）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T10:45:54+09:00",
-          "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1173,6 +1146,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T03:32:23+09:00",
+          "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T03:51:23+09:00",
+          "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T04:13:30+09:00",
           "def_hash": "sha256:37023dd56ff50c74e00ab3c6a6be1fa432c9b16ca44d50e5428a724df5580b77",
           "evidence": {
             "script": "docs/daihon/state/scripts/write-no-leftovers/s3-c1.sh",

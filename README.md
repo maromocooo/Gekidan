@@ -52,7 +52,7 @@ Most of the text the tools print (the output of `daihon`, `kantoku` and `sakka`,
 
 ## Quick start
 
-You need only Git, Rust (`cargo`; install it with [rustup](https://rustup.rs)) and `python3` for the sample test bed.
+You need only Git, Rust 1.89 or later (`cargo`; install it with [rustup](https://rustup.rs)) and `python3` for the sample test bed.
 Run the following anywhere: it builds `daihon`, `kantoku` and `sakka` inside the clone and watches the sample script once.
 It uses no model, no API key and no SSH key for GitHub. You do not need to put the tools on your `PATH` or make any links.
 
