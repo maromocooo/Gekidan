@@ -52,7 +52,7 @@ Gekidan 自身の開発で（いまのところ macOS と Claude Code だけで�
 
 ## Quick start
 
-前もって要るのは git と Rust（`cargo`。[rustup](https://rustup.rs) で入ります）と、見本の試験台を動かす python3 だけです。
+前もって要るのは git と Rust 1.89 以上（`cargo`。[rustup](https://rustup.rs) で入ります）と、見本の試験台を動かす python3 だけです。
 好きな場所で次を打つと、`daihon`・`kantoku`・`sakka` を clone の中でビルドし、見本の台本を 1 回見張ります。
 モデルも API の鍵も GitHub の ssh の鍵も使いません。PATH に道具を置いたり、リンクを張ったりする必要もありません。
 

@@ -25,7 +25,7 @@ id: rust-version-true
   - title: 8 つの README に、宣言と同じ Rust の版が書いてある
 
 ### Step 3: CI の定義
-- [auto] s3-c1: リポジトリのルートで `Daihon/.github/workflows/ci.yml`・`Sakka/.github/workflows/ci.yml`・`Kantoku/.github/workflows/ci.yml` を読む → 3 つともに、`rustup toolchain install` と `1.89` の両方を含む行と、`cargo +1.89 build` を含む行があり、今までの `rustup toolchain install stable` を含む行と、`cargo test` を含む行も残っている。Kantoku の `cargo +1.89 build` を含む行には `-p kantoku-cli` があり、`--workspace` は無い
+- [auto] s3-c1: リポジトリのルートで `Daihon/.github/workflows/ci.yml`・`Sakka/.github/workflows/ci.yml`・`Kantoku/.github/workflows/ci.yml` を読む → 3 つともに、`rustup toolchain install` と `1.89` の両方を含む行と、`cargo +1.89 build` を含む行がある。今までの仕事も残っていて、Daihon と Sakka には `rustup toolchain install stable` を含む行と `cargo test` を含む行が、Kantoku には `rustup toolchain install stable` を含む行と `cargo build -p kantoku-cli --release` を含む行がある。Kantoku の `cargo +1.89 build` を含む行には `-p kantoku-cli` があり、`--workspace` は無い
   - covers: r4
   - title: 3 つの CI に、宣言した版でビルドする仕事がある
 
@@ -40,6 +40,8 @@ id: rust-version-true
 - s1-c1 の `cargo metadata --no-deps --offline` が、git から取る依存（`daihon-core`）を持つ Sakka と Kantoku でも、ネットにつながずに宣言を読めるかは、Sakka はこの回で試せていない（この実行で許されたコマンドに無かった）。とりまとめ役が初めの見張りの前に 1 回打って確かめる。読めないときは、各 `Cargo.toml` の `rust-version` の行（ワークスペースから受け継ぐ書き方を含む）を読む形にチェックを直す。
 - s1-c1・s2-c1・s3-c1 は、どれも直す前では落ちる（Daihon と Sakka は宣言が無く `null`、Kantoku の CLI とアプリは 1.80、Daihon の README は 1.85、CI に 1.89 の仕事が無い）。
 - `third-party-app` は、宣言が本当であることを GitHub Actions の CI（と rustup が古い版を入れること）で確かめるため（linux-ci-pass と同じ）。先行調査は、GitHub Actions の Linux で kantoku をビルドできることを確かめた headless-linux（可）を共有した。ほかのフラグの条件には当たらない（最低の版を宣言して CI でその版でビルドする形は、多くの Rust のプロジェクトに前例がある）。P1 は、別のプロジェクトで使い始める人が最初のビルドで当たるため（Sakka の案）。after は先行調査だけ（結果は可なので待たない）。
+- 2026-12-06（04 時）: 修正ループが開発役の「原因は台本」の報告で止まった（発見 f-20261206-rust-version-true-stuck-1）。s3-c1 が Kantoku の CI にも `cargo test` の行を求めていたが、Kantoku の CI には前から `cargo test` の行が無い（とりまとめ役が確かめた。Linux の CI でテストを回すのは別の Issue #13）。Kantoku の「今までの仕事」を `rustup toolchain install stable` の行と `cargo build -p kantoku-cli --release` の行に直した。Daihon と Sakka の期待、1.89 の仕事の期待、s1-c1・s2-c1 は変えていない。直す前（1.89 の行が無い）では今も落ちる。
 
 ## 変更の要約
 - 2026-12-06: Rust の版の宣言・README・CI を合わせる確かめを書いた
+- 2026-12-06: Kantoku の CI で残っているはずの仕事を、テストでなく CLI のビルドに直した

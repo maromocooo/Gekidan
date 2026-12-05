@@ -11,7 +11,7 @@ YAML の部品の入れ替え（Issue #20）と、保守されていないとい
 - r1: Daihon・Kantoku・Sakka のどの `Cargo.lock` にも、`lru` は 0.18.2 以上の版しか無い（無くてもよい）
 - r2: Daihon・Kantoku・Sakka のどの `Cargo.lock` にも、`libsqlite3-sys` は 0.39.0 以上の版しか無い
 - r3: 3 つのリポジトリで、`Cargo.lock` が `Cargo.toml` と食い違っておらず、ネットワークなしで依存がそろう
-- r4: パッケージの `rust-version` を上げていない
+- r4: パッケージの `rust-version` を、決めた値（rust-version-true で直したあとの値）から変えていない
 - r5: Daihon が `Cargo.lock` を書き換えずにビルドでき、Daihon にいまある確かめがどれも落ちない
 - r6: 作り直した `daihon tui` が、見本の台本で一覧を描き、`q` で閉じられる
 - r7: Kantoku が、デスクトップのアプリ本体を含めて `Cargo.lock` を書き換えずにビルドでき、`kantoku-core` にいまある確かめがどれも落ちない
@@ -27,9 +27,9 @@ YAML の部品の入れ替え（Issue #20）と、保守されていないとい
 - [auto] s1-c2: `Daihon`・`Kantoku`・`Sakka` のそれぞれのフォルダで `cargo metadata --format-version 1 --locked --offline` を実行する → 3 つとも終了コード 0 で、どの `Cargo.lock` も書き換わらない（実行の前後で `git status --porcelain -- Cargo.lock` の出力が同じ）
   - covers: r3
   - title: Cargo.lock が Cargo.toml と合っていて、ネットワークなしで依存がそろう
-- [auto] s1-c3: `Daihon` と `Kantoku` のそれぞれのフォルダで `cargo metadata --no-deps --offline --format-version 1` を実行し、`packages` の `name` と `rust_version` を並べる → Kantoku では `kantoku-core` と `kantoku-judge` が `1.89`、`kantoku-cli` とデスクトップのアプリ本体のパッケージが `1.80` で、Daihon の 2 つのパッケージはどちらも `null`
+- [auto] s1-c3: `Daihon` と `Kantoku` のそれぞれのフォルダで `cargo metadata --no-deps --offline --format-version 1` を実行し、`packages` の `name` と `rust_version` を並べる → Kantoku では `kantoku-core`・`kantoku-judge`・`kantoku-cli` が `1.89`、デスクトップのアプリ本体（`kantoku-app`）が `1.90` で、Daihon の 2 つのパッケージ（`daihon`・`daihon-core`）はどちらも `1.89`（版は `1.89.0`・`1.90.0` の形でもよい）
   - covers: r4
-  - title: rust-version を上げていない
+  - title: rust-version を決めた値から変えていない
 
 ### Step 2: Daihon の端末の画面が今までどおり描ける
 - [auto] s2-c1: `Daihon` のフォルダで `cargo build --workspace --offline --locked` を実行し、続けて `cargo test --workspace --offline --locked` を実行する → どちらも終了コード 0 で、出力のどの `test result:` の行も `0 failed`
@@ -69,7 +69,9 @@ YAML の部品の入れ替え（Issue #20）と、保守されていないとい
 - いま通っている他のシナリオのチェックの文は変えていない。
 - 「2 の直し」（オーナーの言葉）は README の直し（readme-own-project）のことで、12/4 22:45 に merge 済み。なので `after` は要らない（とりまとめ役が確かめた事実。12/4 23:00）。
 - 前の版のデータベースの見本をリポジトリに置くこと、`rust-version` を上げずに詰まりとして知らせること、優先度 P1 は、Sakka のお勧めのまま進める（とりまとめ役の仮決め。オーナーにはまとめで知らせる）。
+- 2026-12-06: rust-version-true（Issue #36）で、実態と合っていなかった `rust-version` の宣言を直した。s1-c3 は直す前の値（Kantoku の CLI とアプリが `1.80`、Daihon が `null`）を期待に書いていて、#36 の修正ループの見張り直しで落ちた。s1-c3 の期待の値だけを直したあとの値に合わせ、r4 を「決めた値から変えていない」と読み替えた（Sakka の判断。チェックから外して rust-version-true だけで見る案もあったが、このシナリオの見張りを弱めないほうを採った）。今後また宣言を直すときは、このチェックの値も合わせる。
 
 ## 変更の要約
 - 2026-12-04: 指摘された依存の版上げと、上げたあとも動くことの確かめを書いた
 - 2026-12-04: 見本に個人の情報が無いかを、データベースとして開いて文字の値だけで確かめる形に直した
+- 2026-12-06: 要る Rust の版の確かめを、宣言を直したあとの値に合わせた

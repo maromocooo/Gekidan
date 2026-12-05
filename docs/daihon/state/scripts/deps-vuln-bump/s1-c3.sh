@@ -1,46 +1,60 @@
 #!/usr/bin/env bash
 # daihon-check: deps-vuln-bump/s1-c3
-# def-hash: sha256:93bb7a391c51929cf92542b3e62e6d80b4ce45167acaf49a047da235879becce
-# Daihon と Kantoku で cargo metadata --no-deps を実行し、パッケージの rust_version を確かめる。
+# def-hash: sha256:e10c02b8b0a72e39c187ea925a88f68e153ae9ea65a4c9c7130754e7c41eaeaf
+# Daihon と Kantoku の各パッケージの rust_version が決めた値のままかを確かめる。
 set -u
 export PATH="${HOME}/.cargo/bin:${PATH}"
-command -v cargo >/dev/null 2>&1 || { echo "cargo が見つからない"; exit 77; }
-command -v jq >/dev/null 2>&1 || { echo "jq が見つからない"; exit 77; }
 
-d="$(mktemp -d)"; trap 'rm -rf "${d}"' EXIT
-fail=0
-
-for r in Daihon Kantoku; do
-  [ -f "${r}/Cargo.toml" ] || { echo "${r}/Cargo.toml が無い"; exit 1; }
-  if ! (cd "${r}" && cargo metadata --no-deps --offline --format-version 1) > "${d}/${r}.json" 2> "${d}/${r}.err"; then
-    echo "${r}: cargo metadata が失敗した"; cat "${d}/${r}.err"; exit 1
-  fi
-  echo "== ${r}"
-  jq -r '.packages[] | "\(.name)\t\(.rust_version)\t\(.manifest_path)"' "${d}/${r}.json"
-done
-
-rv() { jq -r --arg n "$2" '[.packages[] | select(.name == $n) | .rust_version] | if length == 1 then (.[0] | tostring) else "MISSING" end' "${d}/$1.json"; }
-
-for p in kantoku-core kantoku-judge; do
-  v="$(rv Kantoku "${p}")"
-  [ "${v}" = "1.89" ] || { echo "NG: ${p} の rust_version が ${v} （期待 1.89）"; fail=1; }
-done
-v="$(rv Kantoku kantoku-cli)"
-[ "${v}" = "1.80" ] || { echo "NG: kantoku-cli の rust_version が ${v} （期待 1.80）"; fail=1; }
-
-# デスクトップのアプリ本体（Tauri の src-tauri/Cargo.toml のパッケージ）
-app="$(jq -r '[.packages[] | select(.manifest_path | endswith("/src-tauri/Cargo.toml"))] | if length == 1 then "\(.[0].name)\t\(.[0].rust_version)" else "MISSING" end' "${d}/Kantoku.json")"
-if [ "${app}" = "MISSING" ]; then
-  echo "NG: デスクトップのアプリ本体のパッケージ（src-tauri）が見つからない"; fail=1
-else
-  an="${app%%	*}"; av="${app#*	}"
-  [ "${av}" = "1.80" ] || { echo "NG: デスクトップのアプリ本体 ${an} の rust_version が ${av} （期待 1.80）"; fail=1; }
+if ! command -v cargo >/dev/null 2>&1; then
+  echo "cargo が見つからない"
+  exit 77
+fi
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "python3 が見つからない"
+  exit 77
 fi
 
-n="$(jq '.packages | length' "${d}/Daihon.json")"
-[ "${n}" = "2" ] || { echo "NG: Daihon のパッケージが ${n} 個 （期待 2）"; fail=1; }
-nn="$(jq '[.packages[] | select(.rust_version != null)] | length' "${d}/Daihon.json")"
-[ "${nn}" = "0" ] || { echo "NG: Daihon に rust_version が null でないパッケージがある"; fail=1; }
+root="$(pwd)"
+d="$(mktemp -d)"
+trap 'rm -rf "${d}"' EXIT
 
-[ "${fail}" = 0 ] && echo "OK: rust_version は期待どおり"
-exit "${fail}"
+fail=0
+for repo in Daihon Kantoku; do
+  if [ ! -d "${root}/${repo}" ]; then
+    echo "NG: ${repo} のフォルダが無い"
+    exit 1
+  fi
+  if ! (cd "${root}/${repo}" && cargo metadata --no-deps --offline --format-version 1) >"${d}/${repo}.json" 2>"${d}/${repo}.err"; then
+    echo "NG: ${repo} で cargo metadata が失敗した: $(tail -n 1 "${d}/${repo}.err")"
+    exit 1
+  fi
+  echo "== ${repo}"
+  python3 -I -c 'import json,sys
+for p in json.load(open(sys.argv[1]))["packages"]:
+    print(p["name"], p.get("rust_version"))' "${d}/${repo}.json" | tee "${d}/${repo}.txt"
+done
+
+check() {
+  repo="$1"; name="$2"; want="$3"
+  got="$(awk -v n="${name}" '$1 == n { print $2; exit }' "${d}/${repo}.txt")"
+  if [ -z "${got}" ]; then
+    echo "NG: ${repo} に ${name} のパッケージが無い"
+    fail=1
+  elif [ "${got}" != "${want}" ] && [ "${got}" != "${want}.0" ]; then
+    echo "NG: ${repo} の ${name} の rust_version が ${got} （期待は ${want}）"
+    fail=1
+  fi
+}
+
+check Kantoku kantoku-core 1.89
+check Kantoku kantoku-judge 1.89
+check Kantoku kantoku-cli 1.89
+check Kantoku kantoku-app 1.90
+check Daihon daihon 1.89
+check Daihon daihon-core 1.89
+
+if [ "${fail}" -ne 0 ]; then
+  exit 1
+fi
+echo "OK: rust_version はどれも期待どおり"
+exit 0
