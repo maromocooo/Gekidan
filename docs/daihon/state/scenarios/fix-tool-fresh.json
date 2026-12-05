@@ -1,0 +1,254 @@
+{
+  "daihon": 2,
+  "scenario": "fix-tool-fresh",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:20+09:00",
+        "def_hash": "sha256:6ee6a264e3b11b41699918ddf6da9e714e78772a7ae1860baa6fead21a894fef",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c1.sh",
+          "exit_code": 0,
+          "log": "OK: --version / build-info --json / build-info とも期待どおり"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:19:50+09:00",
+          "def_hash": "sha256:6ee6a264e3b11b41699918ddf6da9e714e78772a7ae1860baa6fead21a894fef",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: build-info --json の終了コードが 0 でない（2）: error: unrecognized subcommand 'build-info'  Usage: kantoku <COMMAND>（強いモデルの所見: kantoku --version` は `kantoku 0.1.0` の 1 行で期待どおりだが、`kantoku build-info --json` と `kantoku build-info` はどちらも「unrecognized subcommand 'build-info'」で終了コード 2 になり、Kantoku のソースにも `build-info` が無い（機能がまだ作られていない））",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: build-info --json の終了コードが 0 でない（2）: error: unrecognized subcommand 'build-info'  Usage: kantoku <COMMAND> \nNG: build-info --json の出力が JSON のオブジェクトでない\nNG: build-info の終了コードが 0 でない（2）: error: unrecognized subcommand 'build-info'  Usage: kantoku <COMMAND> \nNG: source_hash が取れず、build-info の出力と比べられない\nNG: build-info の出力に「同じ」がない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T00:30:10+09:00",
+          "def_hash": "sha256:6ee6a264e3b11b41699918ddf6da9e714e78772a7ae1860baa6fead21a894fef",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: --version / build-info --json / build-info とも期待どおり"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:22+09:00",
+        "def_hash": "sha256:12861d38d7a18bd7b638b3829f9d6278305c46dd9428681a079e648fe57df3a9",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c2.sh",
+          "exit_code": 0,
+          "log": "1 回目: source_check=same source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343\n2 回目: source_check=same source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343\n3 回目: source_check=different source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:7d9512e54892123f91d3c42c8a6e0bde1f12ef53f206e2101fe52495c8354b16\n4 回目: source_check=same source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343\nOK"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:20:44+09:00",
+          "def_hash": "sha256:12861d38d7a18bd7b638b3829f9d6278305c46dd9428681a079e648fe57df3a9",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: error: unrecognized subcommand 'build-info'（強いモデルの所見: リポジトリのルートで `kantoku build-info --json` を実行すると `unrecognized subcommand 'build-info'` で終了コード 2 になり（Kantoku のソースにも build-info と KANTOKU_BUILD_SOURCE が無い）、写した先での 4 回の実行に進めなかった）",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c2.sh",
+            "exit_code": 1,
+            "log": "error: unrecognized subcommand 'build-info'\n\nUsage: kantoku <COMMAND>\n\nFor more information, try '--help'.\nNG: kantoku build-info --json の終了コードが 2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T00:30:14+09:00",
+          "def_hash": "sha256:12861d38d7a18bd7b638b3829f9d6278305c46dd9428681a079e648fe57df3a9",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c2.sh",
+            "exit_code": 0,
+            "log": "1 回目: source_check=same source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343\n2 回目: source_check=same source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343\n3 回目: source_check=different source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:7d9512e54892123f91d3c42c8a6e0bde1f12ef53f206e2101fe52495c8354b16\n4 回目: source_check=same source_hash=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343 source_hash_now=sha256:b1e8a88f82328c6ad68e10efd1afb5a8c55ecf6a3bd1529f3a5ea32665404343\nOK"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:23+09:00",
+        "def_hash": "sha256:79fd2c776e922473b618395d3b9ee15e7cd99f0f4706f1ef0f8d6696ad0131a0",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c3.sh",
+          "exit_code": 0,
+          "log": "OK: どちらも終了コード 0、source_check=unknown、source_hash_now=null、--json なしに「比べられない」がある"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:30:46+09:00",
+          "def_hash": "sha256:79fd2c776e922473b618395d3b9ee15e7cd99f0f4706f1ef0f8d6696ad0131a0",
+          "evidence": {
+            "summary": "無い場所を KANTOKU_BUILD_SOURCE に渡すと、build-info は --json でも --json なしでも終了コード 0。JSON は source_check が unknown で source_hash_now が null、--json なしの出力に「比べられない」の行があった",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: どちらも終了コード 0、source_check=unknown、source_hash_now=null、--json なしに「比べられない」がある"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:26+09:00",
+        "def_hash": "sha256:5c9832d6b81f8237d9c4880a4749601f505a2794c7c6c378db0dbfac03e362ea",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルがいまのソースと違う: daihon。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、daihon の「違う」の行あり・sakka の「違う」の行なし、JSON は merge=blocked・rechecked=false・daihon の source_check=different・sakka なし"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:32:04+09:00",
+          "def_hash": "sha256:5c9832d6b81f8237d9c4880a4749601f505a2794c7c6c378db0dbfac03e362ea",
+          "evidence": {
+            "summary": "偽の daihon（ソースがルートの中で different）と偽の sakka（ソースがルートの外）を PATH に置いて kantoku fix を回すと、--json なしも付きも終了コード 1 だった。最後の行は「判定: merge しない（…違う: daihon…）」、その直前は「作り直してから kantoku fix --scenario session-handoff --yes を打つ」次の一手で、前の行に「いまのソースと違う: daihon」がある。sakka の「違う」の行は無い。JSON は merge=blocked・rechecked=false・tools は daihon（different）だけだった",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルがいまのソースと違う: daihon。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、daihon の「違う」の行あり・sakka の「違う」の行なし、JSON は merge=blocked・rechecked=false・daihon の source_check=different・sakka なし"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:32+09:00",
+        "def_hash": "sha256:028d68007f34a4067f8834a3c78e6e75d23fc0bb06a92efb99350549d0c90169",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c2.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、daihon の「同じ」と abcdef0 の行・sakka の「比べられない」の行あり、JSON は rechecked=true・tools=[{\"name\":\"daihon\",\"source_check\":\"same\"},{\"name\":\"sakka\",\"source_check\":\"unknown\"}]"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:33:18+09:00",
+          "def_hash": "sha256:028d68007f34a4067f8834a3c78e6e75d23fc0bb06a92efb99350549d0c90169",
+          "evidence": {
+            "summary": "偽の daihon（same、ルートの中）と答えない偽の sakka で修正ループを --json なしと付きで回し、どちらも終了コード 0。最後の行は「判定: merge してよい」で、その前に daihon・同じ・abcdef0 の行と sakka・比べられない の行があり、JSON は rechecked=true、tools は daihon=same と sakka=unknown だった。",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、daihon の「同じ」と abcdef0 の行・sakka の「比べられない」の行あり、JSON は rechecked=true・tools=[{\"name\":\"daihon\",\"source_check\":\"same\"},{\"name\":\"sakka\",\"source_check\":\"unknown\"}]"
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:39+09:00",
+        "def_hash": "sha256:a0f5023fa0b9ee32a07d65a9070d9b92c4b8bff99a8d58ee2fc6090743fdc26d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c3.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、「違う」と daihon/sakka を含む行なし、JSON は tools=[]・rechecked=true"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:34:39+09:00",
+          "def_hash": "sha256:a0f5023fa0b9ee32a07d65a9070d9b92c4b8bff99a8d58ee2fc6090743fdc26d",
+          "evidence": {
+            "summary": "daihon と sakka の source を両方ともルートの外（$D/outside、source_check は different）にして、kantoku fix を --json なしと --json 付きで別の写しで回した。どちらも終了コード 0 で、最後の空でない行は「判定: merge してよい（担当の session-handoff が通り…）」。「違う」と daihon・sakka を含む行は無く、JSON は tools=[]・rechecked=true だった（再実行用スクリプトを 2 回続けて走らせ、どちらも終了コード 0）",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、「違う」と daihon/sakka を含む行なし、JSON は tools=[]・rechecked=true"
+          }
+        }
+      ]
+    },
+    "s2-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:42+09:00",
+        "def_hash": "sha256:e621231b9b70dd0aee15c21a8f810e91dc9debe38503201a786ee937d7272840",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c4.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルがいまのソースと違う: kantoku。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、JSON は merge=blocked・rechecked=false・kantoku の source_check=different"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:35:36+09:00",
+          "def_hash": "sha256:e621231b9b70dd0aee15c21a8f810e91dc9debe38503201a786ee937d7272840",
+          "evidence": {
+            "summary": "写しの中の tools/kantoku-src を KANTOKU_BUILD_SOURCE に渡して kantoku fix を実行すると、--json なしも付きも終了コード 1 で、最後の行は「判定: merge しない（…違う: kantoku…）」、その直前の行に kantoku fix --scenario session-handoff --yes があり、JSON は merge=blocked・rechecked=false・kantoku の source_check=[\"different\"] だった（再実行用スクリプトは 2 回とも終了コード 0、各 3 秒）",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s2-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルがいまのソースと違う: kantoku。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、JSON は merge=blocked・rechecked=false・kantoku の source_check=different"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T00:48:42+09:00",
+        "def_hash": "sha256:fe6154ecbc9a7ddc3b0d515bc9d9f2dc2b73d9f7ecd9ad6d93337a85c73a9c08",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-tool-fresh/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 4 つの組のどれにも行があり、判定・ソース／verdict・source の行があり、英語の README の出た行にかなが無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T00:36:19+09:00",
+          "def_hash": "sha256:fe6154ecbc9a7ddc3b0d515bc9d9f2dc2b73d9f7ecd9ad6d93337a85c73a9c08",
+          "evidence": {
+            "summary": "2 つの grep で 4 つの組のどれにも行が出た（build-info は両方の README の 107・123・124・187 行、KANTOKU_BUILD_SOURCE は両方の 124 行）。README.ja.md の 187 行に 判定 と ソース、README.md の 187 行に verdict と source があり、README.md の出た行にひらがなとカタカナは無かった",
+            "script": "docs/daihon/state/scripts/fix-tool-fresh/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 4 つの組のどれにも行があり、判定・ソース／verdict・source の行があり、英語の README の出た行にかなが無い"
+          }
+        }
+      ]
+    }
+  }
+}
