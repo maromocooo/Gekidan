@@ -169,6 +169,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: deps-vuln-bump
 - `copy-build-no-stale` [P1] @solo-dev: 見張りの写しでビルドやテストを走らせても、写しが消えたあと作業中のフォルダの cargo test が落ちない
   - after: watch-while-editing
+- `fix-cwd-and-next` [P1] @solo-dev: kantoku のコマンドを --root なしで今いるフォルダに打て、merge してよいのあと次の一手が出る
+  - after: recheck-before-merge
+- `watch-next-step` [P1] @solo-dev: 見張りの結果を中の仕組みの名前なしで読め、落ちたら次に打つコマンドが出る
+  - after: watch-once
+- `write-no-leftovers` [P1] @solo-dev: 新しいプロジェクトで台本を書くと .gitignore も一緒に commit され、スキルのフォルダの扱いが出る
+  - after: sakka-auto-commit
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う

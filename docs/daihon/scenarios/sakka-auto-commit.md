@@ -11,7 +11,7 @@ commit が残るので、対話のあとからでも、直前の対話で足し�
 - r1: 台本のあるフォルダ（`.daihon.toml` のあるフォルダ）が git の管理下にない、または親のリポジトリで無視されているときは、そのフォルダで `git init` してから commit する
 - r2: `sakka write`・`sakka consult`・`sakka add` の締めで、エージェントが終わり、形式チェックのエラーが 0 件のときに commit する
 - r3: 形式チェックにエラーがあるときは commit せず、commit しなかったことを締めに出す
-- r4: commit に入るのは台本ディレクトリの中身（仕様・ペルソナ・一覧・詳細・先行調査・仕分け）だけで、`state/` と台本ディレクトリの外のファイルは、変わっていても `git add` 済みでも入らない（例外は r10 の `.daihon.toml` だけ）
+- r4: commit に入るのは台本ディレクトリの中身（仕様・ペルソナ・一覧・詳細・先行調査・仕分け）だけで、`state/` と台本ディレクトリの外のファイルは、変わっていても `git add` 済みでも入らない（例外は r10 の `.daihon.toml` と、write-no-leftovers の `.gitignore` だけ）
 - r5: 名義は git の設定のまま。名前かメールが設定されていないときは、r1 の `git init` だけを先にして commit はせず、設定のしかたを出す。push はしない
 - r6: commit のメッセージは 1 行目が `sakka:` で始まり、足した・変えたシナリオの id が入る。台本の中身が変わっていなければ commit しない（空の commit を作らない）
 - r7: commit したら、締めに commit の短い番号と、今回足した・変えたもの（対話の前と比べた 1 行ずつ）が出る
@@ -56,3 +56,9 @@ commit が残るので、対話のあとからでも、直前の対話で足し�
 ### Step 6: Sakka がその回に作った設定は commit に入る
 - [auto] s6-c1: `rm -rf ~/Gekidan/.tmp/try-autocommit-init && mkdir ~/Gekidan/.tmp/try-autocommit-init && printf '[user]\n\tname = sakka-test\n\temail = sakka-test@example.invalid\n' > ~/Gekidan/.tmp/try-autocommit.gitconfig && cd ~/Gekidan/.tmp/try-autocommit-init` のあと `GIT_CONFIG_GLOBAL=~/Gekidan/.tmp/try-autocommit.gitconfig SAKKA_AGENT_CMD="sh -c 'cp -R ~/Gekidan/Daihon/examples/v2/. . && rm -rf daihon/state'" sakka write --root .` を実行する（`.daihon.toml` も台本も無い空のフォルダで、`.daihon.toml` と台本を新しく作る偽の Sakka）→ 終了コード 0 で、`git rev-parse --show-toplevel` がそのフォルダを指し、`git ls-tree -r --name-only HEAD` に `.daihon.toml` と `daihon/spec.md` と `daihon/scenarios.md` があり、`git status --short` は何も出さない（作った `.daihon.toml` が commit されずに残っていない）
   - covers: r1, r10
+
+## メモ
+- 2026-12-05: r4 の例外に、write-no-leftovers の `.gitignore` を足した（オーナーの Issue #27。仮決めで、オーナーに確かめる）。チェックの文は変えていない。
+
+## 変更の要約
+- 2026-12-05: 台本の外で commit に入る例外に、無視の設定のファイルを足した
