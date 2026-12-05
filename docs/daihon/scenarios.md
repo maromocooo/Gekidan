@@ -184,6 +184,19 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `view-example` [P1] @solo-dev: Quick start のあと、1 つのコマンドで見本の台本のページを見る
   - after: quick-start
 
+### 判定を信じられるように（v0.1.0 のあと）
+- `watch-copy-fresh-records` [P1] @solo-dev: 見張りの写しの中のチェックが同じ見張りの記録を読み、古い「落ちた」で誤って落ちない
+  - after: watch-while-editing
+- `fix-tool-fresh` [P1] @solo-dev: 修正ループが判定の前に道具の実行ファイルをいまのソースと中身で比べ、違えば merge しない
+  - after: recheck-before-merge
+- `tool-build-info` [P1] @solo-dev: daihon と sakka も、作ったときの commit とソースのハッシュを同じ形で出し、いまのソースと比べられる
+- `fix-git-moves` [P1] @solo-dev: 開発役の作業のあいだに HEAD が動いた・stash が増減したことが、修正ループの締めに出る
+  - after: recheck-before-merge
+- `fix-hints-new-and-inline` [P1] @solo-dev: 締めの一覧で今回足した・変えたチェックに印が付き、ソースの中のテストの書き換えも出る
+  - after: fix-review-hints
+- `script-ng-line` [P1] @solo-dev: 強いモデルが書く再実行用スクリプトは、落ちたときに原因を NG: の行で出す
+  - after: watch-fail-reason
+
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
   - reason: 見張り役のモードで足りる。モードをあとでアプリに切り出すのは簡単だが、作ったアプリを畳むのは手間がかかる（設計メモ 2 章）
