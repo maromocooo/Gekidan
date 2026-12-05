@@ -29,7 +29,7 @@ command -v python3 >/dev/null 2>&1 || {
 }
 
 # 前の写しを消して、見本と試験台を写す（毎回まっさらな見本から始める）
-rm -rf "${work}"
+rm -rf "${work}" "${root}/.quick-start/view.html" # 前の写しのページも消す（scripts/view-example.sh で作り直す）
 mkdir -p "${work}/bin"
 cp -Rp "${example}/." "${work}/"
 cp -p "${testbed}" "${work}/bin/sample-cli"
@@ -95,4 +95,5 @@ else
 fi
 echo "    見張りが出した「次に打つコマンド」は自分のプロジェクトで使うときの形です（README の『自分のプロジェクトで使い始める』）。見本では打たなくてかまいません。"
 echo "    記録は ${work#"${root}/"}/daihon/state/ にあります（見本の原本は変わっていません）。"
+echo "    見本の台本のページは scripts/view-example.sh で見られます（.quick-start/ の下に 1 枚の HTML を書き出します。ボタンで記録するページは --serve）。"
 exit "${rc}"
