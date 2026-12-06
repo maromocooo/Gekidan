@@ -1,0 +1,114 @@
+{
+  "daihon": 2,
+  "scenario": "gekidan-ask-hold",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T01:36:16+09:00",
+        "def_hash": "sha256:2ff19fd84bcbecfe99925a850875dbfab56ea49881de95a41cbbfc3e2c36d7ee",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 回しているあいだの頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T00:57:41+09:00",
+          "def_hash": "sha256:2ff19fd84bcbecfe99925a850875dbfab56ea49881de95a41cbbfc3e2c36d7ee",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan ask の終了コードが 1（exit=0 でない）: ==> $TMPDIR/tmp.TNya1qdVmo/err.txt <==  ==> $TMPDIR/tmp.TNya1qdVmo/out.json <==（強いモデルの所見: デーモンが回しているあいだの gekidan ask は exit=1・ok=false で終わり、out.json に held が無く（id・scenario・ends_by・waiter_pid なし）、status にも progress.held が無い。kill のあと 30 秒待っても代役は呼ばれず（calls・prompt.txt なし）、q.json に session-rename が入らない（入口に預かりの仕組みがまだ無い））",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=1\nNG: gekidan ask の終了コードが 1（exit=0 でない）: ==> $TMPDIR/tmp.TNya1qdVmo/err.txt <==  ==> $TMPDIR/tmp.TNya1qdVmo/out.json <== {   \"ok\": false,   \"project\": \"app\",   \"path\": \"$TMPDIR/tmp.TNya1qdVmo/app\",   \"enqueue_mode\": \"now\",   \"session\": \"\",   \"changes\": [],   \"questions\": [],   \"approvals\": [],   \"enqueued\": [],   \"not_enqueued\": [],   \"commit\": {     \"made\": false,     \"id\": nu\nNG: out.json の .held.id が空: {   \"ok\": false,   \"project\": \"app\",   \"path\": \"$TMPDIR/tmp.TNya1qdVmo/app\",   \"enqueue_mode\": \"now\",   \"session\": \"\",   \"changes\": [],   \"questions\": [],   \"approvals\": [],   \"enqueued\": [],   \"not_enqueued\": [],   \"commit\": {     \"made\": false,     \"id\": nu\nNG: out.json の .held.scenario が session-handoff でない: null\nNG: out.json の .held.ends_by に 23:59 が無い: null\nNG: st1.json の app の progress.held が 1 個でない: [null]\nNG: st1.json の progress.held の id が out.json の .held.id（）と同じでない\nNG: st1.json の progress.held の summary に held-6a1 が無い\nNG: kill のあと 30 秒待っても $D/calls ができない（待つ役が書かせていない）\nNG: prompt.txt が無い\nNG: st2.json の app の progress.held が空の配列でない: [null]\nNG: q.json に、入った理由が build（作る）の session-rename の項目が無い: {   \"queue\": [] } \nNG: out.json の .held.waiter_pid が数でない（「」）\n--- err.txt\n--- out.json\n{\n  \"ok\": false,\n  \"project\": \"app\",\n  \"path\": \"$TMPDIR/tmp.TNya1qdVmo/app\",\n  \"enqueue_mode\": \"now\",\n  \"session\": \"\",\n  \"changes\": [],\n  \"questions\": [],\n  \"approvals\": [],\n  \"enqueued\": [],\n  \"not_enqueued\": [],\n  \"commit\": {\n    \"made\": false,\n    \"id\": null\n  },\n  \"validate\": null,\n  \"daemon\": {\n    \"auto_fix\": false,\n    \"state\": null,\n    \"enable\": \"kantoku auto-fix --enable --root $TMPDIR/tmp.TNya1qdVmo/app\",\n    \"run\": \"kantoku fix --root $TMPDIR/tmp.TNya1qdVmo/app"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T01:11:20+09:00",
+          "def_hash": "sha256:2ff19fd84bcbecfe99925a850875dbfab56ea49881de95a41cbbfc3e2c36d7ee",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだの頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T01:36:18+09:00",
+        "def_hash": "sha256:c09f070ea5f5e120f6bd49570f8b5056eeeb35e7c212917653abcf49248abd7a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 回しているあいだの頼みの返事に、預かったことと session-handoff と 23:59 が出た"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T01:03:05+09:00",
+          "def_hash": "sha256:c09f070ea5f5e120f6bd49570f8b5056eeeb35e7c212917653abcf49248abd7a",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out.txt に、預かったこと（「預か」）が無い（強いモデルの所見: --json なしの gekidan ask は sakka brief の 75 を「書けませんでした…終わってから打ち直してください」と断るだけで終了コード 1。out.txt に session-handoff と 23:59 はあるが、預かったこと（「預か」）が無い（預かりの仕組みがまだ無い））",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
+            "exit_code": 1,
+            "log": "exit=1\nNG: out.txt に、預かったこと（「預か」）が無い\n--- out.txt\ngekidan ask: app  $TMPDIR/tmp.T6RTsnkDUf/app\n書けませんでした: sakka brief が終了コード 75 で終わりました: デーモンが修正ループを回しているので、台本を書き始めません（シナリオ: session-handoff、終わる見込み: 2026-12-06T23:59:00+09:00、印: .kantoku/auto-fix-running.json）。終わってから打ち直してください\n足した行・変えた行: なし\n順番待ち: 足した・変えたシナリオが無いので、何も入れていません\nデーモン: このプロジェクトは回していません。デーモンに回させるなら kantoku auto-fix --enable --root $TMPDIR/tmp.T6RTsnkDUf/app、手で回すなら kantoku fix --root $TMPDIR/tmp.T6RTsnkDUf/app\n--- err.txt"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T01:11:24+09:00",
+          "def_hash": "sha256:c09f070ea5f5e120f6bd49570f8b5056eeeb35e7c212917653abcf49248abd7a",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだの頼みの返事に、預かったことと session-handoff と 23:59 が出た"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T01:36:18+09:00",
+        "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",
+          "exit_code": 0,
+          "log": "README.md: 節「## Seeing all your projects in one place (`gekidan status`)」に語が全部ある\nREADME.ja.md: 節「## いくつものプロジェクトを 1 か所で見る（`gekidan status`）」に語が全部ある\nREADME.md: コードブロックの外にひらがな・カタカナは無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T01:16:51+09:00",
+          "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
+          "evidence": {
+            "summary": "README.md と README.ja.md の `gekidan status` を含む節に held・auto-fix-running.json があり、日本語の節に「預か」、英語の節に hold があり、README.md のコードブロックの外にひらがな・カタカナは無かった",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md: 節「## Seeing all your projects in one place (`gekidan status`)」に語が全部ある\nREADME.ja.md: 節「## いくつものプロジェクトを 1 か所で見る（`gekidan status`）」に語が全部ある\nREADME.md: コードブロックの外にひらがな・カタカナは無い"
+          }
+        }
+      ]
+    }
+  }
+}
