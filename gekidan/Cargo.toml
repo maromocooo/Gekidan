@@ -1,0 +1,17 @@
+[package]
+name = "gekidan"
+version = "0.1.0"
+edition = "2021"
+description = "Gekidan's front door: register projects and see what is moving and what waits for you, across Daihon, Kantoku and Sakka"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Gekidan のルートには Cargo.toml を置かない。このクレートは自分のワークスペースを持つ。
+[workspace]
+
+[[bin]]
+name = "gekidan"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
