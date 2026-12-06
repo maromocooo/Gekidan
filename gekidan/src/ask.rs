@@ -12,6 +12,7 @@
 //! 自分で次の仕事を増やせないように）。台本のファイルは自分では読み書きしない。承認と人の確認を記録する口は持たない。
 
 use crate::hold;
+use crate::ledger;
 use crate::registry::{self, Project};
 use crate::status::sh_quote;
 use serde_json::{json, Map, Value};
@@ -155,11 +156,16 @@ pub fn parse_args(args: &[String]) -> Result<Option<AskArgs>, String> {
 
 /// 目印があれば断る理由。
 pub fn mark_refusal(mark: Option<&str>) -> Option<String> {
+    mark_refusal_for(mark, "頼めません", "頼む", "gekidan ask")
+}
+
+/// 目印があれば断る理由（`cant`: 「頼めません」など、`verb`: 「頼む」など、`cmd`: 打つコマンド）。
+pub fn mark_refusal_for(mark: Option<&str>, cant: &str, verb: &str, cmd: &str) -> Option<String> {
     let m = mark.filter(|m| !m.is_empty())?;
     Some(format!(
-        "作業中のエージェントのいる所（環境変数 {AGENT_MARK_ENV}={m} が付いている）からは頼めません。\
+        "作業中のエージェントのいる所（環境変数 {AGENT_MARK_ENV}={m} が付いている）からは{cant}。\
          作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。\
-         頼むときは、人が目印の無い端末で gekidan ask を打ってください（sakka も kantoku も呼んでいません）"
+         {verb}ときは、人が目印の無い端末で {cmd} を打ってください（sakka も kantoku も呼んでいません）"
     ))
 }
 
@@ -225,13 +231,13 @@ pub fn scenario_ids(changes: &[String]) -> Vec<String> {
 }
 
 /// 道具を 1 回呼んだ結果。
-struct Ran {
-    code: Option<i32>,
-    stdout: String,
-    stderr: String,
+pub(crate) struct Ran {
+    pub(crate) code: Option<i32>,
+    pub(crate) stdout: String,
+    pub(crate) stderr: String,
 }
 
-fn run_tool(dir: &Path, tool: &str, args: &[&str]) -> Result<Ran, String> {
+pub(crate) fn run_tool(dir: &Path, tool: &str, args: &[&str]) -> Result<Ran, String> {
     run_tool_env(dir, tool, args, &[])
 }
 
@@ -263,7 +269,7 @@ fn run_tool_env(
     })
 }
 
-fn first_line(s: &str) -> String {
+pub(crate) fn first_line(s: &str) -> String {
     let l = s
         .lines()
         .map(str::trim)
@@ -292,34 +298,35 @@ fn strs(v: &Value, key: &str) -> Vec<String> {
         .collect()
 }
 
-fn code_text(code: Option<i32>) -> String {
+pub(crate) fn code_text(code: Option<i32>) -> String {
     code.map(|c| c.to_string())
         .unwrap_or_else(|| "（シグナル）".into())
 }
 
-/// 依頼のファイルを一時フォルダに置く（プロジェクトの中には置かない）。終わったら消す。
-struct TempBrief {
+/// 依頼・答えのファイルを一時フォルダに置く（プロジェクトの中には置かない）。終わったら消す。
+pub(crate) struct TempFile {
     dir: PathBuf,
-    file: PathBuf,
+    pub(crate) file: PathBuf,
 }
 
-impl TempBrief {
-    fn create(text: &str) -> Result<Self, String> {
+impl TempFile {
+    pub(crate) fn create(kind: &str, name: &str, text: &str) -> Result<Self, String> {
         let nanos = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_nanos())
             .unwrap_or(0);
-        let dir = std::env::temp_dir().join(format!("gekidan-ask-{}-{nanos}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("gekidan-{kind}-{}-{nanos}", std::process::id()));
         fs::create_dir_all(&dir)
-            .map_err(|e| format!("依頼のファイルの置き場 {} が作れません: {e}", dir.display()))?;
-        let file = dir.join("brief.md");
+            .map_err(|e| format!("一時ファイルの置き場 {} が作れません: {e}", dir.display()))?;
+        let file = dir.join(name);
         fs::write(&file, text)
-            .map_err(|e| format!("依頼のファイル {} に書けません: {e}", file.display()))?;
-        Ok(TempBrief { dir, file })
+            .map_err(|e| format!("一時ファイル {} に書けません: {e}", file.display()))?;
+        Ok(TempFile { dir, file })
     }
 }
 
-impl Drop for TempBrief {
+impl Drop for TempFile {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.dir);
     }
@@ -374,8 +381,18 @@ pub fn run(
     let mode = load_mode(home).map_err(Refusal)?;
     let v = ask(p, &text, mode, tools);
     if let Some(busy) = v.get("busy").filter(|b| b.is_object()).cloned() {
-        return Ok(hold_response(p, home, &text, &busy, mode, tools));
+        return Ok(hold_response(
+            p,
+            home,
+            "ask",
+            "",
+            &busy,
+            mode,
+            tools,
+            || hold::put(home, p, &text, &busy),
+        ));
     }
+    ledger::record_round(home, &p.name, &v);
     // 待つ役がいない預かりがあれば、起こし直す（自分の頼みを書かせ終えてから）
     if let Some(exe) = &tools.waiter_exe {
         let _ = hold::ensure_waiter(home, p, exe);
@@ -383,19 +400,23 @@ pub fn run(
     Ok(v)
 }
 
-/// sakka brief が 75（デーモンが回している）で断ったとき: 頼みを預かり、待つ役を起こして返す。
-fn hold_response(
+/// Sakka が 75（デーモンが回している）で断ったとき: `put` で頼み・答えを預かり、待つ役を起こして返す。
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn hold_response(
     p: &Project,
     home: &Path,
-    text: &str,
+    command: &str,
+    session: &str,
     busy: &Value,
     mode: EnqueueMode,
     tools: &Tools,
+    put: impl FnOnce() -> Result<hold::Held, String>,
 ) -> Value {
     let dir = p.path.as_path();
     let root = p.path.to_string_lossy().into_owned();
     let mut resp = Map::new();
     resp.insert("ok".into(), json!(false));
+    resp.insert("command".into(), json!(command));
     resp.insert("project".into(), json!(p.name));
     resp.insert("path".into(), json!(root));
     resp.insert("enqueue_mode".into(), json!(mode.as_str()));
@@ -406,10 +427,10 @@ fn hold_response(
             .to_string()
     };
     let mut error = Value::Null;
-    match hold::put(home, p, text, busy) {
+    match put() {
         Err(e) => {
             error = json!(format!(
-                "デーモンが修正ループを回しているので Sakka が断りました。頼みを預かろうとしましたが、預けられませんでした: {e}"
+                "デーモンが修正ループを回しているので Sakka が断りました。預かろうとしましたが、預けられませんでした: {e}"
             ));
         }
         Ok(h) => {
@@ -436,7 +457,7 @@ fn hold_response(
             );
         }
     }
-    resp.insert("session".into(), json!(""));
+    resp.insert("session".into(), json!(session));
     resp.insert("changes".into(), json!([]));
     resp.insert("questions".into(), json!([]));
     resp.insert("approvals".into(), json!([]));
@@ -452,31 +473,59 @@ fn hold_response(
 /// 頼みを 1 回回す（sakka brief → 順番待ち）。sakka brief が 75 で断ったときは、
 /// `busy`（回しているシナリオ・終わる見込み）を入れて、ほかは何もせずに返す。
 pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> Value {
+    let root = p.path.to_string_lossy().into_owned();
+    match TempFile::create("ask", "brief.md", &brief_text(text)) {
+        Err(e) => write_round(p, mode, tools, "ask", Err(e), &[]),
+        Ok(brief) => {
+            let file = brief.file.to_string_lossy().into_owned();
+            let args = vec![
+                "brief".to_string(),
+                "--json".into(),
+                "--root".into(),
+                root,
+                file,
+            ];
+            write_round(p, mode, tools, "ask", Ok(args), &[])
+        }
+    }
+}
+
+/// Sakka を 1 回呼んで（`sakka_args`。用意に失敗したときは `Err`）、質問・承認待ちが無ければ
+/// 足した・変えたシナリオ（`prior` と今回の差分）を順番待ちに入れる。`command` は返事の見出し（ask・answer）。
+/// Sakka が 75 で断ったときは、`busy` を入れて、ほかは何もせずに返す。
+pub(crate) fn write_round(
+    p: &Project,
+    mode: EnqueueMode,
+    tools: &Tools,
+    command: &str,
+    sakka_args: Result<Vec<String>, String>,
+    prior: &[String],
+) -> Value {
     let dir = p.path.as_path();
     let root = p.path.to_string_lossy().into_owned();
     let root_q = sh_quote(&root);
 
     let mut resp = Map::new();
     resp.insert("ok".into(), json!(false));
+    resp.insert("command".into(), json!(command));
     resp.insert("project".into(), json!(p.name));
     resp.insert("path".into(), json!(root));
     resp.insert("enqueue_mode".into(), json!(mode.as_str()));
+    let label = match &sakka_args {
+        Ok(a) => format!("sakka {}", a.first().map(String::as_str).unwrap_or("")),
+        Err(_) => "sakka".to_string(),
+    };
 
-    // 1. sakka brief を 1 回
+    // 1. Sakka を 1 回
     let mut errors: Vec<String> = Vec::new();
-    let sakka: Option<(Value, Option<i32>)> = match TempBrief::create(&brief_text(text)) {
+    let sakka: Option<(Value, Option<i32>)> = match &sakka_args {
         Err(e) => {
-            errors.push(e);
+            errors.push(e.clone());
             None
         }
-        Ok(brief) => {
-            let file = brief.file.to_string_lossy().into_owned();
-            match run_tool_env(
-                dir,
-                &tools.sakka,
-                &["brief", "--json", "--root", &root, &file],
-                &tools.sakka_env,
-            ) {
+        Ok(args) => {
+            let args: Vec<&str> = args.iter().map(String::as_str).collect();
+            match run_tool_env(dir, &tools.sakka, &args, &tools.sakka_env) {
                 Err(e) => {
                     errors.push(e);
                     None
@@ -506,7 +555,7 @@ pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> 
                                 .map(str::to_string)
                                 .unwrap_or_else(|| last_lines(&r.stderr, 3));
                             errors.push(format!(
-                                "sakka brief が終了コード {} で終わりました: {why}",
+                                "{label} が終了コード {} で終わりました: {why}",
                                 code_text(r.code)
                             ));
                         }
@@ -514,7 +563,7 @@ pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> 
                     }
                     _ => {
                         errors.push(format!(
-                            "sakka brief（終了コード {}）の出力が JSON として読めません: {}",
+                            "{label}（終了コード {}）の出力が JSON として読めません: {}",
                             code_text(r.code),
                             first_line(&r.stderr)
                         ));
@@ -545,10 +594,10 @@ pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> 
                 .unwrap_or(0);
             if errs > 0 {
                 errors.push(format!(
-                    "台本の形式チェックにエラーが {errs} 件残りました（sakka brief の ok が false。commit も順番待ちもしていません）"
+                    "台本の形式チェックにエラーが {errs} 件残りました（{label} の ok が false。commit も順番待ちもしていません）"
                 ));
             } else if errors.is_empty() {
-                errors.push("sakka brief の ok が false でした（書けなかった）".into());
+                errors.push(format!("{label} の ok が false でした（書けなかった）"));
             }
         }
     }
@@ -582,7 +631,9 @@ pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> 
     let approvals_out: Vec<Value> = approvals.iter().map(|a| json!(a)).collect();
 
     // 2. 順番待ちに入れる
-    let candidates = scenario_ids(&changes);
+    let mut all_changes: Vec<String> = prior.to_vec();
+    all_changes.extend(changes.iter().cloned());
+    let candidates = scenario_ids(&all_changes);
     let mut enqueued: Vec<String> = Vec::new();
     let mut not_enqueued: Vec<Value> = Vec::new();
     let enqueue_cmd = |id: &str| format!("kantoku fix --enqueue {} --root {root_q}", sh_quote(id));
@@ -592,7 +643,9 @@ pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> 
         .collect();
     for id in &candidates {
         let blocked = if !wrote {
-            Some("台本が書けなかった（sakka brief が ok でない）ため入れていません".to_string())
+            Some(format!(
+                "台本が書けなかった（{label} が ok でない）ため入れていません"
+            ))
         } else if !questions.is_empty() {
             Some(format!(
                 "質問が残っている（{} 件。答えてから入ります）ため入れていません",
@@ -660,6 +713,9 @@ pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> 
     resp.insert("ok".into(), json!(ok));
     resp.insert("session".into(), json!(session));
     resp.insert("changes".into(), json!(changes));
+    if command != "ask" {
+        resp.insert("prior_changes".into(), json!(prior));
+    }
     resp.insert("questions".into(), Value::Array(questions));
     resp.insert("approvals".into(), Value::Array(approvals_out));
     resp.insert("enqueued".into(), json!(enqueued));
@@ -740,8 +796,12 @@ fn s<'a>(v: &'a Value, key: &str) -> &'a str {
 pub fn render(v: &Value) -> String {
     let mut o = String::new();
     let session = s(v, "session");
+    let command = match s(v, "command") {
+        "" => "ask",
+        c => c,
+    };
     o.push_str(&format!(
-        "gekidan ask: {}  {}",
+        "gekidan {command}: {}  {}",
         s(v, "project"),
         s(v, "path")
     ));
@@ -750,7 +810,15 @@ pub fn render(v: &Value) -> String {
     }
     o.push('\n');
     if let Some(h) = v.get("held").filter(|h| h.is_object()) {
-        render_held(&mut o, h);
+        render_held(
+            &mut o,
+            h,
+            if command == "answer" {
+                "答え"
+            } else {
+                "頼み"
+            },
+        );
         return o;
     }
     if v.get("ok") != Some(&json!(true)) {
@@ -767,6 +835,17 @@ pub fn render(v: &Value) -> String {
         .and_then(Value::as_array)
         .map(|a| a.iter().filter_map(Value::as_str).collect())
         .unwrap_or_default();
+    let prior: Vec<&str> = v
+        .get("prior_changes")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default();
+    if !prior.is_empty() {
+        o.push_str("この問答の前の回で足した行・変えた行:\n");
+        for c in prior {
+            o.push_str(&format!("{c}\n"));
+        }
+    }
     if changes.is_empty() {
         o.push_str("足した行・変えた行: なし\n");
     } else {
@@ -860,7 +939,7 @@ pub fn render(v: &Value) -> String {
     o
 }
 
-fn render_held(o: &mut String, h: &Value) {
+fn render_held(o: &mut String, h: &Value, what: &str) {
     let or_unknown = |k: &str| {
         let x = s(h, k);
         if x.is_empty() {
@@ -870,7 +949,7 @@ fn render_held(o: &mut String, h: &Value) {
         }
     };
     o.push_str(&format!(
-        "デーモンが修正ループを回しているので、頼みを預かりました（預かり {}）。\n",
+        "デーモンが修正ループを回しているので、{what}を預かりました（預かり {}）。\n",
         s(h, "id")
     ));
     o.push_str(&format!(
@@ -896,7 +975,9 @@ fn render_held(o: &mut String, h: &Value) {
         }
     }
     o.push_str(&format!("  預かりの置き場: {}\n", s(h, "file")));
-    o.push_str("  預かっている頼みは gekidan status で見られます\n");
+    o.push_str(&format!(
+        "  預かっている{what}は gekidan status で見られます\n"
+    ));
 }
 
 /// コマンドの入口。終了コードを返す（0: 回して書けた・預かった、1: 回したが書けなかった、2: 断った）。

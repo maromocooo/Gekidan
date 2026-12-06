@@ -135,6 +135,27 @@ gekidan ask my-app "Let users rename a session later" --json # one JSON object f
 - It refuses when `DAIHON_AGENT` is set (any value) and calls neither `sakka` nor `kantoku`, so an agent in the middle of its work cannot add work for itself. Ask from your own terminal, without the mark.
 - It does not read or write the script files itself; it only calls the commands of the three tools.
 
+### Answering the questions (`gekidan answer`)
+
+When `gekidan ask` comes back with questions, answer them with `gekidan answer`. Sakka writes the rest of the script with the earlier exchange in mind (`sakka answer`), and if nothing is left to ask, the scenarios of that session go into the fix queue under the same rules as `gekidan ask`.
+
+```bash
+gekidan answer my-app --id q1 --yes                          # answer one question: yes
+gekidan answer my-app --id q1 --no                           # ... or no
+gekidan answer my-app --id q1 --text "Up to 40 characters"   # ... or in your own words
+gekidan answer my-app --id q1 --yes --by proxy               # someone answers on the owner's behalf
+gekidan answer my-app answers.json                           # answer several questions at once
+gekidan answer my-app --id q1 --yes --session <session> --json
+```
+
+- Give exactly one of `--yes`, `--no` or `--text <words>`. `--by owner` (the default) means the answer is the owner's own; `--by proxy` marks it as given on the owner's behalf, and Sakka sees it that way.
+- The answers file is the same JSON as for `sakka answer`: an `answers` array, each with `id` (the question id), `answer` (`yes`, `no` or `other`), `text` (required for `other`) and `by` (`owner` or `proxy`). It is passed to Sakka as it is.
+- Without `--session`, it uses the session that still has a question with that id (`sakka sessions --json`). If two or more sessions match, it lists their ids and refuses; pick one with `--session <session>`.
+- It runs `sakka answer --session <session> --json` once. When no question is left (`questions` is empty) and no persona waits for approval (`approvals` is empty), it queues the scenarios added or changed in that session, including those from earlier rounds (`kantoku fix --enqueue <scenario> --root <folder>`, reason `build`). With `{"enqueue": "review"}` in `config.json` nothing is queued. Because `sakka sessions` keeps only the latest round, the front door also keeps the lines of every round in `GEKIDAN_HOME/sessions/<project>/<session>.json`.
+- The reply has the same shape as `gekidan ask` (text, or one JSON object with `--json`): the lines added or changed in this round (and in earlier rounds, as `prior_changes`), the questions still left with the command to answer them, and what went into the queue and what did not.
+- An unknown question id, session or project, or a malformed answer (none or more than one of `--yes`, `--no`, `--text`, or `--by` other than `owner` and `proxy`) is refused with the reason and a non-zero exit code, without starting Sakka's agent and without changing anything. With `DAIHON_AGENT` set it refuses and calls neither `sakka` nor `kantoku`.
+- While the daemon runs a fix loop on that project (`sakka answer` exits with 75), the answer is held in `GEKIDAN_HOME/held/<project>/` like a held request, and the waiter lets Sakka write it once the loop is over, then queues the scenarios under the same rules. With `--json` the reply has `held` (`id`, `ends_by`, ...).
+
 ## Getting the latest code (for developers)
 
 ```bash

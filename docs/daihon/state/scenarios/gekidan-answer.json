@@ -1,0 +1,206 @@
+{
+  "daihon": 2,
+  "scenario": "gekidan-answer",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:13:58+09:00",
+        "def_hash": "sha256:cfddbce46f808089f4c419c50650ce95014124e976f1293da4b30b9f4721afa8",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-answer/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: gekidan answer で質問が残らず、session-rename が build の理由で順番待ちに入った"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T01:39:40+09:00",
+          "def_hash": "sha256:cfddbce46f808089f4c419c50650ce95014124e976f1293da4b30b9f4721afa8",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan answer の終了コードが 2（exit=0 でない）: gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます）（強いモデルの所見: 頼むと質問 Q は返るが、`gekidan answer app --id Q --yes --json` が「知らないサブコマンドです: answer」で exit=2 になり、代役 2 は起動せず（calls2 も prompt2.txt も無い）、out2.json は空で、q.json に session-rename が無い）",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: gekidan answer の終了コードが 2（exit=0 でない）: gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます） \nNG: 代役 2 の起動（calls2 の行数）が 1 でない（0）\nNG: out2.json が JSON として読めない: \nNG: q.json に、入った理由が build（作る）の session-rename の項目が無い: {   \"queue\": [] } \nNG: prompt2.txt が無い（代役 2 が起動していないか SAKKA_PROMPT_FILE が渡っていない）\n--- err2.txt\ngekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T01:54:14+09:00",
+          "def_hash": "sha256:cfddbce46f808089f4c419c50650ce95014124e976f1293da4b30b9f4721afa8",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: gekidan answer で質問が残らず、session-rename が build の理由で順番待ちに入った"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:13:59+09:00",
+        "def_hash": "sha256:ddb25e552aac61f8ed716b6ee43037d928415faf47627b7801249f4999ee2199",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-answer/s1-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 代理の答えで続きが書かれ、質問が 1 つ残ったので session-rename は順番待ちに入らず、status に残った質問が出た"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T01:40:43+09:00",
+          "def_hash": "sha256:ddb25e552aac61f8ed716b6ee43037d928415faf47627b7801249f4999ee2199",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out2.json が JSON として読めない（終了コード 2）: ==> $TMPDIR/tmp.9QgDmCMlNL/out2.json <==  ==> $TMPDIR/tmp.9QgDmCMlNL/err2.txt <（強いモデルの所見: 頼むところまでは通り Q と S も取れたが、`gekidan answer app \"$D/answers.json\" --session S --json` が「知らないサブコマンドです: answer」と出て終了コード 2 で断られ（ソースにも answer の振り分けが無い）、out2.json は空、prompt2.txt はできず、st.txt にも残った質問が出なかった）",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s1-c2.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: out2.json が JSON として読めない（終了コード 2）: ==> $TMPDIR/tmp.9QgDmCMlNL/out2.json <==  ==> $TMPDIR/tmp.9QgDmCMlNL/err2.txt <== gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます） \nNG: prompt2.txt が無い（代役 3 が起動していないか SAKKA_PROMPT_FILE が渡っていない）\nNG: st.txt（gekidan status）に「一覧に古い名前も出しますか？」が無い: ==> $TMPDIR/tmp.9QgDmCMlNL/st.txt <== ■ app  $TMPDIR/tmp.9QgDmCMlNL/app   進み: シナリオ 8 本（pending 2・in_progress 1・failed 1・undetailed 1・ready_for_manual 1・declined 2）   修正ループの順番待ち: なし   見張り: デーモン 止まっている・いまの見張 ==> $TMPDIR/tmp.9QgDmCMlNL/st.err <== \n--- err2.txt\ngekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T01:54:15+09:00",
+          "def_hash": "sha256:ddb25e552aac61f8ed716b6ee43037d928415faf47627b7801249f4999ee2199",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 代理の答えで続きが書かれ、質問が 1 つ残ったので session-rename は順番待ちに入らず、status に残った質問が出た"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:14:00+09:00",
+        "def_hash": "sha256:e60194ccb0e3d76cf9b0c14dc94eb150b346275ccc0681ed13b90e93601f2ca2",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-answer/s2-c1.sh",
+          "exit_code": 0,
+          "log": "exit=2\nexit=2\nexit=2\nexit=2\nexit=2\nexit=2\nOK: 6 つとも 0 でない終了コードで断られ、代役は起動せず、HEAD と waiting は控えと同じ"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T01:41:59+09:00",
+          "def_hash": "sha256:e60194ccb0e3d76cf9b0c14dc94eb150b346275ccc0681ed13b90e93601f2ca2",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: (a) の出力に q-nope が無い: gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます） exit=2（強いモデルの所見: いまの gekidan には answer サブコマンドが無く、(a)〜(f) は 6 つとも「知らないサブコマンドです: answer」で exit=2 になり、(a) の出力に q-nope、(e) の出力に nope、(f) の出力に DAIHON_AGENT が出ない（calls-bad はできず、HEAD と waiting は控えと同じ））",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s2-c1.sh",
+            "exit_code": 1,
+            "log": "exit=2\nexit=2\nexit=2\nexit=2\nexit=2\nexit=2\nNG: (a) の出力に q-nope が無い: gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます） exit=2 \nNG: (e) の出力に nope が無い: gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます） exit=2 \nNG: (f) の出力に DAIHON_AGENT が無い: gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます） exit=2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T01:54:17+09:00",
+          "def_hash": "sha256:e60194ccb0e3d76cf9b0c14dc94eb150b346275ccc0681ed13b90e93601f2ca2",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=2\nexit=2\nexit=2\nexit=2\nexit=2\nexit=2\nOK: 6 つとも 0 でない終了コードで断られ、代役は起動せず、HEAD と waiting は控えと同じ"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:14:05+09:00",
+        "def_hash": "sha256:b9d09258463cf2cf7564f845719e9a4a9af26158f80cfab152bf85d419b97a92",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-answer/s2-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 回しているあいだの答えが預かられ、止まったあと書かれて session-rename が build で順番待ちに入った"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T01:45:17+09:00",
+          "def_hash": "sha256:b9d09258463cf2cf7564f845719e9a4a9af26158f80cfab152bf85d419b97a92",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan answer の終了コードが 2（exit=0 でない）: ==> $TMPDIR/tmp.yGoTRLgsA1/err2.txt <== gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます）  ==> /var/folders/t0/（強いモデルの所見: gekidan answer` が「知らないサブコマンドです: answer」で exit=2 になり、`out2.json` は空（`.held` 無し）、`kill` のあとも `$D/calls2` はできず、`q.json` は `{\"queue\": []}` で `session-rename` が無い）",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s2-c2.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: gekidan answer の終了コードが 2（exit=0 でない）: ==> $TMPDIR/tmp.yGoTRLgsA1/err2.txt <== gekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます）  ==> $TMPDIR/tmp.yGoTRLgsA1/out2.json <== \nNG: out2.json が JSON として読めない: \nNG: kill のあと 30 秒待っても $D/calls2 ができない（預かった答えを書かせていない）\nNG: q.json に、入った理由が build（作る）の session-rename の項目が無い: {   \"queue\": [] } \n--- err2.txt\ngekidan: 知らないサブコマンドです: answer（gekidan --help で一覧が見られます）\n--- out2.json"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T01:54:27+09:00",
+          "def_hash": "sha256:b9d09258463cf2cf7564f845719e9a4a9af26158f80cfab152bf85d419b97a92",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだの答えが預かられ、止まったあと書かれて session-rename が build で順番待ちに入った"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:14:05+09:00",
+        "def_hash": "sha256:4f1d6ee0096e3c1ca4387273452ca119fc5a9853986e1b04fed82abf44fc95da",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-answer/s3-c1.sh",
+          "exit_code": 0,
+          "log": "README.md と README.ja.md の gekidan status の節に gekidan answer の書き方がある"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T01:46:05+09:00",
+          "def_hash": "sha256:4f1d6ee0096e3c1ca4387273452ca119fc5a9853986e1b04fed82abf44fc95da",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: README.md の gekidan status を含む節に無い語: --id --yes --text --by proxy answers（強いモデルの所見: README.md と README.ja.md の `gekidan status` を含む節（96〜137 行）には `gekidan answer` はあるが、`--id`・`--yes`・`--text`・`--by`・`proxy`・`answers` がどちらにも無い（README.md のコードブロックの外にひらがな・カタカナは無い））",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s3-c1.sh",
+            "exit_code": 1,
+            "log": "NG: README.md の gekidan status を含む節に無い語: --id --yes --text --by proxy answers\nNG: README.ja.md の gekidan status を含む節に無い語: --id --yes --text --by proxy answers"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T01:54:27+09:00",
+          "def_hash": "sha256:4f1d6ee0096e3c1ca4387273452ca119fc5a9853986e1b04fed82abf44fc95da",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-answer/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md と README.ja.md の gekidan status の節に gekidan answer の書き方がある"
+          }
+        }
+      ]
+    }
+  }
+}
