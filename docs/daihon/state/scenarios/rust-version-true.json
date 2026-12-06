@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:34+09:00",
+        "at": "2026-12-06T22:41:42+09:00",
         "def_hash": "sha256:53aa2455c6cdc3ec468255a31c3a76e67a79085612f815abb92830900c946810",
         "evidence": {
           "script": "docs/daihon/state/scripts/rust-version-true/s1-c1.sh",
@@ -15,42 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T03:55:32+09:00",
-          "def_hash": "sha256:53aa2455c6cdc3ec468255a31c3a76e67a79085612f815abb92830900c946810",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Daihon で daihon 1.89 の行が出ない（出たのは: daihon null）（強いモデルの所見: cargo metadata の結果、Daihon は daihon・daihon-core とも null、Sakka は sakka null、Kantoku は kantoku-core・kantoku-judge が 1.89 で合っているが kantoku-cli 1.80（期待 1.89）・kantoku-app 1.80（期待 1.90）で、宣言が期待と合わない）",
-            "script": "docs/daihon/state/scripts/rust-version-true/s1-c1.sh",
-            "exit_code": 1,
-            "log": "== Daihon\ndaihon null\ndaihon-core null\nNG: Daihon で daihon 1.89 の行が出ない（出たのは: daihon null）\nNG: Daihon で daihon-core 1.89 の行が出ない（出たのは: daihon-core null）\nNG: Daihon で null と出るパッケージがある: daihon null,daihon-core null,\n== Sakka\nsakka null\nNG: Sakka で sakka 1.89 の行が出ない（出たのは: sakka null）\nNG: Sakka で null と出るパッケージがある: sakka null,\n== Kantoku\nkantoku-app 1.80\nkantoku-core 1.89\nkantoku-judge 1.89\nkantoku-cli 1.80\nNG: Kantoku で kantoku-cli 1.89 の行が出ない（出たのは: kantoku-cli 1.80）\nNG: Kantoku で kantoku-app 1.90 の行が出ない（出たのは: kantoku-app 1.80）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T04:01:19+09:00",
-          "def_hash": "sha256:53aa2455c6cdc3ec468255a31c3a76e67a79085612f815abb92830900c946810",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/rust-version-true/s1-c1.sh",
-            "exit_code": 0,
-            "log": "== Daihon\ndaihon 1.89\ndaihon-core 1.89\n== Sakka\nsakka 1.89\n== Kantoku\nkantoku-app 1.90\nkantoku-core 1.89\nkantoku-judge 1.89\nkantoku-cli 1.89"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T04:15:38+09:00",
-          "def_hash": "sha256:53aa2455c6cdc3ec468255a31c3a76e67a79085612f815abb92830900c946810",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rust-version-true/s1-c1.sh",
-            "exit_code": 0,
-            "log": "== Daihon\ndaihon 1.89\ndaihon-core 1.89\n== Sakka\nsakka 1.89\n== Kantoku\nkantoku-app 1.90\nkantoku-core 1.89\nkantoku-judge 1.89\nkantoku-cli 1.89"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -237,6 +201,39 @@
             "exit_code": 0,
             "log": "== Daihon\ndaihon 1.89\ndaihon-core 1.89\n== Sakka\nsakka 1.89\n== Kantoku\nkantoku-app 1.90\nkantoku-core 1.89\nkantoku-judge 1.89\nkantoku-cli 1.89"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:34+09:00",
+          "def_hash": "sha256:53aa2455c6cdc3ec468255a31c3a76e67a79085612f815abb92830900c946810",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s1-c1.sh",
+            "exit_code": 0,
+            "log": "== Daihon\ndaihon 1.89\ndaihon-core 1.89\n== Sakka\nsakka 1.89\n== Kantoku\nkantoku-app 1.90\nkantoku-core 1.89\nkantoku-judge 1.89\nkantoku-cli 1.89"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:56+09:00",
+          "def_hash": "sha256:53aa2455c6cdc3ec468255a31c3a76e67a79085612f815abb92830900c946810",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s1-c1.sh",
+            "exit_code": 0,
+            "log": "== Daihon\ndaihon 1.89\ndaihon-core 1.89\n== Sakka\nsakka 1.89\n== Kantoku\nkantoku-app 1.90\nkantoku-core 1.89\nkantoku-judge 1.89\nkantoku-cli 1.89"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:57+09:00",
+          "def_hash": "sha256:53aa2455c6cdc3ec468255a31c3a76e67a79085612f815abb92830900c946810",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s1-c1.sh",
+            "exit_code": 0,
+            "log": "== Daihon\ndaihon 1.89\ndaihon-core 1.89\n== Sakka\nsakka 1.89\n== Kantoku\nkantoku-app 1.90\nkantoku-core 1.89\nkantoku-judge 1.89\nkantoku-cli 1.89"
+          }
         }
       ]
     },
@@ -244,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:34+09:00",
+        "at": "2026-12-06T22:41:42+09:00",
         "def_hash": "sha256:aa2266535f44e7f70d252b32b4fc227fcfc3aec1044a041bff9ac446f7e8de2d",
         "evidence": {
           "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
@@ -252,40 +249,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T03:56:00+09:00",
-          "def_hash": "sha256:aa2266535f44e7f70d252b32b4fc227fcfc3aec1044a041bff9ac446f7e8de2d",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: README.md の rustup を含む行に 1.89 が無い（強いモデルの所見: Gekidan の README 2 つは rustup の行に版が無く、Daihon と Sakka の README 4 つには 1.89 が無く、Daihon/README.md には 1.85 が残り、Kantoku の README 2 つはデスクトップアプリの行が 1.90 でなく 1.89 のまま（CLI の行の 1.89 は 2 つとも通った））",
-            "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: README.md の rustup を含む行に 1.89 が無い\nNG: README.ja.md の rustup を含む行に 1.89 が無い\nNG: Daihon/README.md に 1.89 が無い\nNG: Daihon/README.ja.md に 1.89 が無い\nNG: Sakka/README.md に 1.89 が無い\nNG: Sakka/README.ja.md に 1.89 が無い\nNG: Daihon/README.md に 1.85 が残っている: 33:Requires Rust / Cargo (`rustc 1.85+`, edition 2024):\nNG: Kantoku/README.md の Desktop app を含む行に 1.90 が無い\nNG: Kantoku/README.ja.md の「デスクトップアプリ」で始まる箇条書きの行に 1.90 が無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T04:01:20+09:00",
-          "def_hash": "sha256:aa2266535f44e7f70d252b32b4fc227fcfc3aec1044a041bff9ac446f7e8de2d",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T04:15:38+09:00",
-          "def_hash": "sha256:aa2266535f44e7f70d252b32b4fc227fcfc3aec1044a041bff9ac446f7e8de2d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -455,6 +418,36 @@
             "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:34+09:00",
+          "def_hash": "sha256:aa2266535f44e7f70d252b32b4fc227fcfc3aec1044a041bff9ac446f7e8de2d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:56+09:00",
+          "def_hash": "sha256:aa2266535f44e7f70d252b32b4fc227fcfc3aec1044a041bff9ac446f7e8de2d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:58+09:00",
+          "def_hash": "sha256:aa2266535f44e7f70d252b32b4fc227fcfc3aec1044a041bff9ac446f7e8de2d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -462,7 +455,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:34+09:00",
+        "at": "2026-12-06T22:41:42+09:00",
         "def_hash": "sha256:2b91e03801442aa9aa214526ed761a8fe95818e259d84544ef009fff4f359755",
         "evidence": {
           "script": "docs/daihon/state/scripts/rust-version-true/s3-c1.sh",
@@ -471,30 +464,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T04:01:51+09:00",
-          "def_hash": "sha256:2b91e03801442aa9aa214526ed761a8fe95818e259d84544ef009fff4f359755",
-          "evidence": {
-            "summary": "Daihon・Sakka・Kantoku の CI の定義 3 つすべてに、`rustup toolchain install 1.89` の行と `cargo +1.89 build` の行があり、今までの `rustup toolchain install stable` の行も残っていた。Daihon と Sakka には `cargo test` の行が、Kantoku には `cargo build -p kantoku-cli --release` の行があり、Kantoku の `cargo +1.89 build` の行は 2 つとも `-p kantoku-cli` を含み、`--workspace` は無かった",
-            "script": "docs/daihon/state/scripts/rust-version-true/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 3 つの CI の定義に 1.89 のビルドと今までの仕事がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T04:15:38+09:00",
-          "def_hash": "sha256:2b91e03801442aa9aa214526ed761a8fe95818e259d84544ef009fff4f359755",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rust-version-true/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 3 つの CI の定義に 1.89 のビルドと今までの仕事がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -675,6 +644,39 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T20:39:47+09:00",
+          "def_hash": "sha256:2b91e03801442aa9aa214526ed761a8fe95818e259d84544ef009fff4f359755",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 3 つの CI の定義に 1.89 のビルドと今までの仕事がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:34+09:00",
+          "def_hash": "sha256:2b91e03801442aa9aa214526ed761a8fe95818e259d84544ef009fff4f359755",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 3 つの CI の定義に 1.89 のビルドと今までの仕事がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:57+09:00",
+          "def_hash": "sha256:2b91e03801442aa9aa214526ed761a8fe95818e259d84544ef009fff4f359755",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rust-version-true/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 3 つの CI の定義に 1.89 のビルドと今までの仕事がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:58+09:00",
           "def_hash": "sha256:2b91e03801442aa9aa214526ed761a8fe95818e259d84544ef009fff4f359755",
           "evidence": {
             "script": "docs/daihon/state/scripts/rust-version-true/s3-c1.sh",

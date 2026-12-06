@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:35+09:00",
+        "at": "2026-12-06T22:41:42+09:00",
         "def_hash": "sha256:3ecbdb08e25e1c4f5d29a037a5a530462cc11ce75e61e529d94e7e6d989fd205",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c1.sh",
@@ -15,31 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T11:21:52+09:00",
-          "def_hash": "sha256:3ecbdb08e25e1c4f5d29a037a5a530462cc11ce75e61e529d94e7e6d989fd205",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: sakka write が起動したエージェントが受け取った DAIHON_AGENT が sakka-agent でない（「」）（強いモデルの所見: sakka write と sakka consult は偽のエージェントを 2 回とも起動したが、受け取った DAIHON_AGENT は 2 回とも空で sakka-agent ではなかった（Sakka のソースに目印を付ける作りが無い））",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: sakka write が起動したエージェントが受け取った DAIHON_AGENT が sakka-agent でない（「」）\nNG: sakka consult が起動したエージェントが受け取った DAIHON_AGENT が sakka-agent でない（「」）\n--- write.txt\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n--no-commit が付いているので、commit しませんでした。\n--- consult.txt\nSakka: `sh` を起動します（モード: consult）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n--no-commit が付いているので、commit しませんでした。"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T11:25:04+09:00",
-          "def_hash": "sha256:3ecbdb08e25e1c4f5d29a037a5a530462cc11ce75e61e529d94e7e6d989fd205",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 偽のエージェントは 2 回起動し、受け取った DAIHON_AGENT は 2 回とも sakka-agent"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -226,6 +201,39 @@
             "exit_code": 0,
             "log": "OK: 偽のエージェントは 2 回起動し、受け取った DAIHON_AGENT は 2 回とも sakka-agent"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:35+09:00",
+          "def_hash": "sha256:3ecbdb08e25e1c4f5d29a037a5a530462cc11ce75e61e529d94e7e6d989fd205",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 偽のエージェントは 2 回起動し、受け取った DAIHON_AGENT は 2 回とも sakka-agent"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:57+09:00",
+          "def_hash": "sha256:3ecbdb08e25e1c4f5d29a037a5a530462cc11ce75e61e529d94e7e6d989fd205",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 偽のエージェントは 2 回起動し、受け取った DAIHON_AGENT は 2 回とも sakka-agent"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:58+09:00",
+          "def_hash": "sha256:3ecbdb08e25e1c4f5d29a037a5a530462cc11ce75e61e529d94e7e6d989fd205",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 偽のエージェントは 2 回起動し、受け取った DAIHON_AGENT は 2 回とも sakka-agent"
+          }
         }
       ]
     },
@@ -233,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:35+09:00",
+        "at": "2026-12-06T22:41:43+09:00",
         "def_hash": "sha256:1aa43408d632d1144da8759668be29e55a8bbb034bcefb359f1a4235bc3d71f9",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c2.sh",
@@ -242,31 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T11:22:24+09:00",
-          "def_hash": "sha256:1aa43408d632d1144da8759668be29e55a8bbb034bcefb359f1a4235bc3d71f9",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: sakka add が起動したエージェントが受け取った DAIHON_AGENT が sakka-agent でない（「」）（強いモデルの所見: sakka add で偽のエージェント（SAKKA_AGENT_ONESHOT_CMD）は起動したが、受け取った DAIHON_AGENT は空で、sakka-agent ではなかった（Sakka/src に DAIHON_AGENT を付ける処理が無い））",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: sakka add が起動したエージェントが受け取った DAIHON_AGENT が sakka-agent でない（「」）\n--- add.txt\nエラー: エージェントの出力に JSON がありません:"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T11:25:04+09:00",
-          "def_hash": "sha256:1aa43408d632d1144da8759668be29e55a8bbb034bcefb359f1a4235bc3d71f9",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: sakka add で偽のエージェントが起動し、受け取った DAIHON_AGENT は sakka-agent"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -453,6 +436,39 @@
             "exit_code": 0,
             "log": "OK: sakka add で偽のエージェントが起動し、受け取った DAIHON_AGENT は sakka-agent"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:35+09:00",
+          "def_hash": "sha256:1aa43408d632d1144da8759668be29e55a8bbb034bcefb359f1a4235bc3d71f9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka add で偽のエージェントが起動し、受け取った DAIHON_AGENT は sakka-agent"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:57+09:00",
+          "def_hash": "sha256:1aa43408d632d1144da8759668be29e55a8bbb034bcefb359f1a4235bc3d71f9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka add で偽のエージェントが起動し、受け取った DAIHON_AGENT は sakka-agent"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:59+09:00",
+          "def_hash": "sha256:1aa43408d632d1144da8759668be29e55a8bbb034bcefb359f1a4235bc3d71f9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: sakka add で偽のエージェントが起動し、受け取った DAIHON_AGENT は sakka-agent"
+          }
         }
       ]
     },
@@ -460,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:35+09:00",
+        "at": "2026-12-06T22:41:43+09:00",
         "def_hash": "sha256:7cb71e3d9170da5a83a136353db87c7dfadcc60c7f5214f66b85b6c1bd8adb21",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c3.sh",
@@ -469,19 +485,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T11:25:38+09:00",
-          "def_hash": "sha256:7cb71e3d9170da5a83a136353db87c7dfadcc60c7f5214f66b85b6c1bd8adb21",
-          "evidence": {
-            "summary": "親の環境で DAIHON_AGENT=outer-test を付けて sakka write --root . --no-commit を実行すると、偽のエージェントが受け取った値は outer-test だった（再実行用スクリプトを続けて 2 回走らせ、2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c3.sh",
-            "exit_code": 0,
-            "log": "OK: 書かれた値は outer-test"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -668,6 +671,39 @@
             "exit_code": 0,
             "log": "OK: 書かれた値は outer-test"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:35+09:00",
+          "def_hash": "sha256:7cb71e3d9170da5a83a136353db87c7dfadcc60c7f5214f66b85b6c1bd8adb21",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 書かれた値は outer-test"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:58+09:00",
+          "def_hash": "sha256:7cb71e3d9170da5a83a136353db87c7dfadcc60c7f5214f66b85b6c1bd8adb21",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 書かれた値は outer-test"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:59+09:00",
+          "def_hash": "sha256:7cb71e3d9170da5a83a136353db87c7dfadcc60c7f5214f66b85b6c1bd8adb21",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 書かれた値は outer-test"
+          }
         }
       ]
     },
@@ -675,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:36+09:00",
+        "at": "2026-12-06T22:41:43+09:00",
         "def_hash": "sha256:36591795b552e8a131ad152186ca65988d6f13525960a03faa4a8a69ff10b477",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-agent-mark/s2-c1.sh",
@@ -684,19 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T11:26:39+09:00",
-          "def_hash": "sha256:b7dd26e578ef8b373e2d58318e1ef965bbd723dab79cb8399f8d963f65fe9ea0",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out.txt に「人の記録」を含む行がある: エラー: チェックの結果は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=sakka-agent が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとし（強いモデルの所見: sakka write のエージェントからの daihon check・approve は DAIHON_AGENT=sakka-agent で断られ（終了コード 1・1）、state/ も人の記録の控えも変わらなかったが、Daihon の断りの文言自体に「人の記録はできません」が入るため「out.txt に『人の記録』を含む行は無い」が満たせない（チェックの定義と Daihon の文言の食い違い））",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: out.txt に「人の記録」を含む行がある: エラー: チェックの結果は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=sakka-agent が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとして報告する。\n--- out.txt\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\nエラー: チェックの結果は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=sakka-agent が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとして報告する。\nエラー: ペルソナの承認は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=sakka-agent が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとして報告する。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n--no-commit が付いているので、commit しませんでした。"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -885,6 +908,39 @@
             "exit_code": 0,
             "log": "OK: check と approve は断られ、state/ と人の記録の控えは変わらず、out.txt に DAIHON_AGENT があり「人の記録が対話のあいだにありました」は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:36+09:00",
+          "def_hash": "sha256:36591795b552e8a131ad152186ca65988d6f13525960a03faa4a8a69ff10b477",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: check と approve は断られ、state/ と人の記録の控えは変わらず、out.txt に DAIHON_AGENT があり「人の記録が対話のあいだにありました」は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:58+09:00",
+          "def_hash": "sha256:36591795b552e8a131ad152186ca65988d6f13525960a03faa4a8a69ff10b477",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: check と approve は断られ、state/ と人の記録の控えは変わらず、out.txt に DAIHON_AGENT があり「人の記録が対話のあいだにありました」は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:59+09:00",
+          "def_hash": "sha256:36591795b552e8a131ad152186ca65988d6f13525960a03faa4a8a69ff10b477",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: check と approve は断られ、state/ と人の記録の控えは変わらず、out.txt に DAIHON_AGENT があり「人の記録が対話のあいだにありました」は無い"
+          }
         }
       ]
     },
@@ -892,7 +948,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:36+09:00",
+        "at": "2026-12-06T22:41:44+09:00",
         "def_hash": "sha256:4e10ef0329a5e6b95783eeba46def4bb6f9c94cba11c79f563e843e67cbc90a1",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c1.sh",
@@ -901,19 +957,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T11:27:07+09:00",
-          "def_hash": "sha256:4e10ef0329a5e6b95783eeba46def4bb6f9c94cba11c79f563e843e67cbc90a1",
-          "evidence": {
-            "summary": "Sakka/README.md と Sakka/README.ja.md の SAKKA_PROMPT_FILE を含む段落（どちらも 113 行目）に、DAIHON_AGENT・sakka-agent・daihon check・daihon approve が 4 つともある",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 2 つの README の SAKKA_PROMPT_FILE の段落に DAIHON_AGENT・sakka-agent・daihon check・daihon approve がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1100,6 +1143,39 @@
             "exit_code": 0,
             "log": "OK: 2 つの README の SAKKA_PROMPT_FILE の段落に DAIHON_AGENT・sakka-agent・daihon check・daihon approve がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:36+09:00",
+          "def_hash": "sha256:4e10ef0329a5e6b95783eeba46def4bb6f9c94cba11c79f563e843e67cbc90a1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README の SAKKA_PROMPT_FILE の段落に DAIHON_AGENT・sakka-agent・daihon check・daihon approve がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:58+09:00",
+          "def_hash": "sha256:4e10ef0329a5e6b95783eeba46def4bb6f9c94cba11c79f563e843e67cbc90a1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README の SAKKA_PROMPT_FILE の段落に DAIHON_AGENT・sakka-agent・daihon check・daihon approve がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:23:59+09:00",
+          "def_hash": "sha256:4e10ef0329a5e6b95783eeba46def4bb6f9c94cba11c79f563e843e67cbc90a1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README の SAKKA_PROMPT_FILE の段落に DAIHON_AGENT・sakka-agent・daihon check・daihon approve がある"
+          }
         }
       ]
     },
@@ -1107,7 +1183,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T21:07:36+09:00",
+        "at": "2026-12-06T22:41:44+09:00",
         "def_hash": "sha256:552823c59af49a4a280ee5d600f23729c204c91330731f8c2570c125502d44e6",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c2.sh",
@@ -1115,18 +1191,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T11:27:37+09:00",
-          "def_hash": "sha256:552823c59af49a4a280ee5d600f23729c204c91330731f8c2570c125502d44e6",
-          "evidence": {
-            "summary": "SKILL.md の 1 章の `daihon approve persona <id>` を含む行（30 行目）にも、7 章の `4.` で始まる行（164 行目）にも「自分の端末」がある",
-            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1291,6 +1355,36 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T20:39:49+09:00",
+          "def_hash": "sha256:552823c59af49a4a280ee5d600f23729c204c91330731f8c2570c125502d44e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:07:36+09:00",
+          "def_hash": "sha256:552823c59af49a4a280ee5d600f23729c204c91330731f8c2570c125502d44e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:49:59+09:00",
+          "def_hash": "sha256:552823c59af49a4a280ee5d600f23729c204c91330731f8c2570c125502d44e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:24:00+09:00",
           "def_hash": "sha256:552823c59af49a4a280ee5d600f23729c204c91330731f8c2570c125502d44e6",
           "evidence": {
             "script": "docs/daihon/state/scripts/sakka-agent-mark/s3-c2.sh",

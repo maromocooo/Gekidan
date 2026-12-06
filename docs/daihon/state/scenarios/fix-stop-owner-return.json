@@ -1,0 +1,472 @@
+{
+  "daihon": 2,
+  "scenario": "fix-stop-owner-return",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:50+09:00",
+        "def_hash": "sha256:c98748ac17e2d2932d3d06ba439371e32ea19786f54ead1f3b99371a0ccc2182",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 違う食い違い（s1-c2）は Sakka に回り、オーナーの判断待ちにならない"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:14:06+09:00",
+          "def_hash": "sha256:c98748ac17e2d2932d3d06ba439371e32ea19786f54ead1f3b99371a0ccc2182",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 2 回目の kantoku fix に、前に Sakka が仕分けたものとは違う食い違いであることが出ない（強いモデルの所見: 2 回目の kantoku fix は食い違うチェックが s1-c2（前は s2-c1）でも「オーナーの判断待ち」として止め、違う食い違いであることも Sakka に渡すことも出さない。新しい発見にも「オーナーの判断が要る」とある（README に食い違うチェックの書き方も無い））",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 2 回目の kantoku fix に、前に Sakka が仕分けたものとは違う食い違いであることが出ない\nNG: 2 回目の kantoku fix に、Sakka に渡すことが出ない\nNG: 2 回目の kantoku fix にオーナーの判断が要ると出る:   │ 試行 1/3: Sakka が台本の側ではないと仕分けた（発見 f-20261206-session-handoff-stuck-1）のに、開発役がまた台本の側と報告したので、残りの試行を回さずに修正ループを止めます（オーナーの判断待ち）\nNG: 新しい発見の要約・詳しい説明に、前の発見とは違う食い違いであることが無い\nNG: 新しい発見にオーナーの判断が要ると書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:26:14+09:00",
+          "def_hash": "sha256:c98748ac17e2d2932d3d06ba439371e32ea19786f54ead1f3b99371a0ccc2182",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 違う食い違い（s1-c2）は Sakka に回り、オーナーの判断待ちにならない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:03+09:00",
+          "def_hash": "sha256:c98748ac17e2d2932d3d06ba439371e32ea19786f54ead1f3b99371a0ccc2182",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 違う食い違い（s1-c2）は Sakka に回り、オーナーの判断待ちにならない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:15:55+09:00",
+          "def_hash": "sha256:c98748ac17e2d2932d3d06ba439371e32ea19786f54ead1f3b99371a0ccc2182",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 違う食い違い（s1-c2）は Sakka に回り、オーナーの判断待ちにならない"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:51+09:00",
+        "def_hash": "sha256:5f51892c1a416cab46e1e026c4c289b5b3e9f6ab15f1a613d31e498601f231b7",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c2.sh",
+          "exit_code": 0,
+          "log": "OK: session-handoff は Sakka の仕分け待ち（f-20261206-session-handoff-stuck-2）として選ばれず、オーナーの判断待ちとは出ない"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:15:11+09:00",
+          "def_hash": "sha256:5f51892c1a416cab46e1e026c4c289b5b3e9f6ab15f1a613d31e498601f231b7",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku fix --dry-run に、選ばなかった理由として Sakka の仕分け待ちであることが出ない（強いモデルの所見: --dry-run は session-handoff を選ばず新しい発見の id も出たが、選ばなかった理由が「Sakka の仕分け待ち」ではなく「オーナーの判断待ち（発見 f-20261206-session-handoff-stuck-2…）」と出た）",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: kantoku fix --dry-run に、選ばなかった理由として Sakka の仕分け待ちであることが出ない\nNG: kantoku fix --dry-run にオーナーの判断待ちと出る:   │ session-handoff を選びませんでした: オーナーの判断待ち（発見 f-20261206-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:26:16+09:00",
+          "def_hash": "sha256:5f51892c1a416cab46e1e026c4c289b5b3e9f6ab15f1a613d31e498601f231b7",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: session-handoff は Sakka の仕分け待ち（f-20261206-session-handoff-stuck-2）として選ばれず、オーナーの判断待ちとは出ない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:04+09:00",
+          "def_hash": "sha256:5f51892c1a416cab46e1e026c4c289b5b3e9f6ab15f1a613d31e498601f231b7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: session-handoff は Sakka の仕分け待ち（f-20261206-session-handoff-stuck-2）として選ばれず、オーナーの判断待ちとは出ない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:15:56+09:00",
+          "def_hash": "sha256:5f51892c1a416cab46e1e026c4c289b5b3e9f6ab15f1a613d31e498601f231b7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: session-handoff は Sakka の仕分け待ち（f-20261206-session-handoff-stuck-2）として選ばれず、オーナーの判断待ちとは出ない"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:52+09:00",
+        "def_hash": "sha256:fda45aca024c35d710ce768f2db42d9059db8f1cefea5b499245bd1852d2c1e7",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c3.sh",
+          "exit_code": 0,
+          "log": "OK: 同じ食い違い（s2-c1）はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない（f-20261206-session-handoff-stuck-2）"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:27:30+09:00",
+          "def_hash": "sha256:fda45aca024c35d710ce768f2db42d9059db8f1cefea5b499245bd1852d2c1e7",
+          "evidence": {
+            "summary": "前と同じ食い違い（s2-c1）で 2 回目の修正ループを回すと、Sakka が台本の側ではないと仕分けたのにまた台本の側と報告されたので止めたこととオーナーの判断待ちが出て、最後の行は「判定: merge しない」だった。--dry-run は session-handoff を選ばず、理由として「オーナーの判断待ち（発見 f-20261206-session-handoff-stuck-2）」が出た",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 同じ食い違い（s2-c1）はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない（f-20261206-session-handoff-stuck-2）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:05+09:00",
+          "def_hash": "sha256:fda45aca024c35d710ce768f2db42d9059db8f1cefea5b499245bd1852d2c1e7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 同じ食い違い（s2-c1）はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない（f-20261206-session-handoff-stuck-2）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:15:58+09:00",
+          "def_hash": "sha256:fda45aca024c35d710ce768f2db42d9059db8f1cefea5b499245bd1852d2c1e7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 同じ食い違い（s2-c1）はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない（f-20261206-session-handoff-stuck-2）"
+          }
+        }
+      ]
+    },
+    "s1-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:53+09:00",
+        "def_hash": "sha256:65eb52a186b93d96edd7fa0d4b6e981c72affb27879b0c0b333c7268e7685437",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c4.sh",
+          "exit_code": 0,
+          "log": "OK: 食い違うチェックの無い「台本」の報告はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:28:26+09:00",
+          "def_hash": "sha256:65eb52a186b93d96edd7fa0d4b6e981c72affb27879b0c0b333c7268e7685437",
+          "evidence": {
+            "summary": "s1-c1 と同じ偽の開発役で 1 回目を止め、`[declined]` を足してから FAKE_CHECK=none で `--scenario` なしの 2 回目を回すと、「Sakka が台本の側ではないと仕分けた…のに、開発役がまた台本の側と報告したので…止めました…オーナーの判断待ちです」と出た。続く `--dry-run` は「session-handoff を選びませんでした: オーナーの判断待ち（発見 f-…-stuck-2…）」と出し、session-handoff を選ばなかった。再実行用スクリプト（.kantoku/verify/drafts/fix-stop-owner-return/s1-c4.sh）は文法の検査と書き方の検査を通り、続けて 2 回走らせてどちらも終了コード 0（各 1 秒）。",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c4.sh",
+            "exit_code": 0,
+            "log": "OK: 食い違うチェックの無い「台本」の報告はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:06+09:00",
+          "def_hash": "sha256:65eb52a186b93d96edd7fa0d4b6e981c72affb27879b0c0b333c7268e7685437",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c4.sh",
+            "exit_code": 0,
+            "log": "OK: 食い違うチェックの無い「台本」の報告はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:15:59+09:00",
+          "def_hash": "sha256:65eb52a186b93d96edd7fa0d4b6e981c72affb27879b0c0b333c7268e7685437",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s1-c4.sh",
+            "exit_code": 0,
+            "log": "OK: 食い違うチェックの無い「台本」の報告はオーナーの判断待ちになり、--dry-run は session-handoff を選ばない"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:54+09:00",
+        "def_hash": "sha256:7f1932b1fdaa88af1909dcc78c51e53e285505dcd5950119d52e59b56a644808",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 「あなたがやること」に f-20261206-session-handoff-stuck-2 のカードがあり、「修正ループの順番待ちに戻す」のボタンが 1 行つきで並び、サーバは 5 秒以内に終わった（台本の側ではないと決めて、このシナリオを修正ループの順番待ちに戻す（台本は変わらない。次の kantoku fix が開発役に製品を直させる））"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:29:51+09:00",
+          "def_hash": "sha256:7f1932b1fdaa88af1909dcc78c51e53e285505dcd5950119d52e59b56a644808",
+          "evidence": {
+            "summary": "オーナーの判断待ちまで準備したフォルダで daihon view --serve のページを取ると、「あなたがやること」に 2 回目の発見 f-20261206-session-handoff-stuck-2 のカードがあり、「修正ループの順番待ちに戻す」のボタンが選ぶとどうなるかの 1 行つきで並び、kill -INT のあとサーバは 5 秒以内に終わった",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「あなたがやること」に f-20261206-session-handoff-stuck-2 のカードがあり、「修正ループの順番待ちに戻す」のボタンが 1 行つきで並び、サーバは 5 秒以内に終わった（台本の側ではないと決めて、このシナリオを修正ループの順番待ちに戻す（台本は変わらない。次の kantoku fix が開発役に製品を直させる））"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:08+09:00",
+          "def_hash": "sha256:7f1932b1fdaa88af1909dcc78c51e53e285505dcd5950119d52e59b56a644808",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「あなたがやること」に f-20261206-session-handoff-stuck-2 のカードがあり、「修正ループの順番待ちに戻す」のボタンが 1 行つきで並び、サーバは 5 秒以内に終わった（台本の側ではないと決めて、このシナリオを修正ループの順番待ちに戻す（台本は変わらない。次の kantoku fix が開発役に製品を直させる））"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:16:00+09:00",
+          "def_hash": "sha256:7f1932b1fdaa88af1909dcc78c51e53e285505dcd5950119d52e59b56a644808",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「あなたがやること」に f-20261206-session-handoff-stuck-2 のカードがあり、「修正ループの順番待ちに戻す」のボタンが 1 行つきで並び、サーバは 5 秒以内に終わった（台本の側ではないと決めて、このシナリオを修正ループの順番待ちに戻す（台本は変わらない。次の kantoku fix が開発役に製品を直させる））"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:56+09:00",
+        "def_hash": "sha256:6ce6651aaee21a373dddf9ab467eb35a1f45a92c0969ecf62b0bd4ff63df1327",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 200 が返り、f-20261206-session-handoff-stuck-2 を指す from: human の発見が 1 件増え、中身は変わらず、取り直したページにそのカードは出ない"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:31:59+09:00",
+          "def_hash": "sha256:6ce6651aaee21a373dddf9ab467eb35a1f45a92c0969ecf62b0bd4ff63df1327",
+          "evidence": {
+            "summary": "オーナーの判断待ちのカードの「修正ループの順番待ちに戻す」を合言葉つきで送ると 200 が返り、from: human・選んだ選択肢の文・answers が f-20261206-session-handoff-stuck-2 の発見が 1 件増え、台本の中身の shasum は変わらず、取り直したページの判断にそのカードは出なかった",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 200 が返り、f-20261206-session-handoff-stuck-2 を指す from: human の発見が 1 件増え、中身は変わらず、取り直したページにそのカードは出ない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:09+09:00",
+          "def_hash": "sha256:6ce6651aaee21a373dddf9ab467eb35a1f45a92c0969ecf62b0bd4ff63df1327",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 200 が返り、f-20261206-session-handoff-stuck-2 を指す from: human の発見が 1 件増え、中身は変わらず、取り直したページにそのカードは出ない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:16:02+09:00",
+          "def_hash": "sha256:6ce6651aaee21a373dddf9ab467eb35a1f45a92c0969ecf62b0bd4ff63df1327",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 200 が返り、f-20261206-session-handoff-stuck-2 を指す from: human の発見が 1 件増え、中身は変わらず、取り直したページにそのカードは出ない"
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:58+09:00",
+        "def_hash": "sha256:0cef99e0fdbd5f7580ec9d6d8ef53962b143a94e47bcbc4b7ecac57148e77a77",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c3.sh",
+          "exit_code": 0,
+          "log": "OK: --queue に session-handoff と戻った理由（f-20261206-session-handoff-1）が出て、--dry-run が順番待ちから選び、タスクにオーナーがページで戻したことがある"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:33:36+09:00",
+          "def_hash": "sha256:0cef99e0fdbd5f7580ec9d6d8ef53962b143a94e47bcbc4b7ecac57148e77a77",
+          "evidence": {
+            "summary": "ページで順番待ちに戻したあと、--queue に session-handoff と戻った理由（オーナーがページで戻した・発見 f-…-session-handoff-1 と f-…-stuck-2）が出て、--dry-run は順番待ちから session-handoff を選び、新しいタスクにもオーナーがページで順番待ちに戻したことが書いてあった",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c3.sh",
+            "exit_code": 0,
+            "log": "OK: --queue に session-handoff と戻った理由（f-20261206-session-handoff-1）が出て、--dry-run が順番待ちから選び、タスクにオーナーがページで戻したことがある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:11+09:00",
+          "def_hash": "sha256:0cef99e0fdbd5f7580ec9d6d8ef53962b143a94e47bcbc4b7ecac57148e77a77",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c3.sh",
+            "exit_code": 0,
+            "log": "OK: --queue に session-handoff と戻った理由（f-20261206-session-handoff-1）が出て、--dry-run が順番待ちから選び、タスクにオーナーがページで戻したことがある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:16:03+09:00",
+          "def_hash": "sha256:0cef99e0fdbd5f7580ec9d6d8ef53962b143a94e47bcbc4b7ecac57148e77a77",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s2-c3.sh",
+            "exit_code": 0,
+            "log": "OK: --queue に session-handoff と戻った理由（f-20261206-session-handoff-1）が出て、--dry-run が順番待ちから選び、タスクにオーナーがページで戻したことがある"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:58+09:00",
+        "def_hash": "sha256:20f26ae2ffbda7df2399e85bba3e0e9d179700af59783f1fd86f5b0b2d53fe42",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:34:13+09:00",
+          "def_hash": "sha256:20f26ae2ffbda7df2399e85bba3e0e9d179700af59783f1fd86f5b0b2d53fe42",
+          "evidence": {
+            "summary": "Kantoku/README.md に、原因が「台本」の行に食い違うチェックを書く書き方（`KANTOKU_CAUSE: 台本（食い違うチェック: s2-c1, s2-c2）`）と、[declined] で戻ったあとの「台本」の報告は前と 1 つも重ならなければ違う食い違いとして Sakka に、重なるか書かれていなければオーナーに回ることと、オーナーの判断待ちはページの判断のカードの「修正ループの順番待ちに戻す」で順番待ちに戻せることが書いてある",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:11+09:00",
+          "def_hash": "sha256:20f26ae2ffbda7df2399e85bba3e0e9d179700af59783f1fd86f5b0b2d53fe42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:16:03+09:00",
+          "def_hash": "sha256:20f26ae2ffbda7df2399e85bba3e0e9d179700af59783f1fd86f5b0b2d53fe42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T22:33:58+09:00",
+        "def_hash": "sha256:f27ed79e84d5c57c4f857f6d40db1ec06e3a106349d8e7dfe7cd3465375cefaa",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T21:34:50+09:00",
+          "def_hash": "sha256:f27ed79e84d5c57c4f857f6d40db1ec06e3a106349d8e7dfe7cd3465375cefaa",
+          "evidence": {
+            "summary": "見本 v2 の写しで --dry-run して作られた session-handoff のタスクの「報告の原因の欄」に、「食い違うチェックの id は、原因の欄に `KANTOKU_CAUSE: 台本（食い違うチェック: s2-c1, s2-c2）` のように書いてください」とあり、書き方が書いてあった",
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T21:42:11+09:00",
+          "def_hash": "sha256:f27ed79e84d5c57c4f857f6d40db1ec06e3a106349d8e7dfe7cd3465375cefaa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T22:16:04+09:00",
+          "def_hash": "sha256:f27ed79e84d5c57c4f857f6d40db1ec06e3a106349d8e7dfe7cd3465375cefaa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-owner-return/s3-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}
