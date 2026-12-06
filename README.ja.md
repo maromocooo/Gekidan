@@ -129,6 +129,9 @@ gekidan ask my-app "セッションの名前を後から変えたい" --json   #
 - 返事には、足した行と変えた行が 1 行ずつ必ず出ます。あとから読んで、止めたいものは `kantoku fix --dequeue <シナリオ>` で外せます。あわせて、質問と答えるコマンド（`gekidan answer` と問答の id）、自分の端末で承認するペルソナ、順番待ちに入れたものと入れなかったもの（理由つき）、そのプロジェクトをデーモンが回しているか（回していなければ、回すコマンド `kantoku auto-fix --enable --root <場所>` か、手で回すコマンド `kantoku fix --root <場所>`）が出ます。
 - `--json` では、`ok`・`project`・`session`・`changes`・`questions`・`approvals`・`enqueued`・`not_enqueued`（1 つずつ `scenario`・`reason`）・`commit`・`daemon`（`auto_fix`）を持つ 1 つのオブジェクトが出ます。Sakka が書けなかったときは `ok` が `false` で、何も順番待ちに入れず、終了コードは 0 になりません。
 - 読んでから入れたいときは、登録の置き場（`GEKIDAN_HOME` など）の `config.json` に `{"enqueue": "review"}` と書きます。`review` のときは順番待ちに入れず、読んでから打つ `kantoku fix --enqueue` のコマンドを返します。`enqueue` が無いか `now` のときは、すぐ入れます（既定）。
+- デーモンがそのプロジェクトの修正ループを回しているあいだ（`.kantoku/auto-fix-running.json` があり、その `pid` のプロセスが動いている）は、Sakka は台本を書き始めずに断ります（`sakka brief` が終了コード 75）。そのとき `gekidan ask` は断らずに、頼みを登録の置き場の `held/`（`GEKIDAN_HOME/held/<プロジェクトの名前>/`）に預かり、終了コード 0 で終わります。返事には、預かったこと、預かりの id、回しているシナリオ、書き始める見込み（`ends_by`）が出ます。`--json` では `held`（`id`・`scenario`・`ends_by`・`waiter_pid`）があり、`enqueued` は空の配列です。
+- 預けたとき、入口は待つ役のプロセスを 1 つ起こして終わります（頼んだ側は待ちません）。待つ役は、`.kantoku/auto-fix-running.json` が無くなるか古くなる（`pid` のプロセスが動いていない）のを見て、預かった頼みを預かった順に Sakka に書かせ、上と同じ条件で順番待ちに入れて、預かりを消します。見る間隔は 10 秒で、`GEKIDAN_HOLD_POLL`（`1s` の形）で変えられます。また 75 で断られたら預かりを残して待ち続け、ほかの理由で書けなかったときは、理由を預かりに書いて、その預かりはもう書かせません。
+- 預かっている頼みは `gekidan status` に出ます（`--json` では `progress.held`。1 つずつ `id`・`at`・`summary`・`error`）。待つ役がいない預かり（機械を起こし直したときなど）があり、失敗の理由も無ければ、`gekidan status` と `gekidan ask` が待つ役を起こし直します。`gekidan status` は起こすだけで、自分では台本も預かりも書き換えません。
 - 目印 `DAIHON_AGENT` がある所（値によらない）からは、`sakka` も `kantoku` も呼ばずに断ります。作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。頼むときは、目印の無い自分の端末で打ちます。
 - 台本のファイルは自分では読み書きせず、3 つの道具のコマンドを呼ぶだけです。
 

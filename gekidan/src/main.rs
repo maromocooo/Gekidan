@@ -8,6 +8,7 @@
 //! （記録は `daihon approve`・`daihon check`・ページのボタンで、人が自分で行う）。
 
 mod ask;
+mod hold;
 mod registry;
 mod status;
 mod timeutil;
@@ -34,6 +35,8 @@ gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクト�
 status は daihon・kantoku・sakka を PATH から呼び、その --json を読むだけで、どのファイルも書き換えない。
 ask は sakka brief と kantoku fix --enqueue を呼ぶだけで、台本のファイルを自分では読み書きしない。
 <登録の置き場>/config.json の \"enqueue\" を \"review\" にすると、順番待ちに入れずにコマンドだけを返す。
+デーモンが修正ループを回しているあいだの ask は、頼みを <登録の置き場>/held/ に預かり、回し終わったら待つ役が書かせる。
+預かっている頼みは status に出る。待つ役がいなくなった預かりは、status と ask が待つ役を起こし直す。
 環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは、ask は何も呼ばずに断る。
 入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
 ";
@@ -47,6 +50,9 @@ const PROJECT_HELP: &str = "\
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) == Some(hold::WAIT_SUBCOMMAND) {
+        return ExitCode::from(hold::wait_cmd(&args[1..]));
+    }
     if args.first().map(String::as_str) == Some("ask") {
         return match ask::cmd(&args[1..]) {
             Ok(code) => ExitCode::from(code),
@@ -207,8 +213,22 @@ fn project(args: &[String]) -> Result<(), String> {
 fn status_cmd(args: &[String]) -> Result<(), String> {
     let json = only_json_flag(args, "使い方:\n  gekidan status [--json]\n")?;
     let projects = registry::load()?;
+    let home = registry::home_dir()?;
     let now = timeutil::now_unix();
-    let items: Vec<Value> = projects.iter().map(|p| status::collect(p, now)).collect();
+    let items: Vec<Value> = projects
+        .iter()
+        .map(|p| {
+            let mut v = status::collect(p, now);
+            let held: Vec<Value> = hold::list(&home, &p.name)
+                .iter()
+                .map(hold::Held::status_json)
+                .collect();
+            if let Some(pr) = v.get_mut("progress").and_then(Value::as_object_mut) {
+                pr.insert("held".into(), Value::Array(held));
+            }
+            v
+        })
+        .collect();
     if json {
         let v = json!({ "projects": items });
         println!(
@@ -217,6 +237,16 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
         );
     } else {
         print!("{}", status::render(&items));
+    }
+    // 待つ役がいない預かりがあれば、待つ役を起こし直す（status は起こすだけで、台本も預かりも書き換えない）。
+    // 作業中のエージェントの目印があるところからは起こさない。
+    let marked = std::env::var(ask::AGENT_MARK_ENV).is_ok_and(|m| !m.is_empty());
+    if !marked {
+        if let Ok(exe) = std::env::current_exe() {
+            for p in projects.iter().filter(|p| p.path.is_dir()) {
+                let _ = hold::ensure_waiter(&home, p, &exe);
+            }
+        }
     }
     Ok(())
 }

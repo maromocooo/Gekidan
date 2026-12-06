@@ -11,6 +11,7 @@
 //! 環境に目印 `DAIHON_AGENT` があるときは、どの道具も呼ばずに断る（作っている途中のエージェントが、
 //! 自分で次の仕事を増やせないように）。台本のファイルは自分では読み書きしない。承認と人の確認を記録する口は持たない。
 
+use crate::hold;
 use crate::registry::{self, Project};
 use crate::status::sh_quote;
 use serde_json::{json, Map, Value};
@@ -32,6 +33,9 @@ pub const ASK_HELP: &str = "\
 
 やりたいことを文で頼む。Sakka（sakka brief）が 1 回で、一覧の 1 行と詳細（要件・手順・チェック）まで書く。
 質問が残らず、承認が要るペルソナも無ければ、足した・変えたシナリオを kantoku fix --enqueue で順番待ちに入れる。
+デーモンが修正ループを回しているあいだ（sakka brief が 75 で断ったとき）は、頼みを <登録の置き場>/held/ に預かり、
+預かったことと書き始める見込みを返して終わる。待つ役が、回し終わったのを見て Sakka に書かせ、順番待ちに入れる
+（見る間隔は GEKIDAN_HOLD_POLL、例 1s。既定 10 秒）。預かっている頼みは gekidan status に出る。
 <登録の置き場>/config.json の \"enqueue\" が \"review\" なら入れずに、入れるときのコマンドを返す（既定は \"now\"）。
 環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは断る。
 ";
@@ -52,11 +56,18 @@ impl EnqueueMode {
     }
 }
 
+/// sakka brief が「デーモンが回している」で断るときの終了コード（EX_TEMPFAIL）。
+pub const SAKKA_BUSY: i32 = 75;
+
 /// 呼ぶ道具の名前（テストでは偽の道具に差し替える）。
 #[derive(Debug, Clone)]
 pub struct Tools {
     pub sakka: String,
     pub kantoku: String,
+    /// sakka に足す環境（預かりに残した代役の指定など）。
+    pub sakka_env: Vec<(String, String)>,
+    /// 預けたときに起こす待つ役の実行ファイル（None なら起こさない）。
+    pub waiter_exe: Option<PathBuf>,
 }
 
 impl Default for Tools {
@@ -64,6 +75,8 @@ impl Default for Tools {
         Tools {
             sakka: "sakka".into(),
             kantoku: "kantoku".into(),
+            sakka_env: Vec::new(),
+            waiter_exe: std::env::current_exe().ok(),
         }
     }
 }
@@ -219,9 +232,19 @@ struct Ran {
 }
 
 fn run_tool(dir: &Path, tool: &str, args: &[&str]) -> Result<Ran, String> {
+    run_tool_env(dir, tool, args, &[])
+}
+
+fn run_tool_env(
+    dir: &Path,
+    tool: &str,
+    args: &[&str],
+    env: &[(String, String)],
+) -> Result<Ran, String> {
     let shown = format!("{} {}", tool, args.join(" "));
     let out = Command::new(tool)
         .args(args)
+        .envs(env.iter().map(|(k, v)| (k.as_str(), v.as_str())))
         .current_dir(dir)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -349,10 +372,86 @@ pub fn run(
     }
     let text = read_text(&a.text).map_err(Refusal)?;
     let mode = load_mode(home).map_err(Refusal)?;
-    Ok(ask(p, &text, mode, tools))
+    let v = ask(p, &text, mode, tools);
+    if let Some(busy) = v.get("busy").filter(|b| b.is_object()).cloned() {
+        return Ok(hold_response(p, home, &text, &busy, mode, tools));
+    }
+    // 待つ役がいない預かりがあれば、起こし直す（自分の頼みを書かせ終えてから）
+    if let Some(exe) = &tools.waiter_exe {
+        let _ = hold::ensure_waiter(home, p, exe);
+    }
+    Ok(v)
 }
 
-fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> Value {
+/// sakka brief が 75（デーモンが回している）で断ったとき: 頼みを預かり、待つ役を起こして返す。
+fn hold_response(
+    p: &Project,
+    home: &Path,
+    text: &str,
+    busy: &Value,
+    mode: EnqueueMode,
+    tools: &Tools,
+) -> Value {
+    let dir = p.path.as_path();
+    let root = p.path.to_string_lossy().into_owned();
+    let mut resp = Map::new();
+    resp.insert("ok".into(), json!(false));
+    resp.insert("project".into(), json!(p.name));
+    resp.insert("path".into(), json!(root));
+    resp.insert("enqueue_mode".into(), json!(mode.as_str()));
+    let s = |k: &str| {
+        busy.get(k)
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string()
+    };
+    let mut error = Value::Null;
+    match hold::put(home, p, text, busy) {
+        Err(e) => {
+            error = json!(format!(
+                "デーモンが修正ループを回しているので Sakka が断りました。頼みを預かろうとしましたが、預けられませんでした: {e}"
+            ));
+        }
+        Ok(h) => {
+            let (waiter_pid, waiter_error) = match &tools.waiter_exe {
+                None => (Value::Null, Value::Null),
+                Some(exe) => match hold::ensure_waiter(home, p, exe) {
+                    Ok(pid) => (json!(pid), Value::Null),
+                    Err(e) => (Value::Null, json!(e)),
+                },
+            };
+            resp.insert("ok".into(), json!(true));
+            resp.insert(
+                "held".into(),
+                json!({
+                    "id": h.id,
+                    "at": h.at,
+                    "scenario": s("scenario"),
+                    "ends_by": s("ends_by"),
+                    "started_at": s("started_at"),
+                    "file": h.file.to_string_lossy(),
+                    "waiter_pid": waiter_pid,
+                    "waiter_error": waiter_error,
+                }),
+            );
+        }
+    }
+    resp.insert("session".into(), json!(""));
+    resp.insert("changes".into(), json!([]));
+    resp.insert("questions".into(), json!([]));
+    resp.insert("approvals".into(), json!([]));
+    resp.insert("enqueued".into(), json!([]));
+    resp.insert("not_enqueued".into(), json!([]));
+    resp.insert("commit".into(), json!({ "made": false, "id": null }));
+    resp.insert("validate".into(), Value::Null);
+    resp.insert("daemon".into(), daemon_status(dir, &sh_quote(&root), tools));
+    resp.insert("error".into(), error);
+    Value::Object(resp)
+}
+
+/// 頼みを 1 回回す（sakka brief → 順番待ち）。sakka brief が 75 で断ったときは、
+/// `busy`（回しているシナリオ・終わる見込み）を入れて、ほかは何もせずに返す。
+pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> Value {
     let dir = p.path.as_path();
     let root = p.path.to_string_lossy().into_owned();
     let root_q = sh_quote(&root);
@@ -372,14 +471,31 @@ fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> Value {
         }
         Ok(brief) => {
             let file = brief.file.to_string_lossy().into_owned();
-            match run_tool(
+            match run_tool_env(
                 dir,
                 &tools.sakka,
                 &["brief", "--json", "--root", &root, &file],
+                &tools.sakka_env,
             ) {
                 Err(e) => {
                     errors.push(e);
                     None
+                }
+                Ok(r) if r.code == Some(SAKKA_BUSY) => {
+                    let v: Value = serde_json::from_str(r.stdout.trim()).unwrap_or(json!({}));
+                    let busy = v
+                        .get("busy")
+                        .filter(|b| b.is_object())
+                        .cloned()
+                        .unwrap_or_else(|| json!({}));
+                    let why = v
+                        .get("error")
+                        .and_then(Value::as_str)
+                        .map(str::to_string)
+                        .unwrap_or_else(|| last_lines(&r.stderr, 3));
+                    resp.insert("busy".into(), busy);
+                    resp.insert("error".into(), json!(why));
+                    return Value::Object(resp);
                 }
                 Ok(r) => match serde_json::from_str::<Value>(r.stdout.trim()) {
                     Ok(v) if v.is_object() => {
@@ -633,6 +749,10 @@ pub fn render(v: &Value) -> String {
         o.push_str(&format!("（問答 {session}）"));
     }
     o.push('\n');
+    if let Some(h) = v.get("held").filter(|h| h.is_object()) {
+        render_held(&mut o, h);
+        return o;
+    }
     if v.get("ok") != Some(&json!(true)) {
         o.push_str(&format!(
             "書けませんでした: {}\n",
@@ -740,7 +860,46 @@ pub fn render(v: &Value) -> String {
     o
 }
 
-/// コマンドの入口。終了コードを返す（0: 回して書けた、1: 回したが書けなかった、2: 断った）。
+fn render_held(o: &mut String, h: &Value) {
+    let or_unknown = |k: &str| {
+        let x = s(h, k);
+        if x.is_empty() {
+            "（不明）".to_string()
+        } else {
+            x.to_string()
+        }
+    };
+    o.push_str(&format!(
+        "デーモンが修正ループを回しているので、頼みを預かりました（預かり {}）。\n",
+        s(h, "id")
+    ));
+    o.push_str(&format!(
+        "  回しているシナリオ: {}\n",
+        or_unknown("scenario")
+    ));
+    o.push_str(&format!(
+        "  書き始める見込み: {}（修正ループが終わったら、待つ役が Sakka に書かせて順番待ちに入れます）\n",
+        or_unknown("ends_by")
+    ));
+    match h.get("waiter_pid").and_then(Value::as_u64) {
+        Some(pid) => o.push_str(&format!("  待つ役: pid {pid}\n")),
+        None => {
+            let why = s(h, "waiter_error");
+            o.push_str(&format!(
+                "  待つ役: 起こせませんでした{}。gekidan status を打つと起こし直します\n",
+                if why.is_empty() {
+                    String::new()
+                } else {
+                    format!("（{why}）")
+                }
+            ));
+        }
+    }
+    o.push_str(&format!("  預かりの置き場: {}\n", s(h, "file")));
+    o.push_str("  預かっている頼みは gekidan status で見られます\n");
+}
+
+/// コマンドの入口。終了コードを返す（0: 回して書けた・預かった、1: 回したが書けなかった、2: 断った）。
 pub fn cmd(args: &[String]) -> Result<u8, String> {
     let mark = std::env::var(AGENT_MARK_ENV).ok();
     let wants_help = args.iter().any(|a| a == "-h" || a == "--help");
@@ -920,6 +1079,8 @@ mod tests {
         Tools {
             sakka: sakka.to_string_lossy().into_owned(),
             kantoku: kantoku.to_string_lossy().into_owned(),
+            sakka_env: Vec::new(),
+            waiter_exe: None,
         }
     }
 
@@ -1029,6 +1190,48 @@ mod tests {
         assert_eq!(v["enqueued"], json!([]));
         let log = fs::read_to_string(d.join("kantoku.log")).unwrap_or_default();
         assert!(!log.contains("--enqueue"));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_busy_daemon_holds_the_ask_instead_of_failing() {
+        let d = tmp("busy");
+        let p = project(&d);
+        let tools = fake_tools(
+            &d,
+            r#"{"ok":false,"busy":{"scenario":"session-handoff","ends_by":"2026-12-06T23:59:00+09:00","started_at":"2026-12-06T23:00:00+09:00","pid":1},"error":"回しています"}"#,
+            SAKKA_BUSY,
+        );
+        let v = run(
+            &args("名前を変えたい h-1\n詳しく"),
+            None,
+            &d,
+            std::slice::from_ref(&p),
+            &tools,
+        )
+        .unwrap();
+        assert_eq!(v["ok"], json!(true));
+        assert_eq!(v["enqueued"], json!([]));
+        assert_eq!(v["held"]["scenario"], json!("session-handoff"));
+        assert!(v["held"]["ends_by"].as_str().unwrap().contains("23:59"));
+        let id = v["held"]["id"].as_str().unwrap();
+        assert!(!id.is_empty());
+        let held = hold::list(&d, "app");
+        assert_eq!(held.len(), 1);
+        assert_eq!(held[0].id, id);
+        assert_eq!(
+            held[0].status_json()["summary"],
+            json!("名前を変えたい h-1")
+        );
+        let text = render(&v);
+        assert!(
+            text.contains("預か") && text.contains("session-handoff") && text.contains("23:59")
+        );
+        // 順番待ちには何も入れない
+        let log = fs::read_to_string(d.join("kantoku.log")).unwrap_or_default();
+        assert!(!log.contains("--enqueue"));
+        // プロジェクトの中には何も置かない
+        assert_eq!(fs::read_dir(d.join("app")).unwrap().count(), 0);
         let _ = fs::remove_dir_all(&d);
     }
 

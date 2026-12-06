@@ -409,6 +409,25 @@ pub fn render(projects: &[Value]) -> String {
                 }
             }
         }
+        if let Some(h) = pr.get("held").and_then(Value::as_array) {
+            if !h.is_empty() {
+                o.push_str(&format!(
+                    "  預かっている頼み（{} 件。デーモンが回し終わったら、待つ役が Sakka に書かせる）:\n",
+                    h.len()
+                ));
+                for it in h {
+                    o.push_str(&format!(
+                        "    {} {} — {}\n",
+                        s(it, "id"),
+                        s(it, "at"),
+                        s(it, "summary")
+                    ));
+                    if let Some(e) = it.get("error").and_then(Value::as_str) {
+                        o.push_str(&format!("       書けなかった（もう書かせない）: {e}\n"));
+                    }
+                }
+            }
+        }
         if let Some(w) = pr.get("watch").filter(|w| w.is_object()) {
             let daemon = match w.get("daemon_pid").and_then(Value::as_u64) {
                 Some(pid) => format!("動いている（pid {pid}）"),
