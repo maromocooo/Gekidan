@@ -1,0 +1,121 @@
+{
+  "daihon": 2,
+  "scenario": "daihon-version-up",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T12:03:39+09:00",
+        "def_hash": "sha256:0ac5fcedc002036f006af50edae394d099154db3f25b4a8fdfccbefeb4322b83",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daihon-version-up/s1-c1.sh",
+          "exit_code": 0,
+          "log": "cargo metadata: daihon=0.1.1 daihon-core=0.1.1\nCargo.lock: daihon=0.1.1 daihon-core=0.1.1\nOK: 4 つの版がどれも 0.1.1 で 0.1.1 以上"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T11:47:29+09:00",
+          "def_hash": "sha256:0ac5fcedc002036f006af50edae394d099154db3f25b4a8fdfccbefeb4322b83",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 版 0.1.0 が 0.1.1 より小さい（強いモデルの所見: cargo metadata（daihon 0.1.0・daihon-core 0.1.0）と Daihon/Cargo.lock（daihon・daihon-core とも 0.1.0）の 4 つの版はそろっているが、値の 0.1.0 が 0.1.1 より小さい）",
+            "script": "docs/daihon/state/scripts/daihon-version-up/s1-c1.sh",
+            "exit_code": 1,
+            "log": "cargo metadata: daihon=0.1.0 daihon-core=0.1.0\nCargo.lock: daihon=0.1.0 daihon-core=0.1.0\nNG: 版 0.1.0 が 0.1.1 より小さい"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T11:49:50+09:00",
+          "def_hash": "sha256:0ac5fcedc002036f006af50edae394d099154db3f25b4a8fdfccbefeb4322b83",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/daihon-version-up/s1-c1.sh",
+            "exit_code": 0,
+            "log": "cargo metadata: daihon=0.1.1 daihon-core=0.1.1\nCargo.lock: daihon=0.1.1 daihon-core=0.1.1\nOK: 4 つの版がどれも 0.1.1 で 0.1.1 以上"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T12:03:39+09:00",
+        "def_hash": "sha256:40b93b0cdde7cb0a04387d913f7d947c1104e6b2135a8936d8d706efe44e9443",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daihon-version-up/s1-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T11:48:04+09:00",
+          "def_hash": "sha256:40b93b0cdde7cb0a04387d913f7d947c1104e6b2135a8936d8d706efe44e9443",
+          "evidence": {
+            "summary": ".tools/bin/daihon --version` と `build-info` の 1 行めはどちらも `daihon 0.1.0` で、`Daihon/Cargo.toml` の `[package]` の version（0.1.0）と同じ（0.1.1 になったかは s1-c1 で見る）",
+            "script": "docs/daihon/state/scripts/daihon-version-up/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T11:49:50+09:00",
+          "def_hash": "sha256:40b93b0cdde7cb0a04387d913f7d947c1104e6b2135a8936d8d706efe44e9443",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daihon-version-up/s1-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T12:03:40+09:00",
+        "def_hash": "sha256:867551ce2622144b91d24507d3b7ac2b44d222a2b4358ab683f683d30acfeedf",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daihon-version-up/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 終了コード 0、Daihon/Cargo.lock は写しと同じ"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T11:48:31+09:00",
+          "def_hash": "sha256:867551ce2622144b91d24507d3b7ac2b44d222a2b4358ab683f683d30acfeedf",
+          "evidence": {
+            "summary": "Daihon で `cargo metadata --locked --offline --format-version 1` の終了コードは 0 で、Daihon/Cargo.lock は実行の前に写したものと中身が同じだった（再実行用スクリプトも 2 回続けて終了コード 0）",
+            "script": "docs/daihon/state/scripts/daihon-version-up/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、Daihon/Cargo.lock は写しと同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T11:49:51+09:00",
+          "def_hash": "sha256:867551ce2622144b91d24507d3b7ac2b44d222a2b4358ab683f683d30acfeedf",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daihon-version-up/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、Daihon/Cargo.lock は写しと同じ"
+          }
+        }
+      ]
+    }
+  }
+}
