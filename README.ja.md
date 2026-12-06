@@ -135,6 +135,27 @@ gekidan ask my-app "セッションの名前を後から変えたい" --json   #
 - 目印 `DAIHON_AGENT` がある所（値によらない）からは、`sakka` も `kantoku` も呼ばずに断ります。作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。頼むときは、目印の無い自分の端末で打ちます。
 - 台本のファイルは自分では読み書きせず、3 つの道具のコマンドを呼ぶだけです。
 
+### 返ってきた質問に答える（`gekidan answer`）
+
+`gekidan ask` で質問が返ってきたら、`gekidan answer` で答えます。Sakka が前の問答を踏まえて台本の続きを書き（`sakka answer`）、質問が残らなければ、その問答のシナリオが `gekidan ask` と同じ条件で修正ループの順番待ちに入ります。
+
+```bash
+gekidan answer my-app --id q1 --yes                          # 1 つの質問に「はい」で答える
+gekidan answer my-app --id q1 --no                           # 「いいえ」で答える
+gekidan answer my-app --id q1 --text "名前は 40 文字までにする"  # 文で答える
+gekidan answer my-app --id q1 --yes --by proxy               # 本人の代わりに答える（代理）
+gekidan answer my-app answers.json                           # 答えのファイルで、いくつもの質問にまとめて答える
+gekidan answer my-app --id q1 --yes --session <問答の id> --json
+```
+
+- 答えは `--yes`・`--no`・`--text <文>` のどれか 1 つです。`--by owner`（省いたとき）は本人の答え、`--by proxy` は代理の答えで、Sakka にもそのとおりに渡ります。
+- 答えのファイルは `sakka answer` と同じ JSON です。`answers` の配列に、1 つずつ `id`（質問の id）・`answer`（`yes`・`no`・`other`）・`text`（`other` のときは必須）・`by`（`owner`・`proxy`）を書きます。中身はそのまま Sakka に渡ります。
+- `--session` を省くと、残っている質問にその id を持つ問答（`sakka sessions --json`）を使います。当たる問答が 2 つ以上あれば、問答の id を出して断るので、`--session <問答の id>` で選びます。
+- `sakka answer --session <問答の id> --json` を 1 回呼び、質問が残らず（`questions` が空）、承認が要るペルソナも無い（`approvals` が空）なら、その問答で足した・変えたシナリオ（前の回の差分を含む）を順番待ちに入れます（`kantoku fix --enqueue <シナリオ> --root <場所>`、入った理由は「作る」）。`config.json` の `enqueue` が `review` なら入れません。`sakka sessions` には最後の回の差分しか残らないので、入口は回ごとの差分を `GEKIDAN_HOME/sessions/<プロジェクトの名前>/<問答の id>.json` に控えます。
+- 返事（人が読む文と `--json`）は `gekidan ask` と同じ形です。今回足した行・変えた行（前の回の分は `prior_changes`）、残った質問と答えるコマンド、順番待ちに入れたもの・入れなかったものが出ます。
+- 知らない質問の id・問答・プロジェクト、形の合わない答え（`--yes`・`--no`・`--text` のどれも無い、2 つ以上ある、`--by` が `owner`・`proxy` のどちらでもない）は、Sakka のエージェントを起動せず、何も書き換えずに、理由を出して 0 でない終了コードで断ります。目印 `DAIHON_AGENT` があるときは、`sakka` も `kantoku` も呼ばずに断ります。
+- デーモンがそのプロジェクトの修正ループを回しているあいだ（`sakka answer` が終了コード 75）は、頼みと同じく答えを `GEKIDAN_HOME/held/<プロジェクトの名前>/` に預かり、回し終わったら待つ役が Sakka に書かせて、同じ条件で順番待ちに入れます。`--json` では `held`（`id`・`ends_by` など）が出ます。
+
 ## 取得（開発する人向け）
 
 ```bash

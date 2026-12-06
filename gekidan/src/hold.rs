@@ -10,9 +10,14 @@
 //!   その預かりを書くのをやめる（何度も書かない）。
 //! - 待つ役がいない預かり（失敗の理由が無いもの）があれば、`gekidan status` と `gekidan ask` が待つ役を起こし直す。
 //!
+//! - `gekidan answer` の答えで `sakka answer` が 75 で断ったときも、答え（問答の id・`answers`・前の回の差分）を
+//!   同じ置き場に `kind: "answer"` で預かり、待つ役が空いたときに `sakka answer` で書かせる。
+//!
 //! 待つ役の印は `<登録の置き場>/held/<名前>/.waiter.json`（`pid`）。台本のファイルは読み書きしない。
 
+use crate::answer;
 use crate::ask::{self, Tools, AGENT_MARK_ENV};
+use crate::ledger;
 use crate::registry::{self, Project};
 use crate::timeutil;
 use serde_json::{json, Map, Value};
@@ -44,12 +49,14 @@ const CARRIED_ENV: &[&str] = &["SAKKA_AGENT_ONESHOT_CMD", "SAKKA_AGENT_CMD"];
 #[derive(Debug, Clone)]
 pub struct Held {
     pub id: String,
+    /// `ask`（頼み）か `answer`（答え）。
+    pub kind: String,
     pub at: String,
     pub text: String,
     pub error: Option<String>,
     pub env: Vec<(String, String)>,
     pub file: PathBuf,
-    raw: Map<String, Value>,
+    pub(crate) raw: Map<String, Value>,
 }
 
 impl Held {
@@ -57,6 +64,7 @@ impl Held {
     pub fn status_json(&self) -> Value {
         json!({
             "id": self.id,
+            "kind": self.kind,
             "at": self.at,
             "summary": summary(&self.text),
             "error": self.error,
@@ -73,7 +81,7 @@ pub fn summary(text: &str) -> String {
         .to_string()
 }
 
-fn dir_name(name: &str) -> String {
+pub(crate) fn dir_name(name: &str) -> String {
     // `.`・`..` で始まる名前でも、置き場の外に出ないようにする
     if name.starts_with('.') {
         format!("_{name}")
@@ -87,7 +95,7 @@ pub fn project_dir(home: &Path, name: &str) -> PathBuf {
     home.join(HELD_DIR).join(dir_name(name))
 }
 
-fn write_json_atomic(file: &Path, v: &Value) -> Result<(), String> {
+pub(crate) fn write_json_atomic(file: &Path, v: &Value) -> Result<(), String> {
     let dir = file.parent().unwrap_or(Path::new("."));
     fs::create_dir_all(dir).map_err(|e| format!("{} が作れません: {e}", dir.display()))?;
     let name = file
@@ -119,6 +127,10 @@ fn read_held(file: &Path) -> Option<Held> {
         .unwrap_or_default();
     Some(Held {
         id: get("id"),
+        kind: match get("kind").as_str() {
+            "" => "ask".to_string(),
+            k => k.to_string(),
+        },
         at: get("at"),
         text: get("text"),
         error: raw
@@ -160,6 +172,35 @@ pub fn has_pending(home: &Path, name: &str) -> bool {
 
 /// 頼みを預かる。`busy` は `sakka brief --json` の `busy`（`scenario`・`ends_by` など）。
 pub fn put(home: &Path, p: &Project, text: &str, busy: &Value) -> Result<Held, String> {
+    put_kind(home, p, "ask", text, busy, Map::new())
+}
+
+/// 答えを預かる。`text` は status に出す 1 行、`answers` は sakka answer に渡す答えのファイルの中身、
+/// `prior` はその問答の前の回で足した・変えた行。
+pub fn put_answer(
+    home: &Path,
+    p: &Project,
+    session: &str,
+    text: &str,
+    answers: &Value,
+    prior: &[String],
+    busy: &Value,
+) -> Result<Held, String> {
+    let mut extra = Map::new();
+    extra.insert("session".into(), json!(session));
+    extra.insert("answers".into(), answers.clone());
+    extra.insert("prior_changes".into(), json!(prior));
+    put_kind(home, p, "answer", text, busy, extra)
+}
+
+fn put_kind(
+    home: &Path,
+    p: &Project,
+    kind: &str,
+    text: &str,
+    busy: &Value,
+    extra: Map<String, Value>,
+) -> Result<Held, String> {
     let now_ms = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis())
@@ -181,8 +222,9 @@ pub fn put(home: &Path, p: &Project, text: &str, busy: &Value) -> Result<Held, S
             .unwrap_or("")
             .to_string()
     };
-    let v = json!({
+    let mut v = json!({
         "id": id,
+        "kind": kind,
         "project": p.name,
         "path": p.path.to_string_lossy(),
         "at": at,
@@ -191,6 +233,9 @@ pub fn put(home: &Path, p: &Project, text: &str, busy: &Value) -> Result<Held, S
         "env": env,
         "error": null,
     });
+    if let Some(o) = v.as_object_mut() {
+        o.extend(extra);
+    }
     let file = project_dir(home, &p.name).join(format!("{id}.json"));
     write_json_atomic(&file, &v)?;
     read_held(&file).ok_or_else(|| format!("預かり {} が読み返せません", file.display()))
@@ -406,12 +451,17 @@ pub fn wait_cmd(args: &[String]) -> u8 {
                 waiter_exe: None,
                 ..Tools::default()
             };
-            let v = ask::ask(&p, &h.text, mode, &tools);
+            let v = if h.kind == "answer" {
+                answer::write_held(&p, &h, mode, &tools)
+            } else {
+                ask::ask(&p, &h.text, mode, &tools)
+            };
             if v.get("busy").is_some_and(Value::is_object) {
                 // また回し始めた: 預かりを残して待ち続ける
                 log(&dir, &format!("{}: まだ回しているので待ちます", h.id));
                 break;
             }
+            ledger::record_round(&home, name, &v);
             if v.get("ok") == Some(&json!(true)) {
                 let enq = v.get("enqueued").cloned().unwrap_or(json!([]));
                 log(
