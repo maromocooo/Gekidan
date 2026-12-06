@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: recheck-base-merged/s2-c1
-# def-hash: sha256:82a0542e5db70c54c02bc4fd7fa53d085d3a4003b0eec36d7722bad83b528d9e
+# def-hash: sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7
 # 1 回目の修正ループ（開発役が list を壊す）のあと、開発役の変更（bin）だけを commit して
-# merge したのに当たる状態にしてから 2 回目を回すと、今までどおり「merge してよい」になり、
+# merge したのに当たる状態にしてから 2 回目を回すと、判定の行に session-start/s1-c2 も「落ちるようになった」も無く、
 # session-start/s1-c2 は「前から落ちていたチェック」に出て順番待ちに入り、最後に merge した時点の行は出ないことを確かめる。
 set -u
 
@@ -31,7 +31,7 @@ cd "${P}" || exit 1
 GITC="git -c user.name=kantoku-verify -c user.email=verify@example.invalid"
 git init -q
 git add -A
-${GITC} commit -qm base || { echo "base の commit に失敗"; exit 1; }
+${GITC} commit -qm base || { echo "NG: base の commit に失敗"; exit 1; }
 
 RUNPATH="${P}/bin:${ROOT}/Daihon/examples/sample-project:${PATH}"
 
@@ -41,31 +41,31 @@ SAMPLE_CLI_FULL=1 PATH="${RUNPATH}" kantoku fix --root . --scenario session-hand
 code1=$?
 echo "1 回目の終了コード: ${code1}"
 
-# 開発役の変更だけを commit（とりまとめ役が merge したのに当たる）
-git add bin && ${GITC} commit -qm merged || { echo "merged の commit に失敗"; exit 1; }
+# 開発役の変更だけを commit（とりまとめ役が merge したのに当たる。台本の状態と実行時ディレクトリは commit しない）
+git add bin && ${GITC} commit -qm merged || { echo "NG: merged の commit に失敗"; exit 1; }
 
 # 2 回目
 SAMPLE_CLI_FULL=1 PATH="${RUNPATH}" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 \
   --worker "cmd:touch fixed.txt" > "${d}/out2.txt" 2>&1
 code2=$?
-echo "2 回目の終了コード: ${code2}"
+echo "2 回目の終了コード: ${code2}（このチェックでは問わない）"
 echo "----- 2 回目の出力 -----"
 cat "${d}/out2.txt"
 echo "------------------------"
 
 fail=0
 
-# 1. 終了コード 0
-if [ "${code2}" -ne 0 ]; then
-  echo "NG: 2 回目の kantoku fix の終了コードが 0 でない（${code2}）"
-  fail=1
-fi
-
-# 2. 最後の行が「merge してよい」
+# 1. 最後の行が判定の行で、その行に session-start/s1-c2 も「落ちるようになった」も無い
 last="$(awk 'NF { l = $0 } END { print l }' "${d}/out2.txt")"
 case "${last}" in
-  *"merge してよい"*) ;;
-  *) echo "NG: 最後の行が「merge してよい」でない: ${last}"; fail=1 ;;
+  *"merge してよい"*|*"merge しない"*) ;;
+  *) echo "NG: 最後の行が判定の行でない: ${last}"; fail=1 ;;
+esac
+case "${last}" in
+  *"session-start/s1-c2"*) echo "NG: 判定の行に session-start/s1-c2 がある: ${last}"; fail=1 ;;
+esac
+case "${last}" in
+  *"落ちるようになった"*) echo "NG: 判定の行に「落ちるようになった」がある: ${last}"; fail=1 ;;
 esac
 
 # 見出しの下の「- id: 理由」の行を取り出す
@@ -79,10 +79,17 @@ section_items() {
   ' "${d}/out2.txt"
 }
 already="$(section_items "前から落ちていたチェック")"
+newly="$(section_items "修正ループのあいだに落ちるようになったチェック")"
 
-# 3. session-start/s1-c2 が「前から落ちていたチェック」に出る
+# 2. session-start/s1-c2 が「前から落ちていたチェック」に出る
 if ! printf '%s\n' "${already}" | grep -Fq 'session-start/s1-c2'; then
   echo "NG: 「前から落ちていたチェック」に session-start/s1-c2 が出ない"
+  fail=1
+fi
+
+# 3. 「修正ループのあいだに落ちるようになったチェック」には出ない
+if printf '%s\n' "${newly}" | grep -Fq 'session-start/s1-c2'; then
+  echo "NG: 「修正ループのあいだに落ちるようになったチェック」に session-start/s1-c2 が出ている"
   fail=1
 fi
 

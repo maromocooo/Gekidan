@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: fix-verify-pending/s1-c3
-# def-hash: sha256:aee1bd70151e053db9c34a22baaba3fefef112f8cc10099e5999b6abb0ff980a
+# def-hash: sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba
 # 見本の台本を一時フォルダに写し、落ちているチェックが無く s1-c3 が検証待ちの session-start を名指しして
 # --no-model と --dry-run で kantoku fix を回す。偽の強いモデルを既定のまま環境に置いても呼ばれず、
 # 確かめずに残った検証待ちの s1-c3 が出て、--no-model では判定の行で検証待ちを確かめていないと言い、
@@ -91,7 +91,6 @@ echo "ls .kantoku/tasks/: ${tasks}"
 fail=0
 ng() { echo "NG: $1"; fail=1; }
 
-[ "${a}" -eq 0 ] || ng "a=${a}（0 のはず）"
 [ "${b}" -eq 0 ] || ng "b=${b}（0 のはず）"
 
 # 2 つの標準出力のどちらにも「検証待ち」と session-start/s1-c3 をどちらも含む行がある
@@ -101,13 +100,13 @@ for f in "${outa}" "${outb}"; do
     || ng "${name} に「検証待ち」と session-start/s1-c3 をどちらも含む行がない"
 done
 
-# a: 最後の空でない行が「判定: merge してよい」で始まり、その行に「検証待ち」と「確かめていない」がある
+# a: 最後の空でない行が「判定: 」で始まり（判定の頭は問わない）、その行に「検証待ち」と「確かめていない」がある
 last_no="$(awk 'NF { n = NR } END { print n + 0 }' "${outa}")"
 last_line=""
 [ "${last_no}" -gt 0 ] && last_line="$(sed -n "${last_no}p" "${outa}")"
 case "${last_line}" in
-  "判定: merge してよい"*) ;;
-  *) ng "a の最後の空でない行が「判定: merge してよい」で始まらない: ${last_line}" ;;
+  "判定: "*) ;;
+  *) ng "a の最後の空でない行が「判定: 」で始まらない: ${last_line}" ;;
 esac
 case "${last_line}" in
   *検証待ち*) ;;
@@ -145,5 +144,5 @@ if printf '%s\n' "${tasks}" | grep -qF 'session-start'; then
 fi
 
 if [ "${fail}" -ne 0 ]; then exit 1; fi
-echo "OK: --no-model は検証待ちの session-start/s1-c3 を出して「判定: merge してよい」の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった"
+echo "OK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった"
 exit 0

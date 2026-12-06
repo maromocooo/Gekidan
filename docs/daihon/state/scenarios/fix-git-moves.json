@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:25:10+09:00",
+        "at": "2026-12-06T14:03:19+09:00",
         "def_hash": "sha256:724be68c5c9aedf169a62438d73faf60260f185156461231fc58856fa908d59d",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-git-moves/s1-c1.sh",
@@ -160,6 +160,17 @@
             "exit_code": 0,
             "log": "OK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に reset: moving to HEAD の行がある: git の動き（試行 1、.）: 開発役の作業のあいだに 増えた reflog: reset: moving to HEAD（判定は変えていません）\nOK: git_moves の要約: [{\"attempt\":1,\"repo\":\".\",\"stash_before\":0,\"stash_after\":0}]\nOK: git_moves の reflog に reset: moving to HEAD がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:25:10+09:00",
+          "def_hash": "sha256:724be68c5c9aedf169a62438d73faf60260f185156461231fc58856fa908d59d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-git-moves/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に reset: moving to HEAD の行がある: git の動き（試行 1、.）: 開発役の作業のあいだに 増えた reflog: reset: moving to HEAD（判定は変えていません）\nOK: git_moves の要約: [{\"attempt\":1,\"repo\":\".\",\"stash_before\":0,\"stash_after\":0}]\nOK: git_moves の reflog に reset: moving to HEAD がある"
+          }
         }
       ]
     },
@@ -167,7 +178,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:25:17+09:00",
+        "at": "2026-12-06T14:03:26+09:00",
         "def_hash": "sha256:9c863624a615106299f60cddefd5a24fbdb52be73599c525abea27fd1050fcb1",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-git-moves/s1-c2.sh",
@@ -321,6 +332,17 @@
             "exit_code": 0,
             "log": "情報: --json なしの終了コード 0\nOK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に stash と 0 と 1 を含む行がある: git の動き（試行 1、.）: 開発役の作業のあいだに stash の数 0 → 1、増えた reflog: reset: moving to HEAD（判定は変えていません）\n情報: --json 付きの終了コード 0\nOK: git_moves の要約: [{\"repo\":\".\",\"stash_before\":0,\"stash_after\":1}]"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:25:17+09:00",
+          "def_hash": "sha256:9c863624a615106299f60cddefd5a24fbdb52be73599c525abea27fd1050fcb1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-git-moves/s1-c2.sh",
+            "exit_code": 0,
+            "log": "情報: --json なしの終了コード 0\nOK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に stash と 0 と 1 を含む行がある: git の動き（試行 1、.）: 開発役の作業のあいだに stash の数 0 → 1、増えた reflog: reset: moving to HEAD（判定は変えていません）\n情報: --json 付きの終了コード 0\nOK: git_moves の要約: [{\"repo\":\".\",\"stash_before\":0,\"stash_after\":1}]"
+          }
         }
       ]
     },
@@ -328,12 +350,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:25:24+09:00",
+        "at": "2026-12-06T14:03:33+09:00",
         "def_hash": "sha256:16e56e87c04c510461416734143845778bc16e95e7597b1a78a5e2954b2da598",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-git-moves/s1-c3.sh",
           "exit_code": 0,
-          "log": "情報: --json なしの終了コード 0\nOK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に tool と HEAD を含む行がある: git の動き（試行 1、tool）: 開発役の作業のあいだに HEAD fad620d → 94d8432、増えた reflog: commit: x（判定は変えていません）\n情報: --json 付きの終了コード 0\nOK: git_moves のうち repo が tool の要素がちょうど 1 つ\nOK: head_before が 40 桁の 16 進数: fad620d0036463cdca2157d8dcfdc6c78650cdc3\nOK: head_after が 40 桁の 16 進数: bb70ef4f82c17ecaa9c5b2e6e4616be98d19b8a3\nOK: head_before と head_after が違う"
+          "log": "情報: --json なしの終了コード 0\nOK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に tool と HEAD を含む行がある: git の動き（試行 1、tool）: 開発役の作業のあいだに HEAD c1f71ac → 186bcf8、増えた reflog: commit: x（判定は変えていません）\n情報: --json 付きの終了コード 0\nOK: git_moves のうち repo が tool の要素がちょうど 1 つ\nOK: head_before が 40 桁の 16 進数: c1f71ac26ff29baa3c7242c4357ad2bb4bf624cc\nOK: head_after が 40 桁の 16 進数: d72ae058884c4e7a51afdb857958c27321817387\nOK: head_before と head_after が違う"
         }
       },
       "history": [
@@ -470,6 +492,17 @@
             "exit_code": 0,
             "log": "情報: --json なしの終了コード 0\nOK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に tool と HEAD を含む行がある: git の動き（試行 1、tool）: 開発役の作業のあいだに HEAD fa224e5 → 26b7d1d、増えた reflog: commit: x（判定は変えていません）\n情報: --json 付きの終了コード 0\nOK: git_moves のうち repo が tool の要素がちょうど 1 つ\nOK: head_before が 40 桁の 16 進数: fa224e53594c59ebad73a5a09f6f41638522bf38\nOK: head_after が 40 桁の 16 進数: 6b5eef1aa83a7985c7d80aab8ed945f77e8c3ba4\nOK: head_before と head_after が違う"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:25:24+09:00",
+          "def_hash": "sha256:16e56e87c04c510461416734143845778bc16e95e7597b1a78a5e2954b2da598",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-git-moves/s1-c3.sh",
+            "exit_code": 0,
+            "log": "情報: --json なしの終了コード 0\nOK: 最後の空でない行: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nOK: 判定の行より前に tool と HEAD を含む行がある: git の動き（試行 1、tool）: 開発役の作業のあいだに HEAD fad620d → 94d8432、増えた reflog: commit: x（判定は変えていません）\n情報: --json 付きの終了コード 0\nOK: git_moves のうち repo が tool の要素がちょうど 1 つ\nOK: head_before が 40 桁の 16 進数: fad620d0036463cdca2157d8dcfdc6c78650cdc3\nOK: head_after が 40 桁の 16 進数: bb70ef4f82c17ecaa9c5b2e6e4616be98d19b8a3\nOK: head_before と head_after が違う"
+          }
         }
       ]
     },
@@ -477,7 +510,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:25:27+09:00",
+        "at": "2026-12-06T14:03:36+09:00",
         "def_hash": "sha256:9946a2f02222caaad279755f8a4d5f3583171b652afcb2bdd30466e34ba49394",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-git-moves/s1-c4.sh",
@@ -619,6 +652,17 @@
             "exit_code": 0,
             "log": "OK: 終了コード 0\nOK: merge が ok\nOK: git_moves が []"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:25:27+09:00",
+          "def_hash": "sha256:9946a2f02222caaad279755f8a4d5f3583171b652afcb2bdd30466e34ba49394",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-git-moves/s1-c4.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0\nOK: merge が ok\nOK: git_moves が []"
+          }
         }
       ]
     },
@@ -626,7 +670,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:25:27+09:00",
+        "at": "2026-12-06T14:03:36+09:00",
         "def_hash": "sha256:f47fd748c914b288cbcc9adb0644c42d139ae3ad815751e3459f73c9c9816260",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-git-moves/s2-c1.sh",
@@ -762,6 +806,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T12:28:04+09:00",
+          "def_hash": "sha256:f47fd748c914b288cbcc9adb0644c42d139ae3ad815751e3459f73c9c9816260",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-git-moves/s2-c1.sh",
+            "exit_code": 0,
+            "log": "Kantoku/README.ja.md:189:- `fix` は、開発役の各試行の前と後に、リポジトリのルートの git と、その中のサブモジュールごとに、HEAD の commit・stash の数・HEAD の reflog の件数を控えます。前と後で HEAD の commit が違う、stash の数が違う、HEAD の reflog が増えた、のどれかがあれば、締めの判定の行と次の一手の行より前に、リポジトリごとに 1 行で、試行の番号つきで git の動きを出します（ルートは `.`、サブモジュールは親からの場所。動いたときは HEAD の前と後の commit の頭 7 桁、違うときは stash の数の前と後、増えた reflog の行の文（たとえば `reset: moving to HEAD`））。開発役は git stash・git reset・git clean を使わない決まりなので、決まりを破ったことに気づくための知らせです。判定は変えず、試行も失格にしません。`--json` には `git_moves`（動いたリポジトリと試行ごとに `attempt`・`repo`・`head_before`・`head_after`（40 桁）・`stash_before`・`stash_after`・`reflog`（増えた reflog の行の文の配列）。動いていなければ空の配列）が並びます。\nKantoku/README.md:189:- Before and after each attempt of the developer, `fix` notes, for the git repository at the root and for each submodule in it, the HEAD commit, the number of stash entries and the number of HEAD reflog entries. When the HEAD commit differs, the stash count differs or the HEAD reflog grew, the closing part prints one line per repository, with the attempt number, before the verdict line and the next-step line (the root is `.`, a submodule is its path from the parent; the line has the first 7 digits of HEAD before and after when it moved, the stash count before and after when it differs, and the text of the new reflog entries, such as `reset: moving to HEAD`). The developer must not use git stash, git reset or git clean, so this tells you when that rule was broken; it does not change the verdict and does not disqualify the attempt. `--json` adds `git_moves` (per moved repository and attempt: `attempt`, `repo`, `head_before`, `head_after` (40 hex digits), `stash_before`, `stash_after`, `reflog` (array of the new reflog entry texts); an empty array when nothing moved).\nOK: 両方の README に git_moves の行があり、stash と HEAD を含み、英語の行にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:25:27+09:00",
           "def_hash": "sha256:f47fd748c914b288cbcc9adb0644c42d139ae3ad815751e3459f73c9c9816260",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-git-moves/s2-c1.sh",
