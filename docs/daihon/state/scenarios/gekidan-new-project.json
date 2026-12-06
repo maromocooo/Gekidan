@@ -1,0 +1,198 @@
+{
+  "daihon": 2,
+  "scenario": "gekidan-new-project",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:46:25+09:00",
+        "def_hash": "sha256:4b0ef3df6da122fd6f8805b6478bc2790b6b626b8e70741597f8c9bee9bc8acf",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-new-project/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nv=0"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T02:16:31+09:00",
+          "def_hash": "sha256:4b0ef3df6da122fd6f8805b6478bc2790b6b626b8e70741597f8c9bee9bc8acf",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan new の終了コードが 0 でない（exit=2）: gekidan: 知らないサブコマンドです: new（gekidan --help で一覧が見られます）（強いモデルの所見: gekidan new を打つと「知らないサブコマンドです: new」と出て exit=2 で終わり、$D/herd-plugin は作られず、project list も空だった（ビルドは通った））",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: gekidan new の終了コードが 0 でない（exit=2）: gekidan: 知らないサブコマンドです: new（gekidan --help で一覧が見られます）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T02:23:06+09:00",
+          "def_hash": "sha256:4b0ef3df6da122fd6f8805b6478bc2790b6b626b8e70741597f8c9bee9bc8acf",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nv=0"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:46:26+09:00",
+        "def_hash": "sha256:b1062794cfb580091ab03cee6f51eb51c3748aa4d2e4e482f383bb6fd8a21afa",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-new-project/s1-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T02:17:10+09:00",
+          "def_hash": "sha256:b1062794cfb580091ab03cee6f51eb51c3748aa4d2e4e482f383bb6fd8a21afa",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan new の終了コードが 0 でない（exit=2）: gekidan: 知らないサブコマンドです: new（gekidan --help で一覧が見られます）（強いモデルの所見: いまのソースでビルドした gekidan には new サブコマンドが無く、`gekidan new \"$D/codex-app\" --name codex-app --agent codex` は「知らないサブコマンドです: new」と出して exit=2 で終わり、.agents/skills/sakka/SKILL.md はできず、out.txt に gekidan ask codex-app も出なかった）",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s1-c2.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: gekidan new の終了コードが 0 でない（exit=2）: gekidan: 知らないサブコマンドです: new（gekidan --help で一覧が見られます） \nNG: $D/codex-app/.agents/skills/sakka/SKILL.md が無い\nNG: out.txt に gekidan ask codex-app が無い:"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T02:23:06+09:00",
+          "def_hash": "sha256:b1062794cfb580091ab03cee6f51eb51c3748aa4d2e4e482f383bb6fd8a21afa",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:46:26+09:00",
+        "def_hash": "sha256:be93c04115a0b8d2caa3463ab3e5a551e155bb2c01d71e72dc6da915cd343fbe",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-new-project/s2-c1.sh",
+          "exit_code": 0,
+          "log": "first: exit=0\n(a) exit=2\n(b) exit=2\n(c) exit=2\n(d) exit=2"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T02:23:57+09:00",
+          "def_hash": "sha256:be93c04115a0b8d2caa3463ab3e5a551e155bb2c01d71e72dc6da915cd343fbe",
+          "evidence": {
+            "summary": "(a)〜(d) は 4 回とも exit=2 で断られ、(a) の出力に gekidan project add、(d) の出力に DAIHON_AGENT があり、$D/used は a.txt だけで .git は無く、$D/second・third・fourth は作られず、list.json の名前は first だけだった（再実行用スクリプトは 2 回続けて終了コード 0）",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s2-c1.sh",
+            "exit_code": 0,
+            "log": "first: exit=0\n(a) exit=2\n(b) exit=2\n(c) exit=2\n(d) exit=2"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:46:27+09:00",
+        "def_hash": "sha256:48118576135246fc7aa6c7a84ae7280cc08bc5238c43e249082bc5b6ce57b7cc",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-new-project/s2-c2.sh",
+          "exit_code": 0,
+          "log": "exit=1\nhead=1"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T02:24:40+09:00",
+          "def_hash": "sha256:48118576135246fc7aa6c7a84ae7280cc08bc5238c43e249082bc5b6ce57b7cc",
+          "evidence": {
+            "summary": "git の名義が無い状態で gekidan new \"$D/noname\" --name noname を打つと exit=1 で終わり、.daihon.toml と daihon/spec.md は残り、HEAD は無く（head=1）、out.txt に commit と git config（打つコマンド）が出た。再実行用スクリプトも 2 回続けて終了コード 0 だった",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=1\nhead=1"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:46:27+09:00",
+        "def_hash": "sha256:674f994dd5f0a03310ddc1d020bdd4e5243cc9ce020fff0a2fcea3fd63c13b74",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-new-project/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 作ったプロジェクトに頼むと pane-list が足され、承認待ちの plugin-user があるので順番待ちに入らず、status の自分待ちに承認として出た"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T02:26:01+09:00",
+          "def_hash": "sha256:674f994dd5f0a03310ddc1d020bdd4e5243cc9ce020fff0a2fcea3fd63c13b74",
+          "evidence": {
+            "summary": "gekidan new で作った herd-plugin に代役つきで gekidan ask すると、ok=true、changes に「+ pane-list」、approvals に「daihon approve persona plugin-user」、enqueued=[] が返り、kantoku fix --queue に pane-list は無く、status の herd-plugin の waiting に kind=approval・id=plugin-user が出た（再実行用スクリプトは 2 回とも exit 0）",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 作ったプロジェクトに頼むと pane-list が足され、承認待ちの plugin-user があるので順番待ちに入らず、status の自分待ちに承認として出た"
+          }
+        }
+      ]
+    },
+    "s4-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T02:46:27+09:00",
+        "def_hash": "sha256:dc545dac15988d33c5a09138172b90b3843273efe55ca6d5f9f71da504e00a3d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-new-project/s4-c1.sh",
+          "exit_code": 0,
+          "log": "OK: README.md と README.ja.md の gekidan status の節に gekidan new・--name・--title・--agent・GitHub があり、README.md のコードブロックの外にかなは無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T02:26:45+09:00",
+          "def_hash": "sha256:dc545dac15988d33c5a09138172b90b3843273efe55ca6d5f9f71da504e00a3d",
+          "evidence": {
+            "summary": "README.md と README.ja.md の両方で、`gekidan status` を含む ## 節の中の `gekidan new` の小節に gekidan new・--name・--title・--agent・GitHub がすべてあり、README.md のコードブロックの外にひらがな・カタカナは無かった（スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/gekidan-new-project/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md と README.ja.md の gekidan status の節に gekidan new・--name・--title・--agent・GitHub があり、README.md のコードブロックの外にかなは無い"
+          }
+        }
+      ]
+    }
+  }
+}
