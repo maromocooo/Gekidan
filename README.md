@@ -48,6 +48,7 @@ Most of the text the tools print (the output of `daihon`, `kantoku` and `sakka`,
 
 - `docs/gekidan-design.md` is the overall design memo (Japanese), with labels for policies, agreements, provisional decisions and proposals.
 - `docs/daihon/` is Gekidan's own script (Daihon v2 format). On macOS a folder named `daihon/` would clash with the submodule `Daihon/`, so it lives under `docs/` and `.daihon.toml` points to it. Its scenarios describe how people use Gekidan, and they are the acceptance criteria for development.
+- `gekidan/` is the front door `gekidan` (a Rust crate with its own workspace), built with `scripts/build-gekidan.sh`.
 - `CLAUDE.md` and `AGENTS.md` are the rules for agents working in this repository (both have the same contents, in Japanese).
 
 ## Quick start
@@ -91,6 +92,26 @@ daihon view --serve                    # see what you have to do and the progres
 - After a watch fails, `kantoku fix` files a task from the failing checks of the scenario and asks `[y/N]` before handing it to the developer agent (`claude` by default; `--worker` picks another). At the end it watches the whole script again, and the last line of its output is the verdict: whether to merge. The verdict only says that the checks of the script pass and does not look at the contents of the diff, so read the diff yourself before you merge.
 - Some things only you do: read each persona and approve it with `daihon approve persona` followed by its id (Sakka prints the command), and verify the `[manual]` checks on a real device yourself. The page of `daihon view --serve` has buttons for both.
 - Not verified yet: the maintainer went through the commands above once by hand on 2026-12-04, on macOS with Claude Code (writing a script with Sakka in a dialogue on an empty project, watching it, and passing it with the fix loop), but this is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes`). Running Sakka, the watcher or the fix loop with an agent other than Claude Code is not verified either.
+
+## Seeing all your projects in one place (`gekidan status`)
+
+The front door `gekidan` is a thin layer on top of the three tools. Register your projects once, and `gekidan status` shows, for each of them, what is moving and what waits for you, in one place.
+
+```bash
+scripts/build-gekidan.sh                                     # build gekidan next to daihon, kantoku and sakka (scripts/tools-dir.sh prints the folder)
+export PATH="$(scripts/tools-dir.sh):$PATH"                  # gekidan calls daihon, kantoku and sakka from your PATH
+gekidan project add /path/to/your/project --name my-app      # register a project (kept as an absolute path)
+gekidan project list                                         # list them; gekidan project remove my-app unregisters one
+gekidan status                                               # one screen for all registered projects
+gekidan status --json                                        # the same contents for agents and scripts
+```
+
+- For each project it shows: the number of scenarios by status, the fix queue and why each scenario is in it, the watch state, what waits for you, the lines Sakka added or changed for your requests in the last 7 days, and the command to open the page (`daihon view`).
+- What waits for you has four kinds, each with the command to run next: `approval` (a persona to approve with `daihon approve persona <id>`, in your own terminal), `manual` (a check to verify on a real device; `kantoku manual` or the page of `daihon view --serve`), `decision` (a stuck finding to sort out with `sakka consult --finding <id>`) and `question` (a question Sakka asked; answer it with `sakka answer`).
+- With `--json` it prints one object with a `projects` array; each item has `name`, `path`, `progress`, `waiting`, `changes`, `page` and `error`.
+- It only reads the `--json` output of `daihon`, `kantoku` and `sakka`, does not read the script files itself and changes no file except its own list of projects. If a project cannot be read or a tool is missing, that project gets an `error` and the others are still shown (the exit code stays 0).
+- The list of projects is kept in `GEKIDAN_HOME` if set, otherwise in `$XDG_CONFIG_HOME/gekidan` or `~/.config/gekidan`.
+- It has no command to record approvals or manual checks. You record them yourself with the commands it shows. Agents (with `DAIHON_AGENT` set) can use it the same way.
 
 ## Getting the latest code (for developers)
 

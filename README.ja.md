@@ -48,6 +48,7 @@ Gekidan 自身の開発で（いまのところ macOS と Claude Code だけで�
 
 - `docs/gekidan-design.md` — 全体の設計メモ。【方針】【合意】【仮決め】のラベルつき
 - `docs/daihon/` — Gekidan 自身の台本（Daihon v2 形式。macOS では `daihon/` がサブモジュールの `Daihon/` とぶつかるので `docs/` の下に置き、`.daihon.toml` で指す）。Gekidan を使う人の使い方をシナリオにしたもので、開発の受け入れ条件
+- `gekidan/` — 入口の道具 `gekidan`（自分のワークスペースを持つ Rust のクレート）。`scripts/build-gekidan.sh` でビルドする
 - `CLAUDE.md`／`AGENTS.md` — エージェントが作業するときの決まり（中身は同じ）
 
 ## Quick start
@@ -91,6 +92,26 @@ daihon view --serve                    # 自分がやることと進み具合を
 - 見張りで落ちたあとに `kantoku fix` を打つと、シナリオの落ちたチェックからタスクを起こし、開発役に渡す前に `[y/N]` で確認を聞きます（開発役は既定で `claude`。`--worker` で替えられます）。最後に台本全体を見張り直し、出力の最後の行に merge してよいかの判定が出ます。判定は台本のチェックが通ったことを言うだけで差分の中身は見ないので、merge の前に差分を自分で読んでください。
 - 人が自分で行うことがあります。ペルソナを読んで `daihon approve persona` に id を付けて承認すること（コマンドは Sakka が出します）と、`[manual]` のチェックを実機で自分で確かめることです。`daihon view --serve` のページには、どちらにもボタンがあります。
 - まだ確かめていないこと: 上のコマンドは、メンテナが空のプロジェクトで Sakka と対話して台本を書き、見張り、修正ループで通す所までを、macOS と Claude Code で 1 回、手で通しました（2026-12-04）。ただし Gekidan 自身の台本のチェック（`write-script`・`review-changes`）としては、まだ確かめていません。Claude Code 以外のエージェントで Sakka・見張り・修正ループを動かすことも、まだ確かめていません。
+
+## いくつものプロジェクトを 1 か所で見る（`gekidan status`）
+
+入口の道具 `gekidan` は、3 つの道具の上に載せる薄い扉です。プロジェクトを 1 回登録しておくと、`gekidan status` で、プロジェクトごとに、進んでいることと自分待ちを 1 か所で見られます。
+
+```bash
+scripts/build-gekidan.sh                                     # gekidan を daihon・kantoku・sakka と同じ置き場にビルドする（場所は scripts/tools-dir.sh で出る）
+export PATH="$(scripts/tools-dir.sh):$PATH"                  # gekidan は daihon・kantoku・sakka を PATH から呼ぶ
+gekidan project add /path/to/your/project --name my-app      # プロジェクトを登録する（絶対パスで残る）
+gekidan project list                                         # 登録の一覧。外すときは gekidan project remove my-app
+gekidan status                                               # 登録したプロジェクトを 1 画面で見る
+gekidan status --json                                        # 同じ中身を、エージェントやスクリプト向けの形で出す
+```
+
+- プロジェクトごとに、シナリオの状態ごとの数、修正ループの順番待ちと入った理由、見張りの状態、自分待ち、頼んで Sakka が足した行と変えた行（直近 7 日）、ページを開くコマンド（`daihon view`）が出ます。
+- 自分待ちは 4 種類で、それぞれ次に打つコマンドが付きます。`approval`（承認。`daihon approve persona <id>` を自分の端末で打つ）、`manual`（人の確認。`kantoku manual` か `daihon view --serve` のページ）、`decision`（判断。詰まりの発見を `sakka consult --finding <id>` で仕分ける）、`question`（質問。Sakka が聞いたことに `sakka answer` で答える）です。
+- `--json` では、`projects` の配列を持つ 1 つのオブジェクトが出ます。1 つずつ `name`・`path`・`progress`・`waiting`・`changes`・`page`・`error` を持ちます。
+- `daihon`・`kantoku`・`sakka` の `--json` を読むだけで、台本のファイルは自分で読まず、登録の置き場のほかはどのファイルも書き換えません。読めないプロジェクトや見つからない道具があっても、そのプロジェクトに `error` が出るだけで、ほかのプロジェクトは出ます（終了コードは 0）。
+- 登録の置き場は、`GEKIDAN_HOME` があればそこ、無ければ `$XDG_CONFIG_HOME/gekidan` か `~/.config/gekidan` です。
+- 承認と人の確認を記録するコマンドはありません。出てきたコマンドで、自分で記録します。目印 `DAIHON_AGENT` があるエージェントからも、同じように使えます。
 
 ## 取得（開発する人向け）
 

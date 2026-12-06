@@ -1,0 +1,205 @@
+//! gekidan: Daihon・Kantoku・Sakka の上に載せる薄い入口。
+//!
+//! - `gekidan project add|remove|list` で、見るプロジェクトを登録する（置き場は `GEKIDAN_HOME` など）。
+//! - `gekidan status [--json]` で、登録したプロジェクトをまたいで、進んでいることと自分待ちを 1 か所で見る。
+//!
+//! 3 つの道具の `--json` を読むだけで、台本の形式は自分で読まない。承認と人の確認を記録する口は持たない
+//! （記録は `daihon approve`・`daihon check`・ページのボタンで、人が自分で行う）。
+
+mod registry;
+mod status;
+mod timeutil;
+
+use serde_json::{json, Value};
+use std::path::PathBuf;
+use std::process::ExitCode;
+
+const HELP: &str = "\
+gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクトをまたいで、進んでいることと自分待ちを 1 か所で見る
+
+使い方:
+  gekidan project add <パス> --name <名前>   プロジェクトを登録する（パスは絶対パスで残る）
+  gekidan project remove <名前>              登録を外す（プロジェクトのファイルには触らない）
+  gekidan project list [--json]              登録の一覧
+  gekidan status [--json]                    進み・自分待ち（承認・人の確認・判断・質問）・頼んだ差分・ページ
+  gekidan help                               この説明
+
+登録の置き場: $GEKIDAN_HOME、無ければ $XDG_CONFIG_HOME/gekidan、無ければ ~/.config/gekidan
+
+status は daihon・kantoku・sakka を PATH から呼び、その --json を読むだけで、どのファイルも書き換えない。
+入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
+";
+
+const PROJECT_HELP: &str = "\
+使い方:
+  gekidan project add <パス> --name <名前>
+  gekidan project remove <名前>
+  gekidan project list [--json]
+";
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match run(&args) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("gekidan: {e}");
+            ExitCode::from(2)
+        }
+    }
+}
+
+fn is_help(a: &str) -> bool {
+    matches!(a, "-h" | "--help" | "help")
+}
+
+fn run(args: &[String]) -> Result<(), String> {
+    let Some(cmd) = args.first() else {
+        print!("{HELP}");
+        return Ok(());
+    };
+    let rest = &args[1..];
+    match cmd.as_str() {
+        a if is_help(a) => {
+            print!("{HELP}");
+            Ok(())
+        }
+        "-V" | "--version" => {
+            println!("gekidan {}", env!("CARGO_PKG_VERSION"));
+            Ok(())
+        }
+        "project" => project(rest),
+        "status" => status_cmd(rest),
+        other => Err(format!(
+            "知らないサブコマンドです: {other}（gekidan --help で一覧が見られます）"
+        )),
+    }
+}
+
+/// `--json` だけを受け付ける。
+fn only_json_flag(args: &[String], usage: &str) -> Result<bool, String> {
+    let mut json = false;
+    for a in args {
+        match a.as_str() {
+            "--json" => json = true,
+            h if is_help(h) => {
+                print!("{usage}");
+                std::process::exit(0);
+            }
+            other => return Err(format!("知らない引数です: {other}")),
+        }
+    }
+    Ok(json)
+}
+
+fn project(args: &[String]) -> Result<(), String> {
+    let Some(sub) = args.first() else {
+        print!("{PROJECT_HELP}");
+        return Err("project のあとに add・remove・list のどれかを書いてください".into());
+    };
+    let rest = &args[1..];
+    match sub.as_str() {
+        h if is_help(h) => {
+            print!("{PROJECT_HELP}");
+            Ok(())
+        }
+        "add" => {
+            let mut path: Option<String> = None;
+            let mut name: Option<String> = None;
+            let mut i = 0;
+            while i < rest.len() {
+                let a = rest[i].as_str();
+                if a == "--name" {
+                    name = Some(
+                        rest.get(i + 1)
+                            .cloned()
+                            .ok_or("--name のあとに名前を書いてください")?,
+                    );
+                    i += 2;
+                    continue;
+                }
+                if let Some(v) = a.strip_prefix("--name=") {
+                    name = Some(v.to_string());
+                } else if is_help(a) {
+                    print!("{PROJECT_HELP}");
+                    return Ok(());
+                } else if a.starts_with("--") {
+                    return Err(format!("知らない引数です: {a}"));
+                } else if path.is_none() {
+                    path = Some(a.to_string());
+                } else {
+                    return Err(format!("パスは 1 つだけです: {a}"));
+                }
+                i += 1;
+            }
+            let path = path.ok_or("登録するプロジェクトのパスを書いてください（gekidan project add <パス> --name <名前>）")?;
+            let name = name.ok_or("--name <名前> を書いてください")?;
+            let p = registry::add(&PathBuf::from(path), &name)?;
+            println!("登録しました: {}  {}", p.name, p.path.display());
+            Ok(())
+        }
+        "remove" | "rm" => {
+            let name = match rest {
+                [n] if is_help(n) => {
+                    print!("{PROJECT_HELP}");
+                    return Ok(());
+                }
+                [n] => n,
+                _ => return Err(
+                    "外すプロジェクトの名前を 1 つ書いてください（gekidan project remove <名前>）"
+                        .into(),
+                ),
+            };
+            let p = registry::remove(name)?;
+            println!(
+                "外しました: {}  {}（プロジェクトのファイルはそのまま）",
+                p.name,
+                p.path.display()
+            );
+            Ok(())
+        }
+        "list" | "ls" => {
+            let json = only_json_flag(rest, PROJECT_HELP)?;
+            let projects = registry::load()?;
+            if json {
+                let v = json!({ "projects": projects.iter().map(registry::to_json).collect::<Vec<_>>() });
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&v).expect("JSON にできる")
+                );
+            } else if projects.is_empty() {
+                println!("登録したプロジェクトはありません（gekidan project add <パス> --name <名前> で登録します）");
+            } else {
+                let w = projects
+                    .iter()
+                    .map(|p| p.name.chars().count())
+                    .max()
+                    .unwrap_or(0);
+                for p in &projects {
+                    let pad = w - p.name.chars().count();
+                    println!("{}{}  {}", p.name, " ".repeat(pad), p.path.display());
+                }
+            }
+            Ok(())
+        }
+        other => Err(format!(
+            "知らない project のサブコマンドです: {other}（add・remove・list）"
+        )),
+    }
+}
+
+fn status_cmd(args: &[String]) -> Result<(), String> {
+    let json = only_json_flag(args, "使い方:\n  gekidan status [--json]\n")?;
+    let projects = registry::load()?;
+    let now = timeutil::now_unix();
+    let items: Vec<Value> = projects.iter().map(|p| status::collect(p, now)).collect();
+    if json {
+        let v = json!({ "projects": items });
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&v).expect("JSON にできる")
+        );
+    } else {
+        print!("{}", status::render(&items));
+    }
+    Ok(())
+}

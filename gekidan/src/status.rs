@@ -1,0 +1,506 @@
+//! `gekidan status`: 登録したプロジェクトごとに、進んでいることと自分待ちを集める。
+//!
+//! 3 つの道具（daihon・kantoku・sakka）を `PATH` から呼び、その `--json` を読むだけにする。
+//! 台本のファイルは自分では読まず、どのファイルも書き換えない。
+//! 道具が見つからない・失敗する・読めないときは、そのプロジェクトの `error` に足し、読めた分は出す。
+
+use crate::registry::Project;
+use crate::timeutil;
+use serde_json::{json, Map, Value};
+use std::io::ErrorKind;
+use std::path::Path;
+use std::process::{Command, Stdio};
+
+/// 頼んで足した行・変えた行を出す範囲（日）。【仮決め】
+pub const CHANGES_DAYS: i64 = 7;
+
+/// 1 つのプロジェクトで道具を呼ぶ。見つからなかった道具は 2 回目から呼ばず、知らせも 1 回にする。
+struct Runner<'a> {
+    dir: &'a Path,
+    missing: Vec<String>,
+}
+
+impl Runner<'_> {
+    /// Ok(None) は、前に見つからなかった道具（知らせはもう出した）。
+    fn json(&mut self, tool: &str, args: &[&str]) -> Result<Option<Value>, String> {
+        if self.missing.iter().any(|m| m == tool) {
+            return Ok(None);
+        }
+        match run_json(self.dir, tool, args) {
+            Ok(v) => Ok(Some(v)),
+            Err(Missing(e)) => {
+                self.missing.push(tool.to_string());
+                Err(e)
+            }
+            Err(Failed(e)) => Err(e),
+        }
+    }
+}
+
+enum RunError {
+    Missing(String),
+    Failed(String),
+}
+use RunError::{Failed, Missing};
+
+/// 道具を 1 回呼んで、標準出力の JSON を読む。
+fn run_json(dir: &Path, tool: &str, args: &[&str]) -> Result<Value, RunError> {
+    let shown = format!("{tool} {}", args.join(" "));
+    let out = Command::new(tool)
+        .args(args)
+        .current_dir(dir)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .map_err(|e| match e.kind() {
+            ErrorKind::NotFound => Missing(format!(
+                "{tool} が PATH に見つかりません（{shown} などを打てませんでした）"
+            )),
+            _ => Failed(format!("{shown} を起動できません: {e}")),
+        })?;
+    if !out.status.success() {
+        let err = String::from_utf8_lossy(&out.stderr);
+        let first = err
+            .lines()
+            .map(str::trim)
+            .find(|l| !l.is_empty())
+            .unwrap_or("");
+        let code = out
+            .status
+            .code()
+            .map(|c| c.to_string())
+            .unwrap_or_else(|| "（シグナル）".into());
+        return Err(Failed(format!(
+            "{shown} が終了コード {code} で失敗しました: {}",
+            one_line(first, 200)
+        )));
+    }
+    serde_json::from_slice(&out.stdout)
+        .map_err(|e| Failed(format!("{shown} の出力が JSON として読めません: {e}")))
+}
+
+fn one_line(s: &str, max: usize) -> String {
+    let s: String = s.split_whitespace().collect::<Vec<_>>().join(" ");
+    if s.chars().count() <= max {
+        s
+    } else {
+        s.chars().take(max).collect::<String>() + "…"
+    }
+}
+
+/// シェルにそのまま貼れる形にする。
+pub fn sh_quote(s: &str) -> String {
+    let safe = !s.is_empty()
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || "/._-+:@,=%".contains(c));
+    if safe {
+        s.to_string()
+    } else {
+        format!("'{}'", s.replace('\'', r"'\''"))
+    }
+}
+
+fn s<'a>(v: &'a Value, key: &str) -> &'a str {
+    v.get(key).and_then(Value::as_str).unwrap_or("")
+}
+
+fn arr<'a>(v: &'a Value, key: &str) -> impl Iterator<Item = &'a Value> {
+    v.get(key).and_then(Value::as_array).into_iter().flatten()
+}
+
+fn waiting(kind: &str, id: String, summary: String, next: String) -> Value {
+    json!({ "kind": kind, "id": id, "summary": summary, "next": next })
+}
+
+/// 1 つのプロジェクトの様子。
+pub fn collect(p: &Project, now_unix: i64) -> Value {
+    let mut errors: Vec<String> = Vec::new();
+    let dir = p.path.as_path();
+    let cd = format!("cd {} && ", sh_quote(&p.path.to_string_lossy()));
+    let page = format!(
+        "daihon view --workdir {} --serve",
+        sh_quote(&p.path.to_string_lossy())
+    );
+
+    let mut progress = Map::new();
+    let mut approvals = Vec::new();
+    let mut manuals = Vec::new();
+    let mut decisions = Vec::new();
+    let mut questions = Vec::new();
+    let mut changes: Vec<String> = Vec::new();
+
+    if !dir.is_dir() {
+        errors.push(format!(
+            "場所 {} がフォルダとして見つかりません",
+            p.path.display()
+        ));
+        return project_json(
+            p,
+            Value::Object(progress),
+            Vec::new(),
+            changes,
+            page,
+            errors,
+        );
+    }
+    let mut r = Runner {
+        dir,
+        missing: Vec::new(),
+    };
+
+    // daihon: シナリオの状態ごとの数、承認されていないペルソナ、未仕分けの詰まり
+    match r.json("daihon", &["status", "--json"]) {
+        Ok(None) => {}
+        Ok(Some(st)) => {
+            let mut by_status = Map::new();
+            let mut total = 0u64;
+            for sc in arr(&st, "scenarios") {
+                total += 1;
+                let k = s(sc, "status");
+                let k = if k.is_empty() { "unknown" } else { k };
+                let n = by_status.get(k).and_then(Value::as_u64).unwrap_or(0) + 1;
+                by_status.insert(k.to_string(), json!(n));
+            }
+            progress.insert("scenarios".into(), json!(total));
+            progress.insert("by_status".into(), Value::Object(by_status));
+            for per in arr(&st, "personas") {
+                let state = s(per, "approval");
+                if state == "approved" {
+                    continue;
+                }
+                let id = s(per, "id");
+                let why = match state {
+                    "changed" => "承認のあとで中身が変わった",
+                    "" | "unapproved" | "pending" | "none" | "new" => "まだ承認していない",
+                    other => other,
+                };
+                approvals.push(waiting(
+                    "approval",
+                    id.to_string(),
+                    format!("ペルソナ「{}」の承認（{why}）", s(per, "name")),
+                    format!("{cd}daihon approve persona {id}  # 自分の端末で打つ（エージェントからは記録できない）"),
+                ));
+            }
+            for f in arr(&st, "untriaged").filter(|f| s(f, "kind") == "stuck") {
+                let id = s(f, "id");
+                let scen = s(f, "scenario");
+                let summary = if scen.is_empty() {
+                    s(f, "summary").to_string()
+                } else {
+                    format!("{scen}: {}", s(f, "summary"))
+                };
+                decisions.push(waiting(
+                    "decision",
+                    id.to_string(),
+                    format!("詰まりの判断 — {summary}"),
+                    format!("{cd}sakka consult --finding {id}"),
+                ));
+            }
+        }
+        Err(e) => errors.push(e),
+    }
+
+    // kantoku: 人の確認、修正ループの順番待ち、見張りの状態
+    let manual_next = format!("{page}  # ページのボタンで記録する（一覧は {cd}kantoku manual）");
+    match r.json("kantoku", &["manual", "--json"]) {
+        Ok(None) => {}
+        Ok(Some(m)) => {
+            for g in arr(&m, "groups") {
+                let scen = s(g, "scenario");
+                for it in arr(g, "items") {
+                    let check = s(it, "check");
+                    let what = [s(it, "operation"), s(it, "expect")]
+                        .iter()
+                        .filter(|x| !x.is_empty())
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .join(" → ");
+                    manuals.push(waiting(
+                        "manual",
+                        format!("{scen}/{check}"),
+                        format!("{scen} {check}: {what}"),
+                        manual_next.clone(),
+                    ));
+                }
+                for gap in arr(g, "virtual_gaps") {
+                    let fid = s(gap, "finding");
+                    manuals.push(waiting(
+                        "manual",
+                        format!("{scen}/gap:{fid}"),
+                        format!(
+                            "{scen}: 仮想では通ったが実機と食い違う（{}）— {}",
+                            s(gap, "real_check"),
+                            s(gap, "summary")
+                        ),
+                        manual_next.clone(),
+                    ));
+                }
+            }
+            for sp in arr(&m, "spikes") {
+                let id = s(sp, "spike");
+                manuals.push(waiting(
+                    "manual",
+                    format!("spike:{id}"),
+                    format!("先行調査 {id} の見極め: {}", s(sp, "question")),
+                    manual_next.clone(),
+                ));
+            }
+        }
+        Err(e) => errors.push(e),
+    }
+    match r.json("kantoku", &["fix", "--queue", "--json"]) {
+        Ok(None) => {}
+        Ok(Some(q)) => {
+            let items: Vec<Value> = arr(&q, "queue").map(queue_item).collect();
+            progress.insert("fix_queue".into(), Value::Array(items));
+        }
+        Err(e) => errors.push(e),
+    }
+    match r.json("kantoku", &["status", "--json"]) {
+        Ok(None) => {}
+        Ok(Some(w)) => {
+            let watches = w
+                .pointer("/periodic/watches")
+                .and_then(Value::as_array)
+                .map(Vec::len)
+                .unwrap_or(0);
+            progress.insert(
+                "watch".into(),
+                json!({
+                    "initialized": w.get("initialized").cloned().unwrap_or(Value::Null),
+                    "daemon_pid": w.get("daemon_pid").cloned().unwrap_or(Value::Null),
+                    "running_now": w.get("running_now").cloned().unwrap_or(Value::Null),
+                    "periodic": w.pointer("/periodic/registered").cloned().unwrap_or(Value::Null),
+                    "periodic_watches": watches,
+                }),
+            );
+        }
+        Err(e) => errors.push(e),
+    }
+
+    // sakka: 残っている質問と、直近の問答の差分の行
+    match r.json("sakka", &["sessions", "--json"]) {
+        Ok(None) => {}
+        Ok(Some(ss)) => {
+            let since = now_unix - CHANGES_DAYS * 24 * 3600;
+            for se in arr(&ss, "sessions") {
+                let sid = s(se, "session");
+                for q in arr(se, "questions") {
+                    let qid = s(q, "id");
+                    let mut summary = s(q, "question").to_string();
+                    if !s(q, "recommend").is_empty() {
+                        summary.push_str(&format!("（推し: {}）", s(q, "recommend")));
+                    }
+                    questions.push(waiting(
+                        "question",
+                        format!("{sid}/{qid}"),
+                        summary,
+                        format!("{cd}sakka answer --session {sid} <答えのファイル>  # answers に id \"{qid}\" の答えを書く"),
+                    ));
+                }
+                let recent = timeutil::parse_rfc3339(s(se, "at"))
+                    .map(|t| t >= since)
+                    .unwrap_or(true);
+                if recent {
+                    for c in arr(se, "changes").filter_map(Value::as_str) {
+                        if !changes.iter().any(|x| x == c) {
+                            changes.push(c.to_string());
+                        }
+                    }
+                }
+            }
+        }
+        Err(e) => errors.push(e),
+    }
+
+    let mut all = approvals;
+    all.extend(manuals);
+    all.extend(decisions);
+    all.extend(questions);
+    project_json(p, Value::Object(progress), all, changes, page, errors)
+}
+
+fn queue_item(q: &Value) -> Value {
+    let checks: Vec<String> = arr(q, "checks")
+        .map(|c| format!("{}: {}", s(c, "id"), s(c, "reason")))
+        .collect();
+    let reason = match q.get("returned").filter(|r| r.is_object()) {
+        Some(r) => format!(
+            "Sakka の仕分けで戻った（発見 {}）: {}",
+            s(r, "finding"),
+            s(r, "note")
+        ),
+        None => format!("修正ループの前から落ちていた（{}）", checks.join("・")),
+    };
+    json!({
+        "scenario": s(q, "scenario"),
+        "summary": s(q, "summary"),
+        "at": s(q, "at"),
+        "reason": reason,
+        "checks": arr(q, "checks").cloned().collect::<Vec<_>>(),
+    })
+}
+
+fn project_json(
+    p: &Project,
+    progress: Value,
+    waiting: Vec<Value>,
+    changes: Vec<String>,
+    page: String,
+    errors: Vec<String>,
+) -> Value {
+    json!({
+        "name": p.name,
+        "path": p.path.to_string_lossy(),
+        "progress": progress,
+        "waiting": waiting,
+        "changes": changes,
+        "page": page,
+        "error": if errors.is_empty() { Value::Null } else { Value::String(errors.join("; ")) },
+    })
+}
+
+const KIND_JA: &[(&str, &str)] = &[
+    ("approval", "承認"),
+    ("manual", "人の確認"),
+    ("decision", "判断"),
+    ("question", "質問"),
+];
+
+/// 人が読む形（1 画面）。
+pub fn render(projects: &[Value]) -> String {
+    let mut o = String::new();
+    if projects.is_empty() {
+        o.push_str("登録したプロジェクトがありません。gekidan project add <パス> --name <名前> で登録してください。\n");
+        return o;
+    }
+    for (i, p) in projects.iter().enumerate() {
+        if i > 0 {
+            o.push('\n');
+        }
+        o.push_str(&format!("■ {}  {}\n", s(p, "name"), s(p, "path")));
+        let pr = &p["progress"];
+        if let Some(by) = pr.get("by_status").and_then(Value::as_object) {
+            let parts: Vec<String> = by.iter().map(|(k, v)| format!("{k} {}", v)).collect();
+            let n = pr.get("scenarios").cloned().unwrap_or(json!(0));
+            if parts.is_empty() {
+                o.push_str(&format!("  進み: シナリオ {n} 本\n"));
+            } else {
+                o.push_str(&format!(
+                    "  進み: シナリオ {n} 本（{}）\n",
+                    parts.join("・")
+                ));
+            }
+        }
+        if let Some(q) = pr.get("fix_queue").and_then(Value::as_array) {
+            if q.is_empty() {
+                o.push_str("  修正ループの順番待ち: なし\n");
+            } else {
+                o.push_str(&format!("  修正ループの順番待ち（{} 件）:\n", q.len()));
+                for (n, it) in q.iter().enumerate() {
+                    o.push_str(&format!(
+                        "    {}. {} — {}\n       入った理由: {}\n",
+                        n + 1,
+                        s(it, "scenario"),
+                        s(it, "summary"),
+                        s(it, "reason")
+                    ));
+                }
+            }
+        }
+        if let Some(w) = pr.get("watch").filter(|w| w.is_object()) {
+            let daemon = match w.get("daemon_pid").and_then(Value::as_u64) {
+                Some(pid) => format!("動いている（pid {pid}）"),
+                None => "止まっている".into(),
+            };
+            let now = if w.get("running_now").is_some_and(|v| !v.is_null()) {
+                "走っている"
+            } else {
+                "なし"
+            };
+            let periodic = if w.get("periodic").and_then(Value::as_bool).unwrap_or(false) {
+                format!(
+                    "登録あり（{} 件）",
+                    w.get("periodic_watches").cloned().unwrap_or(json!(0))
+                )
+            } else {
+                "未登録".into()
+            };
+            o.push_str(&format!(
+                "  見張り: デーモン {daemon}・いまの見張り {now}・定期の見張り {periodic}\n"
+            ));
+        }
+        let waiting: Vec<&Value> = p
+            .get("waiting")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().collect())
+            .unwrap_or_default();
+        if waiting.is_empty() {
+            o.push_str("  自分待ち: なし\n");
+        } else {
+            o.push_str(&format!("  自分待ち（{} 件）:\n", waiting.len()));
+            for w in waiting {
+                let k = s(w, "kind");
+                let ja = KIND_JA
+                    .iter()
+                    .find(|(e, _)| *e == k)
+                    .map(|(_, j)| *j)
+                    .unwrap_or(k);
+                o.push_str(&format!(
+                    "    [{ja}] {}\n       次: {}\n",
+                    s(w, "summary"),
+                    s(w, "next")
+                ));
+            }
+        }
+        let changes: Vec<&str> = p
+            .get("changes")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        if !changes.is_empty() {
+            o.push_str(&format!(
+                "  頼んで足した行・変えた行（直近 {CHANGES_DAYS} 日）:\n"
+            ));
+            for c in changes {
+                o.push_str(&format!("    {c}\n"));
+            }
+        }
+        o.push_str(&format!("  ページ: {}\n", s(p, "page")));
+        if let Some(e) = p.get("error").and_then(Value::as_str) {
+            o.push_str(&format!("  読めなかったもの: {e}\n"));
+        }
+    }
+    o
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn quoting_keeps_plain_paths_and_quotes_spaces() {
+        assert_eq!(sh_quote("/tmp/a"), "/tmp/a");
+        assert_eq!(sh_quote("/tmp/a b"), "'/tmp/a b'");
+        assert_eq!(sh_quote("it's"), r"'it'\''s'");
+    }
+
+    #[test]
+    fn a_missing_folder_gives_an_error_and_the_rest() {
+        let p = Project {
+            name: "x".into(),
+            path: "/nonexistent/gekidan-test".into(),
+        };
+        let v = collect(&p, 0);
+        assert!(v["error"].as_str().unwrap().contains("見つかりません"));
+        assert!(v["page"].as_str().unwrap().contains("daihon view"));
+    }
+
+    #[test]
+    fn queue_items_carry_a_reason() {
+        let q = json!({"scenario":"a","summary":"s","at":"2026-12-06T00:00:00Z","checks":[{"id":"s1-c1","reason":"落ちた"}]});
+        let v = queue_item(&q);
+        assert!(v["reason"].as_str().unwrap().contains("s1-c1: 落ちた"));
+    }
+}
