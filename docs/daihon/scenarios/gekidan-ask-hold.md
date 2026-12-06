@@ -26,13 +26,13 @@ id: gekidan-ask-hold
   - title: 人が読む返事に、預かったことと書き始める見込みが出る
 
 ### Step 2: 待つ役がいないとき・書けなかったとき
-- [auto] s2-c1: リポジトリのルートで s1-c1 と同じ準備をし、同じ頼みを `--json` 付きで実行して、`kill <out.json の .held.waiter_pid>` で待つ役を止めてから、`kill $P` で回している役も止める。`sleep 5` のあと `$D/calls` が無いことを確かめ、`git -C "$D/app" status --porcelain` を控えて、`GEKIDAN_HOLD_POLL=1s "$G" status --json > "$D/st1.json"` を実行し、すぐにもう一度 `git -C "$D/app" status --porcelain` を実行する。続けて `$D/calls` ができるまで（最大 30 秒）待ち、`"$G" status --json` が `held` を空と出すまで（最大 30 秒）待つ → 待つ役を止めたあとの `sleep 5` のあいだ `$D/calls` は無い。`st1.json` の `app` の `progress.held` は 1 個。`gekidan status` の直前と直後の `git status --porcelain` の出力が同じ。そのあと `$D/calls` が 1 行になり、`held` が空になる
+- [auto] s2-c1: リポジトリのルートで s1-c1 と同じ準備をし、同じ頼みを `--json` 付きで実行して、`kill <out.json の .held.waiter_pid>` で待つ役を止めてから、`kill $P` で回している役も止める。`sleep 5` のあと `$D/calls` が無いことを確かめ、`git -C "$D/app" status --porcelain` を控えて、`GEKIDAN_HOLD_POLL=1s "$G" status --json > "$D/st1.json"` を実行し、すぐにもう一度 `git -C "$D/app" status --porcelain` を実行する。続けて `$D/calls` ができるまで（最大 30 秒）待ち、`"$G" status --json` が `held` を空と出すまで（最大 30 秒）待つ。スクリプトの書き方: 場所は全部変数で持つ（`$D`・`$G`・`$ROOT`・`$GEKIDAN_HOME`）。ホームディレクトリ・一時フォルダ・リポジトリのルートの絶対パスを、スクリプトの本文に文字として書かない。登録の置き場の下は `"$GEKIDAN_HOME"/held` の形で指し、`$D` のあとに `/home/` を続けて書かない（波かっこや引用符のあとに `/home/` が続くと、絶対パスと見なされて置かれない）。預かりの数と中身は `gekidan status --json` の `progress.held` で見て、預かりのファイルは直接読まない。出力に出るプロジェクトの場所とは比べず、比べるときはプロジェクトの名前 `app` か変数から作った値で比べる。`/private` を前に足す書き方もしない → 待つ役を止めたあとの `sleep 5` のあいだ `$D/calls` は無い。`st1.json` の `app` の `progress.held` は 1 個。`gekidan status` の直前と直後の `git status --porcelain` の出力が同じ。そのあと `$D/calls` が 1 行になり、`held` が空になる
   - covers: r4, r5
   - title: 待つ役がいない預かりは、様子を見たときに待つ役が起こし直される
-- [auto] s2-c2: リポジトリのルートで s1-c1 と同じ準備をし、代役を、起動のたびに `$D/calls` に 1 行足し、一覧の `### セッション` の行の直後に ``- `session-broken` P1 solo-dev セッションを壊す`` という形の合わない 1 行を足すだけのものにして、同じ頼みを `--json` 付きで実行し、`kill $P` で止める。`$D/calls` ができるまで（最大 30 秒）待ち、`sleep 5` のあと `"$G" status --json > "$D/st.json"` を実行する → `$D/calls` は 1 行のまま（書けなかった預かりを何度も書かない）。`st.json` の `app` の `progress.held` が 1 個で、`error` が空でない文字列。`kantoku fix --queue --json --root "$D/app"` に `session-broken` の項目が無い
+- [auto] s2-c2: リポジトリのルートで s1-c1 と同じ準備をし、代役を、起動のたびに `$D/calls` に 1 行足し、一覧の `### セッション` の行の直後に ``- `session-broken` P1 solo-dev セッションを壊す`` という形の合わない 1 行を足すだけのものにして、同じ頼みを `--json` 付きで実行し、`kill $P` で止める。`$D/calls` ができるまで（最大 30 秒）待ち、`sleep 5` のあと `"$G" status --json > "$D/st.json"` を実行する。スクリプトの書き方: 場所は全部変数で持つ（`$D`・`$G`・`$ROOT`・`$GEKIDAN_HOME`）。ホームディレクトリ・一時フォルダ・リポジトリのルートの絶対パスを、スクリプトの本文に文字として書かない。登録の置き場の下は `"$GEKIDAN_HOME"/held` の形で指し、`$D` のあとに `/home/` を続けて書かない（波かっこや引用符のあとに `/home/` が続くと、絶対パスと見なされて置かれない）。預かりの数と中身は `gekidan status --json` の `progress.held` で見て、預かりのファイルは直接読まない。出力に出るプロジェクトの場所とは比べず、比べるときはプロジェクトの名前 `app` か変数から作った値で比べる。`/private` を前に足す書き方もしない → `$D/calls` は 1 行のまま（書けなかった預かりを何度も書かない）。`st.json` の `app` の `progress.held` が 1 個で、`error` が空でない文字列。`kantoku fix --queue --json --root "$D/app"` に `session-broken` の項目が無い
   - covers: r3, r4
   - title: 預かりが書けなかったら、預かりと理由が残り、くり返さない
-- [auto] s2-c3: リポジトリのルートで s1-c1 と同じ準備をし、同じ頼みを `--json` 付きで実行してから、`sleep 3` のあと、`.kantoku/auto-fix-running.json` の `pid` を、`sleep 60 & P2=$!` で作った別の動いているプロセスに書き換えて、`kill $P` で最初のプロセスを止める。`sleep 5` のあと `$D/calls` が無いことと、`"$G" status --json` の `held` が 1 個であることを確かめ、`kill $P2` で止めて、`$D/calls` ができるまで（最大 30 秒）待つ → 印が残っているあいだ（`P2` が動いているあいだ）`$D/calls` は無く、`held` は 1 個。`P2` を止めたあと `$D/calls` が 1 行になる
+- [auto] s2-c3: リポジトリのルートで s1-c1 と同じ準備をし、同じ頼みを `--json` 付きで実行してから、`sleep 3` のあと、`.kantoku/auto-fix-running.json` の `pid` を、`sleep 60 & P2=$!` で作った別の動いているプロセスに書き換えて、`kill $P` で最初のプロセスを止める。`sleep 5` のあと `$D/calls` が無いことと、`"$G" status --json` の `held` が 1 個であることを確かめ、`kill $P2` で止めて、`$D/calls` ができるまで（最大 30 秒）待つ。スクリプトの書き方: 場所は全部変数で持つ（`$D`・`$G`・`$ROOT`・`$GEKIDAN_HOME`）。ホームディレクトリ・一時フォルダ・リポジトリのルートの絶対パスを、スクリプトの本文に文字として書かない。登録の置き場の下は `"$GEKIDAN_HOME"/held` の形で指し、`$D` のあとに `/home/` を続けて書かない（波かっこや引用符のあとに `/home/` が続くと、絶対パスと見なされて置かれない）。預かりの数と中身は `gekidan status --json` の `progress.held` で見て、預かりのファイルは直接読まない。出力に出るプロジェクトの場所とは比べず、比べるときはプロジェクトの名前 `app` か変数から作った値で比べる。`/private` を前に足す書き方もしない → 印が残っているあいだ（`P2` が動いているあいだ）`$D/calls` は無く、`held` は 1 個。`P2` を止めたあと `$D/calls` が 1 行になる
   - covers: r2, r3
   - title: 次の修正ループが始まっていたら、預かりは残って次に空くのを待つ
 
@@ -52,8 +52,11 @@ id: gekidan-ask-hold
 - gekidan-answer の答えも、この行の預かりの仕組みで預かる（gekidan-answer の r6）。
 - チェックはデーモンを立てず、`.kantoku/auto-fix-running.json` を手で置いて、デーモンが回しているのに見立てる（sakka-busy-refuse の s1-c1 と同じ形）。写しの中で印を置くのは試験の準備。代役のエージェントで確かめ、本物のモデルは呼ばない。
 - 直す前の入口では、`sakka brief` が 75 で断ると頼みが失敗に終わる（預からない）ので、s1-c1〜s2-c3 は落ちる。s3-c1 は当たる文が無いので落ちる。
+- 2026-12-07: s2 の 3 つのチェックは、見張りの強いモデルが書いた再実行用スクリプトが 2 回の見張りで 2 回とも「絶対パスが入っている」検査に引っかかって置かれず、確かめられないまま dev に入っていた（とりまとめ役の事実）。確かめる中身（期待）は変えずに、場所を変数で持ち、絶対パスを文字として書かない書き方を操作の文に足した（代理の答えの案を Sakka が言い直したもの）。
+- そのとき Sakka が検査の決まり（Kantoku の redact）を読んで見つけた候補（確かめていない）: 検査は `/home/` の直前が名前の文字・`/`・`~`・`$` でなければ、そこからをホームディレクトリと見なす。準備 G の登録の置き場は `$D/home` なので、`$D` を波かっこや引用符で囲んだあとに `/home/held` と続けた行が当たった見込みがある（s1 の 2 つは置き場の下を直接指さないので通った、と読める）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中で、ファイルを見てコマンドを呼ぶだけ）。
 - 前提（after）: gekidan-ask（頼む流れ）・sakka-busy-refuse（75 で断る口）。
 
 ## 変更の要約
 - 2026-12-06: 回しているあいだの頼みを預かり、空いたら書く確かめを書いた
+- 2026-12-07: 待つ役・書けない・次が始まった確かめに、絶対パスを書かない書き方を足した
