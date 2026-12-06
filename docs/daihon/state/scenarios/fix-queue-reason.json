@@ -1,0 +1,162 @@
+{
+  "daihon": 2,
+  "scenario": "fix-queue-reason",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T18:19:11+09:00",
+        "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+          "exit_code": 0,
+          "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:58:49+09:00",
+          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: page.html に「修正ループの順番待ち <b>1</b> 件」が無い（作るの項目が順番待ちに数えられていない）（強いモデルの所見: reason=build・checks 空の session-start を fix-queue.json に入れて daihon view を実行したが、page.html に「修正ループの順番待ち <b>1</b> 件」が無かった（「順番待ち」の文字自体が無い）。daihon validate は exit=0 で fix-queue のエラーの行は無かった）",
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+            "exit_code": 1,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0\nNG: page.html に「修正ループの順番待ち <b>1</b> 件」が無い（作るの項目が順番待ちに数えられていない）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:03:44+09:00",
+          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T18:19:11+09:00",
+        "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+          "exit_code": 0,
+          "log": "書き出しました: $TMPDIR/tmp.qXlvjnmBFI/page.html"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:59:28+09:00",
+          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+          "evidence": {
+            "summary": "見本を写して fix-queue.json に reason=build・checks 空の done-notify と cloud-sync だけを書き、daihon view を実行すると page.html に「修正ループの順番待ち」が無かった（ただし s1-c1 はいまの道具で落ちており、作るの項目そのものがまだ数えられていない可能性がある）",
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.swsiIoxCPE/page.html"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:03:44+09:00",
+          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.wbx7IDwQh8/page.html"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T18:19:11+09:00",
+        "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+          "exit_code": 0,
+          "log": "書き出しました: $TMPDIR/tmp.vv6IZ1f3bJ/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T18:00:05+09:00",
+          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+          "evidence": {
+            "summary": "見本を写して reason の無い項目 2 つ（落ちている session-handoff/s2-c1、通っている session-start/s1-c1）だけを fix-queue.json に書き、daihon view を実行したところ、page.html に「修正ループの順番待ち <b>1</b> 件」があった",
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.MxtaAPwt8N/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:03:44+09:00",
+          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.qa9X2Q24Ja/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T18:19:11+09:00",
+        "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T18:00:28+09:00",
+          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 18.7 の範囲に reason が無い（強いモデルの所見: Daihon/docs/scenario-format.md の 18.7 の範囲に reason・build・failing が無く、build の項目がいつ外れるか（通った・人の確認待ち）も書かれていない（今までの形式と、入れたチェックが落ちていなくなると外れるという説明だけ））",
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 18.7 の範囲に reason が無い\nNG: 18.7 の範囲に build が無い\nNG: 18.7 の範囲に failing が無い\nNG: 18.7 の build を含む行に「通った」も「人の確認待ち」も無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:03:45+09:00",
+          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}
