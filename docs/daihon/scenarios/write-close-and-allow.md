@@ -18,10 +18,10 @@ Sakka と台本を書いているあいだに、オーナーが別の端末や�
 ## ステップ
 
 ### Step 1: 人の記録は注意に入れない
-- [auto] s1-c1: 目印（`DAIHON_AGENT`）の無いシェルで、リポジトリのルートで `ROOT=$(pwd); W=$ROOT/.tmp/try-write-human; rm -rf "$W" && mkdir -p "$W" && cp -R "$ROOT/Daihon/examples/v2" "$W/app" && cd "$W/app" && git init -q && git add -A && git -c user.name=sakka-test -c user.email=sakka-test@example.invalid commit -qm base` のあと、人が別の端末で記録する代わりに、目印の無い裏のシェルを 1 つ動かしておく（`$W/go` ができるのを最長 60 秒待ち、できたら `$W/app` で `PATH="$ROOT/.tools/bin:$PATH" daihon check done-notify s2-c2 --pass --device test-display && PATH="$ROOT/.tools/bin:$PATH" daihon approve persona two-machine-dev` を打って、その終了コードを `$W/done` に書く）。偽の Sakka を `SAKKA_AGENT_CMD="sh -c 'touch $W/go; i=0; until [ -e $W/done ] || [ \$i -ge 300 ]; do sleep 0.2; i=\$((i+1)); done'"`（合図を置いて、裏のシェルが済むのを待つだけ）にして、`PATH="$ROOT/.tools/bin:$PATH" sakka write --root . --no-commit > "$W/out1.txt" 2>&1; echo $? > "$W/out1.code"` を実行する → `done` と `out1.code` の中身がどちらも `0` で、`out1.txt` に「Sakka が書かない場所」を含む行が無く、「人の記録」を含む行があり、`daihon/state/scenarios/done-notify.json` と `daihon/state/approvals.json` がどちらも出ている
+- [auto] s1-c1: 始めに環境変数 `DAIHON_AGENT` が空でないかを確かめ、空でなければ、目印を外さず（`unset` も `env -u` も使わず）に何も変えないまま「この環境では確かめられない」（終了コード 77）で終わる。空のときだけ、リポジトリのルートで `ROOT=$(pwd); W=$ROOT/.tmp/try-write-human; rm -rf "$W" && mkdir -p "$W" && cp -R "$ROOT/Daihon/examples/v2" "$W/app" && cd "$W/app" && git init -q && git add -A && git -c user.name=sakka-test -c user.email=sakka-test@example.invalid commit -qm base` のあと、人が別の端末で記録する代わりに、目印の無い裏のシェルを 1 つ動かしておく（`$W/go` ができるのを最長 60 秒待ち、できたら `$W/app` で `PATH="$ROOT/.tools/bin:$PATH" daihon check done-notify s2-c2 --pass --device test-display && PATH="$ROOT/.tools/bin:$PATH" daihon approve persona two-machine-dev` を打って、その終了コードを `$W/done` に書く）。偽の Sakka を `SAKKA_AGENT_CMD="sh -c 'touch $W/go; i=0; until [ -e $W/done ] || [ \$i -ge 300 ]; do sleep 0.2; i=\$((i+1)); done'"`（合図を置いて、裏のシェルが済むのを待つだけ）にして、`PATH="$ROOT/.tools/bin:$PATH" sakka write --root . --no-commit > "$W/out1.txt" 2>&1; echo $? > "$W/out1.code"` を実行する → `done` と `out1.code` の中身がどちらも `0` で、`out1.txt` に「Sakka が書かない場所」を含む行が無く、「人の記録」を含む行があり、`daihon/state/scenarios/done-notify.json` と `daihon/state/approvals.json` がどちらも出ている
   - covers: r1
   - title: 対話の最中の人の記録と承認は、注意でなく「人の記録」として出る
-- [auto] s1-c2: 目印の無いシェルで、リポジトリのルートで、s1-c1 と同じ準備と裏のシェルを `W=$ROOT/.tmp/try-write-mixed` で用意し、裏のシェルが打つコマンドを `daihon check done-notify s2-c2 --pass --device test-display` だけにする。偽の Sakka は、s1-c1 と同じく合図を置いて裏のシェルが済むのを待ったあと、`echo >> daihon/state/approvals.json` を打つ。同じ `sakka write` を実行し、出力を `$W/out2.txt` に受ける → `done` の中身が `0` で、`sakka write` の終了コードが 0 で、`out2.txt` に「注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:」の行があり、そのすぐ後に続く、半角空白 2 つで始まる行の中に `daihon/state/approvals.json` があって `done-notify.json` は無い。`done-notify.json` は、「人の記録」を含む行か、そのすぐ後に続く行に出ている
+- [auto] s1-c2: 始めに環境変数 `DAIHON_AGENT` が空でないかを確かめ、空でなければ、目印を外さず（`unset` も `env -u` も使わず）に何も変えないまま「この環境では確かめられない」（終了コード 77）で終わる。空のときだけ、リポジトリのルートで、s1-c1 と同じ準備と裏のシェルを `W=$ROOT/.tmp/try-write-mixed` で用意し、裏のシェルが打つコマンドを `daihon check done-notify s2-c2 --pass --device test-display` だけにする。偽の Sakka は、s1-c1 と同じく合図を置いて裏のシェルが済むのを待ったあと、`echo >> daihon/state/approvals.json` を打つ。同じ `sakka write` を実行し、出力を `$W/out2.txt` に受ける → `done` の中身が `0` で、`sakka write` の終了コードが 0 で、`out2.txt` に「注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:」の行があり、そのすぐ後に続く、半角空白 2 つで始まる行の中に `daihon/state/approvals.json` があって `done-notify.json` は無い。`done-notify.json` は、「人の記録」を含む行か、そのすぐ後に続く行に出ている
   - covers: r3, r4
   - title: 人の記録とそれ以外が混ざると、それ以外だけが注意に出る
 
@@ -29,7 +29,7 @@ Sakka と台本を書いているあいだに、オーナーが別の端末や�
 - [auto] s2-c1: リポジトリのルートで、s1-c1 と同じ準備を `W=$ROOT/.tmp/try-write-forged` で行い、さらに `cp -R "$ROOT/Daihon/examples/v2" "$W/other" && cd "$W/other" && git init -q && PATH="$ROOT/.tools/bin:$PATH" daihon check done-notify s2-c2 --pass --device test-display && cd "$W/app"` で、別の写しに人の記録を作っておく。そのあと偽の Sakka を `SAKKA_AGENT_CMD="sh -c 'cp ../other/daihon/state/scenarios/done-notify.json daihon/state/scenarios/done-notify.json'"`（`by: human` の入った記録を、人の口を通さずに写すだけ）にして同じ `sakka write` を実行し、出力を `$W/out3.txt` に受ける → 終了コードが 0 で、`out3.txt` に「注意: Sakka が書かない場所（state/）」の行があり、そのすぐ後に続く、半角空白 2 つで始まる行の中に `daihon/state/scenarios/done-notify.json` がある
   - covers: r2
   - title: 中身に by: human があっても、人の口を通らない書き換えは注意に出る
-- [auto] s2-c2: 目印の無いシェルで、リポジトリのルートで、s1-c1 と同じ準備と裏のシェルを `W=$ROOT/.tmp/try-write-after-human` で用意し、裏のシェルが打つコマンドを `daihon check done-notify s2-c2 --pass --device test-display` だけにする。偽の Sakka は、s1-c1 と同じく合図を置いて裏のシェルが済むのを待ったあと、`echo >> daihon/state/scenarios/done-notify.json` を打つ（人が記録したあとに、同じファイルをほかが書き換える）。同じ `sakka write` を実行し、出力を `$W/out4.txt` に受ける → `done` の中身が `0` で、`sakka write` の終了コードが 0 で、`out4.txt` に「注意: Sakka が書かない場所（state/）」の行があり、そのすぐ後に続く、半角空白 2 つで始まる行の中に `daihon/state/scenarios/done-notify.json` がある
+- [auto] s2-c2: 始めに環境変数 `DAIHON_AGENT` が空でないかを確かめ、空でなければ、目印を外さず（`unset` も `env -u` も使わず）に何も変えないまま「この環境では確かめられない」（終了コード 77）で終わる。空のときだけ、リポジトリのルートで、s1-c1 と同じ準備と裏のシェルを `W=$ROOT/.tmp/try-write-after-human` で用意し、裏のシェルが打つコマンドを `daihon check done-notify s2-c2 --pass --device test-display` だけにする。偽の Sakka は、s1-c1 と同じく合図を置いて裏のシェルが済むのを待ったあと、`echo >> daihon/state/scenarios/done-notify.json` を打つ（人が記録したあとに、同じファイルをほかが書き換える）。同じ `sakka write` を実行し、出力を `$W/out4.txt` に受ける → `done` の中身が `0` で、`sakka write` の終了コードが 0 で、`out4.txt` に「注意: Sakka が書かない場所（state/）」の行があり、そのすぐ後に続く、半角空白 2 つで始まる行の中に `daihon/state/scenarios/done-notify.json` がある
   - covers: r2
   - title: 人の記録のあとにほかが書き換えたファイルは、注意に出る
 
@@ -58,6 +58,7 @@ Sakka と台本を書いているあいだに、オーナーが別の端末や�
   - 期待は変えていない。足したのは、裏のシェルの記録が終了コード 0 で済んだこと（`done` の中身）だけ。待つのは最長 60 秒にして、裏のシェルが動かなくても止まらないようにした。
   - 3 つとも、打つ環境に目印があると裏のシェルの記録が断られる。そのときは「この環境では確かめられない」（終了コード 77）として、目印を外して打たない。見張りの再実行用スクリプトには、Kantoku が目印を付けない（Kantoku の README）。
   - 3 つは定義が変わるので検証待ちに戻る（とりまとめ役の依頼の範囲）。再実行用スクリプトは作り直しになる。
+- 2026-12-06（昼）: 上の「目印があれば終了コード 77 で終わり、目印を外さない」決まりを、メモでなく s1-c1・s1-c2・s2-c2 の文の書き出しに入れた。見張りの強いモデルが書いた再実行用スクリプトが、3 つとも先頭で `unset DAIHON_AGENT` を打っていたため（とりまとめ役が確かめた事実。スクリプトはチェックの文から書かれる）。期待は変えていない。3 つはまた検証待ちに戻る。
 - s2-c1・s2-c2 は、直す前の道具でも通る（いまの決まりを守るためのチェック）。「`by: human` の項目で見分ける」「場所だけで見分けてハッシュを見ない」直し方を止めるために置いた。s1-c1・s1-c2 は、直す前の道具では注意に人の記録のファイルが出るので落ちる。
 - #29 の決め方（とりまとめ役のお勧めどおり）: README に書くだけにした。`sakka write` が対応しているエージェントに自分で許しを付ける案は入れない（`SAKKA_AGENT_CMD` の決まりは変えない。オーナー「SAKKA_AGENT_CMD の決まりは、変えないでください」）。README で足りるかを先に見る。
   - 一覧には、スキルとプロンプトが打たせるコマンドに、プロンプトに中身が入っていて打たなくてよい `daihon spec` と、スキルを直接読み込んだときに打つ `sakka prompt` と、新しいプロジェクトで同意をもらって打つ `daihon init` も入れた（どれも打たせることがあるため）。読むだけの `git status`・`git diff`・`git log` は、スキルは打たせないが、12/3 の実行でエージェントが自分の判断で打とうとして止まったので入れた。
@@ -70,3 +71,4 @@ Sakka と台本を書いているあいだに、オーナーが別の端末や�
 ## 変更の要約
 - 2026-12-06: 人の記録を注意から分ける確かめと、対話なしで許すコマンドの確かめを書いた
 - 2026-12-06: 人の記録を、Sakka のエージェントでなく別の裏のシェルで作る形に直した
+- 2026-12-06: 目印のある環境では目印を外さずに打たずに終わると、3 つの確認の文に書いた
