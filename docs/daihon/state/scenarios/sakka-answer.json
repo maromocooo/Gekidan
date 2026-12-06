@@ -1,0 +1,198 @@
+{
+  "daihon": 2,
+  "scenario": "sakka-answer",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T17:26:04+09:00",
+        "def_hash": "sha256:7a6267420316316e70975a7c1ff720d29bf426d0059a24a4a388bce8e89ca700",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-answer/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:00:49+09:00",
+          "def_hash": "sha256:7a6267420316316e70975a7c1ff720d29bf426d0059a24a4a388bce8e89ca700",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: sakka answer の終了コードが 0 でない（exit=2）: error: unrecognized subcommand 'answer'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'.（強いモデルの所見: 準備の sakka brief は exit=0 で S・Q1・Q2 を取れたが、sakka answer は「unrecognized subcommand 'answer'」で exit=2 になり、代役は起動せず calls2・out2.json・prompt2.txt もできなかった（Sakka に answer がまだ無い））",
+            "script": "docs/daihon/state/scripts/sakka-answer/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: sakka answer の終了コードが 0 でない（exit=2）: error: unrecognized subcommand 'answer'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'. \nNG: calls2 ができていない（代役が起動していない）\nNG: out2.json が JSON として読めない\nNG: prompt2.txt ができていない（代役が起動していないか SAKKA_PROMPT_FILE が無い）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T17:08:09+09:00",
+          "def_hash": "sha256:7a6267420316316e70975a7c1ff720d29bf426d0059a24a4a388bce8e89ca700",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/sakka-answer/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T17:26:05+09:00",
+        "def_hash": "sha256:b111fb0d649acf460584a9a9508fc9d03052d92c1b777e0f133a9736bb863911",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-answer/s1-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0\nsessions exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:02:05+09:00",
+          "def_hash": "sha256:b111fb0d649acf460584a9a9508fc9d03052d92c1b777e0f133a9736bb863911",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s1-c1 の手順の sakka answer の終了コードが 0 でない（exit=2）: error: unrecognized subcommand 'answer'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'.（強いモデルの所見: s1-c1 の手順の `sakka answer` が「unrecognized subcommand 'answer'」（exit=2）で落ち、Sakka にまだ `sakka answer` が無いため、out3.json・sessions・prompt3.txt・session_dir を確かめるところまで進めない）",
+            "script": "docs/daihon/state/scripts/sakka-answer/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: s1-c1 の手順の sakka answer の終了コードが 0 でない（exit=2）: error: unrecognized subcommand 'answer'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'."
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T17:08:11+09:00",
+          "def_hash": "sha256:b111fb0d649acf460584a9a9508fc9d03052d92c1b777e0f133a9736bb863911",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/sakka-answer/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nsessions exit=0"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T17:26:06+09:00",
+        "def_hash": "sha256:a387a186801bd1b7666bf7cd390474431429698c8ec2790b4776db0375fedcc5",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-answer/s2-c1.sh",
+          "exit_code": 0,
+          "log": "(a) exit=2\n(b) exit=2\n(c) exit=2\n(d) exit=2"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:08:58+09:00",
+          "def_hash": "sha256:a387a186801bd1b7666bf7cd390474431429698c8ec2790b4776db0375fedcc5",
+          "evidence": {
+            "summary": "sakka brief で問答を作ったあと、sakka answer を (a) 無い id q-nope、(b) answer が maybe、(c) other で text 無し、(d) 無い問答 no-such-session の 4 つで実行し、4 回とも exit=2 で、(a) の出力に q-nope があり、calls-bad はできず、git rev-parse HEAD と sakka sessions --json の出力は控えと同じだった",
+            "script": "docs/daihon/state/scripts/sakka-answer/s2-c1.sh",
+            "exit_code": 0,
+            "log": "(a) exit=2\n(b) exit=2\n(c) exit=2\n(d) exit=2"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T17:26:07+09:00",
+        "def_hash": "sha256:0f063964e5fbba9a79833862d02e1fe87920c4ec662485e90705603756336399",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-answer/s2-c2.sh",
+          "exit_code": 0,
+          "log": "answer exit=0\n--- sakka answer で起動した claude の引数（長いものを除く）\n-p\n--permission-mode\nacceptEdits\n--allowedTools\nRead Edit Write Glob Grep Bash(daihon status:*) Bash(daihon validate:*) Bash(daihon diff:*) Bash(daihon spec:*) Bash(daihon init:*) Bash(sakka validate:*) Bash(sakka summary:*) Bash(sakka prompt:*) Bash(kantoku spike list:*) Bash(kantoku manual:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*)"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:09:46+09:00",
+          "def_hash": "sha256:0f063964e5fbba9a79833862d02e1fe87920c4ec662485e90705603756336399",
+          "evidence": {
+            "summary": "sakka brief のあと既定の claude で sakka answer を回すと（exit=0）偽の claude が起動し、2000 文字以下の引数は -p・--permission-mode・acceptEdits・--allowedTools・道具の一覧だけで、--resume・--continue・-c・-r と同じ引数は無かった",
+            "script": "docs/daihon/state/scripts/sakka-answer/s2-c2.sh",
+            "exit_code": 0,
+            "log": "answer exit=0\n--- sakka answer で起動した claude の引数（長いものを除く）\n-p\n--permission-mode\nacceptEdits\n--allowedTools\nRead Edit Write Glob Grep Bash(daihon status:*) Bash(daihon validate:*) Bash(daihon diff:*) Bash(daihon spec:*) Bash(daihon init:*) Bash(sakka validate:*) Bash(sakka summary:*) Bash(sakka prompt:*) Bash(kantoku spike list:*) Bash(kantoku manual:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*)"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T17:26:07+09:00",
+        "def_hash": "sha256:a99fc17ebcb4a76335d808b51f8abab7f20ac721bfb9eb6973c56fae30e14921",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-answer/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 34:- 依頼や答えを台本のメモに写すときは、本人の答えと代理の答えを書き分ける（`sakka answer` のプロンプトでは、答えの行に【本人の答え】【代理の答え】の印がある）。代理の答え（依頼したエージェントなどが本人に代わって出したもの）は、メモに「代理の答え」と分かるように書く。あとで本人が覆すことがあるからです。"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:10:09+09:00",
+          "def_hash": "sha256:a99fc17ebcb4a76335d808b51f8abab7f20ac721bfb9eb6973c56fae30e14921",
+          "evidence": {
+            "summary": "grep -n '代理' Sakka/skills/sakka/SKILL.md` の出力の 34 行目に「答え」と「メモ」がどちらもあり（本人の答えと代理の答えを書き分けてメモに写す決まり）、再実行用スクリプトも続けて 2 回とも終了コード 0 だった",
+            "script": "docs/daihon/state/scripts/sakka-answer/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 34:- 依頼や答えを台本のメモに写すときは、本人の答えと代理の答えを書き分ける（`sakka answer` のプロンプトでは、答えの行に【本人の答え】【代理の答え】の印がある）。代理の答え（依頼したエージェントなどが本人に代わって出したもの）は、メモに「代理の答え」と分かるように書く。あとで本人が覆すことがあるからです。"
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T17:26:08+09:00",
+        "def_hash": "sha256:70f68c5bf5332093b5f3adbccc0a945989ed06ea39fdb517536ffc5a45101902",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-answer/s3-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 2 つの README に sakka answer・\"answers\"・\"by\"・proxy があり、英語の README のコードブロックの外にかなが無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T17:10:47+09:00",
+          "def_hash": "sha256:70f68c5bf5332093b5f3adbccc0a945989ed06ea39fdb517536ffc5a45101902",
+          "evidence": {
+            "summary": "Sakka/README.md と Sakka/README.ja.md のどちらにも sakka answer・\"answers\"・\"by\"・proxy があり、英語の README でかなが出るのは markdown の囲み（97〜103 行目）の中の 98 行目だけで、コードブロックの外には無い",
+            "script": "docs/daihon/state/scripts/sakka-answer/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README に sakka answer・\"answers\"・\"by\"・proxy があり、英語の README のコードブロックの外にかなが無い"
+          }
+        }
+      ]
+    }
+  }
+}
