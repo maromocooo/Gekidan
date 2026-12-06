@@ -27,7 +27,7 @@ id: sakka-agent-mark
   - title: 親にもう目印があるときは、その値のまま渡る
 
 ### Step 2: Sakka のエージェントからは人の記録にならない
-- [auto] s2-c1: 始めに環境変数 `DAIHON_AGENT` が空でないかを確かめ、空でなければ、目印を外さず（`unset` も `env -u` も使わず）に何も変えないまま「この環境では確かめられない」（終了コード 77）で終わる。空のときだけ、s1-c1 と同じ準備を `W=$ROOT/.tmp/try-sakka-refuse` で行い、`daihon/state/` の下を `$W/state-before` に写し、git の管理フォルダの `daihon/human-records.log` の行数（無ければ 0）を控えてから、偽の Sakka を `SAKKA_AGENT_CMD="sh -c 'daihon check done-notify s2-c2 --pass --device test-display; echo \$? > ../check.code; daihon approve persona two-machine-dev; echo \$? > ../approve.code'"` にして `sakka write --root . --no-commit > "$W/out.txt" 2>&1` を実行する → `check.code` と `approve.code` がどちらも `0` でなく、`out.txt` に `DAIHON_AGENT` を含む行がある。`daihon/state/` の下は `$W/state-before` と中身が同じで（`diff -r` で差が無い）、`daihon/human-records.log` の行数は控えと同じ。`out.txt` に「人の記録」を含む行は無い
+- [auto] s2-c1: 始めに環境変数 `DAIHON_AGENT` が空でないかを確かめ、空でなければ、目印を外さず（`unset` も `env -u` も使わず）に何も変えないまま「この環境では確かめられない」（終了コード 77）で終わる。空のときだけ、s1-c1 と同じ準備を `W=$ROOT/.tmp/try-sakka-refuse` で行い、`daihon/state/` の下を `$W/state-before` に写し、git の管理フォルダの `daihon/human-records.log` の行数（無ければ 0）を控えてから、偽の Sakka を `SAKKA_AGENT_CMD="sh -c 'daihon check done-notify s2-c2 --pass --device test-display; echo \$? > ../check.code; daihon approve persona two-machine-dev; echo \$? > ../approve.code'"` にして `sakka write --root . --no-commit > "$W/out.txt" 2>&1` を実行する → `check.code` と `approve.code` がどちらも `0` でなく、`out.txt` に `DAIHON_AGENT` を含む行がある。`daihon/state/` の下は `$W/state-before` と中身が同じで（`diff -r` で差が無い）、`daihon/human-records.log` の行数は控えと同じ。`out.txt` に「人の記録が対話のあいだにありました」を含む行は無い
   - covers: r3
   - title: Sakka のエージェントが打った人の確認と承認は、断られて何も残らない
 
@@ -55,7 +55,9 @@ id: sakka-agent-mark
 - スキルの案内（r5）は、Sakka の判断で入れた。とりまとめ役の見立てでは、エージェントの画面の中から人が打つコマンドも、エージェントの環境で走るので断られる（確かめてはいない）。オーナーが断られて迷わないように、案内の時点で「自分の端末で」と添える。1 章と 7 章の 4 の文は、write-close-and-allow の s3-c2（2 章と 7 章のインラインコードを集める）と skill-ask-example のチェックに触らないよう、新しいインラインコードを足さずに言葉だけ足す。
 - README の英語の文には、コードブロックの外にひらがなとカタカナを書かない（readme-english の s1-c1）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中で、子のプロセスに環境変数を 1 つ渡すだけ。Kantoku の開発役で同じことをしている）。P1 はオーナーの名指しで、v0.1.1 の前に入れるため。after は付けない（オーナーの指示）。
+- 2026-12-06（11:30 のあと）: 修正ループが開発役の「原因は台本」の報告で止まった（発見 `f-20261206-sakka-agent-mark-stuck-1`）。s2-c1 の最後の「「人の記録」を含む行は無い」が、Daihon の断りの文そのもの（「…人の記録はできません（環境変数 DAIHON_AGENT=… が付いています）…」。期待している `DAIHON_AGENT` の行と同じ 1 行）にも当たり、Daihon を変えない（r3）かぎり通らなかった（とりまとめ役が確かめた事実）。狙いは `sakka write` の締めの知らせが出ないことなので、その知らせの書き出し「人の記録が対話のあいだにありました」で見るように直した（とりまとめ役の代理回答どおり）。ほかの期待と、ほかの 5 つのチェックは変えていない。
 
 ## 変更の要約
 - 2026-12-06: Sakka が起動するエージェントの目印と、人の記録が断られる確かめを書いた
 - 2026-12-06: 目印のある環境では目印を外さずに打たずに終わると、3 つの確認の文に書いた
+- 2026-12-06: 断りの文に当たらないよう、締めの知らせが出ないことを知らせの文で見るように直した
