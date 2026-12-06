@@ -1,0 +1,308 @@
+{
+  "daihon": 2,
+  "scenario": "sakka-in-agent",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:46+09:00",
+        "def_hash": "sha256:cc08ceea2200ca34a07aec7f1738ed970c6452eaee658d9858328f6ff2a4b21a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:27:32+09:00",
+          "def_hash": "sha256:cc08ceea2200ca34a07aec7f1738ed970c6452eaee658d9858328f6ff2a4b21a",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: sakka brief の終了コードが 0 でない（exit=2）: error: unrecognized subcommand 'brief'    tip: a similar subcommand exists: 'write'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'.（強いモデルの所見: sakka brief を実行すると exit=2 で「unrecognized subcommand 'brief'」になり、out.json は JSON でなく、代役も起動しなかった（prompt.txt と mark.txt ができていない）。Sakka のソースにも brief はまだ無い）",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: sakka brief の終了コードが 0 でない（exit=2）: error: unrecognized subcommand 'brief'    tip: a similar subcommand exists: 'write'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'. \nNG: out.json が JSON として読めない\nNG: prompt.txt ができていない（代役が起動していないか SAKKA_PROMPT_FILE が無い）\nNG: mark.txt ができていない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T16:36:25+09:00",
+          "def_hash": "sha256:cc08ceea2200ca34a07aec7f1738ed970c6452eaee658d9858328f6ff2a4b21a",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:47+09:00",
+        "def_hash": "sha256:62f407450ca233198baf00e7695b996d734c76120dab02400c80199a992d39c7",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:28:36+09:00",
+          "def_hash": "sha256:62f407450ca233198baf00e7695b996d734c76120dab02400c80199a992d39c7",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: sakka brief の出力が JSON として読めない（exit=2）: error: unrecognized subcommand 'brief'    tip: a similar subcommand exists: 'write'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'.（強いモデルの所見: sakka brief が実装されておらず（unrecognized subcommand 'brief'、終了コード 2）、JSON も sakka: の commit も問答の記録もできない（実行ファイルはいまのソースと同じ））",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c2.sh",
+            "exit_code": 1,
+            "log": "exit=2\nNG: sakka brief の出力が JSON として読めない（exit=2）: error: unrecognized subcommand 'brief'    tip: a similar subcommand exists: 'write'  Usage: sakka [OPTIONS] [COMMAND]  For more information, try '--help'. \nNG: HEAD の題が sakka: で始まらない（base）\nNG: HEAD に daihon/ の外の .gitignore 以外のファイルがある（.daihon.toml ）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T16:36:26+09:00",
+          "def_hash": "sha256:62f407450ca233198baf00e7695b996d734c76120dab02400c80199a992d39c7",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:47+09:00",
+        "def_hash": "sha256:7f5255709fe1ed7f6846d9761c0768a6bffd2027dc99edd582ef635473b9e367",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c3.sh",
+          "exit_code": 0,
+          "log": "exit=1"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:37:18+09:00",
+          "def_hash": "sha256:7f5255709fe1ed7f6846d9761c0768a6bffd2027dc99edd582ef635473b9e367",
+          "evidence": {
+            "summary": "代役が形の合わない行（session-broken）を足すと、sakka brief --json は exit=1 で、.ok=false・.validate.errors=1・.commit.made=false を返し、git rev-parse HEAD は控えと同じだった（再実行用スクリプトは 2 回とも 0）",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c3.sh",
+            "exit_code": 0,
+            "log": "exit=1"
+          }
+        }
+      ]
+    },
+    "s1-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:48+09:00",
+        "def_hash": "sha256:b5878e8a9ba1ca6c59cbb73c82fa9ad58a7b4c704dc11205d3c3650e7794c835",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c4.sh",
+          "exit_code": 0,
+          "log": "exit=2\nexit=2"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:38:01+09:00",
+          "def_hash": "sha256:b5878e8a9ba1ca6c59cbb73c82fa9ad58a7b4c704dc11205d3c3650e7794c835",
+          "evidence": {
+            "summary": "見出しが `## メモ` だけの依頼のファイルでも存在しないファイルでも、sakka brief は exit=2 で終わり、代役は起動しなかった（mark.txt も prompt.txt もできていない）。1 つ目の出力（JSON と標準エラー）に「やってほしいこと」を含む見出しが無いという理由が出た",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s1-c4.sh",
+            "exit_code": 0,
+            "log": "exit=2\nexit=2"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:48+09:00",
+        "def_hash": "sha256:0bd61d3cb5906321dfd870cc7cb06474412a6e25b2cfaddfe41bce233f42d621",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s2-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nwhich.txt: oneshot"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:38:40+09:00",
+          "def_hash": "sha256:0bd61d3cb5906321dfd870cc7cb06474412a6e25b2cfaddfe41bce233f42d621",
+          "evidence": {
+            "summary": "SAKKA_AGENT_CMD と SAKKA_AGENT_ONESHOT_CMD の両方を入れて sakka brief を実行したら（exit=0）、$W/which.txt は oneshot の 1 行だけで、SAKKA_AGENT_CMD のコマンドは起動しなかった",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nwhich.txt: oneshot"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:49+09:00",
+        "def_hash": "sha256:8a9e9f23b79042fb3213151c64b0d46c16731159269a34168f2b94782545c8a6",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s2-c2.sh",
+          "exit_code": 0,
+          "log": "brief exit=0\nadd exit=2\n--- sakka brief の引数（長いものを除く）\n-p\n--permission-mode\nacceptEdits\n--allowedTools\nRead Edit Write Glob Grep Bash(daihon status:*) Bash(daihon validate:*) Bash(daihon diff:*) Bash(daihon spec:*) Bash(daihon init:*) Bash(sakka validate:*) Bash(sakka summary:*) Bash(sakka prompt:*) Bash(kantoku spike list:*) Bash(kantoku manual:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*)\n--- sakka add の引数（長いものを除く）\n-p\n--permission-mode\nplan"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:39:37+09:00",
+          "def_hash": "sha256:8a9e9f23b79042fb3213151c64b0d46c16731159269a34168f2b94782545c8a6",
+          "evidence": {
+            "summary": "偽の claude は 2 回起動した。sakka brief の引数（プロンプトの本文を除く）は -p・--permission-mode・acceptEdits・--allowedTools と許す道具の一覧で、plan・bypassPermissions・dangerously・daihon check・daihon approve を含む引数は無かった。sakka add の引数は -p・--permission-mode・plan で、今までどおり plan があった",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s2-c2.sh",
+            "exit_code": 0,
+            "log": "brief exit=0\nadd exit=2\n--- sakka brief の引数（長いものを除く）\n-p\n--permission-mode\nacceptEdits\n--allowedTools\nRead Edit Write Glob Grep Bash(daihon status:*) Bash(daihon validate:*) Bash(daihon diff:*) Bash(daihon spec:*) Bash(daihon init:*) Bash(sakka validate:*) Bash(sakka summary:*) Bash(sakka prompt:*) Bash(kantoku spike list:*) Bash(kantoku manual:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*)\n--- sakka add の引数（長いものを除く）\n-p\n--permission-mode\nplan"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:49+09:00",
+        "def_hash": "sha256:4af65a062edf55829a6b97dbfbe757f0c4cdd28755129dd9cf1b42439cdf2027",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s3-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:40:28+09:00",
+          "def_hash": "sha256:4af65a062edf55829a6b97dbfbe757f0c4cdd28755129dd9cf1b42439cdf2027",
+          "evidence": {
+            "summary": "呼ぶ側に DAIHON_AGENT=caller-x を付けて sakka brief --json を実行すると exit=0 で、mark.txt は caller-x、.approvals に「daihon approve persona night-dev」、.changes に「+ night-backup [P2] @night-dev: …」と「+ ペルソナ @night-dev」が出た（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s3-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:50+09:00",
+        "def_hash": "sha256:810cd073e59519dbf8d663565e332ca402628128979c884b024d5b2796c56767",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s3-c2.sh",
+          "exit_code": 0,
+          "log": "brief exit=0\nsessions --json exit=0\nsessions exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:41:22+09:00",
+          "def_hash": "sha256:810cd073e59519dbf8d663565e332ca402628128979c884b024d5b2796c56767",
+          "evidence": {
+            "summary": "sakka brief のあとの sakka sessions --json で、.sessions が 1 個、session が brief の .session と同じ、questions 2 個の id と question が brief と同じ、changes に「+ session-rename」で始まる行があり、人が読む出力にも「名前に使える文字を絞りますか？」と session-rename が出た（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s3-c2.sh",
+            "exit_code": 0,
+            "log": "brief exit=0\nsessions --json exit=0\nsessions exit=0"
+          }
+        }
+      ]
+    },
+    "s4-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:50+09:00",
+        "def_hash": "sha256:d2dc42e1d91257cee23c8ad8cb6caf3f200ec0a5e09aab42ebb82dd688d8e658",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s4-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 33:- 台本のメモ（`spec.md` の補足や詳細のメモなど）に依頼や答えを写すときは、個人の情報（名前、連絡先、メールの中身など）を入れない。台本に要る中身だけを、自分の言葉にして書く。台本は公開されることがあるからです。"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:41:42+09:00",
+          "def_hash": "sha256:d2dc42e1d91257cee23c8ad8cb6caf3f200ec0a5e09aab42ebb82dd688d8e658",
+          "evidence": {
+            "summary": "grep で SKILL.md の 33 行目が出て、その行に「メモ」「名前」「連絡先」「メール」がすべてあった",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 33:- 台本のメモ（`spec.md` の補足や詳細のメモなど）に依頼や答えを写すときは、個人の情報（名前、連絡先、メールの中身など）を入れない。台本に要る中身だけを、自分の言葉にして書く。台本は公開されることがあるからです。"
+          }
+        }
+      ]
+    },
+    "s4-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T16:57:50+09:00",
+        "def_hash": "sha256:63951545592076e532d4f20d0329e82921905cbe41ac36d9d4a8891104290c98",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/sakka-in-agent/s4-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T16:42:29+09:00",
+          "def_hash": "sha256:63951545592076e532d4f20d0329e82921905cbe41ac36d9d4a8891104290c98",
+          "evidence": {
+            "summary": "Sakka/README.md と Sakka/README.ja.md のどちらにも sakka brief・sakka sessions・sakka-questions・SAKKA_AGENT_ONESHOT_CMD・\"questions\"・\"changes\"・\"commit\" があり、英語の README のかな（97 行目「## やってほしいこと」）は ```markdown のコードブロックの中だけで、ブロックの外には無かった",
+            "script": "docs/daihon/state/scripts/sakka-in-agent/s4-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}

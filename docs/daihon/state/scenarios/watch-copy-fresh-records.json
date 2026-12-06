@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T16:07:53+09:00",
+        "at": "2026-12-06T16:55:24+09:00",
         "def_hash": "sha256:8de3f3df23c89611d8dd97f00bdcdb5bf3789ef6a078ca4dd049db6d2b8efb0d",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s1-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T00:02:32+09:00",
-          "def_hash": "sha256:8de3f3df23c89611d8dd97f00bdcdb5bf3789ef6a078ca4dd049db6d2b8efb0d",
-          "evidence": {
-            "summary": "見本の写しで見張りを 1 回走らせると、session-start/s1-c1 は passed、done-notify/s1-c2 は passed（ログは「OK: 前の結果を読めた」で NG: は無し）、notes.txt は base と edited-during-watch の 2 行、標準出力の done-notify/s1-c2 の行は「通った」だった（再実行用スクリプトは 2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s1-c1.sh",
-            "exit_code": 0,
-            "log": "見張りの終了コード: 0\n1 つ目の jq: passed\n2 つ目の jq:\npassed\nnull\nnotes.txt:\nbase\nedited-during-watch\n通った: 後ろのチェックが同じ見張りの前の結果を読み、作業中のフォルダの変更は写しに入らなかった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -236,6 +223,17 @@
             "exit_code": 0,
             "log": "見張りの終了コード: 0\n1 つ目の jq: passed\n2 つ目の jq:\npassed\nnull\nnotes.txt:\nbase\nedited-during-watch\n通った: 後ろのチェックが同じ見張りの前の結果を読み、作業中のフォルダの変更は写しに入らなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T16:07:53+09:00",
+          "def_hash": "sha256:8de3f3df23c89611d8dd97f00bdcdb5bf3789ef6a078ca4dd049db6d2b8efb0d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s1-c1.sh",
+            "exit_code": 0,
+            "log": "見張りの終了コード: 0\n1 つ目の jq: passed\n2 つ目の jq:\npassed\nnull\nnotes.txt:\nbase\nedited-during-watch\n通った: 後ろのチェックが同じ見張りの前の結果を読み、作業中のフォルダの変更は写しに入らなかった"
+          }
         }
       ]
     },
@@ -243,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T16:07:55+09:00",
+        "at": "2026-12-06T16:55:27+09:00",
         "def_hash": "sha256:65ced19872731211dc378edc20a068e7eb2588ed2c7adf04fe663ce207060f4e",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s2-c1.sh",
@@ -252,18 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T00:02:36+09:00",
-          "def_hash": "sha256:65ced19872731211dc378edc20a068e7eb2588ed2c7adf04fe663ce207060f4e",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s2-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 0\n1 つ目の jq: {\"merge\":\"ok\",\"newly_failed\":[]}\n2 つ目の jq: passed\n通った: 修正ループの見張り直しで s1-c2 が通り直した記録を読み、判定は merge してよい"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -472,6 +458,17 @@
             "exit_code": 0,
             "log": "kantoku fix の終了コード: 0\n1 つ目の jq: {\"merge\":\"ok\",\"newly_failed\":[]}\n2 つ目の jq: passed\n通った: 修正ループの見張り直しで s1-c2 が通り直した記録を読み、判定は merge してよい"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T16:07:55+09:00",
+          "def_hash": "sha256:65ced19872731211dc378edc20a068e7eb2588ed2c7adf04fe663ce207060f4e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 0\n1 つ目の jq: {\"merge\":\"ok\",\"newly_failed\":[]}\n2 つ目の jq: passed\n通った: 修正ループの見張り直しで s1-c2 が通り直した記録を読み、判定は merge してよい"
+          }
         }
       ]
     },
@@ -479,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T16:07:55+09:00",
+        "at": "2026-12-06T16:55:27+09:00",
         "def_hash": "sha256:5c2393c12ab2acaacde6d977810da720773f4c90bcff081a288d9abc67d9c8b1",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s3-c1.sh",
@@ -488,19 +485,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T00:03:08+09:00",
-          "def_hash": "sha256:5c2393c12ab2acaacde6d977810da720773f4c90bcff081a288d9abc67d9c8b1",
-          "evidence": {
-            "summary": "README.ja.md の 110 行目に「同じ見張り」「写し」「記録」があり、README.md の 110 行目に \"same watch\"・copy・record があってひらがなとカタカナは無かった（再実行用スクリプトは 2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.ja.md 110 行目・README.md 110 行目に写しの記録の説明がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -703,6 +687,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T15:33:27+09:00",
+          "def_hash": "sha256:5c2393c12ab2acaacde6d977810da720773f4c90bcff081a288d9abc67d9c8b1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.ja.md 113 行目・README.md 113 行目に写しの記録の説明がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T16:07:55+09:00",
           "def_hash": "sha256:5c2393c12ab2acaacde6d977810da720773f4c90bcff081a288d9abc67d9c8b1",
           "evidence": {
             "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s3-c1.sh",
