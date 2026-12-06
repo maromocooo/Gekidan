@@ -1,0 +1,293 @@
+{
+  "daihon": 2,
+  "scenario": "daemon-auto-merge",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:07:09+09:00",
+        "def_hash": "sha256:abca636fa02255c2c0c90e76dbf6b2940f9495d23da57e3f64bee9c97bde5e70",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s1-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:04:35+09:00",
+          "def_hash": "sha256:ece2d56f732321a5a2864bc389f61a4dc06ed261a35be039094fba74b334a0d4",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: last.outcome が merged でない（merge_ok）（強いモデルの所見: 準備 B と偽の git でデーモンを回すと、開発役は 1 回だけ呼ばれました。ところが `last.outcome` は `merge_ok`、`last.branch` は空で、知らせも `fix_left` のままでした。`auto-fix/session-handoff` のブランチも、`dev` の merge commit も作られず、作業中のフォルダに `fixed.txt` と `daihon/state/` の変更が残りました。`dev` に入れる処理はまだ入っていません。また `git.log` には `args=push -q origin HEAD` が 3 行ありました。これはデーモンが打ったものではなく、見本 `Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh` の 21 行目の `git push` です。偽の git が PATH 経由で見本の再実行にも使われるため、この期待（push の行が無い）は、デーモンを正しく作っても落ちます。チェックと試験台の食い違いとしてオーナーの判断が要ります。再実行用スクリプトはモデルなしで 2 回走らせ、2 回とも終了コード 1、約 9 秒でした（`.kantoku/verify/drafts/daemon-auto-merge/s1-c1.sh`）。）",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: last.outcome が merged でない（merge_ok）\nNG: last.branch が auto-fix/session-handoff でない（）\nNG: dev の先頭の親が 2 つでない（0 個）\nNG: dev に fixed.txt が無い\nNG: git status に .kantoku/ 以外の行がある:  D daihon/state/fix-queue.json  M daihon/state/scenarios/done-notify.json  M daihon/state/scenarios/session-handoff.json  M daihon/state/scenarios/session-start.json ?? fixed.txt\nNG: ブランチ auto-fix/session-handoff が無い\nNG: 知らせに data.reason が merged で session-handoff と auto-fix/session-handoff を含む行が無い\nNG: git.log に args=push で始まる行がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:34:51+09:00",
+          "def_hash": "sha256:abca636fa02255c2c0c90e76dbf6b2940f9495d23da57e3f64bee9c97bde5e70",
+          "evidence": {
+            "summary": "デーモンは session-handoff の直しを auto-fix/session-handoff に commit して dev に早送りでない merge で入れた（last は merged、dev の先頭の親は 2 つ、dev に fixed.txt あり、作業中のフォルダは dev で .kantoku/ 以外の変更なし、merged の知らせあり、calls は 1 行）。git.log の push 3 行はどれも見本の再実行用スクリプトの一時フォルダでのもので、対象の写しでの push は無かった",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s1-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:07:18+09:00",
+        "def_hash": "sha256:05fc039a2d693a132840fdc4ca5d2f5451f1cdab5561107cdd2071ad1e84aa0b",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s1-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:08:43+09:00",
+          "def_hash": "sha256:05fc039a2d693a132840fdc4ca5d2f5451f1cdab5561107cdd2071ad1e84aa0b",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 作業中のフォルダに fixed.txt がある（強いモデルの所見: デーモンは直しをシナリオごとのブランチに残さず、作業中のフォルダに fixed.txt を残したまま fix_left で待った。auto-fix/session-handoff と auto-fix/session-handoff-2 はどちらも無く、last.outcome は merge_blocked（kept でない）、last.branch は空、failures は 1、merge_blocked の知らせに data.branch が無かった）",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 作業中のフォルダに fixed.txt がある\nNG: git status に .kantoku/ と f-20261206-human-keep-1.json 以外の行がある:  M daihon/state/scenarios/session-handoff.json ?? daihon/state/findings/f-20261206-session-handoff-stuck-1.json ?? daihon/state/findings/f-20261206-session-handoff-stuck-2.json ?? fixed.txt\nNG: ブランチ auto-fix/session-handoff が無い\nNG: ブランチ auto-fix/session-handoff-2 が無い\nNG: st.json で session-handoff の failures が 2 でない（1）\nNG: last.outcome が kept でない（merge_blocked）\nNG: last.branch が auto-fix/session-handoff-2 でない（なし）\nNG: merge_blocked の知らせの data.branch の並びが auto-fix/session-handoff auto-fix/session-handoff-2 でない（なし）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T23:35:08+09:00",
+          "def_hash": "sha256:05fc039a2d693a132840fdc4ca5d2f5451f1cdab5561107cdd2071ad1e84aa0b",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s1-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:07:25+09:00",
+        "def_hash": "sha256:076c6842f1dca727c6e2ff166fd2835967ff5ec0c6eb84ffb11bae8f2d0f73c7",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:36:31+09:00",
+          "def_hash": "sha256:076c6842f1dca727c6e2ff166fd2835967ff5ec0c6eb84ffb11bae8f2d0f73c7",
+          "evidence": {
+            "summary": "開発役が前からある notes.md を書き足した直しは、dev に入らずに auto-fix/session-handoff に残り、オーナーの判断待ち（decisions 1 件、last.outcome=decision、failures=0）になった。dev は 1 commit のままで、作業中のフォルダの notes.md は `# notes` の 1 行に戻り、git status に余分な行は無かった。stuck の発見の文に notes.md とブランチ名があり、choices は 3 つの選択肢が順に並び、3 つとも hint が空でなかった。owner_decision の知らせがあり、開発役が呼ばれたのは 1 回だけだった。再実行用スクリプト `.kantoku/verify/drafts/daemon-auto-merge/s2-c1.sh` は置く前の検査を通り、続けて 2 回走らせて 2 回とも終了コード 0（7〜8 秒）だった。",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:07:33+09:00",
+        "def_hash": "sha256:ed81e8e4ec5691d648b045e08c24eeb0e7b5700febf5a9557a81ee0325ba4395",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:39:19+09:00",
+          "def_hash": "sha256:ed81e8e4ec5691d648b045e08c24eeb0e7b5700febf5a9557a81ee0325ba4395",
+          "evidence": {
+            "summary": "s2-c1 と同じ流れで判断待ち（f-20261206-session-handoff-stuck-1）を置かせてデーモンを止め、daihon view --serve --port 18811 で取ったページの「あなたがやること」の判断に、その id と session-handoff を含むカードがあり、dev に入れる・修正ループの順番待ちに戻す・このシナリオを止める の 3 つのボタンが並んだ。kill -INT のあとサーバはすぐ終わった（スクリプトは 2 回とも終了コード 0、目印があるときは 77）",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:07:45+09:00",
+        "def_hash": "sha256:8e0c2469989187722a86c27f0e9e443c756d7cd41b543315cd8b73fe60e7dbe2",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c3.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:41:12+09:00",
+          "def_hash": "sha256:8e0c2469989187722a86c27f0e9e443c756d7cd41b543315cd8b73fe60e7dbe2",
+          "evidence": {
+            "summary": "判断待ちのカードの「dev に入れる」を合言葉つきで送ると 2xx が返り、デーモンが dev に早送りでない merge で入れた（親 2 つ・notes.md の 2 行目が more・fixed.txt あり）。auto-fix/session-handoff は残り、ブランチは dev のまま、merged の知らせに session-handoff があり、calls は 1 行。再実行用スクリプトは 2 回とも終了コード 0",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c3.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:07:58+09:00",
+        "def_hash": "sha256:697fff38b535d250e18c017fc09e8b30b9e63cdb2e0eb470a1688a5207912a54",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c4.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:43:20+09:00",
+          "def_hash": "sha256:697fff38b535d250e18c017fc09e8b30b9e63cdb2e0eb470a1688a5207912a54",
+          "evidence": {
+            "summary": "判断待ちのカードの「修正ループの順番待ちに戻す」を送ると（200）、デーモンが session-handoff をもう一度回した。$T/calls は 2 行、dev の commit は 1 つのまま、auto-fix/session-handoff と auto-fix/session-handoff-2 の両方があり、st2.json の session-handoff は failures 0・stopped false だった（再実行用スクリプトは 2 回とも終了コード 0、約 12 秒）",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c4.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c5": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:08:10+09:00",
+        "def_hash": "sha256:1a127a944e7d620c410b484e9053b9986d1ab90f570c93894b256e2f1be78a6c",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c5.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:45:17+09:00",
+          "def_hash": "sha256:1a127a944e7d620c410b484e9053b9986d1ab90f570c93894b256e2f1be78a6c",
+          "evidence": {
+            "summary": "ページで「このシナリオを止める」を送ると、デーモンは session-handoff を止め（stopped が true）、decisions は空、$T/calls は 1 行のまま、dev は 1 commit のまま、auto-fix/session-handoff のブランチは残り、data.reason が scenario_stopped の知らせが出た（再実行用スクリプトを 2 回走らせ、2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s2-c5.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:08:14+09:00",
+        "def_hash": "sha256:ebb18de110e6305674b416557350c006c3f24635ce1dd0c93b905370a6ecac67",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s3-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:46:38+09:00",
+          "def_hash": "sha256:ebb18de110e6305674b416557350c006c3f24635ce1dd0c93b905370a6ecac67",
+          "evidence": {
+            "summary": "main のリポジトリではデーモンが git を書き換えず fix_left で待った（main のまま・commit 1 つ・fixed.txt が残る・auto-fix/ ブランチ無し・fix_left の知らせに「dev でない（main）」とある）。再実行用スクリプトは 2 回とも終了コード 0",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s3-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:08:19+09:00",
+        "def_hash": "sha256:00ea416dacfbe65d6cfb707b0ee70b64108f927a6588af0bfd3577358247d855",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s3-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:47:45+09:00",
+          "def_hash": "sha256:00ea416dacfbe65d6cfb707b0ee70b64108f927a6588af0bfd3577358247d855",
+          "evidence": {
+            "summary": "サブモジュール `sub` を足した dev のリポジトリでデーモンを回すと fix_left で待ち、終わったあとも次のとおりだった: dev は 1 commit のまま、fixed.txt は作業中のフォルダに残り、auto-fix/* のブランチは無く、sub は $T/sub の commit を指したまま、fix_left の知らせに「サブモジュール」がある。再実行用スクリプト s3-c2.sh をモデルなしで続けて 2 回走らせ、2 回とも終了コード 0（約 4 秒）だった",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s3-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s4-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T00:08:19+09:00",
+        "def_hash": "sha256:02d1bb8b9405cc90176a33d17f2002f86a10b9b0a6bcc1193d5d4eab868552d7",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/daemon-auto-merge/s4-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 英語と日本語の README の kantoku auto-fix の節に、必要な語と 3 つの選択肢がある"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T23:48:59+09:00",
+          "def_hash": "sha256:02d1bb8b9405cc90176a33d17f2002f86a10b9b0a6bcc1193d5d4eab868552d7",
+          "evidence": {
+            "summary": "Kantoku/README.md と README.ja.md の kantoku auto-fix の節（### 見出し）に auto-fix/・dev・main・push・3 つの選択肢（英語では merge into dev / put back in the fix queue / stop this scenario と、コードブロックの中の日本語のボタンの文）・サブモジュール／submodule があり、英語の README のコードブロックの外にかなは無かった",
+            "script": "docs/daihon/state/scripts/daemon-auto-merge/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 英語と日本語の README の kantoku auto-fix の節に、必要な語と 3 つの選択肢がある"
+          }
+        }
+      ]
+    }
+  }
+}
