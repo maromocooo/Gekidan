@@ -205,6 +205,11 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - risk: third-party-app
   - after: spike:headless-linux
 
+### v0.1.1 の前に
+- `sakka-agent-mark` [P1] @solo-dev: Sakka が起動したエージェントが人の確認や承認を打っても、人の記録にならない
+- `daihon-version-up` [P1] @solo-dev: Daihon の版が 0.1.1 になり、版の表示でそれが分かる
+- `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.1.1 になり、同じ版の Daihon の commit に固定される
+
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
   - reason: 見張り役のモードで足りる。モードをあとでアプリに切り出すのは簡単だが、作ったアプリを畳むのは手間がかかる（設計メモ 2 章）
@@ -313,4 +318,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 今回は作らない（オーナーの指示）: #51、#22、#18、#9、#3。#21（`daihon-core` を tag で指す）も台本に書かない（とりまとめ役が案だけ出す）。
   - 開発役への注意（4 本に共通）: Kantoku と Sakka は `daihon-core` を GitHub の Daihon の `dev` の決まった commit から取る（`Cargo.lock` に固定）。1 回の修正ループの中で、`daihon-core` に足したものを Sakka から使うことはできない。Daihon の直しと Sakka の直しは、それぞれのリポジトリの中で閉じる形にする。
   - くわしくは各詳細のメモ。
+- v0.1.1 の前に（sakka-agent-mark・daihon-version-up・version-set-pin）: 2026-12-06（朝）。GitHub の Issue #60 と、版の番号上げと #21 の b（とりまとめ役の依頼）。オーナーの言葉（12/6 朝）「#60 を直す。…「人の確認はエージェントには記録できない」は約束の芯なので、v0.1.1 に入れたいです。」「版の番号上げの修正ループを 1 本。Daihon を 0.1.1 にしてから、Kantoku と Sakka を 0.1.1 にし、daihon-core をその Daihon の commit に固定する（#21 の b と、3 つの組み合わせをそろえることを、この回で一緒に）。」
+  - 版の番号上げは 2 本に分けた（Daihon の commit が GitHub に push 済みでないと Kantoku と Sakka が指せず、開発役は push しないため。くわしくは daihon-version-up のメモ）。作る順は一覧の並び（3 本とも P1）。3 本のあいだに after を付けていない（オーナーの指示）。
+  - ほかのシナリオのチェックで変えたのは、write-close-and-allow の s1-c1・s1-c2・s2-c2 の 3 つだけ（Sakka のエージェントに目印が付くと、代役のエージェントが打つ人の記録が断られて落ちるため。人の記録を目印の無い別のシェルで作る形に直した。くわしくは write-close-and-allow のメモ）。この 3 つは検証待ちに戻る。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
