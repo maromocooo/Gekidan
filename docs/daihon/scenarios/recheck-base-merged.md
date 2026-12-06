@@ -26,7 +26,7 @@ merge していない変更が無いときの判定は、今までどおりに�
   - title: 前の回が壊したチェックは、順番待ちにも入らない
 
 ### Step 2: merge したあとは、今までどおり
-- [auto] s2-c1: s1-c1 で作った偽物を使い、リポジトリのルートで `ROOT=$(pwd); T=$ROOT/.tmp/try-rbase-tools; rm -rf "$ROOT/.tmp/try-rbase2" && cp -R Daihon/examples/v2 "$ROOT/.tmp/try-rbase2" && cd "$ROOT/.tmp/try-rbase2" && git init -q && git add -A && git commit -qm base` のあと、s1-c1 と同じ 1 回目の修正ループを回し、`git add bin && git commit -qm merged` で開発役の変更だけを commit してから（とりまとめ役が merge したのに当たる。台本の状態と実行時ディレクトリの変化は commit しないまま）、s1-c1 と同じ 2 回目の修正ループを回す → 2 回目の `kantoku fix` は最後の行が「merge してよい」で、終了コード 0。`session-start/s1-c2` は「前から落ちていたチェック」に出て、修正ループの順番待ちに `session-start` を入れたことが出る。最後に merge した時点を基準に使ったという行は出ない
+- [auto] s2-c1: s1-c1 で作った偽物を使い、リポジトリのルートで `ROOT=$(pwd); T=$ROOT/.tmp/try-rbase-tools; rm -rf "$ROOT/.tmp/try-rbase2" && cp -R Daihon/examples/v2 "$ROOT/.tmp/try-rbase2" && cd "$ROOT/.tmp/try-rbase2" && git init -q && git add -A && git commit -qm base` のあと、s1-c1 と同じ 1 回目の修正ループを回し、`git add bin && git commit -qm merged` で開発役の変更だけを commit してから（とりまとめ役が merge したのに当たる。台本の状態と実行時ディレクトリの変化は commit しないまま）、s1-c1 と同じ 2 回目の修正ループを回す → 2 回目の `kantoku fix` は最後の行が判定の行で、その行に `session-start/s1-c2` も `落ちるようになった` も無い（判定の頭と終了コードは問わない。2 回目は名指しした `session-handoff` の検証待ちが確かめられずに残る形で、その判定は fix-verdict-unverified で見る）。`session-start/s1-c2` は「前から落ちていたチェック」に出て、「修正ループのあいだに落ちるようになったチェック」には出ず、修正ループの順番待ちに `session-start` を入れたことが出る。最後に merge した時点を基準に使ったという行は出ない
   - covers: r3, r5
   - title: merge したあとの回は、今までどおりの基準で判定する
 
@@ -51,6 +51,8 @@ merge していない変更が無いときの判定は、今までどおりに�
 - `--json` のキー `queued` は recheck-before-merge の仮決めのまま。基準に使った時点を `--json` にどう出すかは作る側に任せた（チェックでは見ていない）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中の判定の直し）。P1 は recheck-before-merge と同じ（merge の門が誤って開くのを防ぐため。Sakka の案）。いつ作るか（公開の前か後か）は、とりまとめ役がオーナーに聞いている。
 - 2026-12-05（夜）: 修正ループが s3-c1 で止まった（開発役が台本の側と報告）。`kantoku fix --scenario` は担当シナリオに落ちた自動のチェックが無いと開発役を呼ばない（前からの動き）ので、元の文では 1 回目で `session-handoff` が直り、2 回目に開発役が走らなかった。とりまとめ役が手で確かめた流れ（1 回目は `session-start` を `SAMPLE_CLI_FULL=1` なしで直し、`session-handoff` を落ちたまま残す。2 回目は `session-handoff` を `SAMPLE_CLI_FULL=1` ありで回して開発役に壊させる）に s3-c1 を直した。1 回目の判定は `SAMPLE_CLI_FULL=1` が無いので「merge しない」になるが、このチェックの要点ではないので期待に入れていない。見出しと Step 3 の意味、ほかのチェックは変えていない。
+- 2026-12-06（13 時すぎ）: fix-verdict-unverified（Issue #51。オーナーの Q1 の答え）で、名指ししたシナリオに落ちが無く、検証待ちが確かめられずに残ったときの判定が「merge しない」になる。s2-c1 の 2 回目の修正ループは、1 回目で `session-handoff/s2-c1` が直り、`s1-c1`（定義が変わった検証待ち）だけが残るので、この形になる。s2-c1 の期待のうち、判定の頭（「merge してよい」）と終了コード 0 をやめ、判定の行に `session-start/s1-c2` と `落ちるようになった` が無いこと（merge したあとの基準で、前から落ちていたものに数えたこと）を見る形に書き直した（Sakka。とりまとめ役の依頼）。s2-c1 の要点（前から落ちていたに数え、順番待ちに入れ、最後に merge した時点の行が出ない）は変えていない。直す前の道具でも直したあとの道具でも通る形で、s2-c1 は検証待ちに戻る。s1-c1・s1-c2 の 2 回目もこの形になるが、もともと「merge しない」を期待しているので変えていない。
 
 ## 変更の要約
 - 2026-12-05: 前の回で直して壊す確認を、2 回目に開発役が必ず走る流れに直した
+- 2026-12-06: merge したあとの回の確認で、判定の頭を問わない形にした
