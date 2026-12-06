@@ -1,0 +1,1059 @@
+//! `gekidan ask <プロジェクトの名前> <文>`: やりたいことを文で頼む。
+//!
+//! 1. 文を依頼のファイル（`## 今回やってほしいこと` の下に文）にして、`sakka brief --json` を登録した場所で 1 回呼ぶ。
+//!    依頼のファイルは一時フォルダに置き、終わったら消す（プロジェクトの中には何も置かない）。
+//! 2. 質問が残らず、承認が要るペルソナも無ければ、今回の差分のうち足した・変えたシナリオを、
+//!    1 つずつ `kantoku fix --enqueue <シナリオ> --root <場所>` で順番待ちに入れる。
+//!    設定 `<登録の置き場>/config.json` の `enqueue` が `review` なら入れず、入れるときのコマンドを返す。
+//! 3. 足した行・変えた行、質問と答えるコマンド、承認が要るペルソナ、入れたもの・入れなかったもの（理由つき）、
+//!    デーモンがそのプロジェクトを回しているかを返す（`--json` なら 1 つの JSON のオブジェクト）。
+//!
+//! 環境に目印 `DAIHON_AGENT` があるときは、どの道具も呼ばずに断る（作っている途中のエージェントが、
+//! 自分で次の仕事を増やせないように）。台本のファイルは自分では読み書きしない。承認と人の確認を記録する口は持たない。
+
+use crate::registry::{self, Project};
+use crate::status::sh_quote;
+use serde_json::{json, Map, Value};
+use std::fs;
+use std::io::{ErrorKind, Read};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+
+/// 目印の環境変数。
+pub const AGENT_MARK_ENV: &str = "DAIHON_AGENT";
+/// 設定ファイルの名前（登録の置き場の中）。
+pub const CONFIG_FILE: &str = "config.json";
+
+pub const ASK_HELP: &str = "\
+使い方:
+  gekidan ask <プロジェクトの名前> <文> [--json]
+  gekidan ask <プロジェクトの名前> --file <ファイル> [--json]
+  gekidan ask <プロジェクトの名前> - [--json]          文を標準入力から読む
+
+やりたいことを文で頼む。Sakka（sakka brief）が 1 回で、一覧の 1 行と詳細（要件・手順・チェック）まで書く。
+質問が残らず、承認が要るペルソナも無ければ、足した・変えたシナリオを kantoku fix --enqueue で順番待ちに入れる。
+<登録の置き場>/config.json の \"enqueue\" が \"review\" なら入れずに、入れるときのコマンドを返す（既定は \"now\"）。
+環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは断る。
+";
+
+/// 「すぐ入れる」か「読んでから入れる」か。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EnqueueMode {
+    Now,
+    Review,
+}
+
+impl EnqueueMode {
+    fn as_str(self) -> &'static str {
+        match self {
+            EnqueueMode::Now => "now",
+            EnqueueMode::Review => "review",
+        }
+    }
+}
+
+/// 呼ぶ道具の名前（テストでは偽の道具に差し替える）。
+#[derive(Debug, Clone)]
+pub struct Tools {
+    pub sakka: String,
+    pub kantoku: String,
+}
+
+impl Default for Tools {
+    fn default() -> Self {
+        Tools {
+            sakka: "sakka".into(),
+            kantoku: "kantoku".into(),
+        }
+    }
+}
+
+/// 引数を読んだ結果。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AskArgs {
+    pub project: String,
+    pub text: TextSource,
+    pub json: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum TextSource {
+    Arg(String),
+    File(PathBuf),
+    Stdin,
+}
+
+/// 断るとき（どの道具も呼ばない）。`--json` なら `ok: false` の JSON も出す。
+#[derive(Debug)]
+pub struct Refusal(pub String);
+
+pub fn parse_args(args: &[String]) -> Result<Option<AskArgs>, String> {
+    let mut json = false;
+    let mut file: Option<PathBuf> = None;
+    let mut pos: Vec<String> = Vec::new();
+    let mut i = 0;
+    while i < args.len() {
+        let a = args[i].as_str();
+        match a {
+            "--json" => json = true,
+            "-h" | "--help" => return Ok(None),
+            "--file" => {
+                let v = args
+                    .get(i + 1)
+                    .ok_or("--file のあとにファイルを書いてください")?;
+                file = Some(PathBuf::from(v));
+                i += 1;
+            }
+            "--" => {
+                pos.extend(args[i + 1..].iter().cloned());
+                break;
+            }
+            _ if a.starts_with("--file=") => file = Some(PathBuf::from(&a["--file=".len()..])),
+            _ if a.starts_with("--") => return Err(format!("知らない引数です: {a}")),
+            _ => pos.push(a.to_string()),
+        }
+        i += 1;
+    }
+    let mut pos = pos.into_iter();
+    let project = pos
+        .next()
+        .ok_or("頼むプロジェクトの名前を書いてください（gekidan ask <プロジェクトの名前> <文>）")?;
+    let rest: Vec<String> = pos.collect();
+    let text = match (file, rest.as_slice()) {
+        (Some(f), []) => TextSource::File(f),
+        (Some(_), _) => {
+            return Err("文は、引数・--file・-（標準入力）のどれか 1 つで渡してください".into())
+        }
+        (None, [one]) if one == "-" => TextSource::Stdin,
+        (None, [one]) => TextSource::Arg(one.clone()),
+        (None, []) => {
+            return Err("頼む文を書いてください（引数、--file <ファイル>、- で標準入力）".into())
+        }
+        (None, _) => {
+            return Err("文は 1 つの引数で渡してください（空白を含むときは \"…\" で囲む）".into())
+        }
+    };
+    Ok(Some(AskArgs {
+        project,
+        text,
+        json,
+    }))
+}
+
+/// 目印があれば断る理由。
+pub fn mark_refusal(mark: Option<&str>) -> Option<String> {
+    let m = mark.filter(|m| !m.is_empty())?;
+    Some(format!(
+        "作業中のエージェントのいる所（環境変数 {AGENT_MARK_ENV}={m} が付いている）からは頼めません。\
+         作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。\
+         頼むときは、人が目印の無い端末で gekidan ask を打ってください（sakka も kantoku も呼んでいません）"
+    ))
+}
+
+/// 設定の `enqueue` を読む（ファイルが無い・`enqueue` が無いときは「すぐ入れる」）。
+pub fn load_mode(home: &Path) -> Result<EnqueueMode, String> {
+    let file = home.join(CONFIG_FILE);
+    let text = match fs::read_to_string(&file) {
+        Ok(t) => t,
+        Err(e) if e.kind() == ErrorKind::NotFound => return Ok(EnqueueMode::Now),
+        Err(e) => return Err(format!("{} が読めません: {e}", file.display())),
+    };
+    let v: Value = serde_json::from_str(&text)
+        .map_err(|e| format!("{} が JSON として読めません: {e}", file.display()))?;
+    match v.get("enqueue") {
+        None | Some(Value::Null) => Ok(EnqueueMode::Now),
+        Some(Value::String(s)) if s == "now" => Ok(EnqueueMode::Now),
+        Some(Value::String(s)) if s == "review" => Ok(EnqueueMode::Review),
+        Some(other) => Err(format!(
+            "{} の \"enqueue\" は \"now\"（すぐ入れる）か \"review\"（読んでから入れる）にしてください（いまは {other}）",
+            file.display()
+        )),
+    }
+}
+
+/// 依頼のファイルの中身。
+pub fn brief_text(text: &str) -> String {
+    format!(
+        "# 頼み（gekidan ask）\n\n\
+         ## 今回やってほしいこと\n\n\
+         {}\n\n\
+         ## 書き方のお願い\n\n\
+         - 一覧（scenarios.md）に 1 行を足す・直すだけで終えず、そのシナリオの詳細（概要・要件・手順とチェック）まで、この 1 回で書いてください。\
+         質問が残らなければ、書いたシナリオはそのまま開発の順番待ちに入ります。\n\
+         - 決められないこと・足りない情報は、推測で埋めずに `sakka-questions` の囲みで聞いてください。\n",
+        text.trim()
+    )
+}
+
+/// `changes` の行から、足した・変えたシナリオの id を拾う（`+ ` か `~ ` で始まり、次の語がシナリオの id の形のもの）。
+/// `+ ペルソナ @…`・`+ 先行調査 …`・見送り・消した行は拾わない。同じ id は 1 回だけ。
+pub fn scenario_ids(changes: &[String]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for c in changes {
+        let Some(rest) = c.strip_prefix("+ ").or_else(|| c.strip_prefix("~ ")) else {
+            continue;
+        };
+        let id: String = rest
+            .chars()
+            .take_while(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '-' | '_' | '.'))
+            .collect();
+        if id.is_empty() || !id.starts_with(|ch: char| ch.is_ascii_alphanumeric()) {
+            continue;
+        }
+        let after = rest[id.len()..].chars().next();
+        if !matches!(after, None | Some(' ') | Some(':') | Some('（')) {
+            continue;
+        }
+        if !out.contains(&id) {
+            out.push(id);
+        }
+    }
+    out
+}
+
+/// 道具を 1 回呼んだ結果。
+struct Ran {
+    code: Option<i32>,
+    stdout: String,
+    stderr: String,
+}
+
+fn run_tool(dir: &Path, tool: &str, args: &[&str]) -> Result<Ran, String> {
+    let shown = format!("{} {}", tool, args.join(" "));
+    let out = Command::new(tool)
+        .args(args)
+        .current_dir(dir)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .map_err(|e| match e.kind() {
+            ErrorKind::NotFound => {
+                format!("{tool} が PATH に見つかりません（{shown} を打てませんでした）")
+            }
+            _ => format!("{shown} を起動できません: {e}"),
+        })?;
+    Ok(Ran {
+        code: out.status.code(),
+        stdout: String::from_utf8_lossy(&out.stdout).into_owned(),
+        stderr: String::from_utf8_lossy(&out.stderr).into_owned(),
+    })
+}
+
+fn first_line(s: &str) -> String {
+    let l = s
+        .lines()
+        .map(str::trim)
+        .find(|l| !l.is_empty())
+        .unwrap_or("");
+    let l: String = l.split_whitespace().collect::<Vec<_>>().join(" ");
+    if l.chars().count() > 300 {
+        l.chars().take(300).collect::<String>() + "…"
+    } else {
+        l
+    }
+}
+
+fn last_lines(s: &str, n: usize) -> String {
+    let lines: Vec<&str> = s.lines().filter(|l| !l.trim().is_empty()).collect();
+    lines[lines.len().saturating_sub(n)..].join(" / ")
+}
+
+fn strs(v: &Value, key: &str) -> Vec<String> {
+    v.get(key)
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .map(str::to_string)
+        .collect()
+}
+
+fn code_text(code: Option<i32>) -> String {
+    code.map(|c| c.to_string())
+        .unwrap_or_else(|| "（シグナル）".into())
+}
+
+/// 依頼のファイルを一時フォルダに置く（プロジェクトの中には置かない）。終わったら消す。
+struct TempBrief {
+    dir: PathBuf,
+    file: PathBuf,
+}
+
+impl TempBrief {
+    fn create(text: &str) -> Result<Self, String> {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!("gekidan-ask-{}-{nanos}", std::process::id()));
+        fs::create_dir_all(&dir)
+            .map_err(|e| format!("依頼のファイルの置き場 {} が作れません: {e}", dir.display()))?;
+        let file = dir.join("brief.md");
+        fs::write(&file, text)
+            .map_err(|e| format!("依頼のファイル {} に書けません: {e}", file.display()))?;
+        Ok(TempBrief { dir, file })
+    }
+}
+
+impl Drop for TempBrief {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.dir);
+    }
+}
+
+/// 頼む文を読む。
+pub fn read_text(src: &TextSource) -> Result<String, String> {
+    let text = match src {
+        TextSource::Arg(s) => s.clone(),
+        TextSource::File(f) => fs::read_to_string(f)
+            .map_err(|e| format!("文のファイル {} が読めません: {e}", f.display()))?,
+        TextSource::Stdin => {
+            let mut s = String::new();
+            std::io::stdin()
+                .read_to_string(&mut s)
+                .map_err(|e| format!("標準入力から文が読めません: {e}"))?;
+            s
+        }
+    };
+    if text.trim().is_empty() {
+        return Err("頼む文が空です（何をしてほしいかを 1 文以上で書いてください）".into());
+    }
+    Ok(text)
+}
+
+/// 頼みを回す。断るとき（目印・登録していない名前・空の文・設定の誤り）は `Err`。
+/// 回したときは返事の JSON（`ok` が `false` のこともある）。
+pub fn run(
+    a: &AskArgs,
+    mark: Option<&str>,
+    home: &Path,
+    projects: &[Project],
+    tools: &Tools,
+) -> Result<Value, Refusal> {
+    if let Some(why) = mark_refusal(mark) {
+        return Err(Refusal(why));
+    }
+    let Some(p) = projects.iter().find(|p| p.name == a.project) else {
+        return Err(Refusal(format!(
+            "プロジェクト「{}」は登録されていません（gekidan project list で一覧、gekidan project add <パス> --name {} で登録）",
+            a.project, a.project
+        )));
+    };
+    if !p.path.is_dir() {
+        return Err(Refusal(format!(
+            "プロジェクト「{}」の場所 {} がフォルダとして見つかりません",
+            p.name,
+            p.path.display()
+        )));
+    }
+    let text = read_text(&a.text).map_err(Refusal)?;
+    let mode = load_mode(home).map_err(Refusal)?;
+    Ok(ask(p, &text, mode, tools))
+}
+
+fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> Value {
+    let dir = p.path.as_path();
+    let root = p.path.to_string_lossy().into_owned();
+    let root_q = sh_quote(&root);
+
+    let mut resp = Map::new();
+    resp.insert("ok".into(), json!(false));
+    resp.insert("project".into(), json!(p.name));
+    resp.insert("path".into(), json!(root));
+    resp.insert("enqueue_mode".into(), json!(mode.as_str()));
+
+    // 1. sakka brief を 1 回
+    let mut errors: Vec<String> = Vec::new();
+    let sakka: Option<(Value, Option<i32>)> = match TempBrief::create(&brief_text(text)) {
+        Err(e) => {
+            errors.push(e);
+            None
+        }
+        Ok(brief) => {
+            let file = brief.file.to_string_lossy().into_owned();
+            match run_tool(
+                dir,
+                &tools.sakka,
+                &["brief", "--json", "--root", &root, &file],
+            ) {
+                Err(e) => {
+                    errors.push(e);
+                    None
+                }
+                Ok(r) => match serde_json::from_str::<Value>(r.stdout.trim()) {
+                    Ok(v) if v.is_object() => {
+                        if r.code != Some(0) {
+                            let why = v
+                                .get("error")
+                                .and_then(Value::as_str)
+                                .map(str::to_string)
+                                .unwrap_or_else(|| last_lines(&r.stderr, 3));
+                            errors.push(format!(
+                                "sakka brief が終了コード {} で終わりました: {why}",
+                                code_text(r.code)
+                            ));
+                        }
+                        Some((v, r.code))
+                    }
+                    _ => {
+                        errors.push(format!(
+                            "sakka brief（終了コード {}）の出力が JSON として読めません: {}",
+                            code_text(r.code),
+                            first_line(&r.stderr)
+                        ));
+                        None
+                    }
+                },
+            }
+        }
+    };
+
+    let empty = json!({});
+    let sv = sakka.as_ref().map(|(v, _)| v).unwrap_or(&empty);
+    let changes = strs(sv, "changes");
+    let approvals = strs(sv, "approvals");
+    let session = sv
+        .get("session")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    let wrote = sakka
+        .as_ref()
+        .is_some_and(|(v, code)| v.get("ok") == Some(&json!(true)) && *code == Some(0));
+    if let Some((v, _)) = &sakka {
+        if v.get("ok") != Some(&json!(true)) {
+            let errs = v
+                .pointer("/validate/errors")
+                .and_then(Value::as_u64)
+                .unwrap_or(0);
+            if errs > 0 {
+                errors.push(format!(
+                    "台本の形式チェックにエラーが {errs} 件残りました（sakka brief の ok が false。commit も順番待ちもしていません）"
+                ));
+            } else if errors.is_empty() {
+                errors.push("sakka brief の ok が false でした（書けなかった）".into());
+            }
+        }
+    }
+
+    let questions: Vec<Value> = sv
+        .get("questions")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .map(|q| {
+            let mut q = q.clone();
+            if let Some(o) = q.as_object_mut() {
+                let qid = o
+                    .get("id")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string();
+                o.insert(
+                    "answer".into(),
+                    json!(format!(
+                        "gekidan answer {} --id {} --yes|--no|--text <答え> --session {}",
+                        sh_quote(&p.name),
+                        sh_quote(&qid),
+                        sh_quote(&session)
+                    )),
+                );
+            }
+            q
+        })
+        .collect();
+    let approvals_out: Vec<Value> = approvals.iter().map(|a| json!(a)).collect();
+
+    // 2. 順番待ちに入れる
+    let candidates = scenario_ids(&changes);
+    let mut enqueued: Vec<String> = Vec::new();
+    let mut not_enqueued: Vec<Value> = Vec::new();
+    let enqueue_cmd = |id: &str| format!("kantoku fix --enqueue {} --root {root_q}", sh_quote(id));
+    let personas: Vec<String> = approvals
+        .iter()
+        .map(|a| a.rsplit(' ').next().unwrap_or(a).to_string())
+        .collect();
+    for id in &candidates {
+        let blocked = if !wrote {
+            Some("台本が書けなかった（sakka brief が ok でない）ため入れていません".to_string())
+        } else if !questions.is_empty() {
+            Some(format!(
+                "質問が残っている（{} 件。答えてから入ります）ため入れていません",
+                questions.len()
+            ))
+        } else if !approvals.is_empty() {
+            Some(format!(
+                "承認待ちのペルソナ（{}）があるため入れていません。人が承認してから入れます",
+                personas.join(", ")
+            ))
+        } else if mode == EnqueueMode::Review {
+            Some(format!(
+                "「読んでから入れる」設定（config.json の enqueue が review）のため入れていません。読んでから入れるには: {}",
+                enqueue_cmd(id)
+            ))
+        } else {
+            None
+        };
+        if let Some(reason) = blocked {
+            not_enqueued
+                .push(json!({ "scenario": id, "reason": reason, "command": enqueue_cmd(id) }));
+            continue;
+        }
+        match run_tool(
+            dir,
+            &tools.kantoku,
+            &["fix", "--enqueue", id, "--root", &root, "--json"],
+        ) {
+            Err(e) => not_enqueued
+                .push(json!({ "scenario": id, "reason": e, "command": enqueue_cmd(id) })),
+            Ok(r) => {
+                let v: Option<Value> = serde_json::from_str(r.stdout.trim()).ok();
+                let outcome = v
+                    .as_ref()
+                    .and_then(|v| v.get("outcome"))
+                    .and_then(Value::as_str);
+                match outcome {
+                    Some("added") | Some("already") if r.code == Some(0) => {
+                        enqueued.push(id.clone())
+                    }
+                    _ => {
+                        let reasons = v.as_ref().map(|v| strs(v, "reasons")).unwrap_or_default();
+                        let why = if !reasons.is_empty() {
+                            reasons.join(" / ")
+                        } else if !first_line(&r.stderr).is_empty() {
+                            first_line(&r.stderr)
+                        } else {
+                            format!("終了コード {}", code_text(r.code))
+                        };
+                        not_enqueued.push(json!({
+                            "scenario": id,
+                            "reason": format!("kantoku が断りました: {why}"),
+                            "command": enqueue_cmd(id),
+                        }));
+                    }
+                }
+            }
+        }
+    }
+
+    // 3. デーモンが回しているか
+    let daemon = daemon_status(dir, &root_q, tools);
+
+    let ok = wrote && errors.is_empty();
+    resp.insert("ok".into(), json!(ok));
+    resp.insert("session".into(), json!(session));
+    resp.insert("changes".into(), json!(changes));
+    resp.insert("questions".into(), Value::Array(questions));
+    resp.insert("approvals".into(), Value::Array(approvals_out));
+    resp.insert("enqueued".into(), json!(enqueued));
+    resp.insert("not_enqueued".into(), Value::Array(not_enqueued));
+    resp.insert(
+        "commit".into(),
+        sv.get("commit")
+            .cloned()
+            .unwrap_or(json!({ "made": false, "id": null })),
+    );
+    resp.insert(
+        "validate".into(),
+        sv.get("validate").cloned().unwrap_or(Value::Null),
+    );
+    resp.insert("daemon".into(), daemon);
+    resp.insert(
+        "error".into(),
+        if errors.is_empty() {
+            Value::Null
+        } else {
+            json!(errors.join("; "))
+        },
+    );
+    Value::Object(resp)
+}
+
+/// `kantoku auto-fix --json`（いまの様子。何も書き換えない）の `repos` に、そのプロジェクトの場所があるか。
+fn daemon_status(dir: &Path, root_q: &str, tools: &Tools) -> Value {
+    let enable = format!("kantoku auto-fix --enable --root {root_q}");
+    let manual = format!("kantoku fix --root {root_q}");
+    let me = fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf());
+    let mut error = Value::Null;
+    let mut auto_fix = false;
+    let mut state = Value::Null;
+    match run_tool(dir, &tools.kantoku, &["auto-fix", "--json"]) {
+        Err(e) => error = json!(e),
+        Ok(r) => match serde_json::from_str::<Value>(r.stdout.trim()) {
+            Ok(v) if r.code == Some(0) => {
+                for repo in v
+                    .get("repos")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                {
+                    let Some(rr) = repo.get("root").and_then(Value::as_str) else {
+                        continue;
+                    };
+                    let rp = fs::canonicalize(rr).unwrap_or_else(|_| PathBuf::from(rr));
+                    if rp == me {
+                        auto_fix = true;
+                        state = repo.get("state").cloned().unwrap_or(Value::Null);
+                    }
+                }
+            }
+            _ => {
+                error = json!(format!(
+                    "kantoku auto-fix --json（終了コード {}）が読めません: {}",
+                    code_text(r.code),
+                    first_line(&r.stderr)
+                ))
+            }
+        },
+    }
+    json!({
+        "auto_fix": auto_fix,
+        "state": state,
+        "enable": enable,
+        "run": manual,
+        "error": error,
+    })
+}
+
+fn s<'a>(v: &'a Value, key: &str) -> &'a str {
+    v.get(key).and_then(Value::as_str).unwrap_or("")
+}
+
+/// 人が読む形。
+pub fn render(v: &Value) -> String {
+    let mut o = String::new();
+    let session = s(v, "session");
+    o.push_str(&format!(
+        "gekidan ask: {}  {}",
+        s(v, "project"),
+        s(v, "path")
+    ));
+    if !session.is_empty() {
+        o.push_str(&format!("（問答 {session}）"));
+    }
+    o.push('\n');
+    if v.get("ok") != Some(&json!(true)) {
+        o.push_str(&format!(
+            "書けませんでした: {}\n",
+            v.get("error")
+                .and_then(Value::as_str)
+                .unwrap_or("理由が分かりません")
+        ));
+    }
+
+    let changes: Vec<&str> = v
+        .get("changes")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default();
+    if changes.is_empty() {
+        o.push_str("足した行・変えた行: なし\n");
+    } else {
+        o.push_str("足した行・変えた行:\n");
+        for c in changes {
+            o.push_str(&format!("{c}\n"));
+        }
+    }
+
+    let empty = Vec::new();
+    let questions = v
+        .get("questions")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    if !questions.is_empty() {
+        o.push_str(&format!(
+            "質問（{} 件。答えるまで順番待ちには入れません）:\n",
+            questions.len()
+        ));
+        for q in questions {
+            let mut line = format!("  [{}] {}", s(q, "id"), s(q, "question"));
+            if !s(q, "recommend").is_empty() {
+                line.push_str(&format!("（お勧め: {}", s(q, "recommend")));
+                if !s(q, "reason").is_empty() {
+                    line.push_str(&format!("。理由: {}", s(q, "reason")));
+                }
+                line.push('）');
+            }
+            o.push_str(&line);
+            o.push('\n');
+            o.push_str(&format!("      答える: {}\n", s(q, "answer")));
+        }
+    }
+
+    let approvals = v
+        .get("approvals")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    if !approvals.is_empty() {
+        o.push_str("承認が要るペルソナ（人が自分の端末で打つ。エージェントからは記録できない）:\n");
+        for a in approvals.iter().filter_map(Value::as_str) {
+            o.push_str(&format!("  cd {} && {a}\n", sh_quote(s(v, "path"))));
+        }
+    }
+
+    let enqueued = v
+        .get("enqueued")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    if !enqueued.is_empty() {
+        o.push_str("修正ループの順番待ちに入れたもの（入った理由: 作る）:\n");
+        for id in enqueued.iter().filter_map(Value::as_str) {
+            o.push_str(&format!("  {id} を順番待ちに入れました\n"));
+        }
+    }
+    let not = v
+        .get("not_enqueued")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    if !not.is_empty() {
+        o.push_str("順番待ちに入れなかったもの:\n");
+        for n in not {
+            o.push_str(&format!("  {} — {}\n", s(n, "scenario"), s(n, "reason")));
+        }
+    }
+    if enqueued.is_empty() && not.is_empty() {
+        o.push_str("順番待ち: 足した・変えたシナリオが無いので、何も入れていません\n");
+    }
+
+    let d = &v["daemon"];
+    if d.get("auto_fix") == Some(&json!(true)) {
+        o.push_str(&format!(
+            "デーモン: このプロジェクトの順番待ちを回しています（{}）\n",
+            d.get("state")
+                .and_then(Value::as_str)
+                .unwrap_or("様子は kantoku auto-fix で見る")
+        ));
+    } else {
+        o.push_str(&format!(
+            "デーモン: このプロジェクトは回していません。デーモンに回させるなら {}、手で回すなら {}\n",
+            s(d, "enable"),
+            s(d, "run")
+        ));
+    }
+    if let Some(e) = d.get("error").and_then(Value::as_str) {
+        o.push_str(&format!("  （デーモンの様子が読めませんでした: {e}）\n"));
+    }
+    if let Some(c) = v.pointer("/commit/id").and_then(Value::as_str) {
+        o.push_str(&format!("台本の commit: {c}\n"));
+    }
+    o
+}
+
+/// コマンドの入口。終了コードを返す（0: 回して書けた、1: 回したが書けなかった、2: 断った）。
+pub fn cmd(args: &[String]) -> Result<u8, String> {
+    let mark = std::env::var(AGENT_MARK_ENV).ok();
+    let wants_help = args.iter().any(|a| a == "-h" || a == "--help");
+    // 目印があれば、引数の形によらず断る（何も読まず、どの道具も呼ばない）。
+    if let (Some(why), false) = (mark_refusal(mark.as_deref()), wants_help) {
+        if args.iter().any(|a| a == "--json") {
+            let v = json!({ "ok": false, "error": why, "enqueued": [], "not_enqueued": [] });
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&v).expect("JSON にできる")
+            );
+        }
+        eprintln!("gekidan ask: {why}");
+        return Ok(2);
+    }
+    let Some(a) = parse_args(args)? else {
+        print!("{ASK_HELP}");
+        return Ok(0);
+    };
+    // 目印の確かめは、登録の置き場を読むより先（どの道具も、どのファイルも触らない）。
+    let result = match mark_refusal(mark.as_deref()) {
+        Some(why) => Err(Refusal(why)),
+        None => match registry::home_dir().and_then(|h| Ok((registry::load()?, h))) {
+            Err(e) => Err(Refusal(e)),
+            Ok((projects, home)) => run(&a, mark.as_deref(), &home, &projects, &Tools::default()),
+        },
+    };
+    match result {
+        Err(Refusal(why)) => {
+            if a.json {
+                let v = json!({ "ok": false, "project": a.project, "error": why, "enqueued": [], "not_enqueued": [] });
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&v).expect("JSON にできる")
+                );
+            }
+            eprintln!("gekidan ask: {why}");
+            Ok(2)
+        }
+        Ok(v) => {
+            if a.json {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&v).expect("JSON にできる")
+                );
+            } else {
+                print!("{}", render(&v));
+            }
+            Ok(if v.get("ok") == Some(&json!(true)) {
+                0
+            } else {
+                1
+            })
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    fn strings(v: &[&str]) -> Vec<String> {
+        v.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn args_take_text_file_or_stdin() {
+        let a = parse_args(&strings(&["app", "やりたい", "--json"]))
+            .unwrap()
+            .unwrap();
+        assert_eq!(a.text, TextSource::Arg("やりたい".into()));
+        assert!(a.json);
+        let a = parse_args(&strings(&["app", "--file", "x.txt"]))
+            .unwrap()
+            .unwrap();
+        assert_eq!(a.text, TextSource::File("x.txt".into()));
+        let a = parse_args(&strings(&["app", "-"])).unwrap().unwrap();
+        assert_eq!(a.text, TextSource::Stdin);
+        assert!(parse_args(&strings(&["app"])).is_err());
+        assert!(parse_args(&strings(&["app", "a", "b"])).is_err());
+        assert!(parse_args(&strings(&["app", "a", "--file", "x"])).is_err());
+        assert!(parse_args(&strings(&["--help"])).unwrap().is_none());
+    }
+
+    #[test]
+    fn scenario_ids_pick_added_and_changed_rows_only() {
+        let c = strings(&[
+            "+ session-rename [P3] @solo-dev: セッションの名前を後から変える",
+            "~ session-list: 詳細（要件と手順）を書いた",
+            "~ session-list: チェック追加 s1-c2",
+            "+ ペルソナ @night-dev",
+            "~ ペルソナ @solo-dev: 中身が変わった（承認し直す）",
+            "+ 先行調査 spike:x",
+            "- old [P2]: 消えた（一覧から消えた）",
+            "- gone → 見送り: 要らない",
+            "+ back [P1]（見送りから戻した）",
+        ]);
+        assert_eq!(
+            scenario_ids(&c),
+            strings(&["session-rename", "session-list", "back"])
+        );
+    }
+
+    #[test]
+    fn the_marker_refuses_whatever_its_value() {
+        assert!(mark_refusal(Some("caller-x"))
+            .unwrap()
+            .contains("DAIHON_AGENT"));
+        assert!(mark_refusal(Some("")).is_none());
+        assert!(mark_refusal(None).is_none());
+    }
+
+    #[test]
+    fn the_brief_has_the_heading_and_asks_for_detail() {
+        let b = brief_text("名前を変えたい x-1\n");
+        assert!(b
+            .lines()
+            .any(|l| l.starts_with("## ") && l.contains("やってほしいこと")));
+        assert!(b.contains("x-1") && b.contains("詳細"));
+    }
+
+    fn tmp(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!(
+            "gekidan-ask-test-{name}-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    #[test]
+    fn config_switches_between_now_and_review() {
+        let d = tmp("config");
+        assert_eq!(load_mode(&d).unwrap(), EnqueueMode::Now);
+        fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"review"}"#).unwrap();
+        assert_eq!(load_mode(&d).unwrap(), EnqueueMode::Review);
+        fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"now"}"#).unwrap();
+        assert_eq!(load_mode(&d).unwrap(), EnqueueMode::Now);
+        fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"later"}"#).unwrap();
+        assert!(load_mode(&d).is_err());
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    /// 偽の sakka（決めた JSON を出す）と偽の kantoku（呼ばれた引数を残す）で回す。
+    fn fake_tools(d: &Path, sakka_json: &str, sakka_code: i32) -> Tools {
+        let sakka = d.join("sakka");
+        fs::write(
+            &sakka,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> '{log}'\ncat <<'EOF'\n{sakka_json}\nEOF\nexit {sakka_code}\n",
+                log = d.join("sakka.log").display()
+            ),
+        )
+        .unwrap();
+        let kantoku = d.join("kantoku");
+        fs::write(
+            &kantoku,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> '{log}'\n\
+                 case \"$1 $2\" in\n\
+                 'fix --enqueue') if [ \"$3\" = blocked ]; then echo '{{\"outcome\":\"refused\",\"scenario\":\"blocked\",\"reasons\":[\"依存の session-handoff が通っていない\"]}}'; exit 2; fi\n\
+                   echo \"{{\\\"outcome\\\":\\\"added\\\",\\\"scenario\\\":\\\"$3\\\"}}\";;\n\
+                 'auto-fix --json') echo '{{\"repos\":[]}}';;\n\
+                 esac\n",
+                log = d.join("kantoku.log").display()
+            ),
+        )
+        .unwrap();
+        for f in [&sakka, &kantoku] {
+            fs::set_permissions(f, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        Tools {
+            sakka: sakka.to_string_lossy().into_owned(),
+            kantoku: kantoku.to_string_lossy().into_owned(),
+        }
+    }
+
+    fn project(d: &Path) -> Project {
+        let app = d.join("app");
+        fs::create_dir_all(&app).unwrap();
+        Project {
+            name: "app".into(),
+            path: app,
+        }
+    }
+
+    fn args(text: &str) -> AskArgs {
+        AskArgs {
+            project: "app".into(),
+            text: TextSource::Arg(text.into()),
+            json: true,
+        }
+    }
+
+    #[test]
+    fn a_clean_brief_enqueues_added_scenarios() {
+        let d = tmp("clean");
+        let tools = fake_tools(
+            &d,
+            r#"{"ok":true,"changes":["+ session-rename [P3] @solo-dev: 名前","+ blocked [P3]: 依存あり"],"questions":[],"approvals":[],"commit":{"made":true,"id":"abc"},"session":"s-1"}"#,
+            0,
+        );
+        let p = project(&d);
+        let v = run(&args("名前を変えたい"), None, &d, &[p], &tools).unwrap();
+        assert_eq!(v["ok"], json!(true));
+        assert_eq!(v["enqueued"], json!(["session-rename"]));
+        assert_eq!(v["not_enqueued"][0]["scenario"], json!("blocked"));
+        assert!(v["not_enqueued"][0]["reason"]
+            .as_str()
+            .unwrap()
+            .contains("session-handoff"));
+        assert_eq!(v["daemon"]["auto_fix"], json!(false));
+        let text = render(&v);
+        assert!(text.contains("+ session-rename"));
+        assert!(text.contains("kantoku auto-fix --enable"));
+        // 依頼のファイルは一時フォルダに置き、プロジェクトの中には何も置かない
+        assert_eq!(fs::read_dir(d.join("app")).unwrap().count(), 0);
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn questions_approvals_and_review_keep_scenarios_out() {
+        let d = tmp("hold");
+        let p = project(&d);
+        let tools = fake_tools(
+            &d,
+            r#"{"ok":true,"changes":["+ a [P3]: x"],"questions":[{"id":"q1","question":"絞りますか？","recommend":"はい","reason":"r"}],"approvals":[],"session":"s-9"}"#,
+            0,
+        );
+        let v = run(&args("x"), None, &d, std::slice::from_ref(&p), &tools).unwrap();
+        assert_eq!(v["enqueued"], json!([]));
+        assert!(v["not_enqueued"][0]["reason"]
+            .as_str()
+            .unwrap()
+            .contains("質問"));
+        assert!(render(&v).contains("gekidan answer app --id q1"));
+        assert!(
+            !d.join("kantoku.log").exists()
+                || !fs::read_to_string(d.join("kantoku.log"))
+                    .unwrap()
+                    .contains("--enqueue")
+        );
+
+        let tools = fake_tools(
+            &d,
+            r#"{"ok":true,"changes":["+ ペルソナ @night-dev","+ b [P2] @night-dev: y"],"questions":[],"approvals":["daihon approve persona night-dev"],"session":"s-2"}"#,
+            0,
+        );
+        let v = run(&args("y"), None, &d, std::slice::from_ref(&p), &tools).unwrap();
+        assert_eq!(v["enqueued"], json!([]));
+        assert_eq!(v["not_enqueued"][0]["scenario"], json!("b"));
+        assert!(v["not_enqueued"][0]["reason"]
+            .as_str()
+            .unwrap()
+            .contains("night-dev"));
+
+        fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"review"}"#).unwrap();
+        let tools = fake_tools(
+            &d,
+            r#"{"ok":true,"changes":["+ c [P3]: z"],"questions":[],"approvals":[],"session":"s-3"}"#,
+            0,
+        );
+        let v = run(&args("z"), None, &d, std::slice::from_ref(&p), &tools).unwrap();
+        assert_eq!(v["enqueued"], json!([]));
+        let reason = v["not_enqueued"][0]["reason"].as_str().unwrap();
+        assert!(reason.contains("読んで") && reason.contains("kantoku fix --enqueue c"));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_failed_brief_is_not_ok_and_enqueues_nothing() {
+        let d = tmp("broken");
+        let p = project(&d);
+        let tools = fake_tools(
+            &d,
+            r#"{"ok":false,"validate":{"errors":1,"warnings":0},"changes":["+ broken: x"],"questions":[],"approvals":[],"session":"s-4"}"#,
+            1,
+        );
+        let v = run(&args("x"), None, &d, &[p], &tools).unwrap();
+        assert_eq!(v["ok"], json!(false));
+        assert_eq!(v["enqueued"], json!([]));
+        let log = fs::read_to_string(d.join("kantoku.log")).unwrap_or_default();
+        assert!(!log.contains("--enqueue"));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn refusals_call_no_tool() {
+        let d = tmp("refuse");
+        let p = project(&d);
+        let tools = fake_tools(&d, "{}", 0);
+        let e = run(
+            &args("x"),
+            Some("kantoku-developer"),
+            &d,
+            std::slice::from_ref(&p),
+            &tools,
+        )
+        .unwrap_err();
+        assert!(e.0.contains("DAIHON_AGENT"));
+        let mut a = args("x");
+        a.project = "nope".into();
+        assert!(run(&a, None, &d, std::slice::from_ref(&p), &tools)
+            .unwrap_err()
+            .0
+            .contains("nope"));
+        assert!(run(&args("  "), None, &d, std::slice::from_ref(&p), &tools).is_err());
+        assert!(!d.join("sakka.log").exists() && !d.join("kantoku.log").exists());
+        let _ = fs::remove_dir_all(&d);
+    }
+}

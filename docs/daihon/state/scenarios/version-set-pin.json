@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T00:03:52+09:00",
+        "at": "2026-12-07T00:47:28+09:00",
         "def_hash": "sha256:40b30b5b8ae7976f9c30edbb541eff610cd8dd4198b91265fdfa2d97c7f333f8",
         "evidence": {
           "script": "docs/daihon/state/scripts/version-set-pin/s1-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T12:06:15+09:00",
-          "def_hash": "sha256:40b30b5b8ae7976f9c30edbb541eff610cd8dd4198b91265fdfa2d97c7f333f8",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Sakka/Cargo.toml の daihon-core の行に小文字の 16 進 40 桁の rev = \"…\" が無い（強いモデルの所見: Sakka/Cargo.toml と Kantoku/crates/kantoku-core/Cargo.toml の daihon-core の行は、どちらも git = \"https://github.com/maromocooo/Daihon\" はあるが branch = \"dev\" を指していて、40 桁の rev が無い）",
-            "script": "docs/daihon/state/scripts/version-set-pin/s1-c1.sh",
-            "exit_code": 1,
-            "log": "Sakka/Cargo.toml: daihon-core = { git = \"https://github.com/maromocooo/Daihon\", branch = \"dev\" }\nNG: Sakka/Cargo.toml の daihon-core の行に小文字の 16 進 40 桁の rev = \"…\" が無い\nNG: Sakka/Cargo.toml の daihon-core の行に branch がある\nKantoku/crates/kantoku-core/Cargo.toml: daihon-core = { git = \"https://github.com/maromocooo/Daihon\", branch = \"dev\" }\nNG: Kantoku/crates/kantoku-core/Cargo.toml の daihon-core の行に小文字の 16 進 40 桁の rev = \"…\" が無い\nNG: Kantoku/crates/kantoku-core/Cargo.toml の daihon-core の行に branch がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -237,6 +224,17 @@
             "exit_code": 0,
             "log": "Sakka/Cargo.toml: daihon-core = { git = \"https://github.com/maromocooo/Daihon\", rev = \"cdd0648b5af337128216fe4075b4b71da4ce39b7\" }\nKantoku/crates/kantoku-core/Cargo.toml: daihon-core = { git = \"https://github.com/maromocooo/Daihon\", rev = \"cdd0648b5af337128216fe4075b4b71da4ce39b7\" }\nOK: どちらも同じ rev cdd0648b5af337128216fe4075b4b71da4ce39b7 で GitHub の Daihon を指している"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T00:03:52+09:00",
+          "def_hash": "sha256:40b30b5b8ae7976f9c30edbb541eff610cd8dd4198b91265fdfa2d97c7f333f8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/version-set-pin/s1-c1.sh",
+            "exit_code": 0,
+            "log": "Sakka/Cargo.toml: daihon-core = { git = \"https://github.com/maromocooo/Daihon\", rev = \"cdd0648b5af337128216fe4075b4b71da4ce39b7\" }\nKantoku/crates/kantoku-core/Cargo.toml: daihon-core = { git = \"https://github.com/maromocooo/Daihon\", rev = \"cdd0648b5af337128216fe4075b4b71da4ce39b7\" }\nOK: どちらも同じ rev cdd0648b5af337128216fe4075b4b71da4ce39b7 で GitHub の Daihon を指している"
+          }
         }
       ]
     },
@@ -244,7 +242,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T00:03:52+09:00",
+        "at": "2026-12-07T00:47:29+09:00",
         "def_hash": "sha256:8248eb175d015239bad14adfd3cf7cc1957fb2d20cdfdbaaeef03c8b80f75a46",
         "evidence": {
           "script": "docs/daihon/state/scripts/version-set-pin/s1-c2.sh",
@@ -253,19 +251,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T12:06:48+09:00",
-          "def_hash": "sha256:8248eb175d015239bad14adfd3cf7cc1957fb2d20cdfdbaaeef03c8b80f75a46",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-core の行に rev が無い（Sakka: ''、Kantoku: ''）（強いモデルの所見: Sakka/Cargo.toml と Kantoku/crates/kantoku-core/Cargo.toml の daihon-core は branch = \"dev\" で rev が無く、R が決まらない。Sakka と kantoku-cli の版は 0.1.0 で、Daihon の HEAD の 0.1.1 と違う）",
-            "script": "docs/daihon/state/scripts/version-set-pin/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: daihon-core の行に rev が無い（Sakka: ''、Kantoku: ''）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -475,6 +460,17 @@
             "exit_code": 0,
             "log": "OK: R=cdd0648b5af337128216fe4075b4b71da4ce39b7、版はどれも 0.1.1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T00:03:52+09:00",
+          "def_hash": "sha256:8248eb175d015239bad14adfd3cf7cc1957fb2d20cdfdbaaeef03c8b80f75a46",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/version-set-pin/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: R=cdd0648b5af337128216fe4075b4b71da4ce39b7、版はどれも 0.1.1"
+          }
         }
       ]
     },
@@ -482,7 +478,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T00:03:52+09:00",
+        "at": "2026-12-07T00:47:29+09:00",
         "def_hash": "sha256:5031adb1a2a3816fc62ccf410c743dac8a6767a60f88b349a25eda4db1a81153",
         "evidence": {
           "script": "docs/daihon/state/scripts/version-set-pin/s1-c3.sh",
@@ -701,6 +697,17 @@
             "exit_code": 0,
             "log": "OK: 2 つの Cargo.lock の daihon-core は rev=cdd0648b5af337128216fe4075b4b71da4ce39b7 を版 0.1.1 で指し、branch=dev は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T00:03:52+09:00",
+          "def_hash": "sha256:5031adb1a2a3816fc62ccf410c743dac8a6767a60f88b349a25eda4db1a81153",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/version-set-pin/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの Cargo.lock の daihon-core は rev=cdd0648b5af337128216fe4075b4b71da4ce39b7 を版 0.1.1 で指し、branch=dev は無い"
+          }
         }
       ]
     },
@@ -708,7 +715,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T00:03:53+09:00",
+        "at": "2026-12-07T00:47:29+09:00",
         "def_hash": "sha256:04f566a8cea85d3f8b503ee1625d72ee3034bcee30004bccbceb6b48a864f0a5",
         "evidence": {
           "script": "docs/daihon/state/scripts/version-set-pin/s2-c1.sh",
@@ -927,6 +934,17 @@
             "exit_code": 0,
             "log": "Kantoku/crates/kantoku-cli/Cargo.toml [package]: 0.1.1\nKantoku/crates/kantoku-core/Cargo.toml [package]: 0.1.1\nKantoku/crates/kantoku-judge/Cargo.toml [package]: 0.1.1\nKantoku/src-tauri/Cargo.toml [package]: 0.1.1\nKantoku/Cargo.lock kantoku-cli: 0.1.1\nKantoku/Cargo.lock kantoku-core: 0.1.1\nKantoku/Cargo.lock kantoku-judge: 0.1.1\nKantoku/Cargo.lock kantoku-app: 0.1.1\nKantoku/package.json .version: 0.1.1\nKantoku/package-lock.json .version: 0.1.1\nKantoku/package-lock.json .packages[\"\"].version: 0.1.1\nKantoku/src-tauri/tauri.conf.json .version: 0.1.1\nSakka/Cargo.toml [package]: 0.1.1\nSakka/Cargo.lock sakka: 0.1.1\nOK: 14 か所の版がどれも 0.1.1 で、0.1.1 以上"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T00:03:53+09:00",
+          "def_hash": "sha256:04f566a8cea85d3f8b503ee1625d72ee3034bcee30004bccbceb6b48a864f0a5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/version-set-pin/s2-c1.sh",
+            "exit_code": 0,
+            "log": "Kantoku/crates/kantoku-cli/Cargo.toml [package]: 0.1.1\nKantoku/crates/kantoku-core/Cargo.toml [package]: 0.1.1\nKantoku/crates/kantoku-judge/Cargo.toml [package]: 0.1.1\nKantoku/src-tauri/Cargo.toml [package]: 0.1.1\nKantoku/Cargo.lock kantoku-cli: 0.1.1\nKantoku/Cargo.lock kantoku-core: 0.1.1\nKantoku/Cargo.lock kantoku-judge: 0.1.1\nKantoku/Cargo.lock kantoku-app: 0.1.1\nKantoku/package.json .version: 0.1.1\nKantoku/package-lock.json .version: 0.1.1\nKantoku/package-lock.json .packages[\"\"].version: 0.1.1\nKantoku/src-tauri/tauri.conf.json .version: 0.1.1\nSakka/Cargo.toml [package]: 0.1.1\nSakka/Cargo.lock sakka: 0.1.1\nOK: 14 か所の版がどれも 0.1.1 で、0.1.1 以上"
+          }
         }
       ]
     },
@@ -934,7 +952,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T00:03:53+09:00",
+        "at": "2026-12-07T00:47:29+09:00",
         "def_hash": "sha256:87cf9126b680ee5c8dc650e0db9aa05926c71539bef8f0528832024f9e6ff9ef",
         "evidence": {
           "script": "docs/daihon/state/scripts/version-set-pin/s2-c2.sh",
@@ -1153,6 +1171,17 @@
             "exit_code": 0,
             "log": ".tools/bin/kantoku --version の 1 行め: kantoku 0.1.1\n.tools/bin/kantoku build-info の 1 行め: kantoku 0.1.1\n.tools/bin/sakka --version の 1 行め: sakka 0.1.1\n.tools/bin/sakka build-info の 1 行め: sakka 0.1.1\nOK: 4 つのコマンドの 1 行めが kantoku/sakka 0.1.1 で、s2-c1 で読む版と同じ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T00:03:53+09:00",
+          "def_hash": "sha256:87cf9126b680ee5c8dc650e0db9aa05926c71539bef8f0528832024f9e6ff9ef",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/version-set-pin/s2-c2.sh",
+            "exit_code": 0,
+            "log": ".tools/bin/kantoku --version の 1 行め: kantoku 0.1.1\n.tools/bin/kantoku build-info の 1 行め: kantoku 0.1.1\n.tools/bin/sakka --version の 1 行め: sakka 0.1.1\n.tools/bin/sakka build-info の 1 行め: sakka 0.1.1\nOK: 4 つのコマンドの 1 行めが kantoku/sakka 0.1.1 で、s2-c1 で読む版と同じ"
+          }
         }
       ]
     },
@@ -1160,7 +1189,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T00:03:53+09:00",
+        "at": "2026-12-07T00:47:30+09:00",
         "def_hash": "sha256:9a556b46d081f1f837b959c4deb8d6a7b560da807d3bc3875267ec6b12776a8a",
         "evidence": {
           "script": "docs/daihon/state/scripts/version-set-pin/s3-c1.sh",
@@ -1379,6 +1408,17 @@
             "exit_code": 0,
             "log": "OK: Sakka と Kantoku の cargo metadata が終了コード 0 で、Cargo.lock は写しと同じ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T00:03:53+09:00",
+          "def_hash": "sha256:9a556b46d081f1f837b959c4deb8d6a7b560da807d3bc3875267ec6b12776a8a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/version-set-pin/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: Sakka と Kantoku の cargo metadata が終了コード 0 で、Cargo.lock は写しと同じ"
+          }
         }
       ]
     },
@@ -1386,7 +1426,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T00:03:54+09:00",
+        "at": "2026-12-07T00:47:30+09:00",
         "def_hash": "sha256:53a58833dd481e8dc0d85947c397c35749b3532d7b74971e7093ddd9f4e7cd3b",
         "evidence": {
           "script": "docs/daihon/state/scripts/version-set-pin/s4-c1.sh",
@@ -1599,6 +1639,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T22:41:47+09:00",
+          "def_hash": "sha256:53a58833dd481e8dc0d85947c397c35749b3532d7b74971e7093ddd9f4e7cd3b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/version-set-pin/s4-c1.sh",
+            "exit_code": 0,
+            "log": "ok: Kantoku/README.md（該当する段落 1 個）\nok: Kantoku/README.ja.md（該当する段落 1 個）\nok: Sakka/README.md（該当する段落 1 個）\nok: Sakka/README.ja.md（該当する段落 1 個）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T00:03:54+09:00",
           "def_hash": "sha256:53a58833dd481e8dc0d85947c397c35749b3532d7b74971e7093ddd9f4e7cd3b",
           "evidence": {
             "script": "docs/daihon/state/scripts/version-set-pin/s4-c1.sh",

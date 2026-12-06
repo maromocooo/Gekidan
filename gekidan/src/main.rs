@@ -2,10 +2,12 @@
 //!
 //! - `gekidan project add|remove|list` で、見るプロジェクトを登録する（置き場は `GEKIDAN_HOME` など）。
 //! - `gekidan status [--json]` で、登録したプロジェクトをまたいで、進んでいることと自分待ちを 1 か所で見る。
+//! - `gekidan ask <名前> <文> [--json]` で、やりたいことを文で頼む（Sakka が書き、質問が残らなければ順番待ちに入る）。
 //!
 //! 3 つの道具の `--json` を読むだけで、台本の形式は自分で読まない。承認と人の確認を記録する口は持たない
 //! （記録は `daihon approve`・`daihon check`・ページのボタンで、人が自分で行う）。
 
+mod ask;
 mod registry;
 mod status;
 mod timeutil;
@@ -22,11 +24,17 @@ gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクト�
   gekidan project remove <名前>              登録を外す（プロジェクトのファイルには触らない）
   gekidan project list [--json]              登録の一覧
   gekidan status [--json]                    進み・自分待ち（承認・人の確認・判断・質問）・頼んだ差分・ページ
+  gekidan ask <名前> <文>|--file <ファイル>|- [--json]
+                                             やりたいことを文で頼む。Sakka が 1 行と詳細を書き、
+                                             質問・承認待ちが無ければ修正ループの順番待ちに入れる
   gekidan help                               この説明
 
 登録の置き場: $GEKIDAN_HOME、無ければ $XDG_CONFIG_HOME/gekidan、無ければ ~/.config/gekidan
 
 status は daihon・kantoku・sakka を PATH から呼び、その --json を読むだけで、どのファイルも書き換えない。
+ask は sakka brief と kantoku fix --enqueue を呼ぶだけで、台本のファイルを自分では読み書きしない。
+<登録の置き場>/config.json の \"enqueue\" を \"review\" にすると、順番待ちに入れずにコマンドだけを返す。
+環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは、ask は何も呼ばずに断る。
 入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
 ";
 
@@ -39,6 +47,15 @@ const PROJECT_HELP: &str = "\
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) == Some("ask") {
+        return match ask::cmd(&args[1..]) {
+            Ok(code) => ExitCode::from(code),
+            Err(e) => {
+                eprintln!("gekidan ask: {e}");
+                ExitCode::from(2)
+            }
+        };
+    }
     match run(&args) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {

@@ -113,6 +113,25 @@ gekidan status --json                                        # 同じ中身を�
 - 登録の置き場は、`GEKIDAN_HOME` があればそこ、無ければ `$XDG_CONFIG_HOME/gekidan` か `~/.config/gekidan` です。
 - 承認と人の確認を記録するコマンドはありません。出てきたコマンドで、自分で記録します。目印 `DAIHON_AGENT` があるエージェントからも、同じように使えます。
 
+### やりたいことを文で頼む（`gekidan ask`）
+
+`gekidan ask` に、やりたいことを文で渡すと、Sakka が 1 回で一覧の 1 行と詳細（要件・手順・チェック）まで書き、質問が残らなければ、足した・変えたシナリオがそのまま修正ループの順番待ちに入ります。
+
+```bash
+gekidan ask my-app "セッションの名前を後から変えたい"          # 文を引数で渡す
+gekidan ask my-app --file request.md                         # ファイルで渡す
+echo "セッションの名前を後から変えたい" | gekidan ask my-app -  # 標準入力で渡す
+gekidan ask my-app "セッションの名前を後から変えたい" --json   # エージェントやスクリプト向けに 1 つの JSON で返す
+```
+
+- 文を依頼のファイル（見出しに「やってほしいこと」を含む `## ` 見出しの下に文）にして、登録した場所で `sakka brief --json` を 1 回呼びます。依頼のファイルには、1 行のあとに詳細まで書くよう頼む文が入ります。
+- すぐ順番待ちに入る（`kantoku fix --enqueue <シナリオ> --root <場所>`、入った理由は「作る」）のは、Sakka が形式チェックのエラーなしに書け、質問が残らず（`questions` が空）、承認が要るペルソナも無い（`approvals` が空）ときだけです。入れるのは、差分の `+ `・`~ ` の行のシナリオです。質問が残ったとき、承認待ちのペルソナがあるとき、`kantoku` が断ったとき（依存 `after` が通っていないなど）は入れず、理由を返します。
+- 返事には、足した行と変えた行が 1 行ずつ必ず出ます。あとから読んで、止めたいものは `kantoku fix --dequeue <シナリオ>` で外せます。あわせて、質問と答えるコマンド（`gekidan answer` と問答の id）、自分の端末で承認するペルソナ、順番待ちに入れたものと入れなかったもの（理由つき）、そのプロジェクトをデーモンが回しているか（回していなければ、回すコマンド `kantoku auto-fix --enable --root <場所>` か、手で回すコマンド `kantoku fix --root <場所>`）が出ます。
+- `--json` では、`ok`・`project`・`session`・`changes`・`questions`・`approvals`・`enqueued`・`not_enqueued`（1 つずつ `scenario`・`reason`）・`commit`・`daemon`（`auto_fix`）を持つ 1 つのオブジェクトが出ます。Sakka が書けなかったときは `ok` が `false` で、何も順番待ちに入れず、終了コードは 0 になりません。
+- 読んでから入れたいときは、登録の置き場（`GEKIDAN_HOME` など）の `config.json` に `{"enqueue": "review"}` と書きます。`review` のときは順番待ちに入れず、読んでから打つ `kantoku fix --enqueue` のコマンドを返します。`enqueue` が無いか `now` のときは、すぐ入れます（既定）。
+- 目印 `DAIHON_AGENT` がある所（値によらない）からは、`sakka` も `kantoku` も呼ばずに断ります。作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。頼むときは、目印の無い自分の端末で打ちます。
+- 台本のファイルは自分では読み書きせず、3 つの道具のコマンドを呼ぶだけです。
+
 ## 取得（開発する人向け）
 
 ```bash
