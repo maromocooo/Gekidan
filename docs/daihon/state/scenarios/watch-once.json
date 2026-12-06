@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:51:09+09:00",
+        "at": "2026-12-06T14:14:46+09:00",
         "def_hash": "sha256:d09ed9bf31c609f5d7bce11c42efd3000a9031239d5ecc4c9e5a94c2f031c97e",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-once/s1-c1.sh",
@@ -15,17 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T19:47:42+09:00",
-          "def_hash": "sha256:d09ed9bf31c609f5d7bce11c42efd3000a9031239d5ecc4c9e5a94c2f031c97e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-once/s1-c1.sh",
-            "exit_code": 0,
-            "log": "s1-c1 と s1-c2 が by: script・exit_code: 0・今回の日時で記録され、前の結果は history に移った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +223,17 @@
             "exit_code": 0,
             "log": "s1-c1 と s1-c2 が by: script・exit_code: 0・今回の日時で記録され、前の結果は history に移った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:51:09+09:00",
+          "def_hash": "sha256:d09ed9bf31c609f5d7bce11c42efd3000a9031239d5ecc4c9e5a94c2f031c97e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-once/s1-c1.sh",
+            "exit_code": 0,
+            "log": "s1-c1 と s1-c2 が by: script・exit_code: 0・今回の日時で記録され、前の結果は history に移った"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:51:09+09:00",
+        "at": "2026-12-06T14:14:47+09:00",
         "def_hash": "sha256:9cb2396118c58e1d5c471c9433ff3baf67a5737e14c690ec7e5f0d07cafff779",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-once/s1-c2.sh",
@@ -250,17 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T19:47:42+09:00",
-          "def_hash": "sha256:9cb2396118c58e1d5c471c9433ff3baf67a5737e14c690ec7e5f0d07cafff779",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-once/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- git status --porcelain\n M daihon/state/scenarios/session-start.json\n---\ngit status --porcelain に出たのは daihon/state/ の下の 1 件だけで、.kantoku/ は出なかった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +458,17 @@
             "exit_code": 0,
             "log": "--- git status --porcelain\n M daihon/state/scenarios/session-start.json\n---\ngit status --porcelain に出たのは daihon/state/ の下の 1 件だけで、.kantoku/ は出なかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:51:09+09:00",
+          "def_hash": "sha256:9cb2396118c58e1d5c471c9433ff3baf67a5737e14c690ec7e5f0d07cafff779",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-once/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- git status --porcelain\n M daihon/state/scenarios/session-start.json\n---\ngit status --porcelain に出たのは daihon/state/ の下の 1 件だけで、.kantoku/ は出なかった"
+          }
         }
       ]
     },
@@ -476,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:51:10+09:00",
+        "at": "2026-12-06T14:14:48+09:00",
         "def_hash": "sha256:9d30171528f41289cf6cfb20c483aa6994d5649a35a1162d8e873de2a71f56c7",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-once/s2-c1.sh",
@@ -485,17 +485,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T19:47:43+09:00",
-          "def_hash": "sha256:9d30171528f41289cf6cfb20c483aa6994d5649a35a1162d8e873de2a71f56c7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-once/s2-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（偽の sample-cli）の終了コード: 1\ns1-c1 は failed・exit_code 1・理由「再実行用スクリプトが終了コード 1 で落ちた: （出力なし）」、daihon status: [P0] session-start  止まっている  @solo-dev  作業セッションを作り、一覧で確かめる"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +693,17 @@
             "exit_code": 0,
             "log": "kantoku watch（偽の sample-cli）の終了コード: 1\ns1-c1 は failed・exit_code 1・理由「再実行用スクリプトが終了コード 1 で落ちた: （出力なし）」、daihon status: [P0] session-start  止まっている  @solo-dev  作業セッションを作り、一覧で確かめる"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:51:10+09:00",
+          "def_hash": "sha256:9d30171528f41289cf6cfb20c483aa6994d5649a35a1162d8e873de2a71f56c7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-once/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（偽の sample-cli）の終了コード: 1\ns1-c1 は failed・exit_code 1・理由「再実行用スクリプトが終了コード 1 で落ちた: （出力なし）」、daihon status: [P0] session-start  止まっている  @solo-dev  作業セッションを作り、一覧で確かめる"
+          }
         }
       ]
     },
@@ -711,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:51:11+09:00",
+        "at": "2026-12-06T14:14:49+09:00",
         "def_hash": "sha256:4eec6c657f0488fa928d82e9eeece5103fa01d1c6b2d5d718ab699c6ad70e1e0",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-once/s2-c2.sh",
@@ -720,17 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T19:47:45+09:00",
-          "def_hash": "sha256:4eec6c657f0488fa928d82e9eeece5103fa01d1c6b2d5d718ab699c6ad70e1e0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-once/s2-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（PATH を絞ったもの）の終了コード: 0\ns1-c1 と s1-c2 は skipped と報告され、session-start.json は直前のまま（s1-c1=failed, s1-c2=failed）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +928,17 @@
             "exit_code": 0,
             "log": "kantoku watch（PATH を絞ったもの）の終了コード: 0\ns1-c1 と s1-c2 は skipped と報告され、session-start.json は直前のまま（s1-c1=failed, s1-c2=failed）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:51:11+09:00",
+          "def_hash": "sha256:4eec6c657f0488fa928d82e9eeece5103fa01d1c6b2d5d718ab699c6ad70e1e0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-once/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（PATH を絞ったもの）の終了コード: 0\ns1-c1 と s1-c2 は skipped と報告され、session-start.json は直前のまま（s1-c1=failed, s1-c2=failed）"
+          }
         }
       ]
     },
@@ -946,7 +946,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T13:51:12+09:00",
+        "at": "2026-12-06T14:14:50+09:00",
         "def_hash": "sha256:c2f6a0d32ace77caa72efbfa672e8c2f486c621ca48fc6615d4ea93c3f1fbe38",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-once/s2-c3.sh",
@@ -955,17 +955,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T19:47:46+09:00",
-          "def_hash": "sha256:c2f6a0d32ace77caa72efbfa672e8c2f486c621ca48fc6615d4ea93c3f1fbe38",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-once/s2-c3.sh",
-            "exit_code": 0,
-            "log": "git diff --stat -- . ':!daihon/state' は何も出さなかった（daihon/state の下:  1 file changed, 52 insertions(+), 10 deletions(-)）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1168,6 +1157,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T13:12:54+09:00",
+          "def_hash": "sha256:c2f6a0d32ace77caa72efbfa672e8c2f486c621ca48fc6615d4ea93c3f1fbe38",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-once/s2-c3.sh",
+            "exit_code": 0,
+            "log": "git diff --stat -- . ':!daihon/state' は何も出さなかった（daihon/state の下:  1 file changed, 52 insertions(+), 10 deletions(-)）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T13:51:12+09:00",
           "def_hash": "sha256:c2f6a0d32ace77caa72efbfa672e8c2f486c621ca48fc6615d4ea93c3f1fbe38",
           "evidence": {
             "script": "docs/daihon/state/scripts/watch-once/s2-c3.sh",

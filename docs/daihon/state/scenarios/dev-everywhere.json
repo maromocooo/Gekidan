@@ -1,0 +1,242 @@
+{
+  "daihon": 2,
+  "scenario": "dev-everywhere",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:28:06+09:00",
+        "def_hash": "sha256:61900d9eca5e614748843bfcadda05b30f7d66353257a991c66ea4800d1b185f",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/dev-everywhere/s1-c1.sh",
+          "exit_code": 0,
+          "log": "OK: . origin/dev = ba47bfc8f3e3e77898b7a7071d17ea47c7fa5e43\nOK: Daihon origin/dev = 5fa45ebc7ea7d15747eb4da99b644adab4a9b0dd\nOK: Kantoku origin/dev = 6b5108ae918a4dc385e6f45d21c24b0fea4abf00\nOK: Sakka origin/dev = 7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:09:55+09:00",
+          "def_hash": "sha256:61900d9eca5e614748843bfcadda05b30f7d66353257a991c66ea4800d1b185f",
+          "evidence": {
+            "summary": ".`・Daihon・Kantoku・Sakka の 4 つとも `git rev-parse --verify --quiet origin/dev` が終了コード 0 で、40 桁の 16 進数を 1 行出した（ba47bfc…・5fa45eb…・6b5108a…・7d3e3b6…）",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: . origin/dev = ba47bfc8f3e3e77898b7a7071d17ea47c7fa5e43\nOK: Daihon origin/dev = 5fa45ebc7ea7d15747eb4da99b644adab4a9b0dd\nOK: Kantoku origin/dev = 6b5108ae918a4dc385e6f45d21c24b0fea4abf00\nOK: Sakka origin/dev = 7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T14:12:21+09:00",
+          "def_hash": "sha256:61900d9eca5e614748843bfcadda05b30f7d66353257a991c66ea4800d1b185f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/dev-everywhere/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: . origin/dev = ba47bfc8f3e3e77898b7a7071d17ea47c7fa5e43\nOK: Daihon origin/dev = 5fa45ebc7ea7d15747eb4da99b644adab4a9b0dd\nOK: Kantoku origin/dev = 6b5108ae918a4dc385e6f45d21c24b0fea4abf00\nOK: Sakka origin/dev = 7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:28:06+09:00",
+        "def_hash": "sha256:830e9e3ee1673b5956eebab4d63b658e0bb0a9557fae5f780cb48f3b634122db",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/dev-everywhere/s1-c2.sh",
+          "exit_code": 0,
+          "log": "submodule.Daihon.branch dev\nsubmodule.Kantoku.branch dev\nsubmodule.Sakka.branch dev"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:10:16+09:00",
+          "def_hash": "sha256:830e9e3ee1673b5956eebab4d63b658e0bb0a9557fae5f780cb48f3b634122db",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: submodule.Sakka.branch の値が dev ではなく main（強いモデルの所見: .gitmodules の branch は 3 行出たが、Daihon と Kantoku が dev なのに対して Sakka は main で、3 つとも dev になっていない）",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s1-c2.sh",
+            "exit_code": 1,
+            "log": "submodule.Daihon.branch dev\nsubmodule.Kantoku.branch dev\nsubmodule.Sakka.branch main\nNG: submodule.Sakka.branch の値が dev ではなく main"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T14:12:21+09:00",
+          "def_hash": "sha256:830e9e3ee1673b5956eebab4d63b658e0bb0a9557fae5f780cb48f3b634122db",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s1-c2.sh",
+            "exit_code": 0,
+            "log": "submodule.Daihon.branch dev\nsubmodule.Kantoku.branch dev\nsubmodule.Sakka.branch dev"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:28:06+09:00",
+        "def_hash": "sha256:884f477d0acfe17db10f94c1b853d31ab9f2848a511207e78fb3063befeea2fc",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/dev-everywhere/s1-c3.sh",
+          "exit_code": 0,
+          "log": "OK: Daihon 5fa45ebc7ea7d15747eb4da99b644adab4a9b0dd は origin/dev に入っている\nOK: Kantoku 6b5108ae918a4dc385e6f45d21c24b0fea4abf00 は origin/dev に入っている\nOK: Sakka 7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2 は origin/dev に入っている"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:10:42+09:00",
+          "def_hash": "sha256:884f477d0acfe17db10f94c1b853d31ab9f2848a511207e78fb3063befeea2fc",
+          "evidence": {
+            "summary": "git ls-tree HEAD で取った Daihon(5fa45eb)・Kantoku(6b5108a)・Sakka(7d3e3b6) の commit について、それぞれ merge-base --is-ancestor <commit> origin/dev を実行し、3 つとも終了コード 0 だった",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: Daihon 5fa45ebc7ea7d15747eb4da99b644adab4a9b0dd は origin/dev に入っている\nOK: Kantoku 6b5108ae918a4dc385e6f45d21c24b0fea4abf00 は origin/dev に入っている\nOK: Sakka 7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2 は origin/dev に入っている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T14:12:21+09:00",
+          "def_hash": "sha256:884f477d0acfe17db10f94c1b853d31ab9f2848a511207e78fb3063befeea2fc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/dev-everywhere/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: Daihon 5fa45ebc7ea7d15747eb4da99b644adab4a9b0dd は origin/dev に入っている\nOK: Kantoku 6b5108ae918a4dc385e6f45d21c24b0fea4abf00 は origin/dev に入っている\nOK: Sakka 7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2 は origin/dev に入っている"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:28:07+09:00",
+        "def_hash": "sha256:b915c242a584e7c55ffb54208a24cd88fc8a832fa2fa39b9c070d26006d2b989",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/dev-everywhere/s2-c1.sh",
+          "exit_code": 0,
+          "log": "4 つとも push の branches が dev と main で、pull_request の branches も条件を満たす"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:11:12+09:00",
+          "def_hash": "sha256:b915c242a584e7c55ffb54208a24cd88fc8a832fa2fa39b9c070d26006d2b989",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .github/workflows/quick-start.yml の on.push.branches に dev が無い（[\"main\"]）（強いモデルの所見: Daihon と Kantoku の ci.yml は push の branches が [dev, main] だが、.github/workflows/quick-start.yml と Sakka/.github/workflows/ci.yml は push の branches が [main] だけで dev が無い（pull_request は 4 つとも branches 無しで条件を満たす））",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: .github/workflows/quick-start.yml の on.push.branches に dev が無い（[\"main\"]）\nNG: Sakka/.github/workflows/ci.yml の on.push.branches に dev が無い（[\"main\"]）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T14:12:21+09:00",
+          "def_hash": "sha256:b915c242a584e7c55ffb54208a24cd88fc8a832fa2fa39b9c070d26006d2b989",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s2-c1.sh",
+            "exit_code": 0,
+            "log": "4 つとも push の branches が dev と main で、pull_request の branches も条件を満たす"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:28:07+09:00",
+        "def_hash": "sha256:112414e0c97a768f93ec13631d09990432e12b01159ccb01aa6cb98777cfc893",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/dev-everywhere/s3-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:12:38+09:00",
+          "def_hash": "sha256:112414e0c97a768f93ec13631d09990432e12b01159ccb01aa6cb98777cfc893",
+          "evidence": {
+            "summary": "リポジトリのルートで `cmp CLAUDE.md AGENTS.md` を実行すると何も出力せずに終了コード 0 で終わり、2 つの文書は同じ中身だった（再実行用スクリプトも 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s3-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s3-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:28:07+09:00",
+        "def_hash": "sha256:7aa5d0394b0947c77cb70a5c195850760e05a13bbc43da6b06072965a67c8d3a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/dev-everywhere/s3-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:13:26+09:00",
+          "def_hash": "sha256:7aa5d0394b0947c77cb70a5c195850760e05a13bbc43da6b06072965a67c8d3a",
+          "evidence": {
+            "summary": "CLAUDE.md の「## リポジトリとブランチ」の節で、表の「普段のブランチ」は Gekidan・Daihon・Sakka・Kantoku の 4 行とも `dev`。箇条書きに、dev で作業して main は公開した状態を指すこと、main には区切りごとにオーナーの OK を得て早送りだけで入れること（とりまとめ役もデーモンも自分の判断では入れない）、dev から切って dev に merge すること、Gekidan の main は入口でサブモジュールは各 main と同じ commit を指すこと、dev のサブモジュールは各 dev の先頭を指してよいが「merge してよい」で CI も通った commit に限ることが、すべて読めた",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s3-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s3-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:28:08+09:00",
+        "def_hash": "sha256:898186ab3fd278cb3517ae39e67236f9a34ab8b0548fd48c11b40e6e6ce92e3d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/dev-everywhere/s3-c3.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:13:49+09:00",
+          "def_hash": "sha256:898186ab3fd278cb3517ae39e67236f9a34ab8b0548fd48c11b40e6e6ce92e3d",
+          "evidence": {
+            "summary": "CLAUDE.md と AGENTS.md に対して、'今までどおり.*main.*で作業する' と 'main.*から切って.*main.*に merge' の grep -n はどちらも 1 行も出さなかった（終了コード 1）",
+            "script": "docs/daihon/state/scripts/dev-everywhere/s3-c3.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}

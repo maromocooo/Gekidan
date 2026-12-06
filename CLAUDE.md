@@ -8,15 +8,15 @@ Gekidan は、Daihon・Sakka・Kantoku（と Yakusha）からなるエコシス�
 
 | フォルダ | 役割 | 普段のブランチ |
 |---|---|---|
-| `.`（Gekidan） | 全体設計、Gekidan 自身の台本 | `main` |
+| `.`（Gekidan） | 全体設計、Gekidan 自身の台本 | `dev` |
 | `Daihon/` | 台本の形式と、読み書き・形式チェックの共通クレート | `dev` |
-| `Sakka/` | 対話で台本を書くスキルと CLI | `main` |
+| `Sakka/` | 対話で台本を書くスキルと CLI | `dev` |
 | `Kantoku/` | 開発を動かす・見張る・デーモン・通知・Yakusha モード | `dev` |
 
-- Daihon と Kantoku は `dev` で作業する。`main` は、公開して案内した状態を指す。`main` に入れるのは区切りごとで、毎回オーナーの OK をもらう。入れ方は早送りだけで、履歴は書き換えない。Sakka と Gekidan は、今までどおり `main` で作業する。
-- 作業ブランチは、Daihon と Kantoku では `dev` から切って `dev` に、Gekidan と Sakka では `main` から切って `main` に merge する。
-- Gekidan の `main` は、初めての人が clone する入口。Quick start の CI が落ちたら、次の作業より先に直す。
-- Gekidan の `main` のサブモジュールは、Daihon と Kantoku の `dev` の先頭を指してよい。ただし、指してよいのは、修正ループの判定が「merge してよい」で、CI も通った commit だけ。サブモジュールを push したら、CI が通るのを確かめてから、Gekidan の `main` に入れる。
+- 4 つのリポジトリとも `dev` で作業する。`main` は、公開して案内した状態を指す。`main` に入れるのは区切りごとで、毎回オーナーの OK をもらう。とりまとめ役もデーモンも、自分の判断では `main` に入れない（デーモンが自動で入れるのは `dev` まで）。入れ方は早送りだけで、履歴は書き換えない。
+- 作業ブランチは、どのリポジトリでも `dev` から切って `dev` に merge する。
+- Gekidan の `main` は、初めての人が clone する入口。Quick start の CI が落ちたら、次の作業より先に直す。Gekidan の `main` のサブモジュールは、それぞれの `main`（公開した状態）と同じ commit を指す。
+- Gekidan の `dev` のサブモジュールは、Daihon・Kantoku・Sakka の `dev` の先頭を指してよい。ただし、指してよいのは、修正ループの判定が「merge してよい」で、CI も通った commit だけ。サブモジュールを push したら、CI が通るのを確かめてから、Gekidan の `dev` に入れる。
 - 作業ブランチは git worktree で分ける。worktree は親の Gekidan ではなく、各サブモジュールのリポジトリ側で切り、置き場所は `~/Gekidan/.worktrees/<リポジトリ>/<ブランチ名>` にする。
 - テストとビルドが通り、とりまとめ役がレビューしてから merge する。
 - 判定の締めに、道具が『いまのソースと違う』と出たら、道具を作り直して判定を出し直す。『比べられない』と出たときは、今までどおり、先に道具をビルドし直してから判定を出す。古い道具で出た判定では、merge しない。
