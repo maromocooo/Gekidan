@@ -1,5 +1,6 @@
 //! gekidan: Daihon・Kantoku・Sakka の上に載せる薄い入口。
 //!
+//! - `gekidan new <置き場> --name <名前>` で、新しいプロジェクト（Git のリポジトリ・台本の雛形・スキル）を作って登録する。
 //! - `gekidan project add|remove|list` で、見るプロジェクトを登録する（置き場は `GEKIDAN_HOME` など）。
 //! - `gekidan status [--json]` で、登録したプロジェクトをまたいで、進んでいることと自分待ちを 1 か所で見る。
 //! - `gekidan ask <名前> <文> [--json]` で、やりたいことを文で頼む（Sakka が書き、質問が残らなければ順番待ちに入る）。
@@ -12,6 +13,7 @@ mod answer;
 mod ask;
 mod hold;
 mod ledger;
+mod new;
 mod registry;
 mod status;
 mod timeutil;
@@ -24,6 +26,10 @@ const HELP: &str = "\
 gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクトをまたいで、進んでいることと自分待ちを 1 か所で見る
 
 使い方:
+  gekidan new <置き場> --name <名前> [--title <表示名>] [--agent claude|codex|agy] [--json]
+                                             新しいプロジェクトを作って登録する（dev のブランチの Git のリポジトリ、
+                                             daihon init --v2 の台本の雛形、sakka install のスキル、最初の commit）。
+                                             GitHub のリポジトリは作らず、リモートも足さない
   gekidan project add <パス> --name <名前>   プロジェクトを登録する（パスは絶対パスで残る）
   gekidan project remove <名前>              登録を外す（プロジェクトのファイルには触らない）
   gekidan project list [--json]              登録の一覧
@@ -45,7 +51,7 @@ answer は sakka sessions・sakka answer と kantoku fix --enqueue を呼ぶだ�
 <登録の置き場>/config.json の \"enqueue\" を \"review\" にすると、順番待ちに入れずにコマンドだけを返す。
 デーモンが修正ループを回しているあいだの ask・answer は、頼み・答えを <登録の置き場>/held/ に預かり、回し終わったら待つ役が書かせる。
 預かっている頼みは status に出る。待つ役がいなくなった預かりは、status と ask が待つ役を起こし直す。
-環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは、ask・answer は何も呼ばずに断る。
+環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは、new・ask・answer は何も作らず、何も呼ばずに断る。
 入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
 ";
 
@@ -69,6 +75,9 @@ fn main() -> ExitCode {
                 ExitCode::from(2)
             }
         };
+    }
+    if args.first().map(String::as_str) == Some("new") {
+        return ExitCode::from(new::cmd(&args[1..]));
     }
     if args.first().map(String::as_str) == Some("answer") {
         return ExitCode::from(answer::cmd(&args[1..]));

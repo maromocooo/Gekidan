@@ -113,6 +113,25 @@ gekidan status --json                                        # the same contents
 - The list of projects is kept in `GEKIDAN_HOME` if set, otherwise in `$XDG_CONFIG_HOME/gekidan` or `~/.config/gekidan`.
 - It has no command to record approvals or manual checks. You record them yourself with the commands it shows. Agents (with `DAIHON_AGENT` set) can use it the same way.
 
+### Starting a new project (`gekidan new`)
+
+`gekidan new` starts a new project in its own repository (for example a plugin that lives outside Gekidan) and registers it, so you can go straight to `gekidan ask`.
+
+```bash
+gekidan new ~/src/herd-plugin --name herd-plugin                          # create, initialize and register
+gekidan new ~/src/herd-plugin --name herd-plugin --title "Herd plugin"    # with a display title for the spec
+gekidan new ~/src/codex-app --name codex-app --agent codex --json         # Sakka's skill for Codex; one JSON object
+gekidan ask herd-plugin "List the open panes"                             # then ask for the first piece of work
+```
+
+- The place is always given. It must not exist yet or be an empty folder.
+- It makes, in order: a Git repository on the `dev` branch (`git init`), the script template (`daihon init --v2 --project <name>`, with `--title` passed on), Sakka's skill (`sakka install --target <agent>`; `--agent` is `claude`, `codex` or `agy`, default `claude`), the first commit with all of it (the skill folder included, so the working tree is clean), and the registration under `--name`.
+- It does not create a GitHub repository, adds no remote and sends nothing anywhere. Add a remote yourself when you want one.
+- The commit uses this machine's Git identity as it is; Gekidan never guesses one. Without `user.name` and `user.email` it keeps what it made, registers it, makes no commit, exits with 1 and prints the `git config` and `git commit` commands to run.
+- It refuses, makes nothing and exits with a non-zero code when the place already has files (it points you to `gekidan project add <place> --name <name>` instead), when the name is already registered, when the name is not a project id (lowercase letters, digits and `-`), or when `DAIHON_AGENT` is set.
+- The reply shows the place, the registered name, the first commit and what to do next (`gekidan ask <name> "<what you want>"`). With `--json` it has `ok`, `name`, `path`, `commit`, `registered` and `next`.
+- When your first request adds a persona, `gekidan ask` returns the persona to approve with `daihon approve persona <id>` (in your own terminal), the scenario stays out of the fix queue, and `gekidan status` lists the approval under what waits for you.
+
 ### Asking for work in plain words (`gekidan ask`)
 
 `gekidan ask` takes what you want in plain words. Sakka writes the scenario line and its detail (requirements, steps and checks) in one run, and if nothing is left to ask, the new or changed scenarios go straight into the fix queue.

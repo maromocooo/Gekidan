@@ -113,6 +113,25 @@ gekidan status --json                                        # 同じ中身を�
 - 登録の置き場は、`GEKIDAN_HOME` があればそこ、無ければ `$XDG_CONFIG_HOME/gekidan` か `~/.config/gekidan` です。
 - 承認と人の確認を記録するコマンドはありません。出てきたコマンドで、自分で記録します。目印 `DAIHON_AGENT` があるエージェントからも、同じように使えます。
 
+### 新しいプロジェクトを作って始める（`gekidan new`）
+
+`gekidan new` は、新しいプロジェクトを別のリポジトリ（例: Gekidan の外に置くプラグイン）として作り、入口に登録します。作ったらすぐ `gekidan ask` で頼めます。
+
+```bash
+gekidan new ~/src/herd-plugin --name herd-plugin                          # 作って、雛形を置いて、登録する
+gekidan new ~/src/herd-plugin --name herd-plugin --title "群れのプラグイン"  # 台本の表示名も付ける
+gekidan new ~/src/codex-app --name codex-app --agent codex --json         # Codex 向けのスキルを入れる。1 つの JSON で返す
+gekidan ask herd-plugin "ペインの一覧を見たい"                             # 続けて、最初の頼みを出す
+```
+
+- 置き場は必ず書きます。まだ無いフォルダか、空のフォルダにします。
+- 作るものは順に、`dev` のブランチの Git のリポジトリ（`git init`）、台本の雛形（`daihon init --v2 --project <名前>`。`--title` があれば渡す）、Sakka のスキル（`sakka install --target <エージェント>`。`--agent` は `claude`・`codex`・`agy` のどれかで、既定は `claude`）、それらを全部入れた最初の commit（スキルのフォルダも入れるので、作業中のフォルダに変更は残りません）、`--name` での登録です。
+- GitHub のリポジトリは作らず、リモートも足さず、外には何も送りません。リモートが要るときは自分で足します。
+- commit の名義は、その機械の git の設定のままです（Gekidan が名義を推測することはありません）。`user.name`・`user.email` が無いときは、作ったものを残して登録し、commit はせずに終了コード 1 で終わり、打つコマンド（`git config` と `git commit`）を出します。
+- 置き場にもうファイルがあるとき（`gekidan project add <置き場> --name <名前>` で登録だけする口を案内します）、名前がもう登録されているとき、名前がプロジェクトの id の形（小文字・数字・`-`）でないとき、目印 `DAIHON_AGENT` があるときは、何も作らずに 0 でない終了コードで断ります。
+- 返事には、作った場所、登録した名前、最初の commit、次にすること（`gekidan ask <名前> "<やりたいこと>"`）が出ます。`--json` では `ok`・`name`・`path`・`commit`・`registered`・`next` があります。
+- 最初の頼みでペルソナが足されると、`gekidan ask` は承認が要るペルソナと、自分の端末で打つ `daihon approve persona <id>` を返し、そのシナリオは順番待ちに入りません。`gekidan status` の自分待ちに承認として出ます。
+
 ### やりたいことを文で頼む（`gekidan ask`）
 
 `gekidan ask` に、やりたいことを文で渡すと、Sakka が 1 回で一覧の 1 行と詳細（要件・手順・チェック）まで書き、質問が残らなければ、足した・変えたシナリオがそのまま修正ループの順番待ちに入ります。
