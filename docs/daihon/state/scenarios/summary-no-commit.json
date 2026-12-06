@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T18:49:55+09:00",
+        "at": "2026-12-06T19:57:30+09:00",
         "def_hash": "sha256:80b469f75b095fdb233587091ad8af0841eb5d73f0cf07057497d300f298be36",
         "evidence": {
           "script": "docs/daihon/state/scripts/summary-no-commit/s1-c1.sh",
@@ -14,19 +14,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T02:49:28+09:00",
-          "def_hash": "sha256:80b469f75b095fdb233587091ad8af0841eb5d73f0cf07057497d300f298be36",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s1.code が 0 でない（2）: エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました: fatal: Not a valid object name HEAD（強いモデルの所見: commit が無いリポジトリで `sakka summary --root .` が終了コード 2 で落ち、「エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました: fatal: Not a valid object name HEAD」だけを出した。`+ session-start ` などの 5 行も、commit と「空」を含む行も出なかった（実行ファイルはソースより新しい））",
-            "script": "docs/daihon/state/scripts/summary-no-commit/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: s1.code が 0 でない（2）: エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました: fatal: Not a valid object name HEAD\nNG: s1.txt に行頭が「+ session-start 」の行が無い\nNG: s1.txt に行頭が「+ session-handoff 」の行が無い\nNG: s1.txt に行頭が「+ done-notify 」の行が無い\nNG: s1.txt に行頭が「+ hotkey-resume 」の行が無い\nNG: s1.txt に行頭が「+ session-archive 」の行が無い\nNG: s1.txt に commit と「空」を 1 行に含む行が無い\nNG: s1.txt に「エラー」を含む行がある: エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました: fatal: Not a valid object name HEAD"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -217,6 +204,16 @@
             "script": "docs/daihon/state/scripts/summary-no-commit/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:49:55+09:00",
+          "def_hash": "sha256:80b469f75b095fdb233587091ad8af0841eb5d73f0cf07057497d300f298be36",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/summary-no-commit/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -224,7 +221,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T18:49:56+09:00",
+        "at": "2026-12-06T19:57:31+09:00",
         "def_hash": "sha256:c2a02d0dd40dcdf658e059de43ac0fd6304c8ae50719f981d7880f5949737c1c",
         "evidence": {
           "script": "docs/daihon/state/scripts/summary-no-commit/s1-c2.sh",
@@ -232,19 +229,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T02:50:14+09:00",
-          "def_hash": "sha256:c2a02d0dd40dcdf658e059de43ac0fd6304c8ae50719f981d7880f5949737c1c",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s2.code が 0 でない（2）: エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました: fatal: Not a valid object name HEAD（強いモデルの所見: commit が無いリポジトリで sakka summary --root . --since HEAD が終了コード 2 で止まり、「エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました」と出た。「+ session-start」「+ session-archive」で始まる行も、commit と「空」を 1 行に含む行も無い）",
-            "script": "docs/daihon/state/scripts/summary-no-commit/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: s2.code が 0 でない（2）: エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました: fatal: Not a valid object name HEAD\nNG: s2.txt に行頭が「+ session-start 」の行が無い\nNG: s2.txt に行頭が「+ session-archive 」の行が無い\nNG: s2.txt に commit と「空」を 1 行に含む行が無い\nNG: s2.txt に「エラー」を含む行がある: エラー: 台本が見つかりません: git ls-tree HEAD に失敗しました: fatal: Not a valid object name HEAD"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -435,6 +419,16 @@
             "script": "docs/daihon/state/scripts/summary-no-commit/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:49:56+09:00",
+          "def_hash": "sha256:c2a02d0dd40dcdf658e059de43ac0fd6304c8ae50719f981d7880f5949737c1c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/summary-no-commit/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -442,7 +436,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T18:49:56+09:00",
+        "at": "2026-12-06T19:57:31+09:00",
         "def_hash": "sha256:9366b73901732cb1ce9f5eebc07ea961144212bf3faab82beaf5b2d39747d7a2",
         "evidence": {
           "script": "docs/daihon/state/scripts/summary-no-commit/s2-c1.sh",
@@ -641,6 +635,16 @@
             "script": "docs/daihon/state/scripts/summary-no-commit/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:49:56+09:00",
+          "def_hash": "sha256:9366b73901732cb1ce9f5eebc07ea961144212bf3faab82beaf5b2d39747d7a2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/summary-no-commit/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -648,7 +652,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T18:49:56+09:00",
+        "at": "2026-12-06T19:57:31+09:00",
         "def_hash": "sha256:4fb86457552599928674605c5e72eb07ef8473b5db687245271e30ea7a8c93d5",
         "evidence": {
           "script": "docs/daihon/state/scripts/summary-no-commit/s2-c2.sh",
@@ -847,6 +851,16 @@
             "script": "docs/daihon/state/scripts/summary-no-commit/s2-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:49:56+09:00",
+          "def_hash": "sha256:4fb86457552599928674605c5e72eb07ef8473b5db687245271e30ea7a8c93d5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/summary-no-commit/s2-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -854,7 +868,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T18:49:57+09:00",
+        "at": "2026-12-06T19:57:32+09:00",
         "def_hash": "sha256:5dd65b0662bf5776ed57cb460531fb7f29e132857fb9be6605e6f698c06414f1",
         "evidence": {
           "script": "docs/daihon/state/scripts/summary-no-commit/s3-c1.sh",
@@ -1053,6 +1067,16 @@
             "script": "docs/daihon/state/scripts/summary-no-commit/s3-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:49:57+09:00",
+          "def_hash": "sha256:5dd65b0662bf5776ed57cb460531fb7f29e132857fb9be6605e6f698c06414f1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/summary-no-commit/s3-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1060,7 +1084,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T18:49:57+09:00",
+        "at": "2026-12-06T19:57:32+09:00",
         "def_hash": "sha256:2dcf9c4eb2179267ebafab25e5cc2b125e1a4cd5e5ccd98ed9c36899eb058092",
         "evidence": {
           "script": "docs/daihon/state/scripts/summary-no-commit/s3-c2.sh",
@@ -1254,6 +1278,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T18:17:58+09:00",
+          "def_hash": "sha256:2dcf9c4eb2179267ebafab25e5cc2b125e1a4cd5e5ccd98ed9c36899eb058092",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/summary-no-commit/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T18:49:57+09:00",
           "def_hash": "sha256:2dcf9c4eb2179267ebafab25e5cc2b125e1a4cd5e5ccd98ed9c36899eb058092",
           "evidence": {
             "script": "docs/daihon/state/scripts/summary-no-commit/s3-c2.sh",

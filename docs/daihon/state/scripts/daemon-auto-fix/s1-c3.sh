@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# daihon-check: daemon-auto-fix/s1-c3
+# def-hash: sha256:379b69ad039ac9faafb2ba9bc84d663ecd6e761e1661dcd3c79b7b571e7e45a9
+# fix_left で待っているときに直しを戻すと、デーモンは idle に戻り、順番待ちが空なので次は回らない
+set -u
+
+ROOT="$(pwd)"
+if ! command -v jq >/dev/null 2>&1; then
+  echo "jq が無いので確かめられない"
+  exit 77
+fi
+if [ ! -x "${ROOT}/.tools/bin/kantoku" ] || [ ! -d "${ROOT}/Daihon/examples/v2" ]; then
+  echo "kantoku か Daihon/examples/v2 が無いので確かめられない"
+  exit 77
+fi
+
+T="$(mktemp -d)"
+export KANTOKU_STATE_DIR="${T}/s" KANTOKU_DB_PATH="${T}/k.db" KANTOKU_STRONG_MODEL=none
+export PATH="${ROOT}/Daihon/examples/sample-project:${ROOT}/.tools/bin:${PATH}"
+
+cleanup() {
+  kantoku daemon stop >/dev/null 2>&1 || true
+  cd / || true
+  rm -rf "${T}"
+}
+trap cleanup EXIT
+
+# 準備 A
+mkdir -p "${T}/s"
+cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
+printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
+cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
+git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base || { echo "NG: 準備の commit ができない"; exit 1; }
+
+cat > "${T}/fix.sh" <<FIX
+#!/bin/sh
+echo call >> "${T}/calls"
+echo "\${DAIHON_AGENT:-}" >> "${T}/marks"
+touch fixed.txt
+echo "KANTOKU_SUMMARY: fixed.txt を足した"
+FIX
+cat > "${T}/noop.sh" <<NOOP
+#!/bin/sh
+echo call >> "${T}/calls"
+echo "KANTOKU_SUMMARY: 何も変えていない"
+NOOP
+printf '%s\n' '{"runs_per_day":5,"run_time":"40s","poll":"1s"}' > "${T}/s/auto-fix.json"
+
+# s1-c2 と同じ流れ
+kantoku auto-fix --enable --worker "cmd:sh ${T}/fix.sh" --max-retries 1 >"${T}/enable.out" 2>&1
+code=$?
+if [ "${code}" != "0" ]; then
+  echo "NG: kantoku auto-fix --enable が exit=${code} で終わった: $(tail -n 3 "${T}/enable.out" | tr '\n' ' ')"
+  exit 1
+fi
+if ! SAMPLE_CLI_FULL=1 kantoku daemon start >"${T}/start.out" 2>&1; then
+  echo "NG: kantoku daemon start が失敗した: $(tail -n 3 "${T}/start.out" | tr '\n' ' ')"
+  exit 1
+fi
+
+st=""
+reason=""
+i=0
+while [ "${i}" -lt 40 ]; do
+  kantoku daemon status --json > "${T}/st0.json" 2>/dev/null
+  st="$(jq -r '.auto_fix.repos[0].state // empty' "${T}/st0.json" 2>/dev/null)"
+  [ "${st}" = "waiting" ] && break
+  sleep 1
+  i=$((i + 1))
+done
+reason="$(jq -r '.auto_fix.repos[0].reason // empty' "${T}/st0.json" 2>/dev/null)"
+if [ "${st}" != "waiting" ] || [ "${reason}" != "fix_left" ]; then
+  echo "NG: 40 秒待っても fix_left の待ちにならない（state=${st} reason=${reason}）"
+  exit 1
+fi
+
+# 直しを戻す
+rm fixed.txt || { echo "NG: fixed.txt を消せない"; exit 1; }
+
+i=0
+st=""
+while [ "${i}" -lt 15 ]; do
+  sleep 1
+  kantoku daemon status --json > "${T}/st.json" 2>/dev/null
+  st="$(jq -r '.auto_fix.repos[0].state // empty' "${T}/st.json" 2>/dev/null)"
+  [ "${st}" = "idle" ] && break
+  i=$((i + 1))
+done
+kantoku daemon stop >/dev/null 2>&1
+
+fail=0
+ng() { echo "NG: $*"; fail=1; }
+
+[ "${st}" = "idle" ] || ng "rm fixed.txt のあと 15 秒待っても repos[0].state が idle にならない（${st}）"
+r_reason="$(jq -c '.auto_fix.repos[0].reason' "${T}/st.json" 2>/dev/null)"
+[ "${r_reason}" = "null" ] || ng "repos[0].reason が null でない（${r_reason}）"
+
+if [ -f "${T}/calls" ]; then
+  n="$(wc -l < "${T}/calls" | tr -d ' ')"
+else
+  n=0
+fi
+[ "${n}" = "1" ] || ng "calls が 1 行のままでない（${n} 行）"
+
+exit "${fail}"
