@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T15:33:20+09:00",
+        "at": "2026-12-06T16:07:49+09:00",
         "def_hash": "sha256:630b2887557da6d697151ad2ff471e86a8cf3ebcf86ee2c243f838c66d3825bc",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-example/s1-c1.sh",
@@ -15,18 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T20:52:27+09:00",
-          "def_hash": "sha256:630b2887557da6d697151ad2ff471e86a8cf3ebcf86ee2c243f838c66d3825bc",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/view-example/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK: view-out.txt に .quick-start/view.html を含む行があります\nOK: 見張りの最後の案内に scripts/view-example.sh があります"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -235,6 +223,17 @@
             "exit_code": 0,
             "log": "exit=0\nOK: view-out.txt に .quick-start/view.html を含む行があります\nOK: 見張りの最後の案内に scripts/view-example.sh があります"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T15:33:20+09:00",
+          "def_hash": "sha256:630b2887557da6d697151ad2ff471e86a8cf3ebcf86ee2c243f838c66d3825bc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-example/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: view-out.txt に .quick-start/view.html を含む行があります\nOK: 見張りの最後の案内に scripts/view-example.sh があります"
+          }
         }
       ]
     },
@@ -242,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T15:33:20+09:00",
+        "at": "2026-12-06T16:07:49+09:00",
         "def_hash": "sha256:6942d26f818a8416c4d9495d5890db4ea38d5dde133f579a6cbd3095589dbdb2",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-example/s1-c2.sh",
@@ -251,18 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-05T20:52:27+09:00",
-          "def_hash": "sha256:6942d26f818a8416c4d9495d5890db4ea38d5dde133f579a6cbd3095589dbdb2",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/view-example/s1-c2.sh",
-            "exit_code": 0,
-            "log": "exit=1\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -471,6 +458,17 @@
             "exit_code": 0,
             "log": "exit=1\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T15:33:20+09:00",
+          "def_hash": "sha256:6942d26f818a8416c4d9495d5890db4ea38d5dde133f579a6cbd3095589dbdb2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-example/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=1\nOK"
+          }
         }
       ]
     },
@@ -478,28 +476,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T15:33:22+09:00",
+        "at": "2026-12-06T16:07:51+09:00",
         "def_hash": "sha256:308bf72f1509be4e361b0e27c4fd904e4197fd8b79c806799c704af1958069be",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-example/s1-c3.sh",
           "exit_code": 0,
-          "log": "port=50888\nOK: ページが返りました（1 秒待ち）\nOK: kill のあと curl がつながらなくなりました（終了コード 7）"
+          "log": "port=51318\nOK: ページが返りました（1 秒待ち）\nOK: kill のあと curl がつながらなくなりました（終了コード 7）"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-05T20:53:09+09:00",
-          "def_hash": "sha256:308bf72f1509be4e361b0e27c4fd904e4197fd8b79c806799c704af1958069be",
-          "evidence": {
-            "summary": "watch-example.sh のあと view-example.sh --serve --port P（8787 以外）でページが 1 秒で返り、page.html に session-start と session-handoff がどちらもあった。kill のあとは最初の curl から終了コード 7 でつながらなくなった（再実行用スクリプトを 2 回走らせ、どちらも 0）",
-            "script": "docs/daihon/state/scripts/view-example/s1-c3.sh",
-            "exit_code": 0,
-            "log": "port=59080\nOK: ページが返りました（1 秒待ち）\nOK: kill のあと curl がつながらなくなりました（終了コード 7）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -708,6 +693,17 @@
             "exit_code": 0,
             "log": "port=50471\nOK: ページが返りました（1 秒待ち）\nOK: kill のあと curl がつながらなくなりました（終了コード 7）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T15:33:22+09:00",
+          "def_hash": "sha256:308bf72f1509be4e361b0e27c4fd904e4197fd8b79c806799c704af1958069be",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-example/s1-c3.sh",
+            "exit_code": 0,
+            "log": "port=50888\nOK: ページが返りました（1 秒待ち）\nOK: kill のあと curl がつながらなくなりました（終了コード 7）"
+          }
         }
       ]
     },
@@ -715,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T15:33:23+09:00",
+        "at": "2026-12-06T16:07:51+09:00",
         "def_hash": "sha256:0b1e58996d6036c7169b0fd0faabe5853f07277a91232215a4532533a1188443",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-example/s2-c1.sh",
@@ -724,19 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-05T20:53:53+09:00",
-          "def_hash": "sha256:0b1e58996d6036c7169b0fd0faabe5853f07277a91232215a4532533a1188443",
-          "evidence": {
-            "summary": "README.md と README.ja.md の Quick start の節では、どちらもコードブロックの外に `scripts/view-example.sh` がインラインコードとして出ている。節の中のコードブロックはどちらも 1 つで、view-example を含まない。README.md の該当の行には、コードの外にひらがなもカタカナも無い",
-            "script": "docs/daihon/state/scripts/view-example/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.md のコードブロックの外に `scripts/view-example.sh` があります\nOK: README.md の scripts/view-example.sh の行に、コードの外のひらがなとカタカナはありません\nOK: README.ja.md のコードブロックの外に `scripts/view-example.sh` があります\nOK: s2-c1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +922,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T14:57:01+09:00",
+          "def_hash": "sha256:0b1e58996d6036c7169b0fd0faabe5853f07277a91232215a4532533a1188443",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-example/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md のコードブロックの外に `scripts/view-example.sh` があります\nOK: README.md の scripts/view-example.sh の行に、コードの外のひらがなとカタカナはありません\nOK: README.ja.md のコードブロックの外に `scripts/view-example.sh` があります\nOK: s2-c1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T15:33:23+09:00",
           "def_hash": "sha256:0b1e58996d6036c7169b0fd0faabe5853f07277a91232215a4532533a1188443",
           "evidence": {
             "script": "docs/daihon/state/scripts/view-example/s2-c1.sh",

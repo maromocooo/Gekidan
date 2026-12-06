@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T15:33:24+09:00",
+        "at": "2026-12-06T16:07:53+09:00",
         "def_hash": "sha256:8de3f3df23c89611d8dd97f00bdcdb5bf3789ef6a078ca4dd049db6d2b8efb0d",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s1-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-05T23:52:47+09:00",
-          "def_hash": "sha256:11a55e0883f1287b4516d26982426a36dd35c601f20b07caae1835835dc473a9",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: failed（強いモデルの所見: 見張り 1 回の中で session-start/s1-c1 は passed になったが、done-notify/s1-c2 は写しの中の古い failed を読んで落ちた（要約 `NG: s1-c1=failed notes=base,`、標準出力に「done-notify/s1-c2: 落ちた」）。notes.txt は s1-c1 の確かめのための 2 回目の実行で edited-during-watch が 2 行になり 3 行で、期待の 2 行とは製品のいまの決まり（初めて通ったら続けてもう 1 回走らせる）とも食い違う）",
-            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s1-c1.sh",
-            "exit_code": 1,
-            "log": "見張りの終了コード: 1\n1 つ目の jq: passed\n2 つ目の jq:\nfailed\n再実行用スクリプトが終了コード 1 で落ちた: NG: s1-c1=failed notes=base,\nnotes.txt:\nbase\nedited-during-watch\nedited-during-watch\n落ちた: done-notify の s1-c2 の 1 行目が passed でない\n--- 見張りの標準出力 ---\n[2026-12-05 23:52:47] 不合格: 通った 3・落ちた 1・モデル待ち 3（モデル呼び出し 0 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    session-start/s1-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: s1-c1=failed notes=base,\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 通った\n    session-handoff: 確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c1, session-start/s1-c3）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario done-notify\n  ページで見る: daihon view --serve\n--- 見張りの標準エラー ---\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-start/s1-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: s1-c1=failed notes=base,\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -238,6 +225,17 @@
             "exit_code": 0,
             "log": "見張りの終了コード: 0\n1 つ目の jq: passed\n2 つ目の jq:\npassed\nnull\nnotes.txt:\nbase\nedited-during-watch\n通った: 後ろのチェックが同じ見張りの前の結果を読み、作業中のフォルダの変更は写しに入らなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T15:33:24+09:00",
+          "def_hash": "sha256:8de3f3df23c89611d8dd97f00bdcdb5bf3789ef6a078ca4dd049db6d2b8efb0d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s1-c1.sh",
+            "exit_code": 0,
+            "log": "見張りの終了コード: 0\n1 つ目の jq: passed\n2 つ目の jq:\npassed\nnull\nnotes.txt:\nbase\nedited-during-watch\n通った: 後ろのチェックが同じ見張りの前の結果を読み、作業中のフォルダの変更は写しに入らなかった"
+          }
         }
       ]
     },
@@ -245,7 +243,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T15:33:26+09:00",
+        "at": "2026-12-06T16:07:55+09:00",
         "def_hash": "sha256:65ced19872731211dc378edc20a068e7eb2588ed2c7adf04fe663ce207060f4e",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s2-c1.sh",
@@ -254,19 +252,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-05T23:53:41+09:00",
-          "def_hash": "sha256:65ced19872731211dc378edc20a068e7eb2588ed2c7adf04fe663ce207060f4e",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します（強いモデルの所見: kantoku fix は終了コード 1 で merge=blocked・newly_failed=[\"done-notify/s1-c2\"] になり、見張り直しで session-start/s1-c1 が通り直したのに done-notify/s1-c2 は写しの中の古い記録（s1-c1=failed）を読んで落ち、記録は failed になった（2 回とも同じ））",
-            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s2-c1.sh",
-            "exit_code": 1,
-            "log": "…2-c1\"\n  ],\n  \"newly_failed\": [\n    \"done-notify/s1-c2\"\n  ],\n  \"outcome\": \"resolved\",\n  \"passed_before\": [\n    \"session-handoff/s1-c2\"\n  ],\n  \"recheck_summary\": \"通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回\",\n  \"rechecked\": true,\n  \"scenario\": \"session-handoff\",\n  \"unchecked_before\": []\n}\n--- kantoku fix の標準エラー ---\n  │ 試行 1/1: 開発役（cmd:touch）に .kantoku/tasks/20261205-235340-session-handoff.md を渡します\n  │ 試行 1/1: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-start/s1-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: s1-c1=failed notes=base,\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -476,6 +461,17 @@
             "exit_code": 0,
             "log": "kantoku fix の終了コード: 0\n1 つ目の jq: {\"merge\":\"ok\",\"newly_failed\":[]}\n2 つ目の jq: passed\n通った: 修正ループの見張り直しで s1-c2 が通り直した記録を読み、判定は merge してよい"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T15:33:26+09:00",
+          "def_hash": "sha256:65ced19872731211dc378edc20a068e7eb2588ed2c7adf04fe663ce207060f4e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 0\n1 つ目の jq: {\"merge\":\"ok\",\"newly_failed\":[]}\n2 つ目の jq: passed\n通った: 修正ループの見張り直しで s1-c2 が通り直した記録を読み、判定は merge してよい"
+          }
         }
       ]
     },
@@ -483,7 +479,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-06T15:33:27+09:00",
+        "at": "2026-12-06T16:07:55+09:00",
         "def_hash": "sha256:5c2393c12ab2acaacde6d977810da720773f4c90bcff081a288d9abc67d9c8b1",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s3-c1.sh",
@@ -696,6 +692,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-06T14:57:05+09:00",
+          "def_hash": "sha256:5c2393c12ab2acaacde6d977810da720773f4c90bcff081a288d9abc67d9c8b1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.ja.md 113 行目・README.md 113 行目に写しの記録の説明がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T15:33:27+09:00",
           "def_hash": "sha256:5c2393c12ab2acaacde6d977810da720773f4c90bcff081a288d9abc67d9c8b1",
           "evidence": {
             "script": "docs/daihon/state/scripts/watch-copy-fresh-records/s3-c1.sh",
