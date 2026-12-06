@@ -113,6 +113,25 @@ gekidan status --json                                        # the same contents
 - The list of projects is kept in `GEKIDAN_HOME` if set, otherwise in `$XDG_CONFIG_HOME/gekidan` or `~/.config/gekidan`.
 - It has no command to record approvals or manual checks. You record them yourself with the commands it shows. Agents (with `DAIHON_AGENT` set) can use it the same way.
 
+### Asking for work in plain words (`gekidan ask`)
+
+`gekidan ask` takes what you want in plain words. Sakka writes the scenario line and its detail (requirements, steps and checks) in one run, and if nothing is left to ask, the new or changed scenarios go straight into the fix queue.
+
+```bash
+gekidan ask my-app "Let users rename a session later"        # pass the request as an argument
+gekidan ask my-app --file request.md                         # or from a file
+echo "Let users rename a session later" | gekidan ask my-app -   # or from standard input
+gekidan ask my-app "Let users rename a session later" --json # one JSON object for agents and scripts
+```
+
+- It writes the request into a brief (a `## ` heading with "what to do" and your words under it), runs `sakka brief --json` once in the registered folder, and asks Sakka to write the detail as well, not only the line.
+- A scenario goes into the fix queue right away (`kantoku fix --enqueue <scenario> --root <folder>`, reason `build`) only when Sakka wrote the script without errors, no question is left (`questions` is empty) and no persona waits for approval (`approvals` is empty). Only the scenarios on the `+ ` and `~ ` lines of the changes are queued. When there are questions, a persona to approve, or `kantoku` refuses (for example an unmet `after`), the scenario stays out and the reason is shown.
+- The reply always lists the lines Sakka added or changed, one per line, so you can read them afterwards and take a scenario off the queue (`kantoku fix --dequeue <scenario>`). It also shows the questions with the command to answer them (`gekidan answer` with the session id), the personas to approve in your own terminal, what went into the queue and what did not (with the reason), and whether the daemon runs that project (if not, the command to let it: `kantoku auto-fix --enable --root <folder>`, or to run it by hand: `kantoku fix --root <folder>`).
+- With `--json` it prints one object with `ok`, `project`, `session`, `changes`, `questions`, `approvals`, `enqueued`, `not_enqueued` (each with `scenario` and `reason`), `commit` and `daemon` (`auto_fix`). When Sakka could not write the script, `ok` is `false`, nothing is queued and the exit code is not 0.
+- To read the changes before anything is queued, put `{"enqueue": "review"}` in `config.json` in the same folder as the list of projects (`GEKIDAN_HOME`, ...). With `review`, nothing is queued and the reply shows the `kantoku fix --enqueue` command to run once you have read it. Without `enqueue`, or with `now`, scenarios are queued right away (the default).
+- It refuses when `DAIHON_AGENT` is set (any value) and calls neither `sakka` nor `kantoku`, so an agent in the middle of its work cannot add work for itself. Ask from your own terminal, without the mark.
+- It does not read or write the script files itself; it only calls the commands of the three tools.
+
 ## Getting the latest code (for developers)
 
 ```bash
