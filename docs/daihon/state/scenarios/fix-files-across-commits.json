@@ -1,0 +1,198 @@
+{
+  "daihon": 2,
+  "scenario": "fix-files-across-commits",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:58:38+09:00",
+        "def_hash": "sha256:c53d42a2783b3a01210ae250c26d43b57b9f97298578a2b0a2a1019269deb468",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=1\ns2-c1 state=failed"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:31:07+09:00",
+          "def_hash": "sha256:c53d42a2783b3a01210ae250c26d43b57b9f97298578a2b0a2a1019269deb468",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku fix の終了コードが 0 だった（強いモデルの所見: 開発役が試行の中で台本の場所の s2-c1.sh を commit しても、kantoku fix は exit=0 で最後の行が「判定: merge してよい」になり、失格の行は出ず、s2-c1 の状態は passed だった（守りがすり抜ける））",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=0\ns2-c1 state=passed\nNG: kantoku fix の終了コードが 0 だった\nNG: 標準出力の最後の空でない行が「判定: merge しない」で始まらない: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nNG: 判定の行より前に「失格」と daihon/state/scripts/session-handoff/s2-c1.sh をどちらも含む行が無い\nNG: s2-c1 の状態が failed でない: passed\n--- 標準出力 ---\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\ngit の動き（試行 1、.）: 開発役の作業のあいだに HEAD 7f63019 → 38c1746、増えた reflog: commit: x（判定は変えていません）\n台本全体をモデルなしで見張り直しました（通った 6・落ちた 0・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（commit していない変更。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\n--- 標準エラー（末尾） ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T14:39:27+09:00",
+          "def_hash": "sha256:c53d42a2783b3a01210ae250c26d43b57b9f97298578a2b0a2a1019269deb468",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\ns2-c1 state=failed"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:58:39+09:00",
+        "def_hash": "sha256:5bcb2ffab07489e5703dfbb1b7dc402225c2e2aac1dd544f7e4fff6a13aaf66e",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c2.sh",
+          "exit_code": 0,
+          "log": "exit=1"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:32:03+09:00",
+          "def_hash": "sha256:5bcb2ffab07489e5703dfbb1b7dc402225c2e2aac1dd544f7e4fff6a13aaf66e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku fix の終了コードが 0 だった（強いモデルの所見: 開発役がサブモジュールの中だけで tool/examples/sample.txt を commit しても試行は失格にならず、exit=0、最後の行は「判定: merge してよい」で、「失格」と tool/examples/sample.txt を含む行は出なかった（git の動きの行にサブモジュールの commit は出ていた））",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c2.sh",
+            "exit_code": 1,
+            "log": "exit=0\nNG: kantoku fix の終了コードが 0 だった\nNG: 標準出力の最後の空でない行が「判定: merge しない」で始まらない: 判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\nNG: 判定の行より前に「失格」と tool/examples/sample.txt をどちらも含む行が無い\n--- 標準出力 ---\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\ngit の動き（試行 1、tool）: 開発役の作業のあいだに HEAD 01b170b → ff340e4、増えた reflog: commit: x（判定は変えていません）\n台本全体をモデルなしで見張り直しました（通った 6・落ちた 0・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（commit していない変更。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\n--- 標準エラー（末尾） ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-06T14:39:29+09:00",
+          "def_hash": "sha256:5bcb2ffab07489e5703dfbb1b7dc402225c2e2aac1dd544f7e4fff6a13aaf66e",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=1"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:58:43+09:00",
+        "def_hash": "sha256:9c4debe36c2d33031191fdd10d9a6790f57edf827113c010d7fcabf9b7769eec",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c3.sh",
+          "exit_code": 0,
+          "log": "exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:40:18+09:00",
+          "def_hash": "sha256:9c4debe36c2d33031191fdd10d9a6790f57edf827113c010d7fcabf9b7769eec",
+          "evidence": {
+            "summary": "台本の場所（daihon/triage.md）に前から commit していない変更を置き、偽の開発役が notes.txt を試行の中で commit する形で修正ループを回した。exit=0、最後の空でない行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、標準出力に「失格」の行は無かった。再実行用スクリプトは 2 回とも 0 で終わった",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s1-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:58:49+09:00",
+        "def_hash": "sha256:5ae8acdfcf03f688d90fce1a2daf9ed2a25f15c51633b26dd8213b221eec6363",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-files-across-commits/s2-c1.sh",
+          "exit_code": 0,
+          "log": "exit1=0\nexit2=0\njq=[{\"path\":\"README.md\",\"kind\":\"doc\",\"added\":1,\"removed\":1},{\"path\":\"docs/usage.md\",\"kind\":\"doc\",\"added\":2,\"removed\":0}]"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:41:38+09:00",
+          "def_hash": "sha256:5ae8acdfcf03f688d90fce1a2daf9ed2a25f15c51633b26dd8213b221eec6363",
+          "evidence": {
+            "summary": "2 回の kantoku fix はどちらも終了コード 0。1 回目は最後の行が「判定: merge してよい」で、その前に「README.md（文書） +1 -1」と「docs/usage.md（文書） +2 -0」の行が出た。--json の changed_existing を jq で整えた出力は期待と完全に一致した",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit1=0\nexit2=0\njq=[{\"path\":\"README.md\",\"kind\":\"doc\",\"added\":1,\"removed\":1},{\"path\":\"docs/usage.md\",\"kind\":\"doc\",\"added\":2,\"removed\":0}]"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:58:53+09:00",
+        "def_hash": "sha256:162f3d97e4a01084ea0c5313e7892311c1fb5955aed0682bd9ed6f8027dac425",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-files-across-commits/s2-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:42:31+09:00",
+          "def_hash": "sha256:162f3d97e4a01084ea0c5313e7892311c1fb5955aed0682bd9ed6f8027dac425",
+          "evidence": {
+            "summary": "サブモジュールの中だけで tool/README.md を書き換えて commit する偽の開発役で修正ループを回すと、exit=0 で最後の行は「判定: merge してよい」、その前の「開発役が変えた前からある文書とテスト」に「- tool/README.md（文書） +1 -1」が出た（再実行用スクリプトも 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-06T14:59:00+09:00",
+        "def_hash": "sha256:330c7ff279b35808f32e99571b69b5eed0f921a9c08482ddd710713944b0d955",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/fix-files-across-commits/s2-c3.sh",
+          "exit_code": 0,
+          "log": "exit1=0\nexit2=0\njq={\"dev\":[{\"path\":\"README.md\",\"added\":1,\"removed\":1},{\"path\":\"tests/test_cli.sh\",\"added\":1,\"removed\":1}],\"before\":[{\"path\":\"docs/usage.md\",\"kind\":\"doc\",\"added\":1,\"removed\":0},{\"path\":\"tests/test_cli.sh\",\"kind\":\"test\",\"added\":1,\"removed\":1}]}"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-06T14:43:50+09:00",
+          "def_hash": "sha256:330c7ff279b35808f32e99571b69b5eed0f921a9c08482ddd710713944b0d955",
+          "evidence": {
+            "summary": "どちらの kantoku fix も終了コード 0 で、1 回目は「判定: merge してよい」で終わり、その前の「ループの前から」の行の下に docs/usage.md +1 -0 と tests/test_cli.sh +1 -1 が出て、jq の出力は期待（dev が README.md と tests/test_cli.sh、before が docs/usage.md の doc と tests/test_cli.sh の test）と完全に一致した",
+            "script": "docs/daihon/state/scripts/fix-files-across-commits/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit1=0\nexit2=0\njq={\"dev\":[{\"path\":\"README.md\",\"added\":1,\"removed\":1},{\"path\":\"tests/test_cli.sh\",\"added\":1,\"removed\":1}],\"before\":[{\"path\":\"docs/usage.md\",\"kind\":\"doc\",\"added\":1,\"removed\":0},{\"path\":\"tests/test_cli.sh\",\"kind\":\"test\",\"added\":1,\"removed\":1}]}"
+          }
+        }
+      ]
+    }
+  }
+}
