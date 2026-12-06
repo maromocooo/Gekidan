@@ -25,6 +25,7 @@ id: daemon-auto-fix
 - r14: `kantoku daemon stop` は、回している修正ループと開発役も止める（子のプロセスを残さない）。止めた回は、入れられずに終わった回に数えない
 - r15: 環境に目印 `DAIHON_AGENT`（空でない値）があるときは、`kantoku auto-fix` の書き換え（`--enable`・`--disable`・`--release`・`--resume`）を受け付けず、`DAIHON_AGENT` を含む理由を出して 0 でない終了コードで終わる。デーモンが起こす開発役は、今までどおり目印 `kantoku-developer` つきで動く
 - r16: Kantoku の README（英語と日本語）に、`kantoku auto-fix` の口、設定ファイル `auto-fix.json` の `runs_per_day`・`run_time`・`poll`・`agent_limit_patterns`、既定は回さないこと、デーモンは直しを入れずに待つこと、止まり方と戻し方（`--release`・`--resume`）が書いてある。英語の README にはひらがなとカタカナを書かない
+- r17: デーモンが、修正ループを回していないあいだ（待っているあいだ、順番待ちと commit していない変更を見るとき）に打つ git は、リポジトリの錠（索引の `index.lock` など）を取らない（`--no-optional-locks` か、環境の `GIT_OPTIONAL_LOCKS=0` を付ける）。人が同じリポジトリで打つ git（`git add`・`git checkout`・`git commit` など）は、デーモンが動いていても、錠のせいで失敗しない
 
 ## ステップ
 
@@ -80,6 +81,14 @@ id: daemon-auto-fix
   - covers: r16
   - title: README に、自動で回す口と上限の書き方と止まり方が書いてある
 
+### Step 6: 人の git とぶつからない
+- [auto] s6-c1: リポジトリのルートで準備 A をし、`REAL_GIT=$(command -v git)` を控えて、偽の `git` を `$T/gitbin/git` に置く（実行権限つき。呼ばれるたびに `locks=<環境の GIT_OPTIONAL_LOCKS の値> args=<引数を空白でつないだもの>` を `$T/git.log` に 1 行足し、`exec "$REAL_GIT" "$@"` で本物の git に渡す）。`printf '# local edit\n' >> .daihon.toml` を実行してから、`kantoku auto-fix --enable --worker "cmd:sh $T/noop.sh" --max-retries 1` を実行し、`PATH="$T/gitbin:$PATH" kantoku daemon start` を実行する（偽の `git` はデーモンにだけ見せる）。`.auto_fix.repos[0].reason` が `dirty` になるまで（最大 15 秒）待ち、さらに `sleep 5` のあと `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → `st.json` の `.auto_fix.repos[0].reason` が `dirty` で、`$T/calls` は無い。`$T/git.log` に ` status` を含む行が 3 行以上ある（1 秒おきに見ている）。`$T/git.log` のどの行も、`args=` のあとに `--no-optional-locks` があるか、`locks=0` で始まる
+  - covers: r17
+  - title: 待っているあいだにデーモンが打つ git は、どれも錠を取らない指定つき
+- [auto] s6-c2: リポジトリのルートで準備 A をし、`printf '# local edit\n' >> .daihon.toml` を実行してから、`kantoku auto-fix --enable --worker "cmd:sh $T/noop.sh" --max-retries 1` と `kantoku daemon start` を実行する。`.auto_fix.repos[0].reason` が `dirty` になるまで（最大 15 秒）待ってから、20 秒のあいだ `git add .daihon.toml` と `git reset -q -- .daihon.toml` を交互にくり返し（標準エラーは `$T/git.err` に足す）、失敗した回数と、打った回数を数える。続けて `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → 失敗した回数が 0、打った回数が 100 以上。`$T/git.err` に `index.lock` が無い。`st.json` の `.auto_fix.repos[0].reason` が `dirty` のままで、`$T/calls` は無い。`.daihon.toml` の最後の行は `# local edit` のまま
+  - covers: r17
+  - title: デーモンが待っているあいだ、人の git add と git reset がくり返し打てる
+
 ## メモ
 - 2026-12-06（夕。とりまとめ役の依頼で詳細を書いた）。オーナーの言葉は 12/6 昼の依頼と、12/6 13 時すぎの答え（Q5〜Q11、Q13〜Q16、Q37。一覧のメモ「次の版」）。この詳細のメモに写したオーナーの言葉は、本人の言葉。「代理の答え」と書いたものは、とりまとめ役の読み（本人の言葉ではない）。
 - **3 本に分けた**（Sakka の判断。とりまとめ役の例に近い形）。作る順は一覧の並びのとおり、daemon-auto-fix → daemon-fix-rebuild → sakka-busy-refuse の順に 1 本ずつ修正ループを回す。
@@ -101,6 +110,13 @@ id: daemon-auto-fix
 - 直す前の道具では、`kantoku auto-fix` も `auto_fix` の表示も無いので、どのチェックも落ちる（s1-c1 も `.auto_fix.repos` が無いので落ちる）。
 - ほかのシナリオのチェックの文は変えていない。daemon-control のチェック（定期の見張り）は、`auto-fix.json` が無ければ今までどおり動く見込み。
 - 前提（after）: daemon-control・fix-queue-request・fix-files-across-commits・script-keep-mark・fix-verdict-unverified（前の回のまま）。
+- **人の git とぶつからない（r17。2026-12-06 夜に足した）**: 経緯: 12/6 22:00 の台本全体の見張り直しで、それまで通っていた s1-c4 が「`git checkout -- .daihon.toml` ができない」で初めて落ちた。デーモンは待っているあいだ 1 秒おき（既定 5 分）に `git status` で commit していない変更を調べていて、錠を取らない指定がどこにも無い。`git status` が索引の錠を一瞬取ったところに人の git が重なった見込み（とりまとめ役の見立て。確かめていない）。チェックの都合ではなく、デーモンを有効にしたリポジトリで作業する人の git がたまに失敗する話なので、要件にした。
+  - 要件の形は、とりまとめ役の代理の答え（オーナーの言葉ではない）のまま。範囲は、デーモンが修正ループを回していないあいだに打つ git に絞った。回しているあいだ（開発役と見張りの最中）は「同じリポジトリに書かない」運用なので、この行では扱わない（代理の答え）。
+  - s6-c1 を確かな形として勧める（偽の `git` をデーモンの PATH の先頭に置き、引数と環境を書き残して、錠を取らない指定が付いていることを見る）。直す前の道具では、指定が無いので必ず落ちる。デーモンが待っているあいだに打つ git は、`status` 以外（`rev-parse` など）にも指定を付ける形にした（錠を取らない git にも付けて害はなく、チェックを単純にするため。Sakka の判断）。
+  - s6-c2 は、人から見た振る舞い（くり返し打っても失敗しない）を確かめる。当たるかどうかは時刻しだいなので、**直す前の道具で必ず落ちるとは言えない**（通っても、直った証拠にはならない。証拠は s6-c1）。たまたま通ることを減らすため、20 秒くり返す（`poll` が 1 秒なので、デーモンの `git status` 20 回ほどと重なる）。待っているあいだに `dirty` が解けないよう、`git checkout --` ではなく `git add` と `git reset` をくり返す形にした（どちらも索引の錠を取る）。
+  - s1-c4 の文は変えていない（製品が直れば、今の文のままで安定して通る見込み）。
+  - リスクフラグは足さない。git の錠の振る舞いに頼るが、git はこの台本のどのチェックでも前から使っている道具で、他社のアプリやサービスの挙動に頼る話ではないと読んだ（Sakka の判断）。
 
 ## 変更の要約
 - 2026-12-06: デーモンが順番待ちを上限の中で 1 本ずつ回し、止まるべき所で止まる確かめを書いた
+- 2026-12-06: 待っているデーモンの git が人の git とぶつからない要件と確かめを足した
