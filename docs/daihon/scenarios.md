@@ -24,6 +24,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-04（夕）: オーナーが線の外を決めた（候補の表のとおり、戻すものは無い。fix-in-parallel と own-script-anywhere も線の外。recheck-base-merged・copy-link-build-only・fix-stop-owner-return は公開のあと）。readme-own-project（Gekidan の README の Project status を具体的にし、Quick start の次に「自分のプロジェクトで使い始める」節を足す）を足した。線の中の残りは app-separate-db（オーナーの人の確認待ち）と readme-own-project で、どちらも公開の案内の前に作る。dev を main に入れるのは readme-own-project を待たなくてよいが、案内の前に入れる（オーナー）。互いに after で縛らない（readme-own-project の after: readme-english は、README の英語の土台の上に足すため）。
 2026-12-06（昼）: 次の版（「Gekidan に頼むだけで開発が進む」）の B の 3 つを、行の案 12 本にした（グループ「次の版」。オーナーの答えを待つ案で、詳細はまだ書かない）。作る順の案は一覧の並びのとおりで、#53 と #62 → (#51 は答えしだい) → Sakka を呼ぶ形 → 様子を見る → 順番待ちに入れる口 → デーモンが回す → デーモンが入れる → 頼む・答える・新しいプロジェクト（Sakka の案。とりまとめ役の見当とほぼ同じ）。要件の案と聞きたいことはメモの「次の版」。
 2026-12-06（夕）: daemon-auto-fix の詳細を書き、3 本に分けた（daemon-auto-fix → daemon-fix-rebuild → sakka-busy-refuse の順に 1 本ずつ修正ループを回す。Sakka の案）。そのあとは daemon-auto-merge → gekidan-ask → … のまま。くわしくはメモの「次の版」。
+2026-12-06（夜）: 残りの 4 本（daemon-auto-merge・gekidan-ask・gekidan-answer・gekidan-new-project）の詳細を書き、gekidan-ask から預かる分を gekidan-ask-hold に分けた。作る順は一覧の並びのとおり daemon-auto-merge（Kantoku）→ gekidan-ask → gekidan-ask-hold → gekidan-answer → gekidan-new-project（どれも Gekidan の入口）の順に 1 本ずつ修正ループを回す（Sakka の案）。Daihon を変える行は無い。くわしくはメモの「次の版」。
 
 ## シナリオ
 
@@ -237,9 +238,11 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - risk: multi-machine
   - after: spike:browser-view-access, daemon-auto-fix, daemon-fix-rebuild, fix-stop-owner-return, view-choices-undo, dev-everywhere
 - `gekidan-ask` [P1] @solo-dev: やりたいことを文で頼むと、台本が書かれて開発の順番待ちに入り、足りない情報は質問で返る
-  - after: gekidan-status, sakka-in-agent, fix-queue-request, daemon-auto-fix, sakka-busy-refuse
+  - after: gekidan-status, sakka-in-agent, fix-queue-request, daemon-auto-fix
+- `gekidan-ask-hold` [P1] @solo-dev: デーモンが回しているあいだの頼みは断られずに預かられ、空いたら書かれる
+  - after: gekidan-ask, sakka-busy-refuse
 - `gekidan-answer` [P1] @solo-dev: 返ってきた質問に答えると台本の続きが書かれ、質問の残らないものが順番待ちに入る
-  - after: gekidan-ask, sakka-answer
+  - after: gekidan-ask-hold, sakka-answer
 - `gekidan-new-project` [P1] @solo-dev: 別のリポジトリに新しいプロジェクトを作って入口に登録し、頼むところから始める
   - after: gekidan-ask
 
@@ -457,4 +460,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
     - sakka-in-agent の要件の案から外した「デーモンが回しているリポジトリでは断る」（Q16）は、sakka-busy-refuse で入れた。
     - エージェントの使用量の上限（Q9）は、開発役の CLI が 0 でない終了コードで終わったらデーモン全体を止める形にし、設定した文に当たったときは理由の名前を「使用量の上限」にする（偽の開発役で確かめる）。本物の CLI が上限のときに 0 でない終了コードで終わるかは確かめられていないので、`third-party-app` は立てず、確かめる行を足すかは聞きたかったことにした。
     - ほかのシナリオのチェックの文は変えていない（検証待ちに戻るものは無い）。gekidan-status のメモの「今回は変えない」の出どころを、とりまとめ役の代理の答えと書き直した（メモだけ）。
+  - 2026-12-06（夜。とりまとめ役の依頼）: daemon-auto-merge・gekidan-ask・gekidan-answer・gekidan-new-project の詳細（要件・手順・チェック）を書いた。材料はオーナーの 12/6 昼の言葉と 13 時すぎの答え（Q11〜Q18・Q29・Q33〜Q35 と目印の足し）。代理の答え（とりまとめ役の読み）から取ったところは、各詳細のメモに「代理の答え」と書いた。上の要件の案は各詳細の `## 要件` に移した（案からの変えどころは各詳細のメモ）。
+    - **作る順**（Sakka の案）: daemon-auto-merge → gekidan-ask → gekidan-ask-hold → gekidan-answer → gekidan-new-project の順に 1 本ずつ修正ループを回す。daemon-auto-merge だけが Kantoku の直しで、ほかの 4 本は Gekidan のリポジトリの入口 `gekidan` の直し。
+    - **Daihon を変える行は足していない**: デーモンの判断待ちは、`kind: stuck` の発見に `choices` を付けて置けば、いまのページ（fix-stop-owner-return で入った発見の選択肢）でボタンつきのカードになり、`daihon-core` の `rev` の付け替えも要らない（とりまとめ役の確かめた事実）。ページのカードの決まり文句（「詰まりの知らせ：」「次の Sakka の回が台本に書きます」「Sakka と相談する」）がデーモンの判断待ちに少し合わないので、直すかは聞きたかったこと。直すなら Daihon の行を先に通す。
+    - **gekidan-ask を 2 本に分けた**: 預かる形（Q16 の後半）を新しい行 gekidan-ask-hold（P1）にした。預かったものを空いたときに書くには入口が待つ役を起こす仕組みが要り、確かめ方も別のため。gekidan-ask の after から sakka-busy-refuse を外して gekidan-ask-hold に付け、gekidan-answer の after の gekidan-ask を gekidan-ask-hold に替えた（答えも預かるため）。
+    - 空いたときにだれが書くか（とりまとめ役の確かめた事実の候補 (a)〜(c)）は、入口が預けたときに待つ役のプロセスを起こす形にした（Kantoku と Sakka を変えずに済み、だれも `gekidan` を打たなくても書かれる）。くわしくは gekidan-ask-hold のメモ。聞きたかったことにも出した。
+    - **目印**: 入口の「頼む」「答える」「作る」は、目印 `DAIHON_AGENT` があれば値によらず断る形を初版にした（Sakka が起動したエージェントの目印は親の値を受け継ぐので、値では見分けられないため）。秘書に目印を付けて使う形にするかは聞きたかったこと。
+    - daemon-auto-merge は、作業中のフォルダが `dev` でないリポジトリとサブモジュールのあるリポジトリでは、今までどおり `fix_left` で待つ（Gekidan 自身はサブモジュールがあるので、とりまとめ役の今の手順のまま）。これで、daemon-auto-fix・daemon-fix-rebuild のチェック（写しを既定のブランチで作り、`fix_left` を見る）の文を変えずに済む。
+    - ほかのシナリオのチェックの文は変えていない（検証待ちに戻るものは無い）。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
