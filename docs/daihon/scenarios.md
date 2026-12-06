@@ -223,8 +223,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: sakka-in-agent
 - `gekidan-status` [P1] @solo-dev: いま進んでいることと自分待ち（承認・人の確認・判断・質問）を、プロジェクトをまたいで 1 か所で見る
   - after: sakka-in-agent, stuck-notify, manual-batch
+- `fix-queue-reason` [P1] @solo-dev: 修正ループの順番待ちに入った理由が残り、作るとして入れたシナリオは落ちが無くても作り終わるまで消えない
 - `fix-queue-request` [P1] @solo-dev: 作ってほしいシナリオを修正ループの順番待ちに入れ、並びと入った理由を見る
-  - after: recheck-before-merge
+  - after: recheck-before-merge, fix-queue-reason
 - `daemon-auto-fix` [P1] @solo-dev: デーモンが修正ループの順番待ちを、決めた上限の中で 1 本ずつ自動で回し、止まるべき所で止めて知らせる
   - after: daemon-control, fix-queue-request, fix-files-across-commits, script-keep-mark, fix-verdict-unverified
 - `daemon-auto-merge` [P1] @solo-dev: 締めの一覧に何も出なかった直しはデーモンが dev に入れ、出たものはページで自分の判断を待つ
@@ -438,4 +439,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
       - すでにファイルがある所では作らずに止まり、登録だけする口を案内する
       - `--json` が返る
   - 今回は作らないもの（オーナー）: 秘書のエージェントそのもの、修正ループの並列（fix-in-parallel は線の外のまま）、ページの中での質問（view-ask）、出力の英語化、Yakusha、判定モデル。
+  - 2026-12-06（15:45 のあと。とりまとめ役の依頼）: sakka-in-agent・sakka-answer・gekidan-status・fix-queue-request の詳細（要件・手順・チェック）を書いた。上の要件の案は各詳細の `## 要件` に移した（案からの変えどころは各詳細のメモ）。作る順は一覧の並びのとおり、1 本ずつ修正ループを回す。4 本とも、代役のエージェント（`sh` の小さなスクリプトや偽の `claude`）で確かめ、本物のモデルは呼ばない。daemon-auto-fix から後ろの詳細は書いていない。
+    - fix-queue-request を 2 本に分け、Daihon の分を新しい行 fix-queue-reason（P1）にして、その前に置いた。fix-queue-request を after で fix-queue-reason に縛った（Kantoku が新しい `daihon-core` を指すには、Daihon の分が先に `dev` に入って push されている必要があるため）。とりまとめ役の依頼の (a)（Kantoku の側だけで足す）は取れないと Sakka が確かめた（`daihon-core` の順番待ちの読み手と片づけが、落ちたチェックの無い項目を捨てるため。くわしくは fix-queue-reason のメモ）。
+    - sakka-in-agent の要件の案の「デーモンが修正ループを回しているリポジトリでは断る」（Q16）は、この行から外し、daemon-auto-fix で入れることにした（Sakka がデーモンの様子を知る口がまだ無いため）。
+    - fix-queue-request の「目印の付いた所からは受け付けない」は、お勧めの形での仮決め（前の回の聞きたかったことの答えがまだ無い）。
+    - ほかのシナリオのチェックの文は変えていない（検証待ちに戻るものは無い）。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
