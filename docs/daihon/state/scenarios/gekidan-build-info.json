@@ -1,0 +1,194 @@
+{
+  "daihon": 2,
+  "scenario": "gekidan-build-info",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T18:25:24+09:00",
+        "def_hash": "sha256:7b70e98abb43821248d8df36de424179d82cd494a0612090241d07d87487f81e",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-build-info/s1-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T17:49:24+09:00",
+          "def_hash": "sha256:7b70e98abb43821248d8df36de424179d82cd494a0612090241d07d87487f81e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: build-info --json の終了コードが 2（gekidan: 知らないサブコマンドです: build-info（gekidan --help で一覧が見られます））（強いモデルの所見: ビルドは通り `--version` は `gekidan 0.1.0` の 1 行だが、`gekidan build-info --json` と `gekidan build-info` は「知らないサブコマンドです: build-info」で終了コード 2 になる（`gekidan/src` に build-info がまだ無い））",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: build-info --json の終了コードが 2（gekidan: 知らないサブコマンドです: build-info（gekidan --help で一覧が見られます））"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T17:56:51+09:00",
+          "def_hash": "sha256:7b70e98abb43821248d8df36de424179d82cd494a0612090241d07d87487f81e",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s1-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T18:25:25+09:00",
+        "def_hash": "sha256:8dae9cfef15a2627d91d74c0f66371ce6d5646d746e4244edc7fdfe2ab513d19",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-build-info/s1-c2.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T17:50:21+09:00",
+          "def_hash": "sha256:8dae9cfef15a2627d91d74c0f66371ce6d5646d746e4244edc7fdfe2ab513d19",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan build-info --json の終了コードが 2（出力: gekidan: 知らないサブコマンドです: build-info（gekidan --help で一覧が見られます））（強いモデルの所見: target/release/gekidan（0.1.0）の `build-info --json` は「知らないサブコマンドです: build-info」で終了コード 2 になり、`source` が取れないので 5 回の確認に進めない。gekidan/ のソースにも build-info・GEKIDAN_BUILD_SOURCE が無く、まだ作られていない。）",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: gekidan build-info --json の終了コードが 2（出力: gekidan: 知らないサブコマンドです: build-info（gekidan --help で一覧が見られます））"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T17:56:52+09:00",
+          "def_hash": "sha256:8dae9cfef15a2627d91d74c0f66371ce6d5646d746e4244edc7fdfe2ab513d19",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s1-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T18:25:29+09:00",
+        "def_hash": "sha256:8438984ef98665ebb48e706ebbc9e3c07f97829cb566dca678d05ebddba47a17",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-build-info/s2-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルがいまのソースと違う: gekidan。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、gekidan の「違う」の行あり、JSON は merge=blocked・rechecked=false・gekidan の source_check=different"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T17:58:07+09:00",
+          "def_hash": "sha256:8438984ef98665ebb48e706ebbc9e3c07f97829cb566dca678d05ebddba47a17",
+          "evidence": {
+            "summary": "偽の gekidan（source が写しの中・different）を PATH の先頭に置いて kantoku fix を 2 通り回すと、どちらも終了コード 1 で、最後の行は「判定: merge しない（…違う: gekidan…）」、その前に gekidan と「違う」の行があり、JSON は merge=blocked・rechecked=false・gekidan の source_check=[\"different\"] だった",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルがいまのソースと違う: gekidan。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、gekidan の「違う」の行あり、JSON は merge=blocked・rechecked=false・gekidan の source_check=different"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T18:25:40+09:00",
+        "def_hash": "sha256:574e64139daa697c5d289fbaec9a532db25afa7b7845678c9a01cc745a92c56b",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-build-info/s2-c2.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: (a) --json 0、(a) --json なし 0、(b) --json 0\nok: 終了コードはどれも 0、(a) の tools は []・標準出力に gekidan の行なし、(b) の tools は [{\"name\":\"gekidan\",\"source_check\":\"unknown\"}]"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T17:59:55+09:00",
+          "def_hash": "sha256:574e64139daa697c5d289fbaec9a532db25afa7b7845678c9a01cc745a92c56b",
+          "evidence": {
+            "summary": "偽の古い gekidan（終了コード 2）で修正ループを 3 回回し、どれも終了コード 0。(a) gekidan/ なしの写しでは JSON の tools が [] で、--json なしの標準出力に gekidan の行が無い。(b) gekidan/Cargo.toml ありの写しでは tools が [{\"name\":\"gekidan\",\"source_check\":\"unknown\"}]",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: (a) --json 0、(a) --json なし 0、(b) --json 0\nok: 終了コードはどれも 0、(a) の tools は []・標準出力に gekidan の行なし、(b) の tools は [{\"name\":\"gekidan\",\"source_check\":\"unknown\"}]"
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T18:25:44+09:00",
+        "def_hash": "sha256:5a4a519fc59e5f6cd300a1720bceed161b780458ef5868a08861c4835c75d5b3",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-build-info/s2-c3.sh",
+          "exit_code": 0,
+          "log": "kantoku fix --json の終了コード: 0\nok: 終了コード 0、JSON は tools=[]・rechecked=true"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T18:01:06+09:00",
+          "def_hash": "sha256:5a4a519fc59e5f6cd300a1720bceed161b780458ef5868a08861c4835c75d5b3",
+          "evidence": {
+            "summary": "s2-c1 の準備（準備 H つき）で偽の gekidan の source をルートの外にして修正ループを --json 付きで回すと、終了コード 0、JSON の tools は []、rechecked は true だった（再実行用スクリプトを 2 回走らせ、2 回とも通った）",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s2-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku fix --json の終了コード: 0\nok: 終了コード 0、JSON は tools=[]・rechecked=true"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T18:25:44+09:00",
+        "def_hash": "sha256:9dad9632049920ade39351f0fc2171bb414315bff30d5e7077d593b964385ad9",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-build-info/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: README の gekidan build-info・GEKIDAN_BUILD_SOURCE・Kantoku の段落・英語版のかな無しを確かめた"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T18:01:53+09:00",
+          "def_hash": "sha256:9dad9632049920ade39351f0fc2171bb414315bff30d5e7077d593b964385ad9",
+          "evidence": {
+            "summary": "Gekidan の README.md と README.ja.md の 115・116 行目に `gekidan build-info` と `GEKIDAN_BUILD_SOURCE` の行があり、Kantoku の README.md と README.ja.md の道具の比べの段落（191 行目）に `build-info` と `gekidan` がある（`build-info` を含むほかの段落には `gekidan` が無いが、期待は「どれかの段落にある」と読んだ）。README.md と Kantoku/README.md のコードブロックの外にかなは無い。再実行用スクリプトは 2 回とも終了コード 0",
+            "script": "docs/daihon/state/scripts/gekidan-build-info/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README の gekidan build-info・GEKIDAN_BUILD_SOURCE・Kantoku の段落・英語版のかな無しを確かめた"
+          }
+        }
+      ]
+    }
+  }
+}

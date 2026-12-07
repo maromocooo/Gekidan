@@ -5,6 +5,8 @@
 //! - `gekidan status [--json]` で、登録したプロジェクトをまたいで、進んでいることと自分待ちを 1 か所で見る。
 //! - `gekidan ask <名前> <文> [--json]` で、やりたいことを文で頼む（Sakka が書き、質問が残らなければ順番待ちに入る）。
 //! - `gekidan answer <名前> --id <質問の id> --yes|--no|--text <文>`（または答えのファイル）で、返ってきた質問に答える。
+//! - `gekidan build-info [--json]` で、この実行ファイルを作ったときの commit・ソースの場所・ソースのハッシュと、
+//!   いまのソース（`GEKIDAN_BUILD_SOURCE` があればその場所）と同じかを出す（kantoku・daihon・sakka と同じ形）。
 //!
 //! 3 つの道具の `--json` を読むだけで、台本の形式は自分で読まない。承認と人の確認を記録する口は持たない
 //! （記録は `daihon approve`・`daihon check`・ページのボタンで、人が自分で行う）。
@@ -12,10 +14,12 @@
 mod answer;
 mod answered;
 mod ask;
+mod build_info;
 mod hold;
 mod ledger;
 mod new;
 mod registry;
+mod source_hash;
 mod status;
 mod timeutil;
 
@@ -42,6 +46,12 @@ gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクト�
   gekidan answer <名前> <答えのファイル> [--session <問答の id>] [--json]
                                              返ってきた質問に答える（--by を省くと本人。DAIHON_AGENT があれば代理）。Sakka が続きを書き、
                                              質問・承認待ちが残らなければ、その問答のシナリオを順番待ちに入れる
+  gekidan build-info [--json]                この実行ファイルを作ったときの commit・ソースの場所・ソースのハッシュと、
+                                             いまのソースと同じか（同じ／違う／比べられない）を出す。終了コードは 0。
+                                             --json ではキーが name・version・commit・source・source_hash・
+                                             source_hash_now・source_check の 1 つのオブジェクト（kantoku build-info と同じ形）。
+                                             GEKIDAN_BUILD_SOURCE に場所を渡すと、そこをいまのソースとして比べる
+  gekidan --version                          gekidan <版> の 1 行
   gekidan help                               この説明
 
 登録の置き場: $GEKIDAN_HOME、無ければ $XDG_CONFIG_HOME/gekidan、無ければ ~/.config/gekidan
@@ -65,6 +75,14 @@ const PROJECT_HELP: &str = "\
   gekidan project add <パス> --name <名前>
   gekidan project remove <名前>
   gekidan project list [--json]
+";
+
+const BUILD_INFO_HELP: &str = "\
+使い方:
+  gekidan build-info [--json]
+
+この実行ファイルを作ったときの commit・ソースの場所・ソースのハッシュと、いまのソースと同じか（同じ／違う／比べられない）を出す。
+GEKIDAN_BUILD_SOURCE に場所を渡すと、そこをいまのソースとして比べる。終了コードは 0。
 ";
 
 fn main() -> ExitCode {
@@ -116,6 +134,11 @@ fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         "project" => project(rest),
+        "build-info" => {
+            let json = only_json_flag(rest, BUILD_INFO_HELP)?;
+            build_info::run(json);
+            Ok(())
+        }
         "status" => status_cmd(rest),
         other => Err(format!(
             "知らないサブコマンドです: {other}（gekidan --help で一覧が見られます）"

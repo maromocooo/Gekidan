@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T17:46:44+09:00",
+        "at": "2026-12-07T18:25:17+09:00",
         "def_hash": "sha256:241a2e92da9f9d866085175356d457789e4f417e0ce6034728bd1da1efcee9d7",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-mark-reset/s1-c1.sh",
@@ -61,6 +61,17 @@
             "exit_code": 0,
             "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c4\n3 回目の kantoku watch exit=0\nexit=0\ns2-c2: state=pending summary=再実行用スクリプトが 目印 DAIHON_AGENT を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c2.sh）: 4 行目（目印 DAIHON_AGENT を外す書き方）: unset DAIHON_AGENT history の最後=passed\ns2-c3: state=pending summary=再実行用スクリプトが 中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c3.sh）: 4 行目（中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: unset GEKIDAN_INSIDE_RUN history の最後=passed\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\"]\n通った: 印を外す 2 個は走らず検証待ちに戻り（理由と履歴つき、needs_model に入る）、2 回目も変わらず、s2-c4 だけ走って passed、validate は 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T17:46:44+09:00",
+          "def_hash": "sha256:241a2e92da9f9d866085175356d457789e4f417e0ce6034728bd1da1efcee9d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-mark-reset/s1-c1.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c4\n3 回目の kantoku watch exit=0\nexit=0\ns2-c2: state=pending summary=再実行用スクリプトが 目印 DAIHON_AGENT を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c2.sh）: 4 行目（目印 DAIHON_AGENT を外す書き方）: unset DAIHON_AGENT history の最後=passed\ns2-c3: state=pending summary=再実行用スクリプトが 中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c3.sh）: 4 行目（中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: unset GEKIDAN_INSIDE_RUN history の最後=passed\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\"]\n通った: 印を外す 2 個は走らず検証待ちに戻り（理由と履歴つき、needs_model に入る）、2 回目も変わらず、s2-c4 だけ走って passed、validate は 0"
+          }
         }
       ]
     },
@@ -68,7 +79,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T17:46:46+09:00",
+        "at": "2026-12-07T18:25:18+09:00",
         "def_hash": "sha256:7b1771e0ba098b4d75baec0560fe8d2aff0b5aee9322de90b0114adc8dfce2c3",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-mark-reset/s1-c2.sh",
@@ -122,6 +133,17 @@
             "exit_code": 0,
             "log": "準備の kantoku watch exit=0\nkantoku watch --no-record exit=0\ns2-c2 の行:     session-start/s2-c2: 走らせていない — 目印 DAIHON_AGENT を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c2.sh`。見張りが強いモデルに作り直させる）: 4 行目（目印 DAIHON_AGENT を外す書き方）: unset DAIHON_AGENT\ns2-c3 の行:     session-start/s2-c3: 走らせていない — 中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c3.sh`。見張りが強いモデルに作り直させる）: 4 行目（中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: unset GEKIDAN_INSIDE_RUN\n通った: --no-record の見張りの前後で記録は同じで、s2-c2 と s2-c3 は走らせられないと出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T17:46:46+09:00",
+          "def_hash": "sha256:7b1771e0ba098b4d75baec0560fe8d2aff0b5aee9322de90b0114adc8dfce2c3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-mark-reset/s1-c2.sh",
+            "exit_code": 0,
+            "log": "準備の kantoku watch exit=0\nkantoku watch --no-record exit=0\ns2-c2 の行:     session-start/s2-c2: 走らせていない — 目印 DAIHON_AGENT を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c2.sh`。見張りが強いモデルに作り直させる）: 4 行目（目印 DAIHON_AGENT を外す書き方）: unset DAIHON_AGENT\ns2-c3 の行:     session-start/s2-c3: 走らせていない — 中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c3.sh`。見張りが強いモデルに作り直させる）: 4 行目（中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: unset GEKIDAN_INSIDE_RUN\n通った: --no-record の見張りの前後で記録は同じで、s2-c2 と s2-c3 は走らせられないと出た"
+          }
         }
       ]
     },
@@ -129,7 +151,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T17:46:46+09:00",
+        "at": "2026-12-07T18:25:18+09:00",
         "def_hash": "sha256:3071d6980a22a5343e2c2c635e1ba51fe64bd988b12e1130cf5fbb7463f89dd7",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-mark-reset/s2-c1.sh",
@@ -178,6 +200,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-07T17:18:02+09:00",
+          "def_hash": "sha256:3071d6980a22a5343e2c2c635e1ba51fe64bd988b12e1130cf5fbb7463f89dd7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-mark-reset/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 日本語: 印を外す書き方のスクリプトが置いてあるチェックの「通った」は、人の確認を記録できてしまう所で付いたかもしれず当てにしないので、今の記録が「通った」なら検証待ち（\nok: 英語: A pass recorded with such a script is not trusted (it may have been made where a person's check could be recorded): when"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T17:46:46+09:00",
           "def_hash": "sha256:3071d6980a22a5343e2c2c635e1ba51fe64bd988b12e1130cf5fbb7463f89dd7",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-mark-reset/s2-c1.sh",
