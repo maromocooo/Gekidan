@@ -1,0 +1,114 @@
+{
+  "daihon": 2,
+  "scenario": "script-keep-inside-mark",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T16:11:49+09:00",
+        "def_hash": "sha256:c80fe327d3d0909fc894dd90ff8d5ccacfaef2dd0714665b929396aeffca21f9",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-keep-inside-mark/s1-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は中から呼ばれた印を外す書き方で書き直されたあと passed、プロンプトは 2 つで決まりの行と引っかかった行があり、置かれたスクリプトに外す行が無い"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T15:42:10+09:00",
+          "def_hash": "sha256:c80fe327d3d0909fc894dd90ff8d5ccacfaef2dd0714665b929396aeffca21f9",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: チェック s2-c2: を含むプロンプトがちょうど 2 つではない（1 個）（強いモデルの所見: FAKE_MODE=unset-inside の見張りで s2-c2 は passed になったが、チェック s2-c2: のプロンプトは 1 つだけで書き直しは頼まれず、1 つ目に GEKIDAN_INSIDE_RUN と 77 を含む決まりの行も無く、置かれた s2-c2.sh に unset GEKIDAN_INSIDE_RUN が残った（lint.rs の外す書き方の検査が DAIHON_AGENT だけを見ていて、GEKIDAN_INSIDE_RUN が未実装））",
+            "script": "docs/daihon/state/scripts/script-keep-inside-mark/s1-c1.sh",
+            "exit_code": 1,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\nNG: チェック s2-c2: を含むプロンプトがちょうど 2 つではない（1 個）\nNG: 1 つ目の s2-c2 のプロンプトに、GEKIDAN_INSIDE_RUN と 77 をどちらも含む決まりの行が無い\nNG: 置かれた s2-c2.sh に外す行が残っている: 4:set -euo pipefail; unset GEKIDAN_INSIDE_RUN; echo ok"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T15:47:43+09:00",
+          "def_hash": "sha256:c80fe327d3d0909fc894dd90ff8d5ccacfaef2dd0714665b929396aeffca21f9",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/script-keep-inside-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は中から呼ばれた印を外す書き方で書き直されたあと passed、プロンプトは 2 つで決まりの行と引っかかった行があり、置かれたスクリプトに外す行が無い"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T16:11:52+09:00",
+        "def_hash": "sha256:676e200e4934d9ff7514b9f4c1ec2217036e5f48ac04ba274f2a9b3735a0db82",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-keep-inside-mark/s1-c2.sh",
+          "exit_code": 0,
+          "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c5 s2-c6\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\"]\ns2-c2 の記録の state: passed\ns2-c3 の記録の state: passed\ns2-c4 の記録の state: passed\n通った: 印を外す 3 個は走らず needs_model に入り記録は failed にならず、s2-c5 と s2-c6 だけ走った"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T15:43:31+09:00",
+          "def_hash": "sha256:676e200e4934d9ff7514b9f4c1ec2217036e5f48ac04ba274f2a9b3735a0db82",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: ls に出たのが s2-c5 と s2-c6 の 2 つだけではない（s2-c2 s2-c3 s2-c4 s2-c5 s2-c6）（強いモデルの所見: 印を外す書き方の s2-c2〜s2-c4 も --no-model の見張りで走って passed になり（ls に 5 個全部、needs_model には s2-c1 だけ）、印を外す書き方の検査がまだ GEKIDAN_INSIDE_RUN に当たっていない）",
+            "script": "docs/daihon/state/scripts/script-keep-inside-mark/s1-c2.sh",
+            "exit_code": 1,
+            "log": "…ript\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c2.sh\",\"via\":\"script\"},{\"check\":\"s1-c3\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c3.sh\",\"via\":\"script\"},{\"check\":\"s2-c1\",\"result\":\"needs_model\",\"scenario\":\"session-start\",\"summary\":\"再実行用スクリプトがない（初回の検証に強いモデルが要る）\",\"via\":\"none\"},{\"check\":\"s2-c2\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c2.sh\",\"via\":\"script\"},{\"check\":\"s2-c3\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c3.sh\",\"via\":\"script\"},{\"check\":\"s2-c4\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c4.sh\",\"via\":\"script\"},{\"check\":\"s2-c5\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c5.sh\",\"via\":\"script\"},{\"check\":\"s2-c6\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c6.sh\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":8,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"s\n--- err2.txt\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 通った\n  │ session-start/s2-c3: 確かめています\n  │ session-start/s2-c3: 通った\n  │ session-start/s2-c4: 確かめています\n  │ session-start/s2-c4: 通った\n  │ session-start/s2-c5: 確かめています\n  │ session-start/s2-c5: 通った\n  │ session-start/s2-c6: 確かめています\n  │ session-start/s2-c6: 通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T15:47:46+09:00",
+          "def_hash": "sha256:676e200e4934d9ff7514b9f4c1ec2217036e5f48ac04ba274f2a9b3735a0db82",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/script-keep-inside-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c5 s2-c6\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\"]\ns2-c2 の記録の state: passed\ns2-c3 の記録の state: passed\ns2-c4 の記録の state: passed\n通った: 印を外す 3 個は走らず needs_model に入り記録は failed にならず、s2-c5 と s2-c6 だけ走った"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T16:11:53+09:00",
+        "def_hash": "sha256:b77e89ee451e461945092b8a4a67994bb75bda9edf803060ff1b21415334d070",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/script-keep-inside-mark/s2-c1.sh",
+          "exit_code": 0,
+          "log": "ok: 両方の段落に GEKIDAN_INSIDE_RUN があり、英語の README のコードブロックの外にかなは無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T15:48:41+09:00",
+          "def_hash": "sha256:b77e89ee451e461945092b8a4a67994bb75bda9edf803060ff1b21415334d070",
+          "evidence": {
+            "summary": "Kantoku/README.md と README.ja.md の、DAIHON_AGENT を外す書き方が作り直しになると書いた段落（どちらも 124 行目を含むまとまり）に GEKIDAN_INSIDE_RUN があり、README.md のコードブロックの外にひらがなとカタカナは無かった",
+            "script": "docs/daihon/state/scripts/script-keep-inside-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 両方の段落に GEKIDAN_INSIDE_RUN があり、英語の README のコードブロックの外にかなは無い"
+          }
+        }
+      ]
+    }
+  }
+}
