@@ -36,11 +36,13 @@ Used heavily while building Gekidan itself (so far only on macOS and with Claude
 Tried once by hand:
 
 - The maintainer went through it once by hand on 2026-12-04, on macOS with Claude Code: writing a new script with Sakka in a dialogue from an empty project, watching it, and passing it with the fix loop. It is not verified yet as checks of Gekidan's own script (`write-script` and `review-changes` do not pass yet).
+- The maintainer tried the front door and the daemon once for real on 2026-12-07, on macOS with Claude Code: a small throwaway project made with `gekidan new`, requests sent with `gekidan ask` (by an agent standing in for a secretary), personas approved by hand, and the daemon `kantoku auto-fix` (limits: 2 runs a day, 30 minutes a run) ran the two queued scenarios one at a time and merged both into the project's `dev` after one try each.
 
 Not verified yet:
 
 - Sakka, the watcher and the fix loop have run only with Claude Code (`claude`), not with other agents such as `codex` or `agy`.
 - These exist as features but are not verified through Gekidan's own script yet: Yakusha's rehearsal (`rehearsal`; no rehearsal has been run yet), the judge model (`judge-select`), the script view in the desktop app (`app-view`), and watching on a real Linux machine (`watch-on-linux`; builds, tests and the Quick start do pass on Linux in CI).
+- Not seen for real in the 2026-12-07 try (both runs merged on the first try): the daemon stopping to wait for the owner's decision (`owner_decision`), stopping at the agent's usage limit (`agent_limit`), and not starting a third run once it has reached `runs_per_day` for the day.
 
 Most of the text the tools print (the output of `daihon`, `kantoku` and `sakka`, and the text of the Sakka skill) is in Japanese.
 
@@ -133,6 +135,8 @@ gekidan ask herd-plugin "List the open panes"                             # then
 - It refuses, makes nothing and exits with a non-zero code when the place already has files (it points you to `gekidan project add <place> --name <name>` instead), when the name is already registered, when the name is not a project id (lowercase letters, digits and `-`), or when `GEKIDAN_INSIDE_RUN` is set (it is called from inside a fix loop or a Sakka run). `DAIHON_AGENT` alone does not stop it.
 - The reply shows the place, the registered name, the first commit and what to do next (`gekidan ask <name> "<what you want>"`). With `--json` it has `ok`, `name`, `path`, `commit`, `registered` and `next`.
 - When your first request adds a persona, `gekidan ask` returns the persona to approve with `daihon approve persona <id>` (in your own terminal), the scenario stays out of the fix queue, and `gekidan status` lists the approval under what waits for you.
+- Commit the approval record yourself: in a project made with `gekidan new`, the tools do not commit `daihon/state/approvals.json` for now (the daemon commits only the state of the scenarios it ran and their re-run scripts, and Sakka only the script's contents). Without that commit, the personas show as not approved when the project is cloned somewhere else ([#69](https://github.com/maromocooo/Gekidan/issues/69)).
+- Not only the first request: a later `gekidan ask` can also add to a persona. Then the rows that use that persona stay out of the fix queue until you approve it again with `daihon approve persona` followed by its id ([#70](https://github.com/maromocooo/Gekidan/issues/70)).
 
 ### Asking for work in plain words (`gekidan ask`)
 

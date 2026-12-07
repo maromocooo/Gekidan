@@ -36,11 +36,13 @@ Gekidan 自身の開発で（いまのところ macOS と Claude Code だけで�
 手で 1 回通した所:
 
 - 空のプロジェクトでメンテナが Sakka と対話して新しい台本を書き、見張り、修正ループで通す所までは、macOS と Claude Code で 1 回、手で通した（2026-12-04）。Gekidan 自身の台本のチェックとしては、まだ確かめていない（`write-script` と `review-changes` はまだ通っていない）。
+- 入口とデーモンは、メンテナが macOS と Claude Code で 1 回、本物で試した（2026-12-07）。捨ててよい小さなプロジェクトを `gekidan new` で作り、秘書の役のエージェントが `gekidan ask` で頼み、ペルソナは人が承認し、デーモン `kantoku auto-fix`（上限は 1 日 2 本・1 本 30 分）が順番待ちの 2 本を 1 本ずつ回して、どちらも試行 1 回でそのプロジェクトの `dev` に入れた。
 
 まだ確かめていない所:
 
 - Sakka・見張り・修正ループは Claude Code（`claude`）でしか動かしておらず、`codex` や `agy` のようなほかのエージェントでは動かしていない。
 - 機能としてはあるが、Gekidan の台本ではまだ確かめていない所: Yakusha の通し稽古（`rehearsal`。通し稽古はまだ一度も走らせていない）、判定モデル（`judge-select`）、デスクトップのアプリで台本を見る画面（`app-view`）、Linux の実機での見張り（`watch-on-linux`。ビルドとテストと Quick start は CI の Linux で通っている）。
+- 2026-12-07 の試しで本物ではまだ見ていない所（2 本とも 1 回で入った）: デーモンがオーナーの判断待ちで止まる道（`owner_decision`）、エージェントの使用量の上限で止まる道（`agent_limit`）、その日の本数が `runs_per_day` に達したあと 3 本めを始めない所。
 
 道具の出す文（`daihon`・`kantoku`・`sakka` の出力と、Sakka のスキルの文）は、ほとんどが日本語です。
 
@@ -133,6 +135,8 @@ gekidan ask herd-plugin "ペインの一覧を見たい"                        
 - 置き場にもうファイルがあるとき（`gekidan project add <置き場> --name <名前>` で登録だけする口を案内します）、名前がもう登録されているとき、名前がプロジェクトの id の形（小文字・数字・`-`）でないとき、中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるとき（修正ループや Sakka の実行の中から呼ばれたとき）は、何も作らずに 0 でない終了コードで断ります。
 - 返事には、作った場所、登録した名前、最初の commit、次にすること（`gekidan ask <名前> "<やりたいこと>"`）が出ます。`--json` では `ok`・`name`・`path`・`commit`・`registered`・`next` があります。
 - 最初の頼みでペルソナが足されると、`gekidan ask` は承認が要るペルソナと、自分の端末で打つ `daihon approve persona <id>` を返し、そのシナリオは順番待ちに入りません。`gekidan status` の自分待ちに承認として出ます。
+- 承認の記録は自分で commit します。`gekidan new` で作ったプロジェクトでは、承認の記録 `daihon/state/approvals.json` を、いまは道具が commit しません（デーモンが commit するのは回したシナリオの状態と再実行用スクリプト、Sakka が commit するのは台本の中身）。commit しないと、ほかの場所に clone したときに、ペルソナが未承認と出ます（[#69](https://github.com/maromocooo/Gekidan/issues/69)）。
+- 最初の頼みだけでなく、2 回めからの `gekidan ask` でもペルソナが書き足されることがあります。そのときは、`daihon approve persona` に id を付けてもう一度承認するまで、そのペルソナを使う行は順番待ちに入りません（[#70](https://github.com/maromocooo/Gekidan/issues/70)）。
 
 ### やりたいことを文で頼む（`gekidan ask`）
 
