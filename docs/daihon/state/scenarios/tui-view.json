@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:32:23+09:00",
+        "at": "2026-12-08T06:06:14+09:00",
         "def_hash": "sha256:1f368e0688625b4948ac55178366340a3c6aae859b8c2690e18353a8e61a56e6",
         "evidence": {
           "script": "docs/daihon/state/scripts/tui-view/s2-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:14:53+09:00",
-          "def_hash": "sha256:1f368e0688625b4948ac55178366340a3c6aae859b8c2690e18353a8e61a56e6",
-          "evidence": {
-            "summary": "見本の写しで daihon tui を開き、done-notify の詳細で s2-c2 を選んで x、q で閉じたあとの daihon status --json で s2-c2 が passed・記録の by が human になっていた（x を抜くと pending のままで落ちることも確認）",
-            "script": "docs/daihon/state/scripts/tui-view/s2-c1.sh",
-            "exit_code": 0,
-            "log": "done-notify の s2-c2: status=passed, by=human"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -236,6 +223,17 @@
             "exit_code": 0,
             "log": "done-notify の s2-c2: status=passed, by=human"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:32:23+09:00",
+          "def_hash": "sha256:1f368e0688625b4948ac55178366340a3c6aae859b8c2690e18353a8e61a56e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/tui-view/s2-c1.sh",
+            "exit_code": 0,
+            "log": "done-notify の s2-c2: status=passed, by=human"
+          }
         }
       ]
     },
@@ -243,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:32:23+09:00",
+        "at": "2026-12-08T06:06:15+09:00",
         "def_hash": "sha256:0e04effe8f88b68a583f60c0e38b23efdd628c001e47cd50bc307deac592a462",
         "evidence": {
           "script": "docs/daihon/state/scripts/tui-view/s2-c2.sh",
@@ -252,19 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:16:37+09:00",
-          "def_hash": "sha256:0e04effe8f88b68a583f60c0e38b23efdd628c001e47cd50bc307deac592a462",
-          "evidence": {
-            "summary": "見本 `Daihon/examples/v2` の写しで、まず s2-c1 の続きとして `done-notify` の `s2-c2` を `x` で記録した。そのあと `daihon tui` を開き直し、`done-notify` の詳細で `s1-c2` を選んで `!` を押し、`q` で閉じた。画面には「s1-c2 は [auto] のチェックです。人が記録するのは [manual] だけ」と出て、記録は受け付けられなかった。続けて実行した `daihon status --json` でも、`s1-c2` は `status=passed`・`by: script` で、記録は押す前と同じだった。再実行用スクリプト `.kantoku/verify/drafts/tui-view/s2-c2.sh` は、置く前の 3 つの検査を通り、続けて 2 回走らせて 2 回とも終了コード 0（約 0 秒）だった。",
-            "script": "docs/daihon/state/scripts/tui-view/s2-c2.sh",
-            "exit_code": 0,
-            "log": "done-notify の s1-c2: status=passed, by=script（記録は変わっていない）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -467,6 +452,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T04:57:40+09:00",
+          "def_hash": "sha256:0e04effe8f88b68a583f60c0e38b23efdd628c001e47cd50bc307deac592a462",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/tui-view/s2-c2.sh",
+            "exit_code": 0,
+            "log": "done-notify の s1-c2: status=passed, by=script（記録は変わっていない）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:32:23+09:00",
           "def_hash": "sha256:0e04effe8f88b68a583f60c0e38b23efdd628c001e47cd50bc307deac592a462",
           "evidence": {
             "script": "docs/daihon/state/scripts/tui-view/s2-c2.sh",

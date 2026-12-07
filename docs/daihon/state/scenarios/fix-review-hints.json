@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:39+09:00",
+        "at": "2026-12-08T06:11:20+09:00",
         "def_hash": "sha256:eb6956ea66cc25f8422b4ea60936127e4d19fb07d6142678761d3a9c224dca7d",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s1-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:32:59+09:00",
-          "def_hash": "sha256:eb6956ea66cc25f8422b4ea60936127e4d19fb07d6142678761d3a9c224dca7d",
-          "evidence": {
-            "summary": "準備 H をした見本の写しで kantoku fix を回すと、終了コード 0 で、最後の行が「判定: merge してよい」、直前の行に commit と git status があり、それより前に「通っていたチェック…: session-handoff/s1-c2」の行が 1 行あって、その行に s2-c1 も s1-c1 も無かった",
-            "script": "docs/daihon/state/scripts/fix-review-hints/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 直前の空でない行に commit と git status がある\nOK: 通っていた の行に session-handoff/s1-c2 があり、s2-c1 と s1-c1 は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -236,6 +223,17 @@
             "exit_code": 0,
             "log": "OK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 直前の空でない行に commit と git status がある\nOK: 通っていた の行に session-handoff/s1-c2 があり、s2-c1 と s1-c1 は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:39+09:00",
+          "def_hash": "sha256:eb6956ea66cc25f8422b4ea60936127e4d19fb07d6142678761d3a9c224dca7d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 直前の空でない行に commit と git status がある\nOK: 通っていた の行に session-handoff/s1-c2 があり、s2-c1 と s1-c1 は無い"
+          }
         }
       ]
     },
@@ -243,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:42+09:00",
+        "at": "2026-12-08T06:11:23+09:00",
         "def_hash": "sha256:63ce6c9661ae160861aa264de662395ed12cdd690130851e8a75281dcf06d298",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s1-c2.sh",
@@ -252,19 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:33:54+09:00",
-          "def_hash": "sha256:63ce6c9661ae160861aa264de662395ed12cdd690130851e8a75281dcf06d298",
-          "evidence": {
-            "summary": "見本の写しに準備 H（s1-c1 を除く）をして s1-c2 の記録を消し、修正ループを回すと、終了コード 0 で最後の空でない行が「判定: merge してよい」で始まった。その前に「確かめていなかった」と session-handoff/s1-c2 を含む行が 1 行あり、その行に「通っていた」も s2-c1 も無かった。「通っていた」の行には s1-c2 が出なかった（再実行用スクリプトも 2 回続けて終了コード 0）",
-            "script": "docs/daihon/state/scripts/fix-review-hints/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: kantoku fix の終了コードが 0\nOK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 確かめていなかった の行に session-handoff/s1-c2 があり、通っていた と s2-c1 は無い\nOK: 通っていた を含む行に session-handoff/s1-c2 は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -473,6 +458,17 @@
             "exit_code": 0,
             "log": "OK: kantoku fix の終了コードが 0\nOK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 確かめていなかった の行に session-handoff/s1-c2 があり、通っていた と s2-c1 は無い\nOK: 通っていた を含む行に session-handoff/s1-c2 は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:42+09:00",
+          "def_hash": "sha256:63ce6c9661ae160861aa264de662395ed12cdd690130851e8a75281dcf06d298",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: kantoku fix の終了コードが 0\nOK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 確かめていなかった の行に session-handoff/s1-c2 があり、通っていた と s2-c1 は無い\nOK: 通っていた を含む行に session-handoff/s1-c2 は無い"
+          }
         }
       ]
     },
@@ -480,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:46+09:00",
+        "at": "2026-12-08T06:11:27+09:00",
         "def_hash": "sha256:d6f0c47fd1f24dad10fa6d473f719ade848930f395e99fb590c72c3e3d728d99",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s1-c3.sh",
@@ -489,19 +485,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:34:42+09:00",
-          "def_hash": "sha256:d6f0c47fd1f24dad10fa6d473f719ade848930f395e99fb590c72c3e3d728d99",
-          "evidence": {
-            "summary": "準備 H をした v2 の写しで `kantoku fix --json` を回すと終了コード 0、`jq -c '{passed_before, unchecked_before}'` の出力は `{\"passed_before\":[\"session-handoff/s1-c2\"],\"unchecked_before\":[]}` で期待どおり。再実行用スクリプトも続けて 2 回走らせ、2 回とも 0 だった",
-            "script": "docs/daihon/state/scripts/fix-review-hints/s1-c3.sh",
-            "exit_code": 0,
-            "log": "OK: kantoku fix の終了コードが 0\nOK: jq の出力が {\"passed_before\":[\"session-handoff/s1-c2\"],\"unchecked_before\":[]}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -710,6 +693,17 @@
             "exit_code": 0,
             "log": "OK: kantoku fix の終了コードが 0\nOK: jq の出力が {\"passed_before\":[\"session-handoff/s1-c2\"],\"unchecked_before\":[]}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:46+09:00",
+          "def_hash": "sha256:d6f0c47fd1f24dad10fa6d473f719ade848930f395e99fb590c72c3e3d728d99",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: kantoku fix の終了コードが 0\nOK: jq の出力が {\"passed_before\":[\"session-handoff/s1-c2\"],\"unchecked_before\":[]}"
+          }
         }
       ]
     },
@@ -717,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:49+09:00",
+        "at": "2026-12-08T06:11:30+09:00",
         "def_hash": "sha256:f961a862cc76e8baa3108d4be8ee0c2843ced4f7c997959bf6e36cb8bc064fde",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s2-c1.sh",
@@ -726,19 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:35:53+09:00",
-          "def_hash": "sha256:f961a862cc76e8baa3108d4be8ee0c2843ced4f7c997959bf6e36cb8bc064fde",
-          "evidence": {
-            "summary": "見本の写しで準備 H をしてから、にせの開発役で kantoku fix --no-model を回した。終了コード 0、最後の行は「判定: merge してよい」、直前の行に commit と git status があり、その前に README.md +1 -1・docs/usage.md +2 -0・tests/test_cli.sh +1 -1 が 1 行ずつ出た。tests/test_new.sh・src/app.sh・fixed.txt はどの行にも無かった",
-            "script": "docs/daihon/state/scripts/fix-review-hints/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 直前の空でない行に commit と git status がある\nOK: README.md と +1 と -1 を含む行が 1 行ある\nOK: docs/usage.md と +2 と -0 を含む行が 1 行ある\nOK: tests/test_cli.sh と +1 と -1 を含む行が 1 行ある\nOK: 標準出力に tests/test_new.sh が無い\nOK: 標準出力に src/app.sh が無い\nOK: 標準出力に fixed.txt が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -947,6 +928,17 @@
             "exit_code": 0,
             "log": "OK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 直前の空でない行に commit と git status がある\nOK: README.md と +1 と -1 を含む行が 1 行ある\nOK: docs/usage.md と +2 と -0 を含む行が 1 行ある\nOK: tests/test_cli.sh と +1 と -1 を含む行が 1 行ある\nOK: 標準出力に tests/test_new.sh が無い\nOK: 標準出力に src/app.sh が無い\nOK: 標準出力に fixed.txt が無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:49+09:00",
+          "def_hash": "sha256:f961a862cc76e8baa3108d4be8ee0c2843ced4f7c997959bf6e36cb8bc064fde",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 最後の空でない行が 判定: merge してよい で始まる\nOK: 直前の空でない行に commit と git status がある\nOK: README.md と +1 と -1 を含む行が 1 行ある\nOK: docs/usage.md と +2 と -0 を含む行が 1 行ある\nOK: tests/test_cli.sh と +1 と -1 を含む行が 1 行ある\nOK: 標準出力に tests/test_new.sh が無い\nOK: 標準出力に src/app.sh が無い\nOK: 標準出力に fixed.txt が無い"
+          }
         }
       ]
     },
@@ -954,7 +946,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:53+09:00",
+        "at": "2026-12-08T06:11:34+09:00",
         "def_hash": "sha256:490d36ff936f030b950cf3ea6b38b3bfb0e3ba2eb76a64d98e6324f0c7be5ef5",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s2-c2.sh",
@@ -963,19 +955,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:37:00+09:00",
-          "def_hash": "sha256:490d36ff936f030b950cf3ea6b38b3bfb0e3ba2eb76a64d98e6324f0c7be5ef5",
-          "evidence": {
-            "summary": "準備 H を済ませた見本の写しにサブモジュール tool を入れて修正ループを回した。終了コード 0、最後の行は「判定: merge してよい」で、その前に「tool/README.md（文書） +1 -1」と「tool/tests/tool_test.sh（テスト） +1 -1」が 1 行ずつ出た",
-            "script": "docs/daihon/state/scripts/fix-review-hints/s2-c2.sh",
-            "exit_code": 0,
-            "log": "OK: kantoku fix の終了コードが 0\nOK: 最後の空でない行が 判定: merge してよい で始まる\nOK: tool/README.md と +1 と -1 を含む行が 1 行ある\nOK: tool/tests/tool_test.sh と +1 と -1 を含む行が 1 行ある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1184,6 +1163,17 @@
             "exit_code": 0,
             "log": "OK: kantoku fix の終了コードが 0\nOK: 最後の空でない行が 判定: merge してよい で始まる\nOK: tool/README.md と +1 と -1 を含む行が 1 行ある\nOK: tool/tests/tool_test.sh と +1 と -1 を含む行が 1 行ある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:53+09:00",
+          "def_hash": "sha256:490d36ff936f030b950cf3ea6b38b3bfb0e3ba2eb76a64d98e6324f0c7be5ef5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: kantoku fix の終了コードが 0\nOK: 最後の空でない行が 判定: merge してよい で始まる\nOK: tool/README.md と +1 と -1 を含む行が 1 行ある\nOK: tool/tests/tool_test.sh と +1 と -1 を含む行が 1 行ある"
+          }
         }
       ]
     },
@@ -1191,7 +1181,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:57+09:00",
+        "at": "2026-12-08T06:11:37+09:00",
         "def_hash": "sha256:ccca3b30920dc7760770754e8df237deea5dddc2d749d98ba599f24b73a5aced",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s2-c3.sh",
@@ -1200,19 +1190,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T11:37:52+09:00",
-          "def_hash": "sha256:ccca3b30920dc7760770754e8df237deea5dddc2d749d98ba599f24b73a5aced",
-          "evidence": {
-            "summary": "s2-c1 と同じ準備（準備 H で session-handoff/s1-c1 を除いた写し）とにせの開発役で kantoku fix --json を回すと終了コード 0、changed_existing を jq で並べた出力が README.md(doc,+1,-1)・docs/usage.md(doc,+2,-0)・tests/test_cli.sh(test,+1,-1) の期待の 1 行と完全に一致した（再実行用スクリプトを 2 回走らせて 2 回とも 0）",
-            "script": "docs/daihon/state/scripts/fix-review-hints/s2-c3.sh",
-            "exit_code": 0,
-            "log": "OK: kantoku fix の終了コードが 0\nOK: jq の出力が期待どおり: [{\"path\":\"README.md\",\"kind\":\"doc\",\"added\":1,\"removed\":1},{\"path\":\"docs/usage.md\",\"kind\":\"doc\",\"added\":2,\"removed\":0},{\"path\":\"tests/test_cli.sh\",\"kind\":\"test\",\"added\":1,\"removed\":1}]"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1421,6 +1398,17 @@
             "exit_code": 0,
             "log": "OK: kantoku fix の終了コードが 0\nOK: jq の出力が期待どおり: [{\"path\":\"README.md\",\"kind\":\"doc\",\"added\":1,\"removed\":1},{\"path\":\"docs/usage.md\",\"kind\":\"doc\",\"added\":2,\"removed\":0},{\"path\":\"tests/test_cli.sh\",\"kind\":\"test\",\"added\":1,\"removed\":1}]"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:57+09:00",
+          "def_hash": "sha256:ccca3b30920dc7760770754e8df237deea5dddc2d749d98ba599f24b73a5aced",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s2-c3.sh",
+            "exit_code": 0,
+            "log": "OK: kantoku fix の終了コードが 0\nOK: jq の出力が期待どおり: [{\"path\":\"README.md\",\"kind\":\"doc\",\"added\":1,\"removed\":1},{\"path\":\"docs/usage.md\",\"kind\":\"doc\",\"added\":2,\"removed\":0},{\"path\":\"tests/test_cli.sh\",\"kind\":\"test\",\"added\":1,\"removed\":1}]"
+          }
         }
       ]
     },
@@ -1428,7 +1416,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:57+09:00",
+        "at": "2026-12-08T06:11:38+09:00",
         "def_hash": "sha256:af52cd762c61ffb96a6144944bf8cf81c83e66332552a171e39b66e77f8d87c4",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s3-c1.sh",
@@ -1437,17 +1425,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T11:37:53+09:00",
-          "def_hash": "sha256:af52cd762c61ffb96a6144944bf8cf81c83e66332552a171e39b66e77f8d87c4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-review-hints/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 「## 変えてはいけないもの」の節に、要件・README・仕様書・テスト・台本をどれも含む「- 」の行がある:\n- シナリオの要件が求めていないのに、README や仕様書に書いてある決まり、既存のテストの期待値を変えないと通らないときは、変えずに、原因を『台本』として報告する（`KANTOKU_CAUSE: 台本`）。"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1656,6 +1633,17 @@
             "exit_code": 0,
             "log": "OK: 「## 変えてはいけないもの」の節に、要件・README・仕様書・テスト・台本をどれも含む「- 」の行がある:\n- シナリオの要件が求めていないのに、README や仕様書に書いてある決まり、既存のテストの期待値を変えないと通らないときは、変えずに、原因を『台本』として報告する（`KANTOKU_CAUSE: 台本`）。"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:57+09:00",
+          "def_hash": "sha256:af52cd762c61ffb96a6144944bf8cf81c83e66332552a171e39b66e77f8d87c4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「## 変えてはいけないもの」の節に、要件・README・仕様書・テスト・台本をどれも含む「- 」の行がある:\n- シナリオの要件が求めていないのに、README や仕様書に書いてある決まり、既存のテストの期待値を変えないと通らないときは、変えずに、原因を『台本』として報告する（`KANTOKU_CAUSE: 台本`）。"
+          }
         }
       ]
     },
@@ -1663,7 +1651,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:37:57+09:00",
+        "at": "2026-12-08T06:11:38+09:00",
         "def_hash": "sha256:51dc6789ea9b07eb12753a97f6c7dd78f2a88fc821ca46da7db2bb665efe7296",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-review-hints/s4-c1.sh",
@@ -1672,17 +1660,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T11:37:53+09:00",
-          "def_hash": "sha256:51dc6789ea9b07eb12753a97f6c7dd78f2a88fc821ca46da7db2bb665efe7296",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-review-hints/s4-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 3 つの grep がどれも出て、日本語の行に「merge の前に」、英語の行に 'before you merge' があり、英語の行にひらがなとカタカナが無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1885,6 +1862,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T05:03:12+09:00",
+          "def_hash": "sha256:51dc6789ea9b07eb12753a97f6c7dd78f2a88fc821ca46da7db2bb665efe7296",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-review-hints/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 3 つの grep がどれも出て、日本語の行に「merge の前に」、英語の行に 'before you merge' があり、英語の行にひらがなとカタカナが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:37:57+09:00",
           "def_hash": "sha256:51dc6789ea9b07eb12753a97f6c7dd78f2a88fc821ca46da7db2bb665efe7296",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-review-hints/s4-c1.sh",

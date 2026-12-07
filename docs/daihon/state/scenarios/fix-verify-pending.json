@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:01+09:00",
+        "at": "2026-12-08T06:11:41+09:00",
         "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
@@ -15,17 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:24+09:00",
-          "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +223,17 @@
             "exit_code": 0,
             "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:01+09:00",
+          "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
         }
       ]
     },
@@ -241,26 +241,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:03+09:00",
+        "at": "2026-12-08T06:11:43+09:00",
         "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
           "exit_code": 0,
-          "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.uQD79WEwn5/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-053802-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
+          "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.6Y55WAoQVI/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-061142-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:26+09:00",
-          "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
-            "exit_code": 0,
-            "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.UTPy9AMkTw/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261207-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261207-122525-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +458,17 @@
             "exit_code": 0,
             "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.UqV1zNFD5W/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-050317-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:03+09:00",
+          "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
+            "exit_code": 0,
+            "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.uQD79WEwn5/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-053802-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
+          }
         }
       ]
     },
@@ -476,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:05+09:00",
+        "at": "2026-12-08T06:11:46+09:00",
         "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
@@ -485,17 +485,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:28+09:00",
-          "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
-            "exit_code": 0,
-            "log": "…は --json の needs_model）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +693,17 @@
             "exit_code": 0,
             "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:05+09:00",
+          "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
+            "exit_code": 0,
+            "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
         }
       ]
     },
@@ -711,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:08+09:00",
+        "at": "2026-12-08T06:11:48+09:00",
         "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
@@ -720,17 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:31+09:00",
-          "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
-            "exit_code": 0,
-            "log": "…start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\n台本全体をモデルなしで見張り直しました（通った 6・落ちた 0・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +928,17 @@
             "exit_code": 0,
             "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:08+09:00",
+          "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
+            "exit_code": 0,
+            "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
         }
       ]
     },
@@ -946,7 +946,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:08+09:00",
+        "at": "2026-12-08T06:11:49+09:00",
         "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
@@ -955,17 +955,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:31+09:00",
-          "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
-            "exit_code": 0,
-            "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1174,6 +1163,17 @@
             "exit_code": 0,
             "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:08+09:00",
+          "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
+            "exit_code": 0,
+            "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
+          }
         }
       ]
     },
@@ -1181,7 +1181,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:09+09:00",
+        "at": "2026-12-08T06:11:49+09:00",
         "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
@@ -1190,17 +1190,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:32+09:00",
-          "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1409,6 +1398,17 @@
             "exit_code": 0,
             "log": "exit=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:09+09:00",
+          "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
         }
       ]
     },
@@ -1416,26 +1416,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:10+09:00",
+        "at": "2026-12-08T06:11:50+09:00",
         "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
           "exit_code": 0,
-          "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.A0sgjSNHC8/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
+          "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.4hPDtzIokt/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:33+09:00",
-          "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
-            "exit_code": 0,
-            "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.vV37YV6ZXf/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261207-session-handoff-stuck-1）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1644,6 +1633,17 @@
             "exit_code": 0,
             "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.BJZme4vrEp/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:10+09:00",
+          "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
+            "exit_code": 0,
+            "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.A0sgjSNHC8/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
+          }
         }
       ]
     },
@@ -1651,26 +1651,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:11+09:00",
+        "at": "2026-12-08T06:11:52+09:00",
         "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
           "exit_code": 0,
-          "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.URFZHqe7Is/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
+          "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.pbLJsYWW4U/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:34+09:00",
-          "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
-            "exit_code": 0,
-            "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.l9neABipQ0/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261207-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1879,6 +1868,17 @@
             "exit_code": 0,
             "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.UO8Q5VTkLF/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:11+09:00",
+          "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
+            "exit_code": 0,
+            "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.URFZHqe7Is/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
+          }
         }
       ]
     },
@@ -1886,7 +1886,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:38:11+09:00",
+        "at": "2026-12-08T06:11:52+09:00",
         "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
@@ -1895,17 +1895,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T12:25:34+09:00",
-          "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
-            "exit_code": 0,
-            "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2108,6 +2097,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T05:03:26+09:00",
+          "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
+            "exit_code": 0,
+            "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:38:11+09:00",
           "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",

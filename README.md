@@ -41,8 +41,8 @@ Tried once by hand:
 Not verified yet:
 
 - Sakka, the watcher and the fix loop have run only with Claude Code (`claude`), not with other agents such as `codex` or `agy`.
-- These exist as features but are not verified through Gekidan's own script yet: Yakusha's rehearsal (`rehearsal`; no rehearsal has been run yet), the judge model (`judge-select`), the script view in the desktop app (`app-view`), and watching on a real Linux machine (`watch-on-linux`; builds, tests and the Quick start do pass on Linux in CI).
-- Not seen for real in the 2026-12-07 try (both runs merged on the first try): the daemon stopping to wait for the owner's decision (`owner_decision`), stopping at the agent's usage limit (`agent_limit`), and not starting a third run once it has reached `runs_per_day` for the day.
+- These exist as features but are not verified through Gekidan's own script yet: Yakusha's rehearsal (`rehearsal`; no rehearsal has been run yet), the judge model (`judge-select`), the script view in the desktop app (`app-view`), and watching on a real Linux machine (`watch-on-linux`). What CI runs on Linux differs by repository: Daihon and Sakka run their builds and tests (`cargo test`); Gekidan builds and tests `gekidan` and runs the Quick start; Kantoku builds the CLI, watches once without a model, and starts and stops the daemon, but its tests are not run in CI. The CI results are checked by the scenario `linux-ci-pass`.
+- Not seen for real in the 2026-12-07 try (both runs merged on the first try): the daemon stopping to wait for the owner's decision (`owner_decision`), stopping at the agent's usage limit (`agent_limit`), not starting a third run once it has reached `runs_per_day` for the day, and cutting a run off at its time limit (`run_time`; both runs finished well within it).
 
 Most of the text the tools print (the output of `daihon`, `kantoku` and `sakka`, and the text of the Sakka skill) is in Japanese.
 

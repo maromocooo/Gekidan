@@ -41,8 +41,8 @@ Gekidan 自身の開発で（いまのところ macOS と Claude Code だけで�
 まだ確かめていない所:
 
 - Sakka・見張り・修正ループは Claude Code（`claude`）でしか動かしておらず、`codex` や `agy` のようなほかのエージェントでは動かしていない。
-- 機能としてはあるが、Gekidan の台本ではまだ確かめていない所: Yakusha の通し稽古（`rehearsal`。通し稽古はまだ一度も走らせていない）、判定モデル（`judge-select`）、デスクトップのアプリで台本を見る画面（`app-view`）、Linux の実機での見張り（`watch-on-linux`。ビルドとテストと Quick start は CI の Linux で通っている）。
-- 2026-12-07 の試しで本物ではまだ見ていない所（2 本とも 1 回で入った）: デーモンがオーナーの判断待ちで止まる道（`owner_decision`）、エージェントの使用量の上限で止まる道（`agent_limit`）、その日の本数が `runs_per_day` に達したあと 3 本めを始めない所。
+- 機能としてはあるが、Gekidan の台本ではまだ確かめていない所: Yakusha の通し稽古（`rehearsal`。通し稽古はまだ一度も走らせていない）、判定モデル（`judge-select`）、デスクトップのアプリで台本を見る画面（`app-view`）、Linux の実機での見張り（`watch-on-linux`）。CI が Linux で確かめる範囲はリポジトリごとに違う。Daihon と Sakka はビルドとテスト（`cargo test`）、Gekidan は `gekidan` のビルドとテストと Quick start、Kantoku は CLI のビルドとモデルなしの見張り 1 回とデーモンの起動・停止までで、テストは CI で走らせていない。CI の結果はシナリオ `linux-ci-pass` で確かめる。
+- 2026-12-07 の試しで本物ではまだ見ていない所（2 本とも 1 回で入った）: デーモンがオーナーの判断待ちで止まる道（`owner_decision`）、エージェントの使用量の上限で止まる道（`agent_limit`）、その日の本数が `runs_per_day` に達したあと 3 本めを始めない所、1 本の時間の上限（`run_time`）で打ち切られる所（2 本とも上限よりずっと早く終わった）。
 
 道具の出す文（`daihon`・`kantoku`・`sakka` の出力と、Sakka のスキルの文）は、ほとんどが日本語です。
 
