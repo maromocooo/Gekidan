@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:31:03+09:00",
+        "at": "2026-12-08T06:04:57+09:00",
         "def_hash": "sha256:a1f367e5a42ce56c10fe92ef98db4d867d9b349617a892d04b035e8e41564b5a",
         "evidence": {
           "script": "docs/daihon/state/scripts/judge-select/s1-c1.sh",
@@ -14,18 +14,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:40:07+09:00",
-          "def_hash": "sha256:a1f367e5a42ce56c10fe92ef98db4d867d9b349617a892d04b035e8e41564b5a",
-          "evidence": {
-            "summary": "手順どおり実行すると s1-c1・s1-c2 はスクリプトで passed、s2-c1 は判定モデルの判断で kept（via: judge）となり、model_calls は 0 だった（再実行用スクリプトは続けて 2 回走らせ、2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/judge-select/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -215,6 +203,16 @@
             "script": "docs/daihon/state/scripts/judge-select/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:31:03+09:00",
+          "def_hash": "sha256:a1f367e5a42ce56c10fe92ef98db4d867d9b349617a892d04b035e8e41564b5a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/judge-select/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -222,7 +220,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:31:04+09:00",
+        "at": "2026-12-08T06:04:58+09:00",
         "def_hash": "sha256:edc695a3bc604d8ba95b55f851bf9675fb0c36d79fb0a9efeb5f9fb22204b937",
         "evidence": {
           "script": "docs/daihon/state/scripts/judge-select/s1-c2.sh",
@@ -230,18 +228,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:40:59+09:00",
-          "def_hash": "sha256:edc695a3bc604d8ba95b55f851bf9675fb0c36d79fb0a9efeb5f9fb22204b937",
-          "evidence": {
-            "summary": "judge を off にしたあとの見張りで s2-c1 が「判定が決められず、強いモデルが要る（judge does not know）」として needs_model（via: judge）になり、model_calls は 0 のままだった。再実行用スクリプトは続けて 2 回とも終了コード 0",
-            "script": "docs/daihon/state/scripts/judge-select/s1-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -431,6 +417,16 @@
             "script": "docs/daihon/state/scripts/judge-select/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:31:04+09:00",
+          "def_hash": "sha256:edc695a3bc604d8ba95b55f851bf9675fb0c36d79fb0a9efeb5f9fb22204b937",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/judge-select/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -438,7 +434,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:31:05+09:00",
+        "at": "2026-12-08T06:04:59+09:00",
         "def_hash": "sha256:c3cad54102952ec2996f235b74ba45476199063d91ac15105ce1d196b4deff88",
         "evidence": {
           "script": "docs/daihon/state/scripts/judge-select/s1-c3.sh",
@@ -446,18 +442,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:41:48+09:00",
-          "def_hash": "sha256:c3cad54102952ec2996f235b74ba45476199063d91ac15105ce1d196b4deff88",
-          "evidence": {
-            "summary": "--use local` のあと `kantoku judge log` に「heuristic: 3 total」と件数が出て、`--json` の heuristic の `by_kind` に `log_matches`(2) と `needs_reverify`(1) があった",
-            "script": "docs/daihon/state/scripts/judge-select/s1-c3.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -647,6 +631,16 @@
             "script": "docs/daihon/state/scripts/judge-select/s1-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:31:05+09:00",
+          "def_hash": "sha256:c3cad54102952ec2996f235b74ba45476199063d91ac15105ce1d196b4deff88",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/judge-select/s1-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -654,7 +648,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:31:06+09:00",
+        "at": "2026-12-08T06:05:00+09:00",
         "def_hash": "sha256:0ce0e09b6111e980d5b9eaf7c88f25c2c93a7e9f49115cdc20d35364311a4f66",
         "evidence": {
           "script": "docs/daihon/state/scripts/judge-select/s2-c1.sh",
@@ -662,18 +656,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:50:11+09:00",
-          "def_hash": "sha256:0ce0e09b6111e980d5b9eaf7c88f25c2c93a7e9f49115cdc20d35364311a4f66",
-          "evidence": {
-            "summary": "判定モデルを off にして KANTOKU_STRONG_MODEL=claude で見張ると、s2-c1 は強いモデルで確かめられ（via: model、recorded_by: model）、model_calls は 2、s1-c1 と s1-c2 はスクリプトで passed（強いモデルは呼ばれていない）。再実行用スクリプトは本物の claude の代わりに決め打ちの claude を使い、約 1 秒で 2 回とも終了コード 0（置く前の確かめに通らなかったため書き直させた。1 回目: 時間が上限を超えた: かかった時間 1 回目 86.9 秒（置く前の時間の上限 60 秒を超えた））",
-            "script": "docs/daihon/state/scripts/judge-select/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -858,6 +840,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T04:56:19+09:00",
+          "def_hash": "sha256:0ce0e09b6111e980d5b9eaf7c88f25c2c93a7e9f49115cdc20d35364311a4f66",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/judge-select/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:31:06+09:00",
           "def_hash": "sha256:0ce0e09b6111e980d5b9eaf7c88f25c2c93a7e9f49115cdc20d35364311a4f66",
           "evidence": {
             "script": "docs/daihon/state/scripts/judge-select/s2-c1.sh",

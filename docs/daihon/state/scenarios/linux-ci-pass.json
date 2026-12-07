@@ -6,7 +6,7 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "at": "2026-12-08T05:28:05+09:00",
+        "at": "2026-12-08T06:01:59+09:00",
         "def_hash": "sha256:a0ec34f5cf69f25ab383798ce9595f09df0d85a9845a78fba5fc401ae994cee5",
         "evidence": {
           "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: cargo test を走らせる手順がどこにも無い（kantoku-cli・kantoku-core・kantoku-judge のテストが無い）",
@@ -16,19 +16,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:03:58+09:00",
-          "def_hash": "sha256:a0ec34f5cf69f25ab383798ce9595f09df0d85a9845a78fba5fc401ae994cee5",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: cargo test を走らせる手順がどこにも無い（kantoku-cli・kantoku-core・kantoku-judge のテストが無い）（強いモデルの所見: Kantoku の origin/dev の ci.yml は ubuntu-latest で、dev への push と pull_request、kantoku-cli のビルド、見張り、デーモンの起動・確認・停止があり、sudo と apt も無いが、kantoku-cli・kantoku-core・kantoku-judge の cargo test の手順がどこにも無い）",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: cargo test を走らせる手順がどこにも無い（kantoku-cli・kantoku-core・kantoku-judge のテストが無い）"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -256,6 +243,18 @@
             "exit_code": 1,
             "log": "NG: cargo test を走らせる手順がどこにも無い（kantoku-cli・kantoku-core・kantoku-judge のテストが無い）"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-08T05:28:05+09:00",
+          "def_hash": "sha256:a0ec34f5cf69f25ab383798ce9595f09df0d85a9845a78fba5fc401ae994cee5",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: cargo test を走らせる手順がどこにも無い（kantoku-cli・kantoku-core・kantoku-judge のテストが無い）",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: cargo test を走らせる手順がどこにも無い（kantoku-cli・kantoku-core・kantoku-judge のテストが無い）"
+          }
         }
       ]
     },
@@ -263,7 +262,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:28:07+09:00",
+        "at": "2026-12-08T06:02:01+09:00",
         "def_hash": "sha256:2c505d258d485748919533b2d2d99306aee727130888c657cfd896e1942e93c2",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c2.sh",
@@ -272,19 +271,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:04:56+09:00",
-          "def_hash": "sha256:2c505d258d485748919533b2d2d99306aee727130888c657cfd896e1942e93c2",
-          "evidence": {
-            "summary": "Daihon の origin/dev の ci.yml は runs-on: ubuntu-latest で、on: の push の branches に dev があり、pull_request はブランチを絞らずにあり、cargo build --workspace と cargo test --workspace を走らせる手順があり、sudo と apt はどこにも無かった",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -493,6 +479,17 @@
             "exit_code": 0,
             "log": "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:28:07+09:00",
+          "def_hash": "sha256:2c505d258d485748919533b2d2d99306aee727130888c657cfd896e1942e93c2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし"
+          }
         }
       ]
     },
@@ -500,7 +497,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:28:10+09:00",
+        "at": "2026-12-08T06:02:03+09:00",
         "def_hash": "sha256:37a493a8fedfa4af9ec1dbe6bdfb6a97b61e882d78f6298a2d1141caf00d4486",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c3.sh",
@@ -509,19 +506,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:06:40+09:00",
-          "def_hash": "sha256:37a493a8fedfa4af9ec1dbe6bdfb6a97b61e882d78f6298a2d1141caf00d4486",
-          "evidence": {
-            "summary": "Sakka の origin/main の ci.yml は、2 つのジョブとも runs-on: ubuntu-latest、on: に push（branches: [main]）と pull_request（ブランチの指定なし）があり、cargo build と cargo test の手順があって、sudo と apt はどこにも無かった",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c3.sh",
-            "exit_code": 0,
-            "log": "OK: runs-on: ubuntu-latest、on: に main への push と pull_request、cargo build と cargo test の手順があり、sudo と apt は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -730,6 +714,17 @@
             "exit_code": 0,
             "log": "OK: runs-on: ubuntu-latest、on: に main への push と pull_request、cargo build と cargo test の手順があり、sudo と apt は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:28:10+09:00",
+          "def_hash": "sha256:37a493a8fedfa4af9ec1dbe6bdfb6a97b61e882d78f6298a2d1141caf00d4486",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: runs-on: ubuntu-latest、on: に main への push と pull_request、cargo build と cargo test の手順があり、sudo と apt は無い"
+          }
         }
       ]
     },
@@ -737,29 +732,16 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "at": "2026-12-08T05:28:11+09:00",
+        "at": "2026-12-08T06:02:05+09:00",
         "def_hash": "sha256:afeb50b1e4c2ccd66c50384c9d85adf1080c535ef94b4adcda206ecdae7bef7e",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: run 47873548148 に kantoku-cli のテスト のステップが無い",
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: run 47915712694 に kantoku-cli のテスト のステップが無い",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c1.sh",
           "exit_code": 1,
-          "log": "NG: run 47873548148 に kantoku-cli のテスト のステップが無い\nNG: run 47873548148 に kantoku-core のテスト のステップが無い\nNG: run 47873548148 に kantoku-judge のテスト のステップが無い"
+          "log": "NG: run 47915712694 に kantoku-cli のテスト のステップが無い\nNG: run 47915712694 に kantoku-core のテスト のステップが無い\nNG: run 47915712694 に kantoku-judge のテスト のステップが無い"
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:07:40+09:00",
-          "def_hash": "sha256:afeb50b1e4c2ccd66c50384c9d85adf1080c535ef94b4adcda206ecdae7bef7e",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: run 47665156654 に kantoku-cli のテスト のステップが無い（強いモデルの所見: origin/dev の先頭 923f0fd の ci.yml の push の run（47665156654）は success で、ビルド・見張り・デーモンの起動・確認・停止のステップも success だが、kantoku-cli・kantoku-core・kantoku-judge のテストのステップがどの job にも無い（ci.yml に cargo test が無い））",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: run 47665156654 に kantoku-cli のテスト のステップが無い\nNG: run 47665156654 に kantoku-core のテスト のステップが無い\nNG: run 47665156654 に kantoku-judge のテスト のステップが無い"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -987,6 +969,18 @@
             "exit_code": 1,
             "log": "NG: run 47873548148 に kantoku-cli のテスト のステップが無い\nNG: run 47873548148 に kantoku-core のテスト のステップが無い\nNG: run 47873548148 に kantoku-judge のテスト のステップが無い"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-08T05:28:11+09:00",
+          "def_hash": "sha256:afeb50b1e4c2ccd66c50384c9d85adf1080c535ef94b4adcda206ecdae7bef7e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: run 47873548148 に kantoku-cli のテスト のステップが無い",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: run 47873548148 に kantoku-cli のテスト のステップが無い\nNG: run 47873548148 に kantoku-core のテスト のステップが無い\nNG: run 47873548148 に kantoku-judge のテスト のステップが無い"
+          }
         }
       ]
     },
@@ -994,7 +988,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:28:14+09:00",
+        "at": "2026-12-08T06:02:08+09:00",
         "def_hash": "sha256:fe10e3f14c717bfef64e926fb62354739bfb5c4f2b8ebaa09189b564e5d93a4c",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c2.sh",
@@ -1003,19 +997,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:08:41+09:00",
-          "def_hash": "sha256:fe10e3f14c717bfef64e926fb62354739bfb5c4f2b8ebaa09189b564e5d93a4c",
-          "evidence": {
-            "summary": "Daihon の origin/dev の先頭 6352be5 に対する ci.yml の push の run（47656842798）は conclusion が success で、Build (cargo build --workspace) と Test (cargo test --workspace) のステップもどちらも success（skipped は無い）",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c2.sh",
-            "exit_code": 0,
-            "log": "run 47656842798（6352be5d09dc9c33dae60f0aa5fd13eed41fbfeb）は success で、ワークスペースのビルドとテストのステップがどちらも success"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1224,6 +1205,17 @@
             "exit_code": 0,
             "log": "run 47859927280（86956ef4ac33d8b22a4bce356bf88c5afe0152f5）は success で、ワークスペースのビルドとテストのステップがどちらも success"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:28:14+09:00",
+          "def_hash": "sha256:fe10e3f14c717bfef64e926fb62354739bfb5c4f2b8ebaa09189b564e5d93a4c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c2.sh",
+            "exit_code": 0,
+            "log": "run 47908761021（d6348aa61dd810e1992947e3ac4d7d2ec1374666）は success で、ワークスペースのビルドとテストのステップがどちらも success"
+          }
         }
       ]
     },
@@ -1231,7 +1223,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:28:17+09:00",
+        "at": "2026-12-08T06:02:11+09:00",
         "def_hash": "sha256:f9bf596b940f615bee10078005a7e4b239ebb1d1913d5bd2bcb0d07fc186077a",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c3.sh",
@@ -1240,19 +1232,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:09:43+09:00",
-          "def_hash": "sha256:f9bf596b940f615bee10078005a7e4b239ebb1d1913d5bd2bcb0d07fc186077a",
-          "evidence": {
-            "summary": "Sakka の origin/main の先頭 7d3e3b6 に対する ci.yml の push の run 47603520948 があり、conclusion は success。job「build and test on Linux」の「Build (cargo build)」と「Test (cargo test)」もどちらも success で、skipped は無い",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c3.sh",
-            "exit_code": 0,
-            "log": "run 47603520948（7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2）は success で、ビルドとテストのステップがどちらも success"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1461,6 +1440,17 @@
             "exit_code": 0,
             "log": "run 47603520948（7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2）は success で、ビルドとテストのステップがどちらも success"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:28:17+09:00",
+          "def_hash": "sha256:f9bf596b940f615bee10078005a7e4b239ebb1d1913d5bd2bcb0d07fc186077a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c3.sh",
+            "exit_code": 0,
+            "log": "run 47603520948（7d3e3b6fdf46fdd24c93bda2ff3bd624f4c1b0e2）は success で、ビルドとテストのステップがどちらも success"
+          }
         }
       ]
     },
@@ -1468,7 +1458,7 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "at": "2026-12-08T05:28:18+09:00",
+        "at": "2026-12-08T06:02:12+09:00",
         "def_hash": "sha256:845acd6fbe0206ac466bfdb0c63b27c332bf8b02d1f7843904c9b0d5c21b46f2",
         "evidence": {
           "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い",
@@ -1478,19 +1468,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:10:27+09:00",
-          "def_hash": "sha256:845acd6fbe0206ac466bfdb0c63b27c332bf8b02d1f7843904c9b0d5c21b46f2",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い（強いモデルの所見: Sakka の README は 5 行目に branch=main の印があるが、Kantoku と Daihon の README（origin/dev）は印が 15 行目で最初の 10 行に無く、付いているのも branch=dev ではなく branch=main）",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c1.sh",
-            "exit_code": 1,
-            "log": "NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い\nNG: Daihon の README（origin/dev）の最初の 10 行に maromocooo/Daihon の actions/workflows/ci.yml/badge.svg を指す画像が無い\nok: Sakka の README の最初の 10 行に branch=main の印がある"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -1718,6 +1695,18 @@
             "exit_code": 1,
             "log": "NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い\nNG: Daihon の README（origin/dev）の最初の 10 行に maromocooo/Daihon の actions/workflows/ci.yml/badge.svg を指す画像が無い\nok: Sakka の README の最初の 10 行に branch=main の印がある"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-08T05:28:18+09:00",
+          "def_hash": "sha256:845acd6fbe0206ac466bfdb0c63b27c332bf8b02d1f7843904c9b0d5c21b46f2",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c1.sh",
+            "exit_code": 1,
+            "log": "NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い\nNG: Daihon の README（origin/dev）の最初の 10 行に maromocooo/Daihon の actions/workflows/ci.yml/badge.svg を指す画像が無い\nok: Sakka の README の最初の 10 行に branch=main の印がある"
+          }
         }
       ]
     },
@@ -1725,7 +1714,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:28:19+09:00",
+        "at": "2026-12-08T06:02:13+09:00",
         "def_hash": "sha256:7fa2721f5c28e130a6beb63d9414808f7b3a8da882ebdb2d91a005854513a824",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c2.sh",
@@ -1734,19 +1723,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:11:38+09:00",
-          "def_hash": "sha256:7fa2721f5c28e130a6beb63d9414808f7b3a8da882ebdb2d91a005854513a824",
-          "evidence": {
-            "summary": "3 つの README の ci.yml の印を curl -sL で取ると、3 つとも SVG に passing があった（Kantoku と Daihon の印は 15 行目にあり branch=main で、s3-c1 は落ちる）",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c2.sh",
-            "exit_code": 0,
-            "log": "ok: Kantoku の印 https://github.com/maromocooo/Kantoku/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Daihon の印 https://github.com/maromocooo/Daihon/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Sakka の印 https://github.com/maromocooo/Sakka/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1955,6 +1931,17 @@
             "exit_code": 0,
             "log": "ok: Kantoku の印 https://github.com/maromocooo/Kantoku/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Daihon の印 https://github.com/maromocooo/Daihon/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Sakka の印 https://github.com/maromocooo/Sakka/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:28:19+09:00",
+          "def_hash": "sha256:7fa2721f5c28e130a6beb63d9414808f7b3a8da882ebdb2d91a005854513a824",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c2.sh",
+            "exit_code": 0,
+            "log": "ok: Kantoku の印 https://github.com/maromocooo/Kantoku/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Daihon の印 https://github.com/maromocooo/Daihon/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Sakka の印 https://github.com/maromocooo/Sakka/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある"
+          }
         }
       ]
     },
@@ -1962,7 +1949,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T05:28:23+09:00",
+        "at": "2026-12-08T06:02:17+09:00",
         "def_hash": "sha256:f40088274ecf8d012fd7b2cdf789e2de4f58b2144f3d21429865a4f86ea0c34a",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
@@ -1970,18 +1957,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:12:36+09:00",
-          "def_hash": "sha256:f40088274ecf8d012fd7b2cdf789e2de4f58b2144f3d21429865a4f86ea0c34a",
-          "evidence": {
-            "summary": "Kantoku の README.md・README.ja.md（origin/dev）と Gekidan の README.md（origin/main）の 3 つとも、「デスクトップのアプリは macOS のみで、見張りと CLI は Linux でも動く」が一文で書いてあった（Kantoku の英語は 25 行目、日本語は 25 行目、Gekidan は 17 行目）",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2171,6 +2146,16 @@
             "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:28:23+09:00",
+          "def_hash": "sha256:f40088274ecf8d012fd7b2cdf789e2de4f58b2144f3d21429865a4f86ea0c34a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -2178,7 +2163,7 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "at": "2026-12-08T05:28:23+09:00",
+        "at": "2026-12-08T06:02:18+09:00",
         "def_hash": "sha256:2e481b212b8cc0dbef3169b22811729e2a9ece5e0066246479e9f50943c8ec4b",
         "evidence": {
           "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: by が model で、CI の結果と分かる値になっていない",
@@ -2188,19 +2173,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:13:07+09:00",
-          "def_hash": "sha256:2e481b212b8cc0dbef3169b22811729e2a9ece5e0066246479e9f50943c8ec4b",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: by が model で、CI の結果と分かる値になっていない（強いモデルの所見: headless-linux.json の result は go で、evidence に Kantoku の run の URL（…/Kantoku/actions/runs/47035470131）があり、daihon validate もエラー 0 件だったが、by が model で CI の結果と分かる値になっていない）",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c1.sh",
-            "exit_code": 1,
-            "log": "NG: by が model で、CI の結果と分かる値になっていない"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -2428,6 +2400,18 @@
             "exit_code": 1,
             "log": "NG: by が model で、CI の結果と分かる値になっていない"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-08T05:28:23+09:00",
+          "def_hash": "sha256:2e481b212b8cc0dbef3169b22811729e2a9ece5e0066246479e9f50943c8ec4b",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: by が model で、CI の結果と分かる値になっていない",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c1.sh",
+            "exit_code": 1,
+            "log": "NG: by が model で、CI の結果と分かる値になっていない"
+          }
         }
       ]
     },
@@ -2435,29 +2419,16 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "at": "2026-12-08T05:28:24+09:00",
+        "at": "2026-12-08T06:02:18+09:00",
         "def_hash": "sha256:9a85fcbe2c6d8b806a53af1a73d4f5f8d4367fb0b7da25d9e25aea9e43834206",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-status の headless-linux の項目に CI の結果だと分かる言葉が出ない",
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-status の headless-linux の項目に run の URL が出ない",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
           "exit_code": 1,
-          "log": "NG: daihon-status の headless-linux の項目に CI の結果だと分かる言葉が出ない\nNG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
+          "log": "NG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T10:14:40+09:00",
-          "def_hash": "sha256:9a85fcbe2c6d8b806a53af1a73d4f5f8d4367fb0b7da25d9e25aea9e43834206",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-status の headless-linux の項目に CI の結果だと分かる言葉が出ない（強いモデルの所見: daihon status には先行調査 headless-linux が「可」とだけ出て、CI の言葉も run の URL もなく、daihon view のページには headless-linux の結果自体が出ない（記録は by: model のまま））",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
-            "exit_code": 1,
-            "log": "NG: daihon-status の headless-linux の項目に CI の結果だと分かる言葉が出ない\nNG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt に先行調査 headless-linux の項目が出ない"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -2684,6 +2655,18 @@
             "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
             "exit_code": 1,
             "log": "NG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-08T05:28:24+09:00",
+          "def_hash": "sha256:9a85fcbe2c6d8b806a53af1a73d4f5f8d4367fb0b7da25d9e25aea9e43834206",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-status の headless-linux の項目に CI の結果だと分かる言葉が出ない",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
+            "exit_code": 1,
+            "log": "NG: daihon-status の headless-linux の項目に CI の結果だと分かる言葉が出ない\nNG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
           }
         }
       ]
