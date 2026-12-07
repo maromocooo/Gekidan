@@ -1,0 +1,170 @@
+{
+  "daihon": 2,
+  "scenario": "readme-tag-notes",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T02:35:28+09:00",
+        "def_hash": "sha256:7fd34f999b4099fc5c47d4250d88257a3221c8b7dda36f8acfc6b7450cf1cb7b",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/readme-tag-notes/s1-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 2 つ目と 3 つ目の並びに、期待どおりの項目がある"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T02:06:08+09:00",
+          "def_hash": "sha256:7fd34f999b4099fc5c47d4250d88257a3221c8b7dda36f8acfc6b7450cf1cb7b",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 2 つ目の並びに、2026-12-07・macOS・Claude Code と、インラインコードの gekidan ask・kantoku auto-fix・dev がそろった項目が無い（強いモデルの所見: README.md の Project status の 2 つ目の並び（Tried once by hand: の後）は 2026-12-04 の項目だけで、2026-12-07 と `gekidan ask`・`kantoku auto-fix`・`dev` がそろった項目が無く、3 つ目の並びにも `owner_decision`・`agent_limit`・`runs_per_day` が無い）",
+            "script": "docs/daihon/state/scripts/readme-tag-notes/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 2 つ目の並びに、2026-12-07・macOS・Claude Code と、インラインコードの gekidan ask・kantoku auto-fix・dev がそろった項目が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T02:09:09+09:00",
+          "def_hash": "sha256:7fd34f999b4099fc5c47d4250d88257a3221c8b7dda36f8acfc6b7450cf1cb7b",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/readme-tag-notes/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つ目と 3 つ目の並びに、期待どおりの項目がある"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T02:35:28+09:00",
+        "def_hash": "sha256:096bacb364ebb89a5e173523071dcce06323ac793f5d21e492c486f8ac6f5fa8",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/readme-tag-notes/s1-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 2 つ目と 3 つ目の並びに、期待どおりの項目がある"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T02:07:00+09:00",
+          "def_hash": "sha256:096bacb364ebb89a5e173523071dcce06323ac793f5d21e492c486f8ac6f5fa8",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 2 つ目の並びに、2026-12-07・macOS・Claude Code と、インラインコードの gekidan ask・kantoku auto-fix・dev がそろった項目が無い（強いモデルの所見: README.ja.md の「いまの段階」の節では、2 つ目の並び（手で 1 回通した所）にも 3 つ目の並び（まだ確かめていない所）にも 2026-12-07 の項目が無く、`gekidan ask`・`kantoku auto-fix`・`dev` も `owner_decision`・`agent_limit`・`runs_per_day` も出ていない。）",
+            "script": "docs/daihon/state/scripts/readme-tag-notes/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 2 つ目の並びに、2026-12-07・macOS・Claude Code と、インラインコードの gekidan ask・kantoku auto-fix・dev がそろった項目が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T02:09:09+09:00",
+          "def_hash": "sha256:096bacb364ebb89a5e173523071dcce06323ac793f5d21e492c486f8ac6f5fa8",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/readme-tag-notes/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つ目と 3 つ目の並びに、期待どおりの項目がある"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T02:35:29+09:00",
+        "def_hash": "sha256:ff11feab04c44ad262d31c424eed613c11f083f88212341c3fa2fcf1a2e36a97",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/readme-tag-notes/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK: README.md の ## Seeing all your projects in one place (`gekidan status`) の節に、#69・daihon/state/approvals.json・commit・clone がそろった項目がある\nOK: README.ja.md の ## いくつものプロジェクトを 1 か所で見る（`gekidan status`） の節に、#69・daihon/state/approvals.json・commit・clone がそろった項目がある"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T02:09:59+09:00",
+          "def_hash": "sha256:ff11feab04c44ad262d31c424eed613c11f083f88212341c3fa2fcf1a2e36a97",
+          "evidence": {
+            "summary": "README.md と README.ja.md の `gekidan status` を含む節（`gekidan new` の小節）の 138 行目の項目に、#69・インラインコードの `daihon/state/approvals.json`・commit・clone（英語は cloned）がそろっている",
+            "script": "docs/daihon/state/scripts/readme-tag-notes/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の ## Seeing all your projects in one place (`gekidan status`) の節に、#69・daihon/state/approvals.json・commit・clone がそろった項目がある\nOK: README.ja.md の ## いくつものプロジェクトを 1 か所で見る（`gekidan status`） の節に、#69・daihon/state/approvals.json・commit・clone がそろった項目がある"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T02:35:29+09:00",
+        "def_hash": "sha256:20a6ba04a7632377379a5982527883e6b787dedc8f399e340931de308bc4eb67",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/readme-tag-notes/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK: README.md の ## Seeing all your projects in one place (`gekidan status`) の節に、#70・gekidan ask・daihon approve persona がそろった項目がある\nOK: README.ja.md の ## いくつものプロジェクトを 1 か所で見る（`gekidan status`） の節に、#70・gekidan ask・daihon approve persona がそろった項目がある"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T02:10:39+09:00",
+          "def_hash": "sha256:20a6ba04a7632377379a5982527883e6b787dedc8f399e340931de308bc4eb67",
+          "evidence": {
+            "summary": "README.md と README.ja.md の gekidan status の節の箇条書きに、#70 を含み、インラインコードの `gekidan ask` と `daihon approve persona` がそろった項目がどちらにも 1 つある（ともに 139 行目）",
+            "script": "docs/daihon/state/scripts/readme-tag-notes/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の ## Seeing all your projects in one place (`gekidan status`) の節に、#70・gekidan ask・daihon approve persona がそろった項目がある\nOK: README.ja.md の ## いくつものプロジェクトを 1 か所で見る（`gekidan status`） の節に、#70・gekidan ask・daihon approve persona がそろった項目がある"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T02:35:29+09:00",
+        "def_hash": "sha256:cad5a6669ce7037926a0392878a21c41dfbfe2d15c66f334b880cf2a135a3ad6",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/readme-tag-notes/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 2 つの README とも build-tools.sh のコードブロックは be63a50 と同じ。README.md のコードブロックの外にひらがな・カタカナは無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T02:11:24+09:00",
+          "def_hash": "sha256:cad5a6669ce7037926a0392878a21c41dfbfe2d15c66f334b880cf2a135a3ad6",
+          "evidence": {
+            "summary": "README.md・README.ja.md とも scripts/build-tools.sh を含む最初のコードブロック（24〜28 行目）の中身は be63a50 と同じで、今の README.md のコードブロックの外にひらがな・カタカナは 1 文字も無かった（再実行用スクリプトを 2 回走らせて 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/readme-tag-notes/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README とも build-tools.sh のコードブロックは be63a50 と同じ。README.md のコードブロックの外にひらがな・カタカナは無い"
+          }
+        }
+      ]
+    }
+  }
+}
