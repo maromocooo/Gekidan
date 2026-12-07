@@ -1,0 +1,142 @@
+{
+  "daihon": 2,
+  "scenario": "serde-json-pin",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T05:47:12+09:00",
+        "def_hash": "sha256:e7397fa86e3a08763ba84bf3733b2cffac7679915789ef5d6b832a3f9fcac72d",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/serde-json-pin/s1-c1.sh",
+          "exit_code": 0,
+          "log": "ok: Kantoku/Cargo.lock serde_json 1.0.157 >= 1.0.157\nok: Sakka/Cargo.lock serde_json 1.0.157 >= 1.0.157"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T05:16:01+09:00",
+          "def_hash": "sha256:e7397fa86e3a08763ba84bf3733b2cffac7679915789ef5d6b832a3f9fcac72d",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku/Cargo.lock の serde_json 1.0.154 が 1.0.157 より小さい（または版として読めない）（強いモデルの所見: Kantoku/Cargo.lock と Sakka/Cargo.lock の serde_json はどちらも 1 つずつあるが、版はどちらも 1.0.154 で、1.0.157 より小さい）",
+            "script": "docs/daihon/state/scripts/serde-json-pin/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: Kantoku/Cargo.lock の serde_json 1.0.154 が 1.0.157 より小さい（または版として読めない）\nNG: Sakka/Cargo.lock の serde_json 1.0.154 が 1.0.157 より小さい（または版として読めない）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:19:45+09:00",
+          "def_hash": "sha256:e7397fa86e3a08763ba84bf3733b2cffac7679915789ef5d6b832a3f9fcac72d",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/serde-json-pin/s1-c1.sh",
+            "exit_code": 0,
+            "log": "ok: Kantoku/Cargo.lock serde_json 1.0.157 >= 1.0.157\nok: Sakka/Cargo.lock serde_json 1.0.157 >= 1.0.157"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T05:47:12+09:00",
+        "def_hash": "sha256:eea56cf3f784f6043115566afe52df63f2ae4ec5c5416407cf73f0b2ef16ba8e",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/serde-json-pin/s1-c2.sh",
+          "exit_code": 0,
+          "log": "R=d6348aa61dd810e1992947e3ac4d7d2ec1374666\nok: d6348aa61dd810e1992947e3ac4d7d2ec1374666 の Cargo.lock の serde_json 1.0.157 >= 1.0.157"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T05:16:39+09:00",
+          "def_hash": "sha256:eea56cf3f784f6043115566afe52df63f2ae4ec5c5416407cf73f0b2ef16ba8e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 86956ef4ac33d8b22a4bce356bf88c5afe0152f5 の Cargo.lock の serde_json 1.0.154 が 1.0.157 より小さい（または版として読めない）（強いモデルの所見: Sakka が指す Daihon の rev 86956ef は履歴にあり、2 つのコマンドの終了コードはどちらも 0 だったが、その commit の Cargo.lock の serde_json は 1.0.154 で 1.0.157 より小さい）",
+            "script": "docs/daihon/state/scripts/serde-json-pin/s1-c2.sh",
+            "exit_code": 1,
+            "log": "R=86956ef4ac33d8b22a4bce356bf88c5afe0152f5\nNG: 86956ef4ac33d8b22a4bce356bf88c5afe0152f5 の Cargo.lock の serde_json 1.0.154 が 1.0.157 より小さい（または版として読めない）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T05:19:45+09:00",
+          "def_hash": "sha256:eea56cf3f784f6043115566afe52df63f2ae4ec5c5416407cf73f0b2ef16ba8e",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/serde-json-pin/s1-c2.sh",
+            "exit_code": 0,
+            "log": "R=d6348aa61dd810e1992947e3ac4d7d2ec1374666\nok: d6348aa61dd810e1992947e3ac4d7d2ec1374666 の Cargo.lock の serde_json 1.0.157 >= 1.0.157"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T05:47:19+09:00",
+        "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/serde-json-pin/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK: build と test が終了コード 0、test result: の行 5 本はどれも 0 failed、Cargo.lock は写しと同じ"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T05:20:33+09:00",
+          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
+          "evidence": {
+            "summary": "Sakka で cargo build と cargo test を --offline --locked で実行し、どちらも終了コード 0、test result: の行 5 本はどれも 0 failed、Sakka/Cargo.lock は写しと同じだった",
+            "script": "docs/daihon/state/scripts/serde-json-pin/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: build と test が終了コード 0、test result: の行 5 本はどれも 0 failed、Cargo.lock は写しと同じ"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T05:47:36+09:00",
+        "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/serde-json-pin/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK: build と test が終了コード 0、test result: の行 21 本はどれも 0 failed、Cargo.lock は写しと同じ"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T05:22:36+09:00",
+          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
+          "evidence": {
+            "summary": "Kantoku で workspace のネットなしの build と kantoku-core のネットなしの test がどちらも終了コード 0 で、test result: の行 21 本はどれも 0 failed、Cargo.lock は写しと中身が同じだった（serde_json は 1.0.157）",
+            "script": "docs/daihon/state/scripts/serde-json-pin/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: build と test が終了コード 0、test result: の行 21 本はどれも 0 failed、Cargo.lock は写しと同じ"
+          }
+        }
+      ]
+    }
+  }
+}
