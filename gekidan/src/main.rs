@@ -38,7 +38,8 @@ gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクト�
   gekidan project add <パス> --name <名前>   プロジェクトを登録する（パスは絶対パスで残る）
   gekidan project remove <名前>              登録を外す（プロジェクトのファイルには触らない）
   gekidan project list [--json]              登録の一覧
-  gekidan status [--json]                    進み・自分待ち（承認・人の確認・判断・質問）・頼んだ差分・ページ
+  gekidan status [--json]                    進み・自分待ち（承認・人の確認・判断・質問）・頼んだ差分・
+                                             順番待ちに入れられる行（入れるコマンドつき）・ページ
   gekidan ask <名前> <文>|--file <ファイル>|- [--json]
                                              やりたいことを文で頼む。Sakka が 1 行と詳細を書き、
                                              質問・承認待ちが無ければ修正ループの順番待ちに入れる
@@ -67,6 +68,9 @@ DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、�
 そのときの answer は、--by の指定によらず目印の値つきの代理の答え（proxy）として記録し、--by owner は断る。
 代理が答えた質問（直近 7 日。<登録の置き場>/config.json の \"proxy_answer_days\" で変えられる）は、
 status の「代理が答えた質問」（--json では各プロジェクトの proxy_answers）に、直すときの gekidan ask のコマンドつきで出る。
+status の「順番待ちに入れられる行」（--json では各プロジェクトの enqueue_ready）は、頼んで足した・変えた行のうち、
+質問が残っておらず、まだ順番待ちに無く、kantoku fix --enqueue <シナリオ> --check が would_add と答えたもの。
+status は入れない。出ている kantoku fix --enqueue のコマンドを人か秘書が打って入れる。
 入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
 ";
 
