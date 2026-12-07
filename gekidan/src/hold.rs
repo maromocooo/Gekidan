@@ -16,7 +16,7 @@
 //! 待つ役の印は `<登録の置き場>/held/<名前>/.waiter.json`（`pid`）。台本のファイルは読み書きしない。
 
 use crate::answer;
-use crate::ask::{self, Tools, AGENT_MARK_ENV};
+use crate::ask::{self, Tools, INSIDE_RUN_ENV};
 use crate::ledger;
 use crate::registry::{self, Project};
 use crate::timeutil;
@@ -387,8 +387,8 @@ fn release_waiter(dir: &Path, me: u32) {
 
 /// 待つ役の本体（`gekidan __hold-wait <名前>`）。終了コードを返す。
 pub fn wait_cmd(args: &[String]) -> u8 {
-    // 作業中のエージェントの目印があるところでは、書かせない
-    if std::env::var(AGENT_MARK_ENV).is_ok_and(|m| !m.is_empty()) {
+    // 修正ループや Sakka の実行の中から呼ばれたところでは、書かせない（目印 DAIHON_AGENT だけの秘書などは書かせる）
+    if std::env::var(INSIDE_RUN_ENV).is_ok_and(|m| !m.trim().is_empty()) {
         return 2;
     }
     let Some(name) = args.first() else {

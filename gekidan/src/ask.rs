@@ -8,8 +8,9 @@
 //! 3. 足した行・変えた行、質問と答えるコマンド、承認が要るペルソナ、入れたもの・入れなかったもの（理由つき）、
 //!    デーモンがそのプロジェクトを回しているかを返す（`--json` なら 1 つの JSON のオブジェクト）。
 //!
-//! 環境に目印 `DAIHON_AGENT` があるときは、どの道具も呼ばずに断る（作っている途中のエージェントが、
-//! 自分で次の仕事を増やせないように）。台本のファイルは自分では読み書きしない。承認と人の確認を記録する口は持たない。
+//! 環境に中から呼ばれた印 `GEKIDAN_INSIDE_RUN`（修正ループの開発役や、Sakka が起動したエージェント）があるときは、
+//! どの道具も呼ばずに断る（作っている途中のエージェントが、自分で次の仕事を増やせないように）。
+//! 目印 `DAIHON_AGENT` だけのとき（秘書など、外から呼ぶエージェント）は、目印の無いときと同じに受け付ける。台本のファイルは自分では読み書きしない。承認と人の確認を記録する口は持たない。
 
 use crate::hold;
 use crate::ledger;
@@ -21,8 +22,10 @@ use std::io::{ErrorKind, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-/// 目印の環境変数。
+/// 目印の環境変数（作業中のエージェント）。
 pub const AGENT_MARK_ENV: &str = "DAIHON_AGENT";
+/// 中から呼ばれた印の環境変数（修正ループの開発役や、Sakka が起動したエージェントに付く）。
+pub const INSIDE_RUN_ENV: &str = "GEKIDAN_INSIDE_RUN";
 /// 設定ファイルの名前（登録の置き場の中）。
 pub const CONFIG_FILE: &str = "config.json";
 
@@ -38,7 +41,8 @@ pub const ASK_HELP: &str = "\
 預かったことと書き始める見込みを返して終わる。待つ役が、回し終わったのを見て Sakka に書かせ、順番待ちに入れる
 （見る間隔は GEKIDAN_HOLD_POLL、例 1s。既定 10 秒）。預かっている頼みは gekidan status に出る。
 <登録の置き場>/config.json の \"enqueue\" が \"review\" なら入れずに、入れるときのコマンドを返す（既定は \"now\"）。
-環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは断る。
+環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは断る。
+DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、外から呼ぶエージェント）は受け付ける。
 ";
 
 /// 「すぐ入れる」か「読んでから入れる」か。
@@ -154,14 +158,25 @@ pub fn parse_args(args: &[String]) -> Result<Option<AskArgs>, String> {
     }))
 }
 
-/// 目印があれば断る理由。
-pub fn mark_refusal(mark: Option<&str>) -> Option<String> {
-    mark_refusal_for(mark, "頼めません", "頼む", "gekidan ask")
+/// 中から呼ばれた印（`GEKIDAN_INSIDE_RUN` の値）があれば断る理由。
+pub fn mark_refusal(inside: Option<&str>) -> Option<String> {
+    mark_refusal_for(inside, "頼めません", "頼む", "gekidan ask")
 }
 
-/// 目印があれば断る理由（`cant`: 「頼めません」など、`verb`: 「頼む」など、`cmd`: 打つコマンド）。
-pub fn mark_refusal_for(mark: Option<&str>, cant: &str, verb: &str, cmd: &str) -> Option<String> {
-    let m = mark.filter(|m| !m.is_empty())?;
+/// 中から呼ばれた印（`GEKIDAN_INSIDE_RUN` の値）があれば断る理由
+/// （`cant`: 「頼めません」など、`verb`: 「頼む」など、`cmd`: 打つコマンド）。
+pub fn mark_refusal_for(inside: Option<&str>, cant: &str, verb: &str, cmd: &str) -> Option<String> {
+    let m = inside.map(str::trim).filter(|m| !m.is_empty())?;
+    Some(format!(
+        "修正ループや Sakka の実行の中から呼ばれた所（環境変数 {INSIDE_RUN_ENV}={m} が付いている）からは{cant}。\
+         中から呼ばれたエージェントが、自分で次の仕事を増やせないようにするためです。\
+         {verb}ときは、人か外から呼ぶエージェントが、{INSIDE_RUN_ENV} の無い端末で {cmd} を打ってください（sakka も kantoku も呼んでいません）"
+    ))
+}
+
+/// 目印 `DAIHON_AGENT` があれば断る理由（`gekidan answer` が、答えた側の記録ができるまで使う）。
+pub fn agent_mark_refusal_for(mark: Option<&str>, cant: &str, verb: &str, cmd: &str) -> Option<String> {
+    let m = mark.map(str::trim).filter(|m| !m.is_empty())?;
     Some(format!(
         "作業中のエージェントのいる所（環境変数 {AGENT_MARK_ENV}={m} が付いている）からは{cant}。\
          作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。\
@@ -352,16 +367,16 @@ pub fn read_text(src: &TextSource) -> Result<String, String> {
     Ok(text)
 }
 
-/// 頼みを回す。断るとき（目印・登録していない名前・空の文・設定の誤り）は `Err`。
+/// 頼みを回す。`inside` は中から呼ばれた印（`GEKIDAN_INSIDE_RUN`）の値。断るとき（印・登録していない名前・空の文・設定の誤り）は `Err`。
 /// 回したときは返事の JSON（`ok` が `false` のこともある）。
 pub fn run(
     a: &AskArgs,
-    mark: Option<&str>,
+    inside: Option<&str>,
     home: &Path,
     projects: &[Project],
     tools: &Tools,
 ) -> Result<Value, Refusal> {
-    if let Some(why) = mark_refusal(mark) {
+    if let Some(why) = mark_refusal(inside) {
         return Err(Refusal(why));
     }
     let Some(p) = projects.iter().find(|p| p.name == a.project) else {
@@ -982,9 +997,10 @@ fn render_held(o: &mut String, h: &Value, what: &str) {
 
 /// コマンドの入口。終了コードを返す（0: 回して書けた・預かった、1: 回したが書けなかった、2: 断った）。
 pub fn cmd(args: &[String]) -> Result<u8, String> {
-    let mark = std::env::var(AGENT_MARK_ENV).ok();
+    // 断るのは中から呼ばれた印があるときだけ。目印 DAIHON_AGENT だけ（秘書など）は受け付ける。
+    let mark = std::env::var(INSIDE_RUN_ENV).ok();
     let wants_help = args.iter().any(|a| a == "-h" || a == "--help");
-    // 目印があれば、引数の形によらず断る（何も読まず、どの道具も呼ばない）。
+    // 中から呼ばれた印があれば、引数の形によらず断る（何も読まず、どの道具も呼ばない）。
     if let (Some(why), false) = (mark_refusal(mark.as_deref()), wants_help) {
         if args.iter().any(|a| a == "--json") {
             let v = json!({ "ok": false, "error": why, "enqueued": [], "not_enqueued": [] });
@@ -1087,9 +1103,9 @@ mod tests {
 
     #[test]
     fn the_marker_refuses_whatever_its_value() {
-        assert!(mark_refusal(Some("caller-x"))
-            .unwrap()
-            .contains("DAIHON_AGENT"));
+        let why = mark_refusal(Some("caller-x")).unwrap();
+        assert!(why.contains("GEKIDAN_INSIDE_RUN") && why.contains("中から"), "{why}");
+        assert!(mark_refusal(Some("  ")).is_none());
         assert!(mark_refusal(Some("")).is_none());
         assert!(mark_refusal(None).is_none());
     }
@@ -1323,13 +1339,13 @@ mod tests {
         let tools = fake_tools(&d, "{}", 0);
         let e = run(
             &args("x"),
-            Some("kantoku-developer"),
+            Some("kantoku-fix"),
             &d,
             std::slice::from_ref(&p),
             &tools,
         )
         .unwrap_err();
-        assert!(e.0.contains("DAIHON_AGENT"));
+        assert!(e.0.contains("GEKIDAN_INSIDE_RUN"));
         let mut a = args("x");
         a.project = "nope".into();
         assert!(run(&a, None, &d, std::slice::from_ref(&p), &tools)

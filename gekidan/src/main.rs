@@ -51,7 +51,8 @@ answer は sakka sessions・sakka answer と kantoku fix --enqueue を呼ぶだ�
 <登録の置き場>/config.json の \"enqueue\" を \"review\" にすると、順番待ちに入れずにコマンドだけを返す。
 デーモンが修正ループを回しているあいだの ask・answer は、頼み・答えを <登録の置き場>/held/ に預かり、回し終わったら待つ役が書かせる。
 預かっている頼みは status に出る。待つ役がいなくなった預かりは、status と ask が待つ役を起こし直す。
-環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは、new・ask・answer は何も作らず、何も呼ばずに断る。
+環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは、new・ask・answer は何も作らず、何も呼ばずに断る。
+DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、外から呼ぶエージェント）は、new・ask を受け付ける（answer は断る）。
 入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
 ";
 
@@ -259,8 +260,8 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
         print!("{}", status::render(&items));
     }
     // 待つ役がいない預かりがあれば、待つ役を起こし直す（status は起こすだけで、台本も預かりも書き換えない）。
-    // 作業中のエージェントの目印があるところからは起こさない。
-    let marked = std::env::var(ask::AGENT_MARK_ENV).is_ok_and(|m| !m.is_empty());
+    // 修正ループや Sakka の実行の中から呼ばれたところからは起こさない。
+    let marked = std::env::var(ask::INSIDE_RUN_ENV).is_ok_and(|m| !m.trim().is_empty());
     if !marked {
         if let Ok(exe) = std::env::current_exe() {
             for p in projects.iter().filter(|p| p.path.is_dir()) {

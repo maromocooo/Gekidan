@@ -1,0 +1,254 @@
+{
+  "daihon": 2,
+  "scenario": "inside-run-mark",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:35+09:00",
+        "def_hash": "sha256:ef47e58708426389ac1b7ee764af5b66f031b4bc741f4b24693beab7bc90821c",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s1-c1.sh",
+          "exit_code": 0,
+          "log": "w1: kantoku fix exit=1\nw2: kantoku fix exit=1\n--- env.txt\ninside=kantoku-fix agent=kantoku-developer\ninside=outer-x agent=kantoku-developer\nOK: 1 行目 inside=kantoku-fix、2 行目 inside=outer-x、どちらも agent= が空でない"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:18:52+09:00",
+          "def_hash": "sha256:ef47e58708426389ac1b7ee764af5b66f031b4bc741f4b24693beab7bc90821c",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 1 行目に inside=kantoku-fix が無い（inside= agent=kantoku-developer）（強いモデルの所見: env.txt は 2 行で、2 行目は inside=outer-x、どちらの行も agent=kantoku-developer だった。しかし 1 行目が inside=（空）で、inside=kantoku-fix が無かった。Kantoku のソースには GEKIDAN_INSIDE_RUN が 1 つも無く、印を付ける処理がまだ無い（2 行目の outer-x は親の環境がそのまま渡っただけ））",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s1-c1.sh",
+            "exit_code": 1,
+            "log": "w1: kantoku fix exit=1\nw2: kantoku fix exit=1\n--- env.txt\ninside= agent=kantoku-developer\ninside=outer-x agent=kantoku-developer\nNG: 1 行目に inside=kantoku-fix が無い（inside= agent=kantoku-developer）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T14:27:15+09:00",
+          "def_hash": "sha256:ef47e58708426389ac1b7ee764af5b66f031b4bc741f4b24693beab7bc90821c",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "w1: kantoku fix exit=1\nw2: kantoku fix exit=1\n--- env.txt\ninside=kantoku-fix agent=kantoku-developer\ninside=outer-x agent=kantoku-developer\nOK: 1 行目 inside=kantoku-fix、2 行目 inside=outer-x、どちらも agent= が空でない"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:36+09:00",
+        "def_hash": "sha256:bfe18700202f130d789523cd39479a99d2eebc7fe0187c483bf78f9cb21908d2",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s1-c2.sh",
+          "exit_code": 0,
+          "log": "write: exit=0\nadd: exit=2\nbrief: exit=0\nwrite(outer-x): exit=0\n--- env.txt\ninside=sakka agent=sakka-agent\ninside=sakka agent=sakka-agent\ninside=sakka agent=sakka-agent\ninside=outer-x agent=sakka-agent"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:19:34+09:00",
+          "def_hash": "sha256:bfe18700202f130d789523cd39479a99d2eebc7fe0187c483bf78f9cb21908d2",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: env.txt の 1 行目に inside=sakka が無い: inside= agent=sakka-agent（強いモデルの所見: env.txt は 4 行で、4 行目は inside=outer-x、4 行とも agent=sakka-agent だったが、1〜3 行目（sakka write・add・brief）が `inside=`（空）で inside=sakka が無い（Sakka が起動したプロセスに GEKIDAN_INSIDE_RUN を付けていない））",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s1-c2.sh",
+            "exit_code": 1,
+            "log": "write: exit=0\nadd: exit=2\nbrief: exit=0\nwrite(outer-x): exit=0\n--- env.txt\ninside= agent=sakka-agent\ninside= agent=sakka-agent\ninside= agent=sakka-agent\ninside=outer-x agent=sakka-agent\nNG: env.txt の 1 行目に inside=sakka が無い: inside= agent=sakka-agent\nNG: env.txt の 2 行目に inside=sakka が無い: inside= agent=sakka-agent\nNG: env.txt の 3 行目に inside=sakka が無い: inside= agent=sakka-agent"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T14:27:16+09:00",
+          "def_hash": "sha256:bfe18700202f130d789523cd39479a99d2eebc7fe0187c483bf78f9cb21908d2",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "write: exit=0\nadd: exit=2\nbrief: exit=0\nwrite(outer-x): exit=0\n--- env.txt\ninside=sakka agent=sakka-agent\ninside=sakka agent=sakka-agent\ninside=sakka agent=sakka-agent\ninside=outer-x agent=sakka-agent"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:37+09:00",
+        "def_hash": "sha256:6c55878acf91f1b83bba6db46f801bf0bd575b83e938a12d32f4edfa54ebf2a4",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s2-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 目印だけの秘書の頼みが通り、session-rename が build の理由で順番待ちに入った"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:28:04+09:00",
+          "def_hash": "sha256:6c55878acf91f1b83bba6db46f801bf0bd575b83e938a12d32f4edfa54ebf2a4",
+          "evidence": {
+            "summary": "DAIHON_AGENT=secretary-x だけで gekidan ask を打つと exit=0 で、out.json の .ok は true、.enqueued は [\"session-rename\"]、q.json の session-rename の理由は build、mark.txt は secretary-x、inside.txt は sakka、calls は 1 行だった（スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 目印だけの秘書の頼みが通り、session-rename が build の理由で順番待ちに入った"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:37+09:00",
+        "def_hash": "sha256:aa43f320b930f5937ee3a23b1c2c4e0244391c8d95953752c8ff2daf7c468f5a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s2-c2.sh",
+          "exit_code": 0,
+          "log": "(a) exit=2\n(b) exit=2\n(c) exit=2\n(d) exit=2\nOK: 4 つとも GEKIDAN_INSIDE_RUN を理由に断り、何も呼ばず何も作らなかった"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:29:04+09:00",
+          "def_hash": "sha256:aa43f320b930f5937ee3a23b1c2c4e0244391c8d95953752c8ff2daf7c468f5a",
+          "evidence": {
+            "summary": "(a)〜(d) は 4 回とも exit=2 で断り、4 つの出力のどれにも GEKIDAN_INSIDE_RUN があり、(a) に「中から」があった。$D/tool-called・$D/calls・$D/fresh は無く、$D/app の HEAD は控えと同じだった",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s2-c2.sh",
+            "exit_code": 0,
+            "log": "(a) exit=2\n(b) exit=2\n(c) exit=2\n(d) exit=2\nOK: 4 つとも GEKIDAN_INSIDE_RUN を理由に断り、何も呼ばず何も作らなかった"
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:38+09:00",
+        "def_hash": "sha256:ac1a2362cb17ed564c876b38ee023e751f00a7f4b71846184bf7b5c616eda8bd",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s2-c3.sh",
+          "exit_code": 0,
+          "log": "--- (a)\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 14:55）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- (b)\nsession-start を修正ループの順番待ちから外しませんでした（順番待ちは変えていません）:\n  - 順番待ちから外せません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- (c)\n修正ループの順番待ちから session-start を外しました（入った理由: 作る、入った日時: 2026-12-07 14:55）\nexit=0\n--- (d)\nsession-start を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- queue\n{\n  \"queue\": []\n}"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:29:47+09:00",
+          "def_hash": "sha256:ac1a2362cb17ed564c876b38ee023e751f00a7f4b71846184bf7b5c616eda8bd",
+          "evidence": {
+            "summary": "(a)(c) は exit=0、(b)(d) は exit=5 で出力に GEKIDAN_INSIDE_RUN があり、最後の --queue --json は queue が空で session-start が無く、daihon/state/fix-queue.json も無かった（スクリプトを 2 回走らせ、2 回とも 0）",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s2-c3.sh",
+            "exit_code": 0,
+            "log": "--- (a)\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 14:29）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- (b)\nsession-start を修正ループの順番待ちから外しませんでした（順番待ちは変えていません）:\n  - 順番待ちから外せません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- (c)\n修正ループの順番待ちから session-start を外しました（入った理由: 作る、入った日時: 2026-12-07 14:29）\nexit=0\n--- (d)\nsession-start を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- queue\n{\n  \"queue\": []\n}"
+          }
+        }
+      ]
+    },
+    "s2-c4": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:44+09:00",
+        "def_hash": "sha256:4e4fd459760f1d8fad486e5a2e29063538a700fd8299dae4d362b09d277e8b12",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s2-c4.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 目印だけの秘書の頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った（mark=secretary-x inside=sakka）"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:31:16+09:00",
+          "def_hash": "sha256:4e4fd459760f1d8fad486e5a2e29063538a700fd8299dae4d362b09d277e8b12",
+          "evidence": {
+            "summary": "DAIHON_AGENT=secretary-x を付けた頼みは exit=0 で預かられ、out.json の .held.id は空でなかった。kill のあと calls は 1 行、prompt.txt に held-sec-9d4 があり、mark.txt=secretary-x、inside.txt=sakka、q.json に session-rename が build で入った（下書きを 2 回走らせて 2 回とも 0）",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s2-c4.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 目印だけの秘書の頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った（mark=secretary-x inside=sakka）"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:44+09:00",
+        "def_hash": "sha256:d52cb680f2ed663dcf921982b61be273c2ffb54e6dea58fbd6f4277a8187d3bb",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s3-c1.sh",
+          "exit_code": 0,
+          "log": "--- daihon check\nエラー: チェックの結果は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=secretary-x が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとして報告する。\nexit=1\n--- daihon approve\nエラー: ペルソナの承認は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=secretary-x が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとして報告する。\nexit=1\n--- diff\ndiff=0"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:31:45+09:00",
+          "def_hash": "sha256:d52cb680f2ed663dcf921982b61be273c2ffb54e6dea58fbd6f4277a8187d3bb",
+          "evidence": {
+            "summary": "DAIHON_AGENT=secretary-x のとき daihon check と daihon approve は 2 回とも exit=1 で、どちらの出力にも DAIHON_AGENT を含む断りの理由が出た。state-before と daihon/state の diff は diff=0 だった",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s3-c1.sh",
+            "exit_code": 0,
+            "log": "--- daihon check\nエラー: チェックの結果は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=secretary-x が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとして報告する。\nexit=1\n--- daihon approve\nエラー: ペルソナの承認は記録しませんでした: 開発役（エージェント）からは人の記録はできません（環境変数 DAIHON_AGENT=secretary-x が付いています）。人の確認と承認は、人が自分の端末で daihon check・daihon approve か、ページのボタンで付けます。人の確認は人が行う決まり。回避せず、詰まりとして報告する。\nexit=1\n--- diff\ndiff=0"
+          }
+        }
+      ]
+    },
+    "s4-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T14:55:45+09:00",
+        "def_hash": "sha256:a0f3fe693b650e9c7661ab3a917f13255d9e3091ff6de11ff534bc738f9f3114",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/inside-run-mark/s4-c1.sh",
+          "exit_code": 0,
+          "log": "OK: README の節・段落に印があり、英語の README のコードブロックの外にかなが無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T14:32:40+09:00",
+          "def_hash": "sha256:a0f3fe693b650e9c7661ab3a917f13255d9e3091ff6de11ff534bc738f9f3114",
+          "evidence": {
+            "summary": "Gekidan の 2 つの README の `gekidan status` の節と Kantoku の 2 つの README の `--enqueue` を含む段落に GEKIDAN_INSIDE_RUN と DAIHON_AGENT があり、Sakka の 2 つの README の SAKKA_PROMPT_FILE の段落に GEKIDAN_INSIDE_RUN があり、英語の 3 つの README のかなはコードブロックの中だけだった",
+            "script": "docs/daihon/state/scripts/inside-run-mark/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README の節・段落に印があり、英語の README のコードブロックの外にかなが無い"
+          }
+        }
+      ]
+    }
+  }
+}
