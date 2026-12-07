@@ -1,0 +1,52 @@
+# 入口の道具 gekidan（gekidan/ のクレート）を、Linux（ubuntu-latest）でビルドしてテストする CI。
+#
+# - README の Quick start を打つ仕事（quick-start.yml）とは別に置く。Quick start の中身には入れない。
+# - gekidan/ は自分のワークスペースを持つ独立したクレートで、サブモジュールには頼らない。サブモジュールは取らない。
+# - 管理者の権限は使わない。OS に部品を足すこともしない（runner にある git・Rust だけ）。
+# - 権限は contents: read だけで、鍵は渡さない。外の部品は actions/checkout と actions/cache だけ。
+# - 手元で同じことを確かめるときは、リポジトリのルートで次を打つ:
+#     cd gekidan && cargo build --locked && cargo test --locked
+name: gekidan
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  gekidan-linux:
+    name: gekidan のビルドとテスト（Linux）
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - name: Gekidan を取る（サブモジュールは取らない）
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: cargo の取得物とビルドの置き場を残す
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            gekidan/target
+          key: ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-
+            ${{ runner.os }}-gekidan-
+
+      - name: gekidan をビルドする
+        working-directory: gekidan
+        run: cargo build --locked
+
+      - name: gekidan のテストを全部走らせる
+        working-directory: gekidan
+        run: cargo test --locked
