@@ -242,6 +242,38 @@ pub(crate) struct Ran {
     pub(crate) stderr: String,
 }
 
+/// 起動が Text file busy（ETXTBSY）で失敗したときに、やり直す回数の上限。
+const MAX_BUSY_ATTEMPTS: u32 = 50;
+
+/// ETXTBSY の番号（Linux でも macOS でも 26）。
+const ETXTBSY: i32 = 26;
+
+/// 起動が ETXTBSY で失敗したら、少し待って、上限の回数までやり直す。
+///
+/// Linux では、書いたばかりの実行ファイルを起動したとき、同じころにほかのスレッドが
+/// fork した子プロセスが、まだ exec する前で、そのファイルの書き込み用の口を
+/// 持ったままのことがあり、起動が「Text file busy」で失敗する。子プロセスはすぐ
+/// exec して口を閉じるので、少し待ってやり直せば起動できる。ETXTBSY 以外の失敗は
+/// やり直さずにそのまま返す。
+fn output_retrying_busy(
+    mut spawn: impl FnMut() -> std::io::Result<std::process::Output>,
+) -> std::io::Result<std::process::Output> {
+    let mut attempt = 1;
+    loop {
+        match spawn() {
+            Err(e) if is_text_file_busy(&e) && attempt < MAX_BUSY_ATTEMPTS => {
+                std::thread::sleep(std::time::Duration::from_millis(10 * u64::from(attempt)));
+                attempt += 1;
+            }
+            r => return r,
+        }
+    }
+}
+
+fn is_text_file_busy(e: &std::io::Error) -> bool {
+    e.kind() == ErrorKind::ExecutableFileBusy || e.raw_os_error() == Some(ETXTBSY)
+}
+
 pub(crate) fn run_tool(dir: &Path, tool: &str, args: &[&str]) -> Result<Ran, String> {
     run_tool_env(dir, tool, args, &[])
 }
@@ -253,20 +285,22 @@ fn run_tool_env(
     env: &[(String, String)],
 ) -> Result<Ran, String> {
     let shown = format!("{} {}", tool, args.join(" "));
-    let out = Command::new(tool)
-        .args(args)
-        .envs(env.iter().map(|(k, v)| (k.as_str(), v.as_str())))
-        .current_dir(dir)
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .output()
-        .map_err(|e| match e.kind() {
-            ErrorKind::NotFound => {
-                format!("{tool} が PATH に見つかりません（{shown} を打てませんでした）")
-            }
-            _ => format!("{shown} を起動できません: {e}"),
-        })?;
+    let out = output_retrying_busy(|| {
+        Command::new(tool)
+            .args(args)
+            .envs(env.iter().map(|(k, v)| (k.as_str(), v.as_str())))
+            .current_dir(dir)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .output()
+    })
+    .map_err(|e| match e.kind() {
+        ErrorKind::NotFound => {
+            format!("{tool} が PATH に見つかりません（{shown} を打てませんでした）")
+        }
+        _ => format!("{shown} を起動できません: {e}"),
+    })?;
     Ok(Ran {
         code: out.status.code(),
         stdout: String::from_utf8_lossy(&out.stdout).into_owned(),
@@ -316,18 +350,38 @@ pub(crate) struct TempFile {
 
 impl TempFile {
     pub(crate) fn create(kind: &str, name: &str, text: &str) -> Result<Self, String> {
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0);
-        let dir =
-            std::env::temp_dir().join(format!("gekidan-{kind}-{}-{nanos}", std::process::id()));
-        fs::create_dir_all(&dir)
-            .map_err(|e| format!("一時ファイルの置き場 {} が作れません: {e}", dir.display()))?;
+        let dir = unique_temp_dir(&format!("gekidan-{kind}"))
+            .map_err(|e| format!("一時ファイルの置き場が作れません: {e}"))?;
         let file = dir.join(name);
         fs::write(&file, text)
             .map_err(|e| format!("一時ファイル {} に書けません: {e}", file.display()))?;
         Ok(TempFile { dir, file })
+    }
+}
+
+/// 一時フォルダの下に、ほかと重ならない新しいフォルダを作る。
+///
+/// 名前はプロセス番号・時刻・プロセスの中の通し番号で決める。時計の刻みが粗い
+/// （macOS はマイクロ秒刻み）と、同じプロセスの中で同時に作ったフォルダの時刻が
+/// 同じになることがあるので、通し番号で分ける。さらに `create_dir` で、すでにある
+/// フォルダは使わずに次の番号を試す（ほかのプロセスとも重ならない）。
+pub(crate) fn unique_temp_dir(prefix: &str) -> std::io::Result<PathBuf> {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    let base = std::env::temp_dir();
+    fs::create_dir_all(&base)?;
+    loop {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let n = SEQ.fetch_add(1, Ordering::SeqCst);
+        let dir = base.join(format!("{prefix}-{}-{nanos}-{n}", std::process::id()));
+        match fs::create_dir(&dir) {
+            Ok(()) => return Ok(dir),
+            Err(e) if e.kind() == ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e),
+        }
     }
 }
 
@@ -1051,6 +1105,40 @@ mod tests {
 
     fn strings(v: &[&str]) -> Vec<String> {
         v.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn spawn_retries_only_text_file_busy_with_a_limit() {
+        use std::os::unix::process::ExitStatusExt;
+        let ok = || {
+            Ok(std::process::Output {
+                status: std::process::ExitStatus::from_raw(0),
+                stdout: b"ok".to_vec(),
+                stderr: Vec::new(),
+            })
+        };
+        // 2 回 ETXTBSY のあと起動できれば、3 回目の結果を返す。
+        let mut calls = 0;
+        let out = output_retrying_busy(|| {
+            calls += 1;
+            if calls <= 2 {
+                Err(std::io::Error::from_raw_os_error(ETXTBSY))
+            } else {
+                ok()
+            }
+        })
+        .unwrap();
+        assert_eq!(calls, 3);
+        assert_eq!(out.stdout, b"ok");
+        // ETXTBSY 以外の失敗は、やり直さない。
+        let mut calls = 0;
+        let e = output_retrying_busy(|| {
+            calls += 1;
+            Err(std::io::Error::from(ErrorKind::NotFound))
+        })
+        .unwrap_err();
+        assert_eq!(calls, 1);
+        assert_eq!(e.kind(), ErrorKind::NotFound);
     }
 
     #[test]
