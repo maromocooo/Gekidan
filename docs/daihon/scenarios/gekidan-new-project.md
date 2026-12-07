@@ -14,7 +14,7 @@ id: gekidan-new-project
 - r4: 置き場にもうファイルがあるとき（空のフォルダは除く）は、何も作らず、登録だけする口（`gekidan project add <置き場> --name <名前>`）を案内して、0 でない終了コードで断る。名前がもう登録されているとき、名前がプロジェクトの id の形（小文字・数字・`-`）でないときも、何も作らずに理由を出して断る
 - r5: 返事（人が読む文と `--json`）に、作った場所、登録した名前、最初の commit、次にすること（`gekidan ask <名前> "<やりたいこと>"`）が出る。`--json` では `ok`・`name`・`path`・`commit`・`registered`・`next` がある
 - r6: 作ったプロジェクトに `gekidan ask` で頼める。最初の頼みでペルソナが足されると、承認が要るペルソナと人が自分の端末で打つ `daihon approve persona <id>` が返り、そのシナリオは順番待ちに入らず、`gekidan status` の自分待ちに承認として出る
-- r7: 目印 `DAIHON_AGENT`（空でない値）があるときは、何も作らずに、`DAIHON_AGENT` を含む理由を出して 0 でない終了コードで断る
+- r7: 目印 `DAIHON_AGENT`（空でない値）があるときは、何も作らずに、`DAIHON_AGENT` を含む理由を出して 0 でない終了コードで断る。inside-run-mark で、断るのは中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるときだけに変わる（12/7 のオーナーの答え）
 - r8: Gekidan の README（英語と日本語）の入口の節に、`gekidan new`、`--name`・`--title`・`--agent`、作るもの（Git のリポジトリ、台本の雛形、スキル、登録）、GitHub のリポジトリは作らないことが書いてある。英語の README にはひらがなとカタカナを書かない
 
 ## ステップ
@@ -28,7 +28,7 @@ id: gekidan-new-project
   - title: エージェントを選ぶと、そのエージェントの置き場にスキルが入る
 
 ### Step 2: 作らずに断るとき
-- [auto] s2-c1: リポジトリのルートで準備 N をし、`mkdir -p "$D/used" && touch "$D/used/a.txt"` と `"$G" new "$D/first" --name first` を済ませてから、次の 4 つをそれぞれ `echo "exit=$?"` つきで実行する: (a) `"$G" new "$D/used" --name used`、(b) `"$G" new "$D/second" --name first`、(c) `"$G" new "$D/third" --name Third_App`、(d) `DAIHON_AGENT=caller-x "$G" new "$D/fourth" --name fourth`。最後に `"$G" project list --json > "$D/list.json"` を実行する → 4 回とも `exit=` のあとが 0 でない。(a) の出力に `gekidan project add` があり、`$D/used/.git` は無く、`$D/used` の中は `a.txt` だけ。(d) の出力に `DAIHON_AGENT` がある。`$D/second`・`$D/third`・`$D/fourth` は無い。`list.json` の名前は `first` だけ
+- [auto] s2-c1: リポジトリのルートで準備 N をし、`mkdir -p "$D/used" && touch "$D/used/a.txt"` と `"$G" new "$D/first" --name first` を済ませてから、次の 4 つをそれぞれ `echo "exit=$?"` つきで実行する: (a) `"$G" new "$D/used" --name used`、(b) `"$G" new "$D/second" --name first`、(c) `"$G" new "$D/third" --name Third_App`、(d) `DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=sakka "$G" new "$D/fourth" --name fourth`（目印と、中から呼ばれた印の両方を付ける）。最後に `"$G" project list --json > "$D/list.json"` を実行する → 4 回とも `exit=` のあとが 0 でない。(a) の出力に `gekidan project add` があり、`$D/used/.git` は無く、`$D/used` の中は `a.txt` だけ。(d) の出力に `DAIHON_AGENT` か `GEKIDAN_INSIDE_RUN` がある。`$D/second`・`$D/third`・`$D/fourth` は無い。`list.json` の名前は `first` だけ
   - covers: r4, r7
   - title: ファイルのある置き場、登録済みの名前、形の違う名前、目印のある所では作らない
 - [auto] s2-c2: リポジトリのルートで準備 N をし、`GIT_AUTHOR_NAME` などの 4 つを `unset` して、`export GIT_CONFIG_GLOBAL="$D/empty-gitconfig" GIT_CONFIG_NOSYSTEM=1; : > "$D/empty-gitconfig"` で git の名義が無い状態にしてから、`"$G" new "$D/noname" --name noname > "$D/out.txt" 2>&1; echo "exit=$?"` を実行し、`git -C "$D/noname" rev-parse --verify -q HEAD; echo "head=$?"` を実行する → `$D/noname/.daihon.toml` と `$D/noname/daihon/spec.md` がある（作ったものは残る）。`head=` のあとが 0 でない。`out.txt` に `commit` と `git config` がある
@@ -59,6 +59,8 @@ id: gekidan-new-project
 - リスクフラグの条件にはどれも当たらない（手元にフォルダを作るだけで、GitHub のリポジトリを作らない。前の回の判断のまま）。
 - 前提（after）: gekidan-ask（作ったら頼むところから始めるため）。
 - ほかのシナリオのチェックの文は変えていない。
+- 2026-12-07（とりまとめ役の依頼）: オーナーの答え（12/7）で、入口が断るのは中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるときだけになる（inside-run-mark。終わりのまとめの質問 2 番・22 番の答え）。s2-c1 の (d) は、目印だけでは断られなくなるので、中から呼ばれた印も付けて打ち、出力に `DAIHON_AGENT` か `GEKIDAN_INSIDE_RUN` があることを見る形に直した。直す前の入口でも直したあとの入口でも通る。直した s2-c1 は検証待ちに戻る。
 
 ## 変更の要約
 - 2026-12-06: 新しいプロジェクトを作って登録し、頼むところから始める確かめを書いた
+- 2026-12-07: 断られる確かめを、中から呼ばれた印も付けて打つ形にした

@@ -14,7 +14,7 @@ id: fix-queue-request
 - r4: `kantoku fix --queue` の各行に、入った理由（「作る」か「前から落ちていた」）が出る。`--json` の各項目に `reason`（`build` か `failing`）がある
 - r5: 「作る」で入れたシナリオは、見張り（`kantoku watch`）のあとも、作り終わるか外すまで順番待ちに残る
 - r6: `kantoku fix`（`--scenario` なし）は、「作る」の項目も含めて、順番待ちのいちばん古いシナリオを選ぶ。順番待ちが空のときは今までどおり
-- r7: 環境に目印 `DAIHON_AGENT`（空でない値）があるときは、`--enqueue` も `--dequeue` も受け付けず、`DAIHON_AGENT` を含む理由を出して 0 でない終了コードで終わり、順番待ちは変わらない
+- r7: 環境に目印 `DAIHON_AGENT`（空でない値）があるときは、`--enqueue` も `--dequeue` も受け付けず、`DAIHON_AGENT` を含む理由を出して 0 でない終了コードで終わり、順番待ちは変わらない。inside-run-mark で、断るのは中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるときだけに変わる（12/7 のオーナーの答え）
 - r8: Kantoku と Sakka の `daihon-core` を、fix-queue-reason を入れた Daihon の `dev` の commit に付け替える。2 つの `rev` は同じ（version-set-pin を壊さない）
 - r9: Kantoku の README（英語と日本語）の `kantoku fix` の説明に、`--enqueue`・`--dequeue` と、目印のある所からは受け付けないことが書いてある。英語の README にはひらがなとカタカナを書かない
 
@@ -27,7 +27,7 @@ id: fix-queue-request
 - [auto] s1-c2: s1-c1 と同じ準備をし、目印の無いシェルで `kantoku fix --enqueue` を `session-archive`・`hotkey-resume`・`session-handoff`・`done-notify`・`cloud-sync`・`no-such-scenario` に 1 回ずつ実行し、それぞれの出力（標準出力と標準エラー）と `echo "exit=$?"` を控える（見本では、`session-archive` は詳細が無く、`hotkey-resume` は先行調査 `global-hotkey` の結果が無く、`session-handoff` は `session-start` が通っておらず、ペルソナ `two-machine-dev` は承認のあとで変わっていて、`done-notify` は人の確認待ちで、`cloud-sync` は見送り） → 6 回とも `exit=` のあとが 0 でない。`session-archive` の出力に `詳細`、`hotkey-resume` の出力に `spike:global-hotkey`、`session-handoff` の出力に `session-start` と `two-machine-dev` と `承認`、`cloud-sync` の出力に `見送り` がある。`daihon/state/fix-queue.json` はできていない
   - covers: r2
   - title: 入れられる条件に合わないシナリオは、理由を出して断る
-- [auto] s1-c3: s1-c1 と同じ準備をし、`DAIHON_AGENT=caller-x kantoku fix --enqueue session-start; echo "exit=$?"` を実行する。続けて目印の無いシェルで `kantoku fix --enqueue session-start` を実行してから、`DAIHON_AGENT=caller-x kantoku fix --dequeue session-start; echo "exit=$?"` と `kantoku fix --queue --json` を実行する → 目印つきの 2 回とも `exit=` のあとが 0 でなく、出力に `DAIHON_AGENT` がある。1 回目のあとには `daihon/state/fix-queue.json` ができていない。最後の `--json` の出力に、`scenario` が `session-start` の項目がまだある
+- [auto] s1-c3: s1-c1 と同じ準備をし、`DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=kantoku-fix kantoku fix --enqueue session-start; echo "exit=$?"` を実行する（目印と、中から呼ばれた印の両方を付ける）。続けて目印の無いシェルで `kantoku fix --enqueue session-start` を実行してから、`DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=kantoku-fix kantoku fix --dequeue session-start; echo "exit=$?"` と `kantoku fix --queue --json` を実行する → 印つきの 2 回とも `exit=` のあとが 0 でなく、出力に `DAIHON_AGENT` か `GEKIDAN_INSIDE_RUN` がある。1 回目のあとには `daihon/state/fix-queue.json` ができていない。最後の `--json` の出力に、`scenario` が `session-start` の項目がまだある
   - covers: r7
   - title: 目印のある所からは、順番待ちに入れることも外すこともできない
 
@@ -56,6 +56,8 @@ id: fix-queue-request
 - 断りの文は言い回しで縛らず、出す語（`詳細`・`spike:global-hotkey`・`session-start`・`two-machine-dev`・`承認`・`見送り`・`DAIHON_AGENT`）だけを見る。
 - 直す前の Kantoku では、`--enqueue`・`--dequeue` が無いので s1-c1〜s2-c2 が落ちる（s1-c2・s1-c3 は終了コードが 0 でないだけでは通らないよう、出す語と、`fix-queue.json` を見る）。s3-c1 は当たる文が無いので落ちる。
 - after: recheck-before-merge（通っている）と fix-queue-reason（形式の土台）。リスクフラグの条件にはどれも当たらない（1 台の機械の中の順番待ちの読み書き）。
+- 2026-12-07（とりまとめ役の依頼）: 上の r7 の仮決めは、オーナーの答え（12/7）で覆った。入れる口も外す口も、断るのは中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるときだけになり、目印 `DAIHON_AGENT` だけ（秘書など）なら受け付ける（inside-run-mark。目印つきの秘書の「頼む」が、入口の中のこの口で断られないように。終わりのまとめの質問 2 番・12 番の答え）。s1-c3 は、目印だけでは断られなくなるので、中から呼ばれた印も付けて打ち、出力に `DAIHON_AGENT` か `GEKIDAN_INSIDE_RUN` があることを見る形に直した。直す前の道具でも直したあとの道具でも通る。直した s1-c3 は検証待ちに戻る。s3-c1（README の段落に `DAIHON_AGENT`）はそのまま通る形で、inside-run-mark の s4-c1 が同じ段落に両方の名前があることを見る。
 
 ## 変更の要約
 - 2026-12-06: 作ってほしいシナリオを順番待ちに入れる口・外す口の確かめを書いた
+- 2026-12-07: 断られる確かめを、中から呼ばれた印も付けて打つ形にした

@@ -19,7 +19,7 @@ id: daemon-fix-rebuild
 ## ステップ
 
 ### Step 1: 1 回だけ作り直して判定を出し直す
-- [auto] s1-c1: リポジトリのルートで、daemon-auto-fix の s1-c1 の準備 A をする。ただし commit の前に、`$T/w/tools/daihon-src/lib.rs`（1 行）と、`$T/w/.kantoku-guard.json`（`{"original_dirs":[],"rebuild":"touch <$T の場所>/rebuilt; echo rebuilt-ok"}`）を足しておく。偽の `daihon` を `$T/bin` に置く（引数が `build-info --json` なら、`source` が `$T/w/tools/daihon-src` の実体の場所で、`$T/rebuilt` があれば `source_check` が `same`、無ければ `different` の、fix-tool-fresh の s2-c1 と同じ形の JSON を出す。ほかの引数では終了コード 2）。`kantoku auto-fix --enable --worker "cmd:sh $T/fix.sh" --max-retries 1` と `SAMPLE_CLI_FULL=1 PATH="$T/bin:$PATH" kantoku daemon start` を実行し、`.auto_fix.repos[0].state` が `waiting` になるか `.auto_fix.stopped` が `null` でなくなるまで（最大 40 秒）待って、`kantoku daemon status --json > "$T/st.json"` を実行し、デーモンを止める → `$T/rebuilt` がある。`$T/calls` はちょうど 1 行（開発役は 1 回だけ）。`st.json` の `.auto_fix.stopped` が `null`、`.auto_fix.repos[0].reason` が `fix_left`、`last.scenario` が `session-handoff`、`last.rebuilt` が `true`。`.kantoku/notifications.jsonl` の `data.reason` が `fix_left` の行に `merge してよい` がある
+- [auto] s1-c1: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、daemon-auto-fix の s1-c1 の準備 A をする。ただし commit の前に、`$T/w/tools/daihon-src/lib.rs`（1 行）と、`$T/w/.kantoku-guard.json`（`{"original_dirs":[],"rebuild":"touch <$T の場所>/rebuilt; echo rebuilt-ok"}`）を足しておく。偽の `daihon` を `$T/bin` に置く（引数が `build-info --json` なら、`source` が `$T/w/tools/daihon-src` の実体の場所で、`$T/rebuilt` があれば `source_check` が `same`、無ければ `different` の、fix-tool-fresh の s2-c1 と同じ形の JSON を出す。ほかの引数では終了コード 2）。`kantoku auto-fix --enable --worker "cmd:sh $T/fix.sh" --max-retries 1` と `SAMPLE_CLI_FULL=1 PATH="$T/bin:$PATH" kantoku daemon start` を実行し、`.auto_fix.repos[0].state` が `waiting` になるか `.auto_fix.stopped` が `null` でなくなるまで（最大 40 秒）待って、`kantoku daemon status --json > "$T/st.json"` を実行し、デーモンを止める → `$T/rebuilt` がある。`$T/calls` はちょうど 1 行（開発役は 1 回だけ）。`st.json` の `.auto_fix.stopped` が `null`、`.auto_fix.repos[0].reason` が `fix_left`、`last.scenario` が `session-handoff`、`last.rebuilt` が `true`。`.kantoku/notifications.jsonl` の `data.reason` が `fix_left` の行に `merge してよい` がある
   - covers: r1, r2, r4
   - title: 道具が違うと出たら、1 回だけ作り直して判定を出し直す
 - [auto] s1-c2: リポジトリのルートで s1-c1 と同じ準備をし、`.kantoku-guard.json` の `rebuild` だけを `echo rebuild-tried-4e1` にして（`$T/rebuilt` は作られない）、s1-c1 と同じ流れで、`.auto_fix.stopped` が `null` でなくなるまで（最大 40 秒）待ち、`kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → `st.json` の `.auto_fix.stopped.reason` が `tool_stale` で、`.auto_fix.stopped.detail` に `daihon` と `rebuild-tried-4e1` がある。`session-handoff` の `failures` が `0`。`$T/calls` はちょうど 1 行
@@ -54,6 +54,8 @@ id: daemon-fix-rebuild
 - 直す前の道具では、`kantoku auto-fix` が無い（daemon-auto-fix を先に入れる）ので s1-c1〜s1-c3 と s3-c1 が落ちる。daemon-auto-fix を入れたあとで直す前なら、s1-c1 は作り直さずに `tool_stale` で止まるので落ちる。s1-c2・s1-c3 は `rebuild-tried-4e1`・`boom-2a7` が出ないので落ちる。s4-c1 は当たる段落が無いので落ちる。
 - 偽の `daihon` と偽の開発役で確かめ、本物のモデルは呼ばない。デーモンの状態のフォルダは一時フォルダ、launchd は使わない、スクリプトの終わりにデーモンを止める（daemon-auto-fix のメモと同じ）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中で、設定したコマンドを走らせるだけ）。after: daemon-auto-fix（デーモンが回す土台）、fix-tool-fresh（道具を比べる土台。通っている）。
+- 2026-12-07（とりまとめ役の依頼。Issue #65）: s1-c1 に、写しから見本のいつもの検証待ち `session-handoff/s1-c1` を除く準備（fix-verdict-all-auto の準備 H）を足した。fix-verdict-all-auto が入ると、作り直したあとに出し直す判定が、この検証待ちのせいで「merge しない」になり、知らせの `merge してよい` の期待が成り立たなくなるため。期待は変えていないので、直す前の道具でも直したあとの道具でも通る。書き直したチェックは検証待ちに戻る。
 
 ## 変更の要約
 - 2026-12-06: 道具が違うときにデーモンが 1 回だけ作り直す確かめを書いた
+- 2026-12-07: 見本のいつもの検証待ちを写しから除いて、判定の直しの影響を受けない形にした

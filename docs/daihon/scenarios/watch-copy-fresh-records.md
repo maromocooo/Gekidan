@@ -22,7 +22,7 @@ id: watch-copy-fresh-records
   - title: 後ろのチェックが同じ見張りの前の結果を読み、最中のほかの編集は写しに入らない
 
 ### Step 2: 修正ループの見張り直しで、判定が誤って「merge しない」にならない
-- [auto] s2-c1: リポジトリのルートで、s1-c1 と同じ準備（(a)〜(d)）を別の `D=$(mktemp -d)` の `$D/w` に作って commit し（`done-notify` の `s1-c2` の記録は見本のまま「通った」）、そのフォルダで `SAMPLE_CLI_FULL=1 PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:touch fixed.txt" --json > "$D/out.json"` を実行し、`jq -c '{merge, newly_failed}' "$D/out.json"` と `jq -r '.checks["s1-c2"].result.state' daihon/state/scenarios/done-notify.json` を実行する（修正ループを始める時点で `session-start/s1-c1` には前の回の「落ちた」が残り、台本全体の見張り直しで通り直す。`done-notify/s1-c2` はその記録を読む） → `kantoku fix` の終了コードは 0。1 つ目の `jq` の出力は `{"merge":"ok","newly_failed":[]}`。2 つ目の `jq` の出力は `passed`
+- [auto] s2-c1: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、s1-c1 と同じ準備（(a)〜(d)）を別の `D=$(mktemp -d)` の `$D/w` に作って commit し（`done-notify` の `s1-c2` の記録は見本のまま「通った」）、そのフォルダで `SAMPLE_CLI_FULL=1 PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:touch fixed.txt" --json > "$D/out.json"` を実行し、`jq -c '{merge, newly_failed}' "$D/out.json"` と `jq -r '.checks["s1-c2"].result.state' daihon/state/scenarios/done-notify.json` を実行する（修正ループを始める時点で `session-start/s1-c1` には前の回の「落ちた」が残り、台本全体の見張り直しで通り直す。`done-notify/s1-c2` はその記録を読む） → `kantoku fix` の終了コードは 0。1 つ目の `jq` の出力は `{"merge":"ok","newly_failed":[]}`。2 つ目の `jq` の出力は `passed`
   - covers: r3
   - title: 前の回の「落ちた」が通り直した見張り直しで、後ろのチェックが落ちず、判定は merge してよい
 
@@ -43,7 +43,9 @@ id: watch-copy-fresh-records
 - 依存（`after`）が満たされているかが見張りの最初に 1 回だけ決まる件（見張りの途中で依存先が通っても、同じ見張りでは後ろのシナリオを確かめない）は、とりまとめ役の事実のとおり今回の範囲ではない（別の Issue に積む）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中の見張りの直し）。先行調査は作らない。
 - 2026-12-05（24 時）: 修正ループが開発役の「原因は台本」の報告で止まった。前の記録が「落ちた」の `session-start/s1-c1` は、通ったあと script-lint の決まり（初めて通ったらすぐもう 1 回走らせる）でもう 1 回走り、元の (c) では `notes.txt` が 3 行になって期待の 2 行と食い違っていた。(c) を何度走っても 1 行だけ足す形に直した（期待の 2 行はそのまま。直す前の道具では今までどおり `done-notify/s1-c2` が写しの古い「落ちた」を読んで落ちる）。s2-c1 は「s1-c1 と同じ準備」を指すが `notes.txt` の行数を見ないので、文は変えていない。
+- 2026-12-07（とりまとめ役の依頼。Issue #65）: s2-c1 に、写しから見本のいつもの検証待ち `session-handoff/s1-c1` を除く準備（fix-verdict-all-auto の準備 H）を足した。fix-verdict-all-auto が入ると、`session-handoff` を強いモデルなしで回す修正ループは、この検証待ちのせいで「merge しない」になり、`"merge":"ok"` と終了コード 0 の期待が成り立たなくなるため。期待は変えていないので、直す前の道具でも直したあとの道具でも通る。書き直したチェックは検証待ちに戻る。
 
 ## 変更の要約
 - 2026-12-05: 写しの中のチェックが、同じ見張りのそこまでの記録を読む確かめを書いた
 - 2026-12-05: 最中の編集の代わりに足す行を、何度走っても 1 行だけにした
+- 2026-12-07: 見本のいつもの検証待ちを写しから除いて、判定の直しの影響を受けない形にした

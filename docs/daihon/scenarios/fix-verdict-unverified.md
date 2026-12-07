@@ -12,7 +12,7 @@ id: fix-verdict-unverified
 - r3: r1 のとき、判定の直前の次の一手の行に、強いモデルを使える打ち方で名指ししたシナリオの修正ループを打ち直す `kantoku fix --scenario <id> --yes` が出る（`--no-model` は付かない）
 - r4: r1 のときも、台本全体のモデルなしの見張り直しは今までどおり行い、修正ループの前から落ちていた自動のチェックは「前から落ちていた」に出て、今までどおり修正ループの順番待ちに入る
 - r5: `--json` の出力で、r1 のときは `merge` が `blocked` で、`merge_reason` に「検証待ち」の語と `<シナリオ>/<チェック>` がある。`rechecked` は `true`
-- r6: 判定を変えるのは r1 の形だけ。名指ししたシナリオの検証待ちを強いモデルで確かめて全部通ったとき（fix-verify-pending の r3）、開発役が落ちていたチェックを直した回で名指ししたシナリオの別のチェックが検証待ちのまま残ったとき、名指ししたシナリオの外に検証待ちがあるときは、判定は今までどおり
+- r6: 名指ししたシナリオの検証待ちを強いモデルで確かめて全部通ったとき（fix-verify-pending の r3）と、名指ししたシナリオの外に検証待ちがあるときは、判定は今までどおり。開発役が落ちていたチェックを直した回で名指ししたシナリオの別のチェックが検証待ちのまま残ったときの判定は、fix-verdict-all-auto の r1 で決まる（「merge しない」）
 - r7: Kantoku の README（英語と日本語）の `kantoku fix` の説明に、名指ししたシナリオの検証待ちが確かめられずに残ったときは、判定が「merge しない」になることが書いてある。英語の README にはひらがなとカタカナを書かない
 
 ## ステップ
@@ -29,9 +29,9 @@ id: fix-verdict-unverified
   - title: merge しないときも、台本全体は見張り直され、前からの落ちは順番待ちに入る
 
 ### Step 2: ほかの形の判定は変わらない
-- [auto] s2-c1: リポジトリのルートで `ROOT=$(pwd); D=$(mktemp -d); cp -R Daihon/examples/v2 "$D/w" && cd "$D/w" && git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` のあと、`SAMPLE_CLI_FULL=1 PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:touch fixed.txt" > "$D/out.txt"; echo "exit=$?"` を実行する（見本の `session-handoff` は `s2-c1` が落ちていて、`s1-c1` は定義が変わった検証待ち。名指ししない `session-start` にも検証待ちの `s1-c3` がある） → `exit=0`。標準出力の最後の空でない行が `判定: merge してよい` で始まる
+- [auto] s2-c1: リポジトリのルートで `ROOT=$(pwd); D=$(mktemp -d); cp -R Daihon/examples/v2 "$D/w" && cd "$D/w"` のあと、commit の前に fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を写しから除き、`git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` のあと、`SAMPLE_CLI_FULL=1 PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:touch fixed.txt" > "$D/out.txt"; echo "exit=$?"` を実行する（見本の `session-handoff` は `s2-c1` が落ちていて、準備 H で除いたので検証待ちの自動のチェックは無い。名指ししない `session-start` には検証待ちの `s1-c3` がある） → `exit=0`。標準出力の最後の空でない行が `判定: merge してよい` で始まる
   - covers: r6
-  - title: 落ちていたチェックを直した回は、ほかの検証待ちが残っても今までどおり
+  - title: 落ちていたチェックを直した回は、名指ししないシナリオの検証待ちが残っても今までどおり
 - [auto] s2-c2: リポジトリのルートで、fix-verify-pending の s1-c1 と同じ偽の強いモデル（既定の `FAKE_MODE`。本文 `set -euo pipefail; echo ok` を書き `KANTOKU_VERIFY_RESULT: passed` を出す）と偽の開発役を新しい `T=$(mktemp -d)` に作り、s1-c1 と同じ準備を新しい `D=$(mktemp -d)` に作って、`SAMPLE_CLI_FULL=1 KANTOKU_STRONG_MODEL="cmd:sh $T/fake-strong.sh" PATH="$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-start --yes --max-retries 1 --worker "cmd:sh $T/worker.sh" > "$D/out.txt"; echo "exit=$?"` を実行する（強いモデルが使える打ち方） → `exit=0`。標準出力の最後の空でない行が `判定: merge してよい` で始まる
   - covers: r6
   - title: 検証待ちを強いモデルで確かめて通れば、今までどおり merge してよい
@@ -53,6 +53,9 @@ id: fix-verdict-unverified
 - 偽の開発役と偽の強いモデルは `mktemp -d` で毎回新しく作り、本物のモデルは呼ばない（fix-verify-pending と同じ流儀）。
 - 直す前の道具では、s1-c1〜s1-c3 は判定が「merge してよい」なので落ちる。s3-c1 は README に当たる行が無いので落ちる。s2-c1・s2-c2 は直す前の道具でも通る見込み（壊さないことを見る）。
 - Kantoku 自身を直すので、最初の判定は「道具がいまのソースと違う」で止まる見込み（Issue #61）。チェックの書き方には影響しない。
+- 2026-12-07（とりまとめ役の依頼。Issue #65）: オーナーの答え（12/7）「名指ししたシナリオのチェックが検証待ちのまま残ったら、理由によらず『merge しない』にします」で、上の「範囲の決めごと」（開発役が直した回で別のチェックが検証待ちのまま残る形は外す）は覆った（Sakka の質問 1 番の答え）。広げた形は新しい行 fix-verdict-all-auto に書き、この行の r6 から「開発役が直した回」を外して fix-verdict-all-auto に渡した。s2-c1 は、見本のいつもの検証待ち `session-handoff/s1-c1` を写しから除く準備 H を足し、「名指ししないシナリオの検証待ちが残っても今までどおり」を見る形に直した（期待の文は変えていない。直す前の道具でも直したあとの道具でも通る）。書き直した s2-c1 は検証待ちに戻る。
+  - 上の「前からあるチェックで…書き直した」のうち recheck-before-merge の s6-c1 は、12/6 の書き直しのあとも `session-handoff` を名指しして終了コード 0 を見ていたので、fix-verdict-all-auto が入ると落ちる形だった。今回、準備 H を足して直した。
 
 ## 変更の要約
 - 2026-12-06: 名指ししたシナリオの検証待ちが残ったら merge しないと出る確かめを書いた
+- 2026-12-07: 直した回の扱いを新しい行に渡し、名指ししないシナリオの検証待ちだけを見る形にした

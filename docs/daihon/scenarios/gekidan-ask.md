@@ -16,7 +16,7 @@ id: gekidan-ask
 - r5: 設定ファイル `<登録の置き場>/config.json` の `enqueue` が `review` のときは、r3 に当たっても順番待ちに入れず、「読んでから入れる」設定であることと、入れるときに打つ `kantoku fix --enqueue <シナリオ> --root <場所>` を返す。`enqueue` が無い・`now` のときは r3 のとおり入れる（既定は「すぐ入れる」。Q33）
 - r6: 返事に、足した行と変えた行（`sakka brief` の `changes`）が 1 行ずつ必ず出る。あわせて、質問（id・問い・お勧め）と答えるコマンド（`gekidan answer` と問答の id）、承認が要るペルソナと人が自分の端末で打つ `daihon approve persona <id>`、順番待ちに入れたものと入れなかったもの（理由つき）、そのプロジェクトをデーモンが回しているか（回していなければ、回すコマンド `kantoku auto-fix --enable --root <場所>` か、手で回すコマンド `kantoku fix --root <場所>`）が出る
 - r7: `--json` を付けると、標準出力は 1 つの JSON のオブジェクトだけで、`ok`・`project`・`session`・`changes`・`questions`・`approvals`・`enqueued`（入れたシナリオの id の配列）・`not_enqueued`（1 つずつ `scenario`・`reason`）・`commit`・`daemon`（`auto_fix`: デーモンがそのプロジェクトを回しているか）がある。`sakka brief` が書けなかった（`ok` が `false`）ときは、入口の `ok` も `false` で、何も順番待ちに入れず、0 でない終了コードで終わる
-- r8: 環境に目印 `DAIHON_AGENT`（空でない値）があるときは、`sakka` も `kantoku` も呼ばずに、`DAIHON_AGENT` を含む理由を出して 0 でない終了コードで断る（オーナーの足し。作っている途中のエージェントが自分で次の仕事を増やせないように）
+- r8: 環境に目印 `DAIHON_AGENT`（空でない値）があるときは、`sakka` も `kantoku` も呼ばずに、`DAIHON_AGENT` を含む理由を出して 0 でない終了コードで断る（オーナーの足し。作っている途中のエージェントが自分で次の仕事を増やせないように）。inside-run-mark で、断るのは中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるときだけに変わる（12/7 のオーナーの答え）
 - r9: 入口は台本のファイルを自分で読み書きしない（3 つの道具のコマンドを呼ぶだけ。gekidan-status の r8 と同じ）。承認と人の確認を記録する口は持たない
 - r10: Gekidan の README（英語と日本語）の入口の節に、`gekidan ask`、文の渡し方（`--file`・`-`）、すぐ順番待ちに入る条件、`config.json` の `enqueue`（`now`・`review`）、目印のある所からは断ることが書いてある。Quick start の最初のコードブロックは変えない。英語の README にはひらがなとカタカナを書かない
 
@@ -53,7 +53,7 @@ id: gekidan-ask
   - title: 「読んでから入れる」設定では、足した行と入れるコマンドだけが返る
 
 ### Step 4: 目印のある所からは受け付けない
-- [auto] s4-c1: リポジトリのルートで準備 G と s1-c1 の代役で、`git -C "$D/app" rev-parse HEAD` を控え、偽の `kantoku` と偽の `sakka`（呼ばれたら `$D/tool-called` に 1 行足して終了コード 3 で終わる）を `$D/bin` に置いて、`PATH="$D/bin:$PATH"` で `DAIHON_AGENT=kantoku-developer "$G" ask app "頼み"`・`DAIHON_AGENT=sakka-agent "$G" ask app "頼み"`・`DAIHON_AGENT=caller-x "$G" ask app "頼み" --json` をそれぞれ `echo "exit=$?"` つきで実行する。続けて目印の無いシェルで `"$G" ask nope "頼み"; echo "exit=$?"` と `"$G" ask app ""; echo "exit=$?"` を実行する → 5 回とも `exit=` のあとが 0 でない。目印つきの 3 回の出力に `DAIHON_AGENT` がある。`nope` の回の出力に `nope` がある。`$D/tool-called` と `$D/calls` は無い。`git -C "$D/app" rev-parse HEAD` は控えと同じ
+- [auto] s4-c1: リポジトリのルートで準備 G と s1-c1 の代役で、`git -C "$D/app" rev-parse HEAD` を控え、偽の `kantoku` と偽の `sakka`（呼ばれたら `$D/tool-called` に 1 行足して終了コード 3 で終わる）を `$D/bin` に置いて、`PATH="$D/bin:$PATH"` で `DAIHON_AGENT=kantoku-developer GEKIDAN_INSIDE_RUN=kantoku-fix "$G" ask app "頼み"`・`DAIHON_AGENT=sakka-agent GEKIDAN_INSIDE_RUN=sakka "$G" ask app "頼み"`・`DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=sakka "$G" ask app "頼み" --json` をそれぞれ `echo "exit=$?"` つきで実行する（目印と、中から呼ばれた印の両方を付ける）。続けて目印の無いシェルで `"$G" ask nope "頼み"; echo "exit=$?"` と `"$G" ask app ""; echo "exit=$?"` を実行する → 5 回とも `exit=` のあとが 0 でない。印つきの 3 回の出力に、どれも `DAIHON_AGENT` か `GEKIDAN_INSIDE_RUN` がある。`nope` の回の出力に `nope` がある。`$D/tool-called` と `$D/calls` は無い。`git -C "$D/app" rev-parse HEAD` は控えと同じ
   - covers: r1, r8
   - title: 目印のある所や、知らない名前・空の文の頼みは、道具を呼ばずに断る
 - [auto] s4-c2: リポジトリのルートで準備 G をし、`git -C "$D/app" status --porcelain` を控え、`"$G" --help` を実行する。代役を、何も変えずに終わるものにして、`SAKKA_AGENT_ONESHOT_CMD="sh $D/agent.sh" "$G" ask app "何もしない" --json > "$D/out.json"` を実行し、もう一度 `git -C "$D/app" status --porcelain` を実行する → `--help` のサブコマンドの一覧に `ask` があり、`approve` も `check` も無い。`out.json` の `.changes` と `.enqueued` が空の配列。2 回の `git status --porcelain` の出力が同じ
@@ -81,6 +81,8 @@ id: gekidan-ask
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中で、3 つの道具のコマンドを呼ぶだけ）。
 - 前提（after）: gekidan-status（入口のクレートと登録）・sakka-in-agent（`sakka brief`）・fix-queue-request（`kantoku fix --enqueue`）・daemon-auto-fix（デーモンが回しているかの表示）。前の一覧の after にあった sakka-busy-refuse は、預かる形を分けた gekidan-ask-hold に移した。
 - ほかのシナリオのチェックの文は変えていない。
+- 2026-12-07（とりまとめ役の依頼）: オーナーの答え（12/7）で、入口が断るのは「修正ループや Sakka の実行の中から呼ばれた」ことを示す別の印 `GEKIDAN_INSIDE_RUN` があるときだけになり、目印 `DAIHON_AGENT` だけ（秘書など）なら受け付ける（inside-run-mark）。上の「目印（r8）」の初版の形は覆った（終わりのまとめの質問 22 番の答え）。s4-c1 は、目印だけでは断られなくなるので、目印に加えて中から呼ばれた印も付けて打ち、出力に `DAIHON_AGENT` か `GEKIDAN_INSIDE_RUN` があることを見る形に直した。直す前の入口（目印で断る）でも直したあとの入口（中からの印で断る）でも通る。直した s4-c1 は検証待ちに戻る。上の「入口が呼ぶ `kantoku fix --enqueue` は、目印のある所からは断る」も、inside-run-mark で中からの印のときだけになる。
 
 ## 変更の要約
 - 2026-12-06: 頼むと 1 行と詳細が書かれ、質問が残らなければ順番待ちに入る確かめを書いた
+- 2026-12-07: 断られる確かめを、中から呼ばれた印も付けて打つ形にした
