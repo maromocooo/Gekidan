@@ -29,6 +29,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-07（2 回目）: オーナーのくわしい答え（質問 24 個の全部）を受けて、answer-by-agent を代理の答えとして記録する形に直し、#64 を入れた。tag の前の行を 3 本足した（script-mark-reset・gekidan-ci・gekidan-build-info）。作る順はオーナーの a〜d のとおり、一覧の並びの fix-verdict-all-auto → daemon-merge-all-auto → inside-run-mark → answer-by-agent → script-keep-inside-mark → script-mark-reset → gekidan-ci → gekidan-build-info（answer-by-agent を script-keep-inside-mark の前に動かしたのは Sakka の案）。そのあと本物での試し → 版上げ → main に早送り → tag。tag のあとの行を 4 本置いた（グループ「v0.2.0 のあと」。cli-usage-limit が最初）。くわしくはメモの「v0.2.0 の前に」。
 2026-12-07（3 回目）: gekidan の CI の 2 回目の run が、テストのたまの落ちで失敗した（とりまとめ役が確かめた事実）。直す行 gekidan-test-steady を、gekidan-build-info のあと、本物での試しの前に足した（tag の前。gekidan-ci は通っているので別の行にした）。くわしくは詳細のメモ。
 2026-12-08: オーナーの順の f（版上げ 0.2.0）を、グループ「版を 0.2.0 に上げる」にした。0.1.1 のときの daihon-version-up と version-set-pin を 0.2.0 に書き直してこのグループに移し、gekidan の分を gekidan-version-up として足した。作る順は一覧の並びのとおり daihon-version-up →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ gekidan-version-up → version-set-pin。くわしくはメモの「版を 0.2.0 に上げる」。
+2026-12-08（2 回目）: オーナーが tag の前に README に足すと決めた 3 つ（12/7 の試しの事実と、まだ見ていない道、#69、#70）を、1 本の行 readme-tag-notes にした（グループ「tag の前に README を足す」）。版上げとは別の行で、互いに after で縛らない。くわしくはメモの「tag の前に README を足す」と詳細のメモ。
 
 ## シナリオ
 
@@ -282,6 +283,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `daihon-version-up` [P1] @solo-dev: Daihon の版が 0.2.0 になり、版の表示でそれが分かる
 - `gekidan-version-up` [P1] @solo-dev: 入口の gekidan の版も 0.2.0 になり、Daihon と同じ版が表示で分かる
 - `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.2.0 になり、同じ版の Daihon の commit に固定される
+
+### tag の前に README を足す
+- `readme-tag-notes` [P1] @solo-dev: README で、12/7 の試しでやったこととまだ見ていないこと、承認の記録の commit と承認し直しを読む
+  - after: readme-own-project, gekidan-new-project
 
 ### v0.2.0 のあと
 - `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
@@ -574,4 +579,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 修正ループは 3 本: daihon-version-up（Daihon）→ とりまとめ役が Daihon の dev に入れて push し、CI が通る → gekidan-version-up（Gekidan）→ version-set-pin（Kantoku と Sakka）。after は 0.1.1 のときのオーナーの指示に合わせて付けていない。
   - 直した前からあるチェックは 2 つだけ: daihon-version-up/s1-c1 と version-set-pin/s2-c1（版の下限を `0.1.1` から `0.2.0` にした）。どちらも直す前の版では落ち、上げたあとは通る。ほかに本物の版（`0.1.1`・gekidan の `0.1.0`）を期待に書いたチェックは無かった（Sakka が全部のチェックの行を探した。fix-tool-fresh などの `0.1.0` は試験用の偽の道具の版。sakka-agent-mark・script-keep-mark・dev-everywhere・fix-queue-reason・fix-queue-request の `0.1.1` は概要かメモの経緯なので直していない）。
   - `main` への早送りと tag（`v0.2.0`）は台本に書かない（とりまとめ役の依頼。オーナーの OK をもらって、とりまとめ役が行う）。
+- tag の前に README を足す（readme-tag-notes）: 2026-12-08（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。
+  - 1 本にした（どちらも Gekidan の 2 つの README を直すだけ。Sakka の判断。代理の答えは「任せる」）。版上げの 3 本とは直すファイルが重ならないので after で縛らない。after は、書く中身の土台になる readme-own-project（Project status の 3 つの並び）と gekidan-new-project（入口の説明の節）。
+  - Project status は 4 つ目の並びを足さず、やったことを `Tried once by hand:` の並びに、まだ見ていないことを Not verified yet の並びに 1 項目ずつ足す形にした（readme-own-project の s1-c1 が並びの数をちょうど 3 つと見ているため。代理の答えの「まとまりを 1 つ足す」とは違う形）。
+  - 前からあるチェックの文は変えていない。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
