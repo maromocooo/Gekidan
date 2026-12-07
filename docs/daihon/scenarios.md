@@ -31,6 +31,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08: オーナーの順の f（版上げ 0.2.0）を、グループ「版を 0.2.0 に上げる」にした。0.1.1 のときの daihon-version-up と version-set-pin を 0.2.0 に書き直してこのグループに移し、gekidan の分を gekidan-version-up として足した。作る順は一覧の並びのとおり daihon-version-up →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ gekidan-version-up → version-set-pin。くわしくはメモの「版を 0.2.0 に上げる」。
 2026-12-08（2 回目）: オーナーが tag の前に README に足すと決めた 3 つ（12/7 の試しの事実と、まだ見ていない道、#69、#70）を、1 本の行 readme-tag-notes にした（グループ「tag の前に README を足す」）。版上げとは別の行で、互いに after で縛らない。くわしくはメモの「tag の前に README を足す」と詳細のメモ。
 2026-12-08（3 回目）: オーナーが tag の前にもう 1 つ直すと決めた serde_json の版（警告 2 件）と、同じ流れの README の 2 か所を、3 本の行にした（グループ「tag の前に serde_json と README を直す」）。作る順は一覧の並びのとおり serde-json-bump →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ serde-json-pin。readme-ci-facts は直すファイルが重ならないので、いつ回してもよい。くわしくはメモの「tag の前に serde_json と README を直す」と詳細のメモ。
+2026-12-08（4 回目）: tag v0.2.0 のあと。Issue #70（頼むたびに Sakka が承認済みのペルソナを書き換え、毎回承認で止まる）を直す行 persona-keep-approved を、グループ「v0.2.0 のあと」の cli-usage-limit のすぐあとに足し、詳細まで書いた（オーナー: 使用量の上限の先行調査の次）。直すのは Sakka だけ。Gekidan の README の #70 の項目の書き直しは、この行に入れていない（聞きたかったこととして出した）。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -299,6 +300,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
   - risk: third-party-app
   - after: spike:cli-usage-limit-exit, daemon-auto-fix
+- `persona-keep-approved` [P1] @solo-dev: 秘書に機能を頼んでも承認済みのペルソナは書き換わらず、変えたいときは質問で返る
+  - after: sakka-in-agent, persona-approve
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
