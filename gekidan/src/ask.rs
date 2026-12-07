@@ -174,16 +174,6 @@ pub fn mark_refusal_for(inside: Option<&str>, cant: &str, verb: &str, cmd: &str)
     ))
 }
 
-/// 目印 `DAIHON_AGENT` があれば断る理由（`gekidan answer` が、答えた側の記録ができるまで使う）。
-pub fn agent_mark_refusal_for(mark: Option<&str>, cant: &str, verb: &str, cmd: &str) -> Option<String> {
-    let m = mark.map(str::trim).filter(|m| !m.is_empty())?;
-    Some(format!(
-        "作業中のエージェントのいる所（環境変数 {AGENT_MARK_ENV}={m} が付いている）からは{cant}。\
-         作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。\
-         {verb}ときは、人が目印の無い端末で {cmd} を打ってください（sakka も kantoku も呼んでいません）"
-    ))
-}
-
 /// 設定の `enqueue` を読む（ファイルが無い・`enqueue` が無いときは「すぐ入れる」）。
 pub fn load_mode(home: &Path) -> Result<EnqueueMode, String> {
     let file = home.join(CONFIG_FILE);

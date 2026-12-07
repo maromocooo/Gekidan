@@ -10,12 +10,18 @@
 //!
 //! 知らない質問の id・問答・プロジェクト、形の合わない答えは、Sakka のエージェントを起動せず、何も書き換えずに断る。
 //! 中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるときは、どの質問かを調べる前に、`sakka` も `kantoku` も呼ばずに断る。
-//! 目印 `DAIHON_AGENT` があるときも、今までどおり `sakka` も `kantoku` も呼ばずに断る（答えた側の記録ができるまで）。台本のファイルは自分では読み書きしない。
+//! 目印 `DAIHON_AGENT`（空でない値）だけのとき（秘書など、外から呼ぶエージェント）は受け付け、答えを
+//! 目印の値つきの代理の答え（`proxy`）として Sakka に渡す（`--by` を省いても `--by proxy` でも）。
+//! 目印があるのに `--by owner` を付けたとき、答えのファイルに `by` が `owner` の答えがあるときは、
+//! `sakka` も `kantoku` も呼ばずに断る（目印のある呼び手は本人の答えを渡せない）。
+//! 答えるたびに、登録の置き場に答えの記録（`answered`）を残す。台本のファイルは自分では読み書きしない。
 
+use crate::answered;
 use crate::ask::{self, EnqueueMode, Refusal, TempFile, Tools, AGENT_MARK_ENV, INSIDE_RUN_ENV};
 use crate::hold::{self, Held};
 use crate::ledger;
 use crate::registry::{self, Project};
+use crate::timeutil;
 use serde_json::{json, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -27,26 +33,30 @@ pub const ANSWER_HELP: &str = "\
 
 gekidan ask で返ってきた質問に答える。Sakka（sakka answer）が前の問答を踏まえて台本の続きを書く。
   --yes / --no / --text <文>   答え（どれか 1 つ）。--text は「その他」の答えとして文を渡す
-  --by owner|proxy             本人の答えか、代理の答えか（省くと owner＝本人）
+  --by owner|proxy             本人の答えか、代理の答えか（省くと owner＝本人。DAIHON_AGENT があるときは proxy）
   --session <問答の id>        省くと、残っている質問にその id を持つ問答を使う（2 つ以上当たれば断る）
 答えのファイルは sakka answer と同じ JSON（answers の配列に id・answer（yes・no・other）・text・by）で、
 いくつもの質問にまとめて答えられる。
 質問が残らず、承認が要るペルソナも無ければ、その問答で足した・変えたシナリオ（前の回の差分を含む）を
 kantoku fix --enqueue で順番待ちに入れる（<登録の置き場>/config.json の \"enqueue\" が \"review\" なら入れない）。
 デーモンが修正ループを回しているあいだ（sakka answer が 75 で断ったとき）は、答えを預かり、回し終わったら待つ役が書かせる。
-環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）か、
-DAIHON_AGENT（作業中のエージェントの目印）があるときは断る。
+環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは断る。
+DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、外から呼ぶエージェント）は受け付け、
+--by の指定によらず、目印の値つきの代理の答え（proxy）として記録する。--by owner や、答えのファイルの
+by が owner の答えは断る（目印のある呼び手は本人の答えを渡せない）。
+代理の答えは gekidan status の「代理が答えた質問」（--json では proxy_answers）に出る。
 ";
 
 /// どう答えるか。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Form {
-    /// `--id` で 1 つ（`answer` は yes・no・other、`text` は other のときの文、`by` は owner・proxy）。
+    /// `--id` で 1 つ（`answer` は yes・no・other、`text` は other のときの文、`by` は owner・proxy。
+    /// `--by` を省いたときは None で、目印が無ければ owner、あれば proxy になる）。
     One {
         id: String,
         answer: String,
         text: String,
-        by: String,
+        by: Option<String>,
     },
     /// 答えのファイル。
     File(PathBuf),
@@ -157,9 +167,10 @@ pub fn parse_args(args: &[String]) -> Result<Option<AnswerArgs>, String> {
             if id.trim().is_empty() {
                 return Err("--id のあとに質問の id を書いてください".into());
             }
-            let by = by.unwrap_or_else(|| "owner".into());
-            if !BYS.contains(&by.as_str()) {
-                return Err(by_error(&by));
+            if let Some(b) = &by {
+                if !BYS.contains(&b.as_str()) {
+                    return Err(by_error(b));
+                }
             }
             let (answer, text) = match marks.as_slice() {
                 [] => return Err(format!(
@@ -246,15 +257,18 @@ pub fn check_answers(v: &Value) -> Result<Vec<String>, String> {
     Ok(ids)
 }
 
-/// 答えのファイルの中身（`--id` の形なら組み立てる）。
-fn answers_value(form: &Form) -> Result<Value, String> {
+/// 答えのファイルの中身（`--id` の形なら組み立てる。`--by` を省いたときは `default_by`）。
+fn answers_value(form: &Form, default_by: &str) -> Result<Value, String> {
     match form {
         Form::One {
             id,
             answer,
             text,
             by,
-        } => Ok(json!({ "answers": [{ "id": id, "answer": answer, "text": text, "by": by }] })),
+        } => {
+            let by = by.as_deref().unwrap_or(default_by);
+            Ok(json!({ "answers": [{ "id": id, "answer": answer, "text": text, "by": by }] }))
+        }
         Form::File(f) => {
             let text = fs::read_to_string(f)
                 .map_err(|e| format!("答えのファイル {} が読めません: {e}", f.display()))?;
@@ -432,8 +446,12 @@ pub fn run(
     projects: &[Project],
     tools: &Tools,
 ) -> Result<Value, Refusal> {
-    if let Some(why) = mark_refusal(mark) {
-        return Err(Refusal(why));
+    let mark = mark.map(str::trim).filter(|m| !m.is_empty());
+    // 目印のある呼び手は、本人の答えを渡せない（どの道具も呼ばずに断る）
+    if let (Some(m), Form::One { by: Some(b), .. }) = (mark, &a.form) {
+        if b == "owner" {
+            return Err(Refusal(owner_refusal(m, "--by owner が付いている")));
+        }
     }
     let Some(p) = projects.iter().find(|p| p.name == a.project) else {
         return Err(Refusal(format!(
@@ -448,8 +466,24 @@ pub fn run(
             p.path.display()
         )));
     }
-    let answers = answers_value(&a.form).map_err(Refusal)?;
+    let mut answers =
+        answers_value(&a.form, if mark.is_some() { "proxy" } else { "owner" }).map_err(Refusal)?;
     let ids = check_answers(&answers).map_err(Refusal)?;
+    if let Some(m) = mark {
+        let owners = owner_ids(&answers);
+        if !owners.is_empty() {
+            return Err(Refusal(owner_refusal(
+                m,
+                &format!(
+                    "答えのファイルに by が owner の答えがある（{}）",
+                    owners.join(", ")
+                ),
+            )));
+        }
+        // by を書いていない答えも、代理の答えとして渡す
+        set_missing_by(&mut answers, "proxy");
+    }
+    let answered_by = answered_by_value(&answers, mark);
     let mode = ask::load_mode(home).map_err(Refusal)?;
 
     // 残っている質問のある問答を読む（読むだけ。エージェントは起動しない）
@@ -489,7 +523,18 @@ pub fn run(
     // 前の回の差分（sakka answer のあとは、その問答の changes が今回の差分で上書きされるので、先に読む）
     let prior = merge(strs(se, "changes"), ledger::load(home, &p.name, &session));
 
-    let v = write(p, &session, &answers, &prior, mode, tools);
+    let record_answers = |resp: &mut Value| {
+        let at = timeutil::rfc3339_utc(timeutil::now_unix());
+        let items = answered::entries(&p.name, &session, &answers, &questions, mark, &at);
+        if let Some(o) = resp.as_object_mut() {
+            o.insert("answered_by".into(), answered_by.clone());
+            if let Err(e) = answered::append(home, &p.name, &items) {
+                o.insert("answered_log_error".into(), json!(e));
+            }
+        }
+    };
+
+    let mut v = write(p, &session, &answers, &prior, mode, tools);
     if let Some(busy) = v.get("busy").filter(|b| b.is_object()).cloned() {
         let summary = held_summary(&session, &answers, &questions);
         let mut resp = ask::hold_response(p, home, "answer", &session, &busy, mode, tools, || {
@@ -498,7 +543,19 @@ pub fn run(
         if let Some(o) = resp.as_object_mut() {
             o.insert("prior_changes".into(), json!(prior));
         }
+        // 預かった答えも、答えた記録に残す（書くのは待つ役が後で行う）
+        if resp.get("ok") == Some(&json!(true)) {
+            record_answers(&mut resp);
+        } else if let Some(o) = resp.as_object_mut() {
+            o.insert("answered_by".into(), answered_by.clone());
+        }
         return Ok(resp);
+    }
+    // Sakka が答えを受けて書いたときだけ、答えた記録に残す（書けなかった答えは、質問が残るので答え直せる）
+    if v.get("ok") == Some(&json!(true)) {
+        record_answers(&mut v);
+    } else if let Some(o) = v.as_object_mut() {
+        o.insert("answered_by".into(), answered_by.clone());
     }
     ledger::record_round(home, &p.name, &v);
     // 待つ役がいない預かりがあれば、起こし直す
@@ -508,12 +565,79 @@ pub fn run(
     Ok(v)
 }
 
-fn mark_refusal(mark: Option<&str>) -> Option<String> {
-    ask::agent_mark_refusal_for(mark, "答えられません", "答える", "gekidan answer")
+/// 目印のある呼び手が本人の答えを渡そうとしたときの理由。
+fn owner_refusal(mark: &str, what: &str) -> String {
+    format!(
+        "目印 {AGENT_MARK_ENV}={mark} の付いた呼び手（エージェント）は、本人の答え（owner）を渡せません（{what}）。\
+         代わりに答えるときは、--by を省くか --by proxy にしてください（目印の値つきの代理の答えとして残り、gekidan status に出ます）。\
+         本人の答えは、オーナーが目印の無い端末で gekidan answer を打って渡します（sakka も kantoku も呼んでいません）"
+    )
+}
+
+/// 答えのファイルのうち、`by` が `owner` の答えの id。
+fn owner_ids(answers: &Value) -> Vec<String> {
+    answers
+        .get("answers")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|a| a.get("by").and_then(Value::as_str) == Some("owner"))
+        .map(|a| {
+            a.get("id")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string()
+        })
+        .collect()
+}
+
+/// `by` を書いていない答えに `by` を入れる。
+fn set_missing_by(answers: &mut Value, by: &str) {
+    if let Some(arr) = answers.get_mut("answers").and_then(Value::as_array_mut) {
+        for a in arr.iter_mut().filter_map(Value::as_object_mut) {
+            if a.get("by").is_none_or(Value::is_null) {
+                a.insert("by".into(), json!(by));
+            }
+        }
+    }
+}
+
+/// `--json` の `answered_by`（`by` は答えがそろっていればその値、混ざっていれば `mixed`。`agent` は目印の値か null）。
+fn answered_by_value(answers: &Value, mark: Option<&str>) -> Value {
+    let mut bys: Vec<&str> = answers
+        .get("answers")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .map(|a| a.get("by").and_then(Value::as_str).unwrap_or("owner"))
+        .collect();
+    bys.sort_unstable();
+    bys.dedup();
+    let by = match bys.as_slice() {
+        [one] => (*one).to_string(),
+        [] => "owner".to_string(),
+        _ => "mixed".to_string(),
+    };
+    json!({ "by": by, "agent": mark })
 }
 
 fn inside_refusal(inside: Option<&str>) -> Option<String> {
     ask::mark_refusal_for(inside, "答えられません", "答える", "gekidan answer")
+}
+
+/// 人が読む「答えた側」の 1 行（代理の答えのときだけ）。
+fn answered_by_line(v: &Value) -> Option<String> {
+    let ab = v.get("answered_by")?;
+    if ab.get("by").and_then(Value::as_str) == Some("owner") {
+        return None;
+    }
+    let who = match ab.get("agent").and_then(Value::as_str) {
+        Some(m) => format!("代理（目印 {m}）"),
+        None => "代理".into(),
+    };
+    Some(format!(
+        "答えた側: {who}。代理が答えた質問は gekidan status に出ます（直すときは、そこに出る gekidan ask のコマンドで頼みます）"
+    ))
 }
 
 fn print_json(v: &Value) {
@@ -538,10 +662,11 @@ pub fn cmd(args: &[String]) -> u8 {
         eprintln!("gekidan answer: {why}");
         2
     };
-    // 中から呼ばれた印か目印があれば、引数の形によらず断る（何も読まず、どの道具も呼ばない）。
+    // 中から呼ばれた印があれば、引数の形によらず断る（何も読まず、どの道具も呼ばない）。
+    // 目印 DAIHON_AGENT だけなら受け付ける（答えは代理の答えとして記録する）。
     if !wants_help {
         let inside = std::env::var(INSIDE_RUN_ENV).ok();
-        if let Some(why) = inside_refusal(inside.as_deref()).or_else(|| mark_refusal(mark.as_deref())) {
+        if let Some(why) = inside_refusal(inside.as_deref()) {
             return refuse(None, &why);
         }
     }
@@ -564,6 +689,9 @@ pub fn cmd(args: &[String]) -> u8 {
                 print_json(&v);
             } else {
                 print!("{}", ask::render(&v));
+                if let Some(line) = answered_by_line(&v) {
+                    println!("{line}");
+                }
             }
             if v.get("ok") == Some(&json!(true)) {
                 0
@@ -594,7 +722,7 @@ mod tests {
                 id: "q1".into(),
                 answer: "yes".into(),
                 text: String::new(),
-                by: "owner".into()
+                by: None
             }
         );
         assert!(a.json && a.session.is_none());
@@ -617,7 +745,7 @@ mod tests {
                 id: "q1".into(),
                 answer: "other".into(),
                 text: "40 文字まで".into(),
-                by: "proxy".into()
+                by: Some("proxy".into())
             }
         );
         assert_eq!(a.session.as_deref(), Some("s-1"));
@@ -770,7 +898,7 @@ mod tests {
                 id: id.into(),
                 answer: "yes".into(),
                 text: String::new(),
-                by: "owner".into(),
+                by: Some("owner".into()),
             },
             session: None,
             json: true,
@@ -870,6 +998,117 @@ mod tests {
         );
         let v = write_held(&p, &held[0], EnqueueMode::Now, &tools);
         assert_eq!(v["enqueued"], json!(["session-rename"]));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    const CLEAN: &str = r#"{"ok":true,"changes":[],"questions":[],"approvals":[],"session":"s-1","commit":{"made":false,"id":null}}"#;
+
+    #[test]
+    fn a_marked_caller_answers_as_proxy_with_its_mark() {
+        let d = tmp("marked");
+        let p = project(&d);
+        let tools = fake_tools(&d, SESSIONS, CLEAN, 0);
+        let mut a = one("q1");
+        if let Form::One { by, .. } = &mut a.form {
+            *by = None;
+        }
+        let v = run(
+            &a,
+            Some("secretary-x"),
+            &d,
+            std::slice::from_ref(&p),
+            &tools,
+        )
+        .unwrap();
+        assert_eq!(v["ok"], json!(true));
+        assert_eq!(
+            v["answered_by"],
+            json!({"by": "proxy", "agent": "secretary-x"})
+        );
+        assert_eq!(v["enqueued"], json!(["session-rename"]));
+        let seen: Value =
+            serde_json::from_str(&fs::read_to_string(d.join("answers-seen.json")).unwrap())
+                .unwrap();
+        assert_eq!(seen["answers"][0]["by"], json!("proxy"));
+        let log = answered::load(&d, "app");
+        assert_eq!(log.len(), 1);
+        assert_eq!(log[0]["question"], json!("絞りますか？"));
+        assert_eq!(log[0]["agent"], json!("secretary-x"));
+        assert_eq!(log[0]["by"], json!("proxy"));
+        let pa = answered::proxy_answers(&d, "app", timeutil::now_unix(), 7);
+        assert_eq!(pa.len(), 1);
+        assert!(pa[0]["next"].as_str().unwrap().contains("gekidan ask app"));
+        assert!(answered_by_line(&v).unwrap().contains("secretary-x"));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn an_unmarked_proxy_answer_has_no_agent_and_owner_answers_are_not_listed() {
+        let d = tmp("unmarked");
+        let p = project(&d);
+        let tools = fake_tools(&d, SESSIONS, CLEAN, 0);
+        let mut a = one("q1");
+        if let Form::One { by, .. } = &mut a.form {
+            *by = Some("proxy".into());
+        }
+        let v = run(&a, None, &d, std::slice::from_ref(&p), &tools).unwrap();
+        assert_eq!(v["answered_by"], json!({"by": "proxy", "agent": null}));
+        let log = answered::load(&d, "app");
+        assert!(log[0].get("agent").is_none());
+        let v = run(&one("q1"), None, &d, std::slice::from_ref(&p), &tools).unwrap();
+        assert_eq!(v["answered_by"], json!({"by": "owner", "agent": null}));
+        assert!(answered_by_line(&v).is_none());
+        let pa = answered::proxy_answers(&d, "app", timeutil::now_unix(), 7);
+        assert_eq!(pa.len(), 1);
+        assert_eq!(pa[0]["agent"], Value::Null);
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_marked_caller_cannot_pass_owner_answers() {
+        let d = tmp("owner");
+        let p = project(&d);
+        let tools = fake_tools(&d, SESSIONS, CLEAN, 0);
+        let ps = std::slice::from_ref(&p);
+        // --by owner
+        let e = run(&one("q1"), Some("secretary-x"), &d, ps, &tools).unwrap_err();
+        assert!(
+            e.0.contains("DAIHON_AGENT") && e.0.contains("owner"),
+            "{}",
+            e.0
+        );
+        // 答えのファイルの by が owner
+        let f = d.join("answers.json");
+        fs::write(
+            &f,
+            r#"{"answers":[{"id":"q1","answer":"yes","by":"owner"}]}"#,
+        )
+        .unwrap();
+        let a = AnswerArgs {
+            project: "app".into(),
+            form: Form::File(f.clone()),
+            session: Some("s-1".into()),
+            json: false,
+        };
+        let e = run(&a, Some("secretary-x"), &d, ps, &tools).unwrap_err();
+        assert!(
+            e.0.contains("DAIHON_AGENT") && e.0.contains("q1"),
+            "{}",
+            e.0
+        );
+        assert!(!d.join("sakka.log").exists() && !d.join("kantoku.log").exists());
+        assert!(answered::load(&d, "app").is_empty());
+        // by の無い答えは、目印があれば代理の答えとして渡す
+        fs::write(&f, r#"{"answers":[{"id":"q1","answer":"no"}]}"#).unwrap();
+        let v = run(&a, Some("secretary-x"), &d, ps, &tools).unwrap();
+        assert_eq!(
+            v["answered_by"],
+            json!({"by": "proxy", "agent": "secretary-x"})
+        );
+        let seen: Value =
+            serde_json::from_str(&fs::read_to_string(d.join("answers-seen.json")).unwrap())
+                .unwrap();
+        assert_eq!(seen["answers"][0]["by"], json!("proxy"));
         let _ = fs::remove_dir_all(&d);
     }
 
