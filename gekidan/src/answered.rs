@@ -43,17 +43,32 @@ pub fn entries(
         .flatten()
         .map(|a| {
             let id = a.get("id").and_then(Value::as_str).unwrap_or("");
-            let question = questions
+            let asked = questions
                 .iter()
-                .find(|q| q.get("id").and_then(Value::as_str) == Some(id))
+                .find(|q| q.get("id").and_then(Value::as_str) == Some(id));
+            let question = asked
                 .and_then(|q| q.get("question"))
                 .and_then(Value::as_str)
                 .unwrap_or("");
+            // 答える前に残っていた質問のお勧めと選択肢を写す（無い質問は空）
+            let recommend = asked
+                .and_then(|q| q.get("recommend"))
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            let choices: Vec<&str> = asked
+                .and_then(|q| q.get("choices"))
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .collect();
             let mut e = json!({
                 "project": project,
                 "session": session,
                 "id": id,
                 "question": question,
+                "recommend": recommend,
+                "choices": choices,
                 "answer": a.get("answer").and_then(Value::as_str).unwrap_or(""),
                 "text": a.get("text").and_then(Value::as_str).unwrap_or(""),
                 "by": a.get("by").and_then(Value::as_str).unwrap_or("owner"),
@@ -110,12 +125,23 @@ pub fn proxy_days(home: &Path) -> i64 {
         .unwrap_or(PROXY_ANSWER_DAYS)
 }
 
-/// 人が読む答え（はい・いいえ・文）。
+/// 記録に残したお勧め（無い・空なら None。お勧めを残していない前の記録も None）。
+fn recommend_of(e: &Value) -> Option<&str> {
+    e.get("recommend")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|r| !r.is_empty())
+}
+
+/// 人が読む答え（選んだ中身）。`yes` でお勧めがあればお勧めの文、`no` でお勧めがあれば
+/// `いいえ（お勧め: …）`、文で答えたならその文。お勧めが無ければ `はい`・`いいえ`。
 pub fn answer_text(e: &Value) -> String {
     let s = |k: &str| e.get(k).and_then(Value::as_str).unwrap_or("").to_string();
-    match s("answer").as_str() {
-        "yes" => "はい".into(),
-        "no" => "いいえ".into(),
+    match (s("answer").as_str(), recommend_of(e)) {
+        ("yes", Some(r)) => format!("{r}（お勧めどおり）"),
+        ("yes", None) => "はい".into(),
+        ("no", Some(r)) => format!("いいえ（お勧め: {r}）"),
+        ("no", None) => "いいえ".into(),
         _ => s("text"),
     }
 }
@@ -148,6 +174,12 @@ pub fn proxy_answers(home: &Path, project: &str, now_unix: i64, days: i64) -> Ve
                 "id": s("id"),
                 "summary": s("question"),
                 "answer": answer,
+                "recommend": recommend_of(&e),
+                "choices": e
+                    .get("choices")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default(),
                 "agent": e.get("agent").and_then(Value::as_str),
                 "at": s("at"),
                 "next": format!("gekidan ask {} {}", sh_quote(project), sh_quote(&ask)),
@@ -227,6 +259,47 @@ mod tests {
         assert_eq!(pa.len(), 2);
         assert_eq!(pa[1]["agent"], Value::Null);
         assert!(proxy_answers(&h, "other", now, 7).is_empty());
+        let _ = fs::remove_dir_all(&h);
+    }
+
+    #[test]
+    fn proxy_answers_show_the_chosen_content() {
+        let h = home("choice");
+        let qs = vec![
+            json!({"id": "q1", "question": "絞りますか？", "choices": ["英数字だけ", "何でも"], "recommend": "英数字だけ"}),
+            json!({"id": "q2", "question": "古い名前も？", "choices": ["出さない", "出す"], "recommend": "出さない"}),
+            json!({"id": "q3", "question": "記録は？", "recommend": "残さない"}),
+            json!({"id": "q4", "question": "知らせますか？"}),
+        ];
+        let now = timeutil::parse_rfc3339("2026-12-07T00:00:00Z").unwrap();
+        let at = timeutil::rfc3339_utc(now);
+        let a = json!({"answers": [
+            {"id": "q1", "answer": "yes", "by": "proxy"},
+            {"id": "q2", "answer": "no", "by": "proxy"},
+            {"id": "q3", "answer": "other", "text": "直近 3 回だけ", "by": "proxy"},
+            {"id": "q4", "answer": "yes", "by": "proxy"},
+        ]});
+        append(&h, "app", &entries("app", "s-1", &a, &qs, None, &at)).unwrap();
+        // お勧めを残していない前の記録は、今までどおり「はい」
+        let old = json!({"project": "app", "session": "s-0", "id": "q9", "question": "前の？",
+            "answer": "yes", "text": "", "by": "proxy", "at": at});
+        append(&h, "app", &[old]).unwrap();
+        let pa = proxy_answers(&h, "app", now, 7);
+        let el = |q: &str| pa.iter().find(|e| e["summary"] == json!(q)).unwrap().clone();
+        let q1 = el("絞りますか？");
+        assert_eq!(q1["answer"], json!("英数字だけ（お勧めどおり）"));
+        assert_eq!(q1["recommend"], json!("英数字だけ"));
+        assert_eq!(q1["choices"], json!(["英数字だけ", "何でも"]));
+        assert!(q1["next"].as_str().unwrap().contains("英数字だけ"));
+        assert_eq!(el("古い名前も？")["answer"], json!("いいえ（お勧め: 出さない）"));
+        assert_eq!(el("記録は？")["answer"], json!("直近 3 回だけ"));
+        let q4 = el("知らせますか？");
+        assert_eq!(q4["answer"], json!("はい"));
+        assert_eq!(q4["recommend"], Value::Null);
+        assert_eq!(q4["choices"], json!([]));
+        let q9 = el("前の？");
+        assert_eq!(q9["answer"], json!("はい"));
+        assert_eq!(q9["choices"], json!([]));
         let _ = fs::remove_dir_all(&h);
     }
 }

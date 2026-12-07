@@ -1,0 +1,126 @@
+{
+  "daihon": 2,
+  "scenario": "proxy-answer-choice",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T23:03:03+09:00",
+        "def_hash": "sha256:d53dab413cda847ee3edda87f2742b37b0892aeaf5425b8b31e08aafb86c8767",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/proxy-answer-choice/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 代理の 4 つの答えが、選んだ中身・お勧め・選択肢つきで proxy_answers に出た"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T22:33:57+09:00",
+          "def_hash": "sha256:d53dab413cda847ee3edda87f2742b37b0892aeaf5425b8b31e08aafb86c8767",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: A の要素の answer が「英数字と - だけにする」を含み「はい」でない、になっていない: \"はい\"（強いモデルの所見: answer は exit=0 で proxy_answers は 4 個、C と D の answer と agent=secretary-x は期待どおりだが、A の answer は「はい」のままで recommend・choices が無く next にも選んだ文が入らず、B は「いいえ」だけで「お勧め: 出さない」が無く、D に choices の空の配列が無い）",
+            "script": "docs/daihon/state/scripts/proxy-answer-choice/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=0\nNG: A の要素の answer が「英数字と - だけにする」を含み「はい」でない、になっていない: \"はい\"\nNG: A の要素の recommend が「英数字と - だけにする」でない: null\nNG: A の要素の choices が 3 個でない: null\nNG: A の要素の next に「英数字と - だけにする」が無い: \"gekidan ask app '質問「名前に使える文字を絞りますか？」への代理（目印 secretary-x）の答え「はい」を直したい: <直した答え>'\"\nNG: B の要素の answer が「いいえ」で始まり「お勧め: 出さない」を含む、になっていない: \"いいえ\"\nNG: D の要素の choices が空の配列でない: null\n--- proxy_answers\n[\n  {\n    \"session\": \"20261207-133357-41fe\",\n    \"id\": \"q4\",\n    \"summary\": \"名前を変えたら知らせますか？\",\n    \"answer\": \"はい\",\n    \"agent\": \"secretary-x\",\n    \"at\": \"2026-12-07T13:33:57Z\",\n    \"next\": \"gekidan ask app '質問「名前を変えたら知らせますか？」への代理（目印 secretary-x）の答え「はい」を直したい: <直した答え>'\"\n  },\n  {\n    \"session\": \"20261207-133357-41fe\",\n    \"id\": \"q3\",\n    \"summary\": \"変えた記録を残しますか？\",\n    \"answer\": \"直近 3 回だけ残す\",\n    \"agent\": \"secretary-x\",\n    \"at\": \"2026-12-07T13:33:57Z\",\n    \"next\": \"gekidan ask app '質問「変えた記録を残しますか？」への代理（目印 secretary-x）の答え「直近 3 回だけ残す」を直したい: <直した答え>'\"\n  },\n  {\n    \"session\": \"20261207-133357-41fe\",\n    \"id\": \"q2\",\n    \"summary\": \"一覧に古い名前も出しますか？\",\n    \"answer\": \"いいえ\",\n    \"agent\": \"secretary-x\",\n    \"at\": \"2026-12-07T13:33:57Z\",\n    \"next\": \"gekidan ask app '質問「一覧に古い名前も出しますか？」への代理（目印 secretary-x）の答え「いいえ」を直したい: <直した答え>'\"\n  },\n  {\n    \"session\": \"20261207-133357-41fe\",\n    \"id\": \"q1\",\n    \"summary\": \"名前に使える文字を絞りますか？\",\n    \"answer\": \"はい\",\n    \"agent\": \"secretary-x\",\n    \"at\": \"2026-12-07T13:33:57Z\",\n    \"next\": \"gekidan ask app '質問「名前に使える文字を絞りますか？」への代理（目印 secretary-x）の答え「はい」を直したい: <直した答え>'\"\n  }\n]\n--- err2.txt"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T22:39:20+09:00",
+          "def_hash": "sha256:d53dab413cda847ee3edda87f2742b37b0892aeaf5425b8b31e08aafb86c8767",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/proxy-answer-choice/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 代理の 4 つの答えが、選んだ中身・お勧め・選択肢つきで proxy_answers に出た"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T23:03:04+09:00",
+        "def_hash": "sha256:5a45755337be4e6ccd1d19ba23c8091494b010ed24e1b302d8059594b9cb020a",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/proxy-answer-choice/s1-c2.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 様子を見るの文に、代理が選んだ中身（お勧めの文・いいえ（お勧め: 出さない）・直近 3 回だけ残す）が出た"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T22:35:03+09:00",
+          "def_hash": "sha256:5a45755337be4e6ccd1d19ba23c8091494b010ed24e1b302d8059594b9cb020a",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: st.txt に「名前に使える文字を絞りますか？」と「英数字と - だけにする」をどちらも含む行が無い（強いモデルの所見: 代理の答えのあと gekidan status の「代理が答えた質問」に「名前に使える文字を絞りますか？ → はい」「一覧に古い名前も出しますか？ → いいえ」と出て、「英数字と - だけにする」を含む行（問いの行・gekidan ask app の行とも）と「いいえ（お勧め: 出さない）」が無く、「→ はい」がある（「直近 3 回だけ残す」は出た））",
+            "script": "docs/daihon/state/scripts/proxy-answer-choice/s1-c2.sh",
+            "exit_code": 1,
+            "log": "exit=0\nNG: st.txt に「名前に使える文字を絞りますか？」と「英数字と - だけにする」をどちらも含む行が無い\nNG: st.txt に「いいえ（お勧め: 出さない）」を含む行が無い\nNG: st.txt の「gekidan ask app」を含む行のどれにも「英数字と - だけにする」が無い\nNG: st.txt の「名前に使える文字を絞りますか？」を含む行に「→ はい」がある:     名前に使える文字を絞りますか？ → はい  [代理（目印 secretary-x）・2026-12-07T13:35:03Z]\n--- st.txt の関係する行\n  代理が答えた質問（直近 7 日。4 件。読んで、直したいものは「直す」のコマンドで頼む）:\n    名前を変えたら知らせますか？ → はい  [代理（目印 secretary-x）・2026-12-07T13:35:03Z]\n       直す: gekidan ask app '質問「名前を変えたら知らせますか？」への代理（目印 secretary-x）の答え「はい」を直したい: <直した答え>'\n    変えた記録を残しますか？ → 直近 3 回だけ残す  [代理（目印 secretary-x）・2026-12-07T13:35:03Z]\n       直す: gekidan ask app '質問「変えた記録を残しますか？」への代理（目印 secretary-x）の答え「直近 3 回だけ残す」を直したい: <直した答え>'\n    一覧に古い名前も出しますか？ → いいえ  [代理（目印 secretary-x）・2026-12-07T13:35:03Z]\n       直す: gekidan ask app '質問「一覧に古い名前も出しますか？」への代理（目印 secretary-x）の答え「いいえ」を直したい: <直した答え>'\n    名前に使える文字を絞りますか？ → はい  [代理（目印 secretary-x）・2026-12-07T13:35:03Z]\n       直す: gekidan ask app '質問「名前に使える文字を絞りますか？」への代理（目印 secretary-x）の答え「はい」を直したい: <直した答え>'\n--- err2.txt"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T22:39:21+09:00",
+          "def_hash": "sha256:5a45755337be4e6ccd1d19ba23c8091494b010ed24e1b302d8059594b9cb020a",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/proxy-answer-choice/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 様子を見るの文に、代理が選んだ中身（お勧めの文・いいえ（お勧め: 出さない）・直近 3 回だけ残す）が出た"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T23:03:05+09:00",
+        "def_hash": "sha256:9a199dd85d01ba13326a468a00e41d51bd044cfe1bf695d1be397b11f6fe6287",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/proxy-answer-choice/s2-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nOK: 答えたあとも changes に + session-rename・~ session-rename・@solo-dev の行が重なりなく残り、st.txt にも出た"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T22:36:30+09:00",
+          "def_hash": "sha256:9a199dd85d01ba13326a468a00e41d51bd044cfe1bf695d1be397b11f6fe6287",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: app の changes に「+ session-rename」で始まる要素が無い: [\"~ session-rename: チェック追加 s1-c2\"]（強いモデルの所見: answer は exit=0 で終わったが、答えたあとの status の changes は「~ session-rename: チェック追加 s1-c2」だけで、+ session-rename の行と @solo-dev の行が無く、st.txt にも出ない（前の回の分は answer の出力の prior_changes にだけ残っている））",
+            "script": "docs/daihon/state/scripts/proxy-answer-choice/s2-c1.sh",
+            "exit_code": 1,
+            "log": "exit=0\nNG: app の changes に「+ session-rename」で始まる要素が無い: [\"~ session-rename: チェック追加 s1-c2\"]\nNG: app の changes に「@solo-dev」を含む要素（ペルソナを変えた行）が無い: [\"~ session-rename: チェック追加 s1-c2\"]\nNG: st.txt に「+ session-rename」を含む行が無い\nNG: st.txt に「@solo-dev」を含む行が無い\n--- st.txt\n■ app  $TMPDIR/tmp.h7EYZePRMd/app\n  進み: シナリオ 8 本（pending 2・in_progress 1・failed 1・undetailed 1・ready_for_manual 1・declined 2）\n  修正ループの順番待ち: なし\n  見張り: デーモン 止まっている・いまの見張り なし・定期の見張り 未登録\n  自分待ち（6 件）:\n    [承認] ペルソナ「ひとりで開発する人」の承認（承認のあとで中身が変わった）\n       次: cd $TMPDIR/tmp.h7EYZePRMd/app && daihon approve persona solo-dev  # 自分の端末で打つ（エージェントからは記録できない）\n    [承認] ペルソナ「2 台のマシンを行き来する人」の承認（承認のあとで中身が変わった）\n       次: cd $TMPDIR/tmp.h7EYZePRMd/app && daihon approve persona two-machine-dev  # 自分の端末で打つ（エージェントからは記録できない）\n    [人の確認] session-handoff: 仮想では通ったが実機と食い違う（s2-c1）— 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n       次: daihon view --workdir $TMPDIR/tmp.h7EYZePRMd/app --serve  # ページのボタンで記録する（一覧は cd $TMPDIR/tmp.h7EYZePRMd/app && kanto--- err2.txt"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T22:39:23+09:00",
+          "def_hash": "sha256:9a199dd85d01ba13326a468a00e41d51bd044cfe1bf695d1be397b11f6fe6287",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/proxy-answer-choice/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 答えたあとも changes に + session-rename・~ session-rename・@solo-dev の行が重なりなく残り、st.txt にも出た"
+          }
+        }
+      ]
+    }
+  }
+}

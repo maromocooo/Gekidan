@@ -267,7 +267,7 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
     let items: Vec<Value> = projects
         .iter()
         .map(|p| {
-            let mut v = status::collect(p, now);
+            let mut v = status::collect(p, &home, now);
             let held: Vec<Value> = hold::list(&home, &p.name)
                 .iter()
                 .map(hold::Held::status_json)
