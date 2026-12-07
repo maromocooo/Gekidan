@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # daihon-check: fix-hints-new-and-inline/s2-c2
-# def-hash: sha256:f61f1a8af588f9beab184517f502ce0f5e015b0380b61a9ee14ee2b5ba3c846e
-# s2-c1 と同じ準備（見本の台本 v2 の写しに src/lib.rs・src/more.rs・src/plain.rs・src/util.py を
-# 前からあるファイルとして入れ、同じ偽の開発役を置く）を新しい一時フォルダに作り、
-# session-handoff の修正ループを --json 付きでモデルなしで回す。終了コード 0 と、
+# def-hash: sha256:780b816cbeb5cdf494ddb47b9c7eeab6db45b6ba5b46256bc4fe7b012e516a8e
+# s2-c1 と同じ準備（見本の台本 v2 の写しに準備 H をして session-handoff/s1-c1 を除き、
+# src/lib.rs・src/more.rs・src/plain.rs・src/util.py を前からあるファイルとして git に入れ、
+# 同じ偽の開発役を置く）を新しい一時フォルダに作り、session-handoff の修正ループを
+# --json 付きでモデルなしで回す。終了コード 0 と、
 # jq -c '[.changed_existing[] | {path, kind, added, removed}] | sort_by(.path)' の出力が
-# src/lib.rs と src/util.py の source_test（+1 -1）の 2 つちょうどであることを確かめる。
-
+# 期待どおり（src/lib.rs と src/util.py の source_test、+1 -1）であることを確かめる。
 ROOT="$(pwd)"
 
 KANTOKU=""
@@ -31,7 +31,7 @@ d="$(mktemp -d)"
 trap 'rm -rf "${d}"' EXIT
 W="${d}/w"
 
-cp -R "${ROOT}/Daihon/examples/v2" "${W}" || { echo "NG: 見本の写しに失敗" >&2; exit 1; }
+cp -R "${ROOT}/Daihon/examples/v2" "${W}" || { echo "NG: 見本の写しに失敗"; exit 1; }
 mkdir -p "${W}/src"
 
 cat >"${W}/src/lib.rs" <<'RS'
@@ -66,14 +66,26 @@ def add(a, b):
 assert add(1, 2) == 3
 PY
 
+# 準備 H（commit の前に、写しの session-handoff から s1-c1 を除く）
+H="${d}/h"
+mkdir -p "${H}"
+(
+  cd "${W}" &&
+    awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md >"${H}/sh.md" &&
+    cp "${H}/sh.md" daihon/scenarios/session-handoff.md &&
+    jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json >"${H}/sh.json" &&
+    cp "${H}/sh.json" daihon/state/scenarios/session-handoff.json &&
+    rm -f daihon/state/scripts/session-handoff/s1-c1.sh
+) || { echo "NG: 準備 H に失敗"; exit 1; }
+
 (
   cd "${W}" &&
     git init -q &&
     git add -A &&
     git -c user.name=t -c user.email=t@example.invalid commit -qm base
-) || { echo "NG: git の準備に失敗" >&2; exit 1; }
+) || { echo "NG: git の準備に失敗"; exit 1; }
 
-# 偽の開発役（s2-c1 と同じ。修正ループの中では写しのフォルダで動く）
+# 偽の開発役（修正ループの中では写しのフォルダで動く）
 cat >"${d}/worker.sh" <<'SH'
 set -e
 sed 's/assert_eq!(super::two(), 2);/assert_eq!(super::two(), 3);/' src/lib.rs > src/lib.rs.new && mv src/lib.rs.new src/lib.rs
@@ -103,24 +115,23 @@ code=0
 
 fail=0
 if [ "${code}" -ne 0 ]; then
-  echo "NG: kantoku fix の終了コードが ${code}" >&2
+  echo "NG: kantoku fix の終了コードが ${code}"
   fail=1
 else
   echo "OK: kantoku fix の終了コードが 0"
 fi
 
 want='[{"path":"src/lib.rs","kind":"source_test","added":1,"removed":1},{"path":"src/util.py","kind":"source_test","added":1,"removed":1}]'
-got="$(jq -c '[.changed_existing[] | {path, kind, added, removed}] | sort_by(.path)' "${out}" 2>"${d}/jqerr.txt")"
-jcode=$?
+jcode=0
+got="$(jq -c '[.changed_existing[] | {path, kind, added, removed}] | sort_by(.path)' "${out}" 2>"${d}/jqerr.txt")" || jcode=$?
 if [ "${jcode}" -ne 0 ]; then
-  echo "NG: jq が終了コード ${jcode} で失敗した" >&2
+  echo "NG: jq が終了コード ${jcode} で失敗した"
   cat "${d}/jqerr.txt" >&2
   fail=1
 elif [ "${got}" = "${want}" ]; then
   echo "OK: jq の出力が期待どおり: ${got}"
 else
-  echo "NG: jq の出力が期待と違う" >&2
-  echo "  得た: ${got}" >&2
+  echo "NG: jq の出力が期待と違う: ${got}"
   echo "  期待: ${want}" >&2
   fail=1
 fi

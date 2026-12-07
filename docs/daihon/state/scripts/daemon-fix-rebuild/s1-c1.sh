@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-fix-rebuild/s1-c1
-# def-hash: sha256:0dc59421d590df71986e2591b97e909cad1001bf72e644747281b7ab813e4b9d
+# def-hash: sha256:a451d644c7e68991af8d314f95dc11f8bd6549b412eb59fd96d31d0570d9bba3
 # 道具がいまのソースと違うと出たら、デーモンが .kantoku-guard.json の rebuild を 1 回だけ実行して判定を出し直す
 set -u
 
@@ -25,7 +25,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# 準備 A（commit の前に tools/daihon-src/lib.rs と .kantoku-guard.json を足す）
+# 準備 A（commit の前に tools/daihon-src/lib.rs と .kantoku-guard.json を足し、準備 H をする）
 mkdir -p "${T}/s"
 cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
 printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
@@ -34,6 +34,10 @@ echo x > "${T}/w/tools/daihon-src/lib.rs"
 TREAL="$(cd "${T}" && pwd -P)"
 printf '{"original_dirs":[],"rebuild":"touch %s/rebuilt; echo rebuilt-ok"}\n' "${TREAL}" > "${T}/w/.kantoku-guard.json"
 cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
+# 準備 H（fix-verdict-all-auto の s2-c1）: 写しの session-handoff から s1-c1 を除く（commit の前に）
+H="${T}/h"; mkdir -p "${H}"
+awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md > "${H}/sh.md" && cp "${H}/sh.md" daihon/scenarios/session-handoff.md && jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json > "${H}/sh.json" && cp "${H}/sh.json" daihon/state/scenarios/session-handoff.json && rm -f daihon/state/scripts/session-handoff/s1-c1.sh || { echo "NG: 準備 H ができない"; exit 1; }
+rm -rf "${H}"
 git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base || { echo "NG: 準備の commit ができない"; exit 1; }
 
 cat > "${T}/fix.sh" <<FIX

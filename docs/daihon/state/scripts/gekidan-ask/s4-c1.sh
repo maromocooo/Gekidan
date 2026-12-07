@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-ask/s4-c1
-# def-hash: sha256:537d6fae3043d3422f804e1c38d8f6951012854c9dba3a6a100ebc811b80a2a5
-# 目印 DAIHON_AGENT のある所からは、sakka も kantoku も呼ばずに断る。登録していない名前・空の文も断る。
+# def-hash: sha256:4583062be3b21c70357f459abb9c5f4547df25d88638a7cdcf8682540d2b350c
+# 目印 DAIHON_AGENT と中から呼ばれた印 GEKIDAN_INSIDE_RUN のある所からは、sakka も kantoku も呼ばずに断る。登録していない名前・空の文も断る。
 set -u
 
 # 目印の無いシェルが要る。目印があれば外さずに終わる
@@ -98,9 +98,9 @@ run() {
   echo "exit=$?" >> "${D}/out-${name}.txt"
 }
 
-run dev env DAIHON_AGENT=kantoku-developer "${G}" ask app "頼み"
-run sakka env DAIHON_AGENT=sakka-agent "${G}" ask app "頼み"
-run json env DAIHON_AGENT=caller-x "${G}" ask app "頼み" --json
+run dev env DAIHON_AGENT=kantoku-developer GEKIDAN_INSIDE_RUN=kantoku-fix "${G}" ask app "頼み"
+run sakka env DAIHON_AGENT=sakka-agent GEKIDAN_INSIDE_RUN=sakka "${G}" ask app "頼み"
+run json env DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=sakka "${G}" ask app "頼み" --json
 # 目印の無いシェルで
 run nope "${G}" ask nope "頼み"
 run empty "${G}" ask app ""
@@ -114,7 +114,7 @@ for n in dev sakka json nope empty; do
   fi
 done
 for n in dev sakka json; do
-  grep -qF -- 'DAIHON_AGENT' "${D}/out-${n}.txt" || ng "目印つきの ${n} の回の出力に DAIHON_AGENT が無い: $(snip "${n}")"
+  grep -qE -- 'DAIHON_AGENT|GEKIDAN_INSIDE_RUN' "${D}/out-${n}.txt" || ng "印つきの ${n} の回の出力に DAIHON_AGENT も GEKIDAN_INSIDE_RUN も無い: $(snip "${n}")"
 done
 grep -v -E '^exit=[0-9]+$' "${D}/out-nope.txt" | grep -qF -- 'nope' || ng "nope の回の出力に nope が無い: $(snip nope)"
 
@@ -132,5 +132,5 @@ fi
 if [ "${fail}" -ne 0 ]; then
   exit 1
 fi
-echo "OK: 5 回とも 0 でない終了コードで断り、目印つきの回は DAIHON_AGENT を、nope の回は nope を出した。道具も代役も呼ばれず、HEAD も変わらなかった"
+echo "OK: 5 回とも 0 でない終了コードで断り、印つきの回は DAIHON_AGENT か GEKIDAN_INSIDE_RUN を、nope の回は nope を出した。道具も代役も呼ばれず、HEAD も変わらなかった"
 exit 0

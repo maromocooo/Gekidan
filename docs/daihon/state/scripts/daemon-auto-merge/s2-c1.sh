@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-auto-merge/s2-c1
-# def-hash: sha256:076c6842f1dca727c6e2ff166fd2835967ff5ec0c6eb84ffb11bae8f2d0f73c7
+# def-hash: sha256:7197b2e219f31d4672e16338af5571222516756dcc4999bb601eab251a8c543a
 # 判定が merge してよいでも、開発役が前からある文書（notes.md）を変えたら入れずに、オーナーの判断待ち（3 つの選択肢つき）にする
 set -u
 
@@ -31,6 +31,10 @@ cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
 printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
 printf '%s\n' '# notes' > "${T}/w/notes.md"
 cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
+# 準備 H（fix-verdict-all-auto の s2-c1）: 写しの session-handoff から s1-c1 を除く（commit の前に）
+H="${T}/h"; mkdir -p "${H}"
+awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md > "${H}/sh.md" && cp "${H}/sh.md" daihon/scenarios/session-handoff.md && jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json > "${H}/sh.json" && cp "${H}/sh.json" daihon/state/scenarios/session-handoff.json && rm -f daihon/state/scripts/session-handoff/s1-c1.sh || { echo "NG: 準備 H ができない"; exit 1; }
+rm -rf "${H}"
 git init -q -b dev && git config user.name t && git config user.email t@example.invalid \
   && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base \
   || { echo "NG: 準備の commit ができない"; exit 1; }
@@ -120,7 +124,8 @@ if [ -f "${nf}" ]; then
 fi
 [ -n "${hit}" ] || ng ".kantoku/notifications.jsonl に data.reason が owner_decision で session-handoff を含む行が無い"
 
-nc="$(wc -l < "${T}/calls" 2>/dev/null | tr -d ' ')"
-[ "${nc}" = "1" ] || ng "\$T/calls がちょうど 1 行でない（${nc:-0} 行）"
+ncalls=0
+[ -f "${T}/calls" ] && ncalls="$(wc -l < "${T}/calls" | tr -d ' ')"
+[ "${ncalls}" = "1" ] || ng "\$T/calls がちょうど 1 行でない（${ncalls} 行）"
 
 exit "${fail}"

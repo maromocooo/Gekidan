@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-auto-merge/s3-c2
-# def-hash: sha256:00ea416dacfbe65d6cfb707b0ee70b64108f927a6588af0bfd3577358247d855
+# def-hash: sha256:c8aea512b38c6910c7a3b0ec21154c5c4e4db5538573b059028c88edb9ac795a
 # サブモジュールのあるリポジトリでは、git を書き換えずに fix_left で待ち、サブモジュールの指す先も動かさず、知らせに「サブモジュール」が出る
 set -u
 
@@ -37,6 +37,10 @@ mkdir -p "${T}/s"
 cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
 printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
 cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
+# 準備 H（fix-verdict-all-auto の s2-c1）: 写しの session-handoff から s1-c1 を除く（commit の前に）
+H="${T}/h"; mkdir -p "${H}"
+awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md > "${H}/sh.md" && cp "${H}/sh.md" daihon/scenarios/session-handoff.md && jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json > "${H}/sh.json" && cp "${H}/sh.json" daihon/state/scenarios/session-handoff.json && rm -f daihon/state/scripts/session-handoff/s1-c1.sh || { echo "NG: 準備 H ができない"; exit 1; }
+rm -rf "${H}"
 git init -q -b dev && git config user.name t && git config user.email t@example.invalid \
   || { echo "NG: git init ができない"; exit 1; }
 git -c protocol.file.allow=always submodule add -q "${T}/sub" sub \

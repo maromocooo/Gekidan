@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: script-keep-mark/s2-c1
-# def-hash: sha256:20d83c69981b0c4b51236b2fa4276f9112b0a0dd43c864fda6c0e7676b270da3
+# def-hash: sha256:cde385e4da7791ec109b69541c48d5f0b17bc7e616a388460605b8d5733e1001
 # 置いてある再実行用スクリプトが目印を外す書き方だったとき、--no-model の見張りがそれを走らせずに
-# needs_model に数え、記録を変えないかを確かめる。空でない値を付ける書き方と調べるだけの書き方は走る。
+# needs_model に数え、製品の落ち（failed）として記録しないかを確かめる。空でない値を付ける書き方と調べるだけの書き方は走る。
 # 目印を外す書き方の文字列は、このスクリプト自身が検査に引っかからないよう、分けてつないで作る。
 
 export PATH="${HOME}/Gekidan/.tools/bin:${HOME}/.cargo/bin:${PATH}"
@@ -163,12 +163,12 @@ for id in ${OFF_IDS}; do
   fi
 done
 
-# --- 期待 4: s2-c2 から s2-c8 の記録の at は控えと同じ
+# --- 期待 4: s2-c2 から s2-c8 の記録の state は、どれも failed ではない
 for id in ${OFF_IDS}; do
-  before="$(cat "${D}/at-${id}.txt")"
-  after="$(jq -r --arg id "${id}" '.checks[$id].result.at // empty' "${STATE}" 2>/dev/null)"
-  if [ -z "${before}" ] || [ "${before}" != "${after}" ]; then
-    fail "${id} の記録の at が変わった（控え: ${before:-なし}、いま: ${after:-なし}）"
+  st="$(jq -r --arg id "${id}" '.checks[$id].result.state // empty' "${STATE}" 2>/dev/null)"
+  echo "${id} の記録の state: ${st:-なし}（1 回目の at: $(cat "${D}/at-${id}.txt")）"
+  if [ "${st}" = "failed" ]; then
+    fail "${id} の記録の state が failed になった（製品の落ちとして記録された）"
   fi
 done
 
@@ -176,5 +176,5 @@ if [ "${ok}" -ne 1 ]; then
   { echo "--- out2.json"; head -c 6000 "${D}/out2.json"; echo; echo "--- err2.txt"; tail -n 20 "${D}/err2.txt"; } >&2
   exit 1
 fi
-echo "通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録の at は変わらず、s2-c9 と s2-c10 だけ走った"
+echo "通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録は failed にならず、s2-c9 と s2-c10 だけ走った"
 exit 0

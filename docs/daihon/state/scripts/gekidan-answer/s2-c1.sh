@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-answer/s2-c1
-# def-hash: sha256:e60194ccb0e3d76cf9b0c14dc94eb150b346275ccc0681ed13b90e93601f2ca2
-# 形の合わない答え・知らない id やプロジェクト・目印つきの呼び出しは、代役を起動せず、何も書き換えずに断られる。
+# def-hash: sha256:6871f91dbd1974015cc84ff2367c6f4e80051f7e7ca24fbf11b306402c309de5
+# 形の合わない答え・知らない id やプロジェクト・目印と中から呼ばれた印つきの呼び出しは、代役を起動せず、何も書き換えずに断られる。
 set -u
 
 # 目印の無いシェルが要る。目印があれば外さずに終わる
@@ -126,11 +126,11 @@ run_case b "${G}" answer app --id "${Q}"
 run_case c "${G}" answer app --id "${Q}" --yes --no
 run_case d "${G}" answer app --id "${Q}" --yes --by boss
 run_case e "${G}" answer nope --id "${Q}" --yes
-run_case f env DAIHON_AGENT=caller-x "${G}" answer app --id "${Q}" --yes
+run_case f env DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=sakka "${G}" answer app --id "${Q}" --yes
 
 grep -qF -- "q-nope" "${D}/out-a.txt" || ng "(a) の出力に q-nope が無い: $(head -c 300 "${D}/out-a.txt" | tr '\n' ' ')"
 grep -v '^exit=' "${D}/out-e.txt" | grep -qF -- "nope" || ng "(e) の出力に nope が無い: $(head -c 300 "${D}/out-e.txt" | tr '\n' ' ')"
-grep -qF -- "DAIHON_AGENT" "${D}/out-f.txt" || ng "(f) の出力に DAIHON_AGENT が無い: $(head -c 300 "${D}/out-f.txt" | tr '\n' ' ')"
+grep -qE -- "DAIHON_AGENT|GEKIDAN_INSIDE_RUN" "${D}/out-f.txt" || ng "(f) の出力に DAIHON_AGENT も GEKIDAN_INSIDE_RUN も無い: $(head -c 300 "${D}/out-f.txt" | tr '\n' ' ')"
 
 [ ! -e "${D}/calls-bad" ] || ng "\$D/calls-bad ができている（代役が $(wc -l < "${D}/calls-bad" | tr -d '[:space:]') 回起動した）"
 

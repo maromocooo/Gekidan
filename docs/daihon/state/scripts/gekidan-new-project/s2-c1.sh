@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-new-project/s2-c1
-# def-hash: sha256:be93c04115a0b8d2caa3463ab3e5a551e155bb2c01d71e72dc6da915cd343fbe
-# gekidan new は、置き場にファイルがある・名前が登録済み・名前が id の形でない・目印 DAIHON_AGENT があるときに、何も作らずに断る。
+# def-hash: sha256:b0e6964698201d44ee2ca981d74257e1c7837de0587e77b5f7050bee0f324a31
+# gekidan new は、置き場にファイルがある・名前が登録済み・名前が id の形でない・中から呼ばれた印があるときに、何も作らずに断る。
 set -u
 
-# "$G" new "$D/first" を成り立たせるには目印の無いシェルが要る。目印があれば外さずに終わる
-if [ -n "${DAIHON_AGENT:-}" ]; then
-  echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+# "$G" new "$D/first" を成り立たせるには、中から呼ばれた印 GEKIDAN_INSIDE_RUN の無いシェルが要る
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、このチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -50,7 +50,7 @@ echo "exit=$?" >> "${D}/a.txt"
 echo "exit=$?" >> "${D}/b.txt"
 "${G}" new "${D}/third" --name Third_App > "${D}/c.txt" 2>&1
 echo "exit=$?" >> "${D}/c.txt"
-DAIHON_AGENT=caller-x "${G}" new "${D}/fourth" --name fourth > "${D}/d.txt" 2>&1
+DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=sakka "${G}" new "${D}/fourth" --name fourth > "${D}/d.txt" 2>&1
 echo "exit=$?" >> "${D}/d.txt"
 "${G}" project list --json > "${D}/list.json" 2> "${D}/list-err.txt"
 
@@ -70,7 +70,7 @@ used_list="$(cd "${D}/used" && ls -A)"
 [ "${used_list}" = "a.txt" ] || ng "\$D/used の中が a.txt だけでない: $(printf '%s' "${used_list}" | tr '\n' ' ')"
 
 # (d)
-grep -qF 'DAIHON_AGENT' "${D}/d.txt" || ng "(d) の出力に DAIHON_AGENT が無い: $(head -c 300 "${D}/d.txt" | tr '\n' ' ')"
+grep -qE 'DAIHON_AGENT|GEKIDAN_INSIDE_RUN' "${D}/d.txt" || ng "(d) の出力に DAIHON_AGENT も GEKIDAN_INSIDE_RUN も無い: $(head -c 300 "${D}/d.txt" | tr '\n' ' ')"
 
 # 作られていないこと
 for n in second third fourth; do

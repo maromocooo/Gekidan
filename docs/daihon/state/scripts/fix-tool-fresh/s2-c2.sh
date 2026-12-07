@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: fix-tool-fresh/s2-c2
-# def-hash: sha256:028d68007f34a4067f8834a3c78e6e75d23fc0bb06a92efb99350549d0c90169
+# def-hash: sha256:eca6c75cec5bb514cbd87a94a5b809893a585883ae5bced6c67caf7ee3de9a50
 # 見本の台本を写した中に tools/daihon-src を置き、PATH の先頭に偽の daihon（source がルートの中、same）と
 # 偽の sakka（どの引数でも何も出さず終了コード 2）を置いて kantoku fix を回す（--json なしと --json 付きを別の写しで）。
+# 写しは commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で session-handoff/s1-c1 を除いておく。
 # 終了コード 0・最後の行が「判定: merge してよい」・daihon の「同じ」と abcdef0 の行・sakka の「比べられない」の行・JSON の rechecked/tools を確かめる。
 set -u
 
@@ -27,6 +28,15 @@ prepare() {
   cp -R "${src}" "${w}" || return 1
   mkdir -p "${w}/tools/daihon-src" || return 1
   echo x > "${w}/tools/daihon-src/lib.rs" || return 1
+  # 準備 H（fix-verdict-all-auto の s2-c1）: 写しの session-handoff から s1-c1 を、定義・記録・再実行用スクリプトの 3 つとも除く
+  local h="${dd}/h"
+  mkdir -p "${h}" || return 1
+  ( cd "${w}" \
+    && awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md > "${h}/sh.md" \
+    && cp "${h}/sh.md" daihon/scenarios/session-handoff.md \
+    && jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json > "${h}/sh.json" \
+    && cp "${h}/sh.json" daihon/state/scenarios/session-handoff.json \
+    && rm -f daihon/state/scripts/session-handoff/s1-c1.sh ) || return 1
   ( cd "${w}" && git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base ) || return 1
   local real_src
   real_src="$(cd "${w}/tools/daihon-src" && pwd -P)" || return 1

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-auto-merge/s2-c3
-# def-hash: sha256:8e0c2469989187722a86c27f0e9e443c756d7cd41b543315cd8b73fe60e7dbe2
+# def-hash: sha256:1c16602ba0f5fa9e9ec58c6845fa47b9b05d3438e60f601a909fec19a55f205b
 # s2-c1 と同じ準備と流れで判断待ちを置かせ（デーモンは止めない）、daihon view --serve --port 18812 のページから
 # 判断待ちのカードの「dev に入れる」を合言葉つきで送り、デーモンがそれを反映して dev に早送りでない merge で入れることを確かめる
 set -u
@@ -46,6 +46,10 @@ cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
 printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
 printf '%s\n' '# notes' > "${T}/w/notes.md"
 cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
+# 準備 H（fix-verdict-all-auto の s2-c1）: 写しの session-handoff から s1-c1 を除く（commit の前に）
+H="${T}/h"; mkdir -p "${H}"
+awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md > "${H}/sh.md" && cp "${H}/sh.md" daihon/scenarios/session-handoff.md && jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json > "${H}/sh.json" && cp "${H}/sh.json" daihon/state/scenarios/session-handoff.json && rm -f daihon/state/scripts/session-handoff/s1-c1.sh || { echo "NG: 準備 H ができない"; exit 1; }
+rm -rf "${H}"
 git init -q -b dev && git config user.name t && git config user.email t@example.invalid \
   && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base \
   || { echo "NG: 準備の commit ができない"; exit 1; }

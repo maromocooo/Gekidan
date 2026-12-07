@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # daihon-check: fix-hints-new-and-inline/s1-c2
-# def-hash: sha256:69faefd34966b76ccdc94908d1c69fd795675fa7a5cc329d099fd328020f94ab
-# 見本の台本 v2 を一時フォルダに写して git に入れ、2 通りの準備で session-handoff の修正ループを
-# モデルなし・決め打ちの開発役（touch fixed.txt）で回す。
+# def-hash: sha256:9ed0171d04168fac523adf557e870cb638df538413dcb79cacad2056232b4812
+# 見本の台本 v2 を一時フォルダに写し、commit の前に準備 H（session-handoff/s1-c1 を
+# 定義・記録・再実行用スクリプトから除く）をしてから git に入れ、2 通りの準備で
+# session-handoff の修正ループをモデルなし・決め打ちの開発役（touch fixed.txt）で回す。
 #   A: commit のあとに .kantoku/merged-baseline.json（at = 2026-12-03）を書く
 #   B: .kantoku/merged-baseline.json を書かない
-# それぞれ --json なしと --json 付きを別の写しで回し、どれも終了コード 0・最後の空でない行が
-# 「判定: merge してよい」で始まり、印（今回）と「直す前から通っている」が出ないことを確かめる。
+# それぞれ --json なしと --json 付きを別の写しで回し、終了コード・最後の行・印・JSON を確かめる。
 
 ROOT="$(pwd)"
 
@@ -18,35 +18,39 @@ elif [ -x "${HOME}/Gekidan/.tools/bin/kantoku" ]; then
 elif [ -x "${ROOT}/Kantoku/target/release/kantoku" ]; then
   KANTOKU="${ROOT}/Kantoku/target/release/kantoku"
 else
-  echo "kantoku の実行ファイルが見つからない" >&2
+  echo "kantoku の実行ファイルが見つからない"
   exit 77
 fi
 if [ ! -d "${ROOT}/Daihon/examples/v2" ] || [ ! -d "${ROOT}/Daihon/examples/sample-project" ]; then
-  echo "見本（Daihon/examples/v2 か sample-project）が見つからない" >&2
+  echo "見本（Daihon/examples/v2 か sample-project）が見つからない"
   exit 77
 fi
-command -v git >/dev/null 2>&1 || { echo "git が無い" >&2; exit 77; }
-command -v jq >/dev/null 2>&1 || { echo "jq が無い" >&2; exit 77; }
+command -v git >/dev/null 2>&1 || { echo "git が無い"; exit 77; }
+command -v jq >/dev/null 2>&1 || { echo "jq が無い"; exit 77; }
 
 d1="$(mktemp -d)"
 d2="$(mktemp -d)"
 trap 'rm -rf "${d1}" "${d2}"' EXIT
 
-# 写しを作って git に入れる。2 つ目の引数が空でなければ、commit のあとで控えの at に使う
+# 写しを作り、準備 H をして git に入れる。2 つ目の引数が空でなければ、commit のあとで控えの at に使う
 prepare() {
   w="$1"
   at="$2"
+  h="$(mktemp -d "$(dirname "${w}")/h.XXXXXX")" || return 1
   cp -R "${ROOT}/Daihon/examples/v2" "${w}" || return 1
   (
     cd "${w}" &&
+      awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md >"${h}/sh.md" &&
+      cp "${h}/sh.md" daihon/scenarios/session-handoff.md &&
+      jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json >"${h}/sh.json" &&
+      cp "${h}/sh.json" daihon/state/scenarios/session-handoff.json &&
+      rm -f daihon/state/scripts/session-handoff/s1-c1.sh &&
       git init -q &&
       git add -A &&
       git -c user.name=t -c user.email=t@example.invalid commit -qm base || exit 1
     if [ -n "${at}" ]; then
       mkdir -p .kantoku &&
         printf '{"at":"%s","failed":{}}\n' "${at}" >.kantoku/merged-baseline.json
-    else
-      rm -f .kantoku/merged-baseline.json
     fi
   )
 }
@@ -70,41 +74,49 @@ check_case() {
   D="$1"
   at="$2"
   name="$3"
+  local_fail=0
 
   # --json なし
-  prepare "${D}/w1" "${at}" || { echo "NG: ${name}: 1 つ目の写しの準備に失敗" >&2; fail=1; return; }
+  if ! prepare "${D}/w1" "${at}"; then
+    echo "NG: ${name}: 1 つ目の写しの準備（準備 H と commit）に失敗"
+    fail=1
+    return
+  fi
   code1=0
   run_fix "${D}/w1" >"${D}/out.txt" 2>"${D}/err1.txt" || code1=$?
   if [ "${code1}" -ne 0 ]; then
-    echo "NG: ${name}: kantoku fix（--json なし）の終了コードが ${code1}" >&2
-    fail=1
+    echo "NG: ${name}: kantoku fix（--json なし）の終了コードが ${code1}"
+    local_fail=1
   else
     echo "OK: ${name}: kantoku fix（--json なし）の終了コードが 0"
   fi
 
   # 別の写しで --json 付き
-  prepare "${D}/w2" "${at}" || { echo "NG: ${name}: 2 つ目の写しの準備に失敗" >&2; fail=1; return; }
+  if ! prepare "${D}/w2" "${at}"; then
+    echo "NG: ${name}: 2 つ目の写しの準備（準備 H と commit）に失敗"
+    fail=1
+    return
+  fi
   code2=0
   run_fix "${D}/w2" --json >"${D}/out.json" 2>"${D}/err2.txt" || code2=$?
   if [ "${code2}" -ne 0 ]; then
-    echo "NG: ${name}: kantoku fix（--json 付き）の終了コードが ${code2}" >&2
-    fail=1
+    echo "NG: ${name}: kantoku fix（--json 付き）の終了コードが ${code2}"
+    local_fail=1
   else
     echo "OK: ${name}: kantoku fix（--json 付き）の終了コードが 0"
   fi
 
   # 標準出力の検査
-  local_fail=0
   grep -v '^[[:space:]]*$' "${D}/out.txt" >"${D}/nonempty.txt" || true
   n="$(wc -l <"${D}/nonempty.txt" | tr -d ' ')"
   if [ "${n}" -lt 1 ]; then
-    echo "NG: ${name}: 標準出力に空でない行が無い" >&2
+    echo "NG: ${name}: 標準出力に空でない行が無い"
     local_fail=1
   else
     last="$(sed -n "${n}p" "${D}/nonempty.txt")"
     case "${last}" in
       "判定: merge してよい"*) echo "OK: ${name}: 最後の空でない行が「判定: merge してよい」で始まる" ;;
-      *) echo "NG: ${name}: 最後の空でない行が「判定: merge してよい」で始まらない: ${last}" >&2; local_fail=1 ;;
+      *) echo "NG: ${name}: 最後の空でない行が「判定: merge してよい」で始まらない: ${last}"; local_fail=1 ;;
     esac
   fi
 
@@ -112,21 +124,18 @@ check_case() {
   if [ -s "${D}/pb.txt" ]; then
     echo "OK: ${name}: 「通っていた」を含む行に session-handoff/s1-c2 がある"
     if grep -q -F '今回' "${D}/pb.txt"; then
-      echo "NG: ${name}: 「通っていた」と session-handoff/s1-c2 を含む行に「今回」がある" >&2
-      cat "${D}/pb.txt" >&2
+      echo "NG: ${name}: 「通っていた」と session-handoff/s1-c2 を含む行に「今回」がある"
       local_fail=1
     else
       echo "OK: ${name}: その行に「今回」が無い"
     fi
   else
-    echo "NG: ${name}: 「通っていた」と session-handoff/s1-c2 を含む行が無い" >&2
-    grep -F '通っていた' "${D}/out.txt" >&2 || true
+    echo "NG: ${name}: 「通っていた」と session-handoff/s1-c2 を含む行が無い"
     local_fail=1
   fi
 
   if grep -q -F '直す前から通っている' "${D}/out.txt"; then
-    echo "NG: ${name}: 「直す前から通っている」を含む行がある" >&2
-    grep -F '直す前から通っている' "${D}/out.txt" >&2
+    echo "NG: ${name}: 「直す前から通っている」を含む行がある"
     local_fail=1
   else
     echo "OK: ${name}: 「直す前から通っている」を含む行が無い"
@@ -137,7 +146,7 @@ check_case() {
   if [ "${got}" = "${want}" ]; then
     echo "OK: ${name}: JSON の {passed_before, passed_before_new} が ${want}"
   else
-    echo "NG: ${name}: JSON の {passed_before, passed_before_new} が ${got}（期待は ${want}）" >&2
+    echo "NG: ${name}: JSON の {passed_before, passed_before_new} が ${got}（期待は ${want}）"
     local_fail=1
   fi
 
@@ -145,6 +154,8 @@ check_case() {
     fail=1
     echo "--- ${name}: 標準出力（--json なし） ---" >&2
     cat "${D}/out.txt" >&2
+    echo "--- ${name}: 標準エラー（--json なし） ---" >&2
+    cat "${D}/err1.txt" >&2
   fi
 }
 

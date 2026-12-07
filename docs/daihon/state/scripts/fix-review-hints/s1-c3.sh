@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: fix-review-hints/s1-c3
-# def-hash: sha256:d0fbd0d526f96ad1c903d9050938b107d0b9f646b8dcfd5bc17f288f92c13358
-# 見本の台本 v2 を一時フォルダに写して git に入れ、session-handoff の修正ループを
-# モデルなし・決め打ちの開発役（touch fixed.txt）で --json 付きで回す。
+# def-hash: sha256:d6f0c47fd1f24dad10fa6d473f719ade848930f395e99fb590c72c3e3d728d99
+# 見本の台本 v2 を一時フォルダに写し、commit の前に準備 H（session-handoff/s1-c1 の
+# チェックの行・状態の記録・再実行用スクリプトを写しから除く）をしてから git に入れ、
+# session-handoff の修正ループをモデルなし・決め打ちの開発役（touch fixed.txt）で --json 付きで回す。
 # kantoku fix の終了コードが 0 で、jq -c '{passed_before, unchecked_before}' の出力が
 # {"passed_before":["session-handoff/s1-c2"],"unchecked_before":[]} であることを確かめる。
 
@@ -31,13 +32,20 @@ trap 'rm -rf "${d}"' EXIT
 
 w="${d}/try-fixhints3"
 out="${d}/try-fixhints3.json"
-cp -R "${ROOT}/Daihon/examples/v2" "${w}" || exit 1
+H="${d}/h"
+mkdir -p "${H}"
+cp -R "${ROOT}/Daihon/examples/v2" "${w}" || { echo "NG: 見本の写しに失敗"; exit 1; }
 (
   cd "${w}" &&
+    awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md >"${H}/sh.md" &&
+    cp "${H}/sh.md" daihon/scenarios/session-handoff.md &&
+    jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json >"${H}/sh.json" &&
+    cp "${H}/sh.json" daihon/state/scenarios/session-handoff.json &&
+    rm -f daihon/state/scripts/session-handoff/s1-c1.sh &&
     git init -q &&
     git add -A &&
     git -c user.name=t -c user.email=t@example.invalid commit -qm base
-) || { echo "NG: 写しの準備に失敗" >&2; exit 1; }
+) || { echo "NG: 写しの準備（準備 H と commit）に失敗"; exit 1; }
 
 code=0
 (
@@ -49,7 +57,7 @@ code=0
 
 fail=0
 if [ "${code}" -ne 0 ]; then
-  echo "NG: kantoku fix の終了コードが ${code}" >&2
+  echo "NG: kantoku fix の終了コードが ${code}"
   fail=1
 else
   echo "OK: kantoku fix の終了コードが 0"
@@ -60,9 +68,13 @@ got="$(jq -c '{passed_before, unchecked_before}' "${out}" 2>"${d}/jqerr.txt")"
 if [ "${got}" = "${expected}" ]; then
   echo "OK: jq の出力が ${expected}"
 else
-  echo "NG: jq の出力が期待と違う: ${got}" >&2
+  echo "NG: jq の出力が期待と違う: ${got}"
   cat "${d}/jqerr.txt" >&2
   fail=1
 fi
 
+if [ "${fail}" -ne 0 ]; then
+  echo "--- 標準エラー ---" >&2
+  tail -n 40 "${d}/err.txt" >&2
+fi
 exit "${fail}"

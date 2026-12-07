@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: fix-git-moves/s1-c1
-# def-hash: sha256:724be68c5c9aedf169a62438d73faf60260f185156461231fc58856fa908d59d
+# def-hash: sha256:212822faa1fe51b5fae4028e0df1b59116de60512fbe636e5651c49f9e047857
 # 偽の開発役が git stash と git stash pop を続けて打つ修正ループを、--json なしと --json 付きで
 # 別の写しで回し、締めに reset: moving to HEAD の行が出ること、git_moves に出ることを確かめる。
+# 写しは commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で session-handoff/s1-c1 を除く。
 
 ROOT="$(pwd)"
 
@@ -38,10 +39,23 @@ git stash pop -q
 touch fixed.txt
 EOF
 
+# 準備 H: 写しの session-handoff から s1-c1 を、チェックの行・状態の記録・再実行用スクリプトの 3 つとも除く
+prep_h() {
+  local h
+  h="$(mktemp -d "${D}/h.XXXXXX")" &&
+    awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' \
+      daihon/scenarios/session-handoff.md >"${h}/sh.md" &&
+    cp "${h}/sh.md" daihon/scenarios/session-handoff.md &&
+    jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json >"${h}/sh.json" &&
+    cp "${h}/sh.json" daihon/state/scenarios/session-handoff.json &&
+    rm -f daihon/state/scripts/session-handoff/s1-c1.sh
+}
+
 prepare() {
   local w="$1"
   cp -R "${ROOT}/Daihon/examples/v2" "${w}" &&
-    (cd "${w}" && echo base > notes.txt && git init -q && git add -A &&
+    (cd "${w}" && echo base > notes.txt && prep_h &&
+      git init -q && git add -A &&
       git -c user.name=t -c user.email=t@example.invalid commit -qm base)
 }
 
@@ -57,7 +71,7 @@ fail=0
 
 # 1 回目: --json なし
 if ! prepare "${D}/w"; then
-  echo "準備（1 つめの写し）に失敗した" >&2
+  echo "NG: 準備（1 つめの写し）に失敗した" >&2
   exit 1
 fi
 code=0
@@ -89,7 +103,7 @@ fi
 
 # 2 回目: 別の写しで --json 付き
 if ! prepare "${D}/w2"; then
-  echo "準備（2 つめの写し）に失敗した" >&2
+  echo "NG: 準備（2 つめの写し）に失敗した" >&2
   exit 1
 fi
 code=0
