@@ -129,6 +129,9 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
     let mut decisions = Vec::new();
     let mut questions = Vec::new();
     let mut changes: Vec<String> = Vec::new();
+    let mut fix_queue: Option<Vec<String>> = None;
+    // 頼んで足した行・変えた行のシナリオ（問答の id と、その問答に質問が残っているか）
+    let mut touched: Vec<Touched> = Vec::new();
 
     if !dir.is_dir() {
         errors.push(format!(
@@ -140,6 +143,7 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
             Value::Object(progress),
             Vec::new(),
             changes,
+            Vec::new(),
             page,
             errors,
         );
@@ -253,6 +257,12 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
         Ok(None) => {}
         Ok(Some(q)) => {
             let items: Vec<Value> = arr(&q, "queue").map(queue_item).collect();
+            fix_queue = Some(
+                items
+                    .iter()
+                    .map(|it| s(it, "scenario").to_string())
+                    .collect(),
+            );
             progress.insert("fix_queue".into(), Value::Array(items));
         }
         Err(e) => errors.push(e),
@@ -286,6 +296,7 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
             let since = now_unix - CHANGES_DAYS * 24 * 3600;
             for se in arr(&ss, "sessions") {
                 let sid = s(se, "session");
+                let open_questions = arr(se, "questions").next().is_some();
                 for q in arr(se, "questions") {
                     let qid = s(q, "id");
                     let mut summary = s(q, "question").to_string();
@@ -307,10 +318,23 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
                     // （sakka の changes は最後の回の分だけになる）。入口を通らない問答は控えが無く、今までどおり。
                     let kept = crate::ledger::load(home, &p.name, sid);
                     let latest = arr(se, "changes").filter_map(Value::as_str);
-                    for c in kept.iter().map(String::as_str).chain(latest) {
+                    let mine: Vec<String> = kept
+                        .iter()
+                        .map(String::as_str)
+                        .chain(latest)
+                        .map(str::to_string)
+                        .collect();
+                    for c in &mine {
                         if !changes.iter().any(|x| x == c) {
-                            changes.push(c.to_string());
+                            changes.push(c.clone());
                         }
+                    }
+                    for id in crate::ask::scenario_ids(&mine) {
+                        touched.push(Touched {
+                            scenario: id,
+                            session: sid.to_string(),
+                            open_questions,
+                        });
                     }
                 }
             }
@@ -318,11 +342,127 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
         Err(e) => errors.push(e),
     }
 
+    // いま順番待ちに入れられる行（入れるかどうかは kantoku の確かめる口で決め、入口は入れない）
+    let enqueue_ready = if r.missing.iter().any(|m| m == "kantoku") {
+        Vec::new()
+    } else {
+        ready_rows(dir, &touched, fix_queue.as_deref(), &mut errors)
+    };
+
     let mut all = approvals;
     all.extend(manuals);
     all.extend(decisions);
     all.extend(questions);
-    project_json(p, Value::Object(progress), all, changes, page, errors)
+    project_json(
+        p,
+        Value::Object(progress),
+        all,
+        changes,
+        enqueue_ready,
+        page,
+        errors,
+    )
+}
+
+/// 頼んで足した・変えたシナリオ 1 つ（どの問答で、その問答に質問が残っているか）。
+struct Touched {
+    scenario: String,
+    session: String,
+    open_questions: bool,
+}
+
+/// 入れるコマンド（人か秘書が打つ）。
+pub fn enqueue_command(scenario: &str, root: &Path) -> String {
+    format!(
+        "kantoku fix --enqueue {} --root {}",
+        sh_quote(scenario),
+        sh_quote(&root.to_string_lossy())
+    )
+}
+
+/// 候補を絞る（確かめる口を呼ぶ前）: 質問が残っている問答が足した・変えたシナリオと、
+/// 順番待ちにもう入っているシナリオを外す。同じシナリオは 1 回だけ（最初に見つけた問答）。
+fn candidates(touched: &[Touched], queued: &[String]) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = Vec::new();
+    for t in touched {
+        if out.iter().any(|(id, _)| *id == t.scenario) {
+            continue;
+        }
+        let blocked = touched
+            .iter()
+            .any(|u| u.scenario == t.scenario && u.open_questions);
+        if blocked || queued.contains(&t.scenario) {
+            continue;
+        }
+        out.push((t.scenario.clone(), t.session.clone()));
+    }
+    out
+}
+
+/// 候補ごとに `kantoku fix --enqueue <シナリオ> --check --json` を呼び、`would_add` のものだけを返す。
+/// 断り（`refused`）は終了コードが 0 でないが、出ないだけで、読めなかったものには数えない。
+fn ready_rows(
+    dir: &Path,
+    touched: &[Touched],
+    queue: Option<&[String]>,
+    errors: &mut Vec<String>,
+) -> Vec<Value> {
+    // 順番待ちが読めなかったときは、入っているかどうか分からないので出さない
+    let Some(queued) = queue else {
+        return Vec::new();
+    };
+    let root = dir.to_string_lossy().into_owned();
+    let mut out = Vec::new();
+    for (id, session) in candidates(touched, queued) {
+        let args = [
+            "fix",
+            "--enqueue",
+            id.as_str(),
+            "--check",
+            "--json",
+            "--root",
+            root.as_str(),
+        ];
+        match check_json(dir, "kantoku", &args) {
+            Ok(v) if s(&v, "outcome") == "would_add" => out.push(json!({
+                "scenario": id,
+                "session": session,
+                "next": enqueue_command(&id, dir),
+            })),
+            Ok(_) => {}
+            Err(e) => errors.push(e),
+        }
+    }
+    out
+}
+
+/// 道具を 1 回呼んで、終了コードによらず標準出力の JSON を読む（断りも JSON で答える口のため）。
+fn check_json(dir: &Path, tool: &str, args: &[&str]) -> Result<Value, String> {
+    let shown = format!("{tool} {}", args.join(" "));
+    let out = Command::new(tool)
+        .args(args)
+        .current_dir(dir)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .map_err(|e| format!("{shown} を起動できません: {e}"))?;
+    serde_json::from_slice(&out.stdout).map_err(|_| {
+        let err = String::from_utf8_lossy(&out.stderr);
+        let first = err
+            .lines()
+            .map(str::trim)
+            .find(|l| !l.is_empty())
+            .unwrap_or("");
+        format!(
+            "{shown} の出力が JSON として読めません（終了コード {}）: {}",
+            out.status
+                .code()
+                .map(|c| c.to_string())
+                .unwrap_or_else(|| "（シグナル）".into()),
+            one_line(first, 200)
+        )
+    })
 }
 
 fn queue_item(q: &Value) -> Value {
@@ -351,6 +491,7 @@ fn project_json(
     progress: Value,
     waiting: Vec<Value>,
     changes: Vec<String>,
+    enqueue_ready: Vec<Value>,
     page: String,
     errors: Vec<String>,
 ) -> Value {
@@ -360,6 +501,7 @@ fn project_json(
         "progress": progress,
         "waiting": waiting,
         "changes": changes,
+        "enqueue_ready": enqueue_ready,
         "page": page,
         "error": if errors.is_empty() { Value::Null } else { Value::String(errors.join("; ")) },
     })
@@ -477,6 +619,24 @@ pub fn render(projects: &[Value]) -> String {
                 ));
             }
         }
+        if let Some(ready) = p.get("enqueue_ready").and_then(Value::as_array) {
+            if ready.is_empty() {
+                o.push_str("  順番待ちに入れられる行: なし\n");
+            } else {
+                o.push_str(&format!(
+                    "  順番待ちに入れられる行（{} 件。入口は入れない。読んで、人か秘書が「入れる」のコマンドを打つ）:\n",
+                    ready.len()
+                ));
+                for it in ready {
+                    o.push_str(&format!(
+                        "    {}（問答 {}）\n       入れる: {}\n",
+                        s(it, "scenario"),
+                        s(it, "session"),
+                        s(it, "next")
+                    ));
+                }
+            }
+        }
         let proxy: Vec<&Value> = p
             .get("proxy_answers")
             .and_then(Value::as_array)
@@ -546,6 +706,52 @@ mod tests {
         let v = collect(&p, Path::new("/nonexistent/gekidan-home"), 0);
         assert!(v["error"].as_str().unwrap().contains("見つかりません"));
         assert!(v["page"].as_str().unwrap().contains("daihon view"));
+    }
+
+    fn t(scenario: &str, session: &str, open: bool) -> Touched {
+        Touched {
+            scenario: scenario.into(),
+            session: session.into(),
+            open_questions: open,
+        }
+    }
+
+    #[test]
+    fn candidates_skip_open_questions_and_queued_rows() {
+        let touched = vec![
+            t("a", "s1", false),
+            t("b", "s2", true),
+            t("c", "s3", false),
+            t("c", "s4", true),
+            t("d", "s5", false),
+            t("a", "s6", false),
+        ];
+        let got = candidates(&touched, &["d".to_string()]);
+        assert_eq!(got, vec![("a".to_string(), "s1".to_string())]);
+    }
+
+    #[test]
+    fn the_enqueue_command_quotes_the_folder() {
+        assert_eq!(
+            enqueue_command("session-rename", Path::new("/tmp/a b")),
+            "kantoku fix --enqueue session-rename --root '/tmp/a b'"
+        );
+    }
+
+    #[test]
+    fn ready_rows_are_rendered_apart_from_waiting() {
+        let v = json!([{
+            "name": "app", "path": "/tmp/app", "progress": {}, "waiting": [], "changes": [],
+            "enqueue_ready": [{"scenario": "x", "session": "s1", "next": "kantoku fix --enqueue x --root /tmp/app"}],
+            "page": "p", "error": null
+        }]);
+        let out = render(v.as_array().unwrap());
+        assert!(out.contains("順番待ちに入れられる行（1 件"), "{out}");
+        assert!(
+            out.contains("kantoku fix --enqueue x --root /tmp/app"),
+            "{out}"
+        );
+        assert!(out.contains("自分待ち: なし"), "{out}");
     }
 
     #[test]
