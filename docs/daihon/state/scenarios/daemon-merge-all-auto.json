@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:19:26+09:00",
+        "at": "2026-12-08T06:50:47+09:00",
         "def_hash": "sha256:384a4796c2008b886a8569144ebd27abd3c09c5028ffb81ede255a95cc251964",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c1.sh",
@@ -14,19 +14,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T13:42:42+09:00",
-          "def_hash": "sha256:384a4796c2008b886a8569144ebd27abd3c09c5028ffb81ede255a95cc251964",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: last.unpassed に session-handoff/s1-c1 が無い（null）（強いモデルの所見: 直しは dev に入らずに auto-fix/session-handoff に残り（outcome kept・failures 1・dev は 1 commit・fixed.txt はブランチにだけある）、ここまでは期待どおり。ただ、st.json の last に unpassed が無く（null）、notifications.jsonl にも merge_blocked で session-handoff/s1-c1 を含む行が無い。Kantoku のソースに、担当のシナリオの自動のチェックを数える処理がまだ無い）",
-            "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: last.unpassed に session-handoff/s1-c1 が無い（null）\nNG: .kantoku/notifications.jsonl に data.reason が merge_blocked で session-handoff/s1-c1 を含む行が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -217,6 +204,16 @@
             "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:19:26+09:00",
+          "def_hash": "sha256:384a4796c2008b886a8569144ebd27abd3c09c5028ffb81ede255a95cc251964",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -224,7 +221,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:19:33+09:00",
+        "at": "2026-12-08T06:50:55+09:00",
         "def_hash": "sha256:b898bc46fe73fa46f17f6a7858bc3382fd65ca3ba9112c0e5e0b36c1d34d962e",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c2.sh",
@@ -232,19 +229,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T13:44:20+09:00",
-          "def_hash": "sha256:b898bc46fe73fa46f17f6a7858bc3382fd65ca3ba9112c0e5e0b36c1d34d962e",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: last.unpassed が配列でない（null）（強いモデルの所見: 準備 B と準備 H のあとデーモンを動かすと、last.outcome は merged、dev の先頭の親は 2 つ、dev に fixed.txt があったが、st.json の .auto_fix.repos[0].last に unpassed が無かった（null）。ソースにもまだ作られていない（2 回とも同じ結果））",
-            "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: last.unpassed が配列でない（null）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -435,6 +419,16 @@
             "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:19:33+09:00",
+          "def_hash": "sha256:b898bc46fe73fa46f17f6a7858bc3382fd65ca3ba9112c0e5e0b36c1d34d962e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -442,7 +436,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:19:33+09:00",
+        "at": "2026-12-08T06:50:55+09:00",
         "def_hash": "sha256:1f40921d64f71dd30f80a8800286b7953f128258d4011daf28543a3949e78b92",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s2-c1.sh",
@@ -655,6 +649,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T05:45:51+09:00",
+          "def_hash": "sha256:1f40921d64f71dd30f80a8800286b7953f128258d4011daf28543a3949e78b92",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 日本語・英語の節とも条件が書いてあり、英語の README のコードブロックの外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:19:33+09:00",
           "def_hash": "sha256:1f40921d64f71dd30f80a8800286b7953f128258d4011daf28543a3949e78b92",
           "evidence": {
             "script": "docs/daihon/state/scripts/daemon-merge-all-auto/s2-c1.sh",
