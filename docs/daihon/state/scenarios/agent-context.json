@@ -6,57 +6,145 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:37:27+09:00",
+        "at": "2026-12-07T13:21:20+09:00",
         "def_hash": "sha256:62e0c068b9de8fba2a572a6e98ccf6c05ce882b2c06c36bddd41049ad9b4729a",
         "evidence": {
-          "summary": "見本 v2 の写しで `daihon context --scenario done-notify --for worker` が終了コード 0 で終わり、「担当シナリオ: done-notify」、優先度 P1・ペルソナ @solo-dev・状態「人の確認待ち」、「プロジェクトの目的」、概要と要件 r1・r2、5 つのチェックの操作・期待・状態（通過 3 つ・未検証 2 つ）が出て、最後の行に作業エージェントは台本ディレクトリに書き込まないという決まりが出た",
           "script": "docs/daihon/state/scripts/agent-context/s1-c1.sh",
           "exit_code": 0
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:37:27+09:00",
+          "def_hash": "sha256:62e0c068b9de8fba2a572a6e98ccf6c05ce882b2c06c36bddd41049ad9b4729a",
+          "evidence": {
+            "summary": "見本 v2 の写しで `daihon context --scenario done-notify --for worker` が終了コード 0 で終わり、「担当シナリオ: done-notify」、優先度 P1・ペルソナ @solo-dev・状態「人の確認待ち」、「プロジェクトの目的」、概要と要件 r1・r2、5 つのチェックの操作・期待・状態（通過 3 つ・未検証 2 つ）が出て、最後の行に作業エージェントは台本ディレクトリに書き込まないという決まりが出た",
+            "script": "docs/daihon/state/scripts/agent-context/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:00+09:00",
+          "def_hash": "sha256:62e0c068b9de8fba2a572a6e98ccf6c05ce882b2c06c36bddd41049ad9b4729a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-context/s1-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
     },
     "s1-c2": {
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:38:09+09:00",
+        "at": "2026-12-07T13:21:20+09:00",
         "def_hash": "sha256:8e4ed047370c707c672922252d69e22ff035e21c4ede4c54bfd0e5e2ef429347",
         "evidence": {
-          "summary": "見本 examples/v2 の写しで `daihon context --scenario done-notify --for worker | grep -c 'sample-cli init\\|sample-cli handoff'` を実行すると `0` と出た（daihon context は終了コード 0。見本の session-start・session-handoff にはこの手順があるが、出力には入っていない）",
           "script": "docs/daihon/state/scripts/agent-context/s1-c2.sh",
           "exit_code": 0
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:38:09+09:00",
+          "def_hash": "sha256:8e4ed047370c707c672922252d69e22ff035e21c4ede4c54bfd0e5e2ef429347",
+          "evidence": {
+            "summary": "見本 examples/v2 の写しで `daihon context --scenario done-notify --for worker | grep -c 'sample-cli init\\|sample-cli handoff'` を実行すると `0` と出た（daihon context は終了コード 0。見本の session-start・session-handoff にはこの手順があるが、出力には入っていない）",
+            "script": "docs/daihon/state/scripts/agent-context/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:01+09:00",
+          "def_hash": "sha256:8e4ed047370c707c672922252d69e22ff035e21c4ede4c54bfd0e5e2ef429347",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-context/s1-c2.sh",
+            "exit_code": 0
+          }
+        }
+      ]
     },
     "s1-c3": {
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:38:45+09:00",
+        "at": "2026-12-07T13:21:21+09:00",
         "def_hash": "sha256:89f10e30f43edf3d36b296e00fda3bebf2198b3b21524ef9e4c68fa3ed32a802",
         "evidence": {
-          "summary": "examples/v2 の写しで担当を決めずに `daihon context` を実行すると、終了コード 0 で先頭に「# 担当シナリオ: session-start — 作業セッションを作り、一覧で確かめる」と出た",
           "script": "docs/daihon/state/scripts/agent-context/s1-c3.sh",
           "exit_code": 0
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:38:45+09:00",
+          "def_hash": "sha256:89f10e30f43edf3d36b296e00fda3bebf2198b3b21524ef9e4c68fa3ed32a802",
+          "evidence": {
+            "summary": "examples/v2 の写しで担当を決めずに `daihon context` を実行すると、終了コード 0 で先頭に「# 担当シナリオ: session-start — 作業セッションを作り、一覧で確かめる」と出た",
+            "script": "docs/daihon/state/scripts/agent-context/s1-c3.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:01+09:00",
+          "def_hash": "sha256:89f10e30f43edf3d36b296e00fda3bebf2198b3b21524ef9e4c68fa3ed32a802",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-context/s1-c3.sh",
+            "exit_code": 0
+          }
+        }
+      ]
     },
     "s1-c4": {
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:39:21+09:00",
+        "at": "2026-12-07T13:21:21+09:00",
         "def_hash": "sha256:930f59ed62b1834181f27bb537eae8455e64418634b8ce46716489388ec81f32",
         "evidence": {
-          "summary": "見本 v2 の写しで `daihon context --scenario done-notify --json` を走らせると、purpose・overview・requirements・steps を持つ JSON が終了コード 0 で出た。`daihon context --scenario nobody` は終了コード 1 で「シナリオ `nobody` がありません」と出た。",
           "script": "docs/daihon/state/scripts/agent-context/s1-c4.sh",
           "exit_code": 0
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:39:21+09:00",
+          "def_hash": "sha256:930f59ed62b1834181f27bb537eae8455e64418634b8ce46716489388ec81f32",
+          "evidence": {
+            "summary": "見本 v2 の写しで `daihon context --scenario done-notify --json` を走らせると、purpose・overview・requirements・steps を持つ JSON が終了コード 0 で出た。`daihon context --scenario nobody` は終了コード 1 で「シナリオ `nobody` がありません」と出た。",
+            "script": "docs/daihon/state/scripts/agent-context/s1-c4.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:01+09:00",
+          "def_hash": "sha256:930f59ed62b1834181f27bb537eae8455e64418634b8ce46716489388ec81f32",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-context/s1-c4.sh",
+            "exit_code": 0
+          }
+        }
+      ]
     }
   }
 }

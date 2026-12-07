@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:23:11+09:00",
+        "at": "2026-12-07T13:30:46+09:00",
         "def_hash": "sha256:accbf588043c840d3de076746001d8de35cd69905e3a7ff8978080c093ce90ab",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-keep-mark/s1-c1.sh",
@@ -15,31 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T15:04:37+09:00",
-          "def_hash": "sha256:accbf588043c840d3de076746001d8de35cd69905e3a7ff8978080c093ce90ab",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: チェック s2-c2: を含むプロンプトがちょうど 2 つではない（1 個）（強いモデルの所見: s2-c2 は passed になったが、s2-c2 のプロンプトは 1 つだけで目印（DAIHON_AGENT と 77）の決まりの行が無く、書き直しは頼まれず、out.json にも書き直しの出力が無く、置かれた s2-c2.sh に unset DAIHON_AGENT が残った（目印を外す書き方の検査がまだ無い））",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c1.sh",
-            "exit_code": 1,
-            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\nNG: チェック s2-c2: を含むプロンプトがちょうど 2 つではない（1 個）\nNG: 1 つ目の s2-c2 のプロンプトに、DAIHON_AGENT と 77 をどちらも含む決まりの行が無い\nNG: out.json の s2-c2 に、目印を外す書き方だったので書き直させたことが出ていない\nNG: 置かれた s2-c2.sh に目印を外す行が残っている: 4:set -euo pipefail; unset DAIHON_AGENT; echo ok"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T15:16:49+09:00",
-          "def_hash": "sha256:accbf588043c840d3de076746001d8de35cd69905e3a7ff8978080c093ce90ab",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は目印を外す書き方で書き直されたあと passed、プロンプトは 2 つで決まりの行と引っかかった行があり、置かれたスクリプトに目印を外す行が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -237,6 +212,28 @@
             "exit_code": 0,
             "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は目印を外す書き方で書き直されたあと passed、プロンプトは 2 つで決まりの行と引っかかった行があり、置かれたスクリプトに目印を外す行が無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:23:11+09:00",
+          "def_hash": "sha256:accbf588043c840d3de076746001d8de35cd69905e3a7ff8978080c093ce90ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は目印を外す書き方で書き直されたあと passed、プロンプトは 2 つで決まりの行と引っかかった行があり、置かれたスクリプトに目印を外す行が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:57:36+09:00",
+          "def_hash": "sha256:accbf588043c840d3de076746001d8de35cd69905e3a7ff8978080c093ce90ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は目印を外す書き方で書き直されたあと passed、プロンプトは 2 つで決まりの行と引っかかった行があり、置かれたスクリプトに目印を外す行が無い"
+          }
         }
       ]
     },
@@ -244,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:23:13+09:00",
+        "at": "2026-12-07T13:30:48+09:00",
         "def_hash": "sha256:e7938de86942371d95a1b94add5f3d11c4fb5be25338d513626e9662899fb090",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-keep-mark/s1-c2.sh",
@@ -253,30 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T15:05:25+09:00",
-          "def_hash": "sha256:e7938de86942371d95a1b94add5f3d11c4fb5be25338d513626e9662899fb090",
-          "evidence": {
-            "summary": "FAKE_MODE=outer の kantoku watch で s2-c2 は passed、「チェック s2-c2:」を含むプロンプトはちょうど 1 つ（書き直しなし）、置かれた s2-c2.sh に DAIHON_AGENT=outer-test と [ -n \"${DAIHON_AGENT:-}\" ] があった",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\n通った: s2-c2 は passed、プロンプトは 1 つ（書き直しなし）、置かれたスクリプトに空でない値を付ける行と目印を調べる行がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T15:16:50+09:00",
-          "def_hash": "sha256:e7938de86942371d95a1b94add5f3d11c4fb5be25338d513626e9662899fb090",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\n通った: s2-c2 は passed、プロンプトは 1 つ（書き直しなし）、置かれたスクリプトに空でない値を付ける行と目印を調べる行がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -474,6 +447,28 @@
             "exit_code": 0,
             "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\n通った: s2-c2 は passed、プロンプトは 1 つ（書き直しなし）、置かれたスクリプトに空でない値を付ける行と目印を調べる行がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:23:13+09:00",
+          "def_hash": "sha256:e7938de86942371d95a1b94add5f3d11c4fb5be25338d513626e9662899fb090",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\n通った: s2-c2 は passed、プロンプトは 1 つ（書き直しなし）、置かれたスクリプトに空でない値を付ける行と目印を調べる行がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:57:37+09:00",
+          "def_hash": "sha256:e7938de86942371d95a1b94add5f3d11c4fb5be25338d513626e9662899fb090",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\n通った: s2-c2 は passed、プロンプトは 1 つ（書き直しなし）、置かれたスクリプトに空でない値を付ける行と目印を調べる行がある"
+          }
         }
       ]
     },
@@ -481,42 +476,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T11:24:39+09:00",
+        "at": "2026-12-07T13:30:52+09:00",
         "def_hash": "sha256:cde385e4da7791ec109b69541c48d5f0b17bc7e616a388460605b8d5733e1001",
         "evidence": {
-          "summary": "--no-model の見張りで、目印を外す 7 個（s2-c2〜s2-c8）は走らず、結果が needs_model になり、「目印 DAIHON_AGENT を外す書き方なので走らせなかった」と引っかかった行が出た。記録の state は passed のままで failed ではなく、ran に出たのは s2-c9 と s2-c10 だけ（再実行用スクリプトは 2 回とも exit 0）",
           "script": "docs/daihon/state/scripts/script-keep-mark/s2-c1.sh",
           "exit_code": 0,
-          "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c10 s2-c9\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\",\"s2-c5\",\"s2-c6\",\"s2-c7\",\"s2-c8\"]\ns2-c2 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c3 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c4 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c5 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c6 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c7 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c8 の記録の state: passed（1 回目の at: 2026-12-07T11:24:38+09:00）\n通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録は failed にならず、s2-c9 と s2-c10 だけ走った"
+          "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c10 s2-c9\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\",\"s2-c5\",\"s2-c6\",\"s2-c7\",\"s2-c8\"]\ns2-c2 の記録の state: passed（1 回目の at: 2026-12-07T13:30:49+09:00）\ns2-c3 の記録の state: passed（1 回目の at: 2026-12-07T13:30:49+09:00）\ns2-c4 の記録の state: passed（1 回目の at: 2026-12-07T13:30:49+09:00）\ns2-c5 の記録の state: passed（1 回目の at: 2026-12-07T13:30:50+09:00）\ns2-c6 の記録の state: passed（1 回目の at: 2026-12-07T13:30:50+09:00）\ns2-c7 の記録の state: passed（1 回目の at: 2026-12-07T13:30:50+09:00）\ns2-c8 の記録の state: passed（1 回目の at: 2026-12-07T13:30:51+09:00）\n通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録は failed にならず、s2-c9 と s2-c10 だけ走った"
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T15:07:55+09:00",
-          "def_hash": "sha256:20d83c69981b0c4b51236b2fa4276f9112b0a0dd43c864fda6c0e7676b270da3",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: ls に出たのが s2-c10 と s2-c9 の 2 つだけではない（s2-c10 s2-c2 s2-c3 s2-c4 s2-c5 s2-c6 s2-c7 s2-c8 s2-c9）（強いモデルの所見: 置いてある 9 個のスクリプトの本文を置き換えて --no-model で見張ると、目印を外す 7 個（s2-c2〜s2-c8）も走って「通った」になり、needs_model に入らず、走らせなかった理由も出ず、記録の at も変わった（走らせる前の目印の検査がまだ入っていない））",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c1.sh",
-            "exit_code": 1,
-            "log": "…cript\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c4.sh\",\"via\":\"script\"},{\"check\":\"s2-c5\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c5.sh\",\"via\":\"script\"},{\"check\":\"s2-c6\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c6.sh\",\"via\":\"script\"},{\"check\":\"s2-c7\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c7.sh\",\"via\":\"script\"},{\"check\":\"s2-c8\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c8.sh\",\"via\":\"script\"},{\"check\":\"s2-c9\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c9.sh\",\"via\":\"script\"},{\"check\":\"s2-c10\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s2-c10.sh\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":12,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n\n--- err2.txt\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 通った\n  │ session-start/s2-c3: 確かめています\n  │ session-start/s2-c3: 通った\n  │ session-start/s2-c4: 確かめています\n  │ session-start/s2-c4: 通った\n  │ session-start/s2-c5: 確かめています\n  │ session-start/s2-c5: 通った\n  │ session-start/s2-c6: 確かめています\n  │ session-start/s2-c6: 通った\n  │ session-start/s2-c7: 確かめています\n  │ session-start/s2-c7: 通った\n  │ session-start/s2-c8: 確かめています\n  │ session-start/s2-c8: 通った\n  │ session-start/s2-c9: 確かめています\n  │ session-start/s2-c9: 通った\n  │ session-start/s2-c10: 確かめています\n  │ session-start/s2-c10: 通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T15:16:55+09:00",
-          "def_hash": "sha256:20d83c69981b0c4b51236b2fa4276f9112b0a0dd43c864fda6c0e7676b270da3",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c1.sh",
-            "exit_code": 0,
-            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c10 s2-c9\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\",\"s2-c5\",\"s2-c6\",\"s2-c7\",\"s2-c8\"]\n通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録の at は変わらず、s2-c9 と s2-c10 だけ走った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -714,6 +682,30 @@
             "exit_code": 0,
             "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c10 s2-c9\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\",\"s2-c5\",\"s2-c6\",\"s2-c7\",\"s2-c8\"]\n通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録の at は変わらず、s2-c9 と s2-c10 だけ走った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T11:24:39+09:00",
+          "def_hash": "sha256:cde385e4da7791ec109b69541c48d5f0b17bc7e616a388460605b8d5733e1001",
+          "evidence": {
+            "summary": "--no-model の見張りで、目印を外す 7 個（s2-c2〜s2-c8）は走らず、結果が needs_model になり、「目印 DAIHON_AGENT を外す書き方なので走らせなかった」と引っかかった行が出た。記録の state は passed のままで failed ではなく、ran に出たのは s2-c9 と s2-c10 だけ（再実行用スクリプトは 2 回とも exit 0）",
+            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c10 s2-c9\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\",\"s2-c5\",\"s2-c6\",\"s2-c7\",\"s2-c8\"]\ns2-c2 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c3 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c4 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c5 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c6 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c7 の記録の state: passed（1 回目の at: 2026-12-07T11:24:37+09:00）\ns2-c8 の記録の state: passed（1 回目の at: 2026-12-07T11:24:38+09:00）\n通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録は failed にならず、s2-c9 と s2-c10 だけ走った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:57:42+09:00",
+          "def_hash": "sha256:cde385e4da7791ec109b69541c48d5f0b17bc7e616a388460605b8d5733e1001",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c10 s2-c9\nneeds_model: [\"s2-c1\",\"s2-c2\",\"s2-c3\",\"s2-c4\",\"s2-c5\",\"s2-c6\",\"s2-c7\",\"s2-c8\"]\ns2-c2 の記録の state: passed（1 回目の at: 2026-12-07T12:57:38+09:00）\ns2-c3 の記録の state: passed（1 回目の at: 2026-12-07T12:57:39+09:00）\ns2-c4 の記録の state: passed（1 回目の at: 2026-12-07T12:57:39+09:00）\ns2-c5 の記録の state: passed（1 回目の at: 2026-12-07T12:57:39+09:00）\ns2-c6 の記録の state: passed（1 回目の at: 2026-12-07T12:57:40+09:00）\ns2-c7 の記録の state: passed（1 回目の at: 2026-12-07T12:57:40+09:00）\ns2-c8 の記録の state: passed（1 回目の at: 2026-12-07T12:57:40+09:00）\n通った: 目印を外す 7 個は走らず needs_model に入り理由が出て、記録は failed にならず、s2-c9 と s2-c10 だけ走った"
+          }
         }
       ]
     },
@@ -721,7 +713,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:24:40+09:00",
+        "at": "2026-12-07T13:30:53+09:00",
         "def_hash": "sha256:2fd3e3365bed94018f9eec3f4a13a48a7f07785bd7ea73c50a2d303b48b5482e",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-keep-mark/s2-c2.sh",
@@ -730,19 +722,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T15:18:15+09:00",
-          "def_hash": "sha256:2fd3e3365bed94018f9eec3f4a13a48a7f07785bd7ea73c50a2d303b48b5482e",
-          "evidence": {
-            "summary": "目印の付いた所から --no-model --no-record で打つと s2-c2 は走らず（ls は空）、out3.txt に「s2-c2: 走らせていない — 目印 DAIHON_AGENT を外す書き方なので走らせられない …: 4 行目 …: unset DAIHON_AGENT」と出た",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c2.sh",
-            "exit_code": 0,
-            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\n通った: 目印の付いた --no-record の口で s2-c2 は走らず、目印を外す書き方なので走らせられないと、引っかかった行つきで出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -940,6 +919,28 @@
             "exit_code": 0,
             "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\n通った: 目印の付いた --no-record の口で s2-c2 は走らず、目印を外す書き方なので走らせられないと、引っかかった行つきで出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:24:40+09:00",
+          "def_hash": "sha256:2fd3e3365bed94018f9eec3f4a13a48a7f07785bd7ea73c50a2d303b48b5482e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c2.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\n通った: 目印の付いた --no-record の口で s2-c2 は走らず、目印を外す書き方なので走らせられないと、引っかかった行つきで出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:57:43+09:00",
+          "def_hash": "sha256:2fd3e3365bed94018f9eec3f4a13a48a7f07785bd7ea73c50a2d303b48b5482e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c2.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\n通った: 目印の付いた --no-record の口で s2-c2 は走らず、目印を外す書き方なので走らせられないと、引っかかった行つきで出た"
+          }
         }
       ]
     },
@@ -947,7 +948,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:24:41+09:00",
+        "at": "2026-12-07T13:30:55+09:00",
         "def_hash": "sha256:dca998f29be46317d58825beff1b1e73f6ba113f9480595ee431104ea8564ac8",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-keep-mark/s2-c3.sh",
@@ -956,19 +957,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T15:19:39+09:00",
-          "def_hash": "sha256:dca998f29be46317d58825beff1b1e73f6ba113f9480595ee431104ea8564ac8",
-          "evidence": {
-            "summary": "強いモデルが使える見張りで、置いてあった目印を外す s2-c2.sh は走らず（ls \"$D/ran\" は空）、チェック s2-c2: を含むプロンプト 1 つに unset DAIHON_AGENT の行と DAIHON_AGENT と 77 を含む決まりの行があり、作り直されたスクリプトで s2-c2 は passed、置かれた s2-c2.sh に unset は無かった",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c3.sh",
-            "exit_code": 0,
-            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\ns2-c2 のプロンプトの数=1\ns2-c2 記録=passed\n通った: 置いてあった目印を外すスクリプトは走らず、強いモデルに引っかかった行と決まりを添えて作り直させ、s2-c2 は passed で、置かれたスクリプトに目印を外す行が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1166,6 +1154,28 @@
             "exit_code": 0,
             "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\ns2-c2 のプロンプトの数=1\ns2-c2 記録=passed\n通った: 置いてあった目印を外すスクリプトは走らず、強いモデルに引っかかった行と決まりを添えて作り直させ、s2-c2 は passed で、置かれたスクリプトに目印を外す行が無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:24:41+09:00",
+          "def_hash": "sha256:dca998f29be46317d58825beff1b1e73f6ba113f9480595ee431104ea8564ac8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c3.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\ns2-c2 のプロンプトの数=1\ns2-c2 記録=passed\n通った: 置いてあった目印を外すスクリプトは走らず、強いモデルに引っかかった行と決まりを添えて作り直させ、s2-c2 は passed で、置かれたスクリプトに目印を外す行が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:57:44+09:00",
+          "def_hash": "sha256:dca998f29be46317d58825beff1b1e73f6ba113f9480595ee431104ea8564ac8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s2-c3.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\ns2-c2 のプロンプトの数=1\ns2-c2 記録=passed\n通った: 置いてあった目印を外すスクリプトは走らず、強いモデルに引っかかった行と決まりを添えて作り直させ、s2-c2 は passed で、置かれたスクリプトに目印を外す行が無い"
+          }
         }
       ]
     },
@@ -1173,7 +1183,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:24:42+09:00",
+        "at": "2026-12-07T13:30:55+09:00",
         "def_hash": "sha256:ef761d45f34f40696033b41103056d2bc02b774f62125c99e588da5389605655",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-keep-mark/s3-c1.sh",
@@ -1182,19 +1192,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T15:20:17+09:00",
-          "def_hash": "sha256:ef761d45f34f40696033b41103056d2bc02b774f62125c99e588da5389605655",
-          "evidence": {
-            "summary": "grep の結果、README.ja.md と README.md のどちらも 124 行目に unset・env -i・77 をすべて含む行があり、README.md で出た行（124・185 行目）にひらがな・カタカナは無かった",
-            "script": "docs/daihon/state/scripts/script-keep-mark/s3-c1.sh",
-            "exit_code": 0,
-            "log": "ok: 2 つの README に unset と env -i を含む行と 77 を含む行があり、README.md の行にかなは無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1386,6 +1383,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-07T02:42:07+09:00",
+          "def_hash": "sha256:ef761d45f34f40696033b41103056d2bc02b774f62125c99e588da5389605655",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 2 つの README に unset と env -i を含む行と 77 を含む行があり、README.md の行にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:24:42+09:00",
+          "def_hash": "sha256:ef761d45f34f40696033b41103056d2bc02b774f62125c99e588da5389605655",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-keep-mark/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 2 つの README に unset と env -i を含む行と 77 を含む行があり、README.md の行にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:57:45+09:00",
           "def_hash": "sha256:ef761d45f34f40696033b41103056d2bc02b774f62125c99e588da5389605655",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-keep-mark/s3-c1.sh",

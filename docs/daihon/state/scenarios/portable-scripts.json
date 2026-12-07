@@ -6,76 +6,205 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:15:34+09:00",
+        "at": "2026-12-07T13:18:45+09:00",
         "def_hash": "sha256:f68be740f66ef24e0c79c49859bcb2b2e9b2dad48ad66384a67b09f3e2ef28fa",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない（強いモデルの所見: Sakka の origin/main の skills/sakka/SKILL.md には「OS に依存するコマンドを避ける」も「別の OS では終了コード 77 で抜ける」も書いていない（チェックの書き方の節に無く、ファイル全体にも「77」が無い。origin/dev にもまだ無い））",
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない",
           "script": "docs/daihon/state/scripts/portable-scripts/s1-c1.sh",
           "exit_code": 1,
           "log": "NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない\nNG: SKILL.md（origin/main）に、別の OS では終了コード 77 で抜ける決まりが書いていない"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:15:34+09:00",
+          "def_hash": "sha256:f68be740f66ef24e0c79c49859bcb2b2e9b2dad48ad66384a67b09f3e2ef28fa",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない（強いモデルの所見: Sakka の origin/main の skills/sakka/SKILL.md には「OS に依存するコマンドを避ける」も「別の OS では終了コード 77 で抜ける」も書いていない（チェックの書き方の節に無く、ファイル全体にも「77」が無い。origin/dev にもまだ無い））",
+            "script": "docs/daihon/state/scripts/portable-scripts/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない\nNG: SKILL.md（origin/main）に、別の OS では終了コード 77 で抜ける決まりが書いていない"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-07T12:45:31+09:00",
+          "def_hash": "sha256:f68be740f66ef24e0c79c49859bcb2b2e9b2dad48ad66384a67b09f3e2ef28fa",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない",
+            "script": "docs/daihon/state/scripts/portable-scripts/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない\nNG: SKILL.md（origin/main）に、別の OS では終了コード 77 で抜ける決まりが書いていない"
+          }
+        }
+      ]
     },
     "s1-c2": {
       "result": {
         "state": "failed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:16:26+09:00",
+        "at": "2026-12-07T13:18:47+09:00",
         "def_hash": "sha256:dc04c6347eb859e79adefbdefbdf93f11adc3479c07608be3850e8f88ce85dac",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い（強いモデルの所見: Kantoku origin/dev の strong.rs と、指示の文に組み込まれる lint.rs・agent_runs.rs のどこにも「OS に依存するコマンドを避ける」「別の OS では終了コード 77 で抜ける」の決まりが無い）",
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い",
           "script": "docs/daihon/state/scripts/portable-scripts/s1-c2.sh",
           "exit_code": 1,
           "log": "NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い\nNG: 指示の文に「別の OS では終了コード 77 で抜ける」決まりが無い"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:16:26+09:00",
+          "def_hash": "sha256:dc04c6347eb859e79adefbdefbdf93f11adc3479c07608be3850e8f88ce85dac",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い（強いモデルの所見: Kantoku origin/dev の strong.rs と、指示の文に組み込まれる lint.rs・agent_runs.rs のどこにも「OS に依存するコマンドを避ける」「別の OS では終了コード 77 で抜ける」の決まりが無い）",
+            "script": "docs/daihon/state/scripts/portable-scripts/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い\nNG: 指示の文に「別の OS では終了コード 77 で抜ける」決まりが無い"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-07T12:45:34+09:00",
+          "def_hash": "sha256:dc04c6347eb859e79adefbdefbdf93f11adc3479c07608be3850e8f88ce85dac",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い",
+            "script": "docs/daihon/state/scripts/portable-scripts/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い\nNG: 指示の文に「別の OS では終了コード 77 で抜ける」決まりが無い"
+          }
+        }
+      ]
     },
     "s2-c1": {
       "result": {
         "state": "failed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:16:54+09:00",
+        "at": "2026-12-07T13:18:48+09:00",
         "def_hash": "sha256:e43f9afae044dd4c00c55096bcca1fdabed298f7c9ffcc626651bc8db28ec48c",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: grep が何か出した（142 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（強いモデルの所見: grep が 142 行を出し終了コード 0（browser-view の再実行用スクリプト約 20 個とチェックの文 6 個に textutil が残る）。portable-scripts.md 自身のチェックの文やメモにも textutil があり、今の定義では置き換えを終えても通らない）",
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: grep が何か出した（145 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた",
           "script": "docs/daihon/state/scripts/portable-scripts/s2-c1.sh",
           "exit_code": 1,
-          "log": "NG: grep が何か出した（142 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（s4-c5 はまだ記録が無いので、確かめ直しの手間は増えない）。`sed` で文字にすると、`textutil` と違って `<style>`・`<script>` の中身も残る。）"
+          "log": "NG: grep が何か出した（145 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（s4-c5 はまだ記録が無いので、確かめ直しの手間は増えない）。`sed` で文字にすると、`textutil` と違って `<style>`・`<script>` の中身も残る。）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:16:54+09:00",
+          "def_hash": "sha256:e43f9afae044dd4c00c55096bcca1fdabed298f7c9ffcc626651bc8db28ec48c",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: grep が何か出した（142 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（強いモデルの所見: grep が 142 行を出し終了コード 0（browser-view の再実行用スクリプト約 20 個とチェックの文 6 個に textutil が残る）。portable-scripts.md 自身のチェックの文やメモにも textutil があり、今の定義では置き換えを終えても通らない）",
+            "script": "docs/daihon/state/scripts/portable-scripts/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: grep が何か出した（142 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（s4-c5 はまだ記録が無いので、確かめ直しの手間は増えない）。`sed` で文字にすると、`textutil` と違って `<style>`・`<script>` の中身も残る。）"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-07T12:45:34+09:00",
+          "def_hash": "sha256:e43f9afae044dd4c00c55096bcca1fdabed298f7c9ffcc626651bc8db28ec48c",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: grep が何か出した（145 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた",
+            "script": "docs/daihon/state/scripts/portable-scripts/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: grep が何か出した（145 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（s4-c5 はまだ記録が無いので、確かめ直しの手間は増えない）。`sed` で文字にすると、`textutil` と違って `<style>`・`<script>` の中身も残る。）"
+          }
+        }
+      ]
     },
     "s2-c2": {
       "result": {
         "state": "failed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:17:56+09:00",
+        "at": "2026-12-07T13:18:48+09:00",
         "def_hash": "sha256:47c20cab028b232dad9e2fd728023ce6623d72e4801cea5cee21956b7125e4dd",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/（強いモデルの所見: grep で出た 7 本（daemon-control の 6 本は launchctl がコメントに出るだけ、persona-approve/s1-c2.sh は 37 行目で date -j を実際に使う）のどれにも、そのコマンドより前に OS を確かめて標準エラーに理由を出し exit 77 する行が無い）",
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/",
           "script": "docs/daihon/state/scripts/portable-scripts/s2-c2.sh",
           "exit_code": 1,
-          "log": "NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/s2-c3.sh docs/daihon/state/scripts/daemon-control/s2-c2.sh docs/daihon/state/scripts/daemon-control/s1-c3.sh docs/daihon/state/scripts/daemon-control/s1-c2.sh docs/daihon/state/scripts/persona-approve/s1-c2.sh\n門なし: docs/daihon/state/scripts/daemon-control/s3-c1.sh（最初に出る行 28）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c1.sh（最初に出る行 31）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c3.sh（最初に出る行 32）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c2.sh（最初に出る行 33）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c3.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c2.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/persona-approve/s1-c2.sh（最初に出る行 37）"
+          "log": "NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/s2-c3.sh docs/daihon/state/scripts/daemon-control/s2-c2.sh docs/daihon/state/scripts/daemon-control/s1-c3.sh docs/daihon/state/scripts/daemon-control/s1-c2.sh docs/daihon/state/scripts/persona-approve/s1-c2.sh docs/daihon/state/scripts/portable-scripts/s2-c2.sh\n門なし: docs/daihon/state/scripts/daemon-control/s3-c1.sh（最初に出る行 28）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c1.sh（最初に出る行 31）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c3.sh（最初に出る行 32）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c2.sh（最初に出る行 33）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c3.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c2.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/persona-approve/s1-c2.sh（最初に出る行 37）\n門なし: docs/daihon/state/scripts/portable-scripts/s2-c2.sh（最初に出る行 10）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:17:56+09:00",
+          "def_hash": "sha256:47c20cab028b232dad9e2fd728023ce6623d72e4801cea5cee21956b7125e4dd",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/（強いモデルの所見: grep で出た 7 本（daemon-control の 6 本は launchctl がコメントに出るだけ、persona-approve/s1-c2.sh は 37 行目で date -j を実際に使う）のどれにも、そのコマンドより前に OS を確かめて標準エラーに理由を出し exit 77 する行が無い）",
+            "script": "docs/daihon/state/scripts/portable-scripts/s2-c2.sh",
+            "exit_code": 1,
+            "log": "NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/s2-c3.sh docs/daihon/state/scripts/daemon-control/s2-c2.sh docs/daihon/state/scripts/daemon-control/s1-c3.sh docs/daihon/state/scripts/daemon-control/s1-c2.sh docs/daihon/state/scripts/persona-approve/s1-c2.sh\n門なし: docs/daihon/state/scripts/daemon-control/s3-c1.sh（最初に出る行 28）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c1.sh（最初に出る行 31）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c3.sh（最初に出る行 32）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c2.sh（最初に出る行 33）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c3.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c2.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/persona-approve/s1-c2.sh（最初に出る行 37）"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-07T12:45:35+09:00",
+          "def_hash": "sha256:47c20cab028b232dad9e2fd728023ce6623d72e4801cea5cee21956b7125e4dd",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/",
+            "script": "docs/daihon/state/scripts/portable-scripts/s2-c2.sh",
+            "exit_code": 1,
+            "log": "NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/s2-c3.sh docs/daihon/state/scripts/daemon-control/s2-c2.sh docs/daihon/state/scripts/daemon-control/s1-c3.sh docs/daihon/state/scripts/daemon-control/s1-c2.sh docs/daihon/state/scripts/persona-approve/s1-c2.sh docs/daihon/state/scripts/portable-scripts/s2-c2.sh\n門なし: docs/daihon/state/scripts/daemon-control/s3-c1.sh（最初に出る行 28）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c1.sh（最初に出る行 31）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c3.sh（最初に出る行 32）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c2.sh（最初に出る行 33）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c3.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c2.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/persona-approve/s1-c2.sh（最初に出る行 37）\n門なし: docs/daihon/state/scripts/portable-scripts/s2-c2.sh（最初に出る行 10）"
+          }
+        }
+      ]
     },
     "s3-c1": {
       "result": {
-        "state": "failed",
+        "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:19:19+09:00",
+        "at": "2026-12-07T13:18:49+09:00",
         "def_hash": "sha256:03842c34101eb74f7ce06cb9287a1aab22fb6e23d0c410903abda3b85026fc15",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 検証待ち（定義が変わった）のチェックがある: recheck-before-merge/s1-c1 recheck-before-merge/s4-c1 recheck-before-merge/s5-c1 recheck-before-merge/s5-c2 recheck-before-merge/s6-c1（強いモデルの所見: 置き換えたチェック 8 個（real-check-once と recheck-before-merge の sed を使うもの）はどれも通った・by: script だったが、recheck-before-merge に検証待ち（定義が変わった）のチェックが 5 つ（s1-c1・s4-c1・s5-c1・s5-c2・s6-c1）あった（browser-view はまだ textutil のまま））",
           "script": "docs/daihon/state/scripts/portable-scripts/s3-c1.sh",
-          "exit_code": 1,
-          "log": "ok: recheck-before-merge/s4-c5 は通った（by: script）\nok: recheck-before-merge/s4-c6 は通った（by: script）\nok: real-check-once/s1-c2 は通った（by: script）\nok: real-check-once/s2-c2 は通った（by: script）\nok: real-check-once/s4-c1 は通った（by: script）\nok: real-check-once/s4-c2 は通った（by: script）\nok: real-check-once/s6-c1 は通った（by: script）\nok: real-check-once/s6-c5 は通った（by: script）\nNG: 検証待ち（定義が変わった）のチェックがある: recheck-before-merge/s1-c1 recheck-before-merge/s4-c1 recheck-before-merge/s5-c1 recheck-before-merge/s5-c2 recheck-before-merge/s6-c1"
+          "exit_code": 0,
+          "log": "ok: recheck-before-merge/s4-c5 は通った（by: script）\nok: recheck-before-merge/s4-c6 は通った（by: script）\nok: real-check-once/s1-c2 は通った（by: script）\nok: real-check-once/s2-c2 は通った（by: script）\nok: real-check-once/s4-c1 は通った（by: script）\nok: real-check-once/s4-c2 は通った（by: script）\nok: real-check-once/s6-c1 は通った（by: script）\nok: real-check-once/s6-c5 は通った（by: script）\n通った: 置き換えたチェック 8 個がどれも通った（by: script）で、検証待ちのチェックは無い"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:19:19+09:00",
+          "def_hash": "sha256:03842c34101eb74f7ce06cb9287a1aab22fb6e23d0c410903abda3b85026fc15",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 検証待ち（定義が変わった）のチェックがある: recheck-before-merge/s1-c1 recheck-before-merge/s4-c1 recheck-before-merge/s5-c1 recheck-before-merge/s5-c2 recheck-before-merge/s6-c1（強いモデルの所見: 置き換えたチェック 8 個（real-check-once と recheck-before-merge の sed を使うもの）はどれも通った・by: script だったが、recheck-before-merge に検証待ち（定義が変わった）のチェックが 5 つ（s1-c1・s4-c1・s5-c1・s5-c2・s6-c1）あった（browser-view はまだ textutil のまま））",
+            "script": "docs/daihon/state/scripts/portable-scripts/s3-c1.sh",
+            "exit_code": 1,
+            "log": "ok: recheck-before-merge/s4-c5 は通った（by: script）\nok: recheck-before-merge/s4-c6 は通った（by: script）\nok: real-check-once/s1-c2 は通った（by: script）\nok: real-check-once/s2-c2 は通った（by: script）\nok: real-check-once/s4-c1 は通った（by: script）\nok: real-check-once/s4-c2 は通った（by: script）\nok: real-check-once/s6-c1 は通った（by: script）\nok: real-check-once/s6-c5 は通った（by: script）\nNG: 検証待ち（定義が変わった）のチェックがある: recheck-before-merge/s1-c1 recheck-before-merge/s4-c1 recheck-before-merge/s5-c1 recheck-before-merge/s5-c2 recheck-before-merge/s6-c1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:45:35+09:00",
+          "def_hash": "sha256:03842c34101eb74f7ce06cb9287a1aab22fb6e23d0c410903abda3b85026fc15",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/portable-scripts/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: recheck-before-merge/s4-c5 は通った（by: script）\nok: recheck-before-merge/s4-c6 は通った（by: script）\nok: real-check-once/s1-c2 は通った（by: script）\nok: real-check-once/s2-c2 は通った（by: script）\nok: real-check-once/s4-c1 は通った（by: script）\nok: real-check-once/s4-c2 は通った（by: script）\nok: real-check-once/s6-c1 は通った（by: script）\nok: real-check-once/s6-c5 は通った（by: script）\n通った: 置き換えたチェック 8 個がどれも通った（by: script）で、検証待ちのチェックは無い"
+          }
+        }
+      ]
     }
   }
 }

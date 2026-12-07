@@ -6,46 +6,118 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:27:24+09:00",
+        "at": "2026-12-07T13:21:19+09:00",
         "def_hash": "sha256:b1c95706ad27688eb4e4af80dbb051db6ec73dcff2f58357c40126d41915c89a",
         "evidence": {
-          "summary": "台本のない新しいリポジトリで `sakka prompt --root .` を実行すると終了コード 0 で、「このセッションでやること」のモードが「新規作成（台本はまだありません）」になり、`daihon init --v2 --project <id>` で雛形を作る案内が入っていた",
           "script": "docs/daihon/state/scripts/write-script/s1-c1.sh",
           "exit_code": 0,
           "log": "OK: モードは新規作成（台本はまだありません）で、daihon init --v2 --project <id> で雛形を作る案内がある"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:27:24+09:00",
+          "def_hash": "sha256:b1c95706ad27688eb4e4af80dbb051db6ec73dcff2f58357c40126d41915c89a",
+          "evidence": {
+            "summary": "台本のない新しいリポジトリで `sakka prompt --root .` を実行すると終了コード 0 で、「このセッションでやること」のモードが「新規作成（台本はまだありません）」になり、`daihon init --v2 --project <id>` で雛形を作る案内が入っていた",
+            "script": "docs/daihon/state/scripts/write-script/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: モードは新規作成（台本はまだありません）で、daihon init --v2 --project <id> で雛形を作る案内がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:47:59+09:00",
+          "def_hash": "sha256:b1c95706ad27688eb4e4af80dbb051db6ec73dcff2f58357c40126d41915c89a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-script/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: モードは新規作成（台本はまだありません）で、daihon init --v2 --project <id> で雛形を作る案内がある"
+          }
+        }
+      ]
     },
     "s1-c2": {
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:28:03+09:00",
+        "at": "2026-12-07T13:21:19+09:00",
         "def_hash": "sha256:b0e68366ec8e8d93b33d75ad33a20a9ce295a9203522697e8ad6d06256df92d8",
         "evidence": {
-          "summary": "台本のない新しいリポジトリで、偽の Sakka を使った sakka write は終了コード 0 で終わった。エージェントのあとに「── Sakka の締め ──」、V2-LIST-EMPTY と V2-CONTENT-TODO の警告、「形式チェック（v2）: エラー 0 件、警告 2 件」、「今回足した・変えたシナリオ: 変更なし」が出て、.daihon.toml・daihon/spec.md・daihon/scenarios.md ができた（再実行用スクリプトも 2 回続けて終了コード 0）",
           "script": "docs/daihon/state/scripts/write-script/s1-c2.sh",
           "exit_code": 0,
-          "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: ./.tmp/verify-write-s1c2.6Qp9Ge/.daihon.toml\n作成しました: ./.tmp/verify-write-s1c2.6Qp9Ge/daihon/scenarios.md\n作成しました: ./.tmp/verify-write-s1c2.6Qp9Ge/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: ./.tmp/verify-write-s1c2.6Qp9Ge/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\ndaihon/scenarios.md: 警告 [V2-LIST-EMPTY] 稼働中のシナリオが 1 つもありません\ndaihon/spec.md:10: 警告 [V2-CONTENT-TODO] `TODO(sakka)` が残っています\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n台本の変更を commit しました: 886cc97 sakka: 台本の中身を更新（write）（push はしていません）"
+          "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: ./.tmp/verify-write-s1c2.D1ErKU/.daihon.toml\n作成しました: ./.tmp/verify-write-s1c2.D1ErKU/daihon/scenarios.md\n作成しました: ./.tmp/verify-write-s1c2.D1ErKU/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: ./.tmp/verify-write-s1c2.D1ErKU/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\ndaihon/scenarios.md: 警告 [V2-LIST-EMPTY] 稼働中のシナリオが 1 つもありません\ndaihon/spec.md:10: 警告 [V2-CONTENT-TODO] `TODO(sakka)` が残っています\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n台本の変更を commit しました: 18927f9 sakka: 台本の中身を更新（write）（push はしていません）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:28:03+09:00",
+          "def_hash": "sha256:b0e68366ec8e8d93b33d75ad33a20a9ce295a9203522697e8ad6d06256df92d8",
+          "evidence": {
+            "summary": "台本のない新しいリポジトリで、偽の Sakka を使った sakka write は終了コード 0 で終わった。エージェントのあとに「── Sakka の締め ──」、V2-LIST-EMPTY と V2-CONTENT-TODO の警告、「形式チェック（v2）: エラー 0 件、警告 2 件」、「今回足した・変えたシナリオ: 変更なし」が出て、.daihon.toml・daihon/spec.md・daihon/scenarios.md ができた（再実行用スクリプトも 2 回続けて終了コード 0）",
+            "script": "docs/daihon/state/scripts/write-script/s1-c2.sh",
+            "exit_code": 0,
+            "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: ./.tmp/verify-write-s1c2.6Qp9Ge/.daihon.toml\n作成しました: ./.tmp/verify-write-s1c2.6Qp9Ge/daihon/scenarios.md\n作成しました: ./.tmp/verify-write-s1c2.6Qp9Ge/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: ./.tmp/verify-write-s1c2.6Qp9Ge/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\ndaihon/scenarios.md: 警告 [V2-LIST-EMPTY] 稼働中のシナリオが 1 つもありません\ndaihon/spec.md:10: 警告 [V2-CONTENT-TODO] `TODO(sakka)` が残っています\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n台本の変更を commit しました: 886cc97 sakka: 台本の中身を更新（write）（push はしていません）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:47:59+09:00",
+          "def_hash": "sha256:b0e68366ec8e8d93b33d75ad33a20a9ce295a9203522697e8ad6d06256df92d8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-script/s1-c2.sh",
+            "exit_code": 0,
+            "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: ./.tmp/verify-write-s1c2.rTToF4/.daihon.toml\n作成しました: ./.tmp/verify-write-s1c2.rTToF4/daihon/scenarios.md\n作成しました: ./.tmp/verify-write-s1c2.rTToF4/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: ./.tmp/verify-write-s1c2.rTToF4/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\ndaihon/scenarios.md: 警告 [V2-LIST-EMPTY] 稼働中のシナリオが 1 つもありません\ndaihon/spec.md:10: 警告 [V2-CONTENT-TODO] `TODO(sakka)` が残っています\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n台本の変更を commit しました: 82a72b5 sakka: 台本の中身を更新（write）（push はしていません）"
+          }
+        }
+      ]
     },
     "s1-c3": {
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:35:35+09:00",
+        "at": "2026-12-07T13:21:19+09:00",
         "def_hash": "sha256:dd6717ddba8f1d82593a61aa42875bbf87f46d218d0fe086c5b6e6565e4a590e",
         "evidence": {
-          "summary": "本物の Claude と対話して「名前を渡すと挨拶を表示する CLI」の台本を頼み、おすすめで答えて終えると、spec.md の「## 目的」が書かれ、ペルソナ terminal-user が 1 人、稼働中のシナリオが 5 行でき、締めに「形式チェック（v2）: エラー 0 件、警告 0 件」と「+ greet-name …」など 5 行と「daihon approve persona terminal-user」の案内が出た（再実行用スクリプトは対話の結果を書き戻す偽のエージェントで、モデルなしで 2 回とも通った）",
           "script": "docs/daihon/state/scripts/write-script/s1-c3.sh",
           "exit_code": 0,
-          "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/.daihon.toml\n作成しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/daihon/scenarios.md\n作成しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ greet-name [P0] @terminal-user: 名前を 1 つ渡して、その人への挨拶を 1 行で表示する\n+ name-mistake [P1] @terminal-user: 名前を渡し忘れたり 2 つに分けて渡したりしたとき、正しい渡し方の案内を見る\n+ show-help [P2] @terminal-user: 使い方を忘れたとき、ヘルプで名前の渡し方を確かめる\n+ install-cli [P1] @terminal-user: 手元のターミナルに入れて、どのフォルダからでも呼べるようにする\n+ uninstall-cli [P3] @terminal-user: 要らなくなったら手元から消し、何も残さない\n+ ペルソナ @terminal-user\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ terminal-user を足した・変えたので、読んで問題なければ `daihon approve persona terminal-user` で承認してください。\n台本の変更を commit しました: 431e062 sakka: greet-name, name-mistake, show-help, install-cli, uninstall-cli, @terminal-user（write）（push はしていません）\nOK: 目的・ペルソナ 1 人・稼働中のシナリオ 5 行ができ、締めに形式チェック（エラー 0 件）・足したシナリオの + 行・daihon approve persona terminal-user の案内が出た"
+          "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: $TMPDIR/tmp.N2f3UMnWYE/try-write/.daihon.toml\n作成しました: $TMPDIR/tmp.N2f3UMnWYE/try-write/daihon/scenarios.md\n作成しました: $TMPDIR/tmp.N2f3UMnWYE/try-write/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: $TMPDIR/tmp.N2f3UMnWYE/try-write/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ greet-name [P0] @terminal-user: 名前を 1 つ渡して、その人への挨拶を 1 行で表示する\n+ name-mistake [P1] @terminal-user: 名前を渡し忘れたり 2 つに分けて渡したりしたとき、正しい渡し方の案内を見る\n+ show-help [P2] @terminal-user: 使い方を忘れたとき、ヘルプで名前の渡し方を確かめる\n+ install-cli [P1] @terminal-user: 手元のターミナルに入れて、どのフォルダからでも呼べるようにする\n+ uninstall-cli [P3] @terminal-user: 要らなくなったら手元から消し、何も残さない\n+ ペルソナ @terminal-user\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ terminal-user を足した・変えたので、読んで問題なければ `daihon approve persona terminal-user` で承認してください。\n台本の変更を commit しました: a6c4066 sakka: greet-name, name-mistake, show-help, install-cli, uninstall-cli, @terminal-user（write）（push はしていません）\nOK: 目的・ペルソナ 1 人・稼働中のシナリオ 5 行ができ、締めに形式チェック（エラー 0 件）・足したシナリオの + 行・daihon approve persona terminal-user の案内が出た"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:35:35+09:00",
+          "def_hash": "sha256:dd6717ddba8f1d82593a61aa42875bbf87f46d218d0fe086c5b6e6565e4a590e",
+          "evidence": {
+            "summary": "本物の Claude と対話して「名前を渡すと挨拶を表示する CLI」の台本を頼み、おすすめで答えて終えると、spec.md の「## 目的」が書かれ、ペルソナ terminal-user が 1 人、稼働中のシナリオが 5 行でき、締めに「形式チェック（v2）: エラー 0 件、警告 0 件」と「+ greet-name …」など 5 行と「daihon approve persona terminal-user」の案内が出た（再実行用スクリプトは対話の結果を書き戻す偽のエージェントで、モデルなしで 2 回とも通った）",
+            "script": "docs/daihon/state/scripts/write-script/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/.daihon.toml\n作成しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/daihon/scenarios.md\n作成しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: $TMPDIR/tmp.gIpMUJMpQW/try-write/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ greet-name [P0] @terminal-user: 名前を 1 つ渡して、その人への挨拶を 1 行で表示する\n+ name-mistake [P1] @terminal-user: 名前を渡し忘れたり 2 つに分けて渡したりしたとき、正しい渡し方の案内を見る\n+ show-help [P2] @terminal-user: 使い方を忘れたとき、ヘルプで名前の渡し方を確かめる\n+ install-cli [P1] @terminal-user: 手元のターミナルに入れて、どのフォルダからでも呼べるようにする\n+ uninstall-cli [P3] @terminal-user: 要らなくなったら手元から消し、何も残さない\n+ ペルソナ @terminal-user\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ terminal-user を足した・変えたので、読んで問題なければ `daihon approve persona terminal-user` で承認してください。\n台本の変更を commit しました: 431e062 sakka: greet-name, name-mistake, show-help, install-cli, uninstall-cli, @terminal-user（write）（push はしていません）\nOK: 目的・ペルソナ 1 人・稼働中のシナリオ 5 行ができ、締めに形式チェック（エラー 0 件）・足したシナリオの + 行・daihon approve persona terminal-user の案内が出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:00+09:00",
+          "def_hash": "sha256:dd6717ddba8f1d82593a61aa42875bbf87f46d218d0fe086c5b6e6565e4a590e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-script/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n設定ファイルを作成しました: $TMPDIR/tmp.HkiZVFr0fz/try-write/.daihon.toml\n作成しました: $TMPDIR/tmp.HkiZVFr0fz/try-write/daihon/scenarios.md\n作成しました: $TMPDIR/tmp.HkiZVFr0fz/try-write/daihon/spec.md\n.gitignore に `.daihon/` を追記しました: $TMPDIR/tmp.HkiZVFr0fz/try-write/.gitignore\n次に: Sakka と対話して、spec.md の目的・personas/・scenarios.md を書く（TODO(sakka) を消す）\n\n── Sakka の締め ──\n形式チェック（v2）: エラー 0 件、警告 0 件\n今回足した・変えたシナリオ（対話の前と比べて）:\n+ greet-name [P0] @terminal-user: 名前を 1 つ渡して、その人への挨拶を 1 行で表示する\n+ name-mistake [P1] @terminal-user: 名前を渡し忘れたり 2 つに分けて渡したりしたとき、正しい渡し方の案内を見る\n+ show-help [P2] @terminal-user: 使い方を忘れたとき、ヘルプで名前の渡し方を確かめる\n+ install-cli [P1] @terminal-user: 手元のターミナルに入れて、どのフォルダからでも呼べるようにする\n+ uninstall-cli [P3] @terminal-user: 要らなくなったら手元から消し、何も残さない\n+ ペルソナ @terminal-user\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\nペルソナ terminal-user を足した・変えたので、読んで問題なければ `daihon approve persona terminal-user` で承認してください。\n台本の変更を commit しました: 5c762b2 sakka: greet-name, name-mistake, show-help, install-cli, uninstall-cli, @terminal-user（write）（push はしていません）\nOK: 目的・ペルソナ 1 人・稼働中のシナリオ 5 行ができ、締めに形式チェック（エラー 0 件）・足したシナリオの + 行・daihon approve persona terminal-user の案内が出た"
+          }
+        }
+      ]
     },
     "s1-c4": {
       "result": {
@@ -63,16 +135,40 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T10:36:16+09:00",
+        "at": "2026-12-07T13:21:20+09:00",
         "def_hash": "sha256:1f5bc524386c93d05a3b4bee8633281855140e5ea6b3ce29b99900f2bc60ecac",
         "evidence": {
-          "summary": "状態に書き込む偽の Sakka で sakka write を実行すると終了コード 0 で終わり、締めに「注意: Sakka が書かない場所（state/）が対話のあいだに変わりました」と daihon/state/approvals.json が出た（再実行用スクリプトも 2 回続けて通った）",
           "script": "docs/daihon/state/scripts/write-script/s2-c1.sh",
           "exit_code": 0,
           "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:\n  daihon/state/approvals.json\n台本の中身が前の commit から変わっていないので、commit しませんでした。\n(sakka write の終了コード: 0)"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T10:36:16+09:00",
+          "def_hash": "sha256:1f5bc524386c93d05a3b4bee8633281855140e5ea6b3ce29b99900f2bc60ecac",
+          "evidence": {
+            "summary": "状態に書き込む偽の Sakka で sakka write を実行すると終了コード 0 で終わり、締めに「注意: Sakka が書かない場所（state/）が対話のあいだに変わりました」と daihon/state/approvals.json が出た（再実行用スクリプトも 2 回続けて通った）",
+            "script": "docs/daihon/state/scripts/write-script/s2-c1.sh",
+            "exit_code": 0,
+            "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:\n  daihon/state/approvals.json\n台本の中身が前の commit から変わっていないので、commit しませんでした。\n(sakka write の終了コード: 0)"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:00+09:00",
+          "def_hash": "sha256:1f5bc524386c93d05a3b4bee8633281855140e5ea6b3ce29b99900f2bc60ecac",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-script/s2-c1.sh",
+            "exit_code": 0,
+            "log": "Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:\n  daihon/state/approvals.json\n台本の中身が前の commit から変わっていないので、commit しませんでした。\n(sakka write の終了コード: 0)"
+          }
+        }
+      ]
     }
   }
 }

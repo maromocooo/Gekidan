@@ -6,61 +6,159 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T09:34:16+09:00",
+        "at": "2026-12-07T13:17:23+09:00",
         "def_hash": "sha256:a4330d033f74aca279499ee125b061c493c76a382743accb6c8befcec01ce7a5",
         "evidence": {
-          "summary": "KANTOKU_STRONG_MODEL=none の watch で、足した s2-c2 が needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）になり、model_calls は 0、ls の出力は s1-c1.sh と s1-c2.sh だけで s2-c2.sh はなかった",
           "script": "docs/daihon/state/scripts/first-verify/s1-c1.sh",
           "exit_code": 0,
           "log": "s2-c2: needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）、model_calls=0、s2-c2.sh なし"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T09:34:16+09:00",
+          "def_hash": "sha256:a4330d033f74aca279499ee125b061c493c76a382743accb6c8befcec01ce7a5",
+          "evidence": {
+            "summary": "KANTOKU_STRONG_MODEL=none の watch で、足した s2-c2 が needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）になり、model_calls は 0、ls の出力は s1-c1.sh と s1-c2.sh だけで s2-c2.sh はなかった",
+            "script": "docs/daihon/state/scripts/first-verify/s1-c1.sh",
+            "exit_code": 0,
+            "log": "s2-c2: needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）、model_calls=0、s2-c2.sh なし"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:44:09+09:00",
+          "def_hash": "sha256:a4330d033f74aca279499ee125b061c493c76a382743accb6c8befcec01ce7a5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/first-verify/s1-c1.sh",
+            "exit_code": 0,
+            "log": "s2-c2: needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）、model_calls=0、s2-c2.sh なし"
+          }
+        }
+      ]
     },
     "s2-c1": {
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T09:41:53+09:00",
+        "at": "2026-12-07T13:17:24+09:00",
         "def_hash": "sha256:a21475288400ceaf637d69c3f52be52720715ad30d988fec48db5ce5be0d21e5",
         "evidence": {
-          "summary": "偽の claude を PATH の先頭に置いて kantoku watch を実行し、s2-c2 が passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh ができたことを 2 回とも確かめた（1〜3 秒）（置く前の確かめに通らなかったため書き直させた。1 回目: 時間が上限を超えた: かかった時間 1 回目 97.7 秒（置く前の時間の上限 60 秒を超えた））",
           "script": "docs/daihon/state/scripts/first-verify/s2-c1.sh",
           "exit_code": 0,
           "log": "s2-c2: passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh あり"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T09:41:53+09:00",
+          "def_hash": "sha256:a21475288400ceaf637d69c3f52be52720715ad30d988fec48db5ce5be0d21e5",
+          "evidence": {
+            "summary": "偽の claude を PATH の先頭に置いて kantoku watch を実行し、s2-c2 が passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh ができたことを 2 回とも確かめた（1〜3 秒）（置く前の確かめに通らなかったため書き直させた。1 回目: 時間が上限を超えた: かかった時間 1 回目 97.7 秒（置く前の時間の上限 60 秒を超えた））",
+            "script": "docs/daihon/state/scripts/first-verify/s2-c1.sh",
+            "exit_code": 0,
+            "log": "s2-c2: passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh あり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:44:11+09:00",
+          "def_hash": "sha256:a21475288400ceaf637d69c3f52be52720715ad30d988fec48db5ce5be0d21e5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/first-verify/s2-c1.sh",
+            "exit_code": 0,
+            "log": "s2-c2: passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh あり"
+          }
+        }
+      ]
     },
     "s2-c2": {
       "result": {
         "state": "failed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T09:46:58+09:00",
+        "at": "2026-12-07T13:17:26+09:00",
         "def_hash": "sha256:91379b2df9a31489ebe668902d222af2388124aa334eb0c7760e5d2c49f176cb",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s2-c2 の記録の by が model でない（by: script、actor: claude）（強いモデルの所見: 強いモデル（claude）の初回のあとの daihon status --json で、session-start の s2-c2 の記録は actor が claude、根拠が daihon/state/scripts/session-start/s2-c2.sh と終了コード 0 だったが、by が model ではなく script だった）",
+          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s2-c2 の記録の by が model でない（by: script、actor: claude）",
           "script": "docs/daihon/state/scripts/first-verify/s2-c2.sh",
           "exit_code": 1,
           "log": "NG: s2-c2 の記録の by が model でない（by: script、actor: claude）"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T09:46:58+09:00",
+          "def_hash": "sha256:91379b2df9a31489ebe668902d222af2388124aa334eb0c7760e5d2c49f176cb",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s2-c2 の記録の by が model でない（by: script、actor: claude）（強いモデルの所見: 強いモデル（claude）の初回のあとの daihon status --json で、session-start の s2-c2 の記録は actor が claude、根拠が daihon/state/scripts/session-start/s2-c2.sh と終了コード 0 だったが、by が model ではなく script だった）",
+            "script": "docs/daihon/state/scripts/first-verify/s2-c2.sh",
+            "exit_code": 1,
+            "log": "NG: s2-c2 の記録の by が model でない（by: script、actor: claude）"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-07T12:44:12+09:00",
+          "def_hash": "sha256:91379b2df9a31489ebe668902d222af2388124aa334eb0c7760e5d2c49f176cb",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s2-c2 の記録の by が model でない（by: script、actor: claude）",
+            "script": "docs/daihon/state/scripts/first-verify/s2-c2.sh",
+            "exit_code": 1,
+            "log": "NG: s2-c2 の記録の by が model でない（by: script、actor: claude）"
+          }
+        }
+      ]
     },
     "s2-c3": {
       "result": {
         "state": "passed",
         "by": "script",
-        "actor": "claude",
-        "at": "2026-12-07T09:48:22+09:00",
+        "at": "2026-12-07T13:17:27+09:00",
         "def_hash": "sha256:5ecb6dea380c9061de2db6da87e922d8c84bcd4f8e260a139b8c2d8df899de42",
         "evidence": {
-          "summary": "強いモデル（偽の claude で代用）が s2-c2.sh を残したあと、--no-model の見張りで s2-c2 が via: script の passed になり、model_calls が 0 だった",
           "script": "docs/daihon/state/scripts/first-verify/s2-c3.sh",
           "exit_code": 0,
           "log": "s2-c2: passed（via: script）、model_calls=0"
         }
-      }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T09:48:22+09:00",
+          "def_hash": "sha256:5ecb6dea380c9061de2db6da87e922d8c84bcd4f8e260a139b8c2d8df899de42",
+          "evidence": {
+            "summary": "強いモデル（偽の claude で代用）が s2-c2.sh を残したあと、--no-model の見張りで s2-c2 が via: script の passed になり、model_calls が 0 だった",
+            "script": "docs/daihon/state/scripts/first-verify/s2-c3.sh",
+            "exit_code": 0,
+            "log": "s2-c2: passed（via: script）、model_calls=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:44:14+09:00",
+          "def_hash": "sha256:5ecb6dea380c9061de2db6da87e922d8c84bcd4f8e260a139b8c2d8df899de42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/first-verify/s2-c3.sh",
+            "exit_code": 0,
+            "log": "s2-c2: passed（via: script）、model_calls=0"
+          }
+        }
+      ]
     }
   }
 }

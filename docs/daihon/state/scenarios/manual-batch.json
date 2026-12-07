@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:02:48+09:00",
+        "at": "2026-12-07T13:21:50+09:00",
         "def_hash": "sha256:954dcfe1b1ee22de56ed23a3841032dd4aa610906e9e204396d75cf669c68274",
         "evidence": {
           "script": "docs/daihon/state/scripts/manual-batch/s1-c1.sh",
@@ -15,28 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:20:47+09:00",
-          "def_hash": "sha256:954dcfe1b1ee22de56ed23a3841032dd4aa610906e9e204396d75cf669c68274",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s1-c1.sh",
-            "exit_code": 0,
-            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:51:14+09:00",
-          "def_hash": "sha256:954dcfe1b1ee22de56ed23a3841032dd4aa610906e9e204396d75cf669c68274",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s1-c1.sh",
-            "exit_code": 0,
-            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +212,28 @@
             "exit_code": 0,
             "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:02:48+09:00",
+          "def_hash": "sha256:954dcfe1b1ee22de56ed23a3841032dd4aa610906e9e204396d75cf669c68274",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s1-c1.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:30+09:00",
+          "def_hash": "sha256:954dcfe1b1ee22de56ed23a3841032dd4aa610906e9e204396d75cf669c68274",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s1-c1.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:02:48+09:00",
+        "at": "2026-12-07T13:21:50+09:00",
         "def_hash": "sha256:cae00e8fa6d4285c7969f65d2eeb9722b1e7ad08afeff383521bfe2f701acf5c",
         "evidence": {
           "script": "docs/daihon/state/scripts/manual-batch/s1-c2.sh",
@@ -250,28 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:20:47+09:00",
-          "def_hash": "sha256:cae00e8fa6d4285c7969f65d2eeb9722b1e7ad08afeff383521bfe2f701acf5c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: groups に hotkey-resume の項目はない（hotkey-resume のグループ 0 個、項目 0 件）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:51:15+09:00",
-          "def_hash": "sha256:cae00e8fa6d4285c7969f65d2eeb9722b1e7ad08afeff383521bfe2f701acf5c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: groups に hotkey-resume の項目はない（hotkey-resume のグループ 0 個、項目 0 件）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +447,28 @@
             "exit_code": 0,
             "log": "OK: groups に hotkey-resume の項目はない（hotkey-resume のグループ 0 個、項目 0 件）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:02:48+09:00",
+          "def_hash": "sha256:cae00e8fa6d4285c7969f65d2eeb9722b1e7ad08afeff383521bfe2f701acf5c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: groups に hotkey-resume の項目はない（hotkey-resume のグループ 0 個、項目 0 件）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:31+09:00",
+          "def_hash": "sha256:cae00e8fa6d4285c7969f65d2eeb9722b1e7ad08afeff383521bfe2f701acf5c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: groups に hotkey-resume の項目はない（hotkey-resume のグループ 0 個、項目 0 件）"
+          }
         }
       ]
     },
@@ -476,7 +476,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:02:48+09:00",
+        "at": "2026-12-07T13:21:50+09:00",
         "def_hash": "sha256:d38f385fe44ccbdeb9894844246998632540087756189ef5eaa2d58566926d75",
         "evidence": {
           "script": "docs/daihon/state/scripts/manual-batch/s1-c3.sh",
@@ -484,26 +484,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:20:47+09:00",
-          "def_hash": "sha256:d38f385fe44ccbdeb9894844246998632540087756189ef5eaa2d58566926d75",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s1-c3.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:51:15+09:00",
-          "def_hash": "sha256:d38f385fe44ccbdeb9894844246998632540087756189ef5eaa2d58566926d75",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s1-c3.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -683,6 +663,26 @@
             "script": "docs/daihon/state/scripts/manual-batch/s1-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:02:48+09:00",
+          "def_hash": "sha256:d38f385fe44ccbdeb9894844246998632540087756189ef5eaa2d58566926d75",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s1-c3.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:31+09:00",
+          "def_hash": "sha256:d38f385fe44ccbdeb9894844246998632540087756189ef5eaa2d58566926d75",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s1-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -690,7 +690,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:02:49+09:00",
+        "at": "2026-12-07T13:21:51+09:00",
         "def_hash": "sha256:d30585892c271de3098bff866e2489cb7be3360754422e1b3d83ecbcfc456676",
         "evidence": {
           "script": "docs/daihon/state/scripts/manual-batch/s2-c1.sh",
@@ -699,28 +699,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:20:48+09:00",
-          "def_hash": "sha256:d30585892c271de3098bff866e2489cb7be3360754422e1b3d83ecbcfc456676",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s2-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: done-notify/s2-c2 -> Passed（シナリオの状態: 人の確認待ち）\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:51:15+09:00",
-          "def_hash": "sha256:d30585892c271de3098bff866e2489cb7be3360754422e1b3d83ecbcfc456676",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s2-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: done-notify/s2-c2 -> Passed（シナリオの状態: 人の確認待ち）\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -918,6 +896,28 @@
             "exit_code": 0,
             "log": "記録しました: done-notify/s2-c2 -> Passed（シナリオの状態: 人の確認待ち）\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:02:49+09:00",
+          "def_hash": "sha256:d30585892c271de3098bff866e2489cb7be3360754422e1b3d83ecbcfc456676",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s2-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s2-c2 -> Passed（シナリオの状態: 人の確認待ち）\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:31+09:00",
+          "def_hash": "sha256:d30585892c271de3098bff866e2489cb7be3360754422e1b3d83ecbcfc456676",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s2-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s2-c2 -> Passed（シナリオの状態: 人の確認待ち）\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・理由: OS のダイアログ]\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission"
+          }
         }
       ]
     },
@@ -925,37 +925,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T11:02:49+09:00",
+        "at": "2026-12-07T13:21:51+09:00",
         "def_hash": "sha256:9682d54348c0051fac3aa1284b7eea9cb0efc25edfcfcf3f0e93055a450baf1c",
         "evidence": {
           "script": "docs/daihon/state/scripts/manual-batch/s2-c2.sh",
           "exit_code": 0,
-          "log": "相談: sakka consult --spike notify-permission\n\n知らせを出しました: $TMPDIR/tmp.t4puSAM3Zv/try-manual/.kantoku/notifications.jsonl\nnotifications.jsonl: 2 行"
+          "log": "相談: sakka consult --spike notify-permission\n\n知らせを出しました: $TMPDIR/tmp.WfqH76ZZxe/try-manual/.kantoku/notifications.jsonl\nnotifications.jsonl: 2 行"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:20:48+09:00",
-          "def_hash": "sha256:9682d54348c0051fac3aa1284b7eea9cb0efc25edfcfcf3f0e93055a450baf1c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s2-c2.sh",
-            "exit_code": 0,
-            "log": "相談: sakka consult --spike notify-permission\n\n知らせを出しました: $TMPDIR/tmp.BPyrLXPbAD/try-manual/.kantoku/notifications.jsonl\nnotifications.jsonl: 2 行"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-06T14:51:16+09:00",
-          "def_hash": "sha256:9682d54348c0051fac3aa1284b7eea9cb0efc25edfcfcf3f0e93055a450baf1c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/manual-batch/s2-c2.sh",
-            "exit_code": 0,
-            "log": "相談: sakka consult --spike notify-permission\n\n知らせを出しました: $TMPDIR/tmp.V0nR5eMLW6/try-manual/.kantoku/notifications.jsonl\nnotifications.jsonl: 2 行"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1152,6 +1130,28 @@
             "script": "docs/daihon/state/scripts/manual-batch/s2-c2.sh",
             "exit_code": 0,
             "log": "相談: sakka consult --spike notify-permission\n\n知らせを出しました: $TMPDIR/tmp.BjgF1vLnue/try-manual/.kantoku/notifications.jsonl\nnotifications.jsonl: 2 行"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T11:02:49+09:00",
+          "def_hash": "sha256:9682d54348c0051fac3aa1284b7eea9cb0efc25edfcfcf3f0e93055a450baf1c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s2-c2.sh",
+            "exit_code": 0,
+            "log": "相談: sakka consult --spike notify-permission\n\n知らせを出しました: $TMPDIR/tmp.t4puSAM3Zv/try-manual/.kantoku/notifications.jsonl\nnotifications.jsonl: 2 行"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T12:48:32+09:00",
+          "def_hash": "sha256:9682d54348c0051fac3aa1284b7eea9cb0efc25edfcfcf3f0e93055a450baf1c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/manual-batch/s2-c2.sh",
+            "exit_code": 0,
+            "log": "相談: sakka consult --spike notify-permission\n\n知らせを出しました: $TMPDIR/tmp.BKfG4f2A9h/try-manual/.kantoku/notifications.jsonl\nnotifications.jsonl: 2 行"
           }
         }
       ]
