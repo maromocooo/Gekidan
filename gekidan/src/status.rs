@@ -473,6 +473,34 @@ pub fn render(projects: &[Value]) -> String {
                 ));
             }
         }
+        let proxy: Vec<&Value> = p
+            .get("proxy_answers")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().collect())
+            .unwrap_or_default();
+        if !proxy.is_empty() {
+            let days = p
+                .get("proxy_answer_days")
+                .and_then(Value::as_i64)
+                .unwrap_or(7);
+            o.push_str(&format!(
+                "  代理が答えた質問（直近 {days} 日。{} 件。読んで、直したいものは「直す」のコマンドで頼む）:\n",
+                proxy.len()
+            ));
+            for a in proxy {
+                let who = match a.get("agent").and_then(Value::as_str) {
+                    Some(m) => format!("代理（目印 {m}）"),
+                    None => "代理（目印なし）".into(),
+                };
+                o.push_str(&format!(
+                    "    {} → {}  [{who}・{}]\n       直す: {}\n",
+                    s(a, "summary"),
+                    s(a, "answer"),
+                    s(a, "at"),
+                    s(a, "next")
+                ));
+            }
+        }
         let changes: Vec<&str> = p
             .get("changes")
             .and_then(Value::as_array)

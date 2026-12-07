@@ -6,7 +6,7 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "at": "2026-12-07T14:55:45+09:00",
+        "at": "2026-12-07T15:38:32+09:00",
         "def_hash": "sha256:2e984029ad0decf0dc642a408ac41e8cd02f7a482049e5f28a81170da0227ad1",
         "evidence": {
           "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .github/workflows に quick-start.yml 以外で gekidan を含むワークフローのファイルが無い",
@@ -64,6 +64,18 @@
             "exit_code": 1,
             "log": "ls .github/workflows:\nquick-start.yml\nqs=0\nNG: .github/workflows に quick-start.yml 以外で gekidan を含むワークフローのファイルが無い"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-07T14:55:45+09:00",
+          "def_hash": "sha256:2e984029ad0decf0dc642a408ac41e8cd02f7a482049e5f28a81170da0227ad1",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .github/workflows に quick-start.yml 以外で gekidan を含むワークフローのファイルが無い",
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c1.sh",
+            "exit_code": 1,
+            "log": "ls .github/workflows:\nquick-start.yml\nqs=0\nNG: .github/workflows に quick-start.yml 以外で gekidan を含むワークフローのファイルが無い"
+          }
         }
       ]
     },
@@ -71,7 +83,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T14:55:45+09:00",
+        "at": "2026-12-07T15:38:32+09:00",
         "def_hash": "sha256:a3f48159eea49b3fec06f9a1b24140ff1b258784a8003401fff055ca8646fe45",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ci/s1-c2.sh",
@@ -125,6 +137,17 @@
             "exit_code": 0,
             "log": "OK: README.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ\nOK: README.ja.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T14:55:45+09:00",
+          "def_hash": "sha256:a3f48159eea49b3fec06f9a1b24140ff1b258784a8003401fff055ca8646fe45",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ\nOK: README.ja.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ"
+          }
         }
       ]
     },
@@ -132,7 +155,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T14:55:49+09:00",
+        "at": "2026-12-07T15:38:36+09:00",
         "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",
@@ -180,6 +203,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-07T14:13:15+09:00",
+          "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",
+            "exit_code": 0,
+            "log": "build=0\ntest=0\nok: build=0、test=0、test result: ok が 1 行、FAILED なし"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T14:55:49+09:00",
           "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",

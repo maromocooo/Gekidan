@@ -10,6 +10,7 @@
 //! （記録は `daihon approve`・`daihon check`・ページのボタンで、人が自分で行う）。
 
 mod answer;
+mod answered;
 mod ask;
 mod hold;
 mod ledger;
@@ -39,7 +40,7 @@ gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクト�
                                              質問・承認待ちが無ければ修正ループの順番待ちに入れる
   gekidan answer <名前> --id <質問の id> --yes|--no|--text <文> [--by owner|proxy] [--session <問答の id>] [--json]
   gekidan answer <名前> <答えのファイル> [--session <問答の id>] [--json]
-                                             返ってきた質問に答える（--by を省くと本人）。Sakka が続きを書き、
+                                             返ってきた質問に答える（--by を省くと本人。DAIHON_AGENT があれば代理）。Sakka が続きを書き、
                                              質問・承認待ちが残らなければ、その問答のシナリオを順番待ちに入れる
   gekidan help                               この説明
 
@@ -52,7 +53,10 @@ answer は sakka sessions・sakka answer と kantoku fix --enqueue を呼ぶだ�
 デーモンが修正ループを回しているあいだの ask・answer は、頼み・答えを <登録の置き場>/held/ に預かり、回し終わったら待つ役が書かせる。
 預かっている頼みは status に出る。待つ役がいなくなった預かりは、status と ask が待つ役を起こし直す。
 環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは、new・ask・answer は何も作らず、何も呼ばずに断る。
-DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、外から呼ぶエージェント）は、new・ask を受け付ける（answer は断る）。
+DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、外から呼ぶエージェント）は、new・ask・answer を受け付ける。
+そのときの answer は、--by の指定によらず目印の値つきの代理の答え（proxy）として記録し、--by owner は断る。
+代理が答えた質問（直近 7 日。<登録の置き場>/config.json の \"proxy_answer_days\" で変えられる）は、
+status の「代理が答えた質問」（--json では各プロジェクトの proxy_answers）に、直すときの gekidan ask のコマンドつきで出る。
 入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
 ";
 
@@ -236,6 +240,7 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
     let projects = registry::load()?;
     let home = registry::home_dir()?;
     let now = timeutil::now_unix();
+    let proxy_days = answered::proxy_days(&home);
     let items: Vec<Value> = projects
         .iter()
         .map(|p| {
@@ -246,6 +251,12 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
                 .collect();
             if let Some(pr) = v.get_mut("progress").and_then(Value::as_object_mut) {
                 pr.insert("held".into(), Value::Array(held));
+            }
+            // 代理が答えた質問（自分待ちには入れない。オーナーがあとで読んで直せるように出す）
+            let proxy = answered::proxy_answers(&home, &p.name, now, proxy_days);
+            if let Some(o) = v.as_object_mut() {
+                o.insert("proxy_answers".into(), Value::Array(proxy));
+                o.insert("proxy_answer_days".into(), json!(proxy_days));
             }
             v
         })

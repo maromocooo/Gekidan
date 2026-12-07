@@ -43,7 +43,8 @@ pub const RUNNING_FILE: &str = ".kantoku/auto-fix-running.json";
 /// 待つ役のサブコマンド（人は打たない）。
 pub const WAIT_SUBCOMMAND: &str = "__hold-wait";
 /// 頼んだときの Sakka の代役の指定を、預かりに残して、起こし直した待つ役でも同じにする。
-const CARRIED_ENV: &[&str] = &["SAKKA_AGENT_ONESHOT_CMD", "SAKKA_AGENT_CMD"];
+/// 預かりに残して、待つ役が sakka に渡す環境（目印 DAIHON_AGENT は、代理の答えに目印の値を残すため）。
+const CARRIED_ENV: &[&str] = &["SAKKA_AGENT_ONESHOT_CMD", "SAKKA_AGENT_CMD", "DAIHON_AGENT"];
 
 /// 1 つの預かり。
 #[derive(Debug, Clone)]
