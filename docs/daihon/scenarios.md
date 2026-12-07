@@ -27,6 +27,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-06（夜）: 残りの 4 本（daemon-auto-merge・gekidan-ask・gekidan-answer・gekidan-new-project）の詳細を書き、gekidan-ask から預かる分を gekidan-ask-hold に分けた。作る順は一覧の並びのとおり daemon-auto-merge（Kantoku）→ gekidan-ask → gekidan-ask-hold → gekidan-answer → gekidan-new-project（どれも Gekidan の入口）の順に 1 本ずつ修正ループを回す（Sakka の案）。Daihon を変える行は無い。くわしくはメモの「次の版」。
 2026-12-07: tag（0.2.0）の前に入れる直し 2 つ（#65 の直しと、「中から呼ばれた」ことを示す別の印）を 5 本にした（グループ「v0.2.0 の前に」）。作る順は一覧の並びのとおり fix-verdict-all-auto → daemon-merge-all-auto → inside-run-mark → script-keep-inside-mark → answer-by-agent の順に 1 本ずつ修正ループを回す（Sakka の案。とりまとめ役の見立てとほぼ同じ）。そのあとはオーナーの順のとおり、本物での試し → 版上げ → main に早送り → tag。前からあるチェックの文を 41 個直した（どれも直す前の道具でも直したあとの道具でも通る形）。くわしくはメモの「v0.2.0 の前に」。
 2026-12-07（2 回目）: オーナーのくわしい答え（質問 24 個の全部）を受けて、answer-by-agent を代理の答えとして記録する形に直し、#64 を入れた。tag の前の行を 3 本足した（script-mark-reset・gekidan-ci・gekidan-build-info）。作る順はオーナーの a〜d のとおり、一覧の並びの fix-verdict-all-auto → daemon-merge-all-auto → inside-run-mark → answer-by-agent → script-keep-inside-mark → script-mark-reset → gekidan-ci → gekidan-build-info（answer-by-agent を script-keep-inside-mark の前に動かしたのは Sakka の案）。そのあと本物での試し → 版上げ → main に早送り → tag。tag のあとの行を 4 本置いた（グループ「v0.2.0 のあと」。cli-usage-limit が最初）。くわしくはメモの「v0.2.0 の前に」。
+2026-12-07（3 回目）: gekidan の CI の 2 回目の run が、テストのたまの落ちで失敗した（とりまとめ役が確かめた事実）。直す行 gekidan-test-steady を、gekidan-build-info のあと、本物での試しの前に足した（tag の前。gekidan-ci は通っているので別の行にした）。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -266,6 +267,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: spike:headless-linux, gekidan-status
 - `gekidan-build-info` [P1] @solo-dev: 入口の gekidan もビルドの情報を出し、修正ループの道具の比べに入る
   - after: tool-build-info, fix-tool-fresh
+- `gekidan-test-steady` [P1] @solo-dev: 入口の gekidan のテストが Linux でもたまに落ちず、CI が偶然で赤くならない
+  - risk: third-party-app
+  - after: spike:headless-linux, gekidan-ci
 
 ### v0.2.0 のあと
 - `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
