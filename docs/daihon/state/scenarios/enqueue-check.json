@@ -1,0 +1,142 @@
+{
+  "daihon": 2,
+  "scenario": "enqueue-check",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T23:36:00+09:00",
+        "def_hash": "sha256:e9d68789d9488cdf33b7beaf5be0f8f577062245e0c07ae90d6bebd389f4c576",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/enqueue-check/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nexit=0\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 23:36）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=0\n--- t1.txt ---\nsession-start は修正ループの順番待ちに入れられます（入れるなら入った理由: 作る）。確かめただけで、順番待ちは変えていません（入れるなら kantoku fix --enqueue session-start）\n\n--- c1.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- c2.json ---\n{\n  \"at\": \"2026-12-07T23:36:00+09:00\",\n  \"outcome\": \"already\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-07T23:36:00+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T23:06:21+09:00",
+          "def_hash": "sha256:e9d68789d9488cdf33b7beaf5be0f8f577062245e0c07ae90d6bebd389f4c576",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 1 回目の --enqueue session-start --check が exit=0 でない（exit=2）（強いモデルの所見: 見本の写しで `kantoku fix --enqueue session-start --check`（`--json` 付きも）を打つと `unexpected argument '--check'` で終了コード 2 になり、t1.txt・c1.json・c2.json は空（`would_add`・`already` が出ない）。q=1 と、q.json の session-start が 1 つだけなのは期待どおり。Kantoku のソースにも `--check` の形がまだ無い）",
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c1.sh",
+            "exit_code": 1,
+            "log": "exit=2\nexit=2\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 23:06）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=2\n--- t1.txt ---\n\n--- c1.json ---\n\n--- c2.json ---\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-07T23:06:21+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n\nNG: 1 回目の --enqueue session-start --check が exit=0 でない（exit=2）\nNG: 2 回目の --enqueue session-start --check --json が exit=0 でない（exit=2）\nNG: t1.txt に session-start が無い\nNG: c1.json の .outcome が would_add でない（読めない）\nNG: c1.json の .scenario が session-start でない（読めない）\nNG: 入れたあとの --enqueue session-start --check --json が exit=0 でない（exit=2）\nNG: c2.json の .outcome が already でない（読めない）\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'.\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'.\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'."
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T23:10:10+09:00",
+          "def_hash": "sha256:e9d68789d9488cdf33b7beaf5be0f8f577062245e0c07ae90d6bebd389f4c576",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nexit=0\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 23:10）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=0\n--- t1.txt ---\nsession-start は修正ループの順番待ちに入れられます（入れるなら入った理由: 作る）。確かめただけで、順番待ちは変えていません（入れるなら kantoku fix --enqueue session-start）\n\n--- c1.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- c2.json ---\n{\n  \"at\": \"2026-12-07T23:10:10+09:00\",\n  \"outcome\": \"already\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-07T23:10:10+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T23:36:00+09:00",
+        "def_hash": "sha256:111e2d65997b50b699af2ef0488f731d0148c6cf07d854f09694e6dde670fea6",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/enqueue-check/s1-c2.sh",
+          "exit_code": 0,
+          "log": "session-archive: check=5\nsession-archive: enqueue=5\nhotkey-resume: check=5\nhotkey-resume: enqueue=5\nsession-handoff: check=5\nsession-handoff: enqueue=5\ndone-notify: check=5\ndone-notify: enqueue=5\ncloud-sync: check=5\ncloud-sync: enqueue=5\nsession-handoff reasons: [\"依存を満たしていません: session-start（まだ通っていない: 作業中）\",\"使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\"]"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T23:07:00+09:00",
+          "def_hash": "sha256:111e2d65997b50b699af2ef0488f731d0148c6cf07d854f09694e6dde670fea6",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: session-archive の check=2 と enqueue=5 が違う（強いモデルの所見: 見本の写しで 5 つのシナリオそれぞれに `kantoku fix --enqueue <シナリオ> --check --json` を打つと、どれも `error: unexpected argument '--check' found` で check=2 になり、--enqueue の enqueue=5 と食い違った。c-*.json は空で `.outcome` も `.reasons` も無く、`c-session-handoff.json` にも `session-start` と `two-machine-dev` が無い（`fix-queue.json` はできていない）。Kantoku のソースにも `would_add` が無く、`--check` はまだ作られていない。再実行用スクリプト `.kantoku/verify/drafts/enqueue-check/s1-c2.sh` は文法の検査を通り、続けて 2 回走らせてどちらも終了コード 1（各 0 秒）だった。）",
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c2.sh",
+            "exit_code": 1,
+            "log": "…り）。人が daihon approve persona two-machine-dev で承認してから入れます\"]）\nhotkey-resume: check=2\nhotkey-resume: enqueue=5\nNG: hotkey-resume の check=2 と enqueue=5 が違う\nNG: c-hotkey-resume.json の .outcome が refused でない（）\nNG: c-hotkey-resume.json と e-hotkey-resume.json の .reasons が違う（check= / enqueue=[\"依存を満たしていません: spike:global-hotkey（先行調査の結果が可・条件つき可でない）\"]）\nsession-handoff: check=2\nsession-handoff: enqueue=5\nNG: session-handoff の check=2 と enqueue=5 が違う\nNG: c-session-handoff.json の .outcome が refused でない（）\nNG: c-session-handoff.json と e-session-handoff.json の .reasons が違う（check= / enqueue=[\"依存を満たしていません: session-start（まだ通っていない: 作業中）\",\"使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\"]）\ndone-notify: check=2\ndone-notify: enqueue=5\nNG: done-notify の check=2 と enqueue=5 が違う\nNG: c-done-notify.json の .outcome が refused でない（）\nNG: c-done-notify.json と e-done-notify.json の .reasons が違う（check= / enqueue=[\"もう作り終わっています（人の確認待ち）\"]）\ncloud-sync: check=2\ncloud-sync: enqueue=5\nNG: cloud-sync の check=2 と enqueue=5 が違う\nNG: c-cloud-sync.json の .outcome が refused でない（）\nNG: c-cloud-sync.json と e-cloud-sync.json の .reasons が違う（check= / enqueue=[\"見送りのシナリオです（理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる）。作るなら、先に Sakka で見送りを外します\"]）\nsession-handoff reasons: \nNG: c-session-handoff.json の .reasons に session-start が無い\nNG: c-session-handoff.json の .reasons に two-machine-dev が無い\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'.\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'.\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'.\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'.\nerror: unexpected argument '--check' found\n\nUsage: kantoku fix --enqueue <ID>\n\nFor more information, try '--help'."
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T23:10:10+09:00",
+          "def_hash": "sha256:111e2d65997b50b699af2ef0488f731d0148c6cf07d854f09694e6dde670fea6",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c2.sh",
+            "exit_code": 0,
+            "log": "session-archive: check=5\nsession-archive: enqueue=5\nhotkey-resume: check=5\nhotkey-resume: enqueue=5\nsession-handoff: check=5\nsession-handoff: enqueue=5\ndone-notify: check=5\ndone-notify: enqueue=5\ncloud-sync: check=5\ncloud-sync: enqueue=5\nsession-handoff reasons: [\"依存を満たしていません: session-start（まだ通っていない: 作業中）\",\"使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\"]"
+          }
+        }
+      ]
+    },
+    "s1-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T23:36:01+09:00",
+        "def_hash": "sha256:8276d0e56eb0107573d3327f855d91b30ca248d76a675b76792e85b2e6ac409c",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/enqueue-check/s1-c3.sh",
+          "exit_code": 0,
+          "log": "exit=5\nexit=0\nexit=2\n--- c3.json ---\n{\n  \"outcome\": \"refused\",\n  \"reasons\": [\n    \"順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\"\n  ],\n  \"scenario\": \"session-start\"\n}\n\n--- c4.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\nerror: the following required arguments were not provided:\n  --enqueue <ID>\n\nUsage: kantoku fix --enqueue <ID> --check\n\nFor more information, try '--help'."
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T23:11:08+09:00",
+          "def_hash": "sha256:8276d0e56eb0107573d3327f855d91b30ca248d76a675b76792e85b2e6ac409c",
+          "evidence": {
+            "summary": "見本の写しで、GEKIDAN_INSIDE_RUN=kantoku-fix 付きの --check --json は exit=5 で outcome が refused、reasons に GEKIDAN_INSIDE_RUN があり、DAIHON_AGENT=caller-x 付きは exit=0 で would_add、--enqueue なしの fix --check は使い方の誤りで exit=2、fix-queue.json はできていない（再実行用スクリプトは続けて 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c3.sh",
+            "exit_code": 0,
+            "log": "exit=5\nexit=0\nexit=2\n--- c3.json ---\n{\n  \"outcome\": \"refused\",\n  \"reasons\": [\n    \"順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\"\n  ],\n  \"scenario\": \"session-start\"\n}\n\n--- c4.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\nerror: the following required arguments were not provided:\n  --enqueue <ID>\n\nUsage: kantoku fix --enqueue <ID> --check\n\nFor more information, try '--help'."
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-07T23:36:01+09:00",
+        "def_hash": "sha256:5032d09118ff4d64c504ec49d40445b015e57bda1077323b451dd3b607f5ee1c",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/enqueue-check/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 両方の README の --enqueue の段落に --check があり、英語の README のコードブロックの外に仮名が無い"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-07T23:11:48+09:00",
+          "def_hash": "sha256:5032d09118ff4d64c504ec49d40445b015e57bda1077323b451dd3b607f5ee1c",
+          "evidence": {
+            "summary": "Kantoku/README.md は 171〜172 行目のコードブロックの段落と 196 行目の説明の段落に、README.ja.md は 172 行目と 196 行目に、`--enqueue` と `--check` が同じ段落にある。英語の README の仮名（206・236・277〜279 行目）はすべてコードブロックの中で、外には無い。再実行用スクリプトは 2 回とも終了コード 0",
+            "script": "docs/daihon/state/scripts/enqueue-check/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の --enqueue の段落に --check があり、英語の README のコードブロックの外に仮名が無い"
+          }
+        }
+      ]
+    }
+  }
+}
