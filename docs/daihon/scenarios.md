@@ -30,6 +30,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-07（3 回目）: gekidan の CI の 2 回目の run が、テストのたまの落ちで失敗した（とりまとめ役が確かめた事実）。直す行 gekidan-test-steady を、gekidan-build-info のあと、本物での試しの前に足した（tag の前。gekidan-ci は通っているので別の行にした）。くわしくは詳細のメモ。
 2026-12-08: オーナーの順の f（版上げ 0.2.0）を、グループ「版を 0.2.0 に上げる」にした。0.1.1 のときの daihon-version-up と version-set-pin を 0.2.0 に書き直してこのグループに移し、gekidan の分を gekidan-version-up として足した。作る順は一覧の並びのとおり daihon-version-up →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ gekidan-version-up → version-set-pin。くわしくはメモの「版を 0.2.0 に上げる」。
 2026-12-08（2 回目）: オーナーが tag の前に README に足すと決めた 3 つ（12/7 の試しの事実と、まだ見ていない道、#69、#70）を、1 本の行 readme-tag-notes にした（グループ「tag の前に README を足す」）。版上げとは別の行で、互いに after で縛らない。くわしくはメモの「tag の前に README を足す」と詳細のメモ。
+2026-12-08（3 回目）: オーナーが tag の前にもう 1 つ直すと決めた serde_json の版（警告 2 件）と、同じ流れの README の 2 か所を、3 本の行にした（グループ「tag の前に serde_json と README を直す」）。作る順は一覧の並びのとおり serde-json-bump →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ serde-json-pin。readme-ci-facts は直すファイルが重ならないので、いつ回してもよい。くわしくはメモの「tag の前に serde_json と README を直す」と詳細のメモ。
 
 ## シナリオ
 
@@ -287,6 +288,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 ### tag の前に README を足す
 - `readme-tag-notes` [P1] @solo-dev: README で、12/7 の試しでやったこととまだ見ていないこと、承認の記録の commit と承認し直しを読む
   - after: readme-own-project, gekidan-new-project
+
+### tag の前に serde_json と README を直す
+- `serde-json-bump` [P1] @solo-dev: Daihon と入口の gekidan の serde_json が指摘の直った版に上がり、今までどおり動く
+- `serde-json-pin` [P1] @solo-dev: Kantoku と Sakka の serde_json も直った版になり、上げたあとの Daihon の commit を指す
+- `readme-ci-facts` [P1] @solo-dev: README のまだ確かめていない所で、Linux の CI が確かめる範囲をリポジトリごとに読み、時間の上限の所もまだと分かる
+  - after: readme-tag-notes
 
 ### v0.2.0 のあと
 - `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
@@ -583,4 +590,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 1 本にした（どちらも Gekidan の 2 つの README を直すだけ。Sakka の判断。代理の答えは「任せる」）。版上げの 3 本とは直すファイルが重ならないので after で縛らない。after は、書く中身の土台になる readme-own-project（Project status の 3 つの並び）と gekidan-new-project（入口の説明の節）。
   - Project status は 4 つ目の並びを足さず、やったことを `Tried once by hand:` の並びに、まだ見ていないことを Not verified yet の並びに 1 項目ずつ足す形にした（readme-own-project の s1-c1 が並びの数をちょうど 3 つと見ているため。代理の答えの「まとまりを 1 つ足す」とは違う形）。
   - 前からあるチェックの文は変えていない。
+- tag の前に serde_json と README を直す（serde-json-bump・serde-json-pin・readme-ci-facts）: 2026-12-08（とりまとめ役の依頼。オーナーの言葉は各詳細のメモにそのまま写した）。ここで「代理の答え」と書いたものは、とりまとめ役の読み（本人の言葉ではない）。
+  - 3 本は代理の答えの分け方のとおり。serde_json は、直すリポジトリと作れる順で 2 本に分けた（Daihon と gekidan は今すぐ作れる。Kantoku と Sakka は、Daihon の直しを push したあとでないと `Cargo.lock` を更新できない）。README は 1 本。
+  - after は、serde-json-pin に serde-json-bump を付けていない（版上げのときの daihon-version-up と version-set-pin に合わせた）。先に回すと serde-json-pin の s1-c2 が落ちるので、順番待ちには serde-json-bump を入れて push したあとに入れる。readme-ci-facts の after は、直す項目を足した readme-tag-notes だけ（linux-ci-pass は止まっているので after にしない）。
+  - 前からあるチェックの定義は変えていない（version-set-pin・daihon-version-up・gekidan-version-up・readme-tag-notes・readme-own-project・readme-english・linux-ci-pass）。どれも、直したあとも今の定義のまま通る見込み（くわしくは各詳細のメモ）。
+  - 「ここに書いたもの以外の変更は混ぜない」（オーナー）は、チェックにせず、作る側への決まりとして各詳細のメモに書いた。とりまとめ役が merge の前に差分を読んで確かめる（代理の答えのとおり）。決まった commit と比べるチェックにすると、次に依存や README をわざと直したときに落ちるため。
+  - `main` への早送り、tag、Gekidan の `dev` のサブモジュールの指し直し、`cargo audit` の報告は台本に書かない（とりまとめ役が行う）。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
