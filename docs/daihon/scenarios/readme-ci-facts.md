@@ -12,6 +12,7 @@ tag（0.2.0）の前に、Gekidan の README の「まだ確かめていない�
 - r1: `README.md` の `## Project status` の節の 3 つ目の箇条書きの並びの、`watch-on-linux` を含む項目に、Linux の CI が走らせているものがリポジトリごとに書いてある（Daihon と Sakka はビルドとテスト、Gekidan は `gekidan` のビルドとテストと Quick start、Kantoku は CLI のビルドとモデルなしの見張り 1 回とデーモンの起動・停止までで、テストは CI で走らせていない）。同じ項目に、CI の結果を確かめる行 `linux-ci-pass` が印として添えてある。テストまで含めて全部が CI の Linux で通っているとまとめて言う、いまの文は残っていない
 - r2: 同じ並びの `2026-12-07` の項目に、1 本の時間の上限（`run_time`）で打ち切られる所も、本物ではまだ見ていないこととして足してある
 - r3: `README.ja.md` の `## いまの段階` の節の同じ 2 項目にも、r1・r2 と同じことが、同じ印（コードの名前、日付）で書いてある
+- r4: 両方の README の `watch-on-linux` を含む項目で、`linux-ci-pass` を挙げる文は、その行が CI の結果を確かめる行で、まだ通っていない（Kantoku のテストも CI で走らせることを求めているため）と読める。通っていないことは、`Tried once by hand:` の並びの前からある項目と同じ言い方（英語は `not pass yet`、日本語は `まだ通っていない`）で書いてある。CI の結果がその行で確かめ済みと読める、いまの文は残っていない
 
 ## ステップ
 
@@ -22,6 +23,9 @@ tag（0.2.0）の前に、Gekidan の README の「まだ確かめていない�
 - [auto] s1-c2: リポジトリのルートで `README.ja.md` の `## いまの段階` の節を、s1-c1 と同じ数え方で読み、3 つ目の並びの、`watch-on-linux` をインラインコードとして含む項目を見る → その項目が 1 つあり、`linux-ci-pass`・`gekidan`・`cargo test` がどれもインラインコードとして出ていて、`Daihon`・`Sakka`・`Kantoku`・`Quick start` の語がある。その項目に `ビルドとテストと Quick start は CI の Linux で通っている` の文字列が無い
   - covers: r3
   - title: 日本語の README にも、同じ範囲が同じ印で書いてある
+- [auto] s1-c3: リポジトリのルートで、`README.md` の `## Project status` の節と `README.ja.md` の `## いまの段階` の節を s1-c1 と同じ数え方で読み、それぞれの 3 つ目の並びの、`watch-on-linux` をインラインコードとして含む項目を、インラインコードの外の文の区切り（英語は `.` のあとに空白か項目の終わりが続く所、日本語は `。`）で文に分け、`linux-ci-pass` をインラインコードとして含む文を見る → どちらの README にもその文が 1 つ以上あり、そのどの文にも、英語では `not pass yet`、日本語では `まだ通っていない` の文字列がある。英語の項目に ``The CI results are checked by the scenario `linux-ci-pass`.`` の文字列が無く、日本語の項目に ``CI の結果はシナリオ `linux-ci-pass` で確かめる。`` の文字列が無い
+  - covers: r4
+  - title: 両方の README で、linux-ci-pass がまだ通っていないと書いてある
 
 ### Step 2: まだ見ていない所に、1 本の時間の上限を足す
 - [auto] s2-c1: リポジトリのルートで、`README.md` の `## Project status` の節と `README.ja.md` の `## いまの段階` の節を s1-c1 と同じ数え方で読み、それぞれの 3 つ目の並びの、`2026-12-07` の文字列を含む項目を見る → どちらの README にもその項目が 1 つあり、`run_time`・`owner_decision`・`agent_limit`・`runs_per_day` がどれもインラインコードとして出ている
@@ -56,6 +60,13 @@ tag（0.2.0）の前に、Gekidan の README の「まだ確かめていない�
 - 「Kantoku はテストを CI で走らせていない」ことは、言い回しを見ないチェックでは確かめにくいので、項目に Kantoku の名前と `cargo test`・`linux-ci-pass` があることまでを見る（Sakka の判断）。中身が事実どおりかは、とりまとめ役が差分で読む。
 - この行は README を書き換えるだけなので、readme-tag-notes・readme-own-project に要件を足さず、新しい行にした（通っているチェックの定義を変えると検証待ちに戻るため）。after は、直す 2 つめの項目を足した readme-tag-notes。
 - リスクフラグの条件にはどれも当たらない（手元の README を読むだけ）。P1 は、オーナーが tag の前に入れると決めたため。
+- 2026-12-08（2 回目）: 修正ループで作って `dev` に入れたあと（判定「merge してよい」、3/3）、とりまとめ役が差分を読んで、1 文だけ事実どおりでない読み方ができる所を見つけた。その 1 文を直すために r4 と s1-c3 を足した（とりまとめ役の依頼）。もとの指示はこの行の最初のオーナーの言葉の 1 つめ（「Project status の『builds, tests and the Quick start do pass on Linux in CI』は、Kantoku には当てはまりません（……linux-ci-pass の記録のとおりです）。事実どおりの書き方に直してください。」）。
+  - 見つかった所（とりまとめ役が 12/8 に確かめた事実）: `watch-on-linux` の項目の終わりの文「The CI results are checked by the scenario `linux-ci-pass`.」「CI の結果はシナリオ `linux-ci-pass` で確かめる。」だけだと、その行が通っている（CI の結果が台本で確かめ済み）と読める。事実は、`linux-ci-pass` はまだ通っていない（12/8 の時点でチェック 11 個のうち通った 6・落ちた 5。Kantoku のテストを CI で走らせることを求めていて、そこはまだ作っていない）。
+  - 直したあとの文の読み方は「`linux-ci-pass` は CI の結果を確かめる行だが、まだ通っていない（Kantoku のテストも CI で走らせることを求めているため）」（**代理の答え**: とりまとめ役の読み。オーナーの言葉ではない）。言い方は `Tried once by hand:` の並びの前からある項目（「(`write-script` and `review-changes` do not pass yet)」「（`write-script` と `review-changes` はまだ通っていない）」）に合わせる。
+  - s1-c3 は言い回しを見るチェックにした（**代理の答え**: とりまとめ役の勧め。ここは「通っていないと書いてあるか」そのものを見たいので、やむを得ない）。`linux-ci-pass` を含む文が複数あるときは、どの文にも通っていないことを言わせる（1 文だけに書いて、別の文で確かめ済みと読める形を残さないため。Sakka の判断）。理由の括弧（Kantoku のテストも求めている）はチェックにしていない。中身が事実どおりかは、とりまとめ役が差分で読む。
+  - **作る側への決まり**（オーナーの「ここに書いたもの以外の変更は、混ぜないでください」から）: 直すのは、`README.md` と `README.ja.md` の `watch-on-linux` の項目の、`linux-ci-pass` を挙げる 1 文ずつ（合わせて 2 文）だけ。リポジトリごとに CI が走らせているものの文と、`run_time` の項目は事実どおりなので変えない。項目の途中に空行や文の行を入れない（並びが増えて readme-own-project の s1-c1 が落ちる）。新しいインラインコードの名前は作らない（作るなら両方の README に同じに書く。readme-own-project の s3-c1）。英語の README にかなを入れない（readme-english）。s1-c1・s1-c2・s2-c1 の定義は変えていないので、記録は古くならない。
+  - **`linux-ci-pass` があとで通るようになったら**、この文（「まだ通っていない」）は事実でなくなり、s1-c3 もそのままでは直した README で落ちる。そのときは、r4・s1-c3 と両方の README の文を一緒に直す（Sakka に頼む）。linux-ci-pass を作る修正ループの開発役は、この README の文と s1-c3 を自分で変えない（台本と、ほかの行が見ている所のため）。
 
 ## 変更の要約
 - 2026-12-08: README の Linux の CI の範囲と、時間の上限のまだ見ていない所の確かめを書いた
+- 2026-12-08: linux-ci-pass がまだ通っていないと両方の README に書いてあるかの確認を足した
