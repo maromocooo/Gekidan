@@ -28,6 +28,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-07: tag（0.2.0）の前に入れる直し 2 つ（#65 の直しと、「中から呼ばれた」ことを示す別の印）を 5 本にした（グループ「v0.2.0 の前に」）。作る順は一覧の並びのとおり fix-verdict-all-auto → daemon-merge-all-auto → inside-run-mark → script-keep-inside-mark → answer-by-agent の順に 1 本ずつ修正ループを回す（Sakka の案。とりまとめ役の見立てとほぼ同じ）。そのあとはオーナーの順のとおり、本物での試し → 版上げ → main に早送り → tag。前からあるチェックの文を 41 個直した（どれも直す前の道具でも直したあとの道具でも通る形）。くわしくはメモの「v0.2.0 の前に」。
 2026-12-07（2 回目）: オーナーのくわしい答え（質問 24 個の全部）を受けて、answer-by-agent を代理の答えとして記録する形に直し、#64 を入れた。tag の前の行を 3 本足した（script-mark-reset・gekidan-ci・gekidan-build-info）。作る順はオーナーの a〜d のとおり、一覧の並びの fix-verdict-all-auto → daemon-merge-all-auto → inside-run-mark → answer-by-agent → script-keep-inside-mark → script-mark-reset → gekidan-ci → gekidan-build-info（answer-by-agent を script-keep-inside-mark の前に動かしたのは Sakka の案）。そのあと本物での試し → 版上げ → main に早送り → tag。tag のあとの行を 4 本置いた（グループ「v0.2.0 のあと」。cli-usage-limit が最初）。くわしくはメモの「v0.2.0 の前に」。
 2026-12-07（3 回目）: gekidan の CI の 2 回目の run が、テストのたまの落ちで失敗した（とりまとめ役が確かめた事実）。直す行 gekidan-test-steady を、gekidan-build-info のあと、本物での試しの前に足した（tag の前。gekidan-ci は通っているので別の行にした）。くわしくは詳細のメモ。
+2026-12-08: オーナーの順の f（版上げ 0.2.0）を、グループ「版を 0.2.0 に上げる」にした。0.1.1 のときの daihon-version-up と version-set-pin を 0.2.0 に書き直してこのグループに移し、gekidan の分を gekidan-version-up として足した。作る順は一覧の並びのとおり daihon-version-up →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ gekidan-version-up → version-set-pin。くわしくはメモの「版を 0.2.0 に上げる」。
 
 ## シナリオ
 
@@ -211,8 +212,6 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 
 ### v0.1.1 の前に
 - `sakka-agent-mark` [P1] @solo-dev: Sakka が起動したエージェントが人の確認や承認を打っても、人の記録にならない
-- `daihon-version-up` [P1] @solo-dev: Daihon の版が 0.1.1 になり、版の表示でそれが分かる
-- `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.1.1 になり、同じ版の Daihon の commit に固定される
 
 ### 次の版: Gekidan に頼むだけで進む
 - `dev-everywhere` [P1] @solo-dev: 4 つのリポジトリとも dev で作業し、main は公開した状態のまま残る決まりにそろう
@@ -278,6 +277,11 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: fix-queue-request, inside-run-mark
 - `status-enqueue-ready` [P1] @solo-dev: 様子を見るに、いま順番待ちに入れられる行が、入れるコマンドつきで出る
   - after: enqueue-check, proxy-answer-choice, gekidan-answer
+
+### 版を 0.2.0 に上げる
+- `daihon-version-up` [P1] @solo-dev: Daihon の版が 0.2.0 になり、版の表示でそれが分かる
+- `gekidan-version-up` [P1] @solo-dev: 入口の gekidan の版も 0.2.0 になり、Daihon と同じ版が表示で分かる
+- `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.2.0 になり、同じ版の Daihon の commit に固定される
 
 ### v0.2.0 のあと
 - `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
@@ -564,4 +568,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 承認したら自動で順番待ちに入る形は、オーナーの言葉どおり tag のあとの GitHub の Issue にする（台本の行にはしていない）。
   - 前からあるチェックの文は変えていない。3 本とも、前からあるチェックの期待（`changes` に `+ session-rename` がある、`proxy_answers` の `summary` と `next` に `gekidan ask app` がある、など）を崩さない形にした。
   - `env -i` の扱いは書いていない（オーナーの条件「実際に引っかかったら」に当たらなかった）。版上げ（0.2.0）も今回は書いていない。
+- 版を 0.2.0 に上げる（daihon-version-up・gekidan-version-up・version-set-pin）: 2026-12-08（未明。とりまとめ役の依頼）。オーナーの言葉「版は 0.2.0 にしてください。」「f. 版上げ（0.2.0。Daihon を先に上げ、Kantoku・Sakka・gekidan をそろえる）→ main に早送り → tag。」。ここで「代理の答え」と書いたものは、とりまとめ役の読み（本人の言葉ではない）。
+  - 0.1.1 のときの 2 行を、新しい行にせず 0.2.0 に書き直した（同じことを確かめる行を 2 組持たないため。代理の答えのとおり）。グループ「v0.1.1 の前に」から、このグループに移した（作る順が一覧の並びで決まるため、本物での試しの直しのあとに置いた）。0.1.1 のときの経緯は各詳細のメモに残している。
+  - gekidan の版は別の行 gekidan-version-up にした（Daihon に依存せず、直すリポジトリも違うので 1 本を小さくした。Sakka の判断。代理の答えは「任せる」）。4 つの版がそろうことは、gekidan-version-up が Daihon の版と比べ、version-set-pin が Kantoku・Sakka と指す Daihon の commit の版を比べることで見る。
+  - 修正ループは 3 本: daihon-version-up（Daihon）→ とりまとめ役が Daihon の dev に入れて push し、CI が通る → gekidan-version-up（Gekidan）→ version-set-pin（Kantoku と Sakka）。after は 0.1.1 のときのオーナーの指示に合わせて付けていない。
+  - 直した前からあるチェックは 2 つだけ: daihon-version-up/s1-c1 と version-set-pin/s2-c1（版の下限を `0.1.1` から `0.2.0` にした）。どちらも直す前の版では落ち、上げたあとは通る。ほかに本物の版（`0.1.1`・gekidan の `0.1.0`）を期待に書いたチェックは無かった（Sakka が全部のチェックの行を探した。fix-tool-fresh などの `0.1.0` は試験用の偽の道具の版。sakka-agent-mark・script-keep-mark・dev-everywhere・fix-queue-reason・fix-queue-request の `0.1.1` は概要かメモの経緯なので直していない）。
+  - `main` への早送りと tag（`v0.2.0`）は台本に書かない（とりまとめ役の依頼。オーナーの OK をもらって、とりまとめ役が行う）。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。

@@ -3,20 +3,20 @@ id: daihon-version-up
 ---
 
 ## 概要
-v0.1.1 を出す前に、Daihon の版の番号を 0.1.1 に上げる。Kantoku と Sakka は Daihon の共通の部品を GitHub から取るので、Daihon の版を上げた commit が先に公開されていないと、Kantoku と Sakka がその commit を指せない。そのため、版を上げる直しを Daihon の分と、Kantoku と Sakka の分の 2 つに分け、この行では Daihon の分だけを行う（オーナー「Daihon を 0.1.1 にしてから、Kantoku と Sakka を 0.1.1 にし」）。
+v0.2.0 を出す前に、Daihon の版の番号を 0.2.0 に上げる（オーナー「版は 0.2.0 にしてください。」「版上げ（0.2.0。Daihon を先に上げ、Kantoku・Sakka・gekidan をそろえる）」）。Kantoku と Sakka は Daihon の共通の部品を GitHub から取るので、Daihon の版を上げた commit が先に公開されていないと、Kantoku と Sakka がその commit を指せない。そのため、版を上げる直しを Daihon の分と、Kantoku と Sakka の分に分け、この行では Daihon の分だけを行う。0.1.1 に上げたときも同じ分け方をした。
 使う人は、道具の版の表示を見て、どの組み合わせを入れたかを確かめる。
 
 ## 要件
-- r1: Daihon の `daihon` と `daihon-core` のパッケージの版が `0.1.1` で、2 つは同じ値。`Cargo.lock` の 2 つの版も同じ値
-- r2: `daihon --version` と `daihon build-info` の 1 行めが、パッケージの版と同じ `daihon 0.1.1`
+- r1: Daihon の `daihon` と `daihon-core` のパッケージの版が `0.2.0` で、2 つは同じ値。`Cargo.lock` の 2 つの版も同じ値
+- r2: `daihon --version` と `daihon build-info` の 1 行めが、パッケージの版と同じ `daihon 0.2.0`
 - r3: Daihon の `Cargo.toml` と `Cargo.lock` が食い違っておらず、`Cargo.lock` を書き換えずに依存を解決できる
 
 ## ステップ
 
 ### Step 1: 版の番号
-- [auto] s1-c1: リポジトリのルートで `Daihon` に入って `cargo metadata --no-deps --offline --format-version 1 | jq -r '.packages[] | "\(.name) \(.version)"'` を実行し、`Daihon/Cargo.lock` の `name = "daihon"` と `name = "daihon-core"` の `[[package]]` の `version` を読む → `daihon` と `daihon-core` の 4 つの版がどれも同じ値で、その値は版の番号として比べて `0.1.1` 以上
+- [auto] s1-c1: リポジトリのルートで `Daihon` に入って `cargo metadata --no-deps --offline --format-version 1 | jq -r '.packages[] | "\(.name) \(.version)"'` を実行し、`Daihon/Cargo.lock` の `name = "daihon"` と `name = "daihon-core"` の `[[package]]` の `version` を読む → `daihon` と `daihon-core` の 4 つの版がどれも同じ値で、その値は版の番号として比べて `0.2.0` 以上
   - covers: r1
-  - title: Daihon の 2 つのパッケージと Cargo.lock の版が、0.1.1 以上の同じ値
+  - title: Daihon の 2 つのパッケージと Cargo.lock の版が、0.2.0 以上の同じ値
 - [auto] s1-c2: リポジトリのルートで `.tools/bin/daihon --version` と `.tools/bin/daihon build-info` を実行する → どちらも 1 行めが `daihon <版>` で、`<版>` は `Daihon/Cargo.toml` の `[package]` の `version` と同じ
   - covers: r2
   - title: daihon の版の表示が、パッケージの版と同じ
@@ -36,6 +36,13 @@ v0.1.1 を出す前に、Daihon の版の番号を 0.1.1 に上げる。Kantoku 
 - tag（`v0.1.1`）を打つことは、チェックにしない。merge してよいと CI が通ったのを確かめたあとに、とりまとめ役が打つ（オーナーの言葉）。
 - README とテストの中に、本物の版として `0.1.0` を書いている所は、とりまとめ役が探した範囲では無い。前からあるチェックで本物の版を期待に書いているものも無い（とりまとめ役が確かめた事実）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中で、版の番号を書き換えるだけ）。P1 はオーナーの名指しで、v0.1.1 の前に入れるため。
+- 2026-12-08: 0.2.0 に上げるために書き直した（とりまとめ役の依頼。オーナーの言葉「版は 0.2.0 にしてください。」「f. 版上げ（0.2.0。Daihon を先に上げ、Kantoku・Sakka・gekidan をそろえる）→ main に早送り → tag。」）。新しい行を足さず、この行を書き直した（同じことを確かめる行を 2 組持たないため。とりまとめ役の代理の答えのとおり）。上の 0.1.1 のときのメモは経緯として残す。
+  - 変えたのは r1・r2 の文と、s1-c1 の下限（`0.1.1` 以上 → `0.2.0` 以上）と見出しだけ。s1-c2 と s2-c1 は版の数字を持たないので変えていない。直す前（0.1.1）では s1-c1 が落ち、0.2.0 に上げると通る。次に版を上げたときにも落ちないよう、決め打ちでなく「0.2.0 以上で同じ値」の形を続けた。
+  - 作る順: この行 → gekidan-version-up → version-set-pin（一覧の並び。どれも P1）。この行の直しを、とりまとめ役が Daihon の `dev` に入れて push し、CI が通ってから version-set-pin を回す。after は 0.1.1 のときと同じく付けていない（前回のオーナーの指示に合わせた。Sakka の判断）。
+  - Daihon の `dev` の先頭は、Kantoku と Sakka がいま指す commit（`cdd0648`）より新しい（とりまとめ役が確かめた事実）。この行は Daihon の版を変えるだけで、Kantoku と Sakka への影響は version-set-pin で受ける。
+  - `main` への早送りと tag（`v0.2.0`）は台本に書かない（オーナーの OK をもらって、とりまとめ役が行う）。
+  - リスクフラグの条件には、0.1.1 のときと同じくどれも当たらない。
 
 ## 変更の要約
 - 2026-12-06: Daihon の版を 0.1.1 に上げる確かめを書いた
+- 2026-12-08: 確かめる版を 0.1.1 から 0.2.0 に上げた
