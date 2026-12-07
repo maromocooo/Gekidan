@@ -15,7 +15,7 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - r4: Quick start の見張りは、見本の台本（`Daihon/examples/v2`）を clone の中の git で無視している作業用のフォルダに写し、試験台の `sample-cli` を使える状態で、モデルなしで 1 回見張る。`session-start` の自動の確認は再実行用スクリプトで通り、`session-handoff` は試験台の未完成の `handoff` のところで落ち、出力の最後に、止まったチェックと、そこが見本の試験台でわざと作っていない所であることが出る
 - r5: Quick start を打ち終えても、clone の中（サブモジュールの中を含む）の git で追跡しているファイルは変わらない（見本の原本は変わらない）
 - r6: README の Quick start の節に、見張りが止まった所は見本の試験台でわざと作っていない所であることが書いてある
-- r7: Gekidan に GitHub Actions の Linux（ubuntu-latest）で走る CI の設定があり、README の Quick start のコマンドを README から読み出して打つ（clone の行は、CI が取ったその commit を clone する形にしてよい。サブモジュールは `.gitmodules` の URL から https で取る）。CI は `main` への push と pull request のたびに走り、`permissions: contents: read` で、`pull_request_target` を使わず、使うアクションは `actions/checkout` と `actions/cache` だけで、`sudo` と `apt` を使わない
+- r7: Gekidan に GitHub Actions の Linux（ubuntu-latest）で走る CI の設定があり、README の Quick start のコマンドを README から読み出して打つ（clone の行は、CI が取ったその commit を clone する形にしてよい。サブモジュールは `.gitmodules` の URL から https で取る）。CI は `main` への push と pull request のたびに走り、`permissions: contents: read` で、`pull_request_target` を使わず、使うアクションは `actions/checkout` と `actions/cache` だけで、`sudo` と `apt` を使わない。Linux で走るほかの CI の設定（あとから足すものを含む）も、Quick start は打たなくてよいが、この走るきっかけ・権限・アクション・`sudo` と `apt` の決まりは同じに守る
 - r9: Quick start のコマンドは、`CARGO_TARGET_DIR` が設定されていれば、cargo がそこに作った実行ファイルを使う（ふだんからビルドの置き場を変えている人の手元でも動き、置き場を残せば 2 回目からは変わった所だけがビルドされる）
 - r10: Quick start の見張りの出力の最後の案内に、「スクリプトの作り直しが要る」と出たチェック `session-handoff/s1-c1` の名前と、それも見本の一部（チェックの定義を変えたあとの見え方を見せるため、わざと古い再実行用スクリプトを置いている）であることが 1 行で出る
 - r11: 英語と日本語の README の Quick start の節（コマンドのコードブロックのあと）に、`session-handoff` の `s1-c1` の「スクリプトの作り直しが要る」も見本の一部で、わざと古い再実行用スクリプトを置いていることが 1 行で書いてある
@@ -54,7 +54,7 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
   - title: 見本の見張りの最後の案内に、次に打つコマンドは見本では打たなくてよいと出る
 
 ### Step 3: Linux の CI の設定
-- [auto] s3-c1: リポジトリのルートで `ls .github/workflows/` を実行し、出たファイルのうち `ubuntu-latest` で走るものを作業中のフォルダのまま読む（`origin` や `git show` は使わない。commit していない変更を含む） → `runs-on: ubuntu-latest` で、`on:` に `main` への `push` と `pull_request` があり、`pull_request_target` は無く、`permissions:` が `contents: read` だけで、`uses:` は `actions/checkout` と `actions/cache` だけ。README の Quick start のコマンドを README から読み出して打つ手順があり、`sudo` と `apt` はどこにも無い
+- [auto] s3-c1: リポジトリのルートで `ls .github/workflows/` を実行し、出たファイルのうち `ubuntu-latest` で走るものを 1 つずつ作業中のフォルダのまま読む（`origin` や `git show` は使わない。commit していない変更を含む） → そのファイルが 1 つ以上あり、どのファイルも、`runs-on: ubuntu-latest` で、`on:` に `main` への `push` と `pull_request` があり、`pull_request_target` は無く、`permissions:` が `contents: read` だけで、`uses:` は `actions/checkout` と `actions/cache` だけで、`sudo` と `apt` はどこにも無い。そのうちの少なくとも 1 つに、README の Quick start のコマンドを README から読み出して打つ手順がある
   - covers: r7
   - title: Gekidan の CI の設定が、README の Quick start を Linux で打つ形になっている
 
@@ -92,6 +92,9 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - 2026-12-05（11 時ごろのオーナーの言葉。とりまとめ役の依頼）: 「先に、README を 1 回だけ触って、次の 2 つをまとめて直してください（チェックが検証待ちに戻るので、1 回で済ませたいです）。修正ループの説明に 1 文足す。『判定は、台本のチェックが通ったことを言うだけで、差分の中身は見ない。merge の前に差分を読む』。Quick start の『(the message is printed in Japanese, the language of the sample script)』を、道具の出力が日本語、という正しい言い方に直す」「道具はそのままにして、scripts/watch-example.sh の最後の案内に 1 行足してください。文は『この 2 行は、自分のプロジェクトで使うときの形です（README の『自分のプロジェクトで使い始める』）。見本では打たなくて構いません』のように」。見本のページを 1 コマンドで見る案は Issue #45 に積んだ（この台本には書かない）。
   - 足したもの: r12・s1-c3（修正ループの判定の限界）、r13・s1-c4（日本語で出る理由）、r14・s2-c4（見本では打たなくてよい行）。README を触る修正ループを 1 回にするため、3 つとも quick-start に置いた（Sakka の判断。r12 の場所は readme-own-project の節だが、分けると README を 2 回触ることになる。s2-c4 は s2-c1 のビルド済みの写しを使うので quick-start から動かせない）。いま通っているチェックの文は 1 つも変えていない。
   - 作る側へ: s1-c3 の 1 文にインラインコードを足すなら英語と日本語で同じ名前に（readme-own-project の s3-c1）。新しい項目にするなら節の最後に置かない（readme-own-project の s2-c1・s1-c3 が最後の項目を見る）。英語の README のコードブロックの外にひらがなとカタカナを書かない（readme-english の s1-c1）。Project status の修正ループの項目と Kantoku の README には、今回は書き足さない（とりまとめ役の代理回答のお勧め。オーナーに確かめる）。s2-c4 の 1 行を「次に打つコマンド」が出なかったときにも出すかは作る側に任せる。
+- 2026-12-07（gekidan-ci の修正ループの判定「merge しない」の仕分け。とりまとめ役が確かめた事実と代理の答えによる。オーナーの新しい言葉は無い）: gekidan-ci で、Quick start とは別のワークフローのファイル（`gekidan.yml`。gekidan をビルドしてテストするだけ）が足された。s3-c1 は `ubuntu-latest` で走るファイルの**どれにも**「README の Quick start を読み出して打つ手順」を求めていたので、新しいファイルがその 1 つだけに当たらず落ちた。ほかの期待（権限・走るきっかけ・外の部品・`sudo` と `apt`）には当たっていた。チェックの文が、Linux の CI のファイルが 1 つだけだと思い込んでいたので、台本の側の食い違いと仕分けた。
+  - 直し方は代理の答えのとおり: 安全の側の期待はどのファイルにも掛けたまま残し、Quick start を打つ手順は少なくとも 1 つにあればよい、に s3-c1 を言い換えた（id はそのまま）。あとから足すワークフローにも、権限は読むだけ・外の部品は 2 つだけ・管理者の権限を使わない、が掛かり続ける。`gekidan.yml` が無くてもあっても通る。r7 にも、ほかの Linux の CI の設定が同じ決まりを守ることを書き足した。gekidan-ci の側（r2 の別のファイルにする仮決め）は変えていない。
+  - s3-c1 は定義が変わったので検証待ちに戻り、再実行用スクリプトは作り直される。
 
 ## 変更の要約
 - 2026-12-04: Mac の確認はビルドの置き場を残して使い回し、2 回目から速くした
@@ -99,3 +102,4 @@ Gekidan を初めて知った人が、好きな場所に clone して、数行�
 - 2026-12-04: 英語の README を読む形にし、日本語の言い回しでなく名前と場所で見るようにした
 - 2026-12-05: 作り直しが要る古いスクリプトも見本の一部だと、最後の案内と README に出る確認を足した
 - 2026-12-05: 判定は差分を見ないこと、日本語で出る理由、見本で打たなくてよい行の確認を足した
+- 2026-12-07: Linux の CI が複数でも、安全の決まりは全部に、Quick start は 1 つにあればよいとした
