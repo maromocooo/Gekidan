@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T23:57:31+09:00",
+        "at": "2026-12-08T00:38:58+09:00",
         "def_hash": "sha256:077b10eaa5139fb9de183fc9e24e5d4c7272cc9aeefcb620b4f9376e4f3fd8da",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-first/s1-c1.sh",
           "exit_code": 0,
-          "log": "先行調査（2 件、2026-12-07 時点）\n\n- global-hotkey [未決] 期限 2026-12-09\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n\n- notify-permission [条件つき可] 期限 2026-12-05\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）"
+          "log": "先行調査（2 件、2026-12-08 時点）\n\n- global-hotkey [未決] 期限 2026-12-09\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n\n- notify-permission [条件つき可] 期限 2026-12-05\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）"
         }
       },
       "history": [
@@ -170,6 +170,17 @@
             "exit_code": 0,
             "log": "先行調査（2 件、2026-12-07 時点）\n\n- global-hotkey [未決] 期限 2026-12-09\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n\n- notify-permission [条件つき可] 期限 2026-12-05\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T23:57:31+09:00",
+          "def_hash": "sha256:077b10eaa5139fb9de183fc9e24e5d4c7272cc9aeefcb620b4f9376e4f3fd8da",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-first/s1-c1.sh",
+            "exit_code": 0,
+            "log": "先行調査（2 件、2026-12-07 時点）\n\n- global-hotkey [未決] 期限 2026-12-09\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n\n- notify-permission [条件つき可] 期限 2026-12-05\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）"
+          }
         }
       ]
     },
@@ -177,7 +188,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T23:57:31+09:00",
+        "at": "2026-12-08T00:38:59+09:00",
         "def_hash": "sha256:dfb10458ae84072cd15259ffaf997a3d801f2f8831ec5fb10af4e6e4fc45904a",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-first/s1-c2.sh",
@@ -341,6 +352,17 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 1\nsession-start/s1-c1: passed\nsession-start/s1-c2: passed\nsession-start/s1-c3: needs_model\nsession-start/s2-c1: needs_model\ndone-notify/s1-c2: failed\ndone-notify/s1-c3: needs_model\ndone-notify/s2-c1: failed\nhotkey-resume のチェックは結果に 1 つもない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T23:57:31+09:00",
+          "def_hash": "sha256:dfb10458ae84072cd15259ffaf997a3d801f2f8831ec5fb10af4e6e4fc45904a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-first/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1\nsession-start/s1-c1: passed\nsession-start/s1-c2: passed\nsession-start/s1-c3: needs_model\nsession-start/s2-c1: needs_model\ndone-notify/s1-c2: failed\ndone-notify/s1-c3: needs_model\ndone-notify/s2-c1: failed\nhotkey-resume のチェックは結果に 1 つもない"
+          }
         }
       ]
     },
@@ -348,7 +370,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T23:57:32+09:00",
+        "at": "2026-12-08T00:39:00+09:00",
         "def_hash": "sha256:09f99b234aef20dc90821daca987b8550ccbb87ec2b030cddabbf4750dd0b978",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-first/s1-c3.sh",
@@ -512,6 +534,17 @@
             "exit_code": 0,
             "log": "# 担当シナリオ: hotkey-resume — キーボードショートカット 1 つで、直前のセッションの状態を呼び出す\n\n- プロジェクト: 試験台 CLI\n- 優先度: P2\n- ペルソナ: @solo-dev\n- 状態: 未検証\n- 依存待ち: spike:global-hotkey（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\nどのアプリを前に出していても、決めたキーボードショートカットを押すと新しい端末が開き、直前に使ったセッションの状態が出る。\n作業に戻るまでの手間を、何をしていたか思い出す時間も含めて減らす。\n\n## 要件\n- r1: ショートカットは 1 つの組み合わせで、変えられる\n- r2: 別のアプリが同じ組み合わせを使っていたら、登録するときに知らせる\n\n## ステップ（チェックの状態つき）\n\n### Step 1: ショートカットを登録する（pending）\n- [manual:os-dialog] s1-c1: `sample-cli hotkey enable` を実行し、OS の確認で入力の監視を許可する → `hotkey: ctrl+alt+r` と出て、OS の設定画面の一覧に sample-cli が入っている — 未検証\n- [auto] s1-c2: 別のプロセスが ctrl+alt+r を先に登録した状態で `sample-cli hotkey enable` を実行する → 終了コード 1 で `already used: ctrl+alt+r` と出る — 未検証\n\n### Step 2: ショートカットで呼び出す（pending）\n- [auto] s2-c1: 仮想キーボードから ctrl+alt+r を送る → 新しい端末が開き、`sample-cli status` の出力に直前のセッション名が出る — 未検証\n- [manual:physical-input] s2-c2: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\ndaihon context の終了コード: 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T23:57:32+09:00",
+          "def_hash": "sha256:09f99b234aef20dc90821daca987b8550ccbb87ec2b030cddabbf4750dd0b978",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-first/s1-c3.sh",
+            "exit_code": 0,
+            "log": "# 担当シナリオ: hotkey-resume — キーボードショートカット 1 つで、直前のセッションの状態を呼び出す\n\n- プロジェクト: 試験台 CLI\n- 優先度: P2\n- ペルソナ: @solo-dev\n- 状態: 未検証\n- 依存待ち: spike:global-hotkey（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\nどのアプリを前に出していても、決めたキーボードショートカットを押すと新しい端末が開き、直前に使ったセッションの状態が出る。\n作業に戻るまでの手間を、何をしていたか思い出す時間も含めて減らす。\n\n## 要件\n- r1: ショートカットは 1 つの組み合わせで、変えられる\n- r2: 別のアプリが同じ組み合わせを使っていたら、登録するときに知らせる\n\n## ステップ（チェックの状態つき）\n\n### Step 1: ショートカットを登録する（pending）\n- [manual:os-dialog] s1-c1: `sample-cli hotkey enable` を実行し、OS の確認で入力の監視を許可する → `hotkey: ctrl+alt+r` と出て、OS の設定画面の一覧に sample-cli が入っている — 未検証\n- [auto] s1-c2: 別のプロセスが ctrl+alt+r を先に登録した状態で `sample-cli hotkey enable` を実行する → 終了コード 1 で `already used: ctrl+alt+r` と出る — 未検証\n\n### Step 2: ショートカットで呼び出す（pending）\n- [auto] s2-c1: 仮想キーボードから ctrl+alt+r を送る → 新しい端末が開き、`sample-cli status` の出力に直前のセッション名が出る — 未検証\n- [manual:physical-input] s2-c2: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\ndaihon context の終了コード: 0"
+          }
         }
       ]
     },
@@ -519,7 +552,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T23:57:33+09:00",
+        "at": "2026-12-08T00:39:01+09:00",
         "def_hash": "sha256:3e3a0d26935404df05235a7ed8315f8aad4aa579f91c651f3bc2a14b4416ac30",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-first/s2-c1.sh",
@@ -683,6 +716,17 @@
             "exit_code": 0,
             "log": "先行調査 global-hotkey の結果を記録しました: 可\ndaihon check spike の終了コード: 0\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  止まっている  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 1/5 通過（judge 1） ／ 失敗 2 ／ 未検証 2 ／ リスク: os-permission\n      止まっている: s1-c2（script）再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n      止まっている: s2-c1（script）再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  可\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\ndaihon status の終了コード: 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T23:57:33+09:00",
+          "def_hash": "sha256:3e3a0d26935404df05235a7ed8315f8aad4aa579f91c651f3bc2a14b4416ac30",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-first/s2-c1.sh",
+            "exit_code": 0,
+            "log": "先行調査 global-hotkey の結果を記録しました: 可\ndaihon check spike の終了コード: 0\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  止まっている  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 1/5 通過（judge 1） ／ 失敗 2 ／ 未検証 2 ／ リスク: os-permission\n      止まっている: s1-c2（script）再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n      止まっている: s2-c1（script）再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  可\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\ndaihon status の終了コード: 0"
+          }
         }
       ]
     },
@@ -690,12 +734,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T23:57:34+09:00",
+        "at": "2026-12-08T00:39:01+09:00",
         "def_hash": "sha256:3b8f221ffc77e5412f173c8c8a980d852dc0d56469bd542c4e7586efcc78ac82",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-first/s2-c2.sh",
           "exit_code": 0,
-          "log": "先行調査 global-hotkey: 可（cmd:fake-strong.sh）\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  根拠: 試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\n  合格条件: p1 満たした・p2 満たした・p3 試していない\n  試作の箱: prototypes/global-hotkey/\n  記録: daihon/state/spikes/global-hotkey.json\n  やりとり: .kantoku/spikes/global-hotkey/20261207-235734.log\n  次: kantoku manual --root ./.tmp/verify-spike-first-s2c2.SYa8pv/try-spike-run（土台の確認が要るシナリオ: hotkey-resume）\n{\n  \"daihon\": 2,\n  \"spike\": \"global-hotkey\",\n  \"result\": \"go\",\n  \"by\": \"model\",\n  \"actor\": \"cmd:fake-strong.sh\",\n  \"at\": \"2026-12-07T23:57:34+09:00\",\n  \"def_hash\": \"sha256:f44c6a2ec738c1ed196bf4ca2a6455c8ccb05a576d852111531abaafe8f99c15\",\n  \"criteria\": {\n    \"p1\": \"met\",\n    \"p2\": \"met\",\n    \"p3\": \"untested\"\n  },\n  \"evidence\": {\n    \"summary\": \"試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\"\n  },\n  \"box\": \"prototypes/global-hotkey/\"\n}\n--- ls prototypes/global-hotkey\nhotkey.sh\nREADME.md\nOK: global-hotkey が走り、result=go、evidence と box=prototypes/global-hotkey/ が記録され、試作が残っている"
+          "log": "先行調査 global-hotkey: 可（cmd:fake-strong.sh）\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  根拠: 試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\n  合格条件: p1 満たした・p2 満たした・p3 試していない\n  試作の箱: prototypes/global-hotkey/\n  記録: daihon/state/spikes/global-hotkey.json\n  やりとり: .kantoku/spikes/global-hotkey/20261208-003901.log\n  次: kantoku manual --root ./.tmp/verify-spike-first-s2c2.vTeJ12/try-spike-run（土台の確認が要るシナリオ: hotkey-resume）\n{\n  \"daihon\": 2,\n  \"spike\": \"global-hotkey\",\n  \"result\": \"go\",\n  \"by\": \"model\",\n  \"actor\": \"cmd:fake-strong.sh\",\n  \"at\": \"2026-12-08T00:39:01+09:00\",\n  \"def_hash\": \"sha256:f44c6a2ec738c1ed196bf4ca2a6455c8ccb05a576d852111531abaafe8f99c15\",\n  \"criteria\": {\n    \"p1\": \"met\",\n    \"p2\": \"met\",\n    \"p3\": \"untested\"\n  },\n  \"evidence\": {\n    \"summary\": \"試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\"\n  },\n  \"box\": \"prototypes/global-hotkey/\"\n}\n--- ls prototypes/global-hotkey\nhotkey.sh\nREADME.md\nOK: global-hotkey が走り、result=go、evidence と box=prototypes/global-hotkey/ が記録され、試作が残っている"
         }
       },
       "history": [
@@ -853,6 +897,17 @@
             "script": "docs/daihon/state/scripts/spike-first/s2-c2.sh",
             "exit_code": 0,
             "log": "先行調査 global-hotkey: 可（cmd:fake-strong.sh）\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  根拠: 試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\n  合格条件: p1 満たした・p2 満たした・p3 試していない\n  試作の箱: prototypes/global-hotkey/\n  記録: daihon/state/spikes/global-hotkey.json\n  やりとり: .kantoku/spikes/global-hotkey/20261207-232016.log\n  次: kantoku manual --root ./.tmp/verify-spike-first-s2c2.QTJAIa/try-spike-run（土台の確認が要るシナリオ: hotkey-resume）\n{\n  \"daihon\": 2,\n  \"spike\": \"global-hotkey\",\n  \"result\": \"go\",\n  \"by\": \"model\",\n  \"actor\": \"cmd:fake-strong.sh\",\n  \"at\": \"2026-12-07T23:20:16+09:00\",\n  \"def_hash\": \"sha256:f44c6a2ec738c1ed196bf4ca2a6455c8ccb05a576d852111531abaafe8f99c15\",\n  \"criteria\": {\n    \"p1\": \"met\",\n    \"p2\": \"met\",\n    \"p3\": \"untested\"\n  },\n  \"evidence\": {\n    \"summary\": \"試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\"\n  },\n  \"box\": \"prototypes/global-hotkey/\"\n}\n--- ls prototypes/global-hotkey\nhotkey.sh\nREADME.md\nOK: global-hotkey が走り、result=go、evidence と box=prototypes/global-hotkey/ が記録され、試作が残っている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T23:57:34+09:00",
+          "def_hash": "sha256:3b8f221ffc77e5412f173c8c8a980d852dc0d56469bd542c4e7586efcc78ac82",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-first/s2-c2.sh",
+            "exit_code": 0,
+            "log": "先行調査 global-hotkey: 可（cmd:fake-strong.sh）\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  根拠: 試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\n  合格条件: p1 満たした・p2 満たした・p3 試していない\n  試作の箱: prototypes/global-hotkey/\n  記録: daihon/state/spikes/global-hotkey.json\n  やりとり: .kantoku/spikes/global-hotkey/20261207-235734.log\n  次: kantoku manual --root ./.tmp/verify-spike-first-s2c2.SYa8pv/try-spike-run（土台の確認が要るシナリオ: hotkey-resume）\n{\n  \"daihon\": 2,\n  \"spike\": \"global-hotkey\",\n  \"result\": \"go\",\n  \"by\": \"model\",\n  \"actor\": \"cmd:fake-strong.sh\",\n  \"at\": \"2026-12-07T23:57:34+09:00\",\n  \"def_hash\": \"sha256:f44c6a2ec738c1ed196bf4ca2a6455c8ccb05a576d852111531abaafe8f99c15\",\n  \"criteria\": {\n    \"p1\": \"met\",\n    \"p2\": \"met\",\n    \"p3\": \"untested\"\n  },\n  \"evidence\": {\n    \"summary\": \"試作の常駐プロセスで ctrl+alt+r を受け取れた（決め打ちの偽の強いモデル）\"\n  },\n  \"box\": \"prototypes/global-hotkey/\"\n}\n--- ls prototypes/global-hotkey\nhotkey.sh\nREADME.md\nOK: global-hotkey が走り、result=go、evidence と box=prototypes/global-hotkey/ が記録され、試作が残っている"
           }
         }
       ]

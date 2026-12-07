@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:20+09:00",
+        "at": "2026-12-08T00:51:57+09:00",
         "def_hash": "sha256:92fe0e1cdb0da2c9f82bc6b8307bdec96aa1ba2c217a20f993e257bab55e45c7",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s1-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T00:14:38+09:00",
-          "def_hash": "sha256:92fe0e1cdb0da2c9f82bc6b8307bdec96aa1ba2c217a20f993e257bab55e45c7",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan ask の終了コードが 2（exit=0 でない）: gekidan: 知らないサブコマンドです: ask（gekidan --help で一覧が見られます）（強いモデルの所見: ビルドした gekidan で `\"$G\" ask app \"セッションの名前を後から変えたい rename-5b2\" --json` を打つと「gekidan: 知らないサブコマンドです: ask」と出て終了コード 2 で終わり、`exit=0` になりません。out.json は空で、代役は 1 回も起動せず（calls・prompt.txt・mark.txt はどれも無い）、q.json の `queue` も空でした。代役そのものは確かめてあり、`sakka brief --json` から呼ぶと `+ session-rename …` の 1 行を書き、ok=true になり、mark.txt は sakka-agent でした。続けて `kantoku fix --enqueue session-rename` を打つと、reason `build` で順番待ちに入りました。再実行用スクリプトは `.kantoku/verify/drafts/gekidan-ask/s1-c1.sh` に置きました。続けて 2 回走らせ、2 回とも終了コード 1（落ちた）、かかった時間は約 1 秒でした。）",
-            "script": "docs/daihon/state/scripts/gekidan-ask/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: gekidan ask の終了コードが 2（exit=0 でない）: gekidan: 知らないサブコマンドです: ask（gekidan --help で一覧が見られます） \nNG: out.json が JSON として読めない: \nNG: q.json に、入った理由が build（作る）の session-rename の項目が無い: {   \"queue\": [] } \nNG: 代役の起動が 1 回でない（0 回）\nNG: prompt.txt が無い（代役に SAKKA_PROMPT_FILE が渡っていない）\nNG: mark.txt が無い\n--- err.txt\ngekidan: 知らないサブコマンドです: ask（gekidan --help で一覧が見られます）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -237,6 +224,17 @@
             "exit_code": 0,
             "log": "OK: gekidan ask で session-rename が書かれ、build の理由で順番待ちに入った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:20+09:00",
+          "def_hash": "sha256:92fe0e1cdb0da2c9f82bc6b8307bdec96aa1ba2c217a20f993e257bab55e45c7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: gekidan ask で session-rename が書かれ、build の理由で順番待ちに入った"
+          }
         }
       ]
     },
@@ -244,7 +242,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:22+09:00",
+        "at": "2026-12-08T00:51:58+09:00",
         "def_hash": "sha256:d12206df9b8c3c8343a52e4e581b85603492c679fbfbb2da302459cbb15a6b46",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s1-c2.sh",
@@ -253,19 +251,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T00:16:03+09:00",
-          "def_hash": "sha256:d12206df9b8c3c8343a52e4e581b85603492c679fbfbb2da302459cbb15a6b46",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan ask の終了コードが 2（exit=0 でない）: gekidan: 知らないサブコマンドです: ask（gekidan --help で一覧が見られます）（強いモデルの所見: リポジトリのルートで準備 G と s1-c1 の代役のあと `--json` なしで `gekidan ask app \"…rename-5b2\"` を打つと「知らないサブコマンドです: ask」で exit=2 になり、out.txt は空で、`+ session-rename` の行も、順番待ちに入れたことも、`kantoku auto-fix --enable` も出ない）",
-            "script": "docs/daihon/state/scripts/gekidan-ask/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: gekidan ask の終了コードが 2（exit=0 でない）: gekidan: 知らないサブコマンドです: ask（gekidan --help で一覧が見られます） \nNG: out.txt に「+ session-rename」で始まる行が無い\nNG: out.txt に session-rename を順番待ちに入れたことが出ていない\nNG: out.txt に「kantoku auto-fix --enable」が無い\n--- out.txt\n--- err.txt\ngekidan: 知らないサブコマンドです: ask（gekidan --help で一覧が見られます）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -475,6 +460,17 @@
             "exit_code": 0,
             "log": "OK: --json なしの返事に + session-rename の行、順番待ちに入れたこと、kantoku auto-fix --enable が出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:22+09:00",
+          "def_hash": "sha256:d12206df9b8c3c8343a52e4e581b85603492c679fbfbb2da302459cbb15a6b46",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: --json なしの返事に + session-rename の行、順番待ちに入れたこと、kantoku auto-fix --enable が出た"
+          }
         }
       ]
     },
@@ -482,7 +478,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:24+09:00",
+        "at": "2026-12-08T00:51:59+09:00",
         "def_hash": "sha256:61e76271f4c2894dbb31934033b3f134dbfcfd44426f7265af98079a9e5a0c66",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s1-c3.sh",
@@ -701,6 +697,17 @@
             "exit_code": 0,
             "log": "OK: 標準入力と --file のどちらで渡しても、文が代役の依頼に入り、.ok が true だった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:24+09:00",
+          "def_hash": "sha256:61e76271f4c2894dbb31934033b3f134dbfcfd44426f7265af98079a9e5a0c66",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 標準入力と --file のどちらで渡しても、文が代役の依頼に入り、.ok が true だった"
+          }
         }
       ]
     },
@@ -708,12 +715,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:25+09:00",
+        "at": "2026-12-08T00:52:00+09:00",
         "def_hash": "sha256:51854cda7ea785c9a8d4e427cdf05f52e6e29c593aed5d81d900972218815bd7",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s2-c1.sh",
           "exit_code": 0,
-          "log": "OK: 質問が残ったので session-rename は順番待ちに入らず、理由と gekidan answer app（問答 20261207-151125-777c）が返った"
+          "log": "OK: 質問が残ったので session-rename は順番待ちに入らず、理由と gekidan answer app（問答 20261207-155200-abeb）が返った"
         }
       },
       "history": [
@@ -927,6 +934,17 @@
             "exit_code": 0,
             "log": "OK: 質問が残ったので session-rename は順番待ちに入らず、理由と gekidan answer app（問答 20261207-143330-5c52）が返った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:25+09:00",
+          "def_hash": "sha256:51854cda7ea785c9a8d4e427cdf05f52e6e29c593aed5d81d900972218815bd7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 質問が残ったので session-rename は順番待ちに入らず、理由と gekidan answer app（問答 20261207-151125-777c）が返った"
+          }
         }
       ]
     },
@@ -934,7 +952,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:27+09:00",
+        "at": "2026-12-08T00:52:01+09:00",
         "def_hash": "sha256:0ce1b1b44e64586d94083d9b68218f1bd3f1bdb0a275887b7c8667279f77eca1",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s2-c2.sh",
@@ -1153,6 +1171,17 @@
             "exit_code": 0,
             "log": "OK: 承認待ちのペルソナ night-dev があるので night-backup は順番待ちに入らず、daihon approve persona night-dev が返った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:27+09:00",
+          "def_hash": "sha256:0ce1b1b44e64586d94083d9b68218f1bd3f1bdb0a275887b7c8667279f77eca1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 承認待ちのペルソナ night-dev があるので night-backup は順番待ちに入らず、daihon approve persona night-dev が返った"
+          }
         }
       ]
     },
@@ -1160,7 +1189,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:28+09:00",
+        "at": "2026-12-08T00:52:01+09:00",
         "def_hash": "sha256:b6928d56c16cc3c2db9de8598490e9b0ef8d02136a45fea4f06ab823c8b4c20a",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s2-c3.sh",
@@ -1379,6 +1408,17 @@
             "exit_code": 0,
             "log": "OK: after の session-handoff が落ちているので session-rename は順番待ちに入らず、理由に session-handoff が返った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:28+09:00",
+          "def_hash": "sha256:b6928d56c16cc3c2db9de8598490e9b0ef8d02136a45fea4f06ab823c8b4c20a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s2-c3.sh",
+            "exit_code": 0,
+            "log": "OK: after の session-handoff が落ちているので session-rename は順番待ちに入らず、理由に session-handoff が返った"
+          }
         }
       ]
     },
@@ -1386,7 +1426,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:29+09:00",
+        "at": "2026-12-08T00:52:02+09:00",
         "def_hash": "sha256:a7af8b4f0afb169cd3abff69a8d858b9263ab72298d5b9b0320ec3cd52c3eb23",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s2-c4.sh",
@@ -1605,6 +1645,17 @@
             "exit_code": 0,
             "log": "exit=1\nOK: 形の合わない行では ok=false・終了コード 1 で、session-broken は順番待ちに入らなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:29+09:00",
+          "def_hash": "sha256:a7af8b4f0afb169cd3abff69a8d858b9263ab72298d5b9b0320ec3cd52c3eb23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s2-c4.sh",
+            "exit_code": 0,
+            "log": "exit=1\nOK: 形の合わない行では ok=false・終了コード 1 で、session-broken は順番待ちに入らなかった"
+          }
         }
       ]
     },
@@ -1612,7 +1663,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:31+09:00",
+        "at": "2026-12-08T00:52:03+09:00",
         "def_hash": "sha256:a44be7dcf47ab3bb2d7057fb2f10f601b854e2bca4371c6b16cbdfd547cda63f",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s3-c1.sh",
@@ -1831,6 +1882,17 @@
             "exit_code": 0,
             "log": "OK: 読んでから入れる設定なので session-rename は順番待ちに入らず、入れるときのコマンドが返った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:31+09:00",
+          "def_hash": "sha256:a44be7dcf47ab3bb2d7057fb2f10f601b854e2bca4371c6b16cbdfd547cda63f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 読んでから入れる設定なので session-rename は順番待ちに入らず、入れるときのコマンドが返った"
+          }
         }
       ]
     },
@@ -1838,7 +1900,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:32+09:00",
+        "at": "2026-12-08T00:52:03+09:00",
         "def_hash": "sha256:4583062be3b21c70357f459abb9c5f4547df25d88638a7cdcf8682540d2b350c",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s4-c1.sh",
@@ -2059,6 +2121,17 @@
             "exit_code": 0,
             "log": "OK: 5 回とも 0 でない終了コードで断り、印つきの回は DAIHON_AGENT か GEKIDAN_INSIDE_RUN を、nope の回は nope を出した。道具も代役も呼ばれず、HEAD も変わらなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:32+09:00",
+          "def_hash": "sha256:4583062be3b21c70357f459abb9c5f4547df25d88638a7cdcf8682540d2b350c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 5 回とも 0 でない終了コードで断り、印つきの回は DAIHON_AGENT か GEKIDAN_INSIDE_RUN を、nope の回は nope を出した。道具も代役も呼ばれず、HEAD も変わらなかった"
+          }
         }
       ]
     },
@@ -2066,7 +2139,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:33+09:00",
+        "at": "2026-12-08T00:52:04+09:00",
         "def_hash": "sha256:14f2588cc3994355226d785b3dd3430ff30ab85a76cd0cd91733be9997df387b",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s4-c2.sh",
@@ -2285,6 +2358,17 @@
             "exit_code": 0,
             "log": "OK: --help の一覧に ask があり approve・check は無い。何も変えない頼みで changes と enqueued は空、git status も同じ（ask の終了コード 0）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:33+09:00",
+          "def_hash": "sha256:14f2588cc3994355226d785b3dd3430ff30ab85a76cd0cd91733be9997df387b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s4-c2.sh",
+            "exit_code": 0,
+            "log": "OK: --help の一覧に ask があり approve・check は無い。何も変えない頼みで changes と enqueued は空、git status も同じ（ask の終了コード 0）"
+          }
         }
       ]
     },
@@ -2292,7 +2376,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T00:11:34+09:00",
+        "at": "2026-12-08T00:52:04+09:00",
         "def_hash": "sha256:418cbc193a9be7b486bc95087196cb3a35637ac18566f18b7165b86727f36171",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask/s5-c1.sh",
@@ -2505,6 +2589,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-07T23:33:35+09:00",
+          "def_hash": "sha256:418cbc193a9be7b486bc95087196cb3a35637ac18566f18b7165b86727f36171",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask/s5-c1.sh",
+            "exit_code": 0,
+            "log": "README.md: 節「## Seeing all your projects in one place (`gekidan status`)」に語が全部ある\nREADME.ja.md: 節「## いくつものプロジェクトを 1 か所で見る（`gekidan status`）」に語が全部ある\nREADME.md: コードブロックは 0d73000 と同じ\nREADME.ja.md: コードブロックは 0d73000 と同じ\nREADME.md: コードブロックの外にひらがな・カタカナは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T00:11:34+09:00",
           "def_hash": "sha256:418cbc193a9be7b486bc95087196cb3a35637ac18566f18b7165b86727f36171",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-ask/s5-c1.sh",
