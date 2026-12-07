@@ -113,8 +113,8 @@ fn waiting(kind: &str, id: String, summary: String, next: String) -> Value {
     json!({ "kind": kind, "id": id, "summary": summary, "next": next })
 }
 
-/// 1 つのプロジェクトの様子。
-pub fn collect(p: &Project, now_unix: i64) -> Value {
+/// 1 つのプロジェクトの様子。`home` は登録の置き場（入口の控えを読む）。
+pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
     let mut errors: Vec<String> = Vec::new();
     let dir = p.path.as_path();
     let cd = format!("cd {} && ", sh_quote(&p.path.to_string_lossy()));
@@ -303,7 +303,11 @@ pub fn collect(p: &Project, now_unix: i64) -> Value {
                     .map(|t| t >= since)
                     .unwrap_or(true);
                 if recent {
-                    for c in arr(se, "changes").filter_map(Value::as_str) {
+                    // 入口で頼んだ問答は、入口の控えにある全部の回の差分を先に出す
+                    // （sakka の changes は最後の回の分だけになる）。入口を通らない問答は控えが無く、今までどおり。
+                    let kept = crate::ledger::load(home, &p.name, sid);
+                    let latest = arr(se, "changes").filter_map(Value::as_str);
+                    for c in kept.iter().map(String::as_str).chain(latest) {
                         if !changes.iter().any(|x| x == c) {
                             changes.push(c.to_string());
                         }
@@ -539,7 +543,7 @@ mod tests {
             name: "x".into(),
             path: "/nonexistent/gekidan-test".into(),
         };
-        let v = collect(&p, 0);
+        let v = collect(&p, Path::new("/nonexistent/gekidan-home"), 0);
         assert!(v["error"].as_str().unwrap().contains("見つかりません"));
         assert!(v["page"].as_str().unwrap().contains("daihon view"));
     }
