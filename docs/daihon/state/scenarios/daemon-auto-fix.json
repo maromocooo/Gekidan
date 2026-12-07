@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:06:47+09:00",
+        "at": "2026-12-07T16:43:20+09:00",
         "def_hash": "sha256:40b7f9dff8314983fe1ae56af465fdd2e350dd5fc6b4383ead0216322815fa03",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c1.sh",
@@ -14,19 +14,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T19:09:59+09:00",
-          "def_hash": "sha256:40b7f9dff8314983fe1ae56af465fdd2e350dd5fc6b4383ead0216322815fa03",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .auto_fix.repos が [] でない（null）（強いモデルの所見: 有効にせずにデーモンを起こして 5 秒後の `kantoku daemon status --json` に `auto_fix` が無く、`.auto_fix.repos` も `.auto_fix.limits.runs_per_day` も null だった（`kantoku auto-fix` も未実装の subcommand）。`$T/calls` は無く、`git status` に `.kantoku/` 以外の変更は無かった）",
-            "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: .auto_fix.repos が [] でない（null）\nNG: .auto_fix.limits.runs_per_day が 5 でない（null）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -217,6 +204,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:06:47+09:00",
+          "def_hash": "sha256:40b7f9dff8314983fe1ae56af465fdd2e350dd5fc6b4383ead0216322815fa03",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -224,7 +221,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:06:55+09:00",
+        "at": "2026-12-07T16:43:27+09:00",
         "def_hash": "sha256:19733e0ed1fb8104c3c3c053118438f753f4fac70eacf8757fe111a57516f4fd",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c2.sh",
@@ -233,19 +230,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-06T19:11:08+09:00",
-          "def_hash": "sha256:94a2c30504c9254437c181cad0a5b58338871436325b9b7cd587474ab38746bb",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku auto-fix --enable が exit=2 で終わった: Usage: kantoku <COMMAND>  For more information, try '--help'.（強いモデルの所見: 準備 A のあと `kantoku auto-fix --enable --worker \"cmd:sh $T/fix.sh\" --max-retries 1` を打つと unrecognized subcommand 'auto-fix' で exit=2 になり（期待は exit=0）、Kantoku のソースにも auto-fix は無い。デーモンは起こしていない（再実行用スクリプトは 2 回とも同じ NG で終了コード 1））",
-            "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c2.sh",
-            "exit_code": 1,
-            "log": "exit=2\nNG: kantoku auto-fix --enable が exit=2 で終わった: Usage: kantoku <COMMAND>  For more information, try '--help'."
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -457,6 +441,17 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:06:55+09:00",
+          "def_hash": "sha256:19733e0ed1fb8104c3c3c053118438f753f4fac70eacf8757fe111a57516f4fd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -464,7 +459,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:00+09:00",
+        "at": "2026-12-07T16:43:33+09:00",
         "def_hash": "sha256:d29ec2bf77472e217e910f7cdc0b2183ab856d2f9385e0f1008173809fc67305",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c3.sh",
@@ -665,6 +660,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:00+09:00",
+          "def_hash": "sha256:d29ec2bf77472e217e910f7cdc0b2183ab856d2f9385e0f1008173809fc67305",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -672,7 +677,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:05+09:00",
+        "at": "2026-12-07T16:43:38+09:00",
         "def_hash": "sha256:faf339a85d67f2cecb63b563cd7851e2c4996f8fb1955d967fda3625cad64184",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c4.sh",
@@ -874,6 +879,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c4.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:05+09:00",
+          "def_hash": "sha256:faf339a85d67f2cecb63b563cd7851e2c4996f8fb1955d967fda3625cad64184",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s1-c4.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -881,7 +896,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:11+09:00",
+        "at": "2026-12-07T16:43:43+09:00",
         "def_hash": "sha256:90030804cd896e8905e8b344c7c10c93780c2c0106e004f87a897aa8baf5e73d",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c1.sh",
@@ -1080,6 +1095,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:11+09:00",
+          "def_hash": "sha256:90030804cd896e8905e8b344c7c10c93780c2c0106e004f87a897aa8baf5e73d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1087,7 +1112,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:19+09:00",
+        "at": "2026-12-07T16:43:52+09:00",
         "def_hash": "sha256:17e8163d095a59b385d6d4f01fae21c2f04f4b23a7f3a0804fb011ab0c7063e2",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c2.sh",
@@ -1286,6 +1311,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:19+09:00",
+          "def_hash": "sha256:17e8163d095a59b385d6d4f01fae21c2f04f4b23a7f3a0804fb011ab0c7063e2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1293,7 +1328,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:26+09:00",
+        "at": "2026-12-07T16:43:58+09:00",
         "def_hash": "sha256:81cfd1f04619ee0d4a3552ba1db8caa6df62d3db165660438a0b98b117cf107c",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c3.sh",
@@ -1512,6 +1547,17 @@
             "exit_code": 0,
             "log": "alive=1\nalive2=1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:26+09:00",
+          "def_hash": "sha256:81cfd1f04619ee0d4a3552ba1db8caa6df62d3db165660438a0b98b117cf107c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s2-c3.sh",
+            "exit_code": 0,
+            "log": "alive=1\nalive2=1"
+          }
         }
       ]
     },
@@ -1519,7 +1565,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:35+09:00",
+        "at": "2026-12-07T16:44:07+09:00",
         "def_hash": "sha256:23f04f41cb6f2850aedfc5688c23fb34537bd685779afdc803c2477f2f0dd107",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c1.sh",
@@ -1718,6 +1764,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:35+09:00",
+          "def_hash": "sha256:23f04f41cb6f2850aedfc5688c23fb34537bd685779afdc803c2477f2f0dd107",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1725,7 +1781,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:41+09:00",
+        "at": "2026-12-07T16:44:13+09:00",
         "def_hash": "sha256:c1463453f065820535b6b4c35858976b8261434706784d9db649f97ca88950ad",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c2.sh",
@@ -1924,6 +1980,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:41+09:00",
+          "def_hash": "sha256:c1463453f065820535b6b4c35858976b8261434706784d9db649f97ca88950ad",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1931,7 +1997,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:47+09:00",
+        "at": "2026-12-07T16:44:20+09:00",
         "def_hash": "sha256:4a6295eee18784a2314a1dc39b78345f354370d3840701602152cf4e681c2bf3",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c3.sh",
@@ -2130,6 +2196,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:47+09:00",
+          "def_hash": "sha256:4a6295eee18784a2314a1dc39b78345f354370d3840701602152cf4e681c2bf3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -2137,7 +2213,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:50+09:00",
+        "at": "2026-12-07T16:44:22+09:00",
         "def_hash": "sha256:447c8248b24a0385ca9d59bf162c31f6d45de8704d0be189ac951e75a371d7a5",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c4.sh",
@@ -2336,6 +2412,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c4.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:50+09:00",
+          "def_hash": "sha256:447c8248b24a0385ca9d59bf162c31f6d45de8704d0be189ac951e75a371d7a5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c4.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -2343,7 +2429,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:52+09:00",
+        "at": "2026-12-07T16:44:24+09:00",
         "def_hash": "sha256:6641acb24f8831ef5406774d86e59e17134187fb88638ba1029105a5f43d0d9e",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c5.sh",
@@ -2542,6 +2628,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c5.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:52+09:00",
+          "def_hash": "sha256:6641acb24f8831ef5406774d86e59e17134187fb88638ba1029105a5f43d0d9e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s3-c5.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -2549,7 +2645,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:53+09:00",
+        "at": "2026-12-07T16:44:26+09:00",
         "def_hash": "sha256:1eb9d127735b3d199d610374d6a7c826ec15c7c46aa9e449522c2415159c8942",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s4-c1.sh",
@@ -2748,6 +2844,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s4-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:53+09:00",
+          "def_hash": "sha256:1eb9d127735b3d199d610374d6a7c826ec15c7c46aa9e449522c2415159c8942",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s4-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -2755,7 +2861,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:07:54+09:00",
+        "at": "2026-12-07T16:44:26+09:00",
         "def_hash": "sha256:bf850ae7c6d012ddf2add7c9cd814cef78c36db28e8dc410984d88db0fd438b9",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s5-c1.sh",
@@ -2976,6 +3082,17 @@
             "exit_code": 0,
             "log": "OK: 英語と日本語の README に kantoku auto-fix の節があり、語がそろっている。英語の README のコードブロックの外にかなは無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:07:54+09:00",
+          "def_hash": "sha256:bf850ae7c6d012ddf2add7c9cd814cef78c36db28e8dc410984d88db0fd438b9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s5-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 英語と日本語の README に kantoku auto-fix の節があり、語がそろっている。英語の README のコードブロックの外にかなは無い"
+          }
         }
       ]
     },
@@ -2983,7 +3100,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:08:00+09:00",
+        "at": "2026-12-07T16:44:32+09:00",
         "def_hash": "sha256:fedb5f885b16847571f4712959fedafe9a841a3b0afae373ca6e3e16efa9040d",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s6-c1.sh",
@@ -3132,6 +3249,16 @@
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s6-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:08:00+09:00",
+          "def_hash": "sha256:fedb5f885b16847571f4712959fedafe9a841a3b0afae373ca6e3e16efa9040d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s6-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -3139,7 +3266,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-07T16:08:20+09:00",
+        "at": "2026-12-07T16:44:53+09:00",
         "def_hash": "sha256:57da713574b8b9e46dd54d4945c12f64de2746793be82a91b13b26fadf3da462",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-auto-fix/s6-c2.sh",
@@ -3283,6 +3410,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-07T15:35:04+09:00",
+          "def_hash": "sha256:57da713574b8b9e46dd54d4945c12f64de2746793be82a91b13b26fadf3da462",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-auto-fix/s6-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-07T16:08:20+09:00",
           "def_hash": "sha256:57da713574b8b9e46dd54d4945c12f64de2746793be82a91b13b26fadf3da462",
           "evidence": {
             "script": "docs/daihon/state/scripts/daemon-auto-fix/s6-c2.sh",
