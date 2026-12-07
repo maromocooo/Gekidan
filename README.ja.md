@@ -112,6 +112,8 @@ gekidan status --json                                        # 同じ中身を�
 - `daihon`・`kantoku`・`sakka` の `--json` を読むだけで、台本のファイルは自分で読まず、登録の置き場のほかはどのファイルも書き換えません。読めないプロジェクトや見つからない道具があっても、そのプロジェクトに `error` が出るだけで、ほかのプロジェクトは出ます（終了コードは 0）。
 - 登録の置き場は、`GEKIDAN_HOME` があればそこ、無ければ `$XDG_CONFIG_HOME/gekidan` か `~/.config/gekidan` です。
 - 承認と人の確認を記録するコマンドはありません。出てきたコマンドで、自分で記録します。目印 `DAIHON_AGENT` があるエージェントからも、同じように使えます。
+- `gekidan build-info` は、`kantoku build-info`・`daihon build-info`・`sakka build-info` と同じ形で、実行ファイルを作ったときの commit、ソースの場所（このリポジトリの `gekidan/`）、作ったときといまのソースのハッシュ、いまのソースと同じか（同じ／違う／比べられない）を出します。`gekidan build-info --json` では、キーがちょうど `name`（`gekidan`）・`version`（`gekidan --version` の版と同じ）・`commit`・`source`・`source_hash`・`source_hash_now`・`source_check`（`same`・`different`・`unknown`）の 1 つのオブジェクトを出します。終了コードは 0 です。ハッシュはファイルの中身から作り、時刻は見ません。作り直すたびに、そのときのソースのハッシュが実行ファイルに入ります。
+- 環境変数 `GEKIDAN_BUILD_SOURCE` に場所を渡すと、`gekidan build-info` はそこをいまのソースとして比べ、`source` にもその場所が出ます。その場所が無いときは `source_check` が `unknown`、`source_hash_now` が `null` で、終了コードは 0 のままです。`kantoku fix` は判定の前に、`PATH` の `gekidan` にも `build-info --json` で聞くので、Gekidan の修正ループが古い入口のまま判定を出すことはありません。
 
 ### 新しいプロジェクトを作って始める（`gekidan new`）
 
