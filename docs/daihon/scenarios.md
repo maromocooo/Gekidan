@@ -271,6 +271,14 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - risk: third-party-app
   - after: spike:headless-linux, gekidan-ci
 
+### 本物での試しのあと（v0.2.0 の前に）
+- `proxy-answer-choice` [P1] @solo-dev: 様子を見るで、代理の答えは選んだ中身まで読め、頼んで足した行は答える前の回の分も消えない
+  - after: answer-by-agent
+- `enqueue-check` [P1] @solo-dev: シナリオを順番待ちに入れられるかを、入れずに理由つきで確かめる
+  - after: fix-queue-request, inside-run-mark
+- `status-enqueue-ready` [P1] @solo-dev: 様子を見るに、いま順番待ちに入れられる行が、入れるコマンドつきで出る
+  - after: enqueue-check, proxy-answer-choice, gekidan-answer
+
 ### v0.2.0 のあと
 - `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
   - risk: third-party-app
@@ -547,4 +555,13 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
     - 5・6・7・10・13・14・15・17・18・21 番: お勧めどおり＝いまの作りのまま。台本は変えない。
     - 確認 1（版は 0.2.0）・確認 5（本物での試しはやる）: 台本の行にしない（オーナーの順の e・f）。
   - **tag のあとの行**（未詳細）: cli-usage-limit の `third-party-app` は、本物の開発役の CLI（他社のアプリ）の挙動に頼るため。先行調査 cli-usage-limit-exit の期限 2026-12-14 は Sakka の仮決め（1 週間後）。上限に当たった日にしか試せないので、期限は延ばしてよい。ほかの 3 本はリスクフラグの条件に当たらない。
+- 本物での試しのあと（v0.2.0 の前に）: 2026-12-07（夜。とりまとめ役の依頼）。オーナーの順の e（本物での試し）で見つかった小さな不具合のうち、オーナーが tag の前に直すと決めたもの。オーナーの言葉は各詳細の概要に写した。ここで「代理の答え」と書いたものは、とりまとめ役の読み（本人の言葉ではない）。
+  - **行の分け方**（代理の答えの見立て 2〜3 本のとおり 3 本。Sakka の判断）:
+    - proxy-answer-choice（Gekidan）: 依頼の 1（代理が答えた質問に選んだ中身）と 3（頼んで足した行から答える前の回の分が消える）。どちらも入口の控えと `gekidan status` の出方の直しで、オーナーには「1 と一緒に直す」と伝えてあるため 1 本にした。
+    - enqueue-check（Kantoku）: 順番待ちに入れられるかを、入れずに確かめる口 `kantoku fix --enqueue <シナリオ> --check`。入口は台本を自分で読まない決まり（gekidan-status の r8）なので、入れられるかを決める規則を入口に写さず、Kantoku の入れる口と同じ規則で答える口を足した（代理の答えの「要るなら Kantoku の側に、書き込まずに確かめる口を足す行にしてよい」）。Kantoku の直しを先に `dev` に入れるため、別の行にした（fix-queue-reason と fix-queue-request を分けたのと同じ理由）。
+    - status-enqueue-ready（Gekidan）: 依頼の 2。`gekidan status` に、いま順番待ちに入れられる行を、入れるコマンドつきで出す。
+  - 作る順は一覧の並びのとおり 1 本ずつ（proxy-answer-choice → enqueue-check → status-enqueue-ready）。status-enqueue-ready は、頼んで足した行の全部の回を拾う proxy-answer-choice のあとにした（答える前の回で足した行を候補から落とさないため）。
+  - 承認したら自動で順番待ちに入る形は、オーナーの言葉どおり tag のあとの GitHub の Issue にする（台本の行にはしていない）。
+  - 前からあるチェックの文は変えていない。3 本とも、前からあるチェックの期待（`changes` に `+ session-rename` がある、`proxy_answers` の `summary` と `next` に `gekidan ask app` がある、など）を崩さない形にした。
+  - `env -i` の扱いは書いていない（オーナーの条件「実際に引っかかったら」に当たらなかった）。版上げ（0.2.0）も今回は書いていない。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
