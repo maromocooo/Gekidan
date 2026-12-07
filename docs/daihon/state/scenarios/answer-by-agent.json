@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:51:12+09:00",
+        "at": "2026-12-08T08:31:05+09:00",
         "def_hash": "sha256:7587c3b2729cedffdba273dc611d89f013f46e3cc02775dfef4048c71ac01459",
         "evidence": {
           "script": "docs/daihon/state/scripts/answer-by-agent/s1-c1.sh",
@@ -15,19 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T15:02:21+09:00",
-          "def_hash": "sha256:7587c3b2729cedffdba273dc611d89f013f46e3cc02775dfef4048c71ac01459",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan answer の終了コードが 2（exit=0 でない）: gekidan answer: 作業中のエージェントのいる所（環境変数 DAIHON_AGENT=secretary-x が付いている）からは答えられません。作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。答えるときは、人が目（強いモデルの所見: 目印 DAIHON_AGENT=secretary-x を付けた gekidan answer が「DAIHON_AGENT が付いている所からは答えられません」で exit=2 になり、answered_by・enqueued・prompt2.txt・status の proxy_answers がどれも出なかった）",
-            "script": "docs/daihon/state/scripts/answer-by-agent/s1-c1.sh",
-            "exit_code": 1,
-            "log": "exit=2\nNG: gekidan answer の終了コードが 2（exit=0 でない）: gekidan answer: 作業中のエージェントのいる所（環境変数 DAIHON_AGENT=secretary-x が付いている）からは答えられません。作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。答えるときは、人が目\nNG: out2.json の .answered_by.by が proxy でない: null\nNG: out2.json の .answered_by.agent が secretary-x でない: null\nNG: out2.json の .enqueued が [\"session-rename\"] でない: []\nNG: prompt2.txt が無い（代役 2 が起動していないか SAKKA_PROMPT_FILE が渡っていない）\nNG: st.json の app の要素に proxy_answers が無い\nNG: st.txt に「secretary-x」が無い\nNG: st.txt に「gekidan ask app」が無い\n--- err2.txt\ngekidan answer: 作業中のエージェントのいる所（環境変数 DAIHON_AGENT=secretary-x が付いている）からは答えられません。作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。答えるときは、人が目印の無い端末で gekidan answer を打ってください（sakka も kantoku も呼んでいません）\n--- st.txt\n■ app  $TMPDIR/tmp.TLTD0pb6er/app\n  進み: シナリオ 8 本（pending 2・in_progress 1・failed 1・undetailed 1・ready_for_manual 1・declined 2）\n  修正ループの順番待ち: なし\n  見張り: デーモン 止まっている・いまの見張り なし・定期の見張り 未登録\n  自分待ち（6 件）:\n    [承認] ペルソナ「2 台のマシンを行き来する人」の承認（承認のあとで中身が変わった）\n       次: cd $TMPDIR/tmp.TLTD0pb6er/app && daihon approve persona two-machine-dev  # 自分の端末で打つ（エージェントからは記録できない）\n    [人の確認] session-handoff: 仮想では通ったが実機と食い違う（s2-c1）— 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n       次: daihon view --workdir $TMPDIR/tmp.TLTD0pb6er/app --serve  # ページのボタンで記録する（一覧は cd $TMPDIR/tmp.TLTD0pb6er/app && kantoku manual）\n    [人の確認] done-notify s1-c1: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n       次: daihon view --workdir $TMPDIR"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -226,6 +213,28 @@
             "exit_code": 0,
             "log": "exit=0\nOK: 目印つきの答えが secretary-x の代理の答えとして残り、gekidan status の proxy_answers に出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:51:12+09:00",
+          "def_hash": "sha256:7587c3b2729cedffdba273dc611d89f013f46e3cc02775dfef4048c71ac01459",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 目印つきの答えが secretary-x の代理の答えとして残り、gekidan status の proxy_answers に出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:01:41+09:00",
+          "def_hash": "sha256:7587c3b2729cedffdba273dc611d89f013f46e3cc02775dfef4048c71ac01459",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 目印つきの答えが secretary-x の代理の答えとして残り、gekidan status の proxy_answers に出た"
+          }
         }
       ]
     },
@@ -233,7 +242,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:51:13+09:00",
+        "at": "2026-12-08T08:31:06+09:00",
         "def_hash": "sha256:b2785a63de0618f315ec9e1555e0c372b3aa49c33426d39d170df1cc203a34e8",
         "evidence": {
           "script": "docs/daihon/state/scripts/answer-by-agent/s1-c2.sh",
@@ -242,19 +251,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-07T15:03:23+09:00",
-          "def_hash": "sha256:b2785a63de0618f315ec9e1555e0c372b3aa49c33426d39d170df1cc203a34e8",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out4.json の .answered_by.by が proxy でない: null（強いモデルの所見: 目印なしで `gekidan answer app --id Q --yes --by proxy --json` を打つと exit=0 で終わるが、out4.json に `answered_by` が無く（.answered_by.by が proxy でない）、st.json の app の要素にも `proxy_answers` が無い（いまのソースから作り直した gekidan でも、gekidan/ と Sakka/ に answered_by・proxy_answers の実装がまだ無い））",
-            "script": "docs/daihon/state/scripts/answer-by-agent/s1-c2.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: out4.json の .answered_by.by が proxy でない: null\nNG: out4.json の .answered_by.agent が null でない: null\nNG: st.json の app の要素に proxy_answers が無い\n--- err4.txt"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -453,6 +449,28 @@
             "exit_code": 0,
             "log": "exit=0\nOK: 目印の無い --by proxy の答えが agent null の代理の答えとして残り、gekidan status の proxy_answers に出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:51:13+09:00",
+          "def_hash": "sha256:b2785a63de0618f315ec9e1555e0c372b3aa49c33426d39d170df1cc203a34e8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 目印の無い --by proxy の答えが agent null の代理の答えとして残り、gekidan status の proxy_answers に出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:01:42+09:00",
+          "def_hash": "sha256:b2785a63de0618f315ec9e1555e0c372b3aa49c33426d39d170df1cc203a34e8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 目印の無い --by proxy の答えが agent null の代理の答えとして残り、gekidan status の proxy_answers に出た"
+          }
         }
       ]
     },
@@ -460,7 +478,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:51:13+09:00",
+        "at": "2026-12-08T08:31:07+09:00",
         "def_hash": "sha256:51574c5ca0e99338b173710490c45f41e182d1a329369081a6aef38a62079089",
         "evidence": {
           "script": "docs/daihon/state/scripts/answer-by-agent/s2-c1.sh",
@@ -668,6 +686,28 @@
             "exit_code": 0,
             "log": "exit=2\nexit=2\nOK: 目印つきの本人の答えは (a)(b) とも DAIHON_AGENT の理由で断られ、目印なしの答えは本人の答えで残り、proxy_answers は空だった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:51:13+09:00",
+          "def_hash": "sha256:51574c5ca0e99338b173710490c45f41e182d1a329369081a6aef38a62079089",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=2\nexit=2\nOK: 目印つきの本人の答えは (a)(b) とも DAIHON_AGENT の理由で断られ、目印なしの答えは本人の答えで残り、proxy_answers は空だった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:01:43+09:00",
+          "def_hash": "sha256:51574c5ca0e99338b173710490c45f41e182d1a329369081a6aef38a62079089",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=2\nexit=2\nOK: 目印つきの本人の答えは (a)(b) とも DAIHON_AGENT の理由で断られ、目印なしの答えは本人の答えで残り、proxy_answers は空だった"
+          }
         }
       ]
     },
@@ -675,7 +715,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:51:14+09:00",
+        "at": "2026-12-08T08:31:08+09:00",
         "def_hash": "sha256:fef5cc2fa3ee6f04f32b0c827587d205b32eda1b1933eaa4e6b5fa30f1f1fb09",
         "evidence": {
           "script": "docs/daihon/state/scripts/answer-by-agent/s2-c2.sh",
@@ -883,6 +923,28 @@
             "exit_code": 0,
             "log": "exit=2\nexit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:51:14+09:00",
+          "def_hash": "sha256:fef5cc2fa3ee6f04f32b0c827587d205b32eda1b1933eaa4e6b5fa30f1f1fb09",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=2\nexit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:01:44+09:00",
+          "def_hash": "sha256:fef5cc2fa3ee6f04f32b0c827587d205b32eda1b1933eaa4e6b5fa30f1f1fb09",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=2\nexit=0"
+          }
         }
       ]
     },
@@ -890,7 +952,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T06:51:15+09:00",
+        "at": "2026-12-08T08:31:09+09:00",
         "def_hash": "sha256:6eeb3a8bbba3da5e9b4dab22338cf63ffb6e27f8808f344b17d6f3fa53afd923",
         "evidence": {
           "script": "docs/daihon/state/scripts/answer-by-agent/s3-c1.sh",
@@ -1074,6 +1136,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T06:19:53+09:00",
+          "def_hash": "sha256:6eeb3a8bbba3da5e9b4dab22338cf63ffb6e27f8808f344b17d6f3fa53afd923",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T06:51:15+09:00",
+          "def_hash": "sha256:6eeb3a8bbba3da5e9b4dab22338cf63ffb6e27f8808f344b17d6f3fa53afd923",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/answer-by-agent/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:01:44+09:00",
           "def_hash": "sha256:6eeb3a8bbba3da5e9b4dab22338cf63ffb6e27f8808f344b17d6f3fa53afd923",
           "evidence": {
             "script": "docs/daihon/state/scripts/answer-by-agent/s3-c1.sh",
