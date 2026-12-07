@@ -26,6 +26,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-06（夕）: daemon-auto-fix の詳細を書き、3 本に分けた（daemon-auto-fix → daemon-fix-rebuild → sakka-busy-refuse の順に 1 本ずつ修正ループを回す。Sakka の案）。そのあとは daemon-auto-merge → gekidan-ask → … のまま。くわしくはメモの「次の版」。
 2026-12-06（夜）: 残りの 4 本（daemon-auto-merge・gekidan-ask・gekidan-answer・gekidan-new-project）の詳細を書き、gekidan-ask から預かる分を gekidan-ask-hold に分けた。作る順は一覧の並びのとおり daemon-auto-merge（Kantoku）→ gekidan-ask → gekidan-ask-hold → gekidan-answer → gekidan-new-project（どれも Gekidan の入口）の順に 1 本ずつ修正ループを回す（Sakka の案）。Daihon を変える行は無い。くわしくはメモの「次の版」。
 2026-12-07: tag（0.2.0）の前に入れる直し 2 つ（#65 の直しと、「中から呼ばれた」ことを示す別の印）を 5 本にした（グループ「v0.2.0 の前に」）。作る順は一覧の並びのとおり fix-verdict-all-auto → daemon-merge-all-auto → inside-run-mark → script-keep-inside-mark → answer-by-agent の順に 1 本ずつ修正ループを回す（Sakka の案。とりまとめ役の見立てとほぼ同じ）。そのあとはオーナーの順のとおり、本物での試し → 版上げ → main に早送り → tag。前からあるチェックの文を 41 個直した（どれも直す前の道具でも直したあとの道具でも通る形）。くわしくはメモの「v0.2.0 の前に」。
+2026-12-07（2 回目）: オーナーのくわしい答え（質問 24 個の全部）を受けて、answer-by-agent を代理の答えとして記録する形に直し、#64 を入れた。tag の前の行を 3 本足した（script-mark-reset・gekidan-ci・gekidan-build-info）。作る順はオーナーの a〜d のとおり、一覧の並びの fix-verdict-all-auto → daemon-merge-all-auto → inside-run-mark → answer-by-agent → script-keep-inside-mark → script-mark-reset → gekidan-ci → gekidan-build-info（answer-by-agent を script-keep-inside-mark の前に動かしたのは Sakka の案）。そのあと本物での試し → 版上げ → main に早送り → tag。tag のあとの行を 4 本置いた（グループ「v0.2.0 のあと」。cli-usage-limit が最初）。くわしくはメモの「v0.2.0 の前に」。
 
 ## シナリオ
 
@@ -254,10 +255,28 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: daemon-auto-merge, fix-verdict-all-auto
 - `inside-run-mark` [P1] @solo-dev: 目印を付けた秘書は頼めて、修正ループや Sakka の中から呼ばれたときだけ入口が断る
   - after: sakka-agent-mark, fix-queue-request, gekidan-answer, gekidan-new-project
+- `answer-by-agent` [P1] @solo-dev: 秘書が答えた質問は目印の値つきの代理の答えで残り、様子を見るで読んで直せる
+  - after: inside-run-mark, gekidan-status
 - `script-keep-inside-mark` [P1] @solo-dev: 再実行用スクリプトが中から呼ばれた印を外す書き方も、検査で作り直しになる
   - after: script-keep-mark, inside-run-mark
-- `answer-by-agent` [P1] @solo-dev: エージェントが答えた質問は目印の値つきで残り、様子を見るで読んで直せる
-  - after: inside-run-mark, gekidan-status
+- `script-mark-reset` [P1] @solo-dev: 印を外す再実行用スクリプトで付いた「通った」は、当てにせず検証待ちに戻る
+  - after: script-keep-inside-mark
+- `gekidan-ci` [P1] @solo-dev: Gekidan の CI が入口の gekidan もビルドしてテストし、Quick start は変わらない
+  - risk: third-party-app
+  - after: spike:headless-linux, gekidan-status
+- `gekidan-build-info` [P1] @solo-dev: 入口の gekidan もビルドの情報を出し、修正ループの道具の比べに入る
+  - after: tool-build-info, fix-tool-fresh
+
+### v0.2.0 のあと
+- `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
+  - risk: third-party-app
+  - after: spike:cli-usage-limit-exit, daemon-auto-fix
+- `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
+  - after: gekidan-status
+- `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
+  - after: sakka-in-agent
+- `view-daemon-card-words` [P3] @solo-dev: ページのデーモンの判断待ちのカードが、詰まりの知らせでなく判断待ちと分かる言葉で出る
+  - after: daemon-auto-merge
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
@@ -503,5 +522,25 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
     - 22 番（入口は目印があれば値によらず断る形でよいか）: 答えが出た。別の印を足し、入口が断るのはその印があるときだけ → inside-run-mark。
     - 23 番（`gekidan answer` の `--by` の既定を本人にしてよいか）: 答えが出た。目印が無ければ今までどおり本人、目印があれば答えた側をエージェント（目印の値）として記録する → answer-by-agent（目印つきで `--by owner` をはっきり付けたら断るのは、代理の答えのお勧め）。
     - 19 番（Gekidan 自身でもデーモンに自動で入れさせるか）: オーナーの言葉「Gekidan 自身は、デーモンに自動で入れさせない形で OK です。当面は、いまのとおりあなたが入れてください」で答えが出た（とりまとめ役の依頼の 5 つには入っていなかったが、オーナーの言葉がそのまま当たるので書いた）。台本は変えない（daemon-auto-merge の r8 のまま）。
-    - ほかの番号は、オーナーが読んでから別に答える（まだ答えは無い）。
+    - ほかの番号は、オーナーが読んでから別に答える（まだ答えは無い）。→ 2026-12-07（2 回目）に全部答えが出た（下）。
+  - 2026-12-07（2 回目。とりまとめ役の依頼）: オーナーから、質問 24 個の全部への答えを含むくわしい答えが届いた。オーナーの言葉は各詳細の概要に写した。ここで「代理の答え」と書いたものは、とりまとめ役の読み（本人の言葉ではない）。
+    - **オーナーの順**（tag の前にやること）: a. #65 の直し → b. 目印の整理（質問 2・12・22・23 と #64）→ c. 質問 4 の直し → d. gekidan の CI と build-info（質問 8・9）→ e. 本物での試し → f. 版上げ（0.2.0。Daihon を先に上げ、Kantoku・Sakka・gekidan をそろえる）→ main に早送り → tag。行との対応: a は fix-verdict-all-auto・daemon-merge-all-auto、b は inside-run-mark・answer-by-agent（と、オーナーの答え待ちの script-keep-inside-mark）、c は script-mark-reset、d は gekidan-ci・gekidan-build-info。e と f は台本の行にしない（f は今回は書いていない。あとで別に頼まれる）。
+    - e（本物での試し）のオーナーの言葉「あなたが秘書の役として、目印を付けて入口を呼ぶ（例: DAIHON_AGENT=secretary-trial）。頼めること、答えが代理として記録されること、承認は断られることを、一緒に確かめてください。」。b の 2 本の形（目印だけなら頼める・答えは目印の値つきの代理の答え・承認は断る）は、これに合わせてある。
+    - **直した行**: answer-by-agent（答えた側を `agent` から目印の値つきの `proxy` に、呼び名を「代理が答えた質問」に、#64 の `sakka answer` を一緒に。くわしくは詳細のメモ）。inside-run-mark・fix-verdict-all-auto・daemon-merge-all-auto は、前の回の形が言葉と合っていたので、概要のオーナーの言葉とメモだけを直した。
+    - **足した行**（代理の答えの分け方のとおり。1 本を小さく）: script-mark-reset（c）、gekidan-ci（d の CI）、gekidan-build-info（d の build-info）。
+    - **並びを変えた**: answer-by-agent を script-keep-inside-mark の前に動かした（オーナーの b の 2 本を続けて回すため。Sakka の案）。script-keep-inside-mark は c の script-mark-reset のすぐ前（c が中から呼ばれた印も同じに扱えるように）。
+    - **前からあるチェックで直したもの**（2 個）: script-keep-mark の s2-c1 と script-keep-inside-mark の s1-c2。どちらも「印を外すスクリプトのチェックの記録の `at` が控えと同じ」を見ていて、質問 4 の答え（検証待ちに戻す）で崩れるので、「記録が `failed` ではない」に直した（直す前の道具でも、script-mark-reset のあとの道具でも通る形）。script-keep-mark は通っていたので、s2-c1 が検証待ちに戻る。強いモデルを使える見張りで確かめ直す（前の回の 41 個と一緒に回せばよい）。
+    - **前の回の「聞きたかったこと」7 つ**: 6 つめ（#64 を tag の前に直すか）は、オーナーの言葉で答えが出た（answer-by-agent で一緒に直す）。ほかの 6 つは**オーナーの答え待ち。お勧めで進めている**（とりまとめ役の代理回答）: 1 つめ（人の確認は判定に数えない。fix-verdict-all-auto の r6）、2 つめ（デーモンの条件を満たさなかった回は「merge しない」と同じ扱い。daemon-merge-all-auto の r2）、3 つめ（`kantoku auto-fix` の書き換えは今までどおり `DAIHON_AGENT` で断る。inside-run-mark の r7）、4 つめ（見張りの強いモデルには中からの印を付けない。inside-run-mark のメモ）、5 つめ（代理が答えた質問は直近 7 日。answer-by-agent の r7）、7 つめ（script-keep-inside-mark を tag の前に入れる）。
+  - **答えが出た質問**（終わりのまとめの「Sakka からの質問（24 個）」。2026-12-07（2 回目）に 24 個とも答えが出た）。オーナーの言葉「下に書くもの以外は、全部お勧めどおりです。」:
+    - 1 番: 広げる（確認 2 のとおり）→ fix-verdict-all-auto（前の回のまま）。
+    - 2・12・22 番: 断る条件を変える。中から呼ばれた印を足し、入口の「頼む・答える・作る」と `kantoku fix --enqueue`・`--dequeue` が断るのはその印があるときだけ。`DAIHON_AGENT` だけなら受け付ける。`daihon check`・`daihon approve` は今までどおり `DAIHON_AGENT` で断る → inside-run-mark（前の回のまま。順番待ちの口も、代理の答えのお勧めからオーナーの言葉になった）。
+    - 3 番: README の CI の印は `branch=main` のまま（お勧めどおり）。台本は変えない。
+    - 4 番: いいえ。目印を外すスクリプトで取った「通った」は当てにせず、検証待ちに戻す（お勧めと違う答え）→ script-mark-reset。
+    - 8・9 番: tag の前に、gekidan を CI でビルドしてテストすることと、gekidan に build-info を持たせて「道具がいまのソースと同じか」に入れること。Quick start の 4 行には入れない（8 番はお勧めと違う答え）→ gekidan-ci・gekidan-build-info。
+    - 23 番: 既定が本人なのは OK。`DAIHON_AGENT` があるときは `--by` によらず目印の値つきの代理の答えとして記録し、`--by owner` は断る。`sakka answer` も同じ形にして #64 を一緒に直す。`gekidan status` に「代理が答えた質問」を出す → answer-by-agent（直した）。
+    - 11・16・20・24 番: はい。新しい行は tag のあとでよく、16 がその中で最初 → グループ「v0.2.0 のあと」に未詳細で置いた。16 は cli-usage-limit（先行調査 cli-usage-limit-exit つき、P2。お勧めどおり）、11 は status-spike-decisions、24 は brief-changed-ids、20 は view-daemon-card-words（お勧めの「使ってみてから」に合わせて P3）。並びは 16 → 11 → 24 → 20（16 が最初はオーナー、残りの並びは Sakka の案）。
+    - 19 番: Gekidan 自身はデーモンに自動で入れさせない（確認 4。前の回のまま）。
+    - 5・6・7・10・13・14・15・17・18・21 番: お勧めどおり＝いまの作りのまま。台本は変えない。
+    - 確認 1（版は 0.2.0）・確認 5（本物での試しはやる）: 台本の行にしない（オーナーの順の e・f）。
+  - **tag のあとの行**（未詳細）: cli-usage-limit の `third-party-app` は、本物の開発役の CLI（他社のアプリ）の挙動に頼るため。先行調査 cli-usage-limit-exit の期限 2026-12-14 は Sakka の仮決め（1 週間後）。上限に当たった日にしか試せないので、期限は延ばしてよい。ほかの 3 本はリスクフラグの条件に当たらない。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
