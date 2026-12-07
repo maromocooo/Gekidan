@@ -9,10 +9,10 @@
 //! 5. 入口に `<名前>` で登録する。
 //!
 //! GitHub のリポジトリは作らず、リモートも足さず、外には何も送らない。
-//! 置き場にもうファイルがある・名前がもう登録されている・名前が id の形でない・目印 `DAIHON_AGENT` がある、
+//! 置き場にもうファイルがある・名前がもう登録されている・名前が id の形でない・中から呼ばれた印 `GEKIDAN_INSIDE_RUN` がある、
 //! のどれかなら、何も作らずに断る。台本の形式は自分では読まない（雛形は daihon、スキルは sakka が置く）。
 
-use crate::ask::{code_text, first_line, run_tool, AGENT_MARK_ENV};
+use crate::ask::{code_text, first_line, run_tool, INSIDE_RUN_ENV};
 use crate::registry::{self, Project};
 use crate::status::sh_quote;
 use serde_json::{json, Value};
@@ -31,7 +31,7 @@ pub const NEW_HELP: &str = "\
   5. 入口に <名前> で登録する
 GitHub のリポジトリは作らず、リモートも足さない。終わったら gekidan ask <名前> \"<やりたいこと>\" で頼めます。
 置き場にもうファイルがあるときは何も作らずに断る（そのときは gekidan project add <置き場> --name <名前> で登録だけする）。
-名前は小文字・数字・- だけ（例 herd-plugin）。環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは断る。
+名前は小文字・数字・- だけ（例 herd-plugin）。環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは断る（DAIHON_AGENT だけなら受け付ける）。
 ";
 
 /// 入れられるエージェント（sakka install --target の値）。
@@ -186,11 +186,11 @@ pub fn run(
     tools: &NewTools,
     register: impl FnOnce(&Path, &str) -> Result<Project, String>,
 ) -> Result<Value, Refusal> {
-    if let Some(m) = mark.filter(|m| !m.is_empty()) {
+    if let Some(m) = mark.map(str::trim).filter(|m| !m.is_empty()) {
         return Err(Refusal(format!(
-            "作業中のエージェントのいる所（環境変数 {AGENT_MARK_ENV}={m} が付いている）からは、新しいプロジェクトを作りません。\
-             作っている途中のエージェントが、自分で次の仕事を増やせないようにするためです。\
-             作るときは、人が目印の無い端末で gekidan new を打ってください（何も作っていません）"
+            "修正ループや Sakka の実行の中から呼ばれた所（環境変数 {INSIDE_RUN_ENV}={m} が付いている）からは、新しいプロジェクトを作りません。\
+             中から呼ばれたエージェントが、自分で次の仕事を増やせないようにするためです。\
+             作るときは、人か外から呼ぶエージェントが、{INSIDE_RUN_ENV} の無い端末で gekidan new を打ってください（何も作っていません）"
         )));
     }
     check_id(&a.name).map_err(Refusal)?;
@@ -458,7 +458,8 @@ pub fn render(v: &Value) -> String {
 
 /// コマンドの入口。終了コードを返す（0: 作って登録した、1: 作り始めたが終えられなかった、2: 断った）。
 pub fn cmd(args: &[String]) -> u8 {
-    let mark = std::env::var(AGENT_MARK_ENV).ok();
+    // 断るのは中から呼ばれた印があるときだけ。目印 DAIHON_AGENT だけ（秘書など）は受け付ける。
+    let mark = std::env::var(INSIDE_RUN_ENV).ok();
     let wants_json = args.iter().any(|a| a == "--json");
     let refuse = |why: String, name: Option<&str>| -> u8 {
         if wants_json {
@@ -473,7 +474,7 @@ pub fn cmd(args: &[String]) -> u8 {
     };
     // 目印があれば、引数の形によらず断る（何も読まず、何も作らない）。
     let wants_help = args.iter().any(|a| a == "-h" || a == "--help");
-    if let (Some(m), false) = (mark.as_deref().filter(|m| !m.is_empty()), wants_help) {
+    if let (Some(m), false) = (mark.as_deref().map(str::trim).filter(|m| !m.is_empty()), wants_help) {
         let why = run(
             &NewArgs {
                 path: String::new(),
@@ -665,7 +666,7 @@ mod tests {
             never,
         )
         .unwrap_err();
-        assert!(e.0.contains("DAIHON_AGENT"), "{}", e.0);
+        assert!(e.0.contains("GEKIDAN_INSIDE_RUN"), "{}", e.0);
 
         for gone in ["second", "third", "fourth"] {
             assert!(!d.join(gone).exists(), "{gone}");

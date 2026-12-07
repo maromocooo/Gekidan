@@ -9,9 +9,10 @@
 //! - `sakka answer` が 75（デーモンが回している）で断ったら、答えを預かり、空いたときに待つ役が書かせる。
 //!
 //! 知らない質問の id・問答・プロジェクト、形の合わない答えは、Sakka のエージェントを起動せず、何も書き換えずに断る。
-//! 目印 `DAIHON_AGENT` があるときは、`sakka` も `kantoku` も呼ばずに断る。台本のファイルは自分では読み書きしない。
+//! 中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるときは、どの質問かを調べる前に、`sakka` も `kantoku` も呼ばずに断る。
+//! 目印 `DAIHON_AGENT` があるときも、今までどおり `sakka` も `kantoku` も呼ばずに断る（答えた側の記録ができるまで）。台本のファイルは自分では読み書きしない。
 
-use crate::ask::{self, EnqueueMode, Refusal, TempFile, Tools, AGENT_MARK_ENV};
+use crate::ask::{self, EnqueueMode, Refusal, TempFile, Tools, AGENT_MARK_ENV, INSIDE_RUN_ENV};
 use crate::hold::{self, Held};
 use crate::ledger;
 use crate::registry::{self, Project};
@@ -33,7 +34,8 @@ gekidan ask で返ってきた質問に答える。Sakka（sakka answer）が前
 質問が残らず、承認が要るペルソナも無ければ、その問答で足した・変えたシナリオ（前の回の差分を含む）を
 kantoku fix --enqueue で順番待ちに入れる（<登録の置き場>/config.json の \"enqueue\" が \"review\" なら入れない）。
 デーモンが修正ループを回しているあいだ（sakka answer が 75 で断ったとき）は、答えを預かり、回し終わったら待つ役が書かせる。
-環境に DAIHON_AGENT（作業中のエージェントの目印）があるときは断る。
+環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）か、
+DAIHON_AGENT（作業中のエージェントの目印）があるときは断る。
 ";
 
 /// どう答えるか。
@@ -507,7 +509,11 @@ pub fn run(
 }
 
 fn mark_refusal(mark: Option<&str>) -> Option<String> {
-    ask::mark_refusal_for(mark, "答えられません", "答える", "gekidan answer")
+    ask::agent_mark_refusal_for(mark, "答えられません", "答える", "gekidan answer")
+}
+
+fn inside_refusal(inside: Option<&str>) -> Option<String> {
+    ask::mark_refusal_for(inside, "答えられません", "答える", "gekidan answer")
 }
 
 fn print_json(v: &Value) {
@@ -532,9 +538,12 @@ pub fn cmd(args: &[String]) -> u8 {
         eprintln!("gekidan answer: {why}");
         2
     };
-    // 目印があれば、引数の形によらず断る（何も読まず、どの道具も呼ばない）。
-    if let (Some(why), false) = (mark_refusal(mark.as_deref()), wants_help) {
-        return refuse(None, &why);
+    // 中から呼ばれた印か目印があれば、引数の形によらず断る（何も読まず、どの道具も呼ばない）。
+    if !wants_help {
+        let inside = std::env::var(INSIDE_RUN_ENV).ok();
+        if let Some(why) = inside_refusal(inside.as_deref()).or_else(|| mark_refusal(mark.as_deref())) {
+            return refuse(None, &why);
+        }
     }
     let a = match parse_args(args) {
         Ok(Some(a)) => a,
