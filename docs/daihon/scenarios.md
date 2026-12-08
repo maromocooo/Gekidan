@@ -42,6 +42,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（12 回目）: stuck-once-until-triaged の修正ループで、開発役が何も変えないうちに 3 つのチェックが通った（チェックが不具合を再現できていなかった）ので、チェックを直した。知らせのしきい値を 0 分にして、古い記録が入れ替わった先もしきい値より古い形で見る（s1-c1・s2-c1・s3-c1 の文を変えた）。オーナーの言葉（12/8 夕）のとおり、知らせを抑えたときに見張りの出力に 1 行出すことを、この行の説明と要件 r4・チェック s1-c2 に足した（行の形は代理の答え）。「id が動くこと自体を直す」は順の 8 に回し、この行には足していない。ほかの行は変えていない。くわしくは詳細のメモ。
 2026-12-08（13 回目）: stale-on-testbed の修正ループの判定が「merge しない」になった（approve-commit の s3-c2 が落ちるようになった）。台本の側の食い違いと仕分け、approve-commit の r7 と s3-c2 から「Kantoku と Sakka の指す commit から共通の部品を変えない」を外し、commit の処理が CLI の側にあるかで見る形にした（代理の答え）。あわせて、あとで要る行 originals-one-place を未詳細で stuck-once-until-triaged のすぐあとに足した（代理の答え。作るのは stale-on-testbed が入ったあと）。stale-on-testbed とほかの行は変えていない。くわしくは approve-commit の詳細のメモと、下のメモ。
 2026-12-08（14 回目）: stale-on-testbed が dev に入ったので、originals-one-place の詳細を書いた（とりまとめ役の依頼。要件は代理の答えの案のとおり）。Kantoku と Sakka の指す Daihon の commit を指紋の口がある commit に合わせ、見張りの指紋を共通の部品で作る。チェックは commit の番号を決め打たない。あわせて「止まっている」の発見 5 件（-stuck-16）を前と同じ決定で仕分けた（copy-link-build-only と stale-on-testbed は、もう作って dev に入った）。ほかの行は変えていない。くわしくは詳細のメモ。
+2026-12-09: Issue #77（`kantoku spike run` が結果と試作の箱を commit せず、デーモンだけが回すプロジェクトでは、デーモンが「commit していない変更がある」で待ち続ける）を直す行を、リポジトリごとに 2 本にして originals-one-place のすぐあとに足し、詳細まで書いた（オーナー: 残りの 4 本より先）。spike-run-commit は Kantoku（設定で有効なら `kantoku spike run` が、自分が書いた結果・発見・試作の箱だけをその場で commit する）、new-spike-commit は Gekidan の入口（`gekidan new` が設定を有効にして書く）と README。形は approve-commit・new-approve-commit に合わせた。作る順は spike-run-commit →（とりまとめ役が Kantoku の dev に入れて push、CI が通り、`kantoku` を作り直す）→ new-spike-commit（after で縛った）。だれが commit するか、設定で有効にする形、設定のキーの名前は、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -334,6 +335,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: stuck-notify, fix-stop-on-script
 - `originals-one-place` [P1] @solo-dev: 試験台が変わったかの見分けを Kantoku と Daihon が同じ部品で行い、変わっていないのに検証待ちと出ない
   - after: stale-on-testbed
+- `spike-run-commit` [P1] @solo-dev: 設定で有効にしたプロジェクトでは、先行調査を回すとその結果と試作の箱だけがその場で commit される
+  - after: spike-first, approve-commit, daemon-auto-fix
+- `new-spike-commit` [P1] @solo-dev: gekidan new で作ったプロジェクトでは先行調査の結果が自分で commit しなくても残り、デーモンが待たない
+  - after: spike-run-commit, new-approve-commit
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
