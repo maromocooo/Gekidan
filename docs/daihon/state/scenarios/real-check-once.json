@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:03+09:00",
+        "at": "2026-12-08T14:22:04+09:00",
         "def_hash": "sha256:d3374ad64b6c940884223175c1e07369f92dc7e86fc1b2774721b23ce957facb",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s1-c1.sh",
@@ -15,17 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:11+09:00",
-          "def_hash": "sha256:d3374ad64b6c940884223175c1e07369f92dc7e86fc1b2774721b23ce957facb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s1-c1.sh",
-            "exit_code": 0,
-            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・土台の確認も兼ねる・理由: OS のダイアログ]\n    この 1 回で済むもの: 土台の確認\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +223,17 @@
             "exit_code": 0,
             "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・土台の確認も兼ねる・理由: OS のダイアログ]\n    この 1 回で済むもの: 土台の確認\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:03+09:00",
+          "def_hash": "sha256:d3374ad64b6c940884223175c1e07369f92dc7e86fc1b2774721b23ce957facb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c1.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（2 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s1-c1 [人の確認・土台の確認も兼ねる・理由: OS のダイアログ]\n    この 1 回で済むもの: 土台の確認\n    操作: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する\n    期待: 「demo が終わりました」の通知が出る\n    通った: daihon check done-notify s1-c1 --pass --device '<実機>'\n    落ちた: daihon check done-notify s1-c1 --fail --reason '<理由>'\n      （仮想の s1-c2 は通っているので、実機だけで落ちたなら --gap s1-c2 を付けて仮想テストの穴として残す）\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\nOK"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:04+09:00",
+        "at": "2026-12-08T14:22:05+09:00",
         "def_hash": "sha256:4594f6f5bc098e1e0ae60daa2ab071befb9d396d9249758258a9384b8c8b5d83",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s1-c2.sh",
@@ -250,17 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:12+09:00",
-          "def_hash": "sha256:4594f6f5bc098e1e0ae60daa2ab071befb9d396d9249758258a9384b8c8b5d83",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書き出しました: page.html\ntitle: 初めての通知を OS の確認で許可すると、終わりの通知が出るか\n  あなたがやること 4 件  ここが空になれば、今日の確認は終わりです。記録は各項目のコマンドで行います  \n \n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n  何が起きたか： 先行調査の結果は  条件つき可 （条件を満たせば続けられる） \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n  決めてほしいこと： 条件を受け入れて続けるか、条件が満たされたので可に上げるか \n  くわしく \n 先行調査 notify-permission · 条件つき可 \n  条件の原文： 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n  選べる道： 通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： done-notify を見送る（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： Sakka と相談する（ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中）） \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason &#39;&lt;根拠&gt;&#39;  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n \n \n \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n 前回の承認から書き換わりました。「読む」で中身を開き、問題なければ下のコマンドで承認してください。 \n  読む  \n  くわしく \n @two-machine-dev \n 承認するとき:  daihon approve persona two-machine-dev  \n \n \n \n  人の確認  初めての通知を OS の確認で許可すると、終わりの通知が出るか  \n 「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる \n  すること： 通知を許可していない状態で  sample-cli watch demo -- sleep 1  を実行し、出てきた OS の確認で許可する \n  期待： 「demo が終わりました」の通知が出る \n  この 1 回で済むもの： 土台の確認（通ったと記録すれば、土台の確認も製品で済む） \n  くわしく \n done-notify · s1-c1 \n 通ったら:  daihon check done-notify s1-c1 --pass  \n 落ちたら:  daihon check done-notify s1-c1 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n \n  人の確認  失敗の通知が、読める大きさで出るか  \n 「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n  くわしく \n done-notify · s2-c2 \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n \nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +458,17 @@
             "exit_code": 0,
             "log": "書き出しました: page.html\ntitle: 初めての通知を OS の確認で許可すると、終わりの通知が出るか\n  あなたがやること 4 件  ここが空になれば、今日の確認は終わりです。記録は各項目のコマンドで行います  \n \n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n  何が起きたか： 先行調査の結果は  条件つき可 （条件を満たせば続けられる） \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n  決めてほしいこと： 条件を受け入れて続けるか、条件が満たされたので可に上げるか \n  くわしく \n 先行調査 notify-permission · 条件つき可 \n  条件の原文： 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n  選べる道： 通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： done-notify を見送る（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： Sakka と相談する（ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中）） \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason &#39;&lt;根拠&gt;&#39;  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n \n \n \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n 前回の承認から書き換わりました。「読む」で中身を開き、問題なければ下のコマンドで承認してください。 \n  読む  \n  くわしく \n @two-machine-dev \n 承認するとき:  daihon approve persona two-machine-dev  \n \n \n \n  人の確認  初めての通知を OS の確認で許可すると、終わりの通知が出るか  \n 「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる \n  すること： 通知を許可していない状態で  sample-cli watch demo -- sleep 1  を実行し、出てきた OS の確認で許可する \n  期待： 「demo が終わりました」の通知が出る \n  この 1 回で済むもの： 土台の確認（通ったと記録すれば、土台の確認も製品で済む） \n  くわしく \n done-notify · s1-c1 \n 通ったら:  daihon check done-notify s1-c1 --pass  \n 落ちたら:  daihon check done-notify s1-c1 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n \n  人の確認  失敗の通知が、読める大きさで出るか  \n 「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n  くわしく \n done-notify · s2-c2 \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n \nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:04+09:00",
+          "def_hash": "sha256:4594f6f5bc098e1e0ae60daa2ab071befb9d396d9249758258a9384b8c8b5d83",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: page.html\ntitle: 初めての通知を OS の確認で許可すると、終わりの通知が出るか\n  あなたがやること 4 件  ここが空になれば、今日の確認は終わりです。記録は各項目のコマンドで行います  \n \n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n  何が起きたか： 先行調査の結果は  条件つき可 （条件を満たせば続けられる） \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n  決めてほしいこと： 条件を受け入れて続けるか、条件が満たされたので可に上げるか \n  くわしく \n 先行調査 notify-permission · 条件つき可 \n  条件の原文： 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n  選べる道： 通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： done-notify を見送る（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： Sakka と相談する（ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中）） \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason &#39;&lt;根拠&gt;&#39;  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n \n \n \n  承認  ペルソナ「2 台のマシンを行き来する人」  \n 前回の承認から書き換わりました。「読む」で中身を開き、問題なければ下のコマンドで承認してください。 \n  読む  \n  くわしく \n @two-machine-dev \n 承認するとき:  daihon approve persona two-machine-dev  \n \n \n \n  人の確認  初めての通知を OS の確認で許可すると、終わりの通知が出るか  \n 「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる \n  すること： 通知を許可していない状態で  sample-cli watch demo -- sleep 1  を実行し、出てきた OS の確認で許可する \n  期待： 「demo が終わりました」の通知が出る \n  この 1 回で済むもの： 土台の確認（通ったと記録すれば、土台の確認も製品で済む） \n  くわしく \n done-notify · s1-c1 \n 通ったら:  daihon check done-notify s1-c1 --pass  \n 落ちたら:  daihon check done-notify s1-c1 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n \n  人の確認  失敗の通知が、読める大きさで出るか  \n 「長い作業が終わったら、デスクトップの通知で知る」を実機で確かめる \n  すること： 実機で  sample-cli watch demo -- false  を実行し、通知センターを開く \n  期待： 題名に  demo 、本文に「失敗」と終了コードが、読める大きさで出ている \n  くわしく \n done-notify · s2-c2 \n 通ったら:  daihon check done-notify s2-c2 --pass  \n 落ちたら:  daihon check done-notify s2-c2 --fail --reason &#39;&lt;何が起きたか&gt;&#39;  \n \n \n \nOK"
+          }
         }
       ]
     },
@@ -476,26 +476,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:04+09:00",
+        "at": "2026-12-08T14:22:05+09:00",
         "def_hash": "sha256:5984a45b4e2140d54b516f18290615144e3713d9e1a8a72142b960e12bf2815d",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s2-c1.sh",
           "exit_code": 0,
-          "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:04+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:04+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
+          "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T14:22:05+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T14:22:05+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:12+09:00",
-          "def_hash": "sha256:5984a45b4e2140d54b516f18290615144e3713d9e1a8a72142b960e12bf2815d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s2-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-07T18:10:12+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-07T18:10:12+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +693,17 @@
             "exit_code": 0,
             "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T11:54:40+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T11:54:40+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:04+09:00",
+          "def_hash": "sha256:5984a45b4e2140d54b516f18290615144e3713d9e1a8a72142b960e12bf2815d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:04+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"device\": \"macOS のノート PC\"\n    }\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:04+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"device\": \"macOS のノート PC\",\n      \"target\": \"product\"\n    }\n  }\n}\ndone-notify の foundation_pending: []\nOK"
+          }
         }
       ]
     },
@@ -711,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:04+09:00",
+        "at": "2026-12-08T14:22:06+09:00",
         "def_hash": "sha256:1861fc5e65162234e3ef5ab6141d354d21e8b08c10829b2687bc1cd34c45ca39",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s2-c2.sh",
@@ -720,17 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:12+09:00",
-          "def_hash": "sha256:1861fc5e65162234e3ef5ab6141d354d21e8b08c10829b2687bc1cd34c45ca39",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s2-c2.sh",
-            "exit_code": 0,
-            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\ndone-notify の人の確認: s2-c2 \nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +928,17 @@
             "exit_code": 0,
             "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\ndone-notify の人の確認: s2-c2 \nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:04+09:00",
+          "def_hash": "sha256:1861fc5e65162234e3ef5ab6141d354d21e8b08c10829b2687bc1cd34c45ca39",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c2.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\ndone-notify の人の確認: s2-c2 \nOK"
+          }
         }
       ]
     },
@@ -946,26 +946,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:05+09:00",
+        "at": "2026-12-08T14:22:06+09:00",
         "def_hash": "sha256:18411f09e1982a169faad1f3a7a71b5b4acce71358e63e95aa775514af3a27e9",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s2-c3.sh",
           "exit_code": 0,
-          "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:05+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
+          "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T14:22:06+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:13+09:00",
-          "def_hash": "sha256:18411f09e1982a169faad1f3a7a71b5b4acce71358e63e95aa775514af3a27e9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s2-c3.sh",
-            "exit_code": 0,
-            "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-07T18:10:13+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1174,6 +1163,17 @@
             "exit_code": 0,
             "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T11:54:41+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:05+09:00",
+          "def_hash": "sha256:18411f09e1982a169faad1f3a7a71b5b4acce71358e63e95aa775514af3a27e9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s2-c3.sh",
+            "exit_code": 0,
+            "log": "先行調査 global-hotkey の結果を記録しました: 可\n土台確認を記録しました: hotkey-resume/s2-c2 -> Passed\n{\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:05+09:00\",\n    \"def_hash\": \"sha256:1738de337cbdd787029440950f3bdd9dfe164018ea0baea5333030d4e6cbe1f2\",\n    \"evidence\": {\n      \"device\": \"内蔵キーボード\",\n      \"target\": \"prototypes/global-hotkey/\"\n    }\n  }\n}\nOK"
+          }
         }
       ]
     },
@@ -1181,26 +1181,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:06+09:00",
+        "at": "2026-12-08T14:22:07+09:00",
         "def_hash": "sha256:45d22af8aab7fb1d803f02cf96612ca7beafd943bef38b73f0f3897d440860b4",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s3-c1.sh",
           "exit_code": 0,
-          "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:06+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:06+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+          "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T14:22:07+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T14:22:07+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:14+09:00",
-          "def_hash": "sha256:45d22af8aab7fb1d803f02cf96612ca7beafd943bef38b73f0f3897d440860b4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-07T18:10:14+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-07T18:10:14+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1409,6 +1398,17 @@
             "exit_code": 0,
             "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T11:54:42+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T11:54:42+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:06+09:00",
+          "def_hash": "sha256:45d22af8aab7fb1d803f02cf96612ca7beafd943bef38b73f0f3897d440860b4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「通った」の送信に 200 が返った\n{\n  \"result\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:06+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\"\n  },\n  \"foundation\": {\n    \"state\": \"passed\",\n    \"by\": \"human\",\n    \"actor\": \"owner\",\n    \"at\": \"2026-12-08T12:21:06+09:00\",\n    \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n    \"evidence\": {\n      \"summary\": \"製品で人の確認を通したので、土台の確認も済んだ\",\n      \"target\": \"product\"\n    }\n  }\n}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+          }
         }
       ]
     },
@@ -1416,7 +1416,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:06+09:00",
+        "at": "2026-12-08T14:22:07+09:00",
         "def_hash": "sha256:58ca8fda78f30ebd66d115341e61b4178124a55844baa235e326531273e84af1",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s4-c1.sh",
@@ -1425,17 +1425,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:14+09:00",
-          "def_hash": "sha256:58ca8fda78f30ebd66d115341e61b4178124a55844baa235e326531273e84af1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s4-c1.sh",
-            "exit_code": 0,
-            "log": "--- 「判断」の notify-permission のカード ---\n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n  何が起きたか： 先行調査の結果は  条件つき可 （条件を満たせば続けられる） \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n  決めてほしいこと： 条件を受け入れて続けるか、条件が満たされたので可に上げるか \n  くわしく \n 先行調査 notify-permission · 条件つき可 \n  条件の原文： 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n  選べる道： 通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： done-notify を見送る（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： Sakka と相談する（ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中）） \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason '<根拠>'  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n---\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1644,6 +1633,17 @@
             "exit_code": 0,
             "log": "--- 「判断」の notify-permission のカード ---\n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n  何が起きたか： 先行調査の結果は  条件つき可 （条件を満たせば続けられる） \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n  決めてほしいこと： 条件を受け入れて続けるか、条件が満たされたので可に上げるか \n  くわしく \n 先行調査 notify-permission · 条件つき可 \n  条件の原文： 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n  選べる道： 通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： done-notify を見送る（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： Sakka と相談する（ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中）） \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason '<根拠>'  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n---\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:06+09:00",
+          "def_hash": "sha256:58ca8fda78f30ebd66d115341e61b4178124a55844baa235e326531273e84af1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c1.sh",
+            "exit_code": 0,
+            "log": "--- 「判断」の notify-permission のカード ---\n  判断  先行調査「macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？」が条件つき可  \n  何が起きたか： 先行調査の結果は  条件つき可 （条件を満たせば続けられる） \n 影響するシナリオ：「長い作業が終わったら、デスクトップの通知で知る」 \n 条件が満たされたら、根拠を 1 行つけて可に上げます \n  決めてほしいこと： 条件を受け入れて続けるか、条件が満たされたので可に上げるか \n  くわしく \n 先行調査 notify-permission · 条件つき可 \n  条件の原文： 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない \n  選べる道： 通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： done-notify を見送る（この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない）） \n  選べる道： Sakka と相談する（ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中）） \n 条件が満たされたら可に上げる:  daihon check spike notify-permission --go --reason '<根拠>'  \n Sakka と相談するとき:  sakka consult --spike notify-permission  \n---\nOK"
+          }
         }
       ]
     },
@@ -1651,7 +1651,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:07+09:00",
+        "at": "2026-12-08T14:22:08+09:00",
         "def_hash": "sha256:ad7f201f2ffe09dbb32f8b5da916f31136acdf75b9dd17f630db97ee01b1d8d5",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s4-c2.sh",
@@ -1660,17 +1660,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:15+09:00",
-          "def_hash": "sha256:ad7f201f2ffe09dbb32f8b5da916f31136acdf75b9dd17f630db97ee01b1d8d5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s4-c2.sh",
-            "exit_code": 0,
-            "log": "先行調査 notify-permission の結果を記録しました: 可\n{\n  \"result\": \"go\",\n  \"by\": \"human\",\n  \"summary\": \"2 つの端末アプリで許可したあと通知が出た\",\n  \"history\": [\n    \"conditional\"\n  ]\n}\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1879,6 +1868,17 @@
             "exit_code": 0,
             "log": "先行調査 notify-permission の結果を記録しました: 可\n{\n  \"result\": \"go\",\n  \"by\": \"human\",\n  \"summary\": \"2 つの端末アプリで許可したあと通知が出た\",\n  \"history\": [\n    \"conditional\"\n  ]\n}\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:07+09:00",
+          "def_hash": "sha256:ad7f201f2ffe09dbb32f8b5da916f31136acdf75b9dd17f630db97ee01b1d8d5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c2.sh",
+            "exit_code": 0,
+            "log": "先行調査 notify-permission の結果を記録しました: 可\n{\n  \"result\": \"go\",\n  \"by\": \"human\",\n  \"summary\": \"2 つの端末アプリで許可したあと通知が出た\",\n  \"history\": [\n    \"conditional\"\n  ]\n}\nOK"
+          }
         }
       ]
     },
@@ -1886,7 +1886,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:07+09:00",
+        "at": "2026-12-08T14:22:08+09:00",
         "def_hash": "sha256:e3ebe0f9c7d13c21b6cf189525e19d66cbd6cde3b35158e7a75a8c097f5a2bb0",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s4-c3.sh",
@@ -1895,17 +1895,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:15+09:00",
-          "def_hash": "sha256:e3ebe0f9c7d13c21b6cf189525e19d66cbd6cde3b35158e7a75a8c097f5a2bb0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s4-c3.sh",
-            "exit_code": 0,
-            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- notify-permission が出る欄 ---\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n---\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2114,6 +2103,17 @@
             "exit_code": 0,
             "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- notify-permission が出る欄 ---\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n---\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:07+09:00",
+          "def_hash": "sha256:e3ebe0f9c7d13c21b6cf189525e19d66cbd6cde3b35158e7a75a8c097f5a2bb0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c3.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\n\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- notify-permission が出る欄 ---\n条件つき可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n---\nOK"
+          }
         }
       ]
     },
@@ -2121,7 +2121,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:08+09:00",
+        "at": "2026-12-08T14:22:09+09:00",
         "def_hash": "sha256:a9f61184ca5ed7caf31343f71dfbf856fa525929ad2349afd2c8bd71732ae05b",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s4-c4.sh",
@@ -2130,17 +2130,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:16+09:00",
-          "def_hash": "sha256:a9f61184ca5ed7caf31343f71dfbf856fa525929ad2349afd2c8bd71732ae05b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s4-c4.sh",
-            "exit_code": 0,
-            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2349,6 +2338,17 @@
             "exit_code": 0,
             "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:08+09:00",
+          "def_hash": "sha256:a9f61184ca5ed7caf31343f71dfbf856fa525929ad2349afd2c8bd71732ae05b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s4-c4.sh",
+            "exit_code": 0,
+            "log": "人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+          }
         }
       ]
     },
@@ -2356,7 +2356,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:09+09:00",
+        "at": "2026-12-08T14:22:10+09:00",
         "def_hash": "sha256:a4954e2036a64cb3cf58d17dcb54290ab9d22ef0209261022ba50d46b415a309",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s5-c1.sh",
@@ -2365,17 +2365,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:17+09:00",
-          "def_hash": "sha256:a4954e2036a64cb3cf58d17dcb54290ab9d22ef0209261022ba50d46b415a309",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s5-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 「判断」の notify-permission のカードに、根拠を書く入力の欄と「可に上げる」のボタンがある\nボタンの記録: do=spike-go spike=notify-permission \nOK: 合言葉の無い送信は 403\nOK: 違う合言葉の送信は 403\nOK: 根拠が空の送信は 400 で断られた\nOK: 送る前後で daihon/state/ の下の shasum が 1 つも変わらない（15 個）\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2584,6 +2573,17 @@
             "exit_code": 0,
             "log": "OK: 「判断」の notify-permission のカードに、根拠を書く入力の欄と「可に上げる」のボタンがある\nボタンの記録: do=spike-go spike=notify-permission \nOK: 合言葉の無い送信は 403\nOK: 違う合言葉の送信は 403\nOK: 根拠が空の送信は 400 で断られた\nOK: 送る前後で daihon/state/ の下の shasum が 1 つも変わらない（15 個）\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:09+09:00",
+          "def_hash": "sha256:a4954e2036a64cb3cf58d17dcb54290ab9d22ef0209261022ba50d46b415a309",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s5-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 「判断」の notify-permission のカードに、根拠を書く入力の欄と「可に上げる」のボタンがある\nボタンの記録: do=spike-go spike=notify-permission \nOK: 合言葉の無い送信は 403\nOK: 違う合言葉の送信は 403\nOK: 根拠が空の送信は 400 で断られた\nOK: 送る前後で daihon/state/ の下の shasum が 1 つも変わらない（15 個）\nOK"
+          }
         }
       ]
     },
@@ -2591,7 +2591,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:10+09:00",
+        "at": "2026-12-08T14:22:11+09:00",
         "def_hash": "sha256:ebd25ab4b7de847e13fdcf7864c9e960f64ca0c4a47c81a312431ed28ee54079",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s5-c2.sh",
@@ -2600,17 +2600,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:18+09:00",
-          "def_hash": "sha256:ebd25ab4b7de847e13fdcf7864c9e960f64ca0c4a47c81a312431ed28ee54079",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s5-c2.sh",
-            "exit_code": 0,
-            "log": "ボタンの記録: do=spike-go spike=notify-permission \nOK: 「可に上げる」の送信は 200\njq: {\"result\":\"go\",\"by\":\"human\",\"summary\":\"2 つの端末アプリで許可したあと通知が出た\",\"history\":[\"conditional\"]}\nOK: result が go\nOK: by が human\nOK: summary が根拠の文\nOK: history の最後が conditional\nOK: 控えた中身の shasum が 1 つも変わらない（11 個）\nOK: 取り直したページの「判断」に notify-permission が出ない\nOK: kill -INT のあと、サーバは 5 秒以内に終わった\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2819,6 +2808,17 @@
             "exit_code": 0,
             "log": "ボタンの記録: do=spike-go spike=notify-permission \nOK: 「可に上げる」の送信は 200\njq: {\"result\":\"go\",\"by\":\"human\",\"summary\":\"2 つの端末アプリで許可したあと通知が出た\",\"history\":[\"conditional\"]}\nOK: result が go\nOK: by が human\nOK: summary が根拠の文\nOK: history の最後が conditional\nOK: 控えた中身の shasum が 1 つも変わらない（11 個）\nOK: 取り直したページの「判断」に notify-permission が出ない\nOK: kill -INT のあと、サーバは 5 秒以内に終わった\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:10+09:00",
+          "def_hash": "sha256:ebd25ab4b7de847e13fdcf7864c9e960f64ca0c4a47c81a312431ed28ee54079",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s5-c2.sh",
+            "exit_code": 0,
+            "log": "ボタンの記録: do=spike-go spike=notify-permission \nOK: 「可に上げる」の送信は 200\njq: {\"result\":\"go\",\"by\":\"human\",\"summary\":\"2 つの端末アプリで許可したあと通知が出た\",\"history\":[\"conditional\"]}\nOK: result が go\nOK: by が human\nOK: summary が根拠の文\nOK: history の最後が conditional\nOK: 控えた中身の shasum が 1 つも変わらない（11 個）\nOK: 取り直したページの「判断」に notify-permission が出ない\nOK: kill -INT のあと、サーバは 5 秒以内に終わった\nOK"
+          }
         }
       ]
     },
@@ -2826,7 +2826,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:11+09:00",
+        "at": "2026-12-08T14:22:12+09:00",
         "def_hash": "sha256:adff2b9954d80a1d6ba3ce1c49fc67263a37bc2d6e8ffb005dff29544fb4ab23",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s6-c1.sh",
@@ -2835,17 +2835,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:18+09:00",
-          "def_hash": "sha256:adff2b9954d80a1d6ba3ce1c49fc67263a37bc2d6e8ffb005dff29544fb4ab23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s6-c1.sh",
-            "exit_code": 0,
-            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3054,6 +3043,17 @@
             "exit_code": 0,
             "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:11+09:00",
+          "def_hash": "sha256:adff2b9954d80a1d6ba3ce1c49fc67263a37bc2d6e8ffb005dff29544fb4ab23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nOK"
+          }
         }
       ]
     },
@@ -3061,7 +3061,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:11+09:00",
+        "at": "2026-12-08T14:22:12+09:00",
         "def_hash": "sha256:51e1606a920840b6969b3853f5c18dc2b77c934ae629fef9bf1a1e49711cfc4b",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s6-c2.sh",
@@ -3070,17 +3070,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:19+09:00",
-          "def_hash": "sha256:51e1606a920840b6969b3853f5c18dc2b77c934ae629fef9bf1a1e49711cfc4b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s6-c2.sh",
-            "exit_code": 0,
-            "log": "前: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\n記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n後: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3289,6 +3278,17 @@
             "exit_code": 0,
             "log": "前: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\n記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n後: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:11+09:00",
+          "def_hash": "sha256:51e1606a920840b6969b3853f5c18dc2b77c934ae629fef9bf1a1e49711cfc4b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c2.sh",
+            "exit_code": 0,
+            "log": "前: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\n記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n後: f06f57cd72f3a566c63ff5a2fc83f5faa9a1aea8\nOK"
+          }
         }
       ]
     },
@@ -3296,7 +3296,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:11+09:00",
+        "at": "2026-12-08T14:22:12+09:00",
         "def_hash": "sha256:f80339046bff624f12cde05e3e949b5305a063f0779b3968b0d809ea434848af",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s6-c3.sh",
@@ -3305,17 +3305,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:19+09:00",
-          "def_hash": "sha256:f80339046bff624f12cde05e3e949b5305a063f0779b3968b0d809ea434848af",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s6-c3.sh",
-            "exit_code": 0,
-            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3524,6 +3513,17 @@
             "exit_code": 0,
             "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:11+09:00",
+          "def_hash": "sha256:f80339046bff624f12cde05e3e949b5305a063f0779b3968b0d809ea434848af",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c3.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\n人の確認リスト（1 件、仮想テストの穴 1 件）\n\n■ session-handoff: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  ! 仮想テストの穴: 仮想では s2-c1 が通った（script、2026-12-02T01:25:00+09:00）のに、実機の s2-c1 が落ちた（仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった）\n    発見: f-20261202-session-handoff-1（sakka consult --finding f-20261202-session-handoff-1）\n\n■ done-notify: 長い作業が終わったら、デスクトップの通知で知る\n  - s2-c2 [人の確認・理由: 見た目]\n    操作: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く\n    期待: 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n    通った: daihon check done-notify s2-c2 --pass --device '<実機>'\n    落ちた: daihon check done-notify s2-c2 --fail --reason '<理由>'\n      （仮想の s2-c1 は通っているので、実機だけで落ちたなら --gap s2-c1 を付けて仮想テストの穴として残す）\nOK"
+          }
         }
       ]
     },
@@ -3531,26 +3531,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:12+09:00",
+        "at": "2026-12-08T14:22:13+09:00",
         "def_hash": "sha256:e96549e2036e9d0d1487e9ae0ce79ab972c93f75356cbf70c2cb3ceafc65e592",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s6-c4.sh",
           "exit_code": 0,
-          "log": "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 128\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"b0d859d5b9be23b01c826a480d422ebb\"}\nOK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+          "log": "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 128\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"263026c7bf9b96b0e83d2beb9c2a7028\"}\nOK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:20+09:00",
-          "def_hash": "sha256:e96549e2036e9d0d1487e9ae0ce79ab972c93f75356cbf70c2cb3ceafc65e592",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s6-c4.sh",
-            "exit_code": 0,
-            "log": "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 128\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"4c15be6d17aabcf50529829820914262\"}\nOK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3759,6 +3748,17 @@
             "exit_code": 0,
             "log": "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 128\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"bfb0557485e333a0dcdb4faa02ecd8bf\"}\nOK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:12+09:00",
+          "def_hash": "sha256:e96549e2036e9d0d1487e9ae0ce79ab972c93f75356cbf70c2cb3ceafc65e592",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c4.sh",
+            "exit_code": 0,
+            "log": "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 128\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"b0d859d5b9be23b01c826a480d422ebb\"}\nOK: 「通った」の送信に 200 が返った\n{\"result\":\"passed\",\"by\":\"human\",\"foundation\":\"passed\",\"target\":\"product\"}\n{\"result\":\"go\",\"by\":\"human\",\"summary\":\"done-notify の s1-c1 を人が実機で通したので、残りの条件も満たされた\",\"history\":[\"conditional\"]}\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK"
+          }
         }
       ]
     },
@@ -3766,7 +3766,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:13+09:00",
+        "at": "2026-12-08T14:22:14+09:00",
         "def_hash": "sha256:31034de98fa0f3a0c65770320a009e4b4a07ab4e0c8e29800055c3847cfeca97",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s6-c5.sh",
@@ -3775,17 +3775,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:20+09:00",
-          "def_hash": "sha256:31034de98fa0f3a0c65770320a009e4b4a07ab4e0c8e29800055c3847cfeca97",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s6-c5.sh",
-            "exit_code": 0,
-            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3994,6 +3983,17 @@
             "exit_code": 0,
             "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:13+09:00",
+          "def_hash": "sha256:31034de98fa0f3a0c65770320a009e4b4a07ab4e0c8e29800055c3847cfeca97",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c5.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Passed（シナリオの状態: 人の確認待ち）\nOK"
+          }
         }
       ]
     },
@@ -4001,7 +4001,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:21:13+09:00",
+        "at": "2026-12-08T14:22:14+09:00",
         "def_hash": "sha256:73b9be982e757491448a84d613417a71b71b9bc3584bcd99e27be84726229eb0",
         "evidence": {
           "script": "docs/daihon/state/scripts/real-check-once/s6-c6.sh",
@@ -4010,17 +4010,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:10:21+09:00",
-          "def_hash": "sha256:73b9be982e757491448a84d613417a71b71b9bc3584bcd99e27be84726229eb0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/real-check-once/s6-c6.sh",
-            "exit_code": 0,
-            "log": "OK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -4223,6 +4212,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T11:54:49+09:00",
+          "def_hash": "sha256:73b9be982e757491448a84d613417a71b71b9bc3584bcd99e27be84726229eb0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/real-check-once/s6-c6.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:21:13+09:00",
           "def_hash": "sha256:73b9be982e757491448a84d613417a71b71b9bc3584bcd99e27be84726229eb0",
           "evidence": {
             "script": "docs/daihon/state/scripts/real-check-once/s6-c6.sh",

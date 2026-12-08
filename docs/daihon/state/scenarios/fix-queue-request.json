@@ -6,26 +6,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:30:41+09:00",
+        "at": "2026-12-08T14:31:42+09:00",
         "def_hash": "sha256:e7f9708b59117db3d8e5adbcc9692138865dc81b937e839940496181f842d1be",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-request/s1-c1.sh",
           "exit_code": 0,
-          "log": "--- 1 回目 ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:30）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 2 回目 ---\nsession-start はもう修正ループの順番待ちに入っています（入った理由: 作る、入った日時: 2026-12-08 12:30）。2 度は入れません\nexit=0\n--- --queue ---\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-start — 作業セッションを作り、一覧で確かめる（入った理由: 作る）\n     入った日時: 2026-12-08 12:30\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:30:41+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- daihon/state/fix-queue.json ---\n{\n  \"daihon\": 2,\n  \"entries\": [\n    {\n      \"scenario\": \"session-start\",\n      \"checks\": [],\n      \"at\": \"2026-12-08T12:30:41+09:00\",\n      \"reason\": \"build\"\n    }\n  ]\n}"
+          "log": "--- 1 回目 ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 14:31）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 2 回目 ---\nsession-start はもう修正ループの順番待ちに入っています（入った理由: 作る、入った日時: 2026-12-08 14:31）。2 度は入れません\nexit=0\n--- --queue ---\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-start — 作業セッションを作り、一覧で確かめる（入った理由: 作る）\n     入った日時: 2026-12-08 14:31\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T14:31:42+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- daihon/state/fix-queue.json ---\n{\n  \"daihon\": 2,\n  \"entries\": [\n    {\n      \"scenario\": \"session-start\",\n      \"checks\": [],\n      \"at\": \"2026-12-08T14:31:42+09:00\",\n      \"reason\": \"build\"\n    }\n  ]\n}"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:19:57+09:00",
-          "def_hash": "sha256:e7f9708b59117db3d8e5adbcc9692138865dc81b937e839940496181f842d1be",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-request/s1-c1.sh",
-            "exit_code": 0,
-            "log": "--- 1 回目 ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 18:19）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 2 回目 ---\nsession-start はもう修正ループの順番待ちに入っています（入った理由: 作る、入った日時: 2026-12-07 18:19）。2 度は入れません\nexit=0\n--- --queue ---\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-start — 作業セッションを作り、一覧で確かめる（入った理由: 作る）\n     入った日時: 2026-12-07 18:19\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-07T18:19:57+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- daihon/state/fix-queue.json ---\n{\n  \"daihon\": 2,\n  \"entries\": [\n    {\n      \"scenario\": \"session-start\",\n      \"checks\": [],\n      \"at\": \"2026-12-07T18:19:57+09:00\",\n      \"reason\": \"build\"\n    }\n  ]\n}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +223,17 @@
             "exit_code": 0,
             "log": "--- 1 回目 ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:04）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 2 回目 ---\nsession-start はもう修正ループの順番待ちに入っています（入った理由: 作る、入った日時: 2026-12-08 12:04）。2 度は入れません\nexit=0\n--- --queue ---\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-start — 作業セッションを作り、一覧で確かめる（入った理由: 作る）\n     入った日時: 2026-12-08 12:04\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:04:14+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- daihon/state/fix-queue.json ---\n{\n  \"daihon\": 2,\n  \"entries\": [\n    {\n      \"scenario\": \"session-start\",\n      \"checks\": [],\n      \"at\": \"2026-12-08T12:04:14+09:00\",\n      \"reason\": \"build\"\n    }\n  ]\n}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:30:41+09:00",
+          "def_hash": "sha256:e7f9708b59117db3d8e5adbcc9692138865dc81b937e839940496181f842d1be",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-request/s1-c1.sh",
+            "exit_code": 0,
+            "log": "--- 1 回目 ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:30）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 2 回目 ---\nsession-start はもう修正ループの順番待ちに入っています（入った理由: 作る、入った日時: 2026-12-08 12:30）。2 度は入れません\nexit=0\n--- --queue ---\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-start — 作業セッションを作り、一覧で確かめる（入った理由: 作る）\n     入った日時: 2026-12-08 12:30\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:30:41+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- daihon/state/fix-queue.json ---\n{\n  \"daihon\": 2,\n  \"entries\": [\n    {\n      \"scenario\": \"session-start\",\n      \"checks\": [],\n      \"at\": \"2026-12-08T12:30:41+09:00\",\n      \"reason\": \"build\"\n    }\n  ]\n}"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:30:42+09:00",
+        "at": "2026-12-08T14:31:42+09:00",
         "def_hash": "sha256:2b51fe7026f13eddfb6b1183940ea559383557c2d6e9771b6b456176285fb5e5",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-request/s1-c2.sh",
@@ -250,17 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:19:57+09:00",
-          "def_hash": "sha256:2b51fe7026f13eddfb6b1183940ea559383557c2d6e9771b6b456176285fb5e5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-request/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- archive ---\nsession-archive を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 詳細（ステップとチェック）がありません。先に Sakka で詳細を書きます\n  - 依存を満たしていません: session-start（まだ通っていない: 作業中）\n  - 使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\nexit=5\n--- hotkey ---\nhotkey-resume を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 依存を満たしていません: spike:global-hotkey（先行調査の結果が可・条件つき可でない）\nexit=5\n--- handoff ---\nsession-handoff を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 依存を満たしていません: session-start（まだ通っていない: 作業中）\n  - 使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\nexit=5\n--- done ---\ndone-notify を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - もう作り終わっています（人の確認待ち）\nexit=5\n--- cloud ---\ncloud-sync を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 見送りのシナリオです（理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる）。作るなら、先に Sakka で見送りを外します\nexit=5\n--- nosuch ---\nno-such-scenario を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - シナリオ `no-such-scenario` は台本の一覧にありません\nexit=5"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +458,17 @@
             "exit_code": 0,
             "log": "--- archive ---\nsession-archive を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 詳細（ステップとチェック）がありません。先に Sakka で詳細を書きます\n  - 依存を満たしていません: session-start（まだ通っていない: 作業中）\n  - 使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\nexit=5\n--- hotkey ---\nhotkey-resume を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 依存を満たしていません: spike:global-hotkey（先行調査の結果が可・条件つき可でない）\nexit=5\n--- handoff ---\nsession-handoff を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 依存を満たしていません: session-start（まだ通っていない: 作業中）\n  - 使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\nexit=5\n--- done ---\ndone-notify を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - もう作り終わっています（人の確認待ち）\nexit=5\n--- cloud ---\ncloud-sync を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 見送りのシナリオです（理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる）。作るなら、先に Sakka で見送りを外します\nexit=5\n--- nosuch ---\nno-such-scenario を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - シナリオ `no-such-scenario` は台本の一覧にありません\nexit=5"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:30:42+09:00",
+          "def_hash": "sha256:2b51fe7026f13eddfb6b1183940ea559383557c2d6e9771b6b456176285fb5e5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-request/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- archive ---\nsession-archive を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 詳細（ステップとチェック）がありません。先に Sakka で詳細を書きます\n  - 依存を満たしていません: session-start（まだ通っていない: 作業中）\n  - 使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\nexit=5\n--- hotkey ---\nhotkey-resume を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 依存を満たしていません: spike:global-hotkey（先行調査の結果が可・条件つき可でない）\nexit=5\n--- handoff ---\nsession-handoff を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 依存を満たしていません: session-start（まだ通っていない: 作業中）\n  - 使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\nexit=5\n--- done ---\ndone-notify を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - もう作り終わっています（人の確認待ち）\nexit=5\n--- cloud ---\ncloud-sync を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 見送りのシナリオです（理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる）。作るなら、先に Sakka で見送りを外します\nexit=5\n--- nosuch ---\nno-such-scenario を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - シナリオ `no-such-scenario` は台本の一覧にありません\nexit=5"
+          }
         }
       ]
     },
@@ -476,26 +476,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:30:42+09:00",
+        "at": "2026-12-08T14:31:42+09:00",
         "def_hash": "sha256:a260c039465fc15e5e61bfe14ec23357b22ab57e1f1a5550b8cba52b645c330e",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-request/s1-c3.sh",
           "exit_code": 0,
-          "log": "--- 印つき --enqueue ---\nsession-start を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- 目印なし --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:30）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 印つき --dequeue ---\nsession-start を修正ループの順番待ちから外しませんでした（順番待ちは変えていません）:\n  - 順番待ちから外せません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:30:42+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
+          "log": "--- 印つき --enqueue ---\nsession-start を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- 目印なし --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 14:31）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 印つき --dequeue ---\nsession-start を修正ループの順番待ちから外しませんでした（順番待ちは変えていません）:\n  - 順番待ちから外せません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T14:31:42+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:19:58+09:00",
-          "def_hash": "sha256:a260c039465fc15e5e61bfe14ec23357b22ab57e1f1a5550b8cba52b645c330e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-request/s1-c3.sh",
-            "exit_code": 0,
-            "log": "--- 印つき --enqueue ---\nsession-start を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- 目印なし --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 18:19）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 印つき --dequeue ---\nsession-start を修正ループの順番待ちから外しませんでした（順番待ちは変えていません）:\n  - 順番待ちから外せません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-07T18:19:57+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +693,17 @@
             "exit_code": 0,
             "log": "--- 印つき --enqueue ---\nsession-start を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- 目印なし --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:04）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 印つき --dequeue ---\nsession-start を修正ループの順番待ちから外しませんでした（順番待ちは変えていません）:\n  - 順番待ちから外せません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:04:14+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:30:42+09:00",
+          "def_hash": "sha256:a260c039465fc15e5e61bfe14ec23357b22ab57e1f1a5550b8cba52b645c330e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-request/s1-c3.sh",
+            "exit_code": 0,
+            "log": "--- 印つき --enqueue ---\nsession-start を修正ループの順番待ちに入れませんでした（順番待ちは変えていません）:\n  - 順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- 目印なし --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:30）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- 印つき --dequeue ---\nsession-start を修正ループの順番待ちから外しませんでした（順番待ちは変えていません）:\n  - 順番待ちから外せません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\nexit=5\n--- --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:30:42+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
+          }
         }
       ]
     },
@@ -711,26 +711,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:30:44+09:00",
+        "at": "2026-12-08T14:31:44+09:00",
         "def_hash": "sha256:fddff7e0dd685a26f73cf54fb07098429ad80a18a9006bea27c76497c4fde384",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-request/s2-c1.sh",
           "exit_code": 0,
-          "log": "--- --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:30）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- watch（exit=0、末尾）---\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n[2026-12-08 12:30:44] 合格: 通った 4・落ちた 0・モデル待ち 3（モデル呼び出し 0 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 通った\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 通った\n    session-handoff: 確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n--- 見張りのあとの --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:30:43+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- 1 回目の --dequeue ---\n修正ループの順番待ちから session-start を外しました（入った理由: 作る、入った日時: 2026-12-08 12:30）\nexit=0\n--- そのあとの --queue --json ---\n{\n  \"queue\": []\n}\n--- 2 回目の --dequeue ---\nsession-start は修正ループの順番待ちに入っていません（kantoku fix --queue で見る）\nexit=1"
+          "log": "--- --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 14:31）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- watch（exit=0、末尾）---\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n[2026-12-08 14:31:44] 合格: 通った 4・落ちた 0・モデル待ち 3（モデル呼び出し 0 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 通った\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 通った\n    session-handoff: 確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n--- 見張りのあとの --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T14:31:43+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- 1 回目の --dequeue ---\n修正ループの順番待ちから session-start を外しました（入った理由: 作る、入った日時: 2026-12-08 14:31）\nexit=0\n--- そのあとの --queue --json ---\n{\n  \"queue\": []\n}\n--- 2 回目の --dequeue ---\nsession-start は修正ループの順番待ちに入っていません（kantoku fix --queue で見る）\nexit=1"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:19:59+09:00",
-          "def_hash": "sha256:fddff7e0dd685a26f73cf54fb07098429ad80a18a9006bea27c76497c4fde384",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-request/s2-c1.sh",
-            "exit_code": 0,
-            "log": "--- --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-07 18:19）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- watch（exit=0、末尾）---\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n[2026-12-07 18:19:59] 合格: 通った 4・落ちた 0・モデル待ち 3（モデル呼び出し 0 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 通った\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 通った\n    session-handoff: 確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n--- 見張りのあとの --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-07T18:19:58+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- 1 回目の --dequeue ---\n修正ループの順番待ちから session-start を外しました（入った理由: 作る、入った日時: 2026-12-07 18:19）\nexit=0\n--- そのあとの --queue --json ---\n{\n  \"queue\": []\n}\n--- 2 回目の --dequeue ---\nsession-start は修正ループの順番待ちに入っていません（kantoku fix --queue で見る）\nexit=1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +928,17 @@
             "exit_code": 0,
             "log": "--- --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:04）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- watch（exit=0、末尾）---\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n[2026-12-08 12:04:16] 合格: 通った 4・落ちた 0・モデル待ち 3（モデル呼び出し 0 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 通った\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 通った\n    session-handoff: 確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n--- 見張りのあとの --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:04:15+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- 1 回目の --dequeue ---\n修正ループの順番待ちから session-start を外しました（入った理由: 作る、入った日時: 2026-12-08 12:04）\nexit=0\n--- そのあとの --queue --json ---\n{\n  \"queue\": []\n}\n--- 2 回目の --dequeue ---\nsession-start は修正ループの順番待ちに入っていません（kantoku fix --queue で見る）\nexit=1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:30:44+09:00",
+          "def_hash": "sha256:fddff7e0dd685a26f73cf54fb07098429ad80a18a9006bea27c76497c4fde384",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-request/s2-c1.sh",
+            "exit_code": 0,
+            "log": "--- --enqueue ---\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 12:30）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nexit=0\n--- watch（exit=0、末尾）---\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n[2026-12-08 12:30:44] 合格: 通った 4・落ちた 0・モデル待ち 3（モデル呼び出し 0 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s1-c2: 通った\n    done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    done-notify/s2-c1: 通った\n    session-handoff: 確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）\n    session-archive: 確かめていない — 詳細（scenarios/<id>.md）がない\n    hotkey-resume: 確かめていない — 依存が満たされていない: spike:global-hotkey\n    cloud-sync: 確かめていない — 見送りのシナリオ\n    session-share-link: 確かめていない — 見送りのシナリオ\n--- 見張りのあとの --queue --json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T12:30:43+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}\n--- 1 回目の --dequeue ---\n修正ループの順番待ちから session-start を外しました（入った理由: 作る、入った日時: 2026-12-08 12:30）\nexit=0\n--- そのあとの --queue --json ---\n{\n  \"queue\": []\n}\n--- 2 回目の --dequeue ---\nsession-start は修正ループの順番待ちに入っていません（kantoku fix --queue で見る）\nexit=1"
+          }
         }
       ]
     },
@@ -946,26 +946,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:30:45+09:00",
+        "at": "2026-12-08T14:31:45+09:00",
         "def_hash": "sha256:6cb936e4e143bc83149fa77b30d31979aea1e1d0e3879d993752773680aac36d",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-request/s2-c2.sh",
           "exit_code": 0,
-          "log": "ls .kantoku/tasks/:\n20261208-123045-session-start.md\n  │ 修正ループの順番待ちから session-start を選びました（入った理由: 作る、入った日時: 2026-12-08 12:30）"
+          "log": "ls .kantoku/tasks/:\n20261208-143145-session-start.md\n  │ 修正ループの順番待ちから session-start を選びました（入った理由: 作る、入った日時: 2026-12-08 14:31）"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:20:00+09:00",
-          "def_hash": "sha256:6cb936e4e143bc83149fa77b30d31979aea1e1d0e3879d993752773680aac36d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-request/s2-c2.sh",
-            "exit_code": 0,
-            "log": "ls .kantoku/tasks/:\n20261207-182000-session-start.md\n  │ 修正ループの順番待ちから session-start を選びました（入った理由: 作る、入った日時: 2026-12-07 18:20）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1174,6 +1163,17 @@
             "exit_code": 0,
             "log": "ls .kantoku/tasks/:\n20261208-120417-session-start.md\n  │ 修正ループの順番待ちから session-start を選びました（入った理由: 作る、入った日時: 2026-12-08 12:04）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:30:45+09:00",
+          "def_hash": "sha256:6cb936e4e143bc83149fa77b30d31979aea1e1d0e3879d993752773680aac36d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-request/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ls .kantoku/tasks/:\n20261208-123045-session-start.md\n  │ 修正ループの順番待ちから session-start を選びました（入った理由: 作る、入った日時: 2026-12-08 12:30）"
+          }
         }
       ]
     },
@@ -1181,7 +1181,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T12:30:45+09:00",
+        "at": "2026-12-08T14:31:45+09:00",
         "def_hash": "sha256:6d24a25f4d605ddabdf4e453331c132a61070c036d10bc6c9831a9c03c5344e6",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-request/s3-c1.sh",
@@ -1190,17 +1190,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:20:00+09:00",
-          "def_hash": "sha256:6d24a25f4d605ddabdf4e453331c132a61070c036d10bc6c9831a9c03c5344e6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-request/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README の --enqueue・--dequeue・DAIHON_AGENT と、英語の README のかなを確かめた"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1403,6 +1392,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T12:04:17+09:00",
+          "def_hash": "sha256:6d24a25f4d605ddabdf4e453331c132a61070c036d10bc6c9831a9c03c5344e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-request/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README の --enqueue・--dequeue・DAIHON_AGENT と、英語の README のかなを確かめた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:30:45+09:00",
           "def_hash": "sha256:6d24a25f4d605ddabdf4e453331c132a61070c036d10bc6c9831a9c03c5344e6",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-queue-request/s3-c1.sh",
