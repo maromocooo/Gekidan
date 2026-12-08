@@ -574,6 +574,42 @@ pub fn render(projects: &[Value]) -> String {
                 }
             }
         }
+        if let Some(w) = pr.get("enqueue_waiting").and_then(Value::as_array) {
+            if !w.is_empty() {
+                let waiter = match pr.get("enqueue_waiter").and_then(Value::as_u64) {
+                    Some(pid) => format!("待つ役 pid {pid}"),
+                    None => "待つ役はいない。次の gekidan status で起こし直す".to_string(),
+                };
+                o.push_str(&format!(
+                    "  入口の待つ役が待っている行（{} 件。{waiter}。承認は人が自分の端末で打つ）:\n",
+                    w.len()
+                ));
+                for it in w {
+                    o.push_str(&format!(
+                        "    {}（問答 {}）— 入れられるようになったら入口が入れる（{} まで待つ）\n",
+                        s(it, "scenario"),
+                        s(it, "session"),
+                        s(it, "until")
+                    ));
+                }
+            }
+        }
+        if let Some(a) = pr.get("auto_enqueued").and_then(Value::as_array) {
+            if !a.is_empty() {
+                o.push_str(&format!(
+                    "  入口の待つ役が順番待ちに入れた行（直近 7 日。{} 件。入った理由: 作る）:\n",
+                    a.len()
+                ));
+                for it in a {
+                    o.push_str(&format!(
+                        "    {}（問答 {}）— 入口が入れた（{}）\n",
+                        s(it, "scenario"),
+                        s(it, "session"),
+                        s(it, "at")
+                    ));
+                }
+            }
+        }
         if let Some(w) = pr.get("watch").filter(|w| w.is_object()) {
             let daemon = match w.get("daemon_pid").and_then(Value::as_u64) {
                 Some(pid) => format!("動いている（pid {pid}）"),

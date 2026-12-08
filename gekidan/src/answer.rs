@@ -558,6 +558,8 @@ pub fn run(
         o.insert("answered_by".into(), answered_by.clone());
     }
     ledger::record_round(home, &p.name, &v);
+    // あとで解ける理由で入れなかった行は、入口の待つ役に覚えさせる（待つ役がいなければ起こし直す）
+    crate::enqueue_wait::settle(home, p, &mut v, tools.waiter_exe.as_deref());
     // 待つ役がいない預かりがあれば、起こし直す
     if let Some(exe) = &tools.waiter_exe {
         let _ = hold::ensure_waiter(home, p, exe);

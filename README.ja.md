@@ -185,6 +185,19 @@ gekidan answer my-app --id q1 --yes --session <問答の id> --json
 - `gekidan status` には、プロジェクトごとに「順番待ちに入れられる行」が、自分待ちとは別に出ます。`--json` では各プロジェクトの `enqueue_ready`（1 つずつ `scenario`・`session`（その行を足した・変えた問答の id）・`next`（入れるコマンド `kantoku fix --enqueue <シナリオ> --root <場所>`））です。候補は、直近の「頼んで足した行・変えた行」の `+ `・`~ ` の行のシナリオのうち、その問答に質問が残っておらず、順番待ちにまだ入っていないもので、`kantoku fix --enqueue <シナリオ> --check` が入れられる（`would_add`）と答えたものだけが出ます（ペルソナの承認待ち、依存 `after` が通っていない、作り終わった、などの行は出ません）。入れられるようになると（ペルソナを承認したあとなど）次の `gekidan status` で出て、入れたあとは出ません。`gekidan status` は自分では入れません。`next` に出る `kantoku fix --enqueue` のコマンドを、人か秘書が打って入れます。
 - デーモンがそのプロジェクトの修正ループを回しているあいだ（`sakka answer` が終了コード 75）は、頼みと同じく答えを `GEKIDAN_HOME/held/<プロジェクトの名前>/` に預かり、回し終わったら待つ役が Sakka に書かせて、同じ条件で順番待ちに入れます。`--json` では `held`（`id`・`ends_by` など）が出ます。
 
+### あとで入れられるようになる行（入口の待つ役）
+
+`gekidan ask`・`gekidan answer`・預かりの待つ役が、あとで解ける理由で行を順番待ちに入れられなかったときは、入口がその行を覚えておき、入れられるようになったら自分で入れます。だれかが様子を見てコマンドを打つ必要はありません。
+
+- あとで解ける理由は、ペルソナの承認待ちと、`kantoku fix --enqueue` が断ったこと（依存 `after` のシナリオがまだ通っていない、など）です。その行（シナリオと問答の id）を `GEKIDAN_HOME/enqueue-wait/<プロジェクトの名前>/waiting/` に待つ行として覚え、そのプロジェクトの待つ役（`gekidan __enqueue-wait <名前>`）が動いていなければ 1 つ起こします。質問が残って入れなかった行は待ちません。`config.json` が `{"enqueue": "review"}`（読んでから入れる）の回は、承認待ちのペルソナがあっても、どの行も待ちません。
+- `--json` の返事には `enqueue_wait` が出ます。待つ行が無ければ `null`、あれば `scenarios`（待つ行のシナリオ）・`waiter_pid`・`until`（待つのをやめる日時）です。人が読む返事には、待つ行ごとに「入れられるようになったら入口が入れる」と出ます。
+- 待つ役は 1 分ごとに待つ行を確かめます（`GEKIDAN_ENQUEUE_POLL` で変えられます。`1s`・`2m` の形）。`enqueue_ready` と同じ絞り方で、その問答に質問が残っておらず、順番待ちにまだ無く、`kantoku fix --enqueue <シナリオ> --check --json` が `would_add` と答えたときだけ、`kantoku fix --enqueue <シナリオ> --root <場所> --json` で入れます（入った理由は「作る」）。`already` なら入れずに待つのをやめ、`refused` なら待ち続けます。
+- 設定 `config.json` は確かめるたびに読み直します。`enqueue` が `review` のあいだは入れずに待ち、`now` に戻る（または `enqueue` が無くなる）と入れます。
+- 待つのは、待ち始めてから 7 日までです（`GEKIDAN_ENQUEUE_MAX_WAIT` で変えられます。`2s`・`3h`・`7d` の形）。過ぎたら入れずに待つのをやめます。やめた行も、入れられるようになれば、今までどおり `enqueue_ready` に入れるコマンドつきで出ます。待つ役は、待つ行が無くなったとき、そのプロジェクトの登録が無くなったとき、登録の置き場が無くなったときに終わります。
+- 承認は今までどおり人が自分の端末で `daihon approve persona <id>` を打ちます。待つ役は順番待ちに入れるだけで、承認も人の確認も記録せず、Sakka も呼ばず、台本のファイルを読み書きせず、commit もしません。自分の記録（待つ行・入れた行・待つのをやめた行）は `GEKIDAN_HOME/enqueue-wait/` の下にだけ書きます。
+- `gekidan status` には、プロジェクトごとに、待つ行（`--json` では `progress.enqueue_waiting`。1 つずつ `scenario`・`session`・`since`・`until`）、待つ役（`progress.enqueue_waiter`。pid、いなければ `null`）、直近 7 日に入口の待つ役が入れた行（`progress.auto_enqueued`。1 つずつ `scenario`・`session`・`at`）が出ます。人が読む形では、待つ行は「入れられるようになったら入口が入れる」、入れた行は「入口が入れた」と出ます。`enqueue_ready` は今までどおり出ます。
+- 待つ行があるのに待つ役がいない（機械を起こし直したときなど）ときは、`gekidan status` と `gekidan ask` が待つ役を起こし直します。`gekidan status` は起こすだけで、自分では入れず、プロジェクトのどのファイルも書き換えません。`GEKIDAN_INSIDE_RUN` がある所から呼ばれた `gekidan status` は待つ役を起こさず、その印のある待つ役は何も入れずに終わります。
+
 ## 取得（開発する人向け）
 
 ```bash
