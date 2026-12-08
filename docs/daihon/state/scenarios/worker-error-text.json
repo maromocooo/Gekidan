@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T15:27:01+09:00",
+        "at": "2026-12-08T16:19:35+09:00",
         "def_hash": "sha256:9313efa55cbb1bc4c8f5655036ad0bf077b4b519771b4cb8d739a8e26b8e8dba",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-error-text/s1-c1.sh",
@@ -39,6 +39,17 @@
             "exit_code": 0,
             "log": "kantoku fix の終了コード: 1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T15:27:01+09:00",
+          "def_hash": "sha256:9313efa55cbb1bc4c8f5655036ad0bf077b4b519771b4cb8d739a8e26b8e8dba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1"
+          }
         }
       ]
     },
@@ -46,12 +57,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T15:27:03+09:00",
+        "at": "2026-12-08T16:19:37+09:00",
         "def_hash": "sha256:58d86e2aa828b540a9cd4072938e4dbcd4a56b3ed9a9823a5e2a56698aa796eb",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-error-text/s1-c2.sh",
           "exit_code": 0,
-          "log": "kantoku fix の終了コード（try-wet.heInQk）: 0\nkantoku fix の終了コード（try-wet.aTfZfi）: 0"
+          "log": "kantoku fix の終了コード（try-wet.XpVGHU）: 0\nkantoku fix の終了コード（try-wet.utcIba）: 0"
         }
       },
       "history": [
@@ -79,6 +90,17 @@
             "exit_code": 0,
             "log": "kantoku fix の終了コード（try-wet.Q2jqsd）: 0\nkantoku fix の終了コード（try-wet.NvCgg6）: 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T15:27:03+09:00",
+          "def_hash": "sha256:58d86e2aa828b540a9cd4072938e4dbcd4a56b3ed9a9823a5e2a56698aa796eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード（try-wet.heInQk）: 0\nkantoku fix の終了コード（try-wet.aTfZfi）: 0"
+          }
         }
       ]
     },
@@ -86,7 +108,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T15:27:04+09:00",
+        "at": "2026-12-08T16:19:38+09:00",
         "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
@@ -103,6 +125,17 @@
           "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
           "evidence": {
             "summary": "準備 E のあと偽の codex（4 行を出して終了コード 1）で `kantoku fix --worker codex --json` を実行した。`worker_exit_code` は 1。`worker_error_text` には FAKE-CX-77e があり、FAKE-MSG-8b3 は無かった。ログの「## CLI のエラー」の節には FAKE-CX-77e があり FAKE-MSG-8b3 は無く、「## 標準出力」の節には FAKE-MSG-8b3 があり FAKE-CX-77e は無かった。再実行用スクリプト（.kantoku/verify/drafts/worker-error-text/s2-c1.sh）は検査を通り、続けて 2 回走らせてどちらも終了コード 0、1 回あたり約 1 秒だった。",
+            "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T15:27:04+09:00",
+          "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
+          "evidence": {
             "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
             "exit_code": 0,
             "log": "kantoku fix の終了コード: 1"
