@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T23:23:18+09:00",
+        "at": "2026-12-09T01:00:11+09:00",
         "def_hash": "sha256:e9d68789d9488cdf33b7beaf5be0f8f577062245e0c07ae90d6bebd389f4c576",
         "evidence": {
           "script": "docs/daihon/state/scripts/enqueue-check/s1-c1.sh",
           "exit_code": 0,
-          "log": "exit=0\nexit=0\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 23:23）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=0\n--- t1.txt ---\nsession-start は修正ループの順番待ちに入れられます（入れるなら入った理由: 作る）。確かめただけで、順番待ちは変えていません（入れるなら kantoku fix --enqueue session-start）\n\n--- c1.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- c2.json ---\n{\n  \"at\": \"2026-12-08T23:23:18+09:00\",\n  \"outcome\": \"already\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T23:23:18+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}",
+          "log": "exit=0\nexit=0\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-09 01:00）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=0\n--- t1.txt ---\nsession-start は修正ループの順番待ちに入れられます（入れるなら入った理由: 作る）。確かめただけで、順番待ちは変えていません（入れるなら kantoku fix --enqueue session-start）\n\n--- c1.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- c2.json ---\n{\n  \"at\": \"2026-12-09T01:00:11+09:00\",\n  \"outcome\": \"already\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-09T01:00:11+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:51:58+09:00",
-          "def_hash": "sha256:e9d68789d9488cdf33b7beaf5be0f8f577062245e0c07ae90d6bebd389f4c576",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/enqueue-check/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nexit=0\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 06:51）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=0\n--- t1.txt ---\nsession-start は修正ループの順番待ちに入れられます（入れるなら入った理由: 作る）。確かめただけで、順番待ちは変えていません（入れるなら kantoku fix --enqueue session-start）\n\n--- c1.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- c2.json ---\n{\n  \"at\": \"2026-12-08T06:51:58+09:00\",\n  \"outcome\": \"already\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T06:51:58+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +301,17 @@
             "exit_code": 0,
             "log": "exit=0\nexit=0\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 22:40）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=0\n--- t1.txt ---\nsession-start は修正ループの順番待ちに入れられます（入れるなら入った理由: 作る）。確かめただけで、順番待ちは変えていません（入れるなら kantoku fix --enqueue session-start）\n\n--- c1.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- c2.json ---\n{\n  \"at\": \"2026-12-08T22:40:46+09:00\",\n  \"outcome\": \"already\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T22:40:46+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T23:23:18+09:00",
+          "def_hash": "sha256:e9d68789d9488cdf33b7beaf5be0f8f577062245e0c07ae90d6bebd389f4c576",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nexit=0\nq=1\n修正ループの順番待ちに session-start を入れました（入った理由: 作る、入った日時: 2026-12-08 23:23）。シナリオを指定しない kantoku fix が古い順に選びます（kantoku fix --queue で見る）\nenqueue=0\nexit=0\n--- t1.txt ---\nsession-start は修正ループの順番待ちに入れられます（入れるなら入った理由: 作る）。確かめただけで、順番待ちは変えていません（入れるなら kantoku fix --enqueue session-start）\n\n--- c1.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- c2.json ---\n{\n  \"at\": \"2026-12-08T23:23:18+09:00\",\n  \"outcome\": \"already\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\n\n--- q.json ---\n{\n  \"queue\": [\n    {\n      \"at\": \"2026-12-08T23:23:18+09:00\",\n      \"checks\": [],\n      \"reason\": \"build\",\n      \"scenario\": \"session-start\",\n      \"summary\": \"作業セッションを作り、一覧で確かめる\"\n    }\n  ]\n}"
+          }
         }
       ]
     },
@@ -319,7 +319,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T23:23:18+09:00",
+        "at": "2026-12-09T01:00:12+09:00",
         "def_hash": "sha256:111e2d65997b50b699af2ef0488f731d0148c6cf07d854f09694e6dde670fea6",
         "evidence": {
           "script": "docs/daihon/state/scripts/enqueue-check/s1-c2.sh",
@@ -367,17 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:51:59+09:00",
-          "def_hash": "sha256:111e2d65997b50b699af2ef0488f731d0148c6cf07d854f09694e6dde670fea6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/enqueue-check/s1-c2.sh",
-            "exit_code": 0,
-            "log": "session-archive: check=5\nsession-archive: enqueue=5\nhotkey-resume: check=5\nhotkey-resume: enqueue=5\nsession-handoff: check=5\nsession-handoff: enqueue=5\ndone-notify: check=5\ndone-notify: enqueue=5\ncloud-sync: check=5\ncloud-sync: enqueue=5\nsession-handoff reasons: [\"依存を満たしていません: session-start（まだ通っていない: 作業中）\",\"使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\"]"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +614,17 @@
             "exit_code": 0,
             "log": "session-archive: check=5\nsession-archive: enqueue=5\nhotkey-resume: check=5\nhotkey-resume: enqueue=5\nsession-handoff: check=5\nsession-handoff: enqueue=5\ndone-notify: check=5\ndone-notify: enqueue=5\ncloud-sync: check=5\ncloud-sync: enqueue=5\nsession-handoff reasons: [\"依存を満たしていません: session-start（まだ通っていない: 作業中）\",\"使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\"]"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T23:23:18+09:00",
+          "def_hash": "sha256:111e2d65997b50b699af2ef0488f731d0148c6cf07d854f09694e6dde670fea6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c2.sh",
+            "exit_code": 0,
+            "log": "session-archive: check=5\nsession-archive: enqueue=5\nhotkey-resume: check=5\nhotkey-resume: enqueue=5\nsession-handoff: check=5\nsession-handoff: enqueue=5\ndone-notify: check=5\ndone-notify: enqueue=5\ncloud-sync: check=5\ncloud-sync: enqueue=5\nsession-handoff reasons: [\"依存を満たしていません: session-start（まだ通っていない: 作業中）\",\"使うペルソナ two-machine-dev が承認されていません（承認後に変更あり）。人が daihon approve persona two-machine-dev で承認してから入れます\"]"
+          }
         }
       ]
     },
@@ -632,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T23:23:19+09:00",
+        "at": "2026-12-09T01:00:12+09:00",
         "def_hash": "sha256:8276d0e56eb0107573d3327f855d91b30ca248d76a675b76792e85b2e6ac409c",
         "evidence": {
           "script": "docs/daihon/state/scripts/enqueue-check/s1-c3.sh",
@@ -680,17 +680,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:51:59+09:00",
-          "def_hash": "sha256:8276d0e56eb0107573d3327f855d91b30ca248d76a675b76792e85b2e6ac409c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/enqueue-check/s1-c3.sh",
-            "exit_code": 0,
-            "log": "exit=5\nexit=0\nexit=2\n--- c3.json ---\n{\n  \"outcome\": \"refused\",\n  \"reasons\": [\n    \"順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\"\n  ],\n  \"scenario\": \"session-start\"\n}\n\n--- c4.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\nerror: the following required arguments were not provided:\n  --enqueue <ID>\n\nUsage: kantoku fix --enqueue <ID> --check\n\nFor more information, try '--help'."
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -938,6 +927,17 @@
             "exit_code": 0,
             "log": "exit=5\nexit=0\nexit=2\n--- c3.json ---\n{\n  \"outcome\": \"refused\",\n  \"reasons\": [\n    \"順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\"\n  ],\n  \"scenario\": \"session-start\"\n}\n\n--- c4.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\nerror: the following required arguments were not provided:\n  --enqueue <ID>\n\nUsage: kantoku fix --enqueue <ID> --check\n\nFor more information, try '--help'."
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T23:23:19+09:00",
+          "def_hash": "sha256:8276d0e56eb0107573d3327f855d91b30ca248d76a675b76792e85b2e6ac409c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/enqueue-check/s1-c3.sh",
+            "exit_code": 0,
+            "log": "exit=5\nexit=0\nexit=2\n--- c3.json ---\n{\n  \"outcome\": \"refused\",\n  \"reasons\": [\n    \"順番待ちに入れません: 修正ループや Sakka の実行の中から呼ばれた所（環境変数 GEKIDAN_INSIDE_RUN=kantoku-fix が付いている）からは、修正ループの順番待ちを変えられません。中から呼ばれたエージェントが自分で次の仕事を増やさないための決まりです。人か外から呼ぶエージェントが、GEKIDAN_INSIDE_RUN の無い端末で打ちます\"\n  ],\n  \"scenario\": \"session-start\"\n}\n\n--- c4.json ---\n{\n  \"outcome\": \"would_add\",\n  \"reason\": \"build\",\n  \"scenario\": \"session-start\"\n}\nerror: the following required arguments were not provided:\n  --enqueue <ID>\n\nUsage: kantoku fix --enqueue <ID> --check\n\nFor more information, try '--help'."
+          }
         }
       ]
     },
@@ -945,7 +945,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T23:23:19+09:00",
+        "at": "2026-12-09T01:00:12+09:00",
         "def_hash": "sha256:5032d09118ff4d64c504ec49d40445b015e57bda1077323b451dd3b607f5ee1c",
         "evidence": {
           "script": "docs/daihon/state/scripts/enqueue-check/s2-c1.sh",
@@ -993,17 +993,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:51:59+09:00",
-          "def_hash": "sha256:5032d09118ff4d64c504ec49d40445b015e57bda1077323b451dd3b607f5ee1c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/enqueue-check/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 両方の README の --enqueue の段落に --check があり、英語の README のコードブロックの外に仮名が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1245,6 +1234,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T22:40:47+09:00",
+          "def_hash": "sha256:5032d09118ff4d64c504ec49d40445b015e57bda1077323b451dd3b607f5ee1c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/enqueue-check/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の --enqueue の段落に --check があり、英語の README のコードブロックの外に仮名が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T23:23:19+09:00",
           "def_hash": "sha256:5032d09118ff4d64c504ec49d40445b015e57bda1077323b451dd3b607f5ee1c",
           "evidence": {
             "script": "docs/daihon/state/scripts/enqueue-check/s2-c1.sh",
