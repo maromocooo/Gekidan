@@ -129,13 +129,14 @@ gekidan ask herd-plugin "ペインの一覧を見たい"                        
 ```
 
 - 置き場は必ず書きます。まだ無いフォルダか、空のフォルダにします。
-- 作るものは順に、`dev` のブランチの Git のリポジトリ（`git init`）、台本の雛形（`daihon init --v2 --project <名前>`。`--title` があれば渡す。`.daihon.toml` に `[commit]` の表の `approvals = true` も足す）、Sakka のスキル（`sakka install --target <エージェント>`。`--agent` は `claude`・`codex`・`agy` のどれかで、既定は `claude`）、それらを全部入れた最初の commit（スキルのフォルダも入れるので、作業中のフォルダに変更は残りません）、`--name` での登録です。
+- 作るものは順に、`dev` のブランチの Git のリポジトリ（`git init`）、台本の雛形（`daihon init --v2 --project <名前>`。`--title` があれば渡す。`.daihon.toml` に `[commit]` の表の `approvals = true` と `spikes = true` も足す）、Sakka のスキル（`sakka install --target <エージェント>`。`--agent` は `claude`・`codex`・`agy` のどれかで、既定は `claude`）、それらを全部入れた最初の commit（スキルのフォルダも入れるので、作業中のフォルダに変更は残りません）、`--name` での登録です。
 - GitHub のリポジトリは作らず、リモートも足さず、外には何も送りません。リモートが要るときは自分で足します。
 - commit の名義は、その機械の git の設定のままです（Gekidan が名義を推測することはありません）。`user.name`・`user.email` が無いときは、作ったものを残して登録し、commit はせずに終了コード 1 で終わり、打つコマンド（`git config` と `git commit`）を出します。
 - 置き場にもうファイルがあるとき（`gekidan project add <置き場> --name <名前>` で登録だけする口を案内します）、名前がもう登録されているとき、名前がプロジェクトの id の形（小文字・数字・`-`）でないとき、中から呼ばれた印 `GEKIDAN_INSIDE_RUN` があるとき（修正ループや Sakka の実行の中から呼ばれたとき）は、何も作らずに 0 でない終了コードで断ります。
 - 返事には、作った場所、登録した名前、最初の commit、次にすること（`gekidan ask <名前> "<やりたいこと>"`）が出ます。`--json` では `ok`・`name`・`path`・`commit`・`registered`・`next` があります。
 - 最初の頼みでペルソナが足されると、`gekidan ask` は承認が要るペルソナと、自分の端末で打つ `daihon approve persona <id>` を返し、そのシナリオは順番待ちに入りません。`gekidan status` の自分待ちに承認として出ます。
 - 承認の記録は道具が commit します（[#69](https://github.com/maromocooo/Gekidan/issues/69)）。`gekidan new` で作ったプロジェクトの `.daihon.toml` には `[commit]` の表の `approvals = true` が入っていて（最初の commit に入ります）、`daihon approve persona` は承認の記録 `daihon/state/approvals.json` だけを、その場でいまのブランチ（`dev`）に commit します。作業中のフォルダに承認の記録の変更は残らず、ほかの場所に clone しても、ペルソナは承認済みと出ます。commit しないとき（デーモンが修正ループを回しているあいだ、git の名義が無いとき、HEAD がブランチを指していないとき）も、承認そのものは済み、承認の記録を commit するために打つコマンドが出ます。ほかのプロジェクトでは、`.daihon.toml` の `[commit]` の表に `approvals = true` を書くと有効になります。
+- 先行調査の結果と試作の箱も道具が commit します（[#77](https://github.com/maromocooo/Gekidan/issues/77)）。`gekidan new` で作ったプロジェクトの `.daihon.toml` には `[commit]` の表の `spikes = true` も入っていて（最初の commit に入ります）、`kantoku spike run` は結果を記録したその場で、先行調査の結果 `daihon/state/spikes/<id>.json`、置いた発見（不可・条件つき可のとき）、試作の箱（`prototypes/` の下の `prototypes/<id>/`）のファイル（箱が無視するファイルは入れません）だけを、いまのブランチ（`dev`）に commit します。作業中のフォルダに `.kantoku/`・`.daihon/` の外の変更は残らないので、デーモンが「commit していない変更がある」と見て待つことはなく、ほかの場所に clone しても結果と箱があります。commit しないとき（デーモンが修正ループを回しているあいだ、git の名義が無いとき、HEAD がブランチを指していないとき）も、結果は記録され、commit するために打つコマンドが出ます。すでにあるプロジェクトでは、`.daihon.toml` の `[commit]` の表に `spikes = true` を 1 行足すと有効になります（表が無ければ表も書きます）。
 - 最初の頼みだけでなく、2 回めからの `gekidan ask` でもペルソナが書き足されることがあります。そのときは、`daihon approve persona` に id を付けてもう一度承認するまで、そのペルソナを使う行は順番待ちに入りません（[#70](https://github.com/maromocooo/Gekidan/issues/70)）。
 
 ### やりたいことを文で頼む（`gekidan ask`）

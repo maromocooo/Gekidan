@@ -3,8 +3,9 @@
 //!
 //! 1. 置き場のフォルダを作り、`dev` のブランチで Git のリポジトリにする（`git init`）。
 //! 2. `daihon init --v2 --project <名前> [--title <表示名>]` で台本の雛形を置く。
-//!    続けて `.daihon.toml` に `[commit]` の表の `approvals = true` を足す（`daihon approve persona` が
-//!    承認の記録 `daihon/state/approvals.json` だけをその場で commit する設定。表がもうあれば足さない）。
+//!    続けて `.daihon.toml` に `[commit]` の表の `approvals = true` と `spikes = true` を足す
+//!    （`daihon approve persona` が承認の記録 `daihon/state/approvals.json` だけを、`kantoku spike run` が
+//!    先行調査の結果と試作の箱 `prototypes/<id>/` だけを、その場で commit する設定。表がもうあれば足さない）。
 //! 3. `sakka install --target <エージェント>`（既定 `claude`）でスキルを入れる。
 //! 4. 作ったものを最初の commit に入れる（名義はその機械の git の設定のまま。スキルのフォルダも commit に入れる）。
 //!    名義が無くて commit できないときは、作ったものを残し、commit できなかったことと打つコマンドを返す。
@@ -28,7 +29,8 @@ pub const NEW_HELP: &str = "\
 新しいプロジェクトを作って入口に登録する。置き場は必ず書く（無ければ作る。空のフォルダでもよい）。
   1. 置き場を dev のブランチで Git のリポジトリにする（git init）
   2. daihon init --v2 --project <名前>（--title があれば渡す）で台本の雛形を置き、
-     .daihon.toml に [commit] approvals = true を足す（daihon approve persona が承認の記録を commit する）
+     .daihon.toml に [commit] approvals = true と spikes = true を足す（daihon approve persona が承認の記録を、
+     kantoku spike run が先行調査の結果と試作の箱 prototypes/<id>/ を commit する）
   3. sakka install --target <エージェント>（既定 claude）で Sakka のスキルを入れる
   4. 作ったものを最初の commit に入れる（名義はその機械の git の設定のまま）
   5. 入口に <名前> で登録する
@@ -176,8 +178,10 @@ pub const CONFIG_FILE: &str = ".daihon.toml";
 /// 承認の記録をその場で commit する設定の表と行（Daihon の approve-commit が読む）。
 pub const APPROVE_COMMIT_TABLE: &str = "[commit]";
 pub const APPROVE_COMMIT_LINE: &str = "approvals = true";
+/// 先行調査の結果と試作の箱をその場で commit する設定の行（Kantoku の spike-run-commit が読む。Issue #77）。
+pub const SPIKE_COMMIT_LINE: &str = "spikes = true";
 
-/// `daihon init` が置いた `.daihon.toml` の末尾に、`[commit]` の表と `approvals = true` を足す。
+/// `daihon init` が置いた `.daihon.toml` の末尾に、`[commit]` の表と `approvals = true`・`spikes = true` を足す。
 /// 設定の中身は解釈しない（`[commit]` の見出しの行がもうあれば、daihon の決めたとおりにして何も足さない）。
 /// 足したら `true`、もうあって足さなかったら `false`。
 pub fn enable_approve_commit(root: &Path) -> Result<bool, String> {
@@ -198,9 +202,12 @@ pub fn enable_approve_commit(root: &Path) -> Result<bool, String> {
         out.push('\n');
     }
     out.push_str(
-        "\n# daihon approve persona のあとで、承認の記録（state/approvals.json）だけをその場で commit する（gekidan new が有効にした）\n",
+        "\n# daihon approve persona のあとで、承認の記録（state/approvals.json）だけをその場で commit する（gekidan new が有効にした）\n\
+         # kantoku spike run のあとで、先行調査の結果（state/spikes/<id>.json）と試作の箱（prototypes/<id>/）だけをその場で commit する（同上）\n",
     );
-    out.push_str(&format!("{APPROVE_COMMIT_TABLE}\n{APPROVE_COMMIT_LINE}\n"));
+    out.push_str(&format!(
+        "{APPROVE_COMMIT_TABLE}\n{APPROVE_COMMIT_LINE}\n{SPIKE_COMMIT_LINE}\n"
+    ));
     fs::write(&file, out).map_err(|e| format!("{} に書けません: {e}", file.display()))?;
     Ok(true)
 }
@@ -468,6 +475,9 @@ pub fn render(v: &Value) -> String {
     if v.pointer("/approve_commit/enabled") == Some(&json!(true)) {
         o.push_str(&format!(
             "  承認の記録: daihon approve persona が daihon/state/approvals.json を commit する（{CONFIG_FILE} の {APPROVE_COMMIT_TABLE} {APPROVE_COMMIT_LINE}）\n"
+        ));
+        o.push_str(&format!(
+            "  先行調査: kantoku spike run が結果と試作の箱 prototypes/<id>/ を commit する（{CONFIG_FILE} の {APPROVE_COMMIT_TABLE} {SPIKE_COMMIT_LINE}）\n"
         ));
     }
     match v.get("commit").and_then(Value::as_str) {
@@ -779,12 +789,16 @@ mod tests {
             toml.starts_with("# Daihon の設定ファイル\nscript_dir = \"daihon\"\n"),
             "{toml}"
         );
-        assert!(toml.ends_with("[commit]\napprovals = true\n"), "{toml}");
+        assert!(
+            toml.ends_with("[commit]\napprovals = true\nspikes = true\n"),
+            "{toml}"
+        );
         assert_eq!(
             v["approve_commit"],
             json!({ "enabled": true, "added": true })
         );
         assert!(render(&v).contains("approvals = true"));
+        assert!(render(&v).contains("spikes = true"));
         let _ = fs::remove_dir_all(&d);
     }
 
