@@ -34,6 +34,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（4 回目）: tag v0.2.0 のあと。Issue #70（頼むたびに Sakka が承認済みのペルソナを書き換え、毎回承認で止まる）を直す行 persona-keep-approved を、グループ「v0.2.0 のあと」の cli-usage-limit のすぐあとに足し、詳細まで書いた（オーナー: 使用量の上限の先行調査の次）。直すのは Sakka だけ。Gekidan の README の #70 の項目の書き直しは、この行に入れていない（聞きたかったこととして出した）。くわしくは詳細のメモ。
 2026-12-08（5 回目）: Issue #66 の続き（修正ループの判定の前の道具の比べで、リポジトリの外のソースから作られた `gekidan` が何も言わずに外される）を直す行 gekidan-outside-source を、persona-keep-approved のすぐあとに足し、詳細まで書いた（オーナー: 順の 3）。直すのは Kantoku だけで、まず `gekidan` だけ。もとの原因（写しの中のビルドが本物の置き場を上書きする）は copy-link-build-only の話で、この行では直さない。くわしくは詳細のメモ。
 2026-12-08（6 回目）: Issue #67（承認のあと・依存先が通ったあとに、入れなかった行をだれも順番待ちに入れない）を直す行 enqueue-when-ready を、gekidan-outside-source のすぐあとに足し、詳細まで書いた（オーナー: 順の案「#67: 承認や依存先が済んだら、入口が自分で順番待ちに入れる」のとおり）。直すのは Gekidan の入口 `gekidan` だけ。だれが入れるか（入口の待つ役）と待つ期限は、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
+2026-12-08（7 回目）: Issue #69（デーモンだけが回すプロジェクトで、承認の記録をだれも commit しない）を直す行を、リポジトリごとに 2 本にして enqueue-when-ready のすぐあとに足し、詳細まで書いた（オーナー: 順の 5）。approve-commit は Daihon の CLI（設定で有効なら `daihon approve` がその場で承認の記録だけを commit する。共通の部品は変えず、Kantoku と Sakka の指す commit は動かさない）、new-approve-commit は Gekidan の入口（`gekidan new` が設定を有効にして書く）と README。作る順は approve-commit →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ new-approve-commit。だれが commit するか、設定で有効にする形、回しているあいだは commit しないことは、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない（readme-tag-notes の要件 r3 の文だけ書き足した）。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -308,6 +309,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: gekidan-build-info
 - `enqueue-when-ready` [P1] @solo-dev: 頼んで足した行は、承認や依存先が済むと、だれもコマンドを打たなくても順番待ちに入る
   - after: status-enqueue-ready, gekidan-ask-hold
+- `approve-commit` [P1] @solo-dev: 設定で有効にしたプロジェクトでは、ペルソナを承認するとその場で承認の記録だけが commit される
+  - after: persona-approve
+- `new-approve-commit` [P1] @solo-dev: gekidan new で作ったプロジェクトでは承認の記録が自分で commit しなくても残り、README もそう読める
+  - after: approve-commit, gekidan-new-project, readme-tag-notes
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
