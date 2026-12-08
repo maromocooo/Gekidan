@@ -43,6 +43,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（13 回目）: stale-on-testbed の修正ループの判定が「merge しない」になった（approve-commit の s3-c2 が落ちるようになった）。台本の側の食い違いと仕分け、approve-commit の r7 と s3-c2 から「Kantoku と Sakka の指す commit から共通の部品を変えない」を外し、commit の処理が CLI の側にあるかで見る形にした（代理の答え）。あわせて、あとで要る行 originals-one-place を未詳細で stuck-once-until-triaged のすぐあとに足した（代理の答え。作るのは stale-on-testbed が入ったあと）。stale-on-testbed とほかの行は変えていない。くわしくは approve-commit の詳細のメモと、下のメモ。
 2026-12-08（14 回目）: stale-on-testbed が dev に入ったので、originals-one-place の詳細を書いた（とりまとめ役の依頼。要件は代理の答えの案のとおり）。Kantoku と Sakka の指す Daihon の commit を指紋の口がある commit に合わせ、見張りの指紋を共通の部品で作る。チェックは commit の番号を決め打たない。あわせて「止まっている」の発見 5 件（-stuck-16）を前と同じ決定で仕分けた（copy-link-build-only と stale-on-testbed は、もう作って dev に入った）。ほかの行は変えていない。くわしくは詳細のメモ。
 2026-12-09: Issue #77（`kantoku spike run` が結果と試作の箱を commit せず、デーモンだけが回すプロジェクトでは、デーモンが「commit していない変更がある」で待ち続ける）を直す行を、リポジトリごとに 2 本にして originals-one-place のすぐあとに足し、詳細まで書いた（オーナー: 残りの 4 本より先）。spike-run-commit は Kantoku（設定で有効なら `kantoku spike run` が、自分が書いた結果・発見・試作の箱だけをその場で commit する）、new-spike-commit は Gekidan の入口（`gekidan new` が設定を有効にして書く）と README。形は approve-commit・new-approve-commit に合わせた。作る順は spike-run-commit →（とりまとめ役が Kantoku の dev に入れて push、CI が通り、`kantoku` を作り直す）→ new-spike-commit（after で縛った）。だれが commit するか、設定で有効にする形、設定のキーの名前は、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
+2026-12-09（2 回目）: linux-ci-pass（12/3 に書いた。チェック 11 個のうち落ちた 5 個）を、修正ループで作れる形に組み直した（とりまとめ役の依頼。分け方は代理の答え）。linux-ci-pass は push のあとに見張りだけで確かめる行にし（quick-start-ci と同じ扱い）、作る所を 3 本に分けて、そのすぐ上に置いた。作る順は一覧の並びのとおり kantoku-ci-test（Kantoku の CI でテストを回す。詳細まで書いた）→ readme-ci-badge（README の印。印のブランチをオーナーに聞くので未詳細）→ ci-result-record（CI の結果の記録の口。形をオーナーに聞くので未詳細）→（とりまとめ役が push して CI が通る）→ linux-ci-pass を見張る。linux-ci-pass は 3 本に after で縛った。要件の中身は変えず、変えたのは Sakka も `dev` を見ることと、`origin` を見なくてよい README の一文の確かめを作業中のフォルダで見る形にしたこと。くわしくは linux-ci-pass と kantoku-ci-test の詳細のメモ。
 
 ## シナリオ
 
@@ -77,9 +78,16 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `watch-on-linux` [P1] @solo-dev: コードのある Linux の機械でも、画面なしで見張りを走らせる
   - risk: real-device
   - after: spike:headless-linux, watch-once, linux-ci-pass
-- `linux-ci-pass` [P1] @solo-dev: Kantoku・Daihon・Sakka の CI が Linux でビルドとテストまで通り、README の印で分かる
+- `kantoku-ci-test` [P1] @solo-dev: Kantoku の CI に 3 つのクレートのテストを Linux で回す手順が入り、手元でも同じテストが通る
   - risk: third-party-app
   - after: spike:headless-linux
+- `readme-ci-badge` [P1] @solo-dev: Kantoku と Daihon の README の先頭にも、Sakka と同じく CI の結果の印が付く
+  - risk: third-party-app
+  - after: spike:headless-linux
+- `ci-result-record` [P1] @solo-dev: CI の run を根拠にした結果が、人の確認と見分けがつく形で run の URL つきで残る
+- `linux-ci-pass` [P1] @solo-dev: push したあと、3 つの CI が Linux でビルドとテストまで通ったのを、README の印でも見る
+  - risk: third-party-app
+  - after: spike:headless-linux, kantoku-ci-test, readme-ci-badge, ci-result-record
 - `portable-scripts` [P2] @solo-dev: Gekidan 自身の台本の再実行用スクリプトが、macOS 専用のコマンドなしで Linux でも回る
 - `own-ci-watch` [P2] @solo-dev: Gekidan の CI が macOS で自分の台本をモデルなしで見張り、README の印で分かる
   - risk: third-party-app
@@ -641,3 +649,6 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 「ここに書いたもの以外の変更は混ぜない」（オーナー）は、チェックにせず、作る側への決まりとして各詳細のメモに書いた。とりまとめ役が merge の前に差分を読んで確かめる（代理の答えのとおり）。決まった commit と比べるチェックにすると、次に依存や README をわざと直したときに落ちるため。
   - `main` への早送り、tag、Gekidan の `dev` のサブモジュールの指し直し、`cargo audit` の報告は台本に書かない（とりまとめ役が行う）。
 - view-ask: 2026-12-04（朝。オーナー）。オーナーの言葉は詳細のメモにそのまま写した。作るのは公開の線のあと。`multi-machine` は browser-view と同じく Air のブラウザから使うため（先行調査は browser-view-access を共有）、`third-party-app` は読むだけであることと続けての質問がエージェントの CLI の挙動に頼るため（先行調査 ask-agent-readonly を足した。期限 2027-01-08 は Sakka の仮決め）。詳細は着手より早く書いたので、作る直前に読み直す。
+- readme-ci-badge・ci-result-record（2026-12-09。linux-ci-pass から分けた。分け方は代理の答え）: どちらも未詳細。
+  - readme-ci-badge: 作るのは Kantoku と Daihon の README の先頭に CI の印を足すこと（Sakka にはもうある）。印にどのブランチを付けるかをオーナーに聞いているので、答えが来てから詳細を書く。`third-party-app` は、印の画像が GitHub の表示に頼るため（印が passing を返すかは linux-ci-pass の s3-c2 で見る）。先行調査は headless-linux（可）を共有する。この行のチェックは、作業中のフォルダの README を読む形で書く（push の前に通るように）。
+  - ci-result-record: linux-ci-pass の r6（CI の run を根拠にした結果を、人の確認とも強いモデルの確認とも見分けがつく形で、run の URL つきで記録する口）。だれが、どのコマンドで記録するか（人が run の URL を渡して打つのか、Kantoku が run を読んで付けるのか）が決まっていないので、オーナーに形を聞いてから詳細を書く。形式の仕様と共通の部品に足すなら、Daihon を直す行と、Kantoku・Sakka の指す commit を指し直す行の 2 段に分ける見込み（originals-one-place と同じ）。リスクフラグは、形が決まったら当てはめ直す（Kantoku が GitHub の run を読むなら `third-party-app`）。

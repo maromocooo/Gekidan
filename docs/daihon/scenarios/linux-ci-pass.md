@@ -6,13 +6,14 @@ id: linux-ci-pass
 オーナーのコードは Linux の機械にもあり、Gekidan は OSS として公開する。これまで Kantoku・Daihon・Sakka は macOS の機械でしかビルドもテストもしておらず、Linux で動くかは分からなかった。
 Linux で落ちる所を、実機の Ubuntu で見張りを走らせる watch-on-linux まで待たずに見つけて直せるよう、3 つのリポジトリの CI を GitHub Actions の Linux で走らせ、ビルドに加えてテストまで通す。CI は普段のブランチへの push と pull request のたびに走り、結果は各リポジトリの README の印で、リポジトリを開いた人にも分かる。
 Kantoku のデスクトップのアプリ（画面のライブラリが要り、管理者の権限なしでは入らない）、Gekidan 自身の台本の再実行用スクリプト（macOS にしかない道具や手元の置き場所を前提にしているものがある）、macOS の launchd に載せる口は、このシナリオの範囲の外にする。実機の Ubuntu での確認は watch-on-linux で扱う。
+この行は、作る行ではなく、push したあとの状態を見張りだけで確かめる行にした。作るのは、Kantoku の CI でテストを回す行、README の印の行、CI の結果を記録する口の行の 3 本で、それらが入って push され、CI が回ったあとに、この行のチェックが通る。
 
 ## 要件
 - r1: Kantoku・Daihon・Sakka の 3 つのリポジトリに CI があり、GitHub Actions の Linux（ubuntu-latest）で、管理者の権限を使わずに走る
-- r2: CI は普段のブランチ（Kantoku と Daihon は dev、Sakka は main）への push と、そのブランチへの pull request のたびに走る
+- r2: CI は普段のブランチ（3 つとも dev。12/6 からの決まり）への push と、そのブランチへの pull request のたびに走る
 - r3: Kantoku の CI で、kantoku-cli のビルド、見本の台本でのモデルなしの見張り 1 回、デーモンの起動・確認・停止に加えて、kantoku-cli・kantoku-core・kantoku-judge のテストが Linux で通る
 - r4: Daihon の CI でワークスペース全体のビルドとテストが、Sakka の CI でビルドとテストが Linux で通る
-- r5: 3 つのリポジトリの README の先頭に CI の結果の印があり、印は普段のブランチを明示して（Sakka も main を明示する）、そのブランチの最新の結果（通った・落ちた）が分かる
+- r5: 3 つのリポジトリの README の先頭に CI の結果の印があり、印はブランチを明示して（12/3 の決めは Kantoku と Daihon が dev、Sakka が main。どのブランチにするかを 12/9 にオーナーに聞いている）、そのブランチの最新の結果（通った・落ちた）が分かる
 - r6: CI の run を根拠にした結果を状態に記録する口があり、記録は人の確認とも強いモデルの確認とも見分けがつく形（例: `by: ci`）で run の URL つきで残り、`daihon status` とページでも人の確認と見分けがつく
 - r7: Kantoku と Gekidan の README に「デスクトップのアプリは macOS のみ。見張りと CLI は Linux でも動く」ことがはっきり書いてある
 
@@ -23,7 +24,7 @@ Kantoku のデスクトップのアプリ（画面のライブラリが要り、
   - covers: r1, r2
 - [auto] s1-c2: `git -C ~/Gekidan/Daihon fetch -q origin && git -C ~/Gekidan/Daihon show origin/dev:.github/workflows/ci.yml` を実行する → `runs-on: ubuntu-latest` で、`on:` に `dev` への `push` と `pull_request` があり、`cargo build --workspace` と `cargo test --workspace` を走らせる手順があり、`sudo` と `apt` はどこにも無い
   - covers: r1, r2
-- [auto] s1-c3: `git -C ~/Gekidan/Sakka fetch -q origin && git -C ~/Gekidan/Sakka show origin/main:.github/workflows/ci.yml` を実行する → `runs-on: ubuntu-latest` で、`on:` に `main` への `push` と `pull_request` があり、`cargo build` と `cargo test` を走らせる手順があり、`sudo` と `apt` はどこにも無い
+- [auto] s1-c3: `git -C ~/Gekidan/Sakka fetch -q origin && git -C ~/Gekidan/Sakka show origin/dev:.github/workflows/ci.yml` を実行する → `runs-on: ubuntu-latest` で、`on:` に `dev` への `push` と `pull_request` があり、`cargo build` と `cargo test` を走らせる手順があり、`sudo` と `apt` はどこにも無い
   - covers: r1, r2
 
 ### Step 2: Linux でビルドとテストが通る
@@ -31,7 +32,7 @@ Kantoku のデスクトップのアプリ（画面のライブラリが要り、
   - covers: r3
 - [auto] s2-c2: Daihon でも同じく、`origin/dev` の先頭の commit に対する `ci.yml` の push の run と、その job のステップを読む → その commit の run があって `conclusion` が `success` で、ワークスペースのビルドとテストのステップがどちらも `success`（`skipped` は無い）
   - covers: r4
-- [auto] s2-c3: Sakka でも同じく、`origin/main` の先頭の commit に対する `ci.yml` の push の run と、その job のステップを読む → その commit の run があって `conclusion` が `success` で、ビルドとテストのステップがどちらも `success`（`skipped` は無い）
+- [auto] s2-c3: Sakka でも同じく、`origin/dev` の先頭の commit に対する `ci.yml` の push の run と、その job のステップを読む → その commit の run があって `conclusion` が `success` で、ビルドとテストのステップがどちらも `success`（`skipped` は無い）
   - covers: r4
 
 ### Step 3: README の印で分かる
@@ -39,7 +40,7 @@ Kantoku のデスクトップのアプリ（画面のライブラリが要り、
   - covers: r5
 - [auto] s3-c2: 続けて、その 3 つの印の画像を `curl -sL` で取る → 3 つとも、返る SVG の中に `passing` がある
   - covers: r5
-- [auto] s3-c3: `git -C ~/Gekidan/Kantoku show origin/dev:README.md`、`git -C ~/Gekidan/Kantoku show origin/dev:README.ja.md`、`git -C ~/Gekidan fetch -q origin && git -C ~/Gekidan show origin/main:README.md` を実行する → 3 つとも、デスクトップのアプリは macOS のみで、見張りと CLI は Linux でも動くことが、一文ではっきり書いてある（英語の README では同じ意味の英文）
+- [auto] s3-c3: リポジトリのルートで、作業中のフォルダの `Kantoku/README.md`・`Kantoku/README.ja.md`・`README.md` を読む → 3 つとも、デスクトップのアプリは macOS のみで、見張りと CLI は Linux でも動くことが、一文ではっきり書いてある（英語の README では同じ意味の英文）
   - covers: r7
 
 ### Step 4: CI の結果が、人の確認と見分けがつく形で残る
@@ -64,3 +65,17 @@ Kantoku のデスクトップのアプリ（画面のライブラリが要り、
 - Gekidan 自身のリポジトリの CI は、own-ci-watch として別のシナリオにした（2026-12-03、オーナーがお勧めどおりとした）。
 - s3-c3・s4-c2 は portable-scripts の決まりに合わせ、macOS にしかないコマンドを使わずに書いた。
 - 2026-12-04（昼）: r7 の README の一文は、公開の線の readme-english の r5 でも受け持つ（このシナリオを線の外に出しても、公開に要るため）。同じ文で両方を満たせる。dev を main に入れて README の印を `branch=main` に書き換えるときは、s3-c1 の文も直す。
+- 2026-12-09: 修正ループで作れる形に組み直した（とりまとめ役の依頼。分け方とブランチは**代理の答え**: とりまとめ役の読み。オーナーの言葉ではない）。要件の中身（12/3 にオーナーが決めたこと）は変えていない。
+  - **組み直した理由**（とりまとめ役が 12/9 に確かめた事実）: s1-c1・s2-c1・s3-c1 は `origin/dev` や push した commit の CI の run を見ていて、修正ループの開発役は push しないので、修正ループの中では通らない。門（担当のシナリオの自動のチェックが 1 つでも残れば「merge しない」）と組み合わさって、この行はいまの形のままでは入れられなかった。また r6（CI の結果を記録する口）は Daihon の共通の部品に足す新しい機能で、ほかの要件とは直す所も大きさも違う。
+  - **分け方**: 作る所を 3 本の行に分け、この行のすぐ上に作る順に並べた。kantoku-ci-test（r3 のうち、Kantoku の CI にテストの手順を足し、手元でも通る所。push の前に確かめられる）→ readme-ci-badge（r5 のうち、Kantoku と Daihon の README に印を足す所）→ ci-result-record（r6 の口）。この行は、3 本に after で縛り、**修正ループでは回さない。開発役に作らせるものは無い**。3 本が入ってとりまとめ役が push し、CI が回ったあとに、修正ループなしで `kantoku watch --scenario linux-ci-pass` を走らせて確かめる（quick-start-ci と同じ扱い）。
+  - チェックの id と、落ちている 5 個（s1-c1・s2-c1・s3-c1・s4-c1・s4-c2）の定義は変えていない。s1-c1・s2-c1 が、kantoku-ci-test の push のあとの確かめ（`origin/dev` の設定と、run でテストのステップが成功していること）にあたる。s4-c1・s4-c2 は、ci-result-record ができて、先行調査 headless-linux の結果をその口で記録し直したあとに通る。
+  - **ブランチ**: 12/6 から 4 つのリポジトリとも `dev` で作業する（dev-everywhere）ので、Sakka も `dev` を見る形にした（r2、s1-c3、s2-c3）。3 つの `ci.yml` は、どれも `dev` と `main` への push と pull request で走る（とりまとめ役が確かめた事実）。
+  - **印（r5、s3-c1）は、まだ直していない**: 印にどのブランチを付けるか（3 つとも公開した状態の `main` か、作業の枝の `dev` か、12/3 の決めのまま Kantoku と Daihon は `dev`、Sakka は `main` か）をオーナーに聞いている。答えが来たら、r5 と s3-c1（README を読む場所を Sakka も `origin/dev` にすることと、印の `branch=`）を一緒に直し、readme-ci-badge の詳細を書く。s3-c1 はいまも落ちているので、直しても失われる記録は無い。
+  - **s3-c3（r7）は作業中のフォルダを読む形にした**: README の一文は push を待たずに確かめられ、`origin` を見るとほかの行の修正ループの見張り直しを止めうるため。読むファイルは前と同じ 3 つ（Kantoku の `README.md`・`README.ja.md` と Gekidan の `README.md`）。
+  - **直す前のコードで落ちるか**（オーナー、12/8 の決まり）: 定義を変えた s1-c3・s2-c3・s3-c3 は、見る場所を変えただけの**守りのチェック**で、いまの状態でも通るのが正しい（Sakka の `dev` の `ci.yml` と run、3 つの README の一文は、もうある）。新しく落ちることを見るチェックは、この行には足していない（落ちることは、定義を変えていない 5 個が見る）。
+  - **CI が Linux で落ちたとき**: この行で修正ループを回しても push の前には通らない。落ちた理由を材料に、作る側の行（Kantoku のテストなら kantoku-ci-test）で直す（kantoku-ci-test のメモ）。
+  - **Gekidan の README の「`linux-ci-pass` は、まだ通っていない」の文**（readme-ci-facts の r4・s1-c3 が見ている）: 今回は行を足していない。s2-c1（Kantoku のテストが CI で通る）が通ったら、とりまとめ役が Sakka に頼み、Sakka がそのときの事実（この行のどこまでが通ったか）に合わせて、README の文と readme-ci-facts の r4・s1-c3 を一緒に直す小さな行を書く（Sakka の判断。書く文が、r6 まで済んでいるかで変わるため）。作る側の 3 本の開発役は、この文と s1-c3 を変えない。
+  - Gekidan の決まり（Gekidan の `dev` のサブモジュールが指してよいのは、CI が通った commit だけ）により、Kantoku の CI にテストを足して push し、Linux で落ちたら、その commit は Gekidan の `dev` から指せない。直るまで、Kantoku の `dev` だけが先に進む。
+
+## 変更の要約
+- 2026-12-09: push のあとに見張りだけで確かめる行にし、Sakka も dev を見て、README の一文は手元で見る形にした

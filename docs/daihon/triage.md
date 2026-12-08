@@ -101,3 +101,4 @@
 - `f-20261208-portable-scripts-stuck-14` [declined]: 台本は変えない。まだ作っていない行で、修正ループで作る（作る順の案の 5 番目。代理の答え）
 - `f-20261208-portable-scripts-stuck-15` [declined]: 台本は変えない。まだ作っていない行で、修正ループで作る（作る順の案の 5 番目。代理の答え）
 - `f-20261208-portable-scripts-stuck-16` [declined]: 台本は変えない。まだ作っていない行で、修正ループで作る（作る順の案の 5 番目。代理の答え）
+- `f-20261208-linux-ci-pass-stuck-17` [applied] linux-ci-pass kantoku-ci-test: push のあとに見張りだけで確かめる行に組み直し、作る所を 3 本に分けた（12/9。分け方は代理の答え）
