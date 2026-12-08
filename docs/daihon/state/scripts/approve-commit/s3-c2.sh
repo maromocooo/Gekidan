@@ -1,64 +1,68 @@
 #!/usr/bin/env bash
 # daihon-check: approve-commit/s3-c2
-# def-hash: sha256:80936afce91929d77568950a948cc118644a8aa139ae1e7569c45db02e3f3f2e
-# Kantoku と Sakka の daihon-core の rev が同じで、そこから共通の部品が変わっておらず、
-# README（英語・日本語）に設定の書き方があり、英語の README のコードブロックの外に仮名が無いことを確かめる。
-set -u
+# def-hash: sha256:e46ec5a331cc7af392d1bc52754dd4ba90ea41a10fdbfbc7fb0ebeded7def342
+# 承認の記録を commit する処理が CLI 側にあり共通クレートに無いこと、README の記述を確かめる。
 
-ng=0
-fail() { echo "NG: $*"; ng=1; }
+d="$(mktemp -d)"
+trap 'rm -rf "${d}"' EXIT
 
-read_rev() {
-  grep -E '^[[:space:]]*daihon-core[[:space:]]*=' "$1" | head -n 1 | sed -n 's/.*rev[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p'
-}
+if ! command -v perl >/dev/null 2>&1; then
+  echo "perl が無いので確かめられない"
+  exit 77
+fi
 
-for f in Kantoku/crates/kantoku-core/Cargo.toml Sakka/Cargo.toml Daihon/README.md Daihon/README.ja.md; do
+fail=0
+
+# 1 つ目: CLI 側に fn commit_approval がある
+grep -c 'fn commit_approval' Daihon/src/approve_commit.rs > "${d}/cli.txt" 2>&1
+cli=$?
+n="$(head -n 1 "${d}/cli.txt")"
+if [ "${cli}" -ne 0 ]; then
+  echo "NG: grep -c 'fn commit_approval' Daihon/src/approve_commit.rs の終了コードが ${cli}（0 でない）"
+  fail=1
+elif ! printf '%s' "${n}" | grep -Eq '^[0-9]+$' || [ "${n}" -lt 1 ]; then
+  echo "NG: fn commit_approval の数が 1 以上でない（${n}）"
+  fail=1
+fi
+
+# 2 つ目: 共通クレートに commit_approval / approve_commit が無い
+grep -rln -e 'commit_approval' -e 'approve_commit' Daihon/crates/daihon-core > "${d}/core.txt" 2>/dev/null
+core=$?
+if [ "${core}" -ne 1 ]; then
+  echo "NG: daihon-core を grep した終了コードが ${core}（1 でない）"
+  fail=1
+fi
+if [ -s "${d}/core.txt" ]; then
+  echo "NG: daihon-core に commit_approval か approve_commit がある: $(tr '\n' ' ' < "${d}/core.txt")"
+  fail=1
+fi
+
+# README の記述
+for f in Daihon/README.md Daihon/README.ja.md; do
   if [ ! -f "${f}" ]; then
     echo "NG: ${f} が無い"
-    exit 1
+    fail=1
+    continue
   fi
+  for s in '[commit]' 'approvals = true' 'daihon approve'; do
+    if ! grep -qF -e "${s}" "${f}"; then
+      echo "NG: ${f} に「${s}」が無い"
+      fail=1
+    fi
+  done
 done
 
-rev_k="$(read_rev Kantoku/crates/kantoku-core/Cargo.toml)"
-rev_s="$(read_rev Sakka/Cargo.toml)"
-if [ -z "${rev_k}" ] || [ -z "${rev_s}" ]; then
-  echo "NG: daihon-core の行から rev を読めない（kantoku=${rev_k} sakka=${rev_s}）"
+# 英語の README のコードブロックの外にひらがな・カタカナが無い
+if [ -f Daihon/README.md ]; then
+  perl -CSD -ne 'if (/^```/) { $in = !$in; next } print "$.: $_" if !$in && /[\x{3040}-\x{30FF}\x{31F0}-\x{31FF}\x{FF66}-\x{FF9F}]/' Daihon/README.md > "${d}/kana.txt"
+  if [ -s "${d}/kana.txt" ]; then
+    echo "NG: Daihon/README.md のコードブロックの外にひらがなかカタカナがある（行 $(cut -d: -f1 "${d}/kana.txt" | tr '\n' ' ')）"
+    fail=1
+  fi
+fi
+
+if [ "${fail}" -ne 0 ]; then
   exit 1
 fi
-if [ "${rev_k}" != "${rev_s}" ]; then
-  fail "2 つの rev が違う（kantoku=${rev_k} sakka=${rev_s}）"
-fi
-
-git -C Daihon diff --quiet "${rev_k}" -- crates/daihon-core docs/scenario-format.md
-d=$?
-echo "d=${d}"
-if [ "${d}" -ne 0 ]; then
-  fail "rev ${rev_k} から crates/daihon-core か docs/scenario-format.md が変わっている（d=${d}）"
-fi
-
-for r in Daihon/README.md Daihon/README.ja.md; do
-  grep -qF '[commit]' "${r}" || fail "${r} に [commit] が無い"
-  grep -qF 'approvals = true' "${r}" || fail "${r} に approvals = true が無い"
-  grep -qF 'daihon approve' "${r}" || fail "${r} に daihon approve が無い"
-done
-
-kana="$(perl -CSD -ne '
-  if (/^```/) { $in = !$in; next; }
-  next if $in;
-  if (/[\x{3041}-\x{309F}\x{30A0}-\x{30FF}\x{31F0}-\x{31FF}\x{FF66}-\x{FF9F}]/) { print "$.: $_"; }
-' Daihon/README.md)"
-perl_rc=$?
-if [ "${perl_rc}" -ne 0 ]; then
-  echo "NG: Daihon/README.md の仮名の検査を実行できない（perl の終了コード ${perl_rc}）"
-  exit 1
-fi
-if [ -n "${kana}" ]; then
-  first="$(printf '%s\n' "${kana}" | head -n 1)"
-  fail "Daihon/README.md のコードブロックの外にひらがなかカタカナがある（行 ${first}）"
-fi
-
-if [ "${ng}" -ne 0 ]; then
-  exit 1
-fi
-echo "OK: rev=${rev_k} d=0、README 2 つに設定の書き方があり、英語の README のコードブロックの外に仮名は無い"
+echo "OK"
 exit 0
