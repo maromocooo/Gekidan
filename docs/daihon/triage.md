@@ -102,3 +102,6 @@
 - `f-20261208-portable-scripts-stuck-15` [declined]: 台本は変えない。まだ作っていない行で、修正ループで作る（作る順の案の 5 番目。代理の答え）
 - `f-20261208-portable-scripts-stuck-16` [declined]: 台本は変えない。まだ作っていない行で、修正ループで作る（作る順の案の 5 番目。代理の答え）
 - `f-20261208-linux-ci-pass-stuck-17` [applied] linux-ci-pass kantoku-ci-test: push のあとに見張りだけで確かめる行に組み直し、作る所を 3 本に分けた（12/9。分け方は代理の答え）
+- `f-20261208-first-verify-stuck-17` [declined]: 台本は変えない。前と同じ決定で、修正ループで作る行。その後、作って dev に入った（12/9。代理の答え）
+- `f-20261208-portable-scripts-stuck-17` [declined]: 台本は変えない。まだ作っていない行で、修正ループで作る（作る順の案の 5 番目。代理の答え）
+- `f-20261209-linux-ci-pass-stuck-1` [declined]: 台本は変えない。12/9 に組み直した行で、作っている途中。残りの readme-ci-badge・ci-result-record はオーナーの答え待ち（代理の答え）

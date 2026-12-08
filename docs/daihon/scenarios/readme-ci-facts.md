@@ -7,12 +7,14 @@ tag（0.2.0）の前に、Gekidan の README の「まだ確かめていない�
 1 つは、Linux の CI で確かめている範囲。いまの README は、ビルドとテストと Quick start が CI の Linux で通っているとまとめて書いているが、Kantoku の CI はテストを走らせていない。README を読んだ人が、リポジトリごとに CI が Linux で何を確かめているかを正しく読めるようにする。
 もう 1 つは、12/7 の本物での試しでまだ見ていない所に、1 本の時間の上限で打ち切られる所を足す（試しの 2 本は、どちらも上限よりずっと早く終わった）。
 直すのはこの 2 項目だけで、ほかは変えない（オーナー）。
+その後（12/9）、Kantoku の CI でもテストが Linux で走るようになったので、Linux の CI の範囲の項目を、また事実どおりに直す。dev の README は dev の先頭の状態を書く（次に main に入れるときに、そのまま公開される）。
 
 ## 要件
-- r1: `README.md` の `## Project status` の節の 3 つ目の箇条書きの並びの、`watch-on-linux` を含む項目に、Linux の CI が走らせているものがリポジトリごとに書いてある（Daihon と Sakka はビルドとテスト、Gekidan は `gekidan` のビルドとテストと Quick start、Kantoku は CLI のビルドとモデルなしの見張り 1 回とデーモンの起動・停止までで、テストは CI で走らせていない）。同じ項目に、CI の結果を確かめる行 `linux-ci-pass` が印として添えてある。テストまで含めて全部が CI の Linux で通っているとまとめて言う、いまの文は残っていない
+- r1: `README.md` の `## Project status` の節の 3 つ目の箇条書きの並びの、`watch-on-linux` を含む項目に、Linux の CI が走らせているものがリポジトリごとに書いてある（Daihon と Sakka はビルドとテスト、Gekidan は `gekidan` のビルドとテストと Quick start、Kantoku は CLI のビルドとモデルなしの見張り 1 回とデーモンの起動・停止に加えて、3 つのクレート `kantoku-cli`・`kantoku-core`・`kantoku-judge` のテスト。Kantoku のデスクトップのアプリは CI でビルドもテストもしていない）。同じ項目に、CI の結果を確かめる行 `linux-ci-pass` が印として添えてある。テストまで含めて全部が CI の Linux で通っているとまとめて言う、いまの文は残っていない
 - r2: 同じ並びの `2026-12-07` の項目に、1 本の時間の上限（`run_time`）で打ち切られる所も、本物ではまだ見ていないこととして足してある
 - r3: `README.ja.md` の `## いまの段階` の節の同じ 2 項目にも、r1・r2 と同じことが、同じ印（コードの名前、日付）で書いてある
-- r4: 両方の README の `watch-on-linux` を含む項目で、`linux-ci-pass` を挙げる文は、その行が CI の結果を確かめる行で、まだ通っていない（Kantoku のテストも CI で走らせることを求めているため）と読める。通っていないことは、`Tried once by hand:` の並びの前からある項目と同じ言い方（英語は `not pass yet`、日本語は `まだ通っていない`）で書いてある。CI の結果がその行で確かめ済みと読める、いまの文は残っていない
+- r4: 両方の README の `watch-on-linux` を含む項目で、`linux-ci-pass` を挙げる文は、その行が CI の結果を確かめる行で、まだ通っていない（残っているのは、README の CI の印と、CI の結果を記録する口）と読める。通っていないことは、`Tried once by hand:` の並びの前からある項目と同じ言い方（英語は `not pass yet`、日本語は `まだ通っていない`）で書いてある。CI の結果がその行で確かめ済みと読める、いまの文は残っていない
+- r5: 両方の README の `watch-on-linux` を含む項目に、Kantoku のテストを CI で走らせていないと言う文と、`linux-ci-pass` が通らない理由を Kantoku のテストとする文が残っていない（12/9 から事実でない）
 
 ## ステップ
 
@@ -26,6 +28,9 @@ tag（0.2.0）の前に、Gekidan の README の「まだ確かめていない�
 - [auto] s1-c3: リポジトリのルートで、`README.md` の `## Project status` の節と `README.ja.md` の `## いまの段階` の節を s1-c1 と同じ数え方で読み、それぞれの 3 つ目の並びの、`watch-on-linux` をインラインコードとして含む項目を、インラインコードの外の文の区切り（英語は `.` のあとに空白か項目の終わりが続く所、日本語は `。`）で文に分け、`linux-ci-pass` をインラインコードとして含む文を見る → どちらの README にもその文が 1 つ以上あり、そのどの文にも、英語では `not pass yet`、日本語では `まだ通っていない` の文字列がある。英語の項目に ``The CI results are checked by the scenario `linux-ci-pass`.`` の文字列が無く、日本語の項目に ``CI の結果はシナリオ `linux-ci-pass` で確かめる。`` の文字列が無い
   - covers: r4
   - title: 両方の README で、linux-ci-pass がまだ通っていないと書いてある
+- [auto] s1-c4: リポジトリのルートで、`README.md` の `## Project status` の節と `README.ja.md` の `## いまの段階` の節を s1-c1 と同じ数え方で読み、それぞれの 3 つ目の並びの、`watch-on-linux` をインラインコードとして含む項目を見る → どちらの項目にも `kantoku-cli`・`kantoku-core`・`kantoku-judge` がどれもインラインコードとして出ている。英語の項目に `its tests are not run in CI` と `asks for Kantoku's tests to run in CI` の文字列が無く、日本語の項目に `テストは CI で走らせていない` と `Kantoku のテストも CI で走らせることを求めている` の文字列が無い
+  - covers: r1, r3, r5
+  - title: 両方の README で、Kantoku のテストも CI で走っていると書いてある
 
 ### Step 2: まだ見ていない所に、1 本の時間の上限を足す
 - [auto] s2-c1: リポジトリのルートで、`README.md` の `## Project status` の節と `README.ja.md` の `## いまの段階` の節を s1-c1 と同じ数え方で読み、それぞれの 3 つ目の並びの、`2026-12-07` の文字列を含む項目を見る → どちらの README にもその項目が 1 つあり、`run_time`・`owner_decision`・`agent_limit`・`runs_per_day` がどれもインラインコードとして出ている
@@ -66,7 +71,15 @@ tag（0.2.0）の前に、Gekidan の README の「まだ確かめていない�
   - s1-c3 は言い回しを見るチェックにした（**代理の答え**: とりまとめ役の勧め。ここは「通っていないと書いてあるか」そのものを見たいので、やむを得ない）。`linux-ci-pass` を含む文が複数あるときは、どの文にも通っていないことを言わせる（1 文だけに書いて、別の文で確かめ済みと読める形を残さないため。Sakka の判断）。理由の括弧（Kantoku のテストも求めている）はチェックにしていない。中身が事実どおりかは、とりまとめ役が差分で読む。
   - **作る側への決まり**（オーナーの「ここに書いたもの以外の変更は、混ぜないでください」から）: 直すのは、`README.md` と `README.ja.md` の `watch-on-linux` の項目の、`linux-ci-pass` を挙げる 1 文ずつ（合わせて 2 文）だけ。リポジトリごとに CI が走らせているものの文と、`run_time` の項目は事実どおりなので変えない。項目の途中に空行や文の行を入れない（並びが増えて readme-own-project の s1-c1 が落ちる）。新しいインラインコードの名前は作らない（作るなら両方の README に同じに書く。readme-own-project の s3-c1）。英語の README にかなを入れない（readme-english）。s1-c1・s1-c2・s2-c1 の定義は変えていないので、記録は古くならない。
   - **`linux-ci-pass` があとで通るようになったら**、この文（「まだ通っていない」）は事実でなくなり、s1-c3 もそのままでは直した README で落ちる。そのときは、r4・s1-c3 と両方の README の文を一緒に直す（Sakka に頼む）。linux-ci-pass を作る修正ループの開発役は、この README の文と s1-c3 を自分で変えない（台本と、ほかの行が見ている所のため）。
+- 2026-12-09: Kantoku の CI でもテストが走るようになって、`watch-on-linux` の項目の 2 か所が事実と合わなくなったので、r1・r4 の中身を直し、r5 と s1-c4 を足した（とりまとめ役の依頼。tag `v0.2.0` のあとの直しで、`dev` にためる。版の番号は上げない）。
+  - 事実（とりまとめ役が 12/9 に確かめた）: Kantoku の CI に、Linux（ubuntu-latest）で 3 つのクレート（`kantoku-cli`・`kantoku-core`・`kantoku-judge`）のテストを回す job が入り、Kantoku の `dev` の先頭で 3 つの job（ビルド、見張り 1 回とデーモンの起動・確認・停止、テスト）がどれも通った。入れた行は kantoku-ci-test・linux-leftover-check・kantoku-test-no-git-name。Gekidan の `dev` はこの Kantoku を指している。デスクトップのアプリは、今も CI でビルドもテストもしていない。`main`（tag `v0.2.0`）の Kantoku の CI はテストを走らせていないが、README は `dev` の先頭の状態を書く。
+  - 合わなくなった所: 「Kantoku … but its tests are not run in CI」「テストは CI で走らせていない」と、`linux-ci-pass` が通らない理由の括弧「(it also asks for Kantoku's tests to run in CI)」「（Kantoku のテストも CI で走らせることを求めているため）」。`linux-ci-pass` そのものは、まだ通っていない（README の CI の印 readme-ci-badge と、CI の結果を記録する口 ci-result-record に当たるチェックが残っていて、オーナーの答え待ち）。だから s1-c3 の「まだ通っていない」は今も事実で、変えていない。
+  - 直したあとの読み方（**代理の答え**: とりまとめ役の読み。オーナーの言葉ではない）: Kantoku も、CLI のビルド、モデルなしの見張り 1 回、デーモンの起動・停止に加えて、3 つのクレートのテストを CI で走らせている。デスクトップのアプリは CI でビルドもテストもしていない（「Kantoku のテストは全部 CI で通っている」と読めないように書く。代理の答えの勧めに Sakka も合わせた）。`linux-ci-pass` は、まだ通っていない（残っているのは、README の CI の印と、CI の結果を記録する口）。
+  - s1-c4 は、事実と合わない文が残っていないことを見たいので、言い回し（前の文の文字列）が無いことを見る（**代理の答え**: とりまとめ役の勧め）。加えて、Kantoku のテストを走らせていることを、言い回しでなくクレートの名前（インラインコード）で見る（Sakka の判断。文を消すだけで済ませないため）。直す前の README では、前の文の文字列が両方にあり、クレートの名前はどちらにも無いので落ちる（Sakka が 12/9 に README を読んで確かめた。オーナーの決まりどおり、修正ループの前に落ちることを見ておく）。デスクトップのアプリのことはチェックにしていない（項目の前のほうに、もとから desktop app の語があって見分けられないため）。とりまとめ役が差分で読む。
+  - **作る側への決まり**: 直すのは、`README.md` と `README.ja.md` の `watch-on-linux` の項目の、Kantoku の CI の範囲を言う所と、`linux-ci-pass` を挙げる文の括弧の理由だけ。ほかの項目、並びの数と項目の数、Quick start の最初のコードブロック（readme-tag-notes の s3-c1、gekidan-ci の s1-c2）、版の番号は変えない。項目の途中に空行や文の行を入れない（readme-own-project の s1-c1）。足すクレートの名前は、両方の README に同じインラインコードで書く（readme-own-project の s3-c1）。英語の README のコードブロックの外にかなを書かない（readme-english）。`linux-ci-pass` を挙げる文には、今までどおり `not pass yet`／`まだ通っていない` を残す（s1-c3）。日本語でデスクトップのアプリのことを書くときに「テストは CI で走らせていない」の文字列を作らない（s1-c4 が落ちる。例: 「デスクトップのアプリは CI でビルドもテストもしていない」）。
+  - `linux-ci-pass` があとで通るようになったら、上の 12/8（2 回目）のメモのとおり、r4・s1-c3 と両方の README の文を一緒に直す。
 
 ## 変更の要約
 - 2026-12-08: README の Linux の CI の範囲と、時間の上限のまだ見ていない所の確かめを書いた
 - 2026-12-08: linux-ci-pass がまだ通っていないと両方の README に書いてあるかの確認を足した
+- 2026-12-09: Kantoku のテストも CI で走っていると両方の README に書いてあるかの確認を足した

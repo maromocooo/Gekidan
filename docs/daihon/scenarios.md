@@ -320,7 +320,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `serde-json-bump` [P1] @solo-dev: Daihon と入口の gekidan の serde_json が指摘の直った版に上がり、今までどおり動く
 - `serde-json-pin` [P1] @solo-dev: Kantoku と Sakka の serde_json も直った版になり、上げたあとの Daihon の commit を指す
 - `readme-ci-facts` [P1] @solo-dev: README のまだ確かめていない所で、Linux の CI が確かめる範囲をリポジトリごとに読み、時間の上限の所もまだと分かる
-  - after: readme-tag-notes
+  - after: readme-tag-notes, kantoku-ci-test
 
 ### v0.2.0 のあと
 - `cli-usage-limit` [P2] @solo-dev: 本物の開発役が使用量の上限に当たると、デーモンが止まって「使用量の上限」と知らせる
