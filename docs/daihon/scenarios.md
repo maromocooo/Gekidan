@@ -81,13 +81,16 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `kantoku-ci-test` [P1] @solo-dev: Kantoku の CI に 3 つのクレートのテストを Linux で回す手順が入り、手元でも同じテストが通る
   - risk: third-party-app
   - after: spike:headless-linux
+- `linux-leftover-check` [P1] @solo-dev: Linux でも、裏にプロセスを残さないスクリプトが「残した」と言われず、初めての確かめが置かれる
+  - risk: third-party-app
+  - after: spike:headless-linux, kantoku-ci-test
 - `readme-ci-badge` [P1] @solo-dev: Kantoku と Daihon の README の先頭にも、Sakka と同じく CI の結果の印が付く
   - risk: third-party-app
   - after: spike:headless-linux
 - `ci-result-record` [P1] @solo-dev: CI の run を根拠にした結果が、人の確認と見分けがつく形で run の URL つきで残る
 - `linux-ci-pass` [P1] @solo-dev: push したあと、3 つの CI が Linux でビルドとテストまで通ったのを、README の印でも見る
   - risk: third-party-app
-  - after: spike:headless-linux, kantoku-ci-test, readme-ci-badge, ci-result-record
+  - after: spike:headless-linux, kantoku-ci-test, linux-leftover-check, readme-ci-badge, ci-result-record
 - `portable-scripts` [P2] @solo-dev: Gekidan 自身の台本の再実行用スクリプトが、macOS 専用のコマンドなしで Linux でも回る
 - `own-ci-watch` [P2] @solo-dev: Gekidan の CI が macOS で自分の台本をモデルなしで見張り、README の印で分かる
   - risk: third-party-app
@@ -652,3 +655,4 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - readme-ci-badge・ci-result-record（2026-12-09。linux-ci-pass から分けた。分け方は代理の答え）: どちらも未詳細。
   - readme-ci-badge: 作るのは Kantoku と Daihon の README の先頭に CI の印を足すこと（Sakka にはもうある）。印にどのブランチを付けるかをオーナーに聞いているので、答えが来てから詳細を書く。`third-party-app` は、印の画像が GitHub の表示に頼るため（印が passing を返すかは linux-ci-pass の s3-c2 で見る）。先行調査は headless-linux（可）を共有する。この行のチェックは、作業中のフォルダの README を読む形で書く（push の前に通るように）。
   - ci-result-record: linux-ci-pass の r6（CI の run を根拠にした結果を、人の確認とも強いモデルの確認とも見分けがつく形で、run の URL つきで記録する口）。だれが、どのコマンドで記録するか（人が run の URL を渡して打つのか、Kantoku が run を読んで付けるのか）が決まっていないので、オーナーに形を聞いてから詳細を書く。形式の仕様と共通の部品に足すなら、Daihon を直す行と、Kantoku・Sakka の指す commit を指し直す行の 2 段に分ける見込み（originals-one-place と同じ）。リスクフラグは、形が決まったら当てはめ直す（Kantoku が GitHub の run を読むなら `third-party-app`）。
+- linux-leftover-check（2026-12-09。とりまとめ役の依頼。要件とチェックの案は代理の答え）: kantoku-ci-test を入れて push したら、Kantoku の CI のテストの job が Linux で 2 本落ちた。その直しの行。Kantoku の dev が赤いあいだは Kantoku を変えるほかの行を入れられないので、先に作る（P1。一覧で kantoku-ci-test のすぐ下に置いた）。`third-party-app` と先行調査 headless-linux（可）は kantoku-ci-test に合わせた（直ったかが分かるのは GitHub Actions の Linux の run だけのため）。push のあとの CI の run は linux-ci-pass が見るので、linux-ci-pass の after にこの行を足した。くわしくは詳細のメモ。
