@@ -1,0 +1,162 @@
+{
+  "daihon": 2,
+  "scenario": "gekidan-outside-source",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T09:14:10+09:00",
+        "def_hash": "sha256:127ee281249b70c155c8328f3ce68b8db6eb7f8a6286ac84ab739e8161d1f3ee",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-outside-source/s1-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan は「比べられない」、JSON は rechecked=true・tools=[{\"name\":\"gekidan\",\"source_check\":\"unknown\",\"source\":\"$TMPDIR/tmp.5CbyAGPeM4/outside/gekidan\"}]"
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T08:41:02+09:00",
+          "def_hash": "sha256:127ee281249b70c155c8328f3ce68b8db6eb7f8a6286ac84ab739e8161d1f3ee",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 判定の行より前に gekidan と「比べられない」を含む行が無い（強いモデルの所見: 外の場所（$D/outside/gekidan）で作られたことにした偽の gekidan では、修正ループは --json なしも付きも終了コード 0 で「判定: merge してよい」になったが、gekidan と「比べられない」を含む行が無く、JSON の tools が [] だった（gekidan が黙って外された）。build_info.rs は、答えない gekidan にしか「比べられない」を出していない）",
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s1-c1.sh",
+            "exit_code": 1,
+            "log": "…一覧は --json の needs_model）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）\n--- 標準エラー（--json なし）\n  │ 試行 1/1: 開発役（cmd:touch）に .kantoku/tasks/20261208-084054-session-handoff.md を渡します\n  │ 試行 1/1: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n--- 標準出力（--json 付き）\n{\n  \"already_failed\": [],\n  \"attempts\": [\n    {\n      \"changed_files\": [\n        \"fixed.txt\"\n      ],\n      \"n\": 1,\n      \"passed\": true,\n      \"task\": \".kantoku/tasks/20261208-084058-session-handoff.md\",\n      \"transcript\": \".kantoku/tasks/20261208-084058-session-handoff-attempt1.log\",\n      \"worker\": \"cmd:touch\",\n      \"worker_exit_code\": 0\n    }\n  ],\n  \"changed_before_loop\": [],\n  \"changed_existing\": [],\n  \"failures\": [],\n  \"git_moves\": [],\n  \"human_recorded\": [],\n  \"merge\": \"ok\",\n  \"merge_reason\": \"担当の session-handoff が通り、ほかに落ちているチェックはない\",\n  \"needs_model\": [\n    \"session-start/s1-c3\",\n    \"session-start/s2-c1\",\n    \"done-notify/s1-c3\",\n    \"hotkey-resume/s1-c2\",\n    \"hotkey-resume/s2-c1\"\n  ],\n  \"newly_failed\": [],\n  \"outcome\": \"resolved\",\n  \"passed_before\": [\n    \"session-handoff/s1-c2\"\n  ],\n  \"passed_before_new\": [],\n  \"recheck_summary\": \"通った 6・落ちた 0・モデルが要る 5・モデル呼び出し 0 回\",\n  \"rechecked\": true,\n  \"scenario\": \"session-handoff\",\n  \"tools\": [],\n  \"unchecked_before\": [],\n  \"uncommitted_changes\": true,\n  \"unverified\": []\n}"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:48:29+09:00",
+          "def_hash": "sha256:127ee281249b70c155c8328f3ce68b8db6eb7f8a6286ac84ab739e8161d1f3ee",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan は「比べられない」、JSON は rechecked=true・tools=[{\"name\":\"gekidan\",\"source_check\":\"unknown\",\"source\":\"$TMPDIR/tmp.xCk6ZOowVl/outside/gekidan\"}]"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T09:14:18+09:00",
+        "def_hash": "sha256:36f2d70a36649d9533062cfe9a1d9d374cea6e4327e41d5ba777a2d0f03cbba3",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-outside-source/s1-c2.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan の行なし、JSON は tools=[]・rechecked=true"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T08:42:31+09:00",
+          "def_hash": "sha256:36f2d70a36649d9533062cfe9a1d9d374cea6e4327e41d5ba777a2d0f03cbba3",
+          "evidence": {
+            "summary": "gekidan/ を足さない写しで修正ループを --json なし・付きで回し、どちらも終了コード 0、最後の行は「判定: merge してよい（…）」、標準出力に gekidan の行なし、JSON は tools=[]・rechecked=true だった",
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan の行なし、JSON は tools=[]・rechecked=true"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:48:37+09:00",
+          "def_hash": "sha256:36f2d70a36649d9533062cfe9a1d9d374cea6e4327e41d5ba777a2d0f03cbba3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 0、--json 付き 0\nok: 終了コード 0/0、最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan の行なし、JSON は tools=[]・rechecked=true"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T09:14:28+09:00",
+        "def_hash": "sha256:bba90d079508f4271e18f3532900298d3cc66cce64a0b45e13fc00dab98670a6",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-outside-source/s2-c1.sh",
+          "exit_code": 0,
+          "log": "kantoku fix の終了コード: (a) 0、(b) 0、(c) 1\nok: 終了コード 0/0/1、(a) の最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan の「同じ」の行あり、(b) tools=[{\"name\":\"gekidan\",\"source_check\":\"same\"}]、(c) merge=blocked・rechecked=false・gekidan=[\"different\"]"
+        }
+      },
+      "history": [
+        {
+          "state": "passed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T08:44:58+09:00",
+          "def_hash": "sha256:bba90d079508f4271e18f3532900298d3cc66cce64a0b45e13fc00dab98670a6",
+          "evidence": {
+            "summary": "ルートの中の gekidan を 3 つの写しで確かめた。(a) と (b) は終了コード 0 で、(a) の最後の行は「判定: merge してよい」、gekidan・同じ・abcdef0 を含む行があり、「比べられない」の行は無い。(b) の tools は gekidan の same だけ。(c) は終了コード 1 で merge=blocked・rechecked=false・gekidan は different。スクリプトは続けて 2 回走らせ、どちらも 0（約 10 秒）",
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: (a) 0、(b) 0、(c) 1\nok: 終了コード 0/0/1、(a) の最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan の「同じ」の行あり、(b) tools=[{\"name\":\"gekidan\",\"source_check\":\"same\"}]、(c) merge=blocked・rechecked=false・gekidan=[\"different\"]"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:48:47+09:00",
+          "def_hash": "sha256:bba90d079508f4271e18f3532900298d3cc66cce64a0b45e13fc00dab98670a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: (a) 0、(b) 0、(c) 1\nok: 終了コード 0/0/1、(a) の最後の行は「判定: merge してよい（担当の session-handoff が通り、ほかに落ちているチェックはない）」、gekidan の「同じ」の行あり、(b) tools=[{\"name\":\"gekidan\",\"source_check\":\"same\"}]、(c) merge=blocked・rechecked=false・gekidan=[\"different\"]"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T09:14:28+09:00",
+        "def_hash": "sha256:68ae826712fac7febe5e8b79ef2946182c6dbb56ccb2b84c2134a6b636e457dd",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/gekidan-outside-source/s3-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T08:45:29+09:00",
+          "def_hash": "sha256:68ae826712fac7febe5e8b79ef2946182c6dbb56ccb2b84c2134a6b636e457dd",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku/README.md の gekidan/Cargo.toml を含む文に outside が無い（強いモデルの所見: Kantoku/README.md の gekidan/Cargo.toml を含む文に outside が無い（日本語の README は「それ以外」の「外」で形の上では通り、英語の行にひらがな・カタカナは無い））",
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s3-c1.sh",
+            "exit_code": 1,
+            "log": "NG: Kantoku/README.md の gekidan/Cargo.toml を含む文に outside が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:48:47+09:00",
+          "def_hash": "sha256:68ae826712fac7febe5e8b79ef2946182c6dbb56ccb2b84c2134a6b636e457dd",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/gekidan-outside-source/s3-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}
