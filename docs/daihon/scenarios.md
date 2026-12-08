@@ -37,6 +37,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（7 回目）: Issue #69（デーモンだけが回すプロジェクトで、承認の記録をだれも commit しない）を直す行を、リポジトリごとに 2 本にして enqueue-when-ready のすぐあとに足し、詳細まで書いた（オーナー: 順の 5）。approve-commit は Daihon の CLI（設定で有効なら `daihon approve` がその場で承認の記録だけを commit する。共通の部品は変えず、Kantoku と Sakka の指す commit は動かさない）、new-approve-commit は Gekidan の入口（`gekidan new` が設定を有効にして書く）と README。作る順は approve-commit →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ new-approve-commit。だれが commit するか、設定で有効にする形、回しているあいだは commit しないことは、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない（readme-tag-notes の要件 r3 の文だけ書き足した）。くわしくは詳細のメモ。
 2026-12-08（8 回目）: Issue #73（Sakka のテストが、共有の git の設定ファイルの書き直しの取り合いで 3% ほど落ちる）を直す行 sakka-test-steady を、new-approve-commit のすぐあとに足し、詳細まで書いた（オーナー: 次の最初は #73、そのあと #72 → 6 → 7 → 8 → 9）。直すのは Sakka のテストのコードだけ（代理の答え）。形は gekidan-test-steady に合わせた。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
 2026-12-08（9 回目）: Issue #72（デーモンが開発役の CLI の使用量の上限を見分ける所の穴 3 つ）を直す行を 2 本にして、sakka-test-steady のすぐあとに足し、詳細まで書いた（オーナー: #73 の次に #72）。worker-error-text は修正ループの記録に CLI がエラーとして出した文を別に残す行、daemon-limit-any-exit はデーモンがその文と標準エラーに上限の文を当てて終了コード 0 でも止まる行（既定の文・状況の表示・README を含む）。作る順は worker-error-text → daemon-limit-any-exit（after で縛った）。どちらも Kantoku だけを直し、偽の `claude`・`codex` で確かめる。先行調査 cli-usage-limit-exit と行 cli-usage-limit はそのまま残した。前からあるチェックの文は変えていない（daemon-auto-fix の要件 r10 の文だけ書き足した）。くわしくは詳細のメモ。
+2026-12-08（10 回目）: Issue #68（再実行用スクリプトの検査が `env -i` を全部「目印を外す書き方」として弾く）を直す行を、リポジトリごとに 2 本にして daemon-limit-any-exit のすぐあとに足し、詳細まで書いた（オーナー: 順の 6）。script-env-i-keep-marks は Kantoku（2 つの印を両方渡す `env -i` を外す書き方に数えない検査と、強いモデルへの頼みの文と README）、skill-env-i-form は Sakka（スキルの文）。作る順は script-env-i-keep-marks → skill-env-i-form（after で縛った）。直す形はオーナーの言葉（12/7・12/8 未明）のとおり。前からあるチェックの文は変えていない（script-keep-mark・script-keep-inside-mark の要件の文だけ書き足した）。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -321,6 +322,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: daemon-auto-fix
 - `daemon-limit-any-exit` [P1] @solo-dev: 開発役の CLI がエラーとして上限の文を出せば、終了コードが 0 でもデーモンが使用量の上限で止まる
   - after: worker-error-text, daemon-auto-fix
+- `script-env-i-keep-marks` [P1] @solo-dev: 2 つの印を引き継ぐ env -i の再実行用スクリプトは作り直しにならず、強いモデルもその形で書く
+  - after: script-keep-inside-mark, script-mark-reset
+- `skill-env-i-form` [P1] @solo-dev: Sakka が、きれいな環境で試すチェックの文を、2 つの印を引き継ぐ env -i の形で書く
+  - after: script-env-i-keep-marks
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える

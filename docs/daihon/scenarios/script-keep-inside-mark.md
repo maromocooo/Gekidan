@@ -7,10 +7,10 @@ script-keep-mark で、見張りの強いモデルが書いた再実行用スク
 そこで、再実行用スクリプトの検査の「外す書き方」に、中から呼ばれた印も加える（代理の答えのお勧め）。強いモデルへの頼みの文にも、この印を外さず、印の無いシェルが要るチェックは印があれば「この環境では実行できない」で終える、という決まりを足す。
 
 ## 要件
-- r1: 再実行用スクリプトの、目印を外す書き方の検査（script-keep-mark の r1）が、中から呼ばれた印 `GEKIDAN_INSIDE_RUN` にも当たる。外す書き方は、`unset GEKIDAN_INSIDE_RUN`、`env -u GEKIDAN_INSIDE_RUN`（`--unset` を含む）、空の値にする代入（`GEKIDAN_INSIDE_RUN=`・`GEKIDAN_INSIDE_RUN=""`・`GEKIDAN_INSIDE_RUN=''`。コマンドの前に置く形も、1 行の代入も、`export GEKIDAN_INSIDE_RUN=` も）。環境ごと消す `env -i` は今までどおり当たる
+- r1: 再実行用スクリプトの、目印を外す書き方の検査（script-keep-mark の r1）が、中から呼ばれた印 `GEKIDAN_INSIDE_RUN` にも当たる。外す書き方は、`unset GEKIDAN_INSIDE_RUN`、`env -u GEKIDAN_INSIDE_RUN`（`--unset` を含む）、空の値にする代入（`GEKIDAN_INSIDE_RUN=`・`GEKIDAN_INSIDE_RUN=""`・`GEKIDAN_INSIDE_RUN=''`。コマンドの前に置く形も、1 行の代入も、`export GEKIDAN_INSIDE_RUN=` も）。環境ごと消す `env -i` は今までどおり当たる（2026-12-08 から、2 つの印をどちらも渡している `env -i` は当たらない。script-env-i-keep-marks の r1・r2）
 - r2: 空でない値を付ける書き方（`GEKIDAN_INSIDE_RUN=kantoku-fix …` など）と、印を調べるだけの書き方（`[ -n "${GEKIDAN_INSIDE_RUN:-}" ]` など）は、r1 の検査に引っかからない
 - r3: 強いモデルが書いた下書きが r1 の検査に引っかかったときの扱い（置かずに、引っかかった行と決まりを添えて書き直させる）と、すでに置かれたスクリプトを走らせる前の検査と、引っかかったときの扱い（走らせない、落ちたとは記録しない、モデルが要るチェックに数える）は、script-keep-mark の r3・r5・r7 のまま。前の「通った」の記録を検証待ちに戻すのは script-mark-reset
-- r4: Kantoku が強いモデルに再実行用スクリプトを書かせるときの指示に、「`GEKIDAN_INSIDE_RUN` を外したり空にしたりしない。印の無いシェルが要るチェックは、印があれば（`[ -n "${GEKIDAN_INSIDE_RUN:-}" ]`）理由を 1 行出して終了コード 77 で終える」がある
+- r4: Kantoku が強いモデルに再実行用スクリプトを書かせるときの指示に、「`GEKIDAN_INSIDE_RUN` を外したり空にしたりしない。印の無いシェルが要るチェックは、印があれば（`[ -n "${GEKIDAN_INSIDE_RUN:-}" ]`）理由を 1 行出して終了コード 77 で終える」がある（2026-12-08 から、外す書き方の並びの `env -i` は「印を渡さない `env -i`」になる。script-env-i-keep-marks の r6）
 - r5: Kantoku の README（英語と日本語）の再実行用スクリプトの決まりに、`GEKIDAN_INSIDE_RUN` を外す書き方も検査で作り直しになることが書いてある。英語の README にはひらがなとカタカナを書かない
 
 ## ステップ
@@ -42,3 +42,4 @@ script-keep-mark で、見張りの強いモデルが書いた再実行用スク
 ## 変更の要約
 - 2026-12-07: 中から呼ばれた印を外す書き方も、検査で作り直しになる確かめを書いた
 - 2026-12-07: 印を外すスクリプトの記録は、落ちたことにならなければよい形に緩めた
+- 2026-12-08: 2 つの印を渡す env -i は当たらないと、要件に書き足した
