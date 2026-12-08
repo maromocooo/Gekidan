@@ -33,6 +33,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（3 回目）: オーナーが tag の前にもう 1 つ直すと決めた serde_json の版（警告 2 件）と、同じ流れの README の 2 か所を、3 本の行にした（グループ「tag の前に serde_json と README を直す」）。作る順は一覧の並びのとおり serde-json-bump →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ serde-json-pin。readme-ci-facts は直すファイルが重ならないので、いつ回してもよい。くわしくはメモの「tag の前に serde_json と README を直す」と詳細のメモ。
 2026-12-08（4 回目）: tag v0.2.0 のあと。Issue #70（頼むたびに Sakka が承認済みのペルソナを書き換え、毎回承認で止まる）を直す行 persona-keep-approved を、グループ「v0.2.0 のあと」の cli-usage-limit のすぐあとに足し、詳細まで書いた（オーナー: 使用量の上限の先行調査の次）。直すのは Sakka だけ。Gekidan の README の #70 の項目の書き直しは、この行に入れていない（聞きたかったこととして出した）。くわしくは詳細のメモ。
 2026-12-08（5 回目）: Issue #66 の続き（修正ループの判定の前の道具の比べで、リポジトリの外のソースから作られた `gekidan` が何も言わずに外される）を直す行 gekidan-outside-source を、persona-keep-approved のすぐあとに足し、詳細まで書いた（オーナー: 順の 3）。直すのは Kantoku だけで、まず `gekidan` だけ。もとの原因（写しの中のビルドが本物の置き場を上書きする）は copy-link-build-only の話で、この行では直さない。くわしくは詳細のメモ。
+2026-12-08（6 回目）: Issue #67（承認のあと・依存先が通ったあとに、入れなかった行をだれも順番待ちに入れない）を直す行 enqueue-when-ready を、gekidan-outside-source のすぐあとに足し、詳細まで書いた（オーナー: 順の案「#67: 承認や依存先が済んだら、入口が自分で順番待ちに入れる」のとおり）。直すのは Gekidan の入口 `gekidan` だけ。だれが入れるか（入口の待つ役）と待つ期限は、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -305,6 +306,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: sakka-in-agent, persona-approve
 - `gekidan-outside-source` [P1] @solo-dev: 外の場所で作られた gekidan は、修正ループの締めで黙って外れず「比べられない」と出る
   - after: gekidan-build-info
+- `enqueue-when-ready` [P1] @solo-dev: 頼んで足した行は、承認や依存先が済むと、だれもコマンドを打たなくても順番待ちに入る
+  - after: status-enqueue-ready, gekidan-ask-hold
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
