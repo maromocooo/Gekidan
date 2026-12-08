@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T22:21:02+09:00",
+        "at": "2026-12-08T23:03:43+09:00",
         "def_hash": "sha256:f8e2fd973683c552abd3201d4e90d3e84c3bdfb45f82e72b26688a1d13af2ecd",
         "evidence": {
           "script": "docs/daihon/state/scripts/agent-cannot-check/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:01:54+09:00",
-          "def_hash": "sha256:f8e2fd973683c552abd3201d4e90d3e84c3bdfb45f82e72b26688a1d13af2ecd",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/agent-cannot-check/s1-c1.sh",
-            "exit_code": 0,
-            "log": "<!-- daihon:start -->\n## シナリオ駆動の開発ルール（daihon）\n\nこのプロジェクトは台本（仕様・シナリオ・チェック）で開発を進めています。台本の形式と進み具合は Daihon、台本を書くのは Sakka、見張り・修正ループ・通知は Kantoku が受け持ちます。\n作業エージェントは「小さな単体部品から始めてしまい、ユーザーが最初に試したい使い方（P0 シナリオ）が後回しになる」ずれを防ぐため、次を守ってください。\n\n1. **着手前・次のタスクを選ぶ前に現在地を確かめる**\n   - `daihon status` で、どのシナリオがどこまで通ったか、止まっているもの、人の確認待ち、何かを待っているものを確かめる。\n   - 着手するシナリオの手順とチェックは `daihon context`（シナリオを決めているなら `daihon context --scenario <id>`）で受け取る。\n2. **単体パーツより最優先シナリオの開通を優先する**\n   - 周辺部品の最適化や補助機能より、最優先シナリオ（`P0` → `P1`、待っているものがない順）の止まっているチェックを通す実装を先に進める。\n3. **台本には書き込まない**\n   - 台本の中身（仕様・シナリオ・要件・手順・ペルソナ）を変えたいときは、ユーザーに伝えて Sakka（`sakka write` / `sakka add \"…\"`）で直してもらう。\n   - チェックの印や状態は Kantoku が付ける。人が実機で確かめた結果は、人が `daihon check` で記録する。\n4. **区切りで見張りの結果を確かめる**\n   - 見張りは Kantoku（`kantoku watch --root .`）が受け持つ。区切りで `daihon status` を見て、止まっていたチェックが前に進んだか確かめる。\n<!-- daihon:end -->"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +301,17 @@
             "exit_code": 0,
             "log": "<!-- daihon:start -->\n## シナリオ駆動の開発ルール（daihon）\n\nこのプロジェクトは台本（仕様・シナリオ・チェック）で開発を進めています。台本の形式と進み具合は Daihon、台本を書くのは Sakka、見張り・修正ループ・通知は Kantoku が受け持ちます。\n作業エージェントは「小さな単体部品から始めてしまい、ユーザーが最初に試したい使い方（P0 シナリオ）が後回しになる」ずれを防ぐため、次を守ってください。\n\n1. **着手前・次のタスクを選ぶ前に現在地を確かめる**\n   - `daihon status` で、どのシナリオがどこまで通ったか、止まっているもの、人の確認待ち、何かを待っているものを確かめる。\n   - 着手するシナリオの手順とチェックは `daihon context`（シナリオを決めているなら `daihon context --scenario <id>`）で受け取る。\n2. **単体パーツより最優先シナリオの開通を優先する**\n   - 周辺部品の最適化や補助機能より、最優先シナリオ（`P0` → `P1`、待っているものがない順）の止まっているチェックを通す実装を先に進める。\n3. **台本には書き込まない**\n   - 台本の中身（仕様・シナリオ・要件・手順・ペルソナ）を変えたいときは、ユーザーに伝えて Sakka（`sakka write` / `sakka add \"…\"`）で直してもらう。\n   - チェックの印や状態は Kantoku が付ける。人が実機で確かめた結果は、人が `daihon check` で記録する。\n4. **区切りで見張りの結果を確かめる**\n   - 見張りは Kantoku（`kantoku watch --root .`）が受け持つ。区切りで `daihon status` を見て、止まっていたチェックが前に進んだか確かめる。\n<!-- daihon:end -->"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T22:21:02+09:00",
+          "def_hash": "sha256:f8e2fd973683c552abd3201d4e90d3e84c3bdfb45f82e72b26688a1d13af2ecd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-cannot-check/s1-c1.sh",
+            "exit_code": 0,
+            "log": "<!-- daihon:start -->\n## シナリオ駆動の開発ルール（daihon）\n\nこのプロジェクトは台本（仕様・シナリオ・チェック）で開発を進めています。台本の形式と進み具合は Daihon、台本を書くのは Sakka、見張り・修正ループ・通知は Kantoku が受け持ちます。\n作業エージェントは「小さな単体部品から始めてしまい、ユーザーが最初に試したい使い方（P0 シナリオ）が後回しになる」ずれを防ぐため、次を守ってください。\n\n1. **着手前・次のタスクを選ぶ前に現在地を確かめる**\n   - `daihon status` で、どのシナリオがどこまで通ったか、止まっているもの、人の確認待ち、何かを待っているものを確かめる。\n   - 着手するシナリオの手順とチェックは `daihon context`（シナリオを決めているなら `daihon context --scenario <id>`）で受け取る。\n2. **単体パーツより最優先シナリオの開通を優先する**\n   - 周辺部品の最適化や補助機能より、最優先シナリオ（`P0` → `P1`、待っているものがない順）の止まっているチェックを通す実装を先に進める。\n3. **台本には書き込まない**\n   - 台本の中身（仕様・シナリオ・要件・手順・ペルソナ）を変えたいときは、ユーザーに伝えて Sakka（`sakka write` / `sakka add \"…\"`）で直してもらう。\n   - チェックの印や状態は Kantoku が付ける。人が実機で確かめた結果は、人が `daihon check` で記録する。\n4. **区切りで見張りの結果を確かめる**\n   - 見張りは Kantoku（`kantoku watch --root .`）が受け持つ。区切りで `daihon status` を見て、止まっていたチェックが前に進んだか確かめる。\n<!-- daihon:end -->"
+          }
         }
       ]
     },
@@ -319,12 +319,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T22:21:02+09:00",
+        "at": "2026-12-08T23:03:44+09:00",
         "def_hash": "sha256:40e3246c5c27cce14b253ab84f48a21c0f1fead244bae045b944edee24c8576d",
         "evidence": {
           "script": "docs/daihon/state/scripts/agent-cannot-check/s1-c2.sh",
           "exit_code": 0,
-          "log": "- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nタスクを起票しました: .kantoku/tasks/20261208-222102-session-handoff.md\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）",
+          "log": "- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nタスクを起票しました: .kantoku/tasks/20261208-230344-session-handoff.md\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -367,17 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:01:55+09:00",
-          "def_hash": "sha256:40e3246c5c27cce14b253ab84f48a21c0f1fead244bae045b944edee24c8576d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/agent-cannot-check/s1-c2.sh",
-            "exit_code": 0,
-            "log": "- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nタスクを起票しました: .kantoku/tasks/20261208-060155-session-handoff.md\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +614,17 @@
             "exit_code": 0,
             "log": "- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nタスクを起票しました: .kantoku/tasks/20261208-212819-session-handoff.md\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T22:21:02+09:00",
+          "def_hash": "sha256:40e3246c5c27cce14b253ab84f48a21c0f1fead244bae045b944edee24c8576d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-cannot-check/s1-c2.sh",
+            "exit_code": 0,
+            "log": "- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nタスクを起票しました: .kantoku/tasks/20261208-222102-session-handoff.md\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）"
+          }
         }
       ]
     },
@@ -632,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T22:21:02+09:00",
+        "at": "2026-12-08T23:03:44+09:00",
         "def_hash": "sha256:f6b9ed49505e7a616a4da5fe80625e2717f5ece02f3d1868fec908a5dd723f19",
         "evidence": {
           "script": "docs/daihon/state/scripts/agent-cannot-check/s2-c1.sh",
@@ -680,17 +680,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:01:55+09:00",
-          "def_hash": "sha256:f6b9ed49505e7a616a4da5fe80625e2717f5ece02f3d1868fec908a5dd723f19",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/agent-cannot-check/s2-c1.sh",
-            "exit_code": 0,
-            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scenarios/session-start.json: エラー [V2-STATE-JSON] 状態の形が違います: unknown variant `worker`, expected one of `script`, `judge`, `model`, `yakusha`, `human`, `legacy`\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 1 件、警告 2 件"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -938,6 +927,17 @@
             "exit_code": 0,
             "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scenarios/session-start.json: エラー [V2-STATE-JSON] 状態の形が違います: unknown variant `worker`, expected one of `script`, `judge`, `model`, `yakusha`, `human`, `legacy`\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 1 件、警告 2 件"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T22:21:02+09:00",
+          "def_hash": "sha256:f6b9ed49505e7a616a4da5fe80625e2717f5ece02f3d1868fec908a5dd723f19",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-cannot-check/s2-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scenarios/session-start.json: エラー [V2-STATE-JSON] 状態の形が違います: unknown variant `worker`, expected one of `script`, `judge`, `model`, `yakusha`, `human`, `legacy`\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 1 件、警告 2 件"
+          }
         }
       ]
     },
@@ -945,7 +945,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T22:21:04+09:00",
+        "at": "2026-12-08T23:03:46+09:00",
         "def_hash": "sha256:65604486968b5dc40b68a46ad57ae5cf02081c0a7ebe030ef4b2112fd3a9ebcb",
         "evidence": {
           "script": "docs/daihon/state/scripts/agent-cannot-check/s2-c2.sh",
@@ -993,17 +993,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T06:01:57+09:00",
-          "def_hash": "sha256:65604486968b5dc40b68a46ad57ae5cf02081c0a7ebe030ef4b2112fd3a9ebcb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/agent-cannot-check/s2-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1\n  - session-handoff/s1-c1: エラー: 強いモデルで確かめられませんでした: 強いモデル（claude）の答えに `KANTOKU_VERIFY_RESULT:` の行がありません\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'。診断できませんでした: 強いモデル（claude）の答えに `KANTOKU_VERIFY_RESULT:` の行がありません / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'。診断できませ…）。台本全体は見張り直していない）\n偽の claude が呼ばれた回数: 4\nsession-handoff の記録の by: script script script script script model"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1245,6 +1234,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T21:28:22+09:00",
+          "def_hash": "sha256:65604486968b5dc40b68a46ad57ae5cf02081c0a7ebe030ef4b2112fd3a9ebcb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/agent-cannot-check/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1\n  - session-handoff/s1-c1: エラー: 強いモデルで確かめられませんでした: 強いモデル（claude）の答えに `KANTOKU_VERIFY_RESULT:` の行がありません\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'。診断できませんでした: 強いモデル（claude）の答えに `KANTOKU_VERIFY_RESULT:` の行がありません / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'。診断できませ…）。台本全体は見張り直していない）\n偽の claude が呼ばれた回数: 4\nsession-handoff の記録の by: script script script script script model"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T22:21:04+09:00",
           "def_hash": "sha256:65604486968b5dc40b68a46ad57ae5cf02081c0a7ebe030ef4b2112fd3a9ebcb",
           "evidence": {
             "script": "docs/daihon/state/scripts/agent-cannot-check/s2-c2.sh",
