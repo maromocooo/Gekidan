@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T05:37:08+09:00",
+        "at": "2026-12-09T06:28:36+09:00",
         "def_hash": "sha256:30cd4d3a38ea58378ffb0755f76c8daf32bc2a9e08c430cc533c724e248f4d4f",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-ci-test/s1-c1.sh",
@@ -111,6 +111,17 @@
             "exit_code": 0,
             "log": "OK: job test-linux の cargo test に -p kantoku-cli・-p kantoku-core・-p kantoku-judge があり、continue-on-error・|| true・sudo・apt が無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T05:37:08+09:00",
+          "def_hash": "sha256:30cd4d3a38ea58378ffb0755f76c8daf32bc2a9e08c430cc533c724e248f4d4f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-ci-test/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: job test-linux の cargo test に -p kantoku-cli・-p kantoku-core・-p kantoku-judge があり、continue-on-error・|| true・sudo・apt が無い"
+          }
         }
       ]
     },
@@ -118,7 +129,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T05:37:08+09:00",
+        "at": "2026-12-09T06:28:36+09:00",
         "def_hash": "sha256:9c1515bc96be2a297deea51ec3ac6928a0a8e7ccf9b7dfa554ecedf95dca94e6",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-ci-test/s1-c2.sh",
@@ -222,6 +233,17 @@
             "exit_code": 0,
             "log": "OK: on: に dev・main への push と pull_request があり、pull_request_target が無く、permissions: は contents: read だけ、uses: は actions/checkout・actions/cache だけ。前からある 6 つのコマンドが run: に残っている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T05:37:08+09:00",
+          "def_hash": "sha256:9c1515bc96be2a297deea51ec3ac6928a0a8e7ccf9b7dfa554ecedf95dca94e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-ci-test/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: on: に dev・main への push と pull_request があり、pull_request_target が無く、permissions: は contents: read だけ、uses: は actions/checkout・actions/cache だけ。前からある 6 つのコマンドが run: に残っている"
+          }
         }
       ]
     },
@@ -229,7 +251,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T05:37:54+09:00",
+        "at": "2026-12-09T06:29:28+09:00",
         "def_hash": "sha256:fb7765c7d2fd5cf129017ae2946505d808dd38ae0d11e87856d8c0cf1bdb6094",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-ci-test/s2-c1.sh",
@@ -328,6 +350,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T04:54:39+09:00",
+          "def_hash": "sha256:fb7765c7d2fd5cf129017ae2946505d808dd38ae0d11e87856d8c0cf1bdb6094",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-ci-test/s2-c1.sh",
+            "exit_code": 0,
+            "log": "$ cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge\n終了コード: 0\nコマンド 1 個、test result: ok の行 33 行"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T05:37:54+09:00",
           "def_hash": "sha256:fb7765c7d2fd5cf129017ae2946505d808dd38ae0d11e87856d8c0cf1bdb6094",
           "evidence": {
             "script": "docs/daihon/state/scripts/kantoku-ci-test/s2-c1.sh",
