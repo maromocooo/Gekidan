@@ -6,37 +6,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:23:50+09:00",
+        "at": "2026-12-08T21:38:49+09:00",
         "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
           "exit_code": 0,
-          "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:25+09:00",
-          "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:16+09:00",
-          "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +251,67 @@
             "exit_code": 0,
             "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:23:50+09:00",
+          "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:36+09:00",
+          "def_hash": "sha256:c85f632964e2a81993e86ff5a24001100f6eca1e656ec81555c3d0983be737cd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: session-start/s1-c3\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n変更はまだ commit されていません（修正ループは commit も push もしない）。次の一手: git status で変わったものを見て commit する。作業ブランチで回したなら、そのあと merge する\n判定: merge してよい（担当の session-start の検証待ちのチェックを確かめてどれも通り、ほかに落ちているチェックはない）\nOK: 検証待ちの s1-c3 を強いモデルで先に確かめ、開発役を呼ばずに「判定: merge してよい」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — fake: echo ok のスクリプトを書いた\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 通った\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -241,37 +319,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:23:52+09:00",
+        "at": "2026-12-08T21:38:51+09:00",
         "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
           "exit_code": 0,
-          "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.KkmZSfBVKj/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-202351-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
+          "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.OwNmBC3jz2/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-213850-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:27+09:00",
-          "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
-            "exit_code": 0,
-            "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.Juk5TmLiEm/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-022626-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:17+09:00",
-          "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
-            "exit_code": 0,
-            "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.UqV1zNFD5W/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-050317-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +564,67 @@
             "exit_code": 0,
             "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.3VUhio7uuI/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-194521-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:23:52+09:00",
+          "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
+            "exit_code": 0,
+            "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.KkmZSfBVKj/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-202351-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:37+09:00",
+          "def_hash": "sha256:aae7ce6bc70fcf316f8bd39c02288ff929c951f57889055f680c30d3e7aa0a6d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c2.sh",
+            "exit_code": 0,
+            "log": "session-start に落ちている auto のチェックが無く、検証待ちのチェックがあったので、開発役を呼ぶ前に強いモデルで確かめました:\n  検証待ちだった session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\nsession-start: 1 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（開発役: 何も変えていない）\n  詰まりの知らせ: $TMPDIR/tmp.tKoWHRHw3S/try-fixpending2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261208-session-start-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-start が通っていない（s1-c3: 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない）。台本全体は見張り直していない）\n(kantoku fix の終了コード: 1)\nOK: 検証待ちの s1-c3 を先に確かめて落ち、開発役が 1 回呼ばれて「判定: merge しない」で終わった\n  │ session-start に落ちている auto のチェックは無く、検証待ちのチェック（s1-c3）があるので、開発役を呼ぶ前に強いモデルで確かめます\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない（強いモデルの所見: fake: まだ作っていない）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ 試行 1/1: 開発役（cmd:sh）に .kantoku/tasks/20261208-210637-session-start.md を渡します\n  │ 試行 1/1: 見張りで session-start を確かめ直します\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: NG: まだ作っていない\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -476,37 +632,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:23:54+09:00",
+        "at": "2026-12-08T21:38:53+09:00",
         "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
           "exit_code": 0,
-          "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:29+09:00",
-          "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
-            "exit_code": 0,
-            "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:20+09:00",
-          "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
-            "exit_code": 0,
-            "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +877,67 @@
             "exit_code": 0,
             "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:23:54+09:00",
+          "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
+            "exit_code": 0,
+            "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:40+09:00",
+          "def_hash": "sha256:4eb747ebb2a8d0ba5b2333144540f235edbcd6ba7736a0465baf5f256d4a45ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c3.sh",
+            "exit_code": 0,
+            "log": "…クリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nb=0\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--dry-run なので確かめていない。タスクも作っていない）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\nls .kantoku/tasks/: \nOK: --no-model は検証待ちの session-start/s1-c3 を出して判定の行で検証待ちを確かめていないと言い、--dry-run は判定を出さずに検証待ちを出した。強いモデルも開発役も呼ばれず、タスクも作られなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -711,37 +945,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:23:57+09:00",
+        "at": "2026-12-08T21:38:56+09:00",
         "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
           "exit_code": 0,
-          "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:32+09:00",
-          "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
-            "exit_code": 0,
-            "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:23+09:00",
-          "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
-            "exit_code": 0,
-            "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +1190,67 @@
             "exit_code": 0,
             "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:23:57+09:00",
+          "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
+            "exit_code": 0,
+            "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:43+09:00",
+          "def_hash": "sha256:7b1f1f56058b50fe75f0472b708604abb90cedd77b5633aba89494749fdfb101",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c4.sh",
+            "exit_code": 0,
+            "log": "…ル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: モデル待ち: 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）\nOK: 強いモデルなしで、判定の行は「判定: 」で始まり検証待ちを確かめていないと言い、その前に検証待ちの session-start/s1-c3 が出て、開発役は呼ばれなかった\n  │ 台本全体をモデルなしで見張り直します（merge してよいかを決める）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -946,37 +1258,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:23:58+09:00",
+        "at": "2026-12-08T21:38:57+09:00",
         "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
           "exit_code": 0,
-          "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
+          "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:33+09:00",
-          "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
-            "exit_code": 0,
-            "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:23+09:00",
-          "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
-            "exit_code": 0,
-            "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1174,6 +1503,67 @@
             "exit_code": 0,
             "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:23:58+09:00",
+          "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
+            "exit_code": 0,
+            "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:43+09:00",
+          "def_hash": "sha256:b58435154496f264ead96d8242367a5a5b25d377643badaa3471f1e71c703353",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s1-c5.sh",
+            "exit_code": 0,
+            "log": "exit=0\n落ちている auto のチェックはありません\n検証待ちの auto のチェックがあるシナリオ: session-start, session-handoff, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -1181,37 +1571,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:23:58+09:00",
+        "at": "2026-12-08T21:38:57+09:00",
         "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
           "exit_code": 0,
-          "log": "exit=0\nOK"
+          "log": "exit=0\nOK",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:33+09:00",
-          "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:24+09:00",
-          "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1409,6 +1816,67 @@
             "exit_code": 0,
             "log": "exit=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:23:58+09:00",
+          "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:44+09:00",
+          "def_hash": "sha256:158d0918434f0b343d34cf379df36bbe0bb88189a7626e42ba302130b641a3b1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -1416,37 +1884,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:23:59+09:00",
+        "at": "2026-12-08T21:38:58+09:00",
         "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
           "exit_code": 0,
-          "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.aWUoC3BuGA/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
+          "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.RopxWnUHZ9/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:34+09:00",
-          "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
-            "exit_code": 0,
-            "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.aIKX0gSaH2/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:25+09:00",
-          "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
-            "exit_code": 0,
-            "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.BJZme4vrEp/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1644,6 +2129,67 @@
             "exit_code": 0,
             "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.IOhkK82BhQ/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:23:59+09:00",
+          "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
+            "exit_code": 0,
+            "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.aWUoC3BuGA/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:45+09:00",
+          "def_hash": "sha256:58d82b943a593daa9faf5b6cccd4354a4afaeb501ac999e6ed0e82472f3a8979",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c2.sh",
+            "exit_code": 0,
+            "log": "s2-c1 exit=0\n打つコマンド: kantoku watch --once --scenario session-handoff --ignore-dependencies --no-model\nexit=1\nOK: session-handoff/s1-c2 が落ちたと出る行がある\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.XcnL2EVF68/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -1651,37 +2197,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:24:00+09:00",
+        "at": "2026-12-08T21:38:59+09:00",
         "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
           "exit_code": 0,
-          "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.v7xxKk29zL/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
+          "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.lfh7dJx7SR/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:35+09:00",
-          "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
-            "exit_code": 0,
-            "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.svRLQuVSFo/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:26+09:00",
-          "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
-            "exit_code": 0,
-            "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.UO8Q5VTkLF/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1879,6 +2442,67 @@
             "exit_code": 0,
             "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.gbZEjTPx4e/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:24:00+09:00",
+          "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
+            "exit_code": 0,
+            "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.v7xxKk29zL/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:46+09:00",
+          "def_hash": "sha256:1e39a25de5dd8ac17e9623f8899ef578c4d756fa520ceac923502efd938aa19c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s2-c3.sh",
+            "exit_code": 0,
+            "log": "s2-c1 exit=0\ns2-c2 exit=1\nexit=1\nOK\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.VWPDkES00d/try-depskip/.kantoku/notifications.jsonl、sakka consult --finding f-20261208-session-handoff-stuck-1）\n  │ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 通った\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 通った\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'watch'",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -1886,37 +2510,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:24:01+09:00",
+        "at": "2026-12-08T21:39:00+09:00",
         "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
           "exit_code": 0,
-          "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある"
+          "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:26:35+09:00",
-          "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
-            "exit_code": 0,
-            "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T05:03:26+09:00",
-          "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
-            "exit_code": 0,
-            "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2113,6 +2754,67 @@
             "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
             "exit_code": 0,
             "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:24:01+09:00",
+          "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
+            "exit_code": 0,
+            "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T21:06:46+09:00",
+          "def_hash": "sha256:2b065952ac8fc4d68e6186c10c7ff684da8b3dfa8f54c3ef1dcbbf9ed14c6d25",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-verify-pending/s3-c1.sh",
+            "exit_code": 0,
+            "log": "日本語の行: 1\n英語の行: 1\nOK: 日本語・英語の README の --dry-run の行に、検証待ち / pending と --scenario・--no-model がある",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
           }
         }
       ]
