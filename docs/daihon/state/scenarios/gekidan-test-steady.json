@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T10:45:04+09:00",
+        "at": "2026-12-08T11:33:14+09:00",
         "def_hash": "sha256:f96274d4fc6fd2dddc719f42d8bc3650319b34048d654fc1bbaff3220769cc35",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c1.sh",
@@ -15,18 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-07T18:44:15+09:00",
-          "def_hash": "sha256:f96274d4fc6fd2dddc719f42d8bc3650319b34048d654fc1bbaff3220769cc35",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 3 回目の cargo test --locked の終了コードが 101（0 でない）。診断: gekidan のテストが並列でたまに落ちる。ask.rs の TempFile::create は一時フォルダの名前をプロセス番号とナノ秒だけで決めていて、macOS の時計はマイクロ秒刻みなので、並列のテストどうしが同じ `gekidan-answer-…/answers.json` を共有し、ほかのテストの答えで上書きされる。そのため answer::tests の by が owner と",
-            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c1.sh",
-            "exit_code": 1,
-            "log": "test1=0\ntest2=0\ntest3=101\nNG: 3 回目の cargo test --locked の終了コードが 101（0 でない）\ntest ask::tests::a_failed_brief_is_not_ok_and_enqueues_nothing ... ok\ntest ask::tests::a_busy_daemon_holds_the_ask_instead_of_failing ... ok\ntest answer::tests::a_remaining_question_keeps_scenarios_out ... ok\ntest answer::tests::a_marked_caller_cannot_pass_owner_answers ... ok\ntest answer::tests::a_marked_caller_answers_as_proxy_with_its_mark ... FAILED\ntest ask::tests::a_clean_brief_enqueues_added_scenarios ... ok\ntest answer::tests::a_busy_daemon_holds_the_answer ... ok\ntest ask::tests::questions_approvals_and_review_keep_scenarios_out ... ok\ntest answer::tests::an_unmarked_proxy_answer_has_no_agent_and_owner_answers_are_not_listed ... ok\ntest answer::tests::a_clean_answer_enqueues_scenarios_from_earlier_rounds ... ok\ntest new::tests::a_failed_commit_keeps_what_was_made_and_says_what_to_type ... ok\ntest new::tests::makes_inits_installs_commits_and_registers ... ok\n\nfailures:\n\n---- answer::tests::a_marked_caller_answers_as_proxy_with_its_mark stdout ----\n\nthread 'answer::tests::a_marked_caller_answers_as_proxy_with_its_mark' (90074947) panicked at src/answer.rs:1032:9:\nassertion `left == right` failed\n  left: String(\"owner\")\n right: String(\"proxy\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    answer::tests::a_marked_caller_answers_as_proxy_with_its_mark\n\ntest result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s\n\nerror: test failed, to rerun pass `--bin gekidan`\nrun1: test result 行=1 passed 合計=46 ignored が 0 でない行=0\nrun2: test result 行=1 passed 合計=46 ignored が 0 でない行=0\n43:test answer::tests::a_marked_caller_answers_as_proxy_with_its_mark ... FAILED\n66:test result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s\nNG: 3 回目の出力に FAILED の行がある\nrun3: test result 行=0 passed 合計=0 ignored が 0 でない行=0\nNG: 3 回目の出力に test result: ok. の行が無い\nNG: 3 回目の passed の合計が 0（45 未満）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -236,6 +224,17 @@
             "exit_code": 0,
             "log": "test1=0\ntest2=0\ntest3=0\nrun1: test result 行=1 passed 合計=54 ignored が 0 でない行=0\nrun2: test result 行=1 passed 合計=54 ignored が 0 でない行=0\nrun3: test result 行=1 passed 合計=54 ignored が 0 でない行=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T10:45:04+09:00",
+          "def_hash": "sha256:f96274d4fc6fd2dddc719f42d8bc3650319b34048d654fc1bbaff3220769cc35",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c1.sh",
+            "exit_code": 0,
+            "log": "test1=0\ntest2=0\ntest3=0\nrun1: test result 行=1 passed 合計=54 ignored が 0 でない行=0\nrun2: test result 行=1 passed 合計=54 ignored が 0 でない行=0\nrun3: test result 行=1 passed 合計=54 ignored が 0 でない行=0"
+          }
         }
       ]
     },
@@ -243,7 +242,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T10:45:05+09:00",
+        "at": "2026-12-08T11:33:15+09:00",
         "def_hash": "sha256:7bb376a3a662dd7c435cb09766630a333647fbebb103b95bfe695dff8fc92c3d",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c2.sh",
@@ -252,18 +251,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:44:15+09:00",
-          "def_hash": "sha256:7bb376a3a662dd7c435cb09766630a333647fbebb103b95bfe695dff8fc92c3d",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c2.sh",
-            "exit_code": 0,
-            "log": "ok: gekidan/src/ask.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/answer.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/new.rs — 起動側で Text file busy をやり直す"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -475,6 +462,17 @@
             "exit_code": 0,
             "log": "ok: gekidan/src/enqueue_wait.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/ask.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/answer.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/new.rs — 起動側で Text file busy をやり直す"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T10:45:05+09:00",
+          "def_hash": "sha256:7bb376a3a662dd7c435cb09766630a333647fbebb103b95bfe695dff8fc92c3d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ok: gekidan/src/enqueue_wait.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/ask.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/answer.rs — 起動側で Text file busy をやり直す\nok: gekidan/src/new.rs — 起動側で Text file busy をやり直す"
+          }
         }
       ]
     },
@@ -482,7 +480,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T10:45:05+09:00",
+        "at": "2026-12-08T11:33:15+09:00",
         "def_hash": "sha256:cf702a7bd26e4d4aa075b3444e89e489cfe237dbccb5a6ec77e562f236ce0b40",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c3.sh",
@@ -491,17 +489,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:44:15+09:00",
-          "def_hash": "sha256:cf702a7bd26e4d4aa075b3444e89e489cfe237dbccb5a6ec77e562f236ce0b40",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c3.sh",
-            "exit_code": 0,
-            "log": "ci=0\ngrep=1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -710,6 +697,17 @@
             "exit_code": 0,
             "log": "ci=0\ngrep=1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T10:45:05+09:00",
+          "def_hash": "sha256:cf702a7bd26e4d4aa075b3444e89e489cfe237dbccb5a6ec77e562f236ce0b40",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c3.sh",
+            "exit_code": 0,
+            "log": "ci=0\ngrep=1"
+          }
         }
       ]
     },
@@ -717,7 +715,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T10:45:05+09:00",
+        "at": "2026-12-08T11:33:15+09:00",
         "def_hash": "sha256:7fa802cbe8098edcc0782f100ce3fa701d0e3f23d582c2dd150a02352e93b76d",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c4.sh",
@@ -726,17 +724,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T18:44:15+09:00",
-          "def_hash": "sha256:7fa802cbe8098edcc0782f100ce3fa701d0e3f23d582c2dd150a02352e93b76d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c4.sh",
-            "exit_code": 0,
-            "log": "ok: 3a3fd16 のテスト 45 個が全部残っている（今 46 個）。assert や unwrap を外す変更は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +926,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T10:20:43+09:00",
+          "def_hash": "sha256:7fa802cbe8098edcc0782f100ce3fa701d0e3f23d582c2dd150a02352e93b76d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c4.sh",
+            "exit_code": 0,
+            "log": "ok: 3a3fd16 のテスト 45 個が全部残っている（今 54 個）。assert や unwrap を外す変更は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T10:45:05+09:00",
           "def_hash": "sha256:7fa802cbe8098edcc0782f100ce3fa701d0e3f23d582c2dd150a02352e93b76d",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-test-steady/s1-c4.sh",
