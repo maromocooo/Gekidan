@@ -6,37 +6,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:09:46+09:00",
+        "at": "2026-12-08T21:24:41+09:00",
         "def_hash": "sha256:bd6f1e23a3efce3d830c58fa563b419927174a37519e0fbf289b58a5ce154d23",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s1-c1.sh",
           "exit_code": 0,
-          "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.QU1oLA/state\n  ソケット:     $TMPDIR//kd-s1c1.QU1oLA/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.QU1oLA/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
+          "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.Yi1Nnv/state\n  ソケット:     $TMPDIR//kd-s1c1.Yi1Nnv/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.Yi1Nnv/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:12:43+09:00",
-          "def_hash": "sha256:bd6f1e23a3efce3d830c58fa563b419927174a37519e0fbf289b58a5ce154d23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s1-c1.sh",
-            "exit_code": 0,
-            "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.gHLDqw/state\n  ソケット:     $TMPDIR//kd-s1c1.gHLDqw/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.gHLDqw/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T04:49:36+09:00",
-          "def_hash": "sha256:bd6f1e23a3efce3d830c58fa563b419927174a37519e0fbf289b58a5ce154d23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s1-c1.sh",
-            "exit_code": 0,
-            "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.JTtKHZ/state\n  ソケット:     $TMPDIR//kd-s1c1.JTtKHZ/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.JTtKHZ/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +251,67 @@
             "exit_code": 0,
             "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.MVfmWJ/state\n  ソケット:     $TMPDIR//kd-s1c1.MVfmWJ/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.MVfmWJ/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:09:46+09:00",
+          "def_hash": "sha256:bd6f1e23a3efce3d830c58fa563b419927174a37519e0fbf289b58a5ce154d23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.QU1oLA/state\n  ソケット:     $TMPDIR//kd-s1c1.QU1oLA/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.QU1oLA/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:52:29+09:00",
+          "def_hash": "sha256:bd6f1e23a3efce3d830c58fa563b419927174a37519e0fbf289b58a5ce154d23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン: 停止中\n  状態フォルダ: $TMPDIR//kd-s1c1.WFbHQQ/state\n  ソケット:     $TMPDIR//kd-s1c1.WFbHQQ/state/kantokud.sock\n  ログ:         $TMPDIR//kd-s1c1.WFbHQQ/state/kantokud.log\n  launchd:      未登録 (~/Library/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: 終了コード 3、「デーモン: 停止中」と出た（--json でも running=false）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -241,37 +319,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:09:47+09:00",
+        "at": "2026-12-08T21:24:42+09:00",
         "def_hash": "sha256:42ade47e200a2d261ea57b852306a27cdbb6a40f3c06fbf63f06dc0461e53890",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s1-c2.sh",
           "exit_code": 0,
-          "log": "デーモン: 稼働中 (pid 62796)\n  状態フォルダ: /tmp/kd-s1c2.iohkmT/state\n  ソケット:     /tmp/kd-s1c2.iohkmT/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.iohkmT/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.iohkmT/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 62796,\n  \"socket_path\": \"/tmp/kd-s1c2.iohkmT/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.iohkmT/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.iohkmT/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 62796（生きている）"
+          "log": "デーモン: 稼働中 (pid 50573)\n  状態フォルダ: /tmp/kd-s1c2.E5CIhF/state\n  ソケット:     /tmp/kd-s1c2.E5CIhF/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.E5CIhF/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.E5CIhF/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 50573,\n  \"socket_path\": \"/tmp/kd-s1c2.E5CIhF/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.E5CIhF/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.E5CIhF/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 50573（生きている）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:12:44+09:00",
-          "def_hash": "sha256:42ade47e200a2d261ea57b852306a27cdbb6a40f3c06fbf63f06dc0461e53890",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s1-c2.sh",
-            "exit_code": 0,
-            "log": "デーモン: 稼働中 (pid 45753)\n  状態フォルダ: /tmp/kd-s1c2.RWmMlP/state\n  ソケット:     /tmp/kd-s1c2.RWmMlP/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.RWmMlP/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.RWmMlP/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 45753,\n  \"socket_path\": \"/tmp/kd-s1c2.RWmMlP/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.RWmMlP/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.RWmMlP/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 45753（生きている）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T04:49:37+09:00",
-          "def_hash": "sha256:42ade47e200a2d261ea57b852306a27cdbb6a40f3c06fbf63f06dc0461e53890",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s1-c2.sh",
-            "exit_code": 0,
-            "log": "デーモン: 稼働中 (pid 36878)\n  状態フォルダ: /tmp/kd-s1c2.nIOQ5g/state\n  ソケット:     /tmp/kd-s1c2.nIOQ5g/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.nIOQ5g/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.nIOQ5g/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 36878,\n  \"socket_path\": \"/tmp/kd-s1c2.nIOQ5g/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.nIOQ5g/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.nIOQ5g/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 36878（生きている）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +564,67 @@
             "exit_code": 0,
             "log": "デーモン: 稼働中 (pid 12237)\n  状態フォルダ: /tmp/kd-s1c2.KtJGFR/state\n  ソケット:     /tmp/kd-s1c2.KtJGFR/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.KtJGFR/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.KtJGFR/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 12237,\n  \"socket_path\": \"/tmp/kd-s1c2.KtJGFR/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.KtJGFR/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.KtJGFR/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 12237（生きている）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:09:47+09:00",
+          "def_hash": "sha256:42ade47e200a2d261ea57b852306a27cdbb6a40f3c06fbf63f06dc0461e53890",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c2.sh",
+            "exit_code": 0,
+            "log": "デーモン: 稼働中 (pid 62796)\n  状態フォルダ: /tmp/kd-s1c2.iohkmT/state\n  ソケット:     /tmp/kd-s1c2.iohkmT/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.iohkmT/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.iohkmT/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 62796,\n  \"socket_path\": \"/tmp/kd-s1c2.iohkmT/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.iohkmT/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.iohkmT/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 62796（生きている）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:52:30+09:00",
+          "def_hash": "sha256:42ade47e200a2d261ea57b852306a27cdbb6a40f3c06fbf63f06dc0461e53890",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c2.sh",
+            "exit_code": 0,
+            "log": "デーモン: 稼働中 (pid 40926)\n  状態フォルダ: /tmp/kd-s1c2.BjV2iT/state\n  ソケット:     /tmp/kd-s1c2.BjV2iT/state/kantokud.sock\n  ログ:         /tmp/kd-s1c2.BjV2iT/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c2.BjV2iT/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 40926,\n  \"socket_path\": \"/tmp/kd-s1c2.BjV2iT/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c2.BjV2iT/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c2.BjV2iT/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: daemon start のあと status --json が終了コード 0、running=true、pid 40926（生きている）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -476,37 +632,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:09:49+09:00",
+        "at": "2026-12-08T21:24:43+09:00",
         "def_hash": "sha256:4401ae5a4d8505f0ca6fbeb234468aa16db9a345f3577db29ba663b7ac66f3c5",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s1-c3.sh",
           "exit_code": 0,
-          "log": "デーモンはすでに動いています (pid 62847)。2 本目は起動しません。\nデーモン: 稼働中 (pid 62847)\n  状態フォルダ: /tmp/kd-s1c3.qYCgYd/state\n  ソケット:     /tmp/kd-s1c3.qYCgYd/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.qYCgYd/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.qYCgYd/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 62847,\n  \"socket_path\": \"/tmp/kd-s1c3.qYCgYd/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.qYCgYd/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.qYCgYd/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 62847、デーモンは 1 本だけ"
+          "log": "デーモンはすでに動いています (pid 50624)。2 本目は起動しません。\nデーモン: 稼働中 (pid 50624)\n  状態フォルダ: /tmp/kd-s1c3.IIsO5a/state\n  ソケット:     /tmp/kd-s1c3.IIsO5a/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.IIsO5a/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.IIsO5a/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 50624,\n  \"socket_path\": \"/tmp/kd-s1c3.IIsO5a/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.IIsO5a/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.IIsO5a/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 50624、デーモンは 1 本だけ",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:12:46+09:00",
-          "def_hash": "sha256:4401ae5a4d8505f0ca6fbeb234468aa16db9a345f3577db29ba663b7ac66f3c5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s1-c3.sh",
-            "exit_code": 0,
-            "log": "デーモンはすでに動いています (pid 45813)。2 本目は起動しません。\nデーモン: 稼働中 (pid 45813)\n  状態フォルダ: /tmp/kd-s1c3.J8dZIs/state\n  ソケット:     /tmp/kd-s1c3.J8dZIs/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.J8dZIs/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.J8dZIs/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 45813,\n  \"socket_path\": \"/tmp/kd-s1c3.J8dZIs/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.J8dZIs/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.J8dZIs/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 45813、デーモンは 1 本だけ"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T04:49:39+09:00",
-          "def_hash": "sha256:4401ae5a4d8505f0ca6fbeb234468aa16db9a345f3577db29ba663b7ac66f3c5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s1-c3.sh",
-            "exit_code": 0,
-            "log": "デーモンはすでに動いています (pid 36921)。2 本目は起動しません。\nデーモン: 稼働中 (pid 36921)\n  状態フォルダ: /tmp/kd-s1c3.3KansX/state\n  ソケット:     /tmp/kd-s1c3.3KansX/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.3KansX/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.3KansX/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 36921,\n  \"socket_path\": \"/tmp/kd-s1c3.3KansX/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.3KansX/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.3KansX/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 36921、デーモンは 1 本だけ"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +877,67 @@
             "exit_code": 0,
             "log": "デーモンはすでに動いています (pid 12288)。2 本目は起動しません。\nデーモン: 稼働中 (pid 12288)\n  状態フォルダ: /tmp/kd-s1c3.LWq8TB/state\n  ソケット:     /tmp/kd-s1c3.LWq8TB/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.LWq8TB/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.LWq8TB/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 12288,\n  \"socket_path\": \"/tmp/kd-s1c3.LWq8TB/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.LWq8TB/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.LWq8TB/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 12288、デーモンは 1 本だけ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:09:49+09:00",
+          "def_hash": "sha256:4401ae5a4d8505f0ca6fbeb234468aa16db9a345f3577db29ba663b7ac66f3c5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c3.sh",
+            "exit_code": 0,
+            "log": "デーモンはすでに動いています (pid 62847)。2 本目は起動しません。\nデーモン: 稼働中 (pid 62847)\n  状態フォルダ: /tmp/kd-s1c3.qYCgYd/state\n  ソケット:     /tmp/kd-s1c3.qYCgYd/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.qYCgYd/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.qYCgYd/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 62847,\n  \"socket_path\": \"/tmp/kd-s1c3.qYCgYd/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.qYCgYd/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.qYCgYd/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 62847、デーモンは 1 本だけ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:52:31+09:00",
+          "def_hash": "sha256:4401ae5a4d8505f0ca6fbeb234468aa16db9a345f3577db29ba663b7ac66f3c5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s1-c3.sh",
+            "exit_code": 0,
+            "log": "デーモンはすでに動いています (pid 40977)。2 本目は起動しません。\nデーモン: 稼働中 (pid 40977)\n  状態フォルダ: /tmp/kd-s1c3.3wVICD/state\n  ソケット:     /tmp/kd-s1c3.3wVICD/state/kantokud.sock\n  ログ:         /tmp/kd-s1c3.3wVICD/state/kantokud.log\n  実行中のプラン: なし\n  起動元:       ./.tools/bin/kantoku\n  launchd:      未登録 (/tmp/kd-s1c3.3wVICD/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 40977,\n  \"socket_path\": \"/tmp/kd-s1c3.3wVICD/state/kantokud.sock\",\n  \"plist_path\": \"/tmp/kd-s1c3.3wVICD/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"/tmp/kd-s1c3.3wVICD/state/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": null,\n    \"day\": \"2026-12-08\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": []\n  }\n}\nok: 2 回目の daemon start は「すでに動いています」と出て、status --json の pid は直前と同じ 40977、デーモンは 1 本だけ",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -711,37 +945,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:09:51+09:00",
+        "at": "2026-12-08T21:24:45+09:00",
         "def_hash": "sha256:13ef9e000f2a8de6c2feeca1e342e1721fe007f7aa8168d3648811e8199ca903",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s2-c1.sh",
           "exit_code": 0,
-          "log": "デーモン（pid 62913）が定期見張りを引き受けました: /private/tmp/kd-s2c1.Y2FtwL/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-08T11:09:50.137756+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.Y2FtwL/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.Y2FtwL/repo --stop\n{\n  \"current_fingerprint\": \"0e291bdac2553c96\",\n  \"daemon_pid\": 62913,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-08T11:10:50.137927+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 62913,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.Y2FtwL/repo\",\n  \"running_now\": 62913,\n  \"state_dir\": \"/private/tmp/kd-s2c1.Y2FtwL/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-08T11:10:50.137927+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 62913,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T11:09:50.137745+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-08T11:10:50.137927+00:00、引き受け手 daemon pid 62913）"
+          "log": "デーモン（pid 50690）が定期見張りを引き受けました: /private/tmp/kd-s2c1.DQbiJj/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-08T12:24:44.688443+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.DQbiJj/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.DQbiJj/repo --stop\n{\n  \"current_fingerprint\": \"df7129d261eaab63\",\n  \"daemon_pid\": 50690,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-08T12:25:44.688609+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 50690,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.DQbiJj/repo\",\n  \"running_now\": 50690,\n  \"state_dir\": \"/private/tmp/kd-s2c1.DQbiJj/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-08T12:25:44.688609+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 50690,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T12:24:44.688437+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-08T12:25:44.688609+00:00、引き受け手 daemon pid 50690）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:12:47+09:00",
-          "def_hash": "sha256:13ef9e000f2a8de6c2feeca1e342e1721fe007f7aa8168d3648811e8199ca903",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s2-c1.sh",
-            "exit_code": 0,
-            "log": "デーモン（pid 45887）が定期見張りを引き受けました: /private/tmp/kd-s2c1.bct7Ne/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-07T17:12:46.936061+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.bct7Ne/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.bct7Ne/repo --stop\n{\n  \"current_fingerprint\": \"3ffedeab3c8330dc\",\n  \"daemon_pid\": 45887,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-07T17:13:46.936236+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 45887,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.bct7Ne/repo\",\n  \"running_now\": 45887,\n  \"state_dir\": \"/private/tmp/kd-s2c1.bct7Ne/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-07T17:13:46.936236+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 45887,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-07T17:12:46.936056+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-07T17:13:46.936236+00:00、引き受け手 daemon pid 45887）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T04:49:41+09:00",
-          "def_hash": "sha256:13ef9e000f2a8de6c2feeca1e342e1721fe007f7aa8168d3648811e8199ca903",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s2-c1.sh",
-            "exit_code": 0,
-            "log": "デーモン（pid 36978）が定期見張りを引き受けました: /private/tmp/kd-s2c1.d71c5p/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-07T19:49:40.292133+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.d71c5p/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.d71c5p/repo --stop\n{\n  \"current_fingerprint\": \"8a05401703bd8dc4\",\n  \"daemon_pid\": 36978,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-07T19:50:40.292324+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 36978,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.d71c5p/repo\",\n  \"running_now\": 36978,\n  \"state_dir\": \"/private/tmp/kd-s2c1.d71c5p/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-07T19:50:40.292324+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 36978,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-07T19:49:40.292126+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-07T19:50:40.292324+00:00、引き受け手 daemon pid 36978）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -939,6 +1190,67 @@
             "exit_code": 0,
             "log": "デーモン（pid 12355）が定期見張りを引き受けました: /private/tmp/kd-s2c1.1icj8q/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-08T10:31:30.794948+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.1icj8q/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.1icj8q/repo --stop\n{\n  \"current_fingerprint\": \"1ac963b8f83bc6a5\",\n  \"daemon_pid\": 12355,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-08T10:32:30.795117+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 12355,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.1icj8q/repo\",\n  \"running_now\": 12355,\n  \"state_dir\": \"/private/tmp/kd-s2c1.1icj8q/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-08T10:32:30.795117+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 12355,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T10:31:30.794944+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-08T10:32:30.795117+00:00、引き受け手 daemon pid 12355）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:09:51+09:00",
+          "def_hash": "sha256:13ef9e000f2a8de6c2feeca1e342e1721fe007f7aa8168d3648811e8199ca903",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン（pid 62913）が定期見張りを引き受けました: /private/tmp/kd-s2c1.Y2FtwL/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-08T11:09:50.137756+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.Y2FtwL/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.Y2FtwL/repo --stop\n{\n  \"current_fingerprint\": \"0e291bdac2553c96\",\n  \"daemon_pid\": 62913,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-08T11:10:50.137927+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 62913,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.Y2FtwL/repo\",\n  \"running_now\": 62913,\n  \"state_dir\": \"/private/tmp/kd-s2c1.Y2FtwL/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-08T11:10:50.137927+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 62913,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T11:09:50.137745+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-08T11:10:50.137927+00:00、引き受け手 daemon pid 62913）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:52:33+09:00",
+          "def_hash": "sha256:13ef9e000f2a8de6c2feeca1e342e1721fe007f7aa8168d3648811e8199ca903",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン（pid 41042）が定期見張りを引き受けました: /private/tmp/kd-s2c1.JlMQlJ/repo を 1m ごと（モデルなし）。\n  次に走る時刻: 2026-12-08T11:52:32.789587+00:00\n  状況: kantoku status --root /private/tmp/kd-s2c1.JlMQlJ/repo\n  停止: kantoku watch --root /private/tmp/kd-s2c1.JlMQlJ/repo --stop\n{\n  \"current_fingerprint\": \"cf03741a6c42ddb9\",\n  \"daemon_pid\": 41042,\n  \"initialized\": true,\n  \"periodic\": {\n    \"registered\": true,\n    \"watches\": [\n      {\n        \"active\": true,\n        \"error\": null,\n        \"interval\": \"1m\",\n        \"interval_secs\": 60,\n        \"key\": \"all\",\n        \"last_run_at\": null,\n        \"last_run_by\": null,\n        \"last_run_outcome\": null,\n        \"next_run_at\": \"2026-12-08T11:53:32.789786+00:00\",\n        \"no_model\": true,\n        \"owner\": \"daemon\",\n        \"pid\": 41042,\n        \"scenario\": null\n      }\n    ]\n  },\n  \"root\": \"/private/tmp/kd-s2c1.JlMQlJ/repo\",\n  \"running_now\": 41042,\n  \"state_dir\": \"/private/tmp/kd-s2c1.JlMQlJ/repo/.kantoku\",\n  \"targets\": [\n    {\n      \"changed_since_last_run\": null,\n      \"key\": \"all\",\n      \"last_report\": null,\n      \"last_skipped_at\": null,\n      \"last_tick_at\": null,\n      \"last_tick_by\": null,\n      \"last_tick_outcome\": null,\n      \"runs\": 0,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": null,\n        \"last_tick_at\": null,\n        \"next_run_at\": \"2026-12-08T11:53:32.789786+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 41042,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T11:52:32.789581+00:00\"\n      },\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りがデーモンに登録された（間隔 1m、次に走る時刻 2026-12-08T11:53:32.789786+00:00、引き受け手 daemon pid 41042）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -946,37 +1258,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:12:02+09:00",
+        "at": "2026-12-08T21:26:57+09:00",
         "def_hash": "sha256:6420b3170be77288d454be4ae5d40e8d2c16769153088018f3633ffccd3ef4c2",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s2-c2.sh",
           "exit_code": 0,
-          "log": "…  \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-08T11:11:52.161515+00:00\",\n      \"last_tick_at\": \"2026-12-08T11:11:52.161515+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-08T11:11:52.161869+00:00\",\n        \"next_run_at\": \"2026-12-08T11:12:52.107183+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 63199,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T11:09:51.905252+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-08T11:11:52.161515+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 63199）"
+          "log": "…  \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-08T12:26:46.748038+00:00\",\n      \"last_tick_at\": \"2026-12-08T12:26:46.748038+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-08T12:26:46.748408+00:00\",\n        \"next_run_at\": \"2026-12-08T12:27:46.691531+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 50978,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T12:24:46.472990+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-08T12:26:46.748038+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 50978）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:14:59+09:00",
-          "def_hash": "sha256:6420b3170be77288d454be4ae5d40e8d2c16769153088018f3633ffccd3ef4c2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s2-c2.sh",
-            "exit_code": 0,
-            "log": "…  \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-07T17:14:48.881019+00:00\",\n      \"last_tick_at\": \"2026-12-07T17:14:48.881019+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-07T17:14:48.881388+00:00\",\n        \"next_run_at\": \"2026-12-07T17:15:48.827380+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 46192,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-07T17:12:48.578653+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-07T17:14:48.881019+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 46192）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T04:51:52+09:00",
-          "def_hash": "sha256:6420b3170be77288d454be4ae5d40e8d2c16769153088018f3633ffccd3ef4c2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s2-c2.sh",
-            "exit_code": 0,
-            "log": "…  \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-07T19:51:42.093302+00:00\",\n      \"last_tick_at\": \"2026-12-07T19:51:42.093302+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-07T19:51:42.093679+00:00\",\n        \"next_run_at\": \"2026-12-07T19:52:42.038302+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 37243,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-07T19:49:41.909763+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-07T19:51:42.093302+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 37243）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1174,6 +1503,67 @@
             "exit_code": 0,
             "log": "…  \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-08T10:33:32.840548+00:00\",\n      \"last_tick_at\": \"2026-12-08T10:33:32.840548+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-08T10:33:32.840948+00:00\",\n        \"next_run_at\": \"2026-12-08T10:34:32.787833+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 12646,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T10:31:32.550797+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-08T10:33:32.840548+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 12646）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:12:02+09:00",
+          "def_hash": "sha256:6420b3170be77288d454be4ae5d40e8d2c16769153088018f3633ffccd3ef4c2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…  \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-08T11:11:52.161515+00:00\",\n      \"last_tick_at\": \"2026-12-08T11:11:52.161515+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-08T11:11:52.161869+00:00\",\n        \"next_run_at\": \"2026-12-08T11:12:52.107183+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 63199,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T11:09:51.905252+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-08T11:11:52.161515+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 63199）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:54:45+09:00",
+          "def_hash": "sha256:6420b3170be77288d454be4ae5d40e8d2c16769153088018f3633ffccd3ef4c2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…  \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": \"2026-12-08T11:54:34.769548+00:00\",\n      \"last_tick_at\": \"2026-12-08T11:54:34.769548+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"skipped_unchanged\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": {\n        \"interval_secs\": 60,\n        \"last_outcome\": \"前回の見張りからコードが変わっていないため飛ばしました\",\n        \"last_tick_at\": \"2026-12-08T11:54:34.769921+00:00\",\n        \"next_run_at\": \"2026-12-08T11:55:34.710039+00:00\",\n        \"owner\": \"daemon\",\n        \"pid\": 41327,\n        \"scenario\": null,\n        \"started_at\": \"2026-12-08T11:52:34.519113+00:00\"\n      },\n      \"skips\": 2\n    }\n  ]\n}\nok: 最後の見張りはこの 2 分ほどの間にデーモンが走らせた（last_run_at 2026-12-08T11:54:34.769548+00:00（by daemon、skipped_unchanged）、runs 1、last_report.trigger daemon、daemon pid 41327）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -1181,37 +1571,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:12:04+09:00",
+        "at": "2026-12-08T21:26:58+09:00",
         "def_hash": "sha256:0a8218ecac4b61b73778fc31e00103531ed832fc7cb6ee9aa41eb818f3801d14",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s2-c3.sh",
           "exit_code": 0,
-          "log": "…          \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-08T11:12:03.716713+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
+          "log": "…          \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-08T12:26:58.263729+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:15:00+09:00",
-          "def_hash": "sha256:0a8218ecac4b61b73778fc31e00103531ed832fc7cb6ee9aa41eb818f3801d14",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s2-c3.sh",
-            "exit_code": 0,
-            "log": "…          \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-07T17:15:00.316304+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T04:51:54+09:00",
-          "def_hash": "sha256:0a8218ecac4b61b73778fc31e00103531ed832fc7cb6ee9aa41eb818f3801d14",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s2-c3.sh",
-            "exit_code": 0,
-            "log": "…          \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-07T19:51:53.581182+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1409,6 +1816,67 @@
             "exit_code": 0,
             "log": "…          \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-08T10:33:44.763330+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:12:04+09:00",
+          "def_hash": "sha256:0a8218ecac4b61b73778fc31e00103531ed832fc7cb6ee9aa41eb818f3801d14",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c3.sh",
+            "exit_code": 0,
+            "log": "…          \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-08T11:12:03.716713+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:54:47+09:00",
+          "def_hash": "sha256:0a8218ecac4b61b73778fc31e00103531ed832fc7cb6ee9aa41eb818f3801d14",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s2-c3.sh",
+            "exit_code": 0,
+            "log": "…          \"check\": \"s2-c1\",\n              \"exit_code\": 77,\n              \"result\": \"skipped\",\n              \"scenario\": \"done-notify\",\n              \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n              \"summary\": \"この環境では実行できない（終了コード 77）\",\n              \"via\": \"script\"\n            }\n          ],\n          \"format_errors\": 0,\n          \"judge_calls\": 0,\n          \"model_calls\": 0,\n          \"no_model\": true,\n          \"not_verified\": [\n            {\n              \"reason\": \"依存が満たされていない: session-start（通っていない: session-start/s1-c3）\",\n              \"scenario\": \"session-handoff\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"session-start\",\n                  \"not_passed\": [\n                    \"session-start/s1-c3\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"詳細（scenarios/<id>.md）がない\",\n              \"scenario\": \"session-archive\"\n            },\n            {\n              \"reason\": \"依存が満たされていない: spike:global-hotkey\",\n              \"scenario\": \"hotkey-resume\",\n              \"unmet\": [\n                {\n                  \"dependency\": \"spike:global-hotkey\",\n                  \"not_passed\": [\n                    \"spike:global-hotkey\"\n                  ]\n                }\n              ]\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"cloud-sync\"\n            },\n            {\n              \"reason\": \"見送りのシナリオ\",\n              \"scenario\": \"session-share-link\"\n            }\n          ],\n          \"real_model_scripts\": 0,\n          \"script_version\": \"v2\",\n          \"snapshot\": true,\n          \"strong_calls\": 0\n        }\n      },\n      \"last_skipped_at\": null,\n      \"last_tick_at\": \"2026-12-08T11:54:46.683144+00:00\",\n      \"last_tick_by\": \"daemon\",\n      \"last_tick_outcome\": \"ran\",\n      \"runs\": 1,\n      \"scenario\": null,\n      \"schedule\": null,\n      \"skips\": 0\n    }\n  ]\n}\nok: 定期の見張りが登録されていないと出た（periodic.registered=false、watches 0 件）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
+          }
         }
       ]
     },
@@ -1416,37 +1884,54 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T20:12:05+09:00",
+        "at": "2026-12-08T21:26:59+09:00",
         "def_hash": "sha256:43df471c929297337681bc0d136128264095946b3c1845c61700978e6fb2ea5d",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
           "exit_code": 0,
-          "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.dtADUN/state\n  ソケット:     /tmp/kd-s3c1.dtADUN/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.dtADUN/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.dtADUN/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.dtADUN/state\n  ソケット:     /tmp/kd-s3c1.dtADUN/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.dtADUN/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.dtADUN/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 63976 は終了）"
+          "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.nSRbAa/state\n  ソケット:     /tmp/kd-s3c1.nSRbAa/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.nSRbAa/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.nSRbAa/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.nSRbAa/state\n  ソケット:     /tmp/kd-s3c1.nSRbAa/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.nSRbAa/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.nSRbAa/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 51801 は終了）",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T02:15:01+09:00",
-          "def_hash": "sha256:43df471c929297337681bc0d136128264095946b3c1845c61700978e6fb2ea5d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
-            "exit_code": 0,
-            "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.qmRGGp/state\n  ソケット:     /tmp/kd-s3c1.qmRGGp/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.qmRGGp/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.qmRGGp/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.qmRGGp/state\n  ソケット:     /tmp/kd-s3c1.qmRGGp/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.qmRGGp/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.qmRGGp/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 47000 は終了）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T04:51:54+09:00",
-          "def_hash": "sha256:43df471c929297337681bc0d136128264095946b3c1845c61700978e6fb2ea5d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
-            "exit_code": 0,
-            "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.qdfaQE/state\n  ソケット:     /tmp/kd-s3c1.qdfaQE/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.qdfaQE/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.qdfaQE/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.qdfaQE/state\n  ソケット:     /tmp/kd-s3c1.qdfaQE/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.qdfaQE/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.qdfaQE/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 37938 は終了）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1643,6 +2128,67 @@
             "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
             "exit_code": 0,
             "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.vipSqx/state\n  ソケット:     /tmp/kd-s3c1.vipSqx/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.vipSqx/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.vipSqx/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.vipSqx/state\n  ソケット:     /tmp/kd-s3c1.vipSqx/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.vipSqx/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.vipSqx/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 13408 は終了）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:12:05+09:00",
+          "def_hash": "sha256:43df471c929297337681bc0d136128264095946b3c1845c61700978e6fb2ea5d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.dtADUN/state\n  ソケット:     /tmp/kd-s3c1.dtADUN/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.dtADUN/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.dtADUN/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.dtADUN/state\n  ソケット:     /tmp/kd-s3c1.dtADUN/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.dtADUN/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.dtADUN/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 63976 は終了）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T20:54:48+09:00",
+          "def_hash": "sha256:43df471c929297337681bc0d136128264095946b3c1845c61700978e6fb2ea5d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-control/s3-c1.sh",
+            "exit_code": 0,
+            "log": "デーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.21LSnz/state\n  ソケット:     /tmp/kd-s3c1.21LSnz/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.21LSnz/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.21LSnz/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nデーモン: 停止中\n  状態フォルダ: /tmp/kd-s3c1.21LSnz/state\n  ソケット:     /tmp/kd-s3c1.21LSnz/state/kantokud.sock\n  ログ:         /tmp/kd-s3c1.21LSnz/state/kantokud.log\n  launchd:      未登録 (/tmp/kd-s3c1.21LSnz/LaunchAgents/com.kantoku.daemon.plist)\n  自動の修正ループ:\n    上限: 設定が無い（auto-fix.json が無いか、runs_per_day・run_time が無い。回さずに待つ）\n    2026-12-08 に始めた本数: 0\n    有効なリポジトリ: なし（kantoku auto-fix --enable で有効にする）\nok: stop のあと status が終了コード 3、「デーモン: 停止中」（--json でも running=false、pid 42070 は終了）",
+            "originals": {
+              "dirs": [
+                "Daihon/examples"
+              ],
+              "files": {
+                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+              }
+            }
           }
         }
       ]
