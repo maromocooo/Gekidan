@@ -14,7 +14,7 @@ id: approve-commit
 - r4: commit しない・できないとき（設定が無効、git のリポジトリの中でない、承認の記録が `.gitignore` に当たる、HEAD がブランチを指していない、git の名義が無くて commit に失敗した）は、承認を今までどおり記録して終了コード 0 で終わり、commit しなかったことと、自分で commit するコマンド（承認の記録のパスと `git commit` を含む）を出す。commit を試して失敗したときに、index や作業中のフォルダをほかの形に変えたまま残さない
 - r5: 修正ループが回っているあいだ（リポジトリのルートにデーモンの印 `.kantoku/auto-fix-running.json` があってその `pid` のプロセスが動いている、または Kantoku の修正ループの錠 `.kantoku/fix/running.lock` がほかのプロセスに握られている）は commit せず、r4 と同じく承認だけ記録して、回し終わってから打つコマンドを出す。デーモンの印が古い（`pid` のプロセスが動いていない）ときは回していないとみなして commit する
 - r6: 目印 `DAIHON_AGENT` があるときは、設定が有効でも今までどおり断り、承認の記録も git も変えない
-- r7: Kantoku と Sakka が指している Daihon の commit（`rev`）から、共通の部品 `crates/daihon-core` と、それに埋め込まれる `docs/scenario-format.md` を変えない。設定の書き方は Daihon の README（英語と日本語）に書く。英語の README のコードブロックの外にひらがなとカタカナを書かない
+- r7: 承認の記録を commit する処理は Daihon の CLI の側（`Daihon/src/approve_commit.rs`）に置き、共通の部品 `crates/daihon-core` には置かない。設定の書き方は Daihon の README（英語と日本語）に書く。英語の README のコードブロックの外にひらがなとカタカナを書かない
 
 ## ステップ
 
@@ -44,9 +44,9 @@ id: approve-commit
 - [auto] s3-c1: リポジトリのルートで準備 A をし、`git rev-parse HEAD > "$D/head.txt"; cp daihon/state/approvals.json "$D/appr.json"` のあと `DAIHON_AGENT=caller-x daihon approve persona two-machine-dev > "$D/out.txt" 2>&1; echo "exit=$?"` を実行する（目印を自分で付けて打つので、どの環境でも打てる）→ `exit=` のあとが 0 でなく、`out.txt` に `DAIHON_AGENT` がある。`git rev-parse HEAD` が `head.txt` と同じで、`daihon/state/approvals.json` が `appr.json` と同じ（`cmp` で差が無い）
   - covers: r6
   - title: 目印があると、設定が有効でも承認も commit もしない
-- [auto] s3-c2: リポジトリのルートで、`Kantoku/crates/kantoku-core/Cargo.toml` と `Sakka/Cargo.toml` の `daihon-core` の行から `rev` の値を読み、`git -C Daihon diff --quiet <rev> -- crates/daihon-core docs/scenario-format.md; echo "d=$?"`（作業中のフォルダと比べる）を実行し、`Daihon/README.md` と `Daihon/README.ja.md` を読む → 2 つの `rev` が同じで、`d=0`。どちらの README にも `[commit]`・`approvals = true`・`daihon approve` がある。`Daihon/README.md` のコードブロック（行頭のバッククォート 3 つで囲まれた所）の外に、ひらがなとカタカナが 1 文字も無い
+- [auto] s3-c2: リポジトリのルートで、`grep -c 'fn commit_approval' Daihon/src/approve_commit.rs; echo "cli=$?"` と `grep -rln -e 'commit_approval' -e 'approve_commit' Daihon/crates/daihon-core; echo "core=$?"` を実行し、`Daihon/README.md` と `Daihon/README.ja.md` を読む → 1 つ目は 1 以上の数を出して `cli=0`。2 つ目は 1 行も出さずに `core=1`。どちらの README にも `[commit]`・`approvals = true`・`daihon approve` がある。`Daihon/README.md` のコードブロック（行頭のバッククォート 3 つで囲まれた所）の外に、ひらがなとカタカナが 1 文字も無い
   - covers: r7
-  - title: 共通の部品は変わらず、設定の書き方が Daihon の README にある
+  - title: commit の処理は daihon の CLI の側にあり、設定の書き方が Daihon の README にある
 
 ## メモ
 - 2026-12-08（7 回目。とりまとめ役の依頼）: tag v0.2.0 のあとの直し（オーナーの順の 5、Issue #69）。オーナーの言葉は 12/8 未明の README の文（「承認の記録 daihon/state/approvals.json は、いまは道具が commit しないので、自分で commit すること（#69）」）と、12/8 朝の「順の 3〜9: 案のとおりでかまいません」（案は「#69: 承認の記録 approvals.json を道具が commit する（README の『自分で commit する』が消せる）」）。ここで「代理の答え」と書いたものは、とりまとめ役の読み（オーナーの言葉ではない）。
@@ -65,8 +65,10 @@ id: approve-commit
   - 前からあるチェックの文は変えていない。
 - チェックの作り方: 本物のモデルは呼ばない。名義は環境の `GIT_AUTHOR_NAME` などの一時の値で、オーナーの git の設定に触らない。s2-c3 は gekidan-new-project の s2-c2 と同じ形で名義の無い状態を作り、自動で名義を推し量らないように `user.useConfigOnly` を足した。目印の扱いは sakka-agent-mark と同じ（目印のある環境では外さずに 77 で終わる。s3-c1 は自分で付けて打つ）。
 - 直す前の `daihon` は commit しないので、s1-c1・s1-c2・s2-c4 は落ちる。s2-c1〜s2-c3 は出力に `git commit` などが無いので落ちる。s3-c1 は直す前でも通る（断る決まりを守るためのチェック）。s3-c2 は README に設定の書き方が無いので落ちる。
+- 2026-12-08（13 回目。とりまとめ役の依頼）: r7 と s3-c2 の「Kantoku と Sakka の指す `rev` から `daihon-core` と `docs/scenario-format.md` を変えない」を外した。stale-on-testbed の修正ループで、開発役が `daihon-core` を正しく直したのに s3-c2 が落ち、判定が「merge しない」になったため（とりまとめ役が確かめた事実）。s3-c2 は作業中のフォルダを `rev` と比べる形だったので、`daihon-core` を変える行はどれも、push して `rev` を指し直すまで（同じ修正ループの中ではできない）s3-c2 を通せなかった。この条件は、この行を作るときの条件で、いつまでも守る決まりではない（代理の答え。仕分けも代理の答えのとおり台本の側）。残したいこと（commit の処理が共通の部品の外、`daihon` の CLI の側にあること）は、`Daihon/src/approve_commit.rs` に `commit_approval` があり、`crates/daihon-core` の中に `commit_approval`・`approve_commit` の名前が無いことで、ずっと通る形で見る（代理の答えの例のとおり）。README の確かめは変えていない。上のメモの「`daihon-core` に口を足さない（r7）」「`rev` は動かさない」は、この行を作ったときのことで、消していない。同じ形（`rev` から `daihon-core` を変えない、を作業中のフォルダで見る）のチェックは、ほかの行には無かった（Sakka が確かめた事実。new-approve-commit にも無い）。
 - リスクフラグの条件にはどれも当たらない（手元の git と台本だけ。外のサービスに頼らない）。P1 は、オーナーが順の 5 に置いたため。
 - 前提（after）: persona-approve（承認を記録する口の上に足すため）。
 
 ## 変更の要約
 - 2026-12-08: 設定で有効なら、承認の記録だけをその場で commit する確かめを書いた
+- 2026-12-08: 共通の部品を変えない確かめを外し、commit の処理が CLI の側にあるかで見る形にした

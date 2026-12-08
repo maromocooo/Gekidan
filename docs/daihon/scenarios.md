@@ -40,6 +40,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（10 回目）: Issue #68（再実行用スクリプトの検査が `env -i` を全部「目印を外す書き方」として弾く）を直す行を、リポジトリごとに 2 本にして daemon-limit-any-exit のすぐあとに足し、詳細まで書いた（オーナー: 順の 6）。script-env-i-keep-marks は Kantoku（2 つの印を両方渡す `env -i` を外す書き方に数えない検査と、強いモデルへの頼みの文と README）、skill-env-i-form は Sakka（スキルの文）。作る順は script-env-i-keep-marks → skill-env-i-form（after で縛った）。直す形はオーナーの言葉（12/7・12/8 未明）のとおり。前からあるチェックの文は変えていない（script-keep-mark・script-keep-inside-mark の要件の文だけ書き足した）。くわしくは詳細のメモ。
 2026-12-08（11 回目）: Issue #74（台本全体を見張り直すたびに、落ち続けているシナリオごとに「止まっている」の発見が 1 つずつ足される）を直す行 stuck-once-until-triaged を、skill-env-i-form のすぐあとに足し、詳細まで書いた（オーナー: 順の 7、「詰まり」の知らせと一緒）。直すのは Kantoku だけ。直し方の向き（仕分けていない発見があるあいだは足さない、修正ループとデーモンの詰まりは変えない）は代理の答えのとおり。いまある「止まっている」の発見 80 件（copy-link-build-only・stale-on-testbed・first-verify・linux-ci-pass・portable-scripts の繰り返し）は、代理の答えのとおり「まだ作っていない行。修正ループで作る」の 1 つの決定でまとめて triage.md に [declined] で仕分けた。作る順の案は copy-link-build-only → stale-on-testbed → first-verify → linux-ci-pass → portable-scripts（代理の答え）。5 本の行と、stuck-notify のチェックの文は変えていない。くわしくは詳細のメモ。
 2026-12-08（12 回目）: stuck-once-until-triaged の修正ループで、開発役が何も変えないうちに 3 つのチェックが通った（チェックが不具合を再現できていなかった）ので、チェックを直した。知らせのしきい値を 0 分にして、古い記録が入れ替わった先もしきい値より古い形で見る（s1-c1・s2-c1・s3-c1 の文を変えた）。オーナーの言葉（12/8 夕）のとおり、知らせを抑えたときに見張りの出力に 1 行出すことを、この行の説明と要件 r4・チェック s1-c2 に足した（行の形は代理の答え）。「id が動くこと自体を直す」は順の 8 に回し、この行には足していない。ほかの行は変えていない。くわしくは詳細のメモ。
+2026-12-08（13 回目）: stale-on-testbed の修正ループの判定が「merge しない」になった（approve-commit の s3-c2 が落ちるようになった）。台本の側の食い違いと仕分け、approve-commit の r7 と s3-c2 から「Kantoku と Sakka の指す commit から共通の部品を変えない」を外し、commit の処理が CLI の側にあるかで見る形にした（代理の答え）。あわせて、あとで要る行 originals-one-place を未詳細で stuck-once-until-triaged のすぐあとに足した（代理の答え。作るのは stale-on-testbed が入ったあと）。stale-on-testbed とほかの行は変えていない。くわしくは approve-commit の詳細のメモと、下のメモ。
 
 ## シナリオ
 
@@ -330,6 +331,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: script-env-i-keep-marks
 - `stuck-once-until-triaged` [P1] @solo-dev: 落ち続けるシナリオの「止まっている」の発見は仕分けるまで増えず、抑えたことは見張りの出力に 1 行出る
   - after: stuck-notify, fix-stop-on-script
+- `originals-one-place` [P1] @solo-dev: 試験台が変わったかの見分けを Kantoku と Daihon が同じ部品で行い、変わっていないのに検証待ちと出ない
+  - after: stale-on-testbed
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
@@ -382,6 +385,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 2026-12-04（夕。オーナー）: 線の中に readme-own-project を足した（Project status を台本の状態の事実に合わせて具体的にすることと、Quick start の次の「自分のプロジェクトで使い始める」節）。公開を案内する前に作る。dev を main に入れるのは、これを待たなくてよい。
   - 2026-12-04（夕。オーナー）: 仮決め 5 つ（一覧の行のリンクは開かずに飛ぶだけ／Quick start の「数行」は 5 行以内／README に確かめ済みの範囲を正直に書く／push のあとの CI の確認は quick-start-ci に分ける／アプリの確認は `npm run tauri dev` で起動する）は、そのままでよい。
   - 台本の外に積むもの（オーナーが Issue でよいとしたもの。この台本には書かない）: 道具の出す文を英語にすること、`kantoku watch --ignore-dependencies`（開発役が要件の外に足した口）を台本に後追いで足すこと。
+- originals-one-place（2026-12-08。とりまとめ役の代理の答え。オーナーの言葉ではない）: stale-on-testbed の修正ループで、開発役は Kantoku と Sakka の指す Daihon の commit（`rev`）を動かせないので、原本の場所の指紋を作る所を Kantoku の側にも書いた（`Kantoku/crates/kantoku-core/src/watch/originals.rs`。形は `daihon_core::originals` と同じ。Kantoku に `sha2` の依存が足された。とりまとめ役が確かめた事実）。同じ形を 2 か所で持つと、ずれたときに、変わっていないのに検証待ちと出る、またはその逆が起きる。この行では、Kantoku と Sakka の `rev` を stale-on-testbed を入れたあとの Daihon の commit に指し直し、Kantoku の見張りが指紋を作る所を `daihon_core::originals` から使って、Kantoku の側の同じ形のコードを無くす。
+  - 作るのは stale-on-testbed が Daihon の dev に入って push され、CI が通ったあと（after で縛った。`rev` は push 済みの commit しか指せないため。daihon-version-up と version-set-pin を 2 本に分けたのと同じ理由）。2 つの `rev` は同じにする（version-set-pin を壊さない）。
+  - P1 と置き場所（stuck-once-until-triaged のすぐあと、順の 7 の残りの行より前）は代理の答えのお勧めのまま。行の説明はオーナーが読む言葉にして、`rev` の指し直しは書かなかった（Sakka の判断）。
+  - リスクフラグの条件にはどれも当たらない（Daihon・Kantoku・Sakka のコードと手元の git だけ。version-set-pin と同じ）。詳細は、着手が近くなってから書く。
 - readme-english・app-separate-db: 2026-12-04（昼）。公開の線の条件 3・4 のために足し、詳細も書いた。くわしくは各詳細のメモ。どちらもリスクフラグの条件に当たらない。P1 は公開の線の条件のため（Sakka の案）。readme-english は linux-ci-pass の r7（アプリは macOS のみ、見張りと CLI は Linux でも動く）を同じ文で受け持つ。
 - readme-own-project: 2026-12-04（夕）。オーナーの答えのうち、Gekidan の README の 2 つの直し（Project status を具体的にする、Quick start の次に「自分のプロジェクトで使い始める」節を足す）を、修正ループ 1 本で作れるように 1 行にまとめた。readme-english は全部のチェックが通っているので、そこに足さず、定義も変えなかった（Sakka の判断。入れ方は任せる、とのとりまとめ役の依頼）。リスクフラグの条件にはどれも当たらない。P1 は公開の案内の前に要るため（Sakka の案）。くわしくは詳細のメモ。
 - recheck-base-merged・copy-link-build-only・fix-stop-owner-return: 2026-12-04（昼）。朝の報告でオーナーが「お勧めどおり」とした 3 つ（修正ループの判定の穴、写しのリンクを絞る、fix-stop-on-script の 2 つ）。recheck-before-merge・watch-while-editing・fix-stop-on-script は全部のチェックが通っているので、そこに足さず（足すと「通った」でなくなる）、定義も変えずに、別の小さなシナリオにした（view-jump-to-todo と同じ扱い。Sakka の判断。入れ方は任せる、とのとりまとめ役の依頼）。詳細も書いた。fix-stop-owner-return の `multi-machine` は、Air のブラウザからページのボタンを押すため（view-choices-undo と同じ。先行調査は browser-view-access を共有）。ほかの 2 本はリスクフラグの条件に当たらない。P1・P1・P2 の理由は各詳細のメモ。
