@@ -1,0 +1,82 @@
+{
+  "daihon": 2,
+  "scenario": "skill-env-i-form",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T17:50:00+09:00",
+        "def_hash": "sha256:1846668a8c22025b9610d97cde847d0f379ab2b026c133e95826ad7a1ca0b013",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/skill-env-i-form/s1-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T17:19:19+09:00",
+          "def_hash": "sha256:1846668a8c22025b9610d97cde847d0f379ab2b026c133e95826ad7a1ca0b013",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 5 章の節に、「env -i」と「DAIHON_AGENT=\"${DAIHON_AGENT-}\"」と「GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\"」をどれも含む行が無い（強いモデルの所見: Sakka/skills/sakka/SKILL.md の「## 5.」の節（117〜145 行）に、env -i と DAIHON_AGENT=\"${DAIHON_AGENT-}\" と GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\" をどれも含む行も、perl と exec -c を含む行も無い（ファイル全体にも env -i・exec -c・perl が無い））",
+            "script": "docs/daihon/state/scripts/skill-env-i-form/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 5 章の節に、「env -i」と「DAIHON_AGENT=\"${DAIHON_AGENT-}\"」と「GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\"」をどれも含む行が無い\nNG: 5 章の節に、「perl」と「exec -c」をどちらも含む行が無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T17:22:12+09:00",
+          "def_hash": "sha256:1846668a8c22025b9610d97cde847d0f379ab2b026c133e95826ad7a1ca0b013",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/skill-env-i-form/s1-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-08T17:50:00+09:00",
+        "def_hash": "sha256:8b309df2d7817c2f0471b3fa0595c285fbe7faf05f257008c0fe13979f8d218f",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/skill-env-i-form/s2-c1.sh",
+          "exit_code": 0
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "script",
+          "actor": "claude",
+          "at": "2026-12-08T17:20:27+09:00",
+          "def_hash": "sha256:8b309df2d7817c2f0471b3fa0595c285fbe7faf05f257008c0fe13979f8d218f",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: SKILL.md の 5 章に、環境を空にするコマンドと 2 つの印をどれも含む行が無い（prompt.txt で探す行が決まらない）（強いモデルの所見: sakka prompt と sakka install は終了コード 0、cmp も 0 だったが、Sakka/skills/sakka/SKILL.md の 5 章に env -i と 2 つの印（DAIHON_AGENT=\"${DAIHON_AGENT-}\"・GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\"）を含む行が無く、prompt.txt にも env -i の行が 1 つも無い）",
+            "script": "docs/daihon/state/scripts/skill-env-i-form/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: SKILL.md の 5 章に、環境を空にするコマンドと 2 つの印をどれも含む行が無い（prompt.txt で探す行が決まらない）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T17:22:12+09:00",
+          "def_hash": "sha256:8b309df2d7817c2f0471b3fa0595c285fbe7faf05f257008c0fe13979f8d218f",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/skill-env-i-form/s2-c1.sh",
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  }
+}
