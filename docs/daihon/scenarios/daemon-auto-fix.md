@@ -18,7 +18,7 @@ id: daemon-auto-fix
 - r7: その日に始めた本数が `runs_per_day` に来たら、次を始めずに待ち（理由 `daily_limit`）、手元の時刻の 0 時を過ぎたら自動で続く。動いている 1 本は最後まで回す（Q8）
 - r8: 1 本が `run_time` を超えたら、その回の開発役と修正ループを止め（子のプロセスを残さない）、その回を時間の上限（`run_time`）で終える。この回は、入れられずに終わった回に数える
 - r9: 判定が「merge しない」（詰まりと台本の側の食い違いを含む）か、時間の上限で終わった回は、そのシナリオの「入れられずに終わった回」に 1 を足して知らせ、次のシナリオに進む（Q9）。同じシナリオが 3 回になったら、そのシナリオを止め、もう選ばない（Q10）。数は、そのシナリオの詳細のチェックの定義が、数えたときと変わったとき（Sakka かオーナーが手を入れた）と、`kantoku auto-fix --release <シナリオ>` を打ったときに 0 に戻り、止めも外れる。数と止めは、デーモンを起こし直しても残る
-- r10: どのシナリオでも同じになるもの、つまり開発役の CLI が 0 でない終了コードで終わったとき（理由 `worker_failed`）と、道具がいまのソースと違うと出たとき（理由 `tool_stale`）は、入れられずに終わった回に数えず、デーモン全体（機械の全部のリポジトリ）を止める。開発役の出力が、設定ファイルの `agent_limit_patterns`（文の一覧）のどれかを含むときは、理由をエージェントの使用量の上限（`agent_limit`）にする（Q9。オーナー）。止まったら、`kantoku auto-fix --resume` を打つまで回さない。知らせには、開発役の出力の最後の数行か、違う道具の名前が入る
+- r10: どのシナリオでも同じになるもの、つまり開発役の CLI が 0 でない終了コードで終わったとき（理由 `worker_failed`）と、道具がいまのソースと違うと出たとき（理由 `tool_stale`）は、入れられずに終わった回に数えず、デーモン全体（機械の全部のリポジトリ）を止める。開発役の出力が、設定ファイルの `agent_limit_patterns`（文の一覧）のどれかを含むときは、理由をエージェントの使用量の上限（`agent_limit`）にする（Q9。オーナー）。止まったら、`kantoku auto-fix --resume` を打つまで回さない。知らせには、開発役の出力の最後の数行か、違う道具の名前が入る（終了コードが 0 のときの上限の見分けと、`agent_limit_patterns` の既定の文は daemon-limit-any-exit）
 - r11: 待ち、止まり、入れられずに終わった回ごとに、そのリポジトリの `.kantoku/notifications.jsonl` に、`kind` が `auto_fix` の知らせを 1 行書く。`data.reason` に理由（`no_limits`・`dirty`・`fix_left`・`daily_limit`・`merge_blocked`・`run_time`・`scenario_stopped`・`worker_failed`・`agent_limit`・`tool_stale` のどれか）、`data.scenario` にシナリオ（あれば）が入る。同じ待ちが続くあいだは 1 回だけ書く。外部には送らない
 - r12: `kantoku daemon status --json` に `auto_fix` がある。中身は、`limits`（設定。無ければ `null`）、`day`（手元の日付 `YYYY-MM-DD`）、`runs_today`（その日に始めた本数）、`stopped`（デーモン全体の止まり。`reason`・`at`・`detail`。無ければ `null`）、`repos`（有効なリポジトリごとに、`root`・`state`〔`idle`・`running`・`waiting` のどれか〕・`reason`〔待ちの理由。無ければ `null`〕・`running`〔`scenario`・`started_at`・`ends_by`。無ければ `null`〕・`last`〔前の回の `scenario`・`outcome`。無ければ `null`〕・`scenarios`〔回したシナリオごとに `scenario`・`failures`・`stopped`〕）。`--json` を付けなくても、同じ中身が日本語で読める
 - r13: 回しているあいだは、そのリポジトリに `.kantoku/auto-fix-running.json` があり、`pid`（修正ループのプロセス）・`scenario`・`started_at`・`ends_by`（始めた時刻に `run_time` を足した時刻）を持つ。回し終えたら消える（Sakka と入口の「頼む」が、デーモンが回しているかを `kantoku` を呼ばずに知るため）
@@ -122,3 +122,4 @@ id: daemon-auto-fix
 - 2026-12-06: デーモンが順番待ちを上限の中で 1 本ずつ回し、止まるべき所で止まる確かめを書いた
 - 2026-12-06: 待っているデーモンの git が人の git とぶつからない要件と確かめを足した
 - 2026-12-07: 見本のいつもの検証待ちを写しから除いて、判定の直しの影響を受けない形にした
+- 2026-12-08: 上限の見分けの続きは別の行で扱うと、要件に行き先を書き足した

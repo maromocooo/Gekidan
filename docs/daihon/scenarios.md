@@ -36,6 +36,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（6 回目）: Issue #67（承認のあと・依存先が通ったあとに、入れなかった行をだれも順番待ちに入れない）を直す行 enqueue-when-ready を、gekidan-outside-source のすぐあとに足し、詳細まで書いた（オーナー: 順の案「#67: 承認や依存先が済んだら、入口が自分で順番待ちに入れる」のとおり）。直すのは Gekidan の入口 `gekidan` だけ。だれが入れるか（入口の待つ役）と待つ期限は、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
 2026-12-08（7 回目）: Issue #69（デーモンだけが回すプロジェクトで、承認の記録をだれも commit しない）を直す行を、リポジトリごとに 2 本にして enqueue-when-ready のすぐあとに足し、詳細まで書いた（オーナー: 順の 5）。approve-commit は Daihon の CLI（設定で有効なら `daihon approve` がその場で承認の記録だけを commit する。共通の部品は変えず、Kantoku と Sakka の指す commit は動かさない）、new-approve-commit は Gekidan の入口（`gekidan new` が設定を有効にして書く）と README。作る順は approve-commit →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ new-approve-commit。だれが commit するか、設定で有効にする形、回しているあいだは commit しないことは、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない（readme-tag-notes の要件 r3 の文だけ書き足した）。くわしくは詳細のメモ。
 2026-12-08（8 回目）: Issue #73（Sakka のテストが、共有の git の設定ファイルの書き直しの取り合いで 3% ほど落ちる）を直す行 sakka-test-steady を、new-approve-commit のすぐあとに足し、詳細まで書いた（オーナー: 次の最初は #73、そのあと #72 → 6 → 7 → 8 → 9）。直すのは Sakka のテストのコードだけ（代理の答え）。形は gekidan-test-steady に合わせた。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
+2026-12-08（9 回目）: Issue #72（デーモンが開発役の CLI の使用量の上限を見分ける所の穴 3 つ）を直す行を 2 本にして、sakka-test-steady のすぐあとに足し、詳細まで書いた（オーナー: #73 の次に #72）。worker-error-text は修正ループの記録に CLI がエラーとして出した文を別に残す行、daemon-limit-any-exit はデーモンがその文と標準エラーに上限の文を当てて終了コード 0 でも止まる行（既定の文・状況の表示・README を含む）。作る順は worker-error-text → daemon-limit-any-exit（after で縛った）。どちらも Kantoku だけを直し、偽の `claude`・`codex` で確かめる。先行調査 cli-usage-limit-exit と行 cli-usage-limit はそのまま残した。前からあるチェックの文は変えていない（daemon-auto-fix の要件 r10 の文だけ書き足した）。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -316,6 +317,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: approve-commit, gekidan-new-project, readme-tag-notes
 - `sakka-test-steady` [P1] @solo-dev: Sakka のテストがテストどうしの干渉でたまに落ちず、修正ループの判定や CI が偶然で赤くならない
   - after: sakka-auto-commit
+- `worker-error-text` [P1] @solo-dev: 修正ループの記録に、開発役の CLI がエラーとして出した文が、返事の文とは別に残る
+  - after: daemon-auto-fix
+- `daemon-limit-any-exit` [P1] @solo-dev: 開発役の CLI がエラーとして上限の文を出せば、終了コードが 0 でもデーモンが使用量の上限で止まる
+  - after: worker-error-text, daemon-auto-fix
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
