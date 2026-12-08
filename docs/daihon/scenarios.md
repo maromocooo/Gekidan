@@ -39,6 +39,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-08（9 回目）: Issue #72（デーモンが開発役の CLI の使用量の上限を見分ける所の穴 3 つ）を直す行を 2 本にして、sakka-test-steady のすぐあとに足し、詳細まで書いた（オーナー: #73 の次に #72）。worker-error-text は修正ループの記録に CLI がエラーとして出した文を別に残す行、daemon-limit-any-exit はデーモンがその文と標準エラーに上限の文を当てて終了コード 0 でも止まる行（既定の文・状況の表示・README を含む）。作る順は worker-error-text → daemon-limit-any-exit（after で縛った）。どちらも Kantoku だけを直し、偽の `claude`・`codex` で確かめる。先行調査 cli-usage-limit-exit と行 cli-usage-limit はそのまま残した。前からあるチェックの文は変えていない（daemon-auto-fix の要件 r10 の文だけ書き足した）。くわしくは詳細のメモ。
 2026-12-08（10 回目）: Issue #68（再実行用スクリプトの検査が `env -i` を全部「目印を外す書き方」として弾く）を直す行を、リポジトリごとに 2 本にして daemon-limit-any-exit のすぐあとに足し、詳細まで書いた（オーナー: 順の 6）。script-env-i-keep-marks は Kantoku（2 つの印を両方渡す `env -i` を外す書き方に数えない検査と、強いモデルへの頼みの文と README）、skill-env-i-form は Sakka（スキルの文）。作る順は script-env-i-keep-marks → skill-env-i-form（after で縛った）。直す形はオーナーの言葉（12/7・12/8 未明）のとおり。前からあるチェックの文は変えていない（script-keep-mark・script-keep-inside-mark の要件の文だけ書き足した）。くわしくは詳細のメモ。
 2026-12-08（11 回目）: Issue #74（台本全体を見張り直すたびに、落ち続けているシナリオごとに「止まっている」の発見が 1 つずつ足される）を直す行 stuck-once-until-triaged を、skill-env-i-form のすぐあとに足し、詳細まで書いた（オーナー: 順の 7、「詰まり」の知らせと一緒）。直すのは Kantoku だけ。直し方の向き（仕分けていない発見があるあいだは足さない、修正ループとデーモンの詰まりは変えない）は代理の答えのとおり。いまある「止まっている」の発見 80 件（copy-link-build-only・stale-on-testbed・first-verify・linux-ci-pass・portable-scripts の繰り返し）は、代理の答えのとおり「まだ作っていない行。修正ループで作る」の 1 つの決定でまとめて triage.md に [declined] で仕分けた。作る順の案は copy-link-build-only → stale-on-testbed → first-verify → linux-ci-pass → portable-scripts（代理の答え）。5 本の行と、stuck-notify のチェックの文は変えていない。くわしくは詳細のメモ。
+2026-12-08（12 回目）: stuck-once-until-triaged の修正ループで、開発役が何も変えないうちに 3 つのチェックが通った（チェックが不具合を再現できていなかった）ので、チェックを直した。知らせのしきい値を 0 分にして、古い記録が入れ替わった先もしきい値より古い形で見る（s1-c1・s2-c1・s3-c1 の文を変えた）。オーナーの言葉（12/8 夕）のとおり、知らせを抑えたときに見張りの出力に 1 行出すことを、この行の説明と要件 r4・チェック s1-c2 に足した（行の形は代理の答え）。「id が動くこと自体を直す」は順の 8 に回し、この行には足していない。ほかの行は変えていない。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -327,7 +328,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: script-keep-inside-mark, script-mark-reset
 - `skill-env-i-form` [P1] @solo-dev: Sakka が、きれいな環境で試すチェックの文を、2 つの印を引き継ぐ env -i の形で書く
   - after: script-env-i-keep-marks
-- `stuck-once-until-triaged` [P1] @solo-dev: 落ち続けるシナリオの「止まっている」の発見は、仕分けるまで見張りのたびに増えない
+- `stuck-once-until-triaged` [P1] @solo-dev: 落ち続けるシナリオの「止まっている」の発見は仕分けるまで増えず、抑えたことは見張りの出力に 1 行出る
   - after: stuck-notify, fix-stop-on-script
 - `status-spike-decisions` [P2] @solo-dev: 様子を見るの判断に、先行調査の不可・条件つき可・期限切れも並ぶ
   - after: gekidan-status
