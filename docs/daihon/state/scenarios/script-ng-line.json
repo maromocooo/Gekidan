@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T11:26:01+09:00",
+        "at": "2026-12-08T12:29:25+09:00",
         "def_hash": "sha256:cb7ab3c6e7c7de0eef9abd71dad126318df7e3b55251d5d110e8328819f0272d",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-ng-line/s1-c1.sh",
@@ -15,28 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T17:11:28+09:00",
-          "def_hash": "sha256:cb7ab3c6e7c7de0eef9abd71dad126318df7e3b55251d5d110e8328819f0272d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-ng-line/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 依頼文のスクリプトの決まりに NG: の項目・書く場所の行・daihon-check と def-hash がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T17:40:11+09:00",
-          "def_hash": "sha256:cb7ab3c6e7c7de0eef9abd71dad126318df7e3b55251d5d110e8328819f0272d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-ng-line/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 依頼文のスクリプトの決まりに NG: の項目・書く場所の行・daihon-check と def-hash がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +212,28 @@
             "exit_code": 0,
             "log": "OK: 依頼文のスクリプトの決まりに NG: の項目・書く場所の行・daihon-check と def-hash がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T11:26:01+09:00",
+          "def_hash": "sha256:cb7ab3c6e7c7de0eef9abd71dad126318df7e3b55251d5d110e8328819f0272d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-ng-line/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 依頼文のスクリプトの決まりに NG: の項目・書く場所の行・daihon-check と def-hash がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:02:57+09:00",
+          "def_hash": "sha256:cb7ab3c6e7c7de0eef9abd71dad126318df7e3b55251d5d110e8328819f0272d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-ng-line/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 依頼文のスクリプトの決まりに NG: の項目・書く場所の行・daihon-check と def-hash がある"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T11:26:01+09:00",
+        "at": "2026-12-08T12:29:25+09:00",
         "def_hash": "sha256:f72c591bb4a23eaa6282e8c54803b250e132ec6e514a2f30f5c456ca17227cab",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-ng-line/s2-c1.sh",
@@ -250,28 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T17:11:28+09:00",
-          "def_hash": "sha256:f72c591bb4a23eaa6282e8c54803b250e132ec6e514a2f30f5c456ca17227cab",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-ng-line/s2-c1.sh",
-            "exit_code": 0,
-            "log": "Kantoku/README.ja.md:121:- 落ちた理由の行: 再実行用スクリプトが落ちたとき、見張りは出力の中から失敗らしい行（頭が `NG`・`FAIL`・`ERROR` など）を選んで落ちた理由として出します。強いモデルへの依頼文の「スクリプトの決まり」には、落ちるときは原因を `NG:` で始まる 1 行で出すこと（出したあと続けても、すぐ終わってもよい）と、通ったときは `NG:` で始まる行を出さないことがあり（初回の検証・作り直し・切り分けのどの依頼文にも）、新しく書かれるスクリプトでは落ちた理由が原因の 1 行になります。既にあるスクリプトは書き直しません。\nKantoku/README.md:121:- Failure reason line: when a re-run script fails, the watch picks a failure-like line from its output (one whose head is `NG`, `FAIL`, `ERROR` and so on) as the reason. The script rules in the prompt for the strong model (first verification, regeneration and diagnosis alike) ask a failing script to print its cause on one line starting with `NG:` (it may go on or stop right after) and a passing script to print no line starting with `NG:`, so the reason of a newly written script that fails is its cause. Existing scripts are not rewritten.\nOK: 両方の README に NG: の決まりが書いてある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T17:40:11+09:00",
-          "def_hash": "sha256:f72c591bb4a23eaa6282e8c54803b250e132ec6e514a2f30f5c456ca17227cab",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-ng-line/s2-c1.sh",
-            "exit_code": 0,
-            "log": "Kantoku/README.ja.md:121:- 落ちた理由の行: 再実行用スクリプトが落ちたとき、見張りは出力の中から失敗らしい行（頭が `NG`・`FAIL`・`ERROR` など）を選んで落ちた理由として出します。強いモデルへの依頼文の「スクリプトの決まり」には、落ちるときは原因を `NG:` で始まる 1 行で出すこと（出したあと続けても、すぐ終わってもよい）と、通ったときは `NG:` で始まる行を出さないことがあり（初回の検証・作り直し・切り分けのどの依頼文にも）、新しく書かれるスクリプトでは落ちた理由が原因の 1 行になります。既にあるスクリプトは書き直しません。\nKantoku/README.md:121:- Failure reason line: when a re-run script fails, the watch picks a failure-like line from its output (one whose head is `NG`, `FAIL`, `ERROR` and so on) as the reason. The script rules in the prompt for the strong model (first verification, regeneration and diagnosis alike) ask a failing script to print its cause on one line starting with `NG:` (it may go on or stop right after) and a passing script to print no line starting with `NG:`, so the reason of a newly written script that fails is its cause. Existing scripts are not rewritten.\nOK: 両方の README に NG: の決まりが書いてある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -463,6 +441,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T10:37:49+09:00",
+          "def_hash": "sha256:f72c591bb4a23eaa6282e8c54803b250e132ec6e514a2f30f5c456ca17227cab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-ng-line/s2-c1.sh",
+            "exit_code": 0,
+            "log": "Kantoku/README.ja.md:121:- 落ちた理由の行: 再実行用スクリプトが落ちたとき、見張りは出力の中から失敗らしい行（頭が `NG`・`FAIL`・`ERROR` など）を選んで落ちた理由として出します。強いモデルへの依頼文の「スクリプトの決まり」には、落ちるときは原因を `NG:` で始まる 1 行で出すこと（出したあと続けても、すぐ終わってもよい）と、通ったときは `NG:` で始まる行を出さないことがあり（初回の検証・作り直し・切り分けのどの依頼文にも）、新しく書かれるスクリプトでは落ちた理由が原因の 1 行になります。既にあるスクリプトは書き直しません。\nKantoku/README.md:121:- Failure reason line: when a re-run script fails, the watch picks a failure-like line from its output (one whose head is `NG`, `FAIL`, `ERROR` and so on) as the reason. The script rules in the prompt for the strong model (first verification, regeneration and diagnosis alike) ask a failing script to print its cause on one line starting with `NG:` (it may go on or stop right after) and a passing script to print no line starting with `NG:`, so the reason of a newly written script that fails is its cause. Existing scripts are not rewritten.\nOK: 両方の README に NG: の決まりが書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T11:26:01+09:00",
+          "def_hash": "sha256:f72c591bb4a23eaa6282e8c54803b250e132ec6e514a2f30f5c456ca17227cab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-ng-line/s2-c1.sh",
+            "exit_code": 0,
+            "log": "Kantoku/README.ja.md:121:- 落ちた理由の行: 再実行用スクリプトが落ちたとき、見張りは出力の中から失敗らしい行（頭が `NG`・`FAIL`・`ERROR` など）を選んで落ちた理由として出します。強いモデルへの依頼文の「スクリプトの決まり」には、落ちるときは原因を `NG:` で始まる 1 行で出すこと（出したあと続けても、すぐ終わってもよい）と、通ったときは `NG:` で始まる行を出さないことがあり（初回の検証・作り直し・切り分けのどの依頼文にも）、新しく書かれるスクリプトでは落ちた理由が原因の 1 行になります。既にあるスクリプトは書き直しません。\nKantoku/README.md:121:- Failure reason line: when a re-run script fails, the watch picks a failure-like line from its output (one whose head is `NG`, `FAIL`, `ERROR` and so on) as the reason. The script rules in the prompt for the strong model (first verification, regeneration and diagnosis alike) ask a failing script to print its cause on one line starting with `NG:` (it may go on or stop right after) and a passing script to print no line starting with `NG:`, so the reason of a newly written script that fails is its cause. Existing scripts are not rewritten.\nOK: 両方の README に NG: の決まりが書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T12:02:57+09:00",
           "def_hash": "sha256:f72c591bb4a23eaa6282e8c54803b250e132ec6e514a2f30f5c456ca17227cab",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-ng-line/s2-c1.sh",
