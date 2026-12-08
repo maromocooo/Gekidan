@@ -45,6 +45,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-09: Issue #77（`kantoku spike run` が結果と試作の箱を commit せず、デーモンだけが回すプロジェクトでは、デーモンが「commit していない変更がある」で待ち続ける）を直す行を、リポジトリごとに 2 本にして originals-one-place のすぐあとに足し、詳細まで書いた（オーナー: 残りの 4 本より先）。spike-run-commit は Kantoku（設定で有効なら `kantoku spike run` が、自分が書いた結果・発見・試作の箱だけをその場で commit する）、new-spike-commit は Gekidan の入口（`gekidan new` が設定を有効にして書く）と README。形は approve-commit・new-approve-commit に合わせた。作る順は spike-run-commit →（とりまとめ役が Kantoku の dev に入れて push、CI が通り、`kantoku` を作り直す）→ new-spike-commit（after で縛った）。だれが commit するか、設定で有効にする形、設定のキーの名前は、代理の答えのお勧めで仮に決めた（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
 2026-12-09（2 回目）: linux-ci-pass（12/3 に書いた。チェック 11 個のうち落ちた 5 個）を、修正ループで作れる形に組み直した（とりまとめ役の依頼。分け方は代理の答え）。linux-ci-pass は push のあとに見張りだけで確かめる行にし（quick-start-ci と同じ扱い）、作る所を 3 本に分けて、そのすぐ上に置いた。作る順は一覧の並びのとおり kantoku-ci-test（Kantoku の CI でテストを回す。詳細まで書いた）→ readme-ci-badge（README の印。印のブランチをオーナーに聞くので未詳細）→ ci-result-record（CI の結果の記録の口。形をオーナーに聞くので未詳細）→（とりまとめ役が push して CI が通る）→ linux-ci-pass を見張る。linux-ci-pass は 3 本に after で縛った。要件の中身は変えず、変えたのは Sakka も `dev` を見ることと、`origin` を見なくてよい README の一文の確かめを作業中のフォルダで見る形にしたこと。くわしくは linux-ci-pass と kantoku-ci-test の詳細のメモ。
 2026-12-09（3 回目）: linux-leftover-check を入れて push したら、Kantoku の CI（Linux）で別のテストが 2 本落ちた（テストが、動かす機械に git の名義が設定されていることに頼っていた。とりまとめ役が確かめた事実）。直す行 kantoku-test-no-git-name を linux-leftover-check のすぐあとに足し、詳細まで書いた（とりまとめ役の依頼。要件とチェックは代理の答えの案のとおり）。linux-ci-pass をこの行にも after で縛った（push のあとの CI が通るにはこの直しが要るため）。ほかの行のチェックの文は変えていない。くわしくは詳細のメモ。
+2026-12-09（4 回目）: portable-scripts（12/3 に書いた。チェック 5 個のうち落ちた 4 個）を、linux-ci-pass と同じく、作る行ではなく見張りだけで確かめる行に組み直した（とりまとめ役の依頼。分け方は代理の答えをもとにした Sakka の判断）。作る所を 3 本に分けて、そのすぐ上に作る順に置いた: script-os-rule（Kantoku の強いモデルへの頼みに決まりを足す。詳細まで書いた）→ skill-os-rule（Sakka のスキルに決まりを足す。詳細まで書いた）→ own-scripts-no-mac-tools（いまあるチェックの文とスクリプトを直す。修正ループでは作れないので未詳細。やり方は portable-scripts の詳細のメモ）。要件の中身は変えていない。あわせて、オーナーが 12/8 夜に足すと決めた行 own-check-gekidan-target（gekidan をビルドするチェックが、作業中のフォルダと共有するビルドの置き場に書かない）を portable-scripts のすぐ下に置き、詳細まで書いた。この行も、開発役が直すコードは無く、Sakka がチェックの文を直して見張りの強いモデルがスクリプトを作り直す流れで作る。前からあるほかの行のチェックの文は変えていない。くわしくは各詳細のメモ。
 
 ## シナリオ
 
@@ -95,7 +96,16 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `linux-ci-pass` [P1] @solo-dev: push したあと、3 つの CI が Linux でビルドとテストまで通ったのを、README の印でも見る
   - risk: third-party-app
   - after: spike:headless-linux, kantoku-ci-test, linux-leftover-check, kantoku-test-no-git-name, readme-ci-badge, ci-result-record
+- `script-os-rule` [P2] @solo-dev: 見張りの強いモデルが書く再実行用スクリプトに、OS に依存するコマンドが入り込まない
+  - after: first-verify
+- `skill-os-rule` [P2] @solo-dev: Sakka が書くチェックの文に、OS に依存するコマンドが入り込まない
+  - after: write-script
+- `own-scripts-no-mac-tools` [P2] @solo-dev: Gekidan 自身の台本のチェックの文とスクリプトから macOS 専用の道具が外れ、要る所は別の OS で抜ける
+  - after: script-os-rule, skill-os-rule
 - `portable-scripts` [P2] @solo-dev: Gekidan 自身の台本の再実行用スクリプトが、macOS 専用のコマンドなしで Linux でも回る
+  - after: script-os-rule, skill-os-rule, own-scripts-no-mac-tools
+- `own-check-gekidan-target` [P1] @solo-dev: Gekidan 自身の台本を見張り直しても、gekidan をビルドするチェックが手元の実行ファイルを上書きしない
+  - after: copy-link-build-only, gekidan-build-info
 - `own-ci-watch` [P2] @solo-dev: Gekidan の CI が macOS で自分の台本をモデルなしで見張り、README の印で分かる
   - risk: third-party-app
   - after: spike:own-script-macos-ci
@@ -660,3 +670,5 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - readme-ci-badge: 作るのは Kantoku と Daihon の README の先頭に CI の印を足すこと（Sakka にはもうある）。印にどのブランチを付けるかをオーナーに聞いているので、答えが来てから詳細を書く。`third-party-app` は、印の画像が GitHub の表示に頼るため（印が passing を返すかは linux-ci-pass の s3-c2 で見る）。先行調査は headless-linux（可）を共有する。この行のチェックは、作業中のフォルダの README を読む形で書く（push の前に通るように）。
   - ci-result-record: linux-ci-pass の r6（CI の run を根拠にした結果を、人の確認とも強いモデルの確認とも見分けがつく形で、run の URL つきで記録する口）。だれが、どのコマンドで記録するか（人が run の URL を渡して打つのか、Kantoku が run を読んで付けるのか）が決まっていないので、オーナーに形を聞いてから詳細を書く。形式の仕様と共通の部品に足すなら、Daihon を直す行と、Kantoku・Sakka の指す commit を指し直す行の 2 段に分ける見込み（originals-one-place と同じ）。リスクフラグは、形が決まったら当てはめ直す（Kantoku が GitHub の run を読むなら `third-party-app`）。
 - linux-leftover-check（2026-12-09。とりまとめ役の依頼。要件とチェックの案は代理の答え）: kantoku-ci-test を入れて push したら、Kantoku の CI のテストの job が Linux で 2 本落ちた。その直しの行。Kantoku の dev が赤いあいだは Kantoku を変えるほかの行を入れられないので、先に作る（P1。一覧で kantoku-ci-test のすぐ下に置いた）。`third-party-app` と先行調査 headless-linux（可）は kantoku-ci-test に合わせた（直ったかが分かるのは GitHub Actions の Linux の run だけのため）。push のあとの CI の run は linux-ci-pass が見るので、linux-ci-pass の after にこの行を足した。くわしくは詳細のメモ。
+- portable-scripts の組み直し（2026-12-09。とりまとめ役の依頼。分け方は代理の答えをもとにした Sakka の判断）: 作る所の 3 本のうち、script-os-rule（r5 の中身）と skill-os-rule（r4 の中身）は修正ループで作れる。リポジトリが違うので 2 本にした（script-env-i-keep-marks と skill-env-i-form と同じ分け方）。互いに after で縛らない（どちらも文を足すだけで、先に入っても困らない）。own-scripts-no-mac-tools（r1〜r3・r6 の中身）は、直すのがチェックの文（Sakka）と再実行用スクリプト（見張りの強いモデル）だけなので、修正ループでは作れない。未詳細で置き、やり方は portable-scripts の詳細のメモに書いた。3 本ともリスクフラグの条件に当たらない（portable-scripts と同じく、文字列と手元の macOS の見張りで確かめる）。P2 は portable-scripts に合わせた。after の first-verify・write-script は、上に足す土台（強いモデルがスクリプトを書く作り、Sakka がチェックの文を書く作り）を示すためのもので、どちらも通っている。
+- own-check-gekidan-target（2026-12-09。オーナーの言葉は詳細のメモにそのまま写した）: P1 は代理の答えのお勧めのまま（判定の出し直しが減る）。置き場所は、オーナーの「順の 7 のあとに 1 本」のとおり、順の 7 の 5 本（copy-link-build-only → stale-on-testbed → first-verify → linux-ci-pass → portable-scripts）のあと。portable-scripts を分けた 3 本のうち own-scripts-no-mac-tools より先に作るかは、聞きたかったこと。リスクフラグの条件にはどれも当たらない。
