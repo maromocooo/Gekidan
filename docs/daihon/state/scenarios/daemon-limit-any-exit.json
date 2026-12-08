@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:37+09:00",
+        "at": "2026-12-09T08:03:41+09:00",
         "def_hash": "sha256:707488b7f344a8dc0ca30b75e0c89a8a2b30f2fa8382338dcc7bf953962cace0",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c1.sh",
@@ -53,19 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T15:36:29+09:00",
-          "def_hash": "sha256:707488b7f344a8dc0ca30b75e0c89a8a2b30f2fa8382338dcc7bf953962cace0",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .auto_fix.stopped.reason が agent_limit でない（null）（強いモデルの所見: 偽の claude が終了コード 0 で is_error:true の「FAKE-ERR-41a: hit your session limit」を返しても、デーモンは agent_limit で止まらなかった（.auto_fix.stopped は null で、開発役を 3 回呼び、session-handoff の failures は 3、agent_limit の知らせは無い）。2 回走らせて、どちらも同じ結果だった）",
-            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: .auto_fix.stopped.reason が agent_limit でない（null）\nNG: .auto_fix.stopped.detail に「hit your session limit」が無い（）\nNG: .auto_fix.stopped.detail に「FAKE-ERR-41a」が無い（）\nNG: .auto_fix.stopped.detail に「終了コード 0」が無い（）\nNG: session-handoff の failures が 0 でない（3 / [{\"scenario\":\"session-handoff\",\"failures\":3,\"stopped\":true}]）\nNG: $T/calls が 1 行でない（3 行）\nNG: 知らせに kind が auto_fix で data.reason が agent_limit の行が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -285,6 +272,26 @@
             "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:37+09:00",
+          "def_hash": "sha256:707488b7f344a8dc0ca30b75e0c89a8a2b30f2fa8382338dcc7bf953962cace0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:21+09:00",
+          "def_hash": "sha256:707488b7f344a8dc0ca30b75e0c89a8a2b30f2fa8382338dcc7bf953962cace0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -292,7 +299,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:44+09:00",
+        "at": "2026-12-09T08:03:48+09:00",
         "def_hash": "sha256:9b9fb32ccb51fa684931746e78ceaa4f100c6fdfc47c4e05b4bdfcbc19d740c6",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c2.sh",
@@ -339,18 +346,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T15:37:50+09:00",
-          "def_hash": "sha256:9b9fb32ccb51fa684931746e78ceaa4f100c6fdfc47c4e05b4bdfcbc19d740c6",
-          "evidence": {
-            "summary": "準備 L のうえで runs_per_day=1 にし、is_error:false の返事に「hit your session limit」を含めて回したところ、daily_limit まで待った後の st.json の .auto_fix.stopped は null、知らせには merge_blocked/session-handoff の行があり agent_limit と worker_failed の行は無く、session-handoff の failures は 1 だった（再実行用スクリプトを続けて 2 回走らせ、どちらも終了コード 0、約 6 秒）",
-            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -569,6 +564,26 @@
             "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:44+09:00",
+          "def_hash": "sha256:9b9fb32ccb51fa684931746e78ceaa4f100c6fdfc47c4e05b4bdfcbc19d740c6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:27+09:00",
+          "def_hash": "sha256:9b9fb32ccb51fa684931746e78ceaa4f100c6fdfc47c4e05b4bdfcbc19d740c6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -576,7 +591,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:46+09:00",
+        "at": "2026-12-09T08:03:50+09:00",
         "def_hash": "sha256:49a8f3df8149e9f459b0cae1c9d389374462a0ed8acc1f7903d24fdb2449f42a",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c3.sh",
@@ -623,19 +638,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T15:38:52+09:00",
-          "def_hash": "sha256:49a8f3df8149e9f459b0cae1c9d389374462a0ed8acc1f7903d24fdb2449f42a",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .auto_fix.stopped.reason が agent_limit でない（{\"reason\":\"worker_failed\",\"at\":\"2026-12-08T15:38:51+09:00\",\"detail\":\"開発役の CLI が終了コード 1 で終わりました。出力の最後:\\nFAKE-MSG-8b3 途中まで直した\\nFAKE-CX-77e: hit your usage （強いモデルの所見: 準備 L で Codex が上限の文を出して終了コード 1 で終わったとき、デーモンは agent_limit ではなく worker_failed で止まり、知らせも worker_failed だけだった（2 回とも同じ。既定の上限の文がまだ入っていないため））",
-            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c3.sh",
-            "exit_code": 1,
-            "log": "NG: .auto_fix.stopped.reason が agent_limit でない（{\"reason\":\"worker_failed\",\"at\":\"2026-12-08T15:38:51+09:00\",\"detail\":\"開発役の CLI が終了コード 1 で終わりました。出力の最後:\\nFAKE-MSG-8b3 途中まで直した\\nFAKE-CX-77e: hit your usage limit.\"}）\nNG: 知らせに data.reason が agent_limit の行が無い（reason の並び:   worker_failed ）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -855,6 +857,26 @@
             "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:46+09:00",
+          "def_hash": "sha256:49a8f3df8149e9f459b0cae1c9d389374462a0ed8acc1f7903d24fdb2449f42a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c3.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:30+09:00",
+          "def_hash": "sha256:49a8f3df8149e9f459b0cae1c9d389374462a0ed8acc1f7903d24fdb2449f42a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -862,7 +884,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:48+09:00",
+        "at": "2026-12-09T08:03:52+09:00",
         "def_hash": "sha256:e2212e8b9025f29947c717909fcda8d71ba60e9653efe74d26be457711198cbc",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c4.sh",
@@ -1129,6 +1151,26 @@
             "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c4.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:48+09:00",
+          "def_hash": "sha256:e2212e8b9025f29947c717909fcda8d71ba60e9653efe74d26be457711198cbc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c4.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:32+09:00",
+          "def_hash": "sha256:e2212e8b9025f29947c717909fcda8d71ba60e9653efe74d26be457711198cbc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s1-c4.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1136,7 +1178,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:54+09:00",
+        "at": "2026-12-09T08:03:58+09:00",
         "def_hash": "sha256:756c8b5208c859ef57bf42313ca9d204543c175165adeab9c9934e053ef7c0f6",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c1.sh",
@@ -1403,6 +1445,26 @@
             "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:54+09:00",
+          "def_hash": "sha256:756c8b5208c859ef57bf42313ca9d204543c175165adeab9c9934e053ef7c0f6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:38+09:00",
+          "def_hash": "sha256:756c8b5208c859ef57bf42313ca9d204543c175165adeab9c9934e053ef7c0f6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1410,7 +1472,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:59+09:00",
+        "at": "2026-12-09T08:04:03+09:00",
         "def_hash": "sha256:b87ac56ab4e2105881d3e2d1b346301d75b22909cbb6552280ac479254bb44cc",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c2.sh",
@@ -1677,6 +1739,26 @@
             "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:59+09:00",
+          "def_hash": "sha256:b87ac56ab4e2105881d3e2d1b346301d75b22909cbb6552280ac479254bb44cc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:43+09:00",
+          "def_hash": "sha256:b87ac56ab4e2105881d3e2d1b346301d75b22909cbb6552280ac479254bb44cc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s2-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1684,7 +1766,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:59+09:00",
+        "at": "2026-12-09T08:04:03+09:00",
         "def_hash": "sha256:0394733aff58a774298cc06c6cadd2b379d3ff82016184475fa78af14c6ab521",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s3-c1.sh",
@@ -1964,6 +2046,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T06:01:31+09:00",
+          "def_hash": "sha256:0394733aff58a774298cc06c6cadd2b379d3ff82016184475fa78af14c6ab521",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 英語と日本語の README の kantoku auto-fix の節に上限の文・agent_limit_patterns・[] がインラインコードで出ていて、既定とまだ確かめていないことが書いてある。英語の README のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:59+09:00",
+          "def_hash": "sha256:0394733aff58a774298cc06c6cadd2b379d3ff82016184475fa78af14c6ab521",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 英語と日本語の README の kantoku auto-fix の節に上限の文・agent_limit_patterns・[] がインラインコードで出ていて、既定とまだ確かめていないことが書いてある。英語の README のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:43+09:00",
           "def_hash": "sha256:0394733aff58a774298cc06c6cadd2b379d3ff82016184475fa78af14c6ab521",
           "evidence": {
             "script": "docs/daihon/state/scripts/daemon-limit-any-exit/s3-c1.sh",

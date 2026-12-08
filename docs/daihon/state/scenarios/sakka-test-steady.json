@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:26+09:00",
+        "at": "2026-12-09T08:03:30+09:00",
         "def_hash": "sha256:d54af2c27d74aa9018f79049a1f3c6ab6efadd1099d839f77b0910fea8e99a6e",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c1.sh",
@@ -54,30 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T14:12:17+09:00",
-          "def_hash": "sha256:d54af2c27d74aa9018f79049a1f3c6ab6efadd1099d839f77b0910fea8e99a6e",
-          "evidence": {
-            "summary": "新しい一時の CARGO_TARGET_DIR で 1 回ビルドし、--test cli の実行ファイルを 2 列で 40 回（本物の git を PATH の先頭に置いて）走らせ、cargo test を 1 回回したところ、cli1〜cli40=0・all=0 で、FAILED の行も名義が無いという文も無く、cli は各 46 passed・全部は合計 86 passed・ignored は全部 0（スクリプトは 2 回とも終了コード 0、46.0 秒と 44.8 秒）（置く前の確かめに通らなかったため書き直させた。1 回目: 時間が上限を超えた: かかった時間 1 回目 82.1 秒・2 回目 81.5 秒（置く前の時間の上限 60 秒を超えた））",
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c1.sh",
-            "exit_code": 0,
-            "log": "cli1=0\ncli2=0\ncli3=0\ncli4=0\ncli5=0\ncli6=0\ncli7=0\ncli8=0\ncli9=0\ncli10=0\ncli11=0\ncli12=0\ncli13=0\ncli14=0\ncli15=0\ncli16=0\ncli17=0\ncli18=0\ncli19=0\ncli20=0\ncli21=0\ncli22=0\ncli23=0\ncli24=0\ncli25=0\ncli26=0\ncli27=0\ncli28=0\ncli29=0\ncli30=0\ncli31=0\ncli32=0\ncli33=0\ncli34=0\ncli35=0\ncli36=0\ncli37=0\ncli38=0\ncli39=0\ncli40=0\nall=0\nOK: 40 回の --test cli と全部のテストが通り、passed（cli は各 46 以上、全部は合計 86）と ignored も期待どおり"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T14:40:31+09:00",
-          "def_hash": "sha256:d54af2c27d74aa9018f79049a1f3c6ab6efadd1099d839f77b0910fea8e99a6e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c1.sh",
-            "exit_code": 0,
-            "log": "cli1=0\ncli2=0\ncli3=0\ncli4=0\ncli5=0\ncli6=0\ncli7=0\ncli8=0\ncli9=0\ncli10=0\ncli11=0\ncli12=0\ncli13=0\ncli14=0\ncli15=0\ncli16=0\ncli17=0\ncli18=0\ncli19=0\ncli20=0\ncli21=0\ncli22=0\ncli23=0\ncli24=0\ncli25=0\ncli26=0\ncli27=0\ncli28=0\ncli29=0\ncli30=0\ncli31=0\ncli32=0\ncli33=0\ncli34=0\ncli35=0\ncli36=0\ncli37=0\ncli38=0\ncli39=0\ncli40=0\nall=0\nOK: 40 回の --test cli と全部のテストが通り、passed（cli は各 46 以上、全部は合計 86）と ignored も期待どおり"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -314,6 +290,28 @@
             "exit_code": 0,
             "log": "cli1=0\ncli2=0\ncli3=0\ncli4=0\ncli5=0\ncli6=0\ncli7=0\ncli8=0\ncli9=0\ncli10=0\ncli11=0\ncli12=0\ncli13=0\ncli14=0\ncli15=0\ncli16=0\ncli17=0\ncli18=0\ncli19=0\ncli20=0\ncli21=0\ncli22=0\ncli23=0\ncli24=0\ncli25=0\ncli26=0\ncli27=0\ncli28=0\ncli29=0\ncli30=0\ncli31=0\ncli32=0\ncli33=0\ncli34=0\ncli35=0\ncli36=0\ncli37=0\ncli38=0\ncli39=0\ncli40=0\nall=0\nOK: 40 回の --test cli と全部のテストが通り、passed（cli は各 46 以上、全部は合計 86）と ignored も期待どおり"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:26+09:00",
+          "def_hash": "sha256:d54af2c27d74aa9018f79049a1f3c6ab6efadd1099d839f77b0910fea8e99a6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c1.sh",
+            "exit_code": 0,
+            "log": "cli1=0\ncli2=0\ncli3=0\ncli4=0\ncli5=0\ncli6=0\ncli7=0\ncli8=0\ncli9=0\ncli10=0\ncli11=0\ncli12=0\ncli13=0\ncli14=0\ncli15=0\ncli16=0\ncli17=0\ncli18=0\ncli19=0\ncli20=0\ncli21=0\ncli22=0\ncli23=0\ncli24=0\ncli25=0\ncli26=0\ncli27=0\ncli28=0\ncli29=0\ncli30=0\ncli31=0\ncli32=0\ncli33=0\ncli34=0\ncli35=0\ncli36=0\ncli37=0\ncli38=0\ncli39=0\ncli40=0\nall=0\nOK: 40 回の --test cli と全部のテストが通り、passed（cli は各 46 以上、全部は合計 86）と ignored も期待どおり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:10+09:00",
+          "def_hash": "sha256:d54af2c27d74aa9018f79049a1f3c6ab6efadd1099d839f77b0910fea8e99a6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c1.sh",
+            "exit_code": 0,
+            "log": "cli1=0\ncli2=0\ncli3=0\ncli4=0\ncli5=0\ncli6=0\ncli7=0\ncli8=0\ncli9=0\ncli10=0\ncli11=0\ncli12=0\ncli13=0\ncli14=0\ncli15=0\ncli16=0\ncli17=0\ncli18=0\ncli19=0\ncli20=0\ncli21=0\ncli22=0\ncli23=0\ncli24=0\ncli25=0\ncli26=0\ncli27=0\ncli28=0\ncli29=0\ncli30=0\ncli31=0\ncli32=0\ncli33=0\ncli34=0\ncli35=0\ncli36=0\ncli37=0\ncli38=0\ncli39=0\ncli40=0\nall=0\nOK: 40 回の --test cli と全部のテストが通り、passed（cli は各 46 以上、全部は合計 86）と ignored も期待どおり"
+          }
         }
       ]
     },
@@ -321,7 +319,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:26+09:00",
+        "at": "2026-12-09T08:03:30+09:00",
         "def_hash": "sha256:cde19ccfceaa79b3abba4a53ea647bedd2c956c864bb6d4388608f9eba1876b9",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c2.sh",
@@ -369,29 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T14:12:17+09:00",
-          "def_hash": "sha256:cde19ccfceaa79b3abba4a53ea647bedd2c956c864bb6d4388608f9eba1876b9",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書く・消す・名前を変える所: 28 か所"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T14:40:31+09:00",
-          "def_hash": "sha256:cde19ccfceaa79b3abba4a53ea647bedd2c956c864bb6d4388608f9eba1876b9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書く・消す・名前を変える所: 28 か所"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -628,6 +603,28 @@
             "exit_code": 0,
             "log": "書く・消す・名前を変える所: 28 か所"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:26+09:00",
+          "def_hash": "sha256:cde19ccfceaa79b3abba4a53ea647bedd2c956c864bb6d4388608f9eba1876b9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書く・消す・名前を変える所: 28 か所"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:10+09:00",
+          "def_hash": "sha256:cde19ccfceaa79b3abba4a53ea647bedd2c956c864bb6d4388608f9eba1876b9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書く・消す・名前を変える所: 28 か所"
+          }
         }
       ]
     },
@@ -635,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:26+09:00",
+        "at": "2026-12-09T08:03:30+09:00",
         "def_hash": "sha256:1789103a60d9ac909141881d0c5a86fc7ec9210fcb4612bc1f869c4719f149a0",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c3.sh",
@@ -683,30 +680,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T14:12:37+09:00",
-          "def_hash": "sha256:1789103a60d9ac909141881d0c5a86fc7ec9210fcb4612bc1f869c4719f149a0",
-          "evidence": {
-            "summary": "リポジトリのルートで 3 つのコマンドを実行し、`ci=0`（Sakka/.github/workflows/ci.yml は ea2ac44 から変わっていない）、grep は 1 行も出さずに `grep=1`、`ls -a Sakka` に `.cargo` は無かった。再実行用スクリプト .kantoku/verify/drafts/sakka-test-steady/s1-c3.sh は文法・書き方の検査を通り、続けて 2 回走らせてどちらも終了コード 0（約 0 秒）だった。",
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c3.sh",
-            "exit_code": 0,
-            "log": "ci=0\ngrep=1"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T14:40:32+09:00",
-          "def_hash": "sha256:1789103a60d9ac909141881d0c5a86fc7ec9210fcb4612bc1f869c4719f149a0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c3.sh",
-            "exit_code": 0,
-            "log": "ci=0\ngrep=1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -943,6 +916,28 @@
             "exit_code": 0,
             "log": "ci=0\ngrep=1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:26+09:00",
+          "def_hash": "sha256:1789103a60d9ac909141881d0c5a86fc7ec9210fcb4612bc1f869c4719f149a0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c3.sh",
+            "exit_code": 0,
+            "log": "ci=0\ngrep=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:10+09:00",
+          "def_hash": "sha256:1789103a60d9ac909141881d0c5a86fc7ec9210fcb4612bc1f869c4719f149a0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c3.sh",
+            "exit_code": 0,
+            "log": "ci=0\ngrep=1"
+          }
         }
       ]
     },
@@ -950,7 +945,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:27+09:00",
+        "at": "2026-12-09T08:03:31+09:00",
         "def_hash": "sha256:b29f9daa916044b18bd77ffc964ccc2da3d79ca1b7e1232175f678496d8ab7f7",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c4.sh",
@@ -998,30 +993,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T14:13:34+09:00",
-          "def_hash": "sha256:b29f9daa916044b18bd77ffc964ccc2da3d79ca1b7e1232175f678496d8ab7f7",
-          "evidence": {
-            "summary": "Sakka の tests の ea2ac44 との差分は cli.rs の test_gitconfig() の書き換え（1 回だけ・別名で書いてから名前を変える）だけで、#[test] の名前は cli.rs の 46 個と readme.rs の 2 個が全部残り、assert を消す・期待を緩める変更は無かった",
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c4.sh",
-            "exit_code": 0,
-            "log": "ok: ea2ac44 のテスト名は全部残っており、tests の差分に assert を消す・期待を緩める変更は無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T14:40:32+09:00",
-          "def_hash": "sha256:b29f9daa916044b18bd77ffc964ccc2da3d79ca1b7e1232175f678496d8ab7f7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c4.sh",
-            "exit_code": 0,
-            "log": "ok: ea2ac44 のテスト名は全部残っており、tests の差分に assert を消す・期待を緩める変更は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1252,6 +1223,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T06:00:59+09:00",
+          "def_hash": "sha256:b29f9daa916044b18bd77ffc964ccc2da3d79ca1b7e1232175f678496d8ab7f7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c4.sh",
+            "exit_code": 0,
+            "log": "ok: ea2ac44 のテスト名は全部残っており、tests の差分に assert を消す・期待を緩める変更は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:27+09:00",
+          "def_hash": "sha256:b29f9daa916044b18bd77ffc964ccc2da3d79ca1b7e1232175f678496d8ab7f7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c4.sh",
+            "exit_code": 0,
+            "log": "ok: ea2ac44 のテスト名は全部残っており、tests の差分に assert を消す・期待を緩める変更は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:10+09:00",
           "def_hash": "sha256:b29f9daa916044b18bd77ffc964ccc2da3d79ca1b7e1232175f678496d8ab7f7",
           "evidence": {
             "script": "docs/daihon/state/scripts/sakka-test-steady/s1-c4.sh",

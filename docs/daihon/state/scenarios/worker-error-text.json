@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:28+09:00",
+        "at": "2026-12-09T08:03:32+09:00",
         "def_hash": "sha256:9313efa55cbb1bc4c8f5655036ad0bf077b4b519771b4cb8d739a8e26b8e8dba",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-error-text/s1-c1.sh",
@@ -54,31 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T14:52:59+09:00",
-          "def_hash": "sha256:9313efa55cbb1bc4c8f5655036ad0bf077b4b519771b4cb8d739a8e26b8e8dba",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: worker_error_text に FAKE-ERR-41a が無い（null）（強いモデルの所見: calls は 1 行、worker_exit_code は 0、標準出力の節に FAKE-ERR-41a があったが、out.json の attempts[0] に worker_error_text の欄が無く（null）、ログにも「## CLI のエラー」の見出しが無い（Kantoku のソースにもまだ実装が無い））",
-            "script": "docs/daihon/state/scripts/worker-error-text/s1-c1.sh",
-            "exit_code": 1,
-            "log": "…みます）。\n\n## 終わったと言う前に: 再実行用スクリプトを走らせる\n\n終わったと言う前に、担当シナリオの再実行用スクリプト（見張り役が残したもの）を、リポジトリのルートで自分で走らせてください。モデルは使わず、台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\n\n\n## 標準出力\n\nFAKE-ERR-41a: hit your session limit\n\n## 標準エラー"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T14:58:40+09:00",
-          "def_hash": "sha256:9313efa55cbb1bc4c8f5655036ad0bf077b4b519771b4cb8d739a8e26b8e8dba",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/worker-error-text/s1-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -315,6 +290,28 @@
             "exit_code": 0,
             "log": "kantoku fix の終了コード: 1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:28+09:00",
+          "def_hash": "sha256:9313efa55cbb1bc4c8f5655036ad0bf077b4b519771b4cb8d739a8e26b8e8dba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:12+09:00",
+          "def_hash": "sha256:9313efa55cbb1bc4c8f5655036ad0bf077b4b519771b4cb8d739a8e26b8e8dba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1"
+          }
         }
       ]
     },
@@ -322,12 +319,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:31+09:00",
+        "at": "2026-12-09T08:03:35+09:00",
         "def_hash": "sha256:58d86e2aa828b540a9cd4072938e4dbcd4a56b3ed9a9823a5e2a56698aa796eb",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-error-text/s1-c2.sh",
           "exit_code": 0,
-          "log": "kantoku fix の終了コード（try-wet.1mzNpH）: 0\nkantoku fix の終了コード（try-wet.NMHDiP）: 0",
+          "log": "kantoku fix の終了コード（try-wet.TLBNiy）: 0\nkantoku fix の終了コード（try-wet.TA0zBd）: 0",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -370,31 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T14:54:05+09:00",
-          "def_hash": "sha256:58d86e2aa828b540a9cd4072938e4dbcd4a56b3ed9a9823a5e2a56698aa796eb",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: T2 の worker_error_text が空の文字列でない（型: null、値: null）（強いモデルの所見: 準備 E を 2 回して kantoku fix --json を走らせたところ、T2 の attempts[0].worker_error_text が空の文字列ではなく null で、ログに「## CLI のエラー」の見出しが無かった（Kantoku のソースにまだ実装が無い）。「## 標準出力」に FAKE-OK-5d2 は残っていた）",
-            "script": "docs/daihon/state/scripts/worker-error-text/s1-c2.sh",
-            "exit_code": 1,
-            "log": "…言う前に: 再実行用スクリプトを走らせる\n\n終わったと言う前に、担当シナリオの再実行用スクリプト（見張り役が残したもの）を、リポジトリのルートで自分で走らせてください。モデルは使わず、台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\n\n\n## 標準出力\n\nFAKE-OK-5d2: hit your session limit の話を README に書いた\n\n## 標準エラー"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T14:58:45+09:00",
-          "def_hash": "sha256:58d86e2aa828b540a9cd4072938e4dbcd4a56b3ed9a9823a5e2a56698aa796eb",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/worker-error-text/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード（try-wet.Q2jqsd）: 0\nkantoku fix の終了コード（try-wet.NvCgg6）: 0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -631,6 +603,28 @@
             "exit_code": 0,
             "log": "kantoku fix の終了コード（try-wet.jxBNpS）: 0\nkantoku fix の終了コード（try-wet.M6YPh8）: 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:31+09:00",
+          "def_hash": "sha256:58d86e2aa828b540a9cd4072938e4dbcd4a56b3ed9a9823a5e2a56698aa796eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード（try-wet.1mzNpH）: 0\nkantoku fix の終了コード（try-wet.NMHDiP）: 0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:14+09:00",
+          "def_hash": "sha256:58d86e2aa828b540a9cd4072938e4dbcd4a56b3ed9a9823a5e2a56698aa796eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード（try-wet.1K8861）: 0\nkantoku fix の終了コード（try-wet.2s1FCA）: 0"
+          }
         }
       ]
     },
@@ -638,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T06:52:32+09:00",
+        "at": "2026-12-09T08:03:36+09:00",
         "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
@@ -686,19 +680,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T14:59:32+09:00",
-          "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
-          "evidence": {
-            "summary": "準備 E のあと偽の codex（4 行を出して終了コード 1）で `kantoku fix --worker codex --json` を実行した。`worker_exit_code` は 1。`worker_error_text` には FAKE-CX-77e があり、FAKE-MSG-8b3 は無かった。ログの「## CLI のエラー」の節には FAKE-CX-77e があり FAKE-MSG-8b3 は無く、「## 標準出力」の節には FAKE-MSG-8b3 があり FAKE-CX-77e は無かった。再実行用スクリプト（.kantoku/verify/drafts/worker-error-text/s2-c1.sh）は検査を通り、続けて 2 回走らせてどちらも終了コード 0、1 回あたり約 1 秒だった。",
-            "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -929,6 +910,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T06:01:04+09:00",
+          "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T06:52:32+09:00",
+          "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:32:16+09:00",
           "def_hash": "sha256:878019ff3d805a2c96dd64bde5b81a428b637add37a5ce67ce99d8f48c728bc8",
           "evidence": {
             "script": "docs/daihon/state/scripts/worker-error-text/s2-c1.sh",
