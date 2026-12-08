@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T16:12:48+09:00",
+        "at": "2026-12-08T17:05:40+09:00",
         "def_hash": "sha256:edfa31c69cdf0f41053bec8e9ca7dd4883873f8614716cbcb42eae4b04fd1a2e",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-busy-refuse/s1-c1.sh",
@@ -15,17 +15,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T23:32:06+09:00",
-          "def_hash": "sha256:edfa31c69cdf0f41053bec8e9ca7dd4883873f8614716cbcb42eae4b04fd1a2e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s1-c1.sh",
-            "exit_code": 0,
-            "log": "brief: exit=75\nwrite: exit=75\nデーモンが修正ループを回しているので、台本を書き始めません（シナリオ: session-handoff、終わる見込み: 2026-12-06T23:59:00+09:00、印: .kantoku/auto-fix-running.json）。終わってから打ち直してください"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +223,17 @@
             "exit_code": 0,
             "log": "brief: exit=75\nwrite: exit=75\nデーモンが修正ループを回しているので、台本を書き始めません（シナリオ: session-handoff、終わる見込み: 2026-12-06T23:59:00+09:00、印: .kantoku/auto-fix-running.json）。終わってから打ち直してください"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T16:12:48+09:00",
+          "def_hash": "sha256:edfa31c69cdf0f41053bec8e9ca7dd4883873f8614716cbcb42eae4b04fd1a2e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s1-c1.sh",
+            "exit_code": 0,
+            "log": "brief: exit=75\nwrite: exit=75\nデーモンが修正ループを回しているので、台本を書き始めません（シナリオ: session-handoff、終わる見込み: 2026-12-06T23:59:00+09:00、印: .kantoku/auto-fix-running.json）。終わってから打ち直してください"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T16:12:49+09:00",
+        "at": "2026-12-08T17:05:41+09:00",
         "def_hash": "sha256:71cb1a8412e81f22546a4efa7de372318bb9a0ad6fbe948e277e8de8aca23bea",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-busy-refuse/s1-c2.sh",
@@ -250,17 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T23:32:07+09:00",
-          "def_hash": "sha256:71cb1a8412e81f22546a4efa7de372318bb9a0ad6fbe948e277e8de8aca23bea",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s1-c2.sh",
-            "exit_code": 0,
-            "log": "summary: exit=0\nsessions: exit=0\nvalidate: exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +458,17 @@
             "exit_code": 0,
             "log": "summary: exit=0\nsessions: exit=0\nvalidate: exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T16:12:49+09:00",
+          "def_hash": "sha256:71cb1a8412e81f22546a4efa7de372318bb9a0ad6fbe948e277e8de8aca23bea",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s1-c2.sh",
+            "exit_code": 0,
+            "log": "summary: exit=0\nsessions: exit=0\nvalidate: exit=0"
+          }
         }
       ]
     },
@@ -476,26 +476,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T16:12:49+09:00",
+        "at": "2026-12-08T17:05:42+09:00",
         "def_hash": "sha256:1e28351ef714aaa9e963571c390b8ffa635251d1b76b48e3baa6a6af212bb72a",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-busy-refuse/s2-c1.sh",
           "exit_code": 0,
-          "log": "brief: exit=0\nSakka: `sh` を対話なしで 1 回だけ起動します（問答 20261208-071249-7d30）。終わったら形式チェックと今回の差分を出します。\n── Sakka の締め ──\ndaihon/scenarios.md:10: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（起動の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n台本の変更を commit しました: e1bb6c0 sakka: session-rename（brief）（push はしていません）\n聞きたかったこと: なし\n問答の記録: $TMPDIR/tmp.tfSTYHw1Mr/app/.daihon/sakka/sessions/20261208-071249-7d30"
+          "log": "brief: exit=0\nSakka: `sh` を対話なしで 1 回だけ起動します（問答 20261208-080541-4fed）。終わったら形式チェックと今回の差分を出します。\n── Sakka の締め ──\ndaihon/scenarios.md:10: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（起動の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n台本の変更を commit しました: 72487b8 sakka: session-rename（brief）（push はしていません）\n聞きたかったこと: なし\n問答の記録: $TMPDIR/tmp.t6rt4Hf934/app/.daihon/sakka/sessions/20261208-080541-4fed"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T23:32:07+09:00",
-          "def_hash": "sha256:1e28351ef714aaa9e963571c390b8ffa635251d1b76b48e3baa6a6af212bb72a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s2-c1.sh",
-            "exit_code": 0,
-            "log": "brief: exit=0\nSakka: `sh` を対話なしで 1 回だけ起動します（問答 20261207-143207-7326）。終わったら形式チェックと今回の差分を出します。\n── Sakka の締め ──\ndaihon/scenarios.md:10: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（起動の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n台本の変更を commit しました: 452154a sakka: session-rename（brief）（push はしていません）\n聞きたかったこと: なし\n問答の記録: $TMPDIR/tmp.GBMvdnigME/app/.daihon/sakka/sessions/20261207-143207-7326"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -704,6 +693,17 @@
             "exit_code": 0,
             "log": "brief: exit=0\nSakka: `sh` を対話なしで 1 回だけ起動します（問答 20261208-062014-a59b）。終わったら形式チェックと今回の差分を出します。\n── Sakka の締め ──\ndaihon/scenarios.md:10: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（起動の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n台本の変更を commit しました: 847ef59 sakka: session-rename（brief）（push はしていません）\n聞きたかったこと: なし\n問答の記録: $TMPDIR/tmp.rV8ctia5TS/app/.daihon/sakka/sessions/20261208-062014-a59b"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T16:12:49+09:00",
+          "def_hash": "sha256:1e28351ef714aaa9e963571c390b8ffa635251d1b76b48e3baa6a6af212bb72a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s2-c1.sh",
+            "exit_code": 0,
+            "log": "brief: exit=0\nSakka: `sh` を対話なしで 1 回だけ起動します（問答 20261208-071249-7d30）。終わったら形式チェックと今回の差分を出します。\n── Sakka の締め ──\ndaihon/scenarios.md:10: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ（起動の前と比べて）:\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。\n台本の変更を commit しました: e1bb6c0 sakka: session-rename（brief）（push はしていません）\n聞きたかったこと: なし\n問答の記録: $TMPDIR/tmp.tfSTYHw1Mr/app/.daihon/sakka/sessions/20261208-071249-7d30"
+          }
         }
       ]
     },
@@ -711,7 +711,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T16:12:50+09:00",
+        "at": "2026-12-08T17:05:42+09:00",
         "def_hash": "sha256:12ebd916ce23cb5eecfe6b94b5d035e389633b69eb65c7d44fe9e4f0a5e737b1",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-busy-refuse/s3-c1.sh",
@@ -720,17 +720,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T23:32:07+09:00",
-          "def_hash": "sha256:12ebd916ce23cb5eecfe6b94b5d035e389633b69eb65c7d44fe9e4f0a5e737b1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 両方の README に auto-fix-running.json と 75 を含む段落があり、英語の README のコードブロック外にかなが無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -933,6 +922,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-08T15:20:15+09:00",
+          "def_hash": "sha256:12ebd916ce23cb5eecfe6b94b5d035e389633b69eb65c7d44fe9e4f0a5e737b1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-busy-refuse/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README に auto-fix-running.json と 75 を含む段落があり、英語の README のコードブロック外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T16:12:50+09:00",
           "def_hash": "sha256:12ebd916ce23cb5eecfe6b94b5d035e389633b69eb65c7d44fe9e4f0a5e737b1",
           "evidence": {
             "script": "docs/daihon/state/scripts/sakka-busy-refuse/s3-c1.sh",
