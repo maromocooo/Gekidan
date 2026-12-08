@@ -12,12 +12,12 @@ Gekidan 自身の台本には Sakka のテストを回すチェックがある�
 - r1: Sakka のテストが、全部のテストで共有するファイル（いまは git の設定ファイル `sakka-test.gitconfig`）を、テストが走っているあいだに書き直さない。テストが起動する `sakka` や `git` が読む git の設定は、いつも名義の入った完全な中身として読める。共有のファイルを書き直す同じ作りの所がほかにあれば、それも対象
 - r2: 使う人の `~/.gitconfig` を拾わない作り（`GIT_CONFIG_GLOBAL` にテスト用の設定を指定し、`GIT_CONFIG_NOSYSTEM=1` を付ける）と、名義なしを試すテストが `GIT_CONFIG_GLOBAL=/dev/null` で上書きする作りは残す
 - r3: 手元で、並列のまま Sakka のテストを続けて何度回しても、全部通る
-- r4: テストを飛ばす・減らす・1 本ずつ走らせる・確かめる中身を弱める形で通すのではない。いまのテスト（`tests/cli.rs` の 49 個を含む全部で 86 個）がそのまま並列で走る。CI の仕事（`Sakka/.github/workflows/ci.yml`）は変えない
+- r4: テストを飛ばす・減らす・1 本ずつ走らせる・確かめる中身を弱める形で通すのではない。いまのテスト（`tests/cli.rs` の 46 個を含む全部で 86 個）がそのまま並列で走る。CI の仕事（`Sakka/.github/workflows/ci.yml`）は変えない
 
 ## ステップ
 
 ### Step 1: Sakka のテストが、並列でもたまに落ちない
-- [auto] s1-c1: リポジトリのルートで、環境に `RUST_TEST_THREADS` が無い状態で `T=$(mktemp -d)` のあと、`cd Sakka && for i in $(seq 1 40); do CARGO_TARGET_DIR="$T" cargo test --offline --locked --test cli > "$T/cli-$i.txt" 2>&1; echo "cli$i=$?"; done` を実行し、続けて `CARGO_TARGET_DIR="$T" cargo test --offline --locked > "$T/all.txt" 2>&1; echo "all=$?"` を実行する → `cli1=0` から `cli40=0` までの 40 行と `all=0` が出る。41 個の出力のどれにも `FAILED` の行と「git の名前とメールが設定されていない」「git のメールが設定されていない」の文が無い。どの `$T/cli-<n>.txt` も `test result: ok.` の行の passed が 49 以上で、`$T/all.txt` は `test result: ok.` の行の passed を足すと 86 以上。どの `test result:` の行も ignored が 0
+- [auto] s1-c1: リポジトリのルートで、環境に `RUST_TEST_THREADS` が無い状態で `T=$(mktemp -d)` のあと、`cd Sakka && for i in $(seq 1 40); do CARGO_TARGET_DIR="$T" cargo test --offline --locked --test cli > "$T/cli-$i.txt" 2>&1; echo "cli$i=$?"; done` を実行し、続けて `CARGO_TARGET_DIR="$T" cargo test --offline --locked > "$T/all.txt" 2>&1; echo "all=$?"` を実行する → `cli1=0` から `cli40=0` までの 40 行と `all=0` が出る。41 個の出力のどれにも `FAILED` の行と「git の名前とメールが設定されていない」「git のメールが設定されていない」の文が無い。どの `$T/cli-<n>.txt` も `test result: ok.` の行の passed が 46 以上で、`$T/all.txt` は `test result: ok.` の行の passed を足すと 86 以上。どの `test result:` の行も ignored が 0
   - covers: r3, r4
   - title: Sakka のテストを並列のまま 40 回続けて回し、全部通る
 - [auto] s1-c2: `Sakka/tests/cli.rs` と `Sakka/tests/readme.rs` を全部読み、テストの中でファイルを書く・消す・名前を変える所を全部洗い出す（`fs::write`・`File::create`・`fs::remove_file`・`fs::rename`・`fs::copy` などを起点に、補助の関数の中も含める）→ どの所も、書く先が「そのテストだけの一時フォルダの中」か、「全部のテストで共有するが、テストが走っているあいだに中身が空や書きかけに見えることが起こりえない形」になっている。たとえば、共有のファイルを最初の 1 回だけ書いてから使う、別の名前で書き終えてから名前を変えて置く、テストごとに別のファイルにする、のどれか、または同じ効果のある別のやり方。`sakka` と `git` を起動する補助の関数は、今も `GIT_CONFIG_GLOBAL` にテスト用の設定（名義の入ったもの）を指定して `GIT_CONFIG_NOSYSTEM=1` を付け、名義なしを試すテストは今も `GIT_CONFIG_GLOBAL` を `/dev/null` にしている。漏れた所が無い
@@ -42,6 +42,8 @@ Gekidan 自身の台本には Sakka のテストを回すチェックがある�
 - **CI の run の結果はチェックにしない**（gekidan-test-steady と同じ理由）: run は push のあとにしか出ず、修正ループの開発役は commit も push もしないため。とりまとめ役が merge して push したあとに Sakka の CI の run を見て、run の URL を添えて報告する（人の確認として記録しない）。
 - **Kantoku と Daihon のテストは調べていない**（代理の答え。聞きたかったこととして出した）: 同じ作り（共有のファイルをテストのたびに書き直す）があるかは、この行の範囲に入れていない。
 - 気づいたこと（確かめていない）: Sakka のテストも、偽のエージェントのシェルスクリプトを書いてすぐ `sakka` に起動させている（`write_script`）。gekidan-test-steady で見当をつけた Linux の「Text file busy」と同じ作りかもしれないが、今回の落ち方（名義が無い）とは別で、まだ見ていないので、この行には入れていない。
+- **テストの数を直した**（12/8。とりまとめ役が確かめた事実）: 最初に書いた「`tests/cli.rs` に 49 個」はとりまとめ役の数え違いで、`ea2ac44` の `tests/cli.rs` の `#[test]` は 46 個（ほかに `tests/readme.rs` が 2 個、`src/` の中が 38 個で、全部で 86 個）。修正ループの開発役が台本の側の食い違いと報告して止まった（発見 `f-20261208-sakka-test-steady-stuck-1`）。r4 の数と s1-c1 の `--test cli` の passed の下限を 46 に直した。全部で 86 個はそのまま。ほかの期待とチェックは変えていない。
 
 ## 変更の要約
 - 2026-12-08: Sakka のテストがテストどうしの干渉でたまに落ちない直しの確かめを書いた
+- 2026-12-08: 結合テストの数の数え違いを直した（49 個でなく 46 個。全部で 86 個は同じ）
