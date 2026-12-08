@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:55+09:00",
+        "at": "2026-12-09T05:16:58+09:00",
         "def_hash": "sha256:5777f30214c555e5da26a92b9d73ce73a5bbcf2ce4d68fbe5d7963713caba41f",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s1-c1.sh",
@@ -54,42 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T10:59:06+09:00",
-          "def_hash": "sha256:5777f30214c555e5da26a92b9d73ce73a5bbcf2ce4d68fbe5d7963713caba41f",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: commit の数が 2 でない（1）（強いモデルの所見: [commit] approvals = true を足した写しで daihon approve persona two-machine-dev は exit=0 で承認済みになったが、commit の数は 1 のまま（HEAD は t|base）で approvals.json は未 commit の変更として残り、out.txt に commit の id もパスも無い（Daihon の CLI のソースに [commit] の設定を読む所が無い））",
-            "script": "docs/daihon/state/scripts/approve-commit/s1-c1.sh",
-            "exit_code": 1,
-            "log": "…した（中身が変わったら未承認に戻ります）\n--- git status ---\n M daihon/state/approvals.json\n M daihon/triage.md\nA  notes.txt\n--- daihon status ---\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:05:04+09:00",
-          "def_hash": "sha256:5777f30214c555e5da26a92b9d73ce73a5bbcf2ce4d68fbe5d7963713caba41f",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/approve-commit/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:35:15+09:00",
-          "def_hash": "sha256:5777f30214c555e5da26a92b9d73ce73a5bbcf2ce4d68fbe5d7963713caba41f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/approve-commit/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -315,6 +279,39 @@
             "exit_code": 0,
             "log": "exit=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:55+09:00",
+          "def_hash": "sha256:5777f30214c555e5da26a92b9d73ce73a5bbcf2ce4d68fbe5d7963713caba41f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:40+09:00",
+          "def_hash": "sha256:5777f30214c555e5da26a92b9d73ce73a5bbcf2ce4d68fbe5d7963713caba41f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:04+09:00",
+          "def_hash": "sha256:5777f30214c555e5da26a92b9d73ce73a5bbcf2ce4d68fbe5d7963713caba41f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
         }
       ]
     },
@@ -322,7 +319,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:55+09:00",
+        "at": "2026-12-09T05:16:58+09:00",
         "def_hash": "sha256:55e1544cc65293ed4392d815afdf54da45987c6399b07650efe75863f68dba46",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s1-c2.sh",
@@ -370,42 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T10:59:45+09:00",
-          "def_hash": "sha256:55e1544cc65293ed4392d815afdf54da45987c6399b07650efe75863f68dba46",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: git ls-files の出力が daihon/state/approvals.json でない（）（強いモデルの所見: 準備 A（`approvals.json` を消してから `git add -A`）のあと `daihon approve persona solo-dev` を打つと `exit=0` で、ほかの期待はどれも満たされなかった。`git ls-files daihon/state/approvals.json` は空、HEAD の commit は準備の base のまま（多くのファイルを含む）、`git status --porcelain` に `?? daihon/state/approvals.json` が残った。ブランチは `dev` だった。`out.txt` は「ペルソナ `solo-dev` を承認しました」だけで、commit のことは何も出ていない。Daihon のソース（dev の先頭 d6348aa）にも `[commit]`・`approvals = true` の扱いがまだ無く、機能が入っていないので落ちた。再実行用スクリプト `.kantoku/verify/drafts/approve-commit/s1-c2.sh` は検査（bash -n、ASCII でない文字の検査、目印の検査）を通し、続けて 2 回走らせて 2 回とも終了コード 1（1 秒未満）だった。）",
-            "script": "docs/daihon/state/scripts/approve-commit/s1-c2.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: git ls-files の出力が daihon/state/approvals.json でない（）\nNG: HEAD の commit のファイルが daihon/state/approvals.json だけでない（.daihon.toml daihon/personas/solo-dev.md daihon/personas/two-machine-dev.md daihon/scenarios.md daihon/scenarios/done-notify.md daihon/scenarios/hotkey-resume.md daihon/scenarios/session-handoff.md daihon/scenarios/session-start.md daihon/spec.md daihon/spikes/global-hotkey.md daihon/spikes/notify-permission.md daihon/state/findings/f-20261201-notify-permission-1.json daihon/state/findings/f-20261202-session-handoff-1.json daihon/state/findings/f-20261202-session-start-1.json daihon/state/scenarios/done-notify.json daihon/state/scenarios/session-handoff.json daihon/state/scenarios/session-start.json daihon/state/scripts/done-notify/s1-c2.sh daihon/state/scripts/done-notify/s2-c1.sh daihon/state/scripts/session-handoff/s1-c1.sh daihon/state/scripts/session-handoff/s1-c2.sh daihon/state/scripts/session-handoff/s2-c1.sh daihon/state/scripts/session-start/s1-c1.sh daihon/state/scripts/session-start/s1-c2.sh daihon/state/spikes/notify-permission.json daihon/triage.md ）\nNG: git status --porcelain の出力が空でない（?? daihon/state/approvals.json ）\n--- out.txt ---\nペルソナ `solo-dev` を承認しました（中身が変わったら未承認に戻ります）\n--- git status ---\n?? daihon/state/approvals.json"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:05:05+09:00",
-          "def_hash": "sha256:55e1544cc65293ed4392d815afdf54da45987c6399b07650efe75863f68dba46",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/approve-commit/s1-c2.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:35:16+09:00",
-          "def_hash": "sha256:55e1544cc65293ed4392d815afdf54da45987c6399b07650efe75863f68dba46",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/approve-commit/s1-c2.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -631,6 +592,39 @@
             "exit_code": 0,
             "log": "exit=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:55+09:00",
+          "def_hash": "sha256:55e1544cc65293ed4392d815afdf54da45987c6399b07650efe75863f68dba46",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:41+09:00",
+          "def_hash": "sha256:55e1544cc65293ed4392d815afdf54da45987c6399b07650efe75863f68dba46",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:04+09:00",
+          "def_hash": "sha256:55e1544cc65293ed4392d815afdf54da45987c6399b07650efe75863f68dba46",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
         }
       ]
     },
@@ -638,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:56+09:00",
+        "at": "2026-12-09T05:16:59+09:00",
         "def_hash": "sha256:83974b403bc1db2847597360162c18269ee757b43763e5b856c14776e142ff6b",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s2-c1.sh",
@@ -686,30 +680,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T11:05:58+09:00",
-          "def_hash": "sha256:83974b403bc1db2847597360162c18269ee757b43763e5b856c14776e142ff6b",
-          "evidence": {
-            "summary": "設定なしと approvals = \"yes\" の 2 つの準備で、どちらも exit=0、commit の数は 1 のまま、git status に daihon/state/approvals.json の行があり、st=0 で two-machine-dev が承認済み、out.txt に daihon/state/approvals.json と git commit のコマンドが出た（再実行用スクリプトは検査を通り、続けて 2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c1.sh",
-            "exit_code": 0,
-            "log": "(a) exit=0\n(a) st=0\n(b) exit=0\n(b) st=0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:35:16+09:00",
-          "def_hash": "sha256:83974b403bc1db2847597360162c18269ee757b43763e5b856c14776e142ff6b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c1.sh",
-            "exit_code": 0,
-            "log": "(a) exit=0\n(a) st=0\n(b) exit=0\n(b) st=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -935,6 +905,39 @@
             "exit_code": 0,
             "log": "(a) exit=0\n(a) st=0\n(b) exit=0\n(b) st=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:56+09:00",
+          "def_hash": "sha256:83974b403bc1db2847597360162c18269ee757b43763e5b856c14776e142ff6b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(a) st=0\n(b) exit=0\n(b) st=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:41+09:00",
+          "def_hash": "sha256:83974b403bc1db2847597360162c18269ee757b43763e5b856c14776e142ff6b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(a) st=0\n(b) exit=0\n(b) st=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:05+09:00",
+          "def_hash": "sha256:83974b403bc1db2847597360162c18269ee757b43763e5b856c14776e142ff6b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(a) st=0\n(b) exit=0\n(b) st=0\nOK"
+          }
         }
       ]
     },
@@ -942,7 +945,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:56+09:00",
+        "at": "2026-12-09T05:16:59+09:00",
         "def_hash": "sha256:44e555f2431972a8f5221b640de7bd79c18a0a32d439980a862f8f38d42809f3",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s2-c2.sh",
@@ -990,30 +993,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T11:06:38+09:00",
-          "def_hash": "sha256:44e555f2431972a8f5221b640de7bd79c18a0a32d439980a862f8f38d42809f3",
-          "evidence": {
-            "summary": "(a) git のリポジトリでない、(b) 承認の記録が .gitignore に当たる、(c) HEAD がブランチを指していない、の 3 つとも `daihon approve persona two-machine-dev` は exit=0 で、`two-machine-dev` が「承認済み」になり、out.txt に `daihon/state/approvals.json` と自分で打つ `git commit` のコマンドが出た。(b)(c) とも HEAD は変わらず、(b) の `git status --porcelain` は前後で同じだった。再実行用スクリプト `.kantoku/verify/drafts/approve-commit/s2-c2.sh` は検査を通り、続けて 2 回走らせて 2 回とも終了コード 0（約 1 秒）だった。",
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c2.sh",
-            "exit_code": 0,
-            "log": "(a) exit=0\n(b) exit=0\n(c) exit=0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:35:17+09:00",
-          "def_hash": "sha256:44e555f2431972a8f5221b640de7bd79c18a0a32d439980a862f8f38d42809f3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c2.sh",
-            "exit_code": 0,
-            "log": "(a) exit=0\n(b) exit=0\n(c) exit=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1239,6 +1218,39 @@
             "exit_code": 0,
             "log": "(a) exit=0\n(b) exit=0\n(c) exit=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:56+09:00",
+          "def_hash": "sha256:44e555f2431972a8f5221b640de7bd79c18a0a32d439980a862f8f38d42809f3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c2.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\n(c) exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:42+09:00",
+          "def_hash": "sha256:44e555f2431972a8f5221b640de7bd79c18a0a32d439980a862f8f38d42809f3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c2.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\n(c) exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:05+09:00",
+          "def_hash": "sha256:44e555f2431972a8f5221b640de7bd79c18a0a32d439980a862f8f38d42809f3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c2.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\n(c) exit=0\nOK"
+          }
         }
       ]
     },
@@ -1246,7 +1258,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:57+09:00",
+        "at": "2026-12-09T05:17:00+09:00",
         "def_hash": "sha256:d0e47e3dc087a43b42c02e6e974411582a770c075fc56e54f57f0c8afb8c8743",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s2-c3.sh",
@@ -1294,30 +1306,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T11:07:24+09:00",
-          "def_hash": "sha256:d0e47e3dc087a43b42c02e6e974411582a770c075fc56e54f57f0c8afb8c8743",
-          "evidence": {
-            "summary": "git の名義が無い写しで approve が exit=0、commit 数は 1 のまま、index は空、two-machine-dev は承認済み、out.txt に git config・git commit・daihon/state/approvals.json があり、スクリプトは 2 回とも終了コード 0",
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c3.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:35:17+09:00",
-          "def_hash": "sha256:d0e47e3dc087a43b42c02e6e974411582a770c075fc56e54f57f0c8afb8c8743",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c3.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1543,6 +1531,39 @@
             "exit_code": 0,
             "log": "exit=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:57+09:00",
+          "def_hash": "sha256:d0e47e3dc087a43b42c02e6e974411582a770c075fc56e54f57f0c8afb8c8743",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:42+09:00",
+          "def_hash": "sha256:d0e47e3dc087a43b42c02e6e974411582a770c075fc56e54f57f0c8afb8c8743",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:06+09:00",
+          "def_hash": "sha256:d0e47e3dc087a43b42c02e6e974411582a770c075fc56e54f57f0c8afb8c8743",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK"
+          }
         }
       ]
     },
@@ -1550,7 +1571,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:57+09:00",
+        "at": "2026-12-09T05:17:00+09:00",
         "def_hash": "sha256:ae964e4921c1654a5b34ffa2ee96e54101ec69d132515082ea4ad88008f21848",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s2-c4.sh",
@@ -1598,30 +1619,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T11:08:11+09:00",
-          "def_hash": "sha256:ae964e4921c1654a5b34ffa2ee96e54101ec69d132515082ea4ad88008f21848",
-          "evidence": {
-            "summary": "生きている pid の印があると exit1=0 で commit の数は 1 のまま、out1.txt に kantoku・git commit・daihon/state/approvals.json が出た。印の pid を終わったプロセスに替えると exit2=0 で commit の数は 2、HEAD のファイルは daihon/state/approvals.json だけだった（再実行用スクリプトは続けて 2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c4.sh",
-            "exit_code": 0,
-            "log": "exit1=0\nexit2=0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:35:18+09:00",
-          "def_hash": "sha256:ae964e4921c1654a5b34ffa2ee96e54101ec69d132515082ea4ad88008f21848",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/approve-commit/s2-c4.sh",
-            "exit_code": 0,
-            "log": "exit1=0\nexit2=0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1847,6 +1844,39 @@
             "exit_code": 0,
             "log": "exit1=0\nexit2=0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:57+09:00",
+          "def_hash": "sha256:ae964e4921c1654a5b34ffa2ee96e54101ec69d132515082ea4ad88008f21848",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c4.sh",
+            "exit_code": 0,
+            "log": "exit1=0\nexit2=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:43+09:00",
+          "def_hash": "sha256:ae964e4921c1654a5b34ffa2ee96e54101ec69d132515082ea4ad88008f21848",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c4.sh",
+            "exit_code": 0,
+            "log": "exit1=0\nexit2=0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:06+09:00",
+          "def_hash": "sha256:ae964e4921c1654a5b34ffa2ee96e54101ec69d132515082ea4ad88008f21848",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s2-c4.sh",
+            "exit_code": 0,
+            "log": "exit1=0\nexit2=0\nOK"
+          }
         }
       ]
     },
@@ -1854,7 +1884,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:58+09:00",
+        "at": "2026-12-09T05:17:00+09:00",
         "def_hash": "sha256:e143cbaf4f4b0c651713978f15238d87f61afb7b2d3778ccf4fe6e428109ec34",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s3-c1.sh",
@@ -1902,30 +1932,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T11:08:46+09:00",
-          "def_hash": "sha256:e143cbaf4f4b0c651713978f15238d87f61afb7b2d3778ccf4fe6e428109ec34",
-          "evidence": {
-            "summary": "準備 A の写しで目印つきの daihon approve persona two-machine-dev は exit=1 で、out.txt に DAIHON_AGENT があり、HEAD は head.txt と同じで、daihon/state/approvals.json は appr.json と cmp で差が無かった（再実行用スクリプトは検査を通り、続けて 2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/approve-commit/s3-c1.sh",
-            "exit_code": 0,
-            "log": "exit=1\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:35:18+09:00",
-          "def_hash": "sha256:e143cbaf4f4b0c651713978f15238d87f61afb7b2d3778ccf4fe6e428109ec34",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/approve-commit/s3-c1.sh",
-            "exit_code": 0,
-            "log": "exit=1\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2151,6 +2157,39 @@
             "exit_code": 0,
             "log": "exit=1\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:58+09:00",
+          "def_hash": "sha256:e143cbaf4f4b0c651713978f15238d87f61afb7b2d3778ccf4fe6e428109ec34",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:43+09:00",
+          "def_hash": "sha256:e143cbaf4f4b0c651713978f15238d87f61afb7b2d3778ccf4fe6e428109ec34",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:06+09:00",
+          "def_hash": "sha256:e143cbaf4f4b0c651713978f15238d87f61afb7b2d3778ccf4fe6e428109ec34",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\nOK"
+          }
         }
       ]
     },
@@ -2158,7 +2197,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:43:58+09:00",
+        "at": "2026-12-09T05:17:01+09:00",
         "def_hash": "sha256:e46ec5a331cc7af392d1bc52754dd4ba90ea41a10fdbfbc7fb0ebeded7def342",
         "evidence": {
           "script": "docs/daihon/state/scripts/approve-commit/s3-c2.sh",
@@ -2391,6 +2430,39 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T02:13:59+09:00",
+          "def_hash": "sha256:e46ec5a331cc7af392d1bc52754dd4ba90ea41a10fdbfbc7fb0ebeded7def342",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:43:58+09:00",
+          "def_hash": "sha256:e46ec5a331cc7af392d1bc52754dd4ba90ea41a10fdbfbc7fb0ebeded7def342",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:33:43+09:00",
+          "def_hash": "sha256:e46ec5a331cc7af392d1bc52754dd4ba90ea41a10fdbfbc7fb0ebeded7def342",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/approve-commit/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T04:20:07+09:00",
           "def_hash": "sha256:e46ec5a331cc7af392d1bc52754dd4ba90ea41a10fdbfbc7fb0ebeded7def342",
           "evidence": {
             "script": "docs/daihon/state/scripts/approve-commit/s3-c2.sh",

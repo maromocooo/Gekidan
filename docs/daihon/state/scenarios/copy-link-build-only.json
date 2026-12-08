@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:20:57+09:00",
+        "at": "2026-12-09T04:52:51+09:00",
         "def_hash": "sha256:94cf6d7b7c16b868cdc6f42298d022bd660134572f86ad11162f21a2a4355495",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-link-build-only/s1-c1.sh",
           "exit_code": 0,
-          "log": "[2026-12-09 02:20:57] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp none\nout none\nhi\n--- ls -A .tmp out\n.tmp:\nkeep.txt\n\nout:\nkeep.txt\nOK\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った",
+          "log": "[2026-12-09 04:52:51] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp none\nout none\nhi\n--- ls -A .tmp out\n.tmp:\nkeep.txt\n\nout:\nkeep.txt\nOK\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,42 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T10:24:58+09:00",
-          "def_hash": "sha256:94cf6d7b7c16b868cdc6f42298d022bd660134572f86ad11162f21a2a4355495",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: seen.txt に「.tmp none」の行が無い",
-            "script": "docs/daihon/state/scripts/copy-link-build-only/s1-c1.sh",
-            "exit_code": 1,
-            "log": "[2026-12-08 10:24:58] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp there\nout there\nhi\nNG: seen.txt に「.tmp none」の行が無い\nNG: seen.txt に「out none」の行が無い\n--- ls -A .tmp out\n.tmp:\nfrom-copy\nkeep.txt\n\nout:\nfrom-copy\nkeep.txt\nNG: 作業中のフォルダの .tmp の中身が keep.txt だけではない: from-copy keep.txt\nNG: 作業中のフォルダの out の中身が keep.txt だけではない: from-copy keep.txt\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った"
-          }
-        },
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T11:13:23+09:00",
-          "def_hash": "sha256:94cf6d7b7c16b868cdc6f42298d022bd660134572f86ad11162f21a2a4355495",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: seen.txt に「.tmp none」の行が無い",
-            "script": "docs/daihon/state/scripts/copy-link-build-only/s1-c1.sh",
-            "exit_code": 1,
-            "log": "[2026-12-08 11:13:23] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp there\nout there\nhi\nNG: seen.txt に「.tmp none」の行が無い\nNG: seen.txt に「out none」の行が無い\n--- ls -A .tmp out\n.tmp:\nfrom-copy\nkeep.txt\n\nout:\nfrom-copy\nkeep.txt\nNG: 作業中のフォルダの .tmp の中身が keep.txt だけではない: from-copy keep.txt\nNG: 作業中のフォルダの out の中身が keep.txt だけではない: from-copy keep.txt\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った"
-          }
-        },
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T11:50:21+09:00",
-          "def_hash": "sha256:94cf6d7b7c16b868cdc6f42298d022bd660134572f86ad11162f21a2a4355495",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: seen.txt に「.tmp none」の行が無い",
-            "script": "docs/daihon/state/scripts/copy-link-build-only/s1-c1.sh",
-            "exit_code": 1,
-            "log": "[2026-12-08 11:50:21] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp there\nout there\nhi\nNG: seen.txt に「.tmp none」の行が無い\nNG: seen.txt に「out none」の行が無い\n--- ls -A .tmp out\n.tmp:\nfrom-copy\nkeep.txt\n\nout:\nfrom-copy\nkeep.txt\nNG: 作業中のフォルダの .tmp の中身が keep.txt だけではない: from-copy keep.txt\nNG: 作業中のフォルダの out の中身が keep.txt だけではない: from-copy keep.txt\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -325,6 +289,39 @@
             "exit_code": 0,
             "log": "[2026-12-09 01:50:48] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp none\nout none\nhi\n--- ls -A .tmp out\n.tmp:\nkeep.txt\n\nout:\nkeep.txt\nOK\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:20:57+09:00",
+          "def_hash": "sha256:94cf6d7b7c16b868cdc6f42298d022bd660134572f86ad11162f21a2a4355495",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-link-build-only/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[2026-12-09 02:20:57] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp none\nout none\nhi\n--- ls -A .tmp out\n.tmp:\nkeep.txt\n\nout:\nkeep.txt\nOK\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:10:13+09:00",
+          "def_hash": "sha256:94cf6d7b7c16b868cdc6f42298d022bd660134572f86ad11162f21a2a4355495",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-link-build-only/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[2026-12-09 03:10:13] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp none\nout none\nhi\n--- ls -A .tmp out\n.tmp:\nkeep.txt\n\nout:\nkeep.txt\nOK\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:56:26+09:00",
+          "def_hash": "sha256:94cf6d7b7c16b868cdc6f42298d022bd660134572f86ad11162f21a2a4355495",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-link-build-only/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[2026-12-09 03:56:26] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    hello/s1-c1: 通った — fake: 通った\n見張りの終了コード: 0\n--- cat seen.txt\ntarget there\nnode_modules there\n.tools there\n.tmp none\nout none\nhi\n--- ls -A .tmp out\n.tmp:\nkeep.txt\n\nout:\nkeep.txt\nOK\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: 通った"
+          }
         }
       ]
     },
@@ -332,7 +329,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T02:20:57+09:00",
+        "at": "2026-12-09T04:52:52+09:00",
         "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
@@ -379,42 +376,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T10:24:58+09:00",
-          "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 写しの説明に .tools/ を持ち込むことが書いていない",
-            "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 写しの説明に .tools/ を持ち込むことが書いていない\nNG: ほかの git で無視しているフォルダは写しに無い（持ち込むのは 3 つだけ）ことが書いていない\nNG: 写しの中で書いたものが作業中のフォルダに現れないことが書いていない"
-          }
-        },
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T11:13:23+09:00",
-          "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 写しの説明に .tools/ を持ち込むことが書いていない",
-            "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 写しの説明に .tools/ を持ち込むことが書いていない\nNG: ほかの git で無視しているフォルダは写しに無い（持ち込むのは 3 つだけ）ことが書いていない\nNG: 写しの中で書いたものが作業中のフォルダに現れないことが書いていない"
-          }
-        },
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T11:50:21+09:00",
-          "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 写しの説明に .tools/ を持ち込むことが書いていない",
-            "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 写しの説明に .tools/ を持ち込むことが書いていない\nNG: ほかの git で無視しているフォルダは写しに無い（持ち込むのは 3 つだけ）ことが書いていない\nNG: 写しの中で書いたものが作業中のフォルダに現れないことが書いていない"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -637,6 +598,36 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T01:50:48+09:00",
+          "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:20:57+09:00",
+          "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:10:13+09:00",
+          "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T03:56:26+09:00",
           "def_hash": "sha256:db9030b081e4c36985b8a741e16291cbe697703e9022ed9c9acfc45cfc21fd57",
           "evidence": {
             "script": "docs/daihon/state/scripts/copy-link-build-only/s2-c1.sh",
