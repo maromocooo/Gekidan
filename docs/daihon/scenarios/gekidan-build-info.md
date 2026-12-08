@@ -20,7 +20,7 @@ id: gekidan-build-info
 ## ステップ
 
 ### Step 1: gekidan がビルドの情報を出す
-- [auto] s1-c1: リポジトリのルートで `scripts/build-gekidan.sh` を実行し、`G="$(scripts/tools-dir.sh)/gekidan"` として、`"$G" --version`・`"$G" build-info --json`・`"$G" build-info` を実行する → `--version` の出力は `gekidan ` で始まる 1 行だけ。`build-info --json` は終了コード 0 で、出力に `jq -c 'keys'` を当てると `["commit","name","source","source_check","source_hash","source_hash_now","version"]`。`name` が `gekidan`、`version` が `--version` の版と同じ、`commit` が 40 桁の 16 進数か `null`、`source_hash` が `sha256:` と 64 桁の 16 進数、`source` がリポジトリのルートの `gekidan` フォルダの実体の場所、`source_check` が `same`。`build-info`（`--json` なし）は終了コード 0 で、出力に `source_hash` と同じ文字の並びと `同じ` がある
+- [auto] s1-c1: リポジトリのルートで `ROOT=$(pwd); export CARGO_TARGET_DIR="$ROOT/.tmp/gekidan-target"` で gekidan のビルドの置き場を自分用の場所に決めてから `scripts/build-gekidan.sh` を実行し、`G="$(scripts/tools-dir.sh)/gekidan"` として、`"$G" --version`・`"$G" build-info --json`・`"$G" build-info` を実行する → `--version` の出力は `gekidan ` で始まる 1 行だけ。`build-info --json` は終了コード 0 で、出力に `jq -c 'keys'` を当てると `["commit","name","source","source_check","source_hash","source_hash_now","version"]`。`name` が `gekidan`、`version` が `--version` の版と同じ、`commit` が 40 桁の 16 進数か `null`、`source_hash` が `sha256:` と 64 桁の 16 進数、`source` がリポジトリのルートの `gekidan` フォルダの実体の場所、`source_check` が `same`。`build-info`（`--json` なし）は終了コード 0 で、出力に `source_hash` と同じ文字の並びと `同じ` がある
   - covers: r1, r2, r3
   - title: gekidan が、ほかの 3 つと同じ形でビルドの情報を出す
 - [auto] s1-c2: リポジトリのルートで `G="$(scripts/tools-dir.sh)/gekidan"; S=$("$G" build-info --json | jq -r .source); D=$(mktemp -d)` のあと、`$S` の中の git が無視していないファイル（`git -C "$S" ls-files -co --exclude-standard` の出るもの）だけを `$D/src` に写し、`GEKIDAN_BUILD_SOURCE="$D/src" "$G" build-info --json` を実行する。続けて `$D/src` の中の全部のファイルの時刻を 1 日先にして同じものを実行し、続けて `$D/src` の中の `.rs` のファイルを 1 つ選んで末尾に `// changed` の 1 行を足して同じものを実行し、続けてその 1 行を消して同じものを実行し、最後に `GEKIDAN_BUILD_SOURCE="$D/none" "$G" build-info --json` を実行する → 5 回とも終了コード 0。`source_check` は順に `same`・`same`・`different`・`same`・`unknown`。5 回目の `source_hash_now` は `null`
@@ -53,6 +53,9 @@ id: gekidan-build-info
 - Gekidan と Kantoku の 2 つのリポジトリを直す（開発役は commit も push もしないので、1 本の修正ループでよい）。Kantoku を直すので、最初の判定は「道具がいまのソースと違う」で止まる見込み（Issue #61）。
 - 直す前の道具では、s1-c1・s1-c2 は `build-info` が無いので落ちる。s2-c1 は `gekidan` を比べないので落ちる。s2-c2 は (b) で `tools` が空なので落ちる。s2-c3 は直す前でも通る（壊さないことを見る）。s3-c1 は当たる行が無いので落ちる。
 - 偽の道具で確かめ、本物のモデルは呼ばない。リスクフラグの条件にはどれも当たらない。先行調査は作らない。
+- 2026-12-09（own-check-gekidan-target の作り方の 2。とりまとめ役の依頼）: s1-c1 を、ビルドする前に置き場（`CARGO_TARGET_DIR`）をリポジトリのルートの `.tmp/gekidan-target` に決める書き方にした。見張りの写しの中でビルドしても、作業中のフォルダと共有する `target` の gekidan を上書きしないため。期待・要件・行の説明は変えていない。直す前の道具でも直したあとの道具でも通る（置き場が変わるだけ）。s1-c1 は検証待ちに戻り、再実行用スクリプトは作り直しになる。
+  - s1-c2 は gekidan をビルドせず、`scripts/tools-dir.sh` の置き場（作業中のフォルダと共有する `target`）の gekidan を読むだけなので、変えていない。いままでは同じ見張りで s1-c1 がそこに作り直したものを読んでいたが、これからは手元で作った gekidan を読む（中身は変えないので上書きの心配は無い）。手元に gekidan が無い所では落ちるので、s1-c2 も自分用の置き場でビルドしてから読む形にするかは聞きたかったこと。
 
 ## 変更の要約
 - 2026-12-07: gekidan がビルドの情報を出し、修正ループが gekidan も比べる確かめを書いた
+- 2026-12-09: gekidan を、手元と共有しない自分用の置き場でビルドする書き方にした

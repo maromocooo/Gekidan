@@ -17,7 +17,7 @@ v0.2.0 を出す前に、入口の gekidan（親の Gekidan のリポジトリ�
 - [auto] s1-c1: リポジトリのルートで `gekidan/Cargo.toml` の `[package]` の `version`、`gekidan/Cargo.lock` の `name = "gekidan"` の `[[package]]` の `version`、`Daihon/Cargo.toml` の `[package]` の `version` を読む → 3 つの版がどれも同じ値で、その値は版の番号として比べて `0.2.0` 以上
   - covers: r1
   - title: gekidan の版が 0.2.0 以上で、Daihon の版と同じ
-- [auto] s1-c2: リポジトリのルートで `scripts/build-gekidan.sh` を実行し、`G="$(scripts/tools-dir.sh)/gekidan"` として `"$G" --version`・`"$G" build-info`・`"$G" build-info --json` を実行する → ビルドの終了コードが 0。`--version` と `build-info` の 1 行めがどちらも `gekidan <版>` で、`build-info --json` の `version` が `<版>` と同じ。`<版>` は `gekidan/Cargo.toml` の `[package]` の `version` と同じ
+- [auto] s1-c2: リポジトリのルートで `ROOT=$(pwd); export CARGO_TARGET_DIR="$ROOT/.tmp/gekidan-target"` で gekidan のビルドの置き場を自分用の場所に決めてから `scripts/build-gekidan.sh` を実行し、`G="$(scripts/tools-dir.sh)/gekidan"` として `"$G" --version`・`"$G" build-info`・`"$G" build-info --json` を実行する → ビルドの終了コードが 0。`--version` と `build-info` の 1 行めがどちらも `gekidan <版>` で、`build-info --json` の `version` が `<版>` と同じ。`<版>` は `gekidan/Cargo.toml` の `[package]` の `version` と同じ
   - covers: r2
   - title: gekidan の版の表示が、パッケージの版と同じ
 
@@ -36,6 +36,8 @@ v0.2.0 を出す前に、入口の gekidan（親の Gekidan のリポジトリ�
 - 前からあるチェックで、gekidan の本物の版（`0.1.0`）を期待に書いているものは無い（Sakka が台本の全部のチェックの行を探した。gekidan-build-info などの再実行用スクリプトの `0.1.0` は、試験用に作る偽の道具の版）。README にも版の数字は無い。
 - `main` への早送りと tag は台本に書かない（オーナーの OK をもらって、とりまとめ役が行う）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中で、版の番号を書き換えるだけ）。P1 はオーナーの名指しで、v0.2.0 の前に入れるため。
+- 2026-12-09（own-check-gekidan-target の作り方の 2。とりまとめ役の依頼）: s1-c2 を、ビルドする前に置き場（`CARGO_TARGET_DIR`）をリポジトリのルートの `.tmp/gekidan-target` に決める書き方にした（いまのスクリプトはもう一時フォルダを置き場にしていたが、文には書いていなかった）。見張りの写しの中でビルドしても、作業中のフォルダと共有する `target` の gekidan を上書きしないため。期待・要件・行の説明は変えていない。直す前の道具でも直したあとの道具でも通る（置き場が変わるだけ）。s1-c2 は検証待ちに戻り、再実行用スクリプトは作り直しになる。
 
 ## 変更の要約
 - 2026-12-08: gekidan の版を 0.2.0 にそろえる確かめを書いた
+- 2026-12-09: gekidan を、手元と共有しない自分用の置き場でビルドする書き方にした
