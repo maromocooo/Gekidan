@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T05:17:01+09:00",
+        "at": "2026-12-09T06:00:12+09:00",
         "def_hash": "sha256:3668a9c1209697faa4d064d9e36fc8d0ef1c3531678d550b276d98471e3fac64",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-approve-commit/s1-c1.sh",
@@ -54,18 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:44:45+09:00",
-          "def_hash": "sha256:3668a9c1209697faa4d064d9e36fc8d0ef1c3531678d550b276d98471e3fac64",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/new-approve-commit/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nv=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -313,6 +301,17 @@
             "exit_code": 0,
             "log": "exit=0\nv=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T05:17:01+09:00",
+          "def_hash": "sha256:3668a9c1209697faa4d064d9e36fc8d0ef1c3531678d550b276d98471e3fac64",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-approve-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nv=0"
+          }
         }
       ]
     },
@@ -320,7 +319,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T05:17:02+09:00",
+        "at": "2026-12-09T06:00:13+09:00",
         "def_hash": "sha256:ec565a44eb74e7351074e4f7d8c0ef1f3cbfa446e5acfcba30329941bbd3d44f",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-approve-commit/s2-c1.sh",
@@ -368,18 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T11:44:46+09:00",
-          "def_hash": "sha256:ec565a44eb74e7351074e4f7d8c0ef1f3cbfa446e5acfcba30329941bbd3d44f",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/new-approve-commit/s2-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\ncount=3\nbranch=dev\nhead-files=daihon/state/approvals.json\nstatus-exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -627,6 +614,17 @@
             "exit_code": 0,
             "log": "exit=0\ncount=3\nbranch=dev\nhead-files=daihon/state/approvals.json\nstatus-exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T05:17:02+09:00",
+          "def_hash": "sha256:ec565a44eb74e7351074e4f7d8c0ef1f3cbfa446e5acfcba30329941bbd3d44f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-approve-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\ncount=3\nbranch=dev\nhead-files=daihon/state/approvals.json\nstatus-exit=0"
+          }
         }
       ]
     },
@@ -634,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T05:17:02+09:00",
+        "at": "2026-12-09T06:00:13+09:00",
         "def_hash": "sha256:b7c8215e0b72b394146c558ef35a1d30682631fc46740dd584fb6ef43f298e8a",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-approve-commit/s3-c1.sh",
@@ -682,19 +680,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T11:45:35+09:00",
-          "def_hash": "sha256:b7c8215e0b72b394146c558ef35a1d30682631fc46740dd584fb6ef43f298e8a",
-          "evidence": {
-            "summary": "README.md と README.ja.md の `gekidan status` の節（138 行目）に `#69` の項目があり、`gekidan new`・`daihon approve persona`・`daihon/state/approvals.json`・`approvals = true` がインラインコードとして出ていて、commit と clone の語もある",
-            "script": "docs/daihon/state/scripts/new-approve-commit/s3-c1.sh",
-            "exit_code": 0,
-            "log": "README.md: #69 の項目に必要なコードの名前と語がそろっている\nREADME.ja.md: #69 の項目に必要なコードの名前と語がそろっている"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -942,6 +927,17 @@
             "exit_code": 0,
             "log": "README.md: #69 の項目に必要なコードの名前と語がそろっている\nREADME.ja.md: #69 の項目に必要なコードの名前と語がそろっている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T05:17:02+09:00",
+          "def_hash": "sha256:b7c8215e0b72b394146c558ef35a1d30682631fc46740dd584fb6ef43f298e8a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-approve-commit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md: #69 の項目に必要なコードの名前と語がそろっている\nREADME.ja.md: #69 の項目に必要なコードの名前と語がそろっている"
+          }
         }
       ]
     },
@@ -949,7 +945,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T05:17:02+09:00",
+        "at": "2026-12-09T06:00:13+09:00",
         "def_hash": "sha256:cad5a6669ce7037926a0392878a21c41dfbfe2d15c66f334b880cf2a135a3ad6",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-approve-commit/s3-c2.sh",
@@ -997,19 +993,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T11:46:19+09:00",
-          "def_hash": "sha256:cad5a6669ce7037926a0392878a21c41dfbfe2d15c66f334b880cf2a135a3ad6",
-          "evidence": {
-            "summary": "be63a50 と今の README.md・README.ja.md で、scripts/build-tools.sh を含む最初のコードブロックの中身はどちらも同じ（Quick start のブロックも同じ）。今の README.md のコードブロックの外にひらがな・カタカナは無かった",
-            "script": "docs/daihon/state/scripts/new-approve-commit/s3-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 2 つの README とも build-tools.sh を含む最初のコードブロックが be63a50 と同じ。README.md のコードブロックの外にひらがな・カタカナは無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1251,6 +1234,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T04:20:08+09:00",
+          "def_hash": "sha256:cad5a6669ce7037926a0392878a21c41dfbfe2d15c66f334b880cf2a135a3ad6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-approve-commit/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README とも build-tools.sh を含む最初のコードブロックが be63a50 と同じ。README.md のコードブロックの外にひらがな・カタカナは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T05:17:02+09:00",
           "def_hash": "sha256:cad5a6669ce7037926a0392878a21c41dfbfe2d15c66f334b880cf2a135a3ad6",
           "evidence": {
             "script": "docs/daihon/state/scripts/new-approve-commit/s3-c2.sh",
