@@ -12,6 +12,7 @@
 //! どの道具も呼ばずに断る（作っている途中のエージェントが、自分で次の仕事を増やせないように）。
 //! 目印 `DAIHON_AGENT` だけのとき（秘書など、外から呼ぶエージェント）は、目印の無いときと同じに受け付ける。台本のファイルは自分では読み書きしない。承認と人の確認を記録する口は持たない。
 
+use crate::enqueue_wait;
 use crate::hold;
 use crate::ledger;
 use crate::registry::{self, Project};
@@ -255,9 +256,9 @@ const ETXTBSY: i32 = 26;
 /// 持ったままのことがあり、起動が「Text file busy」で失敗する。子プロセスはすぐ
 /// exec して口を閉じるので、少し待ってやり直せば起動できる。ETXTBSY 以外の失敗は
 /// やり直さずにそのまま返す。
-fn output_retrying_busy(
-    mut spawn: impl FnMut() -> std::io::Result<std::process::Output>,
-) -> std::io::Result<std::process::Output> {
+pub(crate) fn retrying_busy<T>(
+    mut spawn: impl FnMut() -> std::io::Result<T>,
+) -> std::io::Result<T> {
     let mut attempt = 1;
     loop {
         match spawn() {
@@ -285,7 +286,7 @@ fn run_tool_env(
     env: &[(String, String)],
 ) -> Result<Ran, String> {
     let shown = format!("{} {}", tool, args.join(" "));
-    let out = output_retrying_busy(|| {
+    let out = retrying_busy(|| {
         Command::new(tool)
             .args(args)
             .envs(env.iter().map(|(k, v)| (k.as_str(), v.as_str())))
@@ -451,7 +452,10 @@ pub fn run(
             || hold::put(home, p, &text, &busy),
         ));
     }
+    let mut v = v;
     ledger::record_round(home, &p.name, &v);
+    // あとで解ける理由で入れなかった行は、入口の待つ役に覚えさせる（待つ役がいなければ起こし直す）
+    enqueue_wait::settle(home, p, &mut v, tools.waiter_exe.as_deref());
     // 待つ役がいない預かりがあれば、起こし直す（自分の頼みを書かせ終えてから）
     if let Some(exe) = &tools.waiter_exe {
         let _ = hold::ensure_waiter(home, p, exe);
@@ -522,6 +526,7 @@ pub(crate) fn hold_response(
     resp.insert("approvals".into(), json!([]));
     resp.insert("enqueued".into(), json!([]));
     resp.insert("not_enqueued".into(), json!([]));
+    resp.insert("enqueue_wait".into(), Value::Null);
     resp.insert("commit".into(), json!({ "made": false, "id": null }));
     resp.insert("validate".into(), Value::Null);
     resp.insert("daemon".into(), daemon_status(dir, &sh_quote(&root), tools));
@@ -695,6 +700,8 @@ pub(crate) fn write_round(
     let candidates = scenario_ids(&all_changes);
     let mut enqueued: Vec<String> = Vec::new();
     let mut not_enqueued: Vec<Value> = Vec::new();
+    // あとで解ける理由（ペルソナの承認待ち・kantoku が断った）で入れなかった行。入口の待つ役が待つ
+    let mut waitable: Vec<String> = Vec::new();
     let enqueue_cmd = |id: &str| format!("kantoku fix --enqueue {} --root {root_q}", sh_quote(id));
     let personas: Vec<String> = approvals
         .iter()
@@ -724,6 +731,13 @@ pub(crate) fn write_round(
             None
         };
         if let Some(reason) = blocked {
+            let approval_wait = wrote
+                && questions.is_empty()
+                && !approvals.is_empty()
+                && mode == EnqueueMode::Now;
+            if approval_wait {
+                waitable.push(id.clone());
+            }
             not_enqueued
                 .push(json!({ "scenario": id, "reason": reason, "command": enqueue_cmd(id) }));
             continue;
@@ -746,6 +760,9 @@ pub(crate) fn write_round(
                         enqueued.push(id.clone())
                     }
                     _ => {
+                        if outcome == Some("refused") {
+                            waitable.push(id.clone());
+                        }
                         let reasons = v.as_ref().map(|v| strs(v, "reasons")).unwrap_or_default();
                         let why = if !reasons.is_empty() {
                             reasons.join(" / ")
@@ -779,6 +796,7 @@ pub(crate) fn write_round(
     resp.insert("approvals".into(), Value::Array(approvals_out));
     resp.insert("enqueued".into(), json!(enqueued));
     resp.insert("not_enqueued".into(), Value::Array(not_enqueued));
+    resp.insert(enqueue_wait::WAITABLE_KEY.into(), json!(waitable));
     resp.insert(
         "commit".into(),
         sv.get("commit")
@@ -970,6 +988,27 @@ pub fn render(v: &Value) -> String {
             o.push_str(&format!("  {} — {}\n", s(n, "scenario"), s(n, "reason")));
         }
     }
+    let waits: Vec<&str> = v
+        .pointer("/enqueue_wait/scenarios")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default();
+    if !waits.is_empty() {
+        let w = &v["enqueue_wait"];
+        let pid = match w.get("waiter_pid").and_then(Value::as_u64) {
+            Some(pid) => format!("待つ役 pid {pid}"),
+            None => "待つ役は gekidan status を打つと起こし直す".to_string(),
+        };
+        o.push_str(&format!(
+            "承認や依存先が済むのを入口の待つ役が待つもの（{} まで。承認は人が自分の端末で打つ）:\n",
+            s(w, "until")
+        ));
+        for id in waits {
+            o.push_str(&format!(
+                "  {id} — 入れられるようになったら入口が入れる（{pid}）\n"
+            ));
+        }
+    }
     if enqueued.is_empty() && not.is_empty() {
         o.push_str("順番待ち: 足した・変えたシナリオが無いので、何も入れていません\n");
     }
@@ -1119,7 +1158,7 @@ mod tests {
         };
         // 2 回 ETXTBSY のあと起動できれば、3 回目の結果を返す。
         let mut calls = 0;
-        let out = output_retrying_busy(|| {
+        let out = retrying_busy(|| {
             calls += 1;
             if calls <= 2 {
                 Err(std::io::Error::from_raw_os_error(ETXTBSY))
@@ -1132,7 +1171,7 @@ mod tests {
         assert_eq!(out.stdout, b"ok");
         // ETXTBSY 以外の失敗は、やり直さない。
         let mut calls = 0;
-        let e = output_retrying_busy(|| {
+        let e = retrying_busy::<std::process::Output>(|| {
             calls += 1;
             Err(std::io::Error::from(ErrorKind::NotFound))
         })
@@ -1294,7 +1333,14 @@ mod tests {
             .unwrap()
             .contains("session-handoff"));
         assert_eq!(v["daemon"]["auto_fix"], json!(false));
+        // kantoku が断った行は、入口の待つ役が待つ（内向きの印は返事に出さない）
+        assert_eq!(v["enqueue_wait"]["scenarios"], json!(["blocked"]));
+        assert!(v.get(enqueue_wait::WAITABLE_KEY).is_none());
+        assert_eq!(enqueue_wait::list(&d, "app").len(), 1);
         let text = render(&v);
+        assert!(text
+            .lines()
+            .any(|l| l.contains("blocked") && l.contains("入れられるようになったら入口が入れる")));
         assert!(text.contains("+ session-rename"));
         assert!(text.contains("kantoku auto-fix --enable"));
         // 依頼のファイルは一時フォルダに置き、プロジェクトの中には何も置かない
@@ -1318,6 +1364,8 @@ mod tests {
             .unwrap()
             .contains("質問"));
         assert!(render(&v).contains("gekidan answer app --id q1"));
+        // 質問が残って入れなかった行は待たない
+        assert_eq!(v["enqueue_wait"], Value::Null);
         assert!(
             !d.join("kantoku.log").exists()
                 || !fs::read_to_string(d.join("kantoku.log"))
@@ -1337,6 +1385,8 @@ mod tests {
             .as_str()
             .unwrap()
             .contains("night-dev"));
+        // 承認待ちで入れなかった行は待つ
+        assert_eq!(v["enqueue_wait"]["scenarios"], json!(["b"]));
 
         fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"review"}"#).unwrap();
         let tools = fake_tools(
@@ -1348,6 +1398,16 @@ mod tests {
         assert_eq!(v["enqueued"], json!([]));
         let reason = v["not_enqueued"][0]["reason"].as_str().unwrap();
         assert!(reason.contains("読んで") && reason.contains("kantoku fix --enqueue c"));
+        assert_eq!(v["enqueue_wait"], Value::Null);
+        // 読んでから入れる設定の回は、承認待ちがあっても待たない
+        let tools = fake_tools(
+            &d,
+            r#"{"ok":true,"changes":["+ e [P2] @night-dev: w"],"questions":[],"approvals":["daihon approve persona night-dev"],"session":"s-5"}"#,
+            0,
+        );
+        let v = run(&args("w"), None, &d, std::slice::from_ref(&p), &tools).unwrap();
+        assert_eq!(v["enqueue_wait"], Value::Null);
+        assert!(!enqueue_wait::list(&d, "app").iter().any(|r| r.scenario == "e"));
         let _ = fs::remove_dir_all(&d);
     }
 

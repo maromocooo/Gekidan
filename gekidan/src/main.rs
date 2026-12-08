@@ -15,6 +15,7 @@ mod answer;
 mod answered;
 mod ask;
 mod build_info;
+mod enqueue_wait;
 mod hold;
 mod ledger;
 mod new;
@@ -71,6 +72,11 @@ status の「代理が答えた質問」（--json では各プロジェクトの
 status の「順番待ちに入れられる行」（--json では各プロジェクトの enqueue_ready）は、頼んで足した・変えた行のうち、
 質問が残っておらず、まだ順番待ちに無く、kantoku fix --enqueue <シナリオ> --check が would_add と答えたもの。
 status は入れない。出ている kantoku fix --enqueue のコマンドを人か秘書が打って入れる。
+ask・answer・預かりの待つ役が、ペルソナの承認待ちか kantoku が断ったことで入れなかった行は、入口の待つ役が覚えて待ち、
+承認や依存先が済んで kantoku fix --enqueue --check が would_add と答えたら入れる（入った理由は「作る」）。
+見る間隔は GEKIDAN_ENQUEUE_POLL（既定 1 分）、待つ長さは GEKIDAN_ENQUEUE_MAX_WAIT（既定 7 日）。\"enqueue\" が \"review\" のあいだは入れない。
+待っている行は status の enqueue_waiting、待つ役は enqueue_waiter、入口が入れた行（直近 7 日）は auto_enqueued に出る。
+質問が残って入れなかった行と、\"review\" の回の行は待たない。待つ役がいなくなった待つ行は、status と ask が待つ役を起こし直す。
 入口には記録の口が無い。承認と人の確認は、status の「次」に出るコマンドやページのボタンで、人が自分で記録する。
 ";
 
@@ -93,6 +99,9 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some(hold::WAIT_SUBCOMMAND) {
         return ExitCode::from(hold::wait_cmd(&args[1..]));
+    }
+    if args.first().map(String::as_str) == Some(enqueue_wait::WAIT_SUBCOMMAND) {
+        return ExitCode::from(enqueue_wait::wait_cmd(&args[1..]));
     }
     if args.first().map(String::as_str) == Some("ask") {
         return match ask::cmd(&args[1..]) {
@@ -276,8 +285,18 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
                 .iter()
                 .map(hold::Held::status_json)
                 .collect();
+            // 入口の待つ役が待っている行・待つ役・直近 7 日に入れた行（待つ役の記録を読むだけ）
+            let waiting: Vec<Value> = enqueue_wait::list(&home, &p.name)
+                .iter()
+                .map(enqueue_wait::Row::status_json)
+                .collect();
+            let waiter = enqueue_wait::live_waiter(&home, &p.name);
+            let auto = enqueue_wait::auto_enqueued(&home, &p.name, timeutil::now_unix());
             if let Some(pr) = v.get_mut("progress").and_then(Value::as_object_mut) {
                 pr.insert("held".into(), Value::Array(held));
+                pr.insert("enqueue_waiting".into(), Value::Array(waiting));
+                pr.insert("enqueue_waiter".into(), json!(waiter));
+                pr.insert("auto_enqueued".into(), Value::Array(auto));
             }
             // 代理が答えた質問（自分待ちには入れない。オーナーがあとで読んで直せるように出す）
             let proxy = answered::proxy_answers(&home, &p.name, now, proxy_days);
@@ -304,6 +323,8 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
         if let Ok(exe) = std::env::current_exe() {
             for p in projects.iter().filter(|p| p.path.is_dir()) {
                 let _ = hold::ensure_waiter(&home, p, &exe);
+                // 待つ行があるのに入れる待つ役がいなければ、起こし直す（status 自身は入れない）
+                let _ = enqueue_wait::ensure_waiter(&home, p, &exe);
             }
         }
     }

@@ -6,37 +6,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T08:57:33+09:00",
+        "at": "2026-12-08T10:29:31+09:00",
         "def_hash": "sha256:c92abc371d052af5ab507e00568af73503afde74fc1f014d66b76787ac724fc2",
         "evidence": {
           "script": "docs/daihon/state/scripts/virtual-gap/s1-c1.sh",
           "exit_code": 0,
-          "log": "…e\": {\n          \"summary\": \"許可したのに通知が出ない\"\n        }\n      },\n      \"foundation\": {\n        \"state\": \"passed\",\n        \"by\": \"human\",\n        \"actor\": \"owner\",\n        \"at\": \"2026-12-01T21:30:00+09:00\",\n        \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n        \"evidence\": {\n          \"summary\": \"試作で、初回に許可の確認が出て、許可したあと通知が出た\",\n          \"device\": \"macOS のノート PC\",\n          \"target\": \"prototypes/notify-permission/\"\n        }\n      }\n    },\n    \"s1-c2\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\",\n        \"def_hash\": \"sha256:5864d203c85b1bc2ce7c9533d76121e8ff58c9203955fb2e166c79907d81fd42\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n          \"exit_code\": 0\n        }\n      }\n    },\n    \"s1-c3\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"judge\",\n        \"actor\": \"local-judge\",\n        \"at\": \"2026-12-02T01:32:00+09:00\",\n        \"def_hash\": \"sha256:9d248abb26c283414e5b5ddb2814c6668904c9d7c550f7583dbe113ff87bf366\",\n        \"evidence\": {\n          \"log\": \"通知の許可がありません\\n(exit 0)\",\n          \"probability\": 0.97\n        }\n      }\n    },\n    \"s2-c1\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:31:00+09:00\",\n        \"def_hash\": \"sha256:ef56157b7d76b175cf47986c300b0f0e90a77f93b2517790b0c2775a6ac40055\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n          \"exit_code\": 0\n        }\n      }\n    }\n  },\n  \"virtual_gaps\": [\n    {\n      \"at\": \"2026-12-08T08:57:33+09:00\",\n      \"virtual\": {\n        \"check\": \"s1-c2\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\"\n      },\n      \"real\": {\n        \"check\": \"s1-c1\",\n        \"by\": \"human\",\n        \"at\": \"2026-12-08T08:57:33+09:00\",\n        \"summary\": \"許可したのに通知が出ない\"\n      }\n    }\n  ],\n  \"notified\": {\n    \"ready_for_manual\": \"2026-12-02T01:35:00+09:00\"\n  }\n}"
+          "log": "…e\": {\n          \"summary\": \"許可したのに通知が出ない\"\n        }\n      },\n      \"foundation\": {\n        \"state\": \"passed\",\n        \"by\": \"human\",\n        \"actor\": \"owner\",\n        \"at\": \"2026-12-01T21:30:00+09:00\",\n        \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n        \"evidence\": {\n          \"summary\": \"試作で、初回に許可の確認が出て、許可したあと通知が出た\",\n          \"device\": \"macOS のノート PC\",\n          \"target\": \"prototypes/notify-permission/\"\n        }\n      }\n    },\n    \"s1-c2\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\",\n        \"def_hash\": \"sha256:5864d203c85b1bc2ce7c9533d76121e8ff58c9203955fb2e166c79907d81fd42\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n          \"exit_code\": 0\n        }\n      }\n    },\n    \"s1-c3\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"judge\",\n        \"actor\": \"local-judge\",\n        \"at\": \"2026-12-02T01:32:00+09:00\",\n        \"def_hash\": \"sha256:9d248abb26c283414e5b5ddb2814c6668904c9d7c550f7583dbe113ff87bf366\",\n        \"evidence\": {\n          \"log\": \"通知の許可がありません\\n(exit 0)\",\n          \"probability\": 0.97\n        }\n      }\n    },\n    \"s2-c1\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:31:00+09:00\",\n        \"def_hash\": \"sha256:ef56157b7d76b175cf47986c300b0f0e90a77f93b2517790b0c2775a6ac40055\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n          \"exit_code\": 0\n        }\n      }\n    }\n  },\n  \"virtual_gaps\": [\n    {\n      \"at\": \"2026-12-08T10:29:31+09:00\",\n      \"virtual\": {\n        \"check\": \"s1-c2\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\"\n      },\n      \"real\": {\n        \"check\": \"s1-c1\",\n        \"by\": \"human\",\n        \"at\": \"2026-12-08T10:29:31+09:00\",\n        \"summary\": \"許可したのに通知が出ない\"\n      }\n    }\n  ],\n  \"notified\": {\n    \"ready_for_manual\": \"2026-12-02T01:35:00+09:00\"\n  }\n}"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T15:23:48+09:00",
-          "def_hash": "sha256:c92abc371d052af5ab507e00568af73503afde74fc1f014d66b76787ac724fc2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/virtual-gap/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…e\": {\n          \"summary\": \"許可したのに通知が出ない\"\n        }\n      },\n      \"foundation\": {\n        \"state\": \"passed\",\n        \"by\": \"human\",\n        \"actor\": \"owner\",\n        \"at\": \"2026-12-01T21:30:00+09:00\",\n        \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n        \"evidence\": {\n          \"summary\": \"試作で、初回に許可の確認が出て、許可したあと通知が出た\",\n          \"device\": \"macOS のノート PC\",\n          \"target\": \"prototypes/notify-permission/\"\n        }\n      }\n    },\n    \"s1-c2\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\",\n        \"def_hash\": \"sha256:5864d203c85b1bc2ce7c9533d76121e8ff58c9203955fb2e166c79907d81fd42\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n          \"exit_code\": 0\n        }\n      }\n    },\n    \"s1-c3\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"judge\",\n        \"actor\": \"local-judge\",\n        \"at\": \"2026-12-02T01:32:00+09:00\",\n        \"def_hash\": \"sha256:9d248abb26c283414e5b5ddb2814c6668904c9d7c550f7583dbe113ff87bf366\",\n        \"evidence\": {\n          \"log\": \"通知の許可がありません\\n(exit 0)\",\n          \"probability\": 0.97\n        }\n      }\n    },\n    \"s2-c1\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:31:00+09:00\",\n        \"def_hash\": \"sha256:ef56157b7d76b175cf47986c300b0f0e90a77f93b2517790b0c2775a6ac40055\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n          \"exit_code\": 0\n        }\n      }\n    }\n  },\n  \"virtual_gaps\": [\n    {\n      \"at\": \"2026-12-07T15:23:48+09:00\",\n      \"virtual\": {\n        \"check\": \"s1-c2\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\"\n      },\n      \"real\": {\n        \"check\": \"s1-c1\",\n        \"by\": \"human\",\n        \"at\": \"2026-12-07T15:23:48+09:00\",\n        \"summary\": \"許可したのに通知が出ない\"\n      }\n    }\n  ],\n  \"notified\": {\n    \"ready_for_manual\": \"2026-12-02T01:35:00+09:00\"\n  }\n}"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T15:57:18+09:00",
-          "def_hash": "sha256:c92abc371d052af5ab507e00568af73503afde74fc1f014d66b76787ac724fc2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/virtual-gap/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…e\": {\n          \"summary\": \"許可したのに通知が出ない\"\n        }\n      },\n      \"foundation\": {\n        \"state\": \"passed\",\n        \"by\": \"human\",\n        \"actor\": \"owner\",\n        \"at\": \"2026-12-01T21:30:00+09:00\",\n        \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n        \"evidence\": {\n          \"summary\": \"試作で、初回に許可の確認が出て、許可したあと通知が出た\",\n          \"device\": \"macOS のノート PC\",\n          \"target\": \"prototypes/notify-permission/\"\n        }\n      }\n    },\n    \"s1-c2\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\",\n        \"def_hash\": \"sha256:5864d203c85b1bc2ce7c9533d76121e8ff58c9203955fb2e166c79907d81fd42\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n          \"exit_code\": 0\n        }\n      }\n    },\n    \"s1-c3\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"judge\",\n        \"actor\": \"local-judge\",\n        \"at\": \"2026-12-02T01:32:00+09:00\",\n        \"def_hash\": \"sha256:9d248abb26c283414e5b5ddb2814c6668904c9d7c550f7583dbe113ff87bf366\",\n        \"evidence\": {\n          \"log\": \"通知の許可がありません\\n(exit 0)\",\n          \"probability\": 0.97\n        }\n      }\n    },\n    \"s2-c1\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:31:00+09:00\",\n        \"def_hash\": \"sha256:ef56157b7d76b175cf47986c300b0f0e90a77f93b2517790b0c2775a6ac40055\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n          \"exit_code\": 0\n        }\n      }\n    }\n  },\n  \"virtual_gaps\": [\n    {\n      \"at\": \"2026-12-07T15:57:18+09:00\",\n      \"virtual\": {\n        \"check\": \"s1-c2\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\"\n      },\n      \"real\": {\n        \"check\": \"s1-c1\",\n        \"by\": \"human\",\n        \"at\": \"2026-12-07T15:57:18+09:00\",\n        \"summary\": \"許可したのに通知が出ない\"\n      }\n    }\n  ],\n  \"notified\": {\n    \"ready_for_manual\": \"2026-12-02T01:35:00+09:00\"\n  }\n}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -234,6 +212,28 @@
             "exit_code": 0,
             "log": "…e\": {\n          \"summary\": \"許可したのに通知が出ない\"\n        }\n      },\n      \"foundation\": {\n        \"state\": \"passed\",\n        \"by\": \"human\",\n        \"actor\": \"owner\",\n        \"at\": \"2026-12-01T21:30:00+09:00\",\n        \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n        \"evidence\": {\n          \"summary\": \"試作で、初回に許可の確認が出て、許可したあと通知が出た\",\n          \"device\": \"macOS のノート PC\",\n          \"target\": \"prototypes/notify-permission/\"\n        }\n      }\n    },\n    \"s1-c2\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\",\n        \"def_hash\": \"sha256:5864d203c85b1bc2ce7c9533d76121e8ff58c9203955fb2e166c79907d81fd42\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n          \"exit_code\": 0\n        }\n      }\n    },\n    \"s1-c3\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"judge\",\n        \"actor\": \"local-judge\",\n        \"at\": \"2026-12-02T01:32:00+09:00\",\n        \"def_hash\": \"sha256:9d248abb26c283414e5b5ddb2814c6668904c9d7c550f7583dbe113ff87bf366\",\n        \"evidence\": {\n          \"log\": \"通知の許可がありません\\n(exit 0)\",\n          \"probability\": 0.97\n        }\n      }\n    },\n    \"s2-c1\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:31:00+09:00\",\n        \"def_hash\": \"sha256:ef56157b7d76b175cf47986c300b0f0e90a77f93b2517790b0c2775a6ac40055\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n          \"exit_code\": 0\n        }\n      }\n    }\n  },\n  \"virtual_gaps\": [\n    {\n      \"at\": \"2026-12-08T08:16:23+09:00\",\n      \"virtual\": {\n        \"check\": \"s1-c2\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\"\n      },\n      \"real\": {\n        \"check\": \"s1-c1\",\n        \"by\": \"human\",\n        \"at\": \"2026-12-08T08:16:23+09:00\",\n        \"summary\": \"許可したのに通知が出ない\"\n      }\n    }\n  ],\n  \"notified\": {\n    \"ready_for_manual\": \"2026-12-02T01:35:00+09:00\"\n  }\n}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:57:33+09:00",
+          "def_hash": "sha256:c92abc371d052af5ab507e00568af73503afde74fc1f014d66b76787ac724fc2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/virtual-gap/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…e\": {\n          \"summary\": \"許可したのに通知が出ない\"\n        }\n      },\n      \"foundation\": {\n        \"state\": \"passed\",\n        \"by\": \"human\",\n        \"actor\": \"owner\",\n        \"at\": \"2026-12-01T21:30:00+09:00\",\n        \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n        \"evidence\": {\n          \"summary\": \"試作で、初回に許可の確認が出て、許可したあと通知が出た\",\n          \"device\": \"macOS のノート PC\",\n          \"target\": \"prototypes/notify-permission/\"\n        }\n      }\n    },\n    \"s1-c2\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\",\n        \"def_hash\": \"sha256:5864d203c85b1bc2ce7c9533d76121e8ff58c9203955fb2e166c79907d81fd42\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n          \"exit_code\": 0\n        }\n      }\n    },\n    \"s1-c3\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"judge\",\n        \"actor\": \"local-judge\",\n        \"at\": \"2026-12-02T01:32:00+09:00\",\n        \"def_hash\": \"sha256:9d248abb26c283414e5b5ddb2814c6668904c9d7c550f7583dbe113ff87bf366\",\n        \"evidence\": {\n          \"log\": \"通知の許可がありません\\n(exit 0)\",\n          \"probability\": 0.97\n        }\n      }\n    },\n    \"s2-c1\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:31:00+09:00\",\n        \"def_hash\": \"sha256:ef56157b7d76b175cf47986c300b0f0e90a77f93b2517790b0c2775a6ac40055\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n          \"exit_code\": 0\n        }\n      }\n    }\n  },\n  \"virtual_gaps\": [\n    {\n      \"at\": \"2026-12-08T08:57:33+09:00\",\n      \"virtual\": {\n        \"check\": \"s1-c2\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\"\n      },\n      \"real\": {\n        \"check\": \"s1-c1\",\n        \"by\": \"human\",\n        \"at\": \"2026-12-08T08:57:33+09:00\",\n        \"summary\": \"許可したのに通知が出ない\"\n      }\n    }\n  ],\n  \"notified\": {\n    \"ready_for_manual\": \"2026-12-02T01:35:00+09:00\"\n  }\n}"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T09:59:19+09:00",
+          "def_hash": "sha256:c92abc371d052af5ab507e00568af73503afde74fc1f014d66b76787ac724fc2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/virtual-gap/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…e\": {\n          \"summary\": \"許可したのに通知が出ない\"\n        }\n      },\n      \"foundation\": {\n        \"state\": \"passed\",\n        \"by\": \"human\",\n        \"actor\": \"owner\",\n        \"at\": \"2026-12-01T21:30:00+09:00\",\n        \"def_hash\": \"sha256:a115eda2a5a3dfb8d7b67a8ec4f36e5276316f310abf5225ca3e7df5036e861f\",\n        \"evidence\": {\n          \"summary\": \"試作で、初回に許可の確認が出て、許可したあと通知が出た\",\n          \"device\": \"macOS のノート PC\",\n          \"target\": \"prototypes/notify-permission/\"\n        }\n      }\n    },\n    \"s1-c2\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\",\n        \"def_hash\": \"sha256:5864d203c85b1bc2ce7c9533d76121e8ff58c9203955fb2e166c79907d81fd42\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s1-c2.sh\",\n          \"exit_code\": 0\n        }\n      }\n    },\n    \"s1-c3\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"judge\",\n        \"actor\": \"local-judge\",\n        \"at\": \"2026-12-02T01:32:00+09:00\",\n        \"def_hash\": \"sha256:9d248abb26c283414e5b5ddb2814c6668904c9d7c550f7583dbe113ff87bf366\",\n        \"evidence\": {\n          \"log\": \"通知の許可がありません\\n(exit 0)\",\n          \"probability\": 0.97\n        }\n      }\n    },\n    \"s2-c1\": {\n      \"result\": {\n        \"state\": \"passed\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:31:00+09:00\",\n        \"def_hash\": \"sha256:ef56157b7d76b175cf47986c300b0f0e90a77f93b2517790b0c2775a6ac40055\",\n        \"evidence\": {\n          \"script\": \"daihon/state/scripts/done-notify/s2-c1.sh\",\n          \"exit_code\": 0\n        }\n      }\n    }\n  },\n  \"virtual_gaps\": [\n    {\n      \"at\": \"2026-12-08T09:59:19+09:00\",\n      \"virtual\": {\n        \"check\": \"s1-c2\",\n        \"by\": \"script\",\n        \"at\": \"2026-12-02T01:30:00+09:00\"\n      },\n      \"real\": {\n        \"check\": \"s1-c1\",\n        \"by\": \"human\",\n        \"at\": \"2026-12-08T09:59:19+09:00\",\n        \"summary\": \"許可したのに通知が出ない\"\n      }\n    }\n  ],\n  \"notified\": {\n    \"ready_for_manual\": \"2026-12-02T01:35:00+09:00\"\n  }\n}"
+          }
         }
       ]
     },
@@ -241,7 +241,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T08:57:34+09:00",
+        "at": "2026-12-08T10:29:32+09:00",
         "def_hash": "sha256:377b8cf0cd0c1954da619562f3f7d8bf7a3119bfbc0b2e05297b62e44e6199ae",
         "evidence": {
           "script": "docs/daihon/state/scripts/virtual-gap/s1-c2.sh",
@@ -250,28 +250,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T15:23:49+09:00",
-          "def_hash": "sha256:377b8cf0cd0c1954da619562f3f7d8bf7a3119bfbc0b2e05297b62e44e6199ae",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/virtual-gap/s1-c2.sh",
-            "exit_code": 0,
-            "log": "…き可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- daihon status（終了コード 0）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  止まっている  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 失敗 1 ／ 未検証 1 ／ リスク: os-permission ／ 仮想テストの穴 1\n      止まっている: s1-c1（human・owner）許可したのに通知が出ない\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T15:57:19+09:00",
-          "def_hash": "sha256:377b8cf0cd0c1954da619562f3f7d8bf7a3119bfbc0b2e05297b62e44e6199ae",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/virtual-gap/s1-c2.sh",
-            "exit_code": 0,
-            "log": "…き可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- daihon status（終了コード 0）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  止まっている  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 失敗 1 ／ 未検証 1 ／ リスク: os-permission ／ 仮想テストの穴 1\n      止まっている: s1-c1（human・owner）許可したのに通知が出ない\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -469,6 +447,28 @@
             "exit_code": 0,
             "log": "…き可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- daihon status（終了コード 0）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  止まっている  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 失敗 1 ／ 未検証 1 ／ リスク: os-permission ／ 仮想テストの穴 1\n      止まっている: s1-c1（human・owner）許可したのに通知が出ない\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:57:34+09:00",
+          "def_hash": "sha256:377b8cf0cd0c1954da619562f3f7d8bf7a3119bfbc0b2e05297b62e44e6199ae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/virtual-gap/s1-c2.sh",
+            "exit_code": 0,
+            "log": "…き可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- daihon status（終了コード 0）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  止まっている  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 失敗 1 ／ 未検証 1 ／ リスク: os-permission ／ 仮想テストの穴 1\n      止まっている: s1-c1（human・owner）許可したのに通知が出ない\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T09:59:19+09:00",
+          "def_hash": "sha256:377b8cf0cd0c1954da619562f3f7d8bf7a3119bfbc0b2e05297b62e44e6199ae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/virtual-gap/s1-c2.sh",
+            "exit_code": 0,
+            "log": "…き可の先行調査（1 件。条件が満たされたら可に上げる）\n  - notify-permission: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n    条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n    可に上げる: daihon check spike notify-permission --go --reason '<根拠>'\n    相談: sakka consult --spike notify-permission\n--- daihon status（終了コード 0）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  止まっている  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 失敗 1 ／ 未検証 1 ／ リスク: os-permission ／ 仮想テストの穴 1\n      止まっている: s1-c1（human・owner）許可したのに通知が出ない\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
+          }
         }
       ]
     },
@@ -476,37 +476,15 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-08T08:57:34+09:00",
+        "at": "2026-12-08T10:29:32+09:00",
         "def_hash": "sha256:5d2cb8598822890ed3fa4393268b1e08a24f4a9cc653724d44c40bfce4506538",
         "evidence": {
           "script": "docs/daihon/state/scripts/virtual-gap/s2-c1.sh",
           "exit_code": 0,
-          "log": "記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n--- 今の台本の要約の、仮想テストの穴の小節\n### 仮想テストの穴（仕分けが要る）\n\n- `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T08:57:34+09:00）: 許可したのに通知が出ない\n- `session-handoff`: 仮想では `s2-c1` が通った（script、2026-12-02T01:25:00+09:00）のに、実機の `s2-c1` が落ちた（model、2026-12-02T03:00:00+09:00）: 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n  - **相談が要る**: 仮想のチェックを実機に近づけて書き直すか、人の確認（`[manual]`）として残すか\nOK: - `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T08:57:34+09:00）: 許可したのに通知が出ない"
+          "log": "記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n--- 今の台本の要約の、仮想テストの穴の小節\n### 仮想テストの穴（仕分けが要る）\n\n- `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T10:29:32+09:00）: 許可したのに通知が出ない\n- `session-handoff`: 仮想では `s2-c1` が通った（script、2026-12-02T01:25:00+09:00）のに、実機の `s2-c1` が落ちた（model、2026-12-02T03:00:00+09:00）: 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n  - **相談が要る**: 仮想のチェックを実機に近づけて書き直すか、人の確認（`[manual]`）として残すか\nOK: - `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T10:29:32+09:00）: 許可したのに通知が出ない"
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T15:23:49+09:00",
-          "def_hash": "sha256:5d2cb8598822890ed3fa4393268b1e08a24f4a9cc653724d44c40bfce4506538",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/virtual-gap/s2-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n--- 今の台本の要約の、仮想テストの穴の小節\n### 仮想テストの穴（仕分けが要る）\n\n- `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-07T15:23:49+09:00）: 許可したのに通知が出ない\n- `session-handoff`: 仮想では `s2-c1` が通った（script、2026-12-02T01:25:00+09:00）のに、実機の `s2-c1` が落ちた（model、2026-12-02T03:00:00+09:00）: 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n  - **相談が要る**: 仮想のチェックを実機に近づけて書き直すか、人の確認（`[manual]`）として残すか\nOK: - `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-07T15:23:49+09:00）: 許可したのに通知が出ない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-07T15:57:19+09:00",
-          "def_hash": "sha256:5d2cb8598822890ed3fa4393268b1e08a24f4a9cc653724d44c40bfce4506538",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/virtual-gap/s2-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n--- 今の台本の要約の、仮想テストの穴の小節\n### 仮想テストの穴（仕分けが要る）\n\n- `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-07T15:57:19+09:00）: 許可したのに通知が出ない\n- `session-handoff`: 仮想では `s2-c1` が通った（script、2026-12-02T01:25:00+09:00）のに、実機の `s2-c1` が落ちた（model、2026-12-02T03:00:00+09:00）: 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n  - **相談が要る**: 仮想のチェックを実機に近づけて書き直すか、人の確認（`[manual]`）として残すか\nOK: - `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-07T15:57:19+09:00）: 許可したのに通知が出ない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -703,6 +681,28 @@
             "script": "docs/daihon/state/scripts/virtual-gap/s2-c1.sh",
             "exit_code": 0,
             "log": "記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n--- 今の台本の要約の、仮想テストの穴の小節\n### 仮想テストの穴（仕分けが要る）\n\n- `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T08:16:24+09:00）: 許可したのに通知が出ない\n- `session-handoff`: 仮想では `s2-c1` が通った（script、2026-12-02T01:25:00+09:00）のに、実機の `s2-c1` が落ちた（model、2026-12-02T03:00:00+09:00）: 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n  - **相談が要る**: 仮想のチェックを実機に近づけて書き直すか、人の確認（`[manual]`）として残すか\nOK: - `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T08:16:24+09:00）: 許可したのに通知が出ない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T08:57:34+09:00",
+          "def_hash": "sha256:5d2cb8598822890ed3fa4393268b1e08a24f4a9cc653724d44c40bfce4506538",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/virtual-gap/s2-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n--- 今の台本の要約の、仮想テストの穴の小節\n### 仮想テストの穴（仕分けが要る）\n\n- `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T08:57:34+09:00）: 許可したのに通知が出ない\n- `session-handoff`: 仮想では `s2-c1` が通った（script、2026-12-02T01:25:00+09:00）のに、実機の `s2-c1` が落ちた（model、2026-12-02T03:00:00+09:00）: 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n  - **相談が要る**: 仮想のチェックを実機に近づけて書き直すか、人の確認（`[manual]`）として残すか\nOK: - `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T08:57:34+09:00）: 許可したのに通知が出ない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-08T09:59:20+09:00",
+          "def_hash": "sha256:5d2cb8598822890ed3fa4393268b1e08a24f4a9cc653724d44c40bfce4506538",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/virtual-gap/s2-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: done-notify/s1-c1 -> Failed（シナリオの状態: 止まっている）\n--- 今の台本の要約の、仮想テストの穴の小節\n### 仮想テストの穴（仕分けが要る）\n\n- `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T09:59:19+09:00）: 許可したのに通知が出ない\n- `session-handoff`: 仮想では `s2-c1` が通った（script、2026-12-02T01:25:00+09:00）のに、実機の `s2-c1` が落ちた（model、2026-12-02T03:00:00+09:00）: 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n  - **相談が要る**: 仮想のチェックを実機に近づけて書き直すか、人の確認（`[manual]`）として残すか\nOK: - `done-notify`: 仮想では `s1-c2` が通った（script、2026-12-02T01:30:00+09:00）のに、実機の `s1-c1` が落ちた（human、2026-12-08T09:59:19+09:00）: 許可したのに通知が出ない"
           }
         }
       ]

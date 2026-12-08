@@ -283,13 +283,13 @@ pub fn running(root: &Path) -> Option<Value> {
     pid_alive(pid).then_some(v)
 }
 
-fn read_waiter(dir: &Path) -> Option<u32> {
+pub(crate) fn read_waiter(dir: &Path) -> Option<u32> {
     let text = fs::read_to_string(dir.join(WAITER_FILE)).ok()?;
     let v: Value = serde_json::from_str(&text).ok()?;
     u32::try_from(v.get("pid")?.as_u64()?).ok()
 }
 
-fn write_waiter(dir: &Path, pid: u32) -> Result<(), String> {
+pub(crate) fn write_waiter(dir: &Path, pid: u32) -> Result<(), String> {
     write_json_atomic(
         &dir.join(WAITER_FILE),
         &json!({ "pid": pid, "started_at": timeutil::rfc3339_utc(timeutil::now_unix()) }),
@@ -309,22 +309,27 @@ pub fn ensure_waiter(home: &Path, p: &Project, exe: &Path) -> Result<Option<u32>
     if let Some(pid) = live_waiter(home, &p.name) {
         return Ok(Some(pid));
     }
-    let child = Command::new(exe)
-        .arg(WAIT_SUBCOMMAND)
-        .arg(&p.name)
-        .current_dir("/")
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        // 端末の Ctrl-C などで一緒に止まらないように、自分のプロセスグループにする
-        .process_group(0)
-        .spawn()
-        .map_err(|e| {
-            format!(
-                "待つ役（{} {WAIT_SUBCOMMAND}）を起こせません: {e}",
-                exe.display()
-            )
-        })?;
+    // 起動が Text file busy（ETXTBSY）で失敗したら、少し待って上限の回数までやり直す
+    // （ask::retrying_busy。並列のテストで、ほかのスレッドが作った子プロセスが
+    // 書き込み用の口をまだ持っていることがあるため）。
+    let child = ask::retrying_busy(|| {
+        Command::new(exe)
+            .arg(WAIT_SUBCOMMAND)
+            .arg(&p.name)
+            .current_dir("/")
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            // 端末の Ctrl-C などで一緒に止まらないように、自分のプロセスグループにする
+            .process_group(0)
+            .spawn()
+    })
+    .map_err(|e| {
+        format!(
+            "待つ役（{} {WAIT_SUBCOMMAND}）を起こせません: {e}",
+            exe.display()
+        )
+    })?;
     let pid = child.id();
     // 頼んだ側を待たせない（子は待たずに手放す）
     drop(child);
@@ -372,7 +377,7 @@ fn log(dir: &Path, line: &str) {
 }
 
 /// 待つ役の印を自分のものにする。ほかの待つ役が動いていれば false。
-fn take_waiter(dir: &Path, me: u32) -> bool {
+pub(crate) fn take_waiter(dir: &Path, me: u32) -> bool {
     match read_waiter(dir) {
         Some(pid) if pid == me => true,
         Some(pid) if pid_alive(pid) => false,
@@ -380,7 +385,7 @@ fn take_waiter(dir: &Path, me: u32) -> bool {
     }
 }
 
-fn release_waiter(dir: &Path, me: u32) {
+pub(crate) fn release_waiter(dir: &Path, me: u32) {
     if read_waiter(dir) == Some(me) {
         let _ = fs::remove_file(dir.join(WAITER_FILE));
     }
@@ -462,7 +467,11 @@ pub fn wait_cmd(args: &[String]) -> u8 {
                 log(&dir, &format!("{}: まだ回しているので待ちます", h.id));
                 break;
             }
+            let mut v = v;
             ledger::record_round(&home, name, &v);
+            // あとで解ける理由で入れなかった行は、入口の待つ役に覚えさせる
+            let exe = std::env::current_exe().ok();
+            crate::enqueue_wait::settle(&home, &p, &mut v, exe.as_deref());
             if v.get("ok") == Some(&json!(true)) {
                 let enq = v.get("enqueued").cloned().unwrap_or(json!([]));
                 log(
