@@ -3,6 +3,8 @@
 //!
 //! 1. 置き場のフォルダを作り、`dev` のブランチで Git のリポジトリにする（`git init`）。
 //! 2. `daihon init --v2 --project <名前> [--title <表示名>]` で台本の雛形を置く。
+//!    続けて `.daihon.toml` に `[commit]` の表の `approvals = true` を足す（`daihon approve persona` が
+//!    承認の記録 `daihon/state/approvals.json` だけをその場で commit する設定。表がもうあれば足さない）。
 //! 3. `sakka install --target <エージェント>`（既定 `claude`）でスキルを入れる。
 //! 4. 作ったものを最初の commit に入れる（名義はその機械の git の設定のまま。スキルのフォルダも commit に入れる）。
 //!    名義が無くて commit できないときは、作ったものを残し、commit できなかったことと打つコマンドを返す。
@@ -25,7 +27,8 @@ pub const NEW_HELP: &str = "\
 
 新しいプロジェクトを作って入口に登録する。置き場は必ず書く（無ければ作る。空のフォルダでもよい）。
   1. 置き場を dev のブランチで Git のリポジトリにする（git init）
-  2. daihon init --v2 --project <名前>（--title があれば渡す）で台本の雛形を置く
+  2. daihon init --v2 --project <名前>（--title があれば渡す）で台本の雛形を置き、
+     .daihon.toml に [commit] approvals = true を足す（daihon approve persona が承認の記録を commit する）
   3. sakka install --target <エージェント>（既定 claude）で Sakka のスキルを入れる
   4. 作ったものを最初の commit に入れる（名義はその機械の git の設定のまま）
   5. 入口に <名前> で登録する
@@ -168,6 +171,40 @@ fn find_tool(tool: &str) -> bool {
         .unwrap_or(false)
 }
 
+/// Daihon の設定ファイル（daihon init が置く）。
+pub const CONFIG_FILE: &str = ".daihon.toml";
+/// 承認の記録をその場で commit する設定の表と行（Daihon の approve-commit が読む）。
+pub const APPROVE_COMMIT_TABLE: &str = "[commit]";
+pub const APPROVE_COMMIT_LINE: &str = "approvals = true";
+
+/// `daihon init` が置いた `.daihon.toml` の末尾に、`[commit]` の表と `approvals = true` を足す。
+/// 設定の中身は解釈しない（`[commit]` の見出しの行がもうあれば、daihon の決めたとおりにして何も足さない）。
+/// 足したら `true`、もうあって足さなかったら `false`。
+pub fn enable_approve_commit(root: &Path) -> Result<bool, String> {
+    let file = root.join(CONFIG_FILE);
+    let text = fs::read_to_string(&file)
+        .map_err(|e| format!("daihon init のあとに {} が読めません: {e}", file.display()))?;
+    let has_table = text.lines().any(|l| {
+        let l = l.split('#').next().unwrap_or("").trim();
+        l.strip_prefix('[')
+            .and_then(|r| r.strip_suffix(']'))
+            .is_some_and(|name| name.trim() == "commit")
+    });
+    if has_table {
+        return Ok(false);
+    }
+    let mut out = text;
+    if !out.is_empty() && !out.ends_with('\n') {
+        out.push('\n');
+    }
+    out.push_str(
+        "\n# daihon approve persona のあとで、承認の記録（state/approvals.json）だけをその場で commit する（gekidan new が有効にした）\n",
+    );
+    out.push_str(&format!("{APPROVE_COMMIT_TABLE}\n{APPROVE_COMMIT_LINE}\n"));
+    fs::write(&file, out).map_err(|e| format!("{} に書けません: {e}", file.display()))?;
+    Ok(true)
+}
+
 /// 断るとき（何も作っていない）。
 #[derive(Debug)]
 pub struct Refusal(pub String);
@@ -238,6 +275,8 @@ pub fn run(
     let mut commit: Option<String> = None;
     let mut commit_error: Option<String> = None;
     let mut registered = false;
+    // 承認の記録を commit する設定: 足した（true）・もうあった（false）・まだ（None）
+    let mut approve_commit: Option<bool> = None;
     let path_s = path.to_string_lossy().into_owned();
 
     let mut step = |label: &str, dir: &Path, tool: &str, args: &[&str]| -> Result<(), String> {
@@ -272,6 +311,8 @@ pub fn run(
             init.push(t.as_str());
         }
         step("daihon", &path, &tools.daihon, &init)?;
+        // 承認の記録をその場で commit する設定（approve-commit）を、最初の commit の前に足す
+        approve_commit = Some(enable_approve_commit(&path)?);
         step(
             "sakka",
             &path,
@@ -395,6 +436,7 @@ pub fn run(
         "commit": commit,
         "commit_error": commit_error,
         "registered": registered,
+        "approve_commit": approve_commit.map(|added| json!({ "enabled": true, "added": added })),
         "branch": "dev",
         "remote": Value::Null,
         "steps": steps,
@@ -423,6 +465,11 @@ pub fn render(v: &Value) -> String {
     o.push_str(&format!("  場所: {}\n", s("path")));
     o.push_str("  Git: dev のブランチ（リモートなし。GitHub のリポジトリは作っていません）\n");
     o.push_str(&format!("  スキル: {}（{}）\n", s("skill_dir"), s("agent")));
+    if v.pointer("/approve_commit/enabled") == Some(&json!(true)) {
+        o.push_str(&format!(
+            "  承認の記録: daihon approve persona が daihon/state/approvals.json を commit する（{CONFIG_FILE} の {APPROVE_COMMIT_TABLE} {APPROVE_COMMIT_LINE}）\n"
+        ));
+    }
     match v.get("commit").and_then(Value::as_str) {
         Some(c) => o.push_str(&format!("  最初の commit: {c}\n")),
         None => o.push_str("  最初の commit: なし\n"),
@@ -474,7 +521,10 @@ pub fn cmd(args: &[String]) -> u8 {
     };
     // 目印があれば、引数の形によらず断る（何も読まず、何も作らない）。
     let wants_help = args.iter().any(|a| a == "-h" || a == "--help");
-    if let (Some(m), false) = (mark.as_deref().map(str::trim).filter(|m| !m.is_empty()), wants_help) {
+    if let (Some(m), false) = (
+        mark.as_deref().map(str::trim).filter(|m| !m.is_empty()),
+        wants_help,
+    ) {
         let why = run(
             &NewArgs {
                 path: String::new(),
@@ -567,8 +617,14 @@ mod tests {
             fs::write(
                 &f,
                 format!(
-                    "#!/bin/sh\necho \"$@\" >> '{}'\n",
-                    d.join(format!("{name}.log")).display()
+                    "#!/bin/sh\necho \"$@\" >> '{}'\n{}",
+                    d.join(format!("{name}.log")).display(),
+                    // daihon init は台本の設定ファイルを置く（中身は本物の雛形の形）
+                    if name == "daihon" {
+                        "[ \"$1\" = init ] && printf '# Daihon の設定ファイル\\nscript_dir = \"daihon\"\\nscenarios_dir = \"scenarios\"\\n' > .daihon.toml\nexit 0\n"
+                    } else {
+                        ""
+                    }
                 ),
             )
             .unwrap();
@@ -717,6 +773,53 @@ mod tests {
             .iter()
             .any(|n| n.as_str().unwrap().contains("gekidan ask herd")));
         assert!(render(&v).contains("gekidan ask herd"));
+        // 承認の記録を commit する設定が、最初の commit の前に足されている
+        let toml = fs::read_to_string(place.join(CONFIG_FILE)).unwrap();
+        assert!(
+            toml.starts_with("# Daihon の設定ファイル\nscript_dir = \"daihon\"\n"),
+            "{toml}"
+        );
+        assert!(toml.ends_with("[commit]\napprovals = true\n"), "{toml}");
+        assert_eq!(
+            v["approve_commit"],
+            json!({ "enabled": true, "added": true })
+        );
+        assert!(render(&v).contains("approvals = true"));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn approve_commit_is_added_once_and_keeps_an_existing_table() {
+        let d = tmp("approve-commit");
+        fs::write(d.join(CONFIG_FILE), "script_dir = \"daihon\"").unwrap();
+        assert_eq!(enable_approve_commit(&d), Ok(true));
+        assert_eq!(
+            fs::read_to_string(d.join(CONFIG_FILE))
+                .unwrap()
+                .lines()
+                .filter(|l| *l == "[commit]")
+                .count(),
+            1
+        );
+        // 2 回目は足さない
+        assert_eq!(enable_approve_commit(&d), Ok(false));
+        let t = fs::read_to_string(d.join(CONFIG_FILE)).unwrap();
+        assert!(t.starts_with("script_dir = \"daihon\"\n"), "{t}");
+        assert_eq!(t.lines().filter(|l| *l == "[commit]").count(), 1, "{t}");
+        // daihon が [commit] を置いていれば、その決めたとおりにする
+        fs::write(
+            d.join(CONFIG_FILE),
+            "[ commit ] # 承認\napprovals = false\n",
+        )
+        .unwrap();
+        assert_eq!(enable_approve_commit(&d), Ok(false));
+        assert_eq!(
+            fs::read_to_string(d.join(CONFIG_FILE)).unwrap(),
+            "[ commit ] # 承認\napprovals = false\n"
+        );
+        // 設定ファイルが無ければ失敗（作りかけとして報告する）
+        fs::remove_file(d.join(CONFIG_FILE)).unwrap();
+        assert!(enable_approve_commit(&d).is_err());
         let _ = fs::remove_dir_all(&d);
     }
 
