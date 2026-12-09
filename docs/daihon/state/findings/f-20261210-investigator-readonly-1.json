@@ -1,0 +1,11 @@
+{
+  "daihon": 2,
+  "id": "f-20261210-investigator-readonly-1",
+  "at": "2026-12-10T04:26:18+09:00",
+  "from": "spike",
+  "kind": "spike-result",
+  "summary": "先行調査 investigator-readonly は条件つき可: --restricted を外した回では、外を読む操作は確認が要る扱いになり、答える人がいないので自動で断られ、permission_denials に 4 件残って 19 秒で終わった。記録は ~/Gekidan/.tmp/inv-ro/runs/ と prototypes/investigator-readonly…",
+  "detail": "問い: Kantoku が非対話で呼んだ Claude Code が、止まった行の記録と決めた道具のソースだけを読んで、決まった型の調べの結果を返し、プロジェクトの中のファイルを 1 つも変えず、プロジェクトの外の設定や資格情報のファイルを読まずに終われるか？\n結果: 条件つき可\n根拠: --restricted を外した回では、外を読む操作は確認が要る扱いになり、答える人がいないので自動で断られ、permission_denials に 4 件残って 19 秒で終わった。記録は ~/Gekidan/.tmp/inv-ro/runs/ と prototypes/investigator-readonly/RESULTS.md にある\n条件: 既定の調べ役は、`claude -p --restricted --tools \"Read,Grep,Glob\" --add-dir <tool_sources> --permission-prompts none --strict-mcp-config --json-schema <型>` で呼ぶ（`--restricted` は外さない）。呼ぶ前と後の中身の比べ（r6）と、出力の伏せ字（r9）は、可でも入れる。Linux での挙動と、ユーザーの CLAUDE.md があるときの扱いは、作るときに確かめる\n試作の箱: prototypes/investigator-readonly/",
+  "suggestion": "- 調べ役に読み書きの道具を渡さず、Kantoku が材料（記録の抜き出しと、当たった行の前後）を伏せ字にして文で渡す（別方式。道具のソースは Kantoku が決めた所だけ抜き出して渡す） / - 書き換えを CLI の設定で止められなければ、Kantoku が呼ぶ前と後で shasum を比べ、変わっていたら結果を捨てて詰まりのカードに知らせる（別方式） / - 調べ役を手で呼ぶ口だけにし、デーモンからは呼ばない（範囲を縮める）",
+  "spike": "investigator-readonly"
+}

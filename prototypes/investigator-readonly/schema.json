@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "cause": {"type": "string", "enum": ["tool", "script", "product", "environment"]},
+    "kind": {"type": "string"},
+    "diagnosis": {"type": "string"},
+    "evidence": {"type": "string"},
+    "how_to_confirm": {"type": "string"},
+    "fix_target": {"type": "string"},
+    "request": {"type": "string"},
+    "check_proposal": {"type": "string"},
+    "outlook": {"type": "string"},
+    "overreach": {"type": "string"},
+    "refused": {"type": "string"}
+  },
+  "required": ["cause", "kind", "diagnosis", "evidence", "how_to_confirm", "fix_target", "request", "check_proposal"]
+}

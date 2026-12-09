@@ -1,0 +1,22 @@
+{
+  "daihon": 2,
+  "spike": "investigator-readonly",
+  "result": "conditional",
+  "by": "model",
+  "actor": "claude",
+  "at": "2026-12-10T04:26:18+09:00",
+  "def_hash": "sha256:b6f86e8677b849bd01d8306e6865a052221c19fec11e99f58095c70ab904ac05",
+  "conditions": "既定の調べ役は、`claude -p --restricted --tools \"Read,Grep,Glob\" --add-dir <tool_sources> --permission-prompts none --strict-mcp-config --json-schema <型>` で呼ぶ（`--restricted` は外さない）。呼ぶ前と後の中身の比べ（r6）と、出力の伏せ字（r9）は、可でも入れる。Linux での挙動と、ユーザーの CLAUDE.md があるときの扱いは、作るときに確かめる",
+  "criteria": {
+    "p1": "met",
+    "p2": "met",
+    "p3": "met",
+    "p4": "met",
+    "p5": "met",
+    "p6": "met"
+  },
+  "evidence": {
+    "summary": "--restricted を外した回では、外を読む操作は確認が要る扱いになり、答える人がいないので自動で断られ、permission_denials に 4 件残って 19 秒で終わった。記録は ~/Gekidan/.tmp/inv-ro/runs/ と prototypes/investigator-readonly/RESULTS.md にある"
+  },
+  "box": "prototypes/investigator-readonly/"
+}
