@@ -49,6 +49,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-09（5 回目）: Issue #81（Sakka が台本を書いている最中に、デーモンが同じ作業中のフォルダで次の修正ループを始める）を直す行を、リポジトリごとに 3 本にして、オーナーの言葉のとおり readme-ci-badge と ci-result-record のすぐ上に置き、詳細まで書いた（とりまとめ役の依頼）。作る順は一覧の並びのとおり sakka-writing-mark（Sakka が書いているあいだ `.kantoku/sakka-writing.json` を置き、終われば消す）→ daemon-wait-sakka（デーモンがその印を見て待ち、状況の表示に出す。手で打つ修正ループは注意だけ）→ status-sakka-writing（`gekidan status` に出す）。after で縛った。印の場所、知らせを書かないこと、手で打つ修正ループを断らないことは Sakka の仮決め（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは各詳細のメモ。
 2026-12-09（6 回目）: Issue #82（強いモデルが書いた再実行用スクリプトが絶対パスの検査で置かれず、下書きも当たった行も残らない）と Issue #84（ページの判断で dev に入れたあと、次の回が前の回で通ったチェックでまた判断待ちになる）を直す行を、status-sakka-writing のすぐ下に作る順（#82 → #84）で足した（とりまとめ役の依頼。オーナーの言葉「#81 の次でかまいません」「#82 を先に入れてください」）。#82 は 4 本に分けた: script-reject-keep-draft（下書きと当たった行を残す。案 b。オーナーの言葉のとおり最初）→ script-path-after-var（変数のあとの home を当てない。案 d）→ script-path-retry（同じ見張りで書き直させる。案 a）→ fix-unplaced-not-failed（判定と知らせで「落ちた」と分ける。案 c。3 回の数に入れるかをオーナーに聞くので未詳細）。案 e は足さなかった（script-path-after-var のメモ）。#84 は decision-merge-baseline の 1 本。どれも Kantoku を直す。前からあるチェックの文は変えていない。くわしくは各詳細のメモと、下のメモ。
 2026-12-09（7 回目）: オーナーが足したい機能「詰まったときの調べ役」を、グループ「詰まったときの調べ役」に 7 本の行と先行調査 2 つにして、一覧の最後に置いた（とりまとめ役の依頼。今回は行と質問まで。詳細は書いていない。順番待ちには入れない）。足りない記録の 2 本（stuck-same-reason・stuck-materials）→ 最初の段（investigate-command・daemon-investigate）→ 仕分けの記録（stuck-cause-repeat）→ 次の段（investigate-multi・investigate-rebuttal）の順。#82 の行（script-reject-keep-draft・fix-unplaced-not-failed）のあとに after で縛った。くわしくは下のメモ。
+2026-12-09（8 回目）: Issue #85（Kantoku の `dev` の Linux の CI で、見張りのテストが 1 本だけ、強いモデルの呼び出しが 1 回多くて落ちた）を直す行 script-start-busy-retry を、decision-merge-baseline のすぐ下（readme-ci-badge より上）に足し、詳細まで書いた（とりまとめ役の依頼。CI が赤い commit を Gekidan の `dev` が指せないので、ほかの行より先に作る）。Kantoku の再実行用スクリプトの起動が「Text file busy」で断られたら、起動の所だけ少し待ってやり直す。落ちたテストの中身は変えない（オーナーの今夜の決まり）。linux-ci-pass をこの行にも after で縛った。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
 
 ## シナリオ
 
@@ -108,13 +109,16 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: script-path-retry, daemon-auto-fix
 - `decision-merge-baseline` [P1] @solo-dev: ページの判断で dev に入れた直しのあと、次の回が前の回で通ったチェックで判断待ちにならない
   - after: daemon-auto-merge, fix-hints-new-and-inline
+- `script-start-busy-retry` [P1] @solo-dev: 書いたばかりの再実行用スクリプトの起動が Linux で一時的に断られても、待ってやり直し、書き直しが増えない
+  - risk: third-party-app
+  - after: spike:headless-linux, script-lint
 - `readme-ci-badge` [P1] @solo-dev: Kantoku と Daihon の README の先頭にも、Sakka と同じく CI の結果の印が付く
   - risk: third-party-app
   - after: spike:headless-linux
 - `ci-result-record` [P1] @solo-dev: CI の run を根拠にした結果が、人の確認と見分けがつく形で run の URL つきで残る
 - `linux-ci-pass` [P1] @solo-dev: push したあと、3 つの CI が Linux でビルドとテストまで通ったのを、README の印でも見る
   - risk: third-party-app
-  - after: spike:headless-linux, kantoku-ci-test, linux-leftover-check, kantoku-test-no-git-name, readme-ci-badge, ci-result-record
+  - after: spike:headless-linux, kantoku-ci-test, linux-leftover-check, kantoku-test-no-git-name, script-start-busy-retry, readme-ci-badge, ci-result-record
 - `script-os-rule` [P2] @solo-dev: 見張りの強いモデルが書く再実行用スクリプトに、OS に依存するコマンドが入り込まない
   - after: first-verify
 - `skill-os-rule` [P2] @solo-dev: Sakka が書くチェックの文に、OS に依存するコマンドが入り込まない
