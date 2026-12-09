@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T17:23:39+09:00",
+        "at": "2026-12-09T18:11:17+09:00",
         "def_hash": "sha256:a4330d033f74aca279499ee125b061c493c76a382743accb6c8befcec01ce7a5",
         "evidence": {
           "script": "docs/daihon/state/scripts/first-verify/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:21+09:00",
-          "def_hash": "sha256:a4330d033f74aca279499ee125b061c493c76a382743accb6c8befcec01ce7a5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/first-verify/s1-c1.sh",
-            "exit_code": 0,
-            "log": "s2-c2: needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）、model_calls=0、s2-c2.sh なし"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +262,17 @@
             "exit_code": 0,
             "log": "s2-c2: needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）、model_calls=0、s2-c2.sh なし"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T17:23:39+09:00",
+          "def_hash": "sha256:a4330d033f74aca279499ee125b061c493c76a382743accb6c8befcec01ce7a5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/first-verify/s1-c1.sh",
+            "exit_code": 0,
+            "log": "s2-c2: needs_model（再実行用スクリプトがなく、強いモデルが設定されていない）、model_calls=0、s2-c2.sh なし"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T17:23:41+09:00",
+        "at": "2026-12-09T18:11:19+09:00",
         "def_hash": "sha256:a21475288400ceaf637d69c3f52be52720715ad30d988fec48db5ce5be0d21e5",
         "evidence": {
           "script": "docs/daihon/state/scripts/first-verify/s2-c1.sh",
@@ -328,17 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:22+09:00",
-          "def_hash": "sha256:a21475288400ceaf637d69c3f52be52720715ad30d988fec48db5ce5be0d21e5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/first-verify/s2-c1.sh",
-            "exit_code": 0,
-            "log": "s2-c2: passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh あり"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +536,17 @@
             "exit_code": 0,
             "log": "s2-c2: passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh あり"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T17:23:41+09:00",
+          "def_hash": "sha256:a21475288400ceaf637d69c3f52be52720715ad30d988fec48db5ce5be0d21e5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/first-verify/s2-c1.sh",
+            "exit_code": 0,
+            "log": "s2-c2: passed、model_calls=2、daihon/state/scripts/session-start/s2-c2.sh あり"
+          }
         }
       ]
     },
@@ -554,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T17:23:42+09:00",
+        "at": "2026-12-09T18:11:20+09:00",
         "def_hash": "sha256:91379b2df9a31489ebe668902d222af2388124aa334eb0c7760e5d2c49f176cb",
         "evidence": {
           "script": "docs/daihon/state/scripts/first-verify/s2-c2.sh",
@@ -602,18 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T21:27:24+09:00",
-          "def_hash": "sha256:91379b2df9a31489ebe668902d222af2388124aa334eb0c7760e5d2c49f176cb",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s2-c2 の記録の by が model でない（by: script、actor: claude）",
-            "script": "docs/daihon/state/scripts/first-verify/s2-c2.sh",
-            "exit_code": 1,
-            "log": "NG: s2-c2 の記録の by が model でない（by: script、actor: claude）"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -825,6 +813,17 @@
             "exit_code": 0,
             "log": "s2-c2 の記録: by=model、actor=claude、script=daihon/state/scripts/session-start/s2-c2.sh、exit_code=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T17:23:42+09:00",
+          "def_hash": "sha256:91379b2df9a31489ebe668902d222af2388124aa334eb0c7760e5d2c49f176cb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/first-verify/s2-c2.sh",
+            "exit_code": 0,
+            "log": "s2-c2 の記録: by=model、actor=claude、script=daihon/state/scripts/session-start/s2-c2.sh、exit_code=0"
+          }
         }
       ]
     },
@@ -832,7 +831,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T17:23:43+09:00",
+        "at": "2026-12-09T18:11:22+09:00",
         "def_hash": "sha256:5ecb6dea380c9061de2db6da87e922d8c84bcd4f8e260a139b8c2d8df899de42",
         "evidence": {
           "script": "docs/daihon/state/scripts/first-verify/s2-c3.sh",
@@ -880,17 +879,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:25+09:00",
-          "def_hash": "sha256:5ecb6dea380c9061de2db6da87e922d8c84bcd4f8e260a139b8c2d8df899de42",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/first-verify/s2-c3.sh",
-            "exit_code": 0,
-            "log": "s2-c2: passed（via: script）、model_calls=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1093,6 +1081,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T16:41:47+09:00",
+          "def_hash": "sha256:5ecb6dea380c9061de2db6da87e922d8c84bcd4f8e260a139b8c2d8df899de42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/first-verify/s2-c3.sh",
+            "exit_code": 0,
+            "log": "s2-c2: passed（via: script）、model_calls=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T17:23:43+09:00",
           "def_hash": "sha256:5ecb6dea380c9061de2db6da87e922d8c84bcd4f8e260a139b8c2d8df899de42",
           "evidence": {
             "script": "docs/daihon/state/scripts/first-verify/s2-c3.sh",
