@@ -52,6 +52,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-09（8 回目）: Issue #85（Kantoku の `dev` の Linux の CI で、見張りのテストが 1 本だけ、強いモデルの呼び出しが 1 回多くて落ちた）を直す行 script-start-busy-retry を、decision-merge-baseline のすぐ下（readme-ci-badge より上）に足し、詳細まで書いた（とりまとめ役の依頼。CI が赤い commit を Gekidan の `dev` が指せないので、ほかの行より先に作る）。Kantoku の再実行用スクリプトの起動が「Text file busy」で断られたら、起動の所だけ少し待ってやり直す。落ちたテストの中身は変えない（オーナーの今夜の決まり）。linux-ci-pass をこの行にも after で縛った。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
 2026-12-10（2 回目）: オーナーの答え（案 C、v0.2.1 として出す）を受けて、v0.2.1 を出すための行をそろえた（とりまとめ役の依頼）。example-deadline-steady をオーナーの答えに合わせて直し（原本の期限はとりまとめ役が修正ループの前に書き換える。形式チェックのテストの日付も直す）、グループ「v0.2.1 を出す」を足した。作る順は一覧の並びのとおり example-deadline-steady → yanked-crates-swap（取り下げられた版の入れ替え。4 つのリポジトリを 1 本で）→ daihon-version-up →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ gekidan-version-up → readme-v021-note → version-set-pin。版上げの 3 本は 0.2.0 のときと同じく新しい行にせず 0.2.1 に書き直して、このグループに移した（グループ「版を 0.2.0 に上げる」は空になったので見出しを消した）。`main` とタグは行にしない。くわしくはメモの「v0.2.1 を出す」と各詳細のメモ。
 2026-12-10（3 回目）: 「詰まったときの調べ役」の質問 8 つにオーナーの答え（全部お勧めのとおり）が出たので、最初の段の 5 本（stuck-same-reason・stuck-materials・investigate-command・daemon-investigate・stuck-cause-repeat）の詳細を書いた（とりまとめ役の依頼）。次の段の 2 本は未詳細のまま、質問 8 の答えを `tags` に書いた（`after` には台本の中の id しか書けないため）。同じ理由で 2 回めに止めることとぶつかる前からある 2 つのチェック（daemon-auto-fix の s3-c1、daemon-auto-merge の s1-c2）に、止めない設定を足した（期待は変えていない）。作り始めるのは v0.2.1 と別のプロジェクトの作業のあと（とりまとめ役）。くわしくはメモの「詰まったときの調べ役」と各詳細のメモ。
+2026-12-10（4 回目）: 先行調査 investigator-readonly の結果（条件つき可。p1〜p6 は全部満たした）を、investigate-command と daemon-investigate の要件とチェックに入れた（とりまとめ役の依頼）。既定の Claude Code の呼び方を 1 か所にまとめて設定で差し替えられる形にし、偽の claude で確かめるチェックと README の確かめを足した。条件の「ユーザーの CLAUDE.md があるときの扱い」は新しい先行調査 investigator-user-memory にし、daemon-investigate の after にだけ足した。条件つき可のカードを選ぶのはオーナー。前の回の質問 3 つへのとりまとめ役の仮の答え（代理の答え）は、どれもお勧めのとおりで、要件は変えていない（stuck-same-reason・investigate-command・daemon-investigate の各メモに書いた）。発見 f-20261210-investigator-readonly-1 を仕分けた。
 
 ## シナリオ
 
@@ -413,7 +414,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: spike:investigator-readonly, stuck-materials
 - `daemon-investigate` [P1] @solo-dev: デーモンが行を止めると調べ役が回り、原因の見立てと頼む文の案が詰まりのカードに付く
   - risk: third-party-app
-  - after: spike:investigator-readonly, investigate-command, stuck-same-reason, daemon-auto-fix
+  - after: spike:investigator-readonly, spike:investigator-user-memory, investigate-command, stuck-same-reason, daemon-auto-fix
 - `stuck-cause-repeat` [P2] @solo-dev: 詰まりの原因の仕分けが記録に残り、同じ種類が続くとカードと一覧で分かる
   - after: daemon-investigate
 - `investigate-multi` [P2] @solo-dev: 設定したエージェントが同じ材料を別々に調べ、見立てが一致すれば採用、割れたら違いが並ぶ
