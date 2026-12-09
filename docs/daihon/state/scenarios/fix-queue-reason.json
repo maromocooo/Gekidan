@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T21:01:08+09:00",
+        "at": "2026-12-10T03:35:45+09:00",
         "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
@@ -31,8 +31,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -54,61 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:17:23+09:00",
-          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
-            "exit_code": 0,
-            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:54:08+09:00",
-          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
-            "exit_code": 0,
-            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:05:51+09:00",
-          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
-            "exit_code": 0,
-            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:35:51+09:00",
-          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
-            "exit_code": 0,
-            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:25:35+09:00",
-          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
-            "exit_code": 0,
-            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +218,61 @@
             "exit_code": 0,
             "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T21:01:08+09:00",
+          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:44:14+09:00",
+          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:42:05+09:00",
+          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:15:43+09:00",
+          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:26:09+09:00",
+          "def_hash": "sha256:292d95811c023b459a43c24bd8674deec0bad42c018c2f3da05404c9d8a94115",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c1.sh",
+            "exit_code": 0,
+            "log": "daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\nexit=0"
+          }
         }
       ]
     },
@@ -280,12 +280,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T21:01:08+09:00",
+        "at": "2026-12-10T03:35:46+09:00",
         "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
           "exit_code": 0,
-          "log": "書き出しました: $TMPDIR/tmp.lQbZFLpyLn/page.html",
+          "log": "書き出しました: $TMPDIR/tmp.VyWtqn7GQH/page.html",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -305,8 +305,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -328,61 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:17:23+09:00",
-          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.iNBq9iwMwK/page.html"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:54:09+09:00",
-          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.OqSAWv0Oir/page.html"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:05:51+09:00",
-          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.gAXyTO62KT/page.html"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:35:52+09:00",
-          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.00ZwxkQzDZ/page.html"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:25:36+09:00",
-          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.kHBzHh21Ul/page.html"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +492,61 @@
             "exit_code": 0,
             "log": "書き出しました: $TMPDIR/tmp.HO04T8N0vy/page.html"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T21:01:08+09:00",
+          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.lQbZFLpyLn/page.html"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:44:14+09:00",
+          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.DNelVuopcx/page.html"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:42:06+09:00",
+          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.XXOwySa40r/page.html"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:15:43+09:00",
+          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.DfhEBOrVZe/page.html"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:26:10+09:00",
+          "def_hash": "sha256:bd6597f7e3baedd1d7565c78a94917b173f3fbbe8b39537140dfcb90b80de68f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.Ut6KzhLFVX/page.html"
+          }
         }
       ]
     },
@@ -554,12 +554,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T21:01:09+09:00",
+        "at": "2026-12-10T03:35:46+09:00",
         "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
           "exit_code": 0,
-          "log": "書き出しました: $TMPDIR/tmp.1jQ9x2Cetw/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある",
+          "log": "書き出しました: $TMPDIR/tmp.tOFIDN6nTz/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -579,8 +579,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -602,61 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:17:23+09:00",
-          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.i784cns3m5/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:54:09+09:00",
-          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.LmFxxtpPiD/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:05:51+09:00",
-          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.qPB9OGWvP3/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:35:52+09:00",
-          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.YNXM1Pu217/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:25:36+09:00",
-          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
-            "exit_code": 0,
-            "log": "書き出しました: $TMPDIR/tmp.06WkPIJ9go/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +766,61 @@
             "exit_code": 0,
             "log": "書き出しました: $TMPDIR/tmp.L4iVrSb9Yq/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T21:01:09+09:00",
+          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.1jQ9x2Cetw/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:44:15+09:00",
+          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.QHuLYq5RHz/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:42:06+09:00",
+          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.caPM5HRoYY/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:15:44+09:00",
+          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.aebFTTrohL/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:26:10+09:00",
+          "def_hash": "sha256:b1ecb9e1d152f782100f17ad7cd7b28ade121e8672d61eee5fdb3ca2a4fe9f65",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き出しました: $TMPDIR/tmp.joPvQUrkED/page.html\ndaihon view exit=0\nOK: page.html に「修正ループの順番待ち <b>1</b> 件」がある"
+          }
         }
       ]
     },
@@ -828,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T21:01:09+09:00",
+        "at": "2026-12-10T03:35:46+09:00",
         "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
@@ -852,8 +852,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -875,56 +875,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:17:23+09:00",
-          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:54:09+09:00",
-          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:05:52+09:00",
-          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:35:52+09:00",
-          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:25:36+09:00",
-          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1069,6 +1019,56 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T20:23:17+09:00",
+          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T21:01:09+09:00",
+          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:44:15+09:00",
+          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:42:06+09:00",
+          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:15:44+09:00",
+          "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:26:10+09:00",
           "def_hash": "sha256:0a8703de7e8948c7d2ba460864f07d8969039dcbb059c39b3fb7288508c754bb",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-queue-reason/s2-c1.sh",

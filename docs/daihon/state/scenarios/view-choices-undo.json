@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:53:39+09:00",
+        "at": "2026-12-10T03:28:24+09:00",
         "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
@@ -31,8 +31,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -54,61 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:09:43+09:00",
-          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:46:32+09:00",
-          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:58:02+09:00",
-          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:28:09+09:00",
-          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:17:53+09:00",
-          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +218,61 @@
             "exit_code": 0,
             "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:53:39+09:00",
+          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:36:37+09:00",
+          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:34:40+09:00",
+          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:08:15+09:00",
+          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:18:41+09:00",
+          "def_hash": "sha256:12d70174eb637038021b165d008a0367db43e756f1e39279e1dccb247e5b0974",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: サーバは kill -INT のあと 5 秒以内に終わった\nOK: 判断に、詰まりの知らせ f-20261202-session-handoff-9 のカードがある\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「要件 r2 の…（発見の案）」のボタン（要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す / この案で進めると決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 詰まりの知らせ f-20261202-session-handoff-9 のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\nOK: 判断に、先行調査 notify-permission（条件つき可）のカードがある\nOK: 先行調査 notify-permission のカード に「通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる」のボタン（通知の代わりに、端末のベルとウィンドウの題名の変更で知らせる / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「done-notify を見送る」のボタン（done-notify を見送る / この続け方に決めて、次の Sakka の回で台本に書いてもらう（台本はまだ変わらない））\nOK: 先行調査 notify-permission のカード に「Sakka と相談する」のボタン（Sakka と相談する / ここでは決めず、次の Sakka の回で相談する（相談の打ち方は「くわしく」の中））\n通った"
+          }
         }
       ]
     },
@@ -280,12 +280,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:53:40+09:00",
+        "at": "2026-12-10T03:28:25+09:00",
         "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
           "exit_code": 0,
-          "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"ea8e7b3c3e2ecd0c3f7227f471951d44\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った",
+          "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"13ea4542919988efba5345240e9372ab\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261210-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -305,8 +305,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -328,61 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:09:44+09:00",
-          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
-            "exit_code": 0,
-            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261208-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"e9d0e4515163fd121916e047330f3c86\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261208-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:46:33+09:00",
-          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
-            "exit_code": 0,
-            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"6ca6ecf876912ecd11cec2b6adbdf63c\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:58:03+09:00",
-          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
-            "exit_code": 0,
-            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"d0ecaaeefe73b2495b473ba143bfc9d7\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:28:10+09:00",
-          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
-            "exit_code": 0,
-            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"d7e45627fbcc76823898d1d97c068e2f\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:17:54+09:00",
-          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
-            "exit_code": 0,
-            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"7e6f70d2098df49edfb06b150e54a1ba\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +492,61 @@
             "exit_code": 0,
             "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"90ca43410c0cd8fbb40a3336c64cdd53\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:53:40+09:00",
+          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
+            "exit_code": 0,
+            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"ea8e7b3c3e2ecd0c3f7227f471951d44\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:36:38+09:00",
+          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
+            "exit_code": 0,
+            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"6bdd1315e6a7ef00dd6c61c4f0104d8d\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:34:41+09:00",
+          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
+            "exit_code": 0,
+            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"8003ff6e46cc30e6a71a63247ecac4eb\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:08:16+09:00",
+          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
+            "exit_code": 0,
+            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"365e6fd1e62c51752c499fd75a02f1a1\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261210-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:18:42+09:00",
+          "def_hash": "sha256:1b3481970ccaa0b8b59b8b70a89ccde3c72699d47aee1f397d22f0702657d3ba",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c2.sh",
+            "exit_code": 0,
+            "log": "選ぶ選択肢: 要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す\n応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「要件 r2 の「git のリポジトリを通して届く」を満たす置き場所をシナリオに書き、仮想のスクリプトも既定の置き場所で試す」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"a22b17c32d40ef483f8a4cad7e89474d\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261210-session-handoff-1.json\nOK: 増えた発見は from が human で、選んだ選択肢の文を持ち、f-20261202-session-handoff-9 を指す\nOK: 控えた中身の shasum は変わらない\nOK: 取り直したページの判断に f-20261202-session-handoff-9 の詰まりの知らせは出ていない\n通った"
+          }
         }
       ]
     },
@@ -554,12 +554,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:53:41+09:00",
+        "at": "2026-12-10T03:28:26+09:00",
         "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
           "exit_code": 0,
-          "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"5171c1001c573a2f00f3750eb35cce83\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った",
+          "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261210-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"608c56e09061c7f268f7b221d11adf40\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261210-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -579,8 +579,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -602,61 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:09:45+09:00",
-          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
-            "exit_code": 0,
-            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261208-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"9fd3d853982abf5c63baf591378bc98e\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261208-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:46:34+09:00",
-          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
-            "exit_code": 0,
-            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"146ec091ee75ad68fc61db319462097e\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:58:04+09:00",
-          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
-            "exit_code": 0,
-            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"860ac44ab459606d779771c97bb66de6\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:28:10+09:00",
-          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
-            "exit_code": 0,
-            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"00d353060538de79b10b87db5193743f\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:17:55+09:00",
-          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
-            "exit_code": 0,
-            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"e00d97f51689aa305e5d02bf626008fb\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +766,61 @@
             "exit_code": 0,
             "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"8eb34309225fffc92f2dee35e28a83be\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:53:41+09:00",
+          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
+            "exit_code": 0,
+            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"5171c1001c573a2f00f3750eb35cce83\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:36:39+09:00",
+          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
+            "exit_code": 0,
+            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"40e6319759b4e2ce3d175972ee0cc251\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:34:42+09:00",
+          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
+            "exit_code": 0,
+            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261209-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"adbff2af241f17cd7f35bb2e031553f4\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261209-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:08:17+09:00",
+          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
+            "exit_code": 0,
+            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261210-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"28cf831095c2319b190fb17cf02898a0\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261210-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:18:43+09:00",
+          "def_hash": "sha256:192c2c71c14a4c68aca243dc5902db975807852bade1c67847dafda30e14b659",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s1-c3.sh",
+            "exit_code": 0,
+            "log": "応答: 200 {\"message\":\"先行調査 notify-permission で「Sakka と相談する」を選びました（発見 f-20261210-notify-permission-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"6720071874bf4ba7e083562250ac7db4\"}\nOK: 2 で始まる番号が返った（200）\n増えた発見: f-20261210-notify-permission-1.json\nOK: 増えた発見は from が human で、notify-permission を指す\nOK: daihon/state/spikes/notify-permission.json の shasum は変わらない\nOK: 取り直したページの判断に notify-permission は出ていない\nOK: daihon validate のエラーは 0 件\n通った"
+          }
         }
       ]
     },
@@ -828,12 +828,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:53:41+09:00",
+        "at": "2026-12-10T03:28:26+09:00",
         "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
           "exit_code": 0,
-          "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"a0396323df6ae6d952af4d4b3017dc64\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"fe8b0f540648e031fb2535c0c29799fc\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った",
+          "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"e94130d9a42f515dd2a137a18901e30a\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"60be7b62c2c404f8aef59f4020885e61\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -853,8 +853,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -876,61 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:09:46+09:00",
-          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
-            "exit_code": 0,
-            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"97f0bd18c29d47c8ea40982b69268a5f\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"62a43dee0eb81365f1596cb516263904\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:46:35+09:00",
-          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
-            "exit_code": 0,
-            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"577ef803733d6554b7dc81740b10cc76\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"faef25f81debf332800456213386f1cf\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:58:05+09:00",
-          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
-            "exit_code": 0,
-            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"d5e2d333a962eaa670c2f79c61288666\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"a7c370f559edb0b7e7e5260a800aedcf\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:28:11+09:00",
-          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
-            "exit_code": 0,
-            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"a8738f6185d6a2402be843577e00aeab\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"2df88ae923d1858fc810e0f30d764a37\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:17:56+09:00",
-          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
-            "exit_code": 0,
-            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"3c5c7b106111ce56f315a5e2a05a5e46\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"45d82b5ab0025bb72af46aa00d202d69\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1095,6 +1040,61 @@
             "exit_code": 0,
             "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"05961ddcf99ea37e34a24a782cf7e1fe\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"770ef12910613aa8110722d1975d2072\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:53:41+09:00",
+          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
+            "exit_code": 0,
+            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"a0396323df6ae6d952af4d4b3017dc64\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"fe8b0f540648e031fb2535c0c29799fc\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:36:40+09:00",
+          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
+            "exit_code": 0,
+            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"42cc54e0c7bd02421dc97ceedbe8daee\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"4da484955e7c660c528636a87a03ab9a\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:34:43+09:00",
+          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
+            "exit_code": 0,
+            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"f8d1b85f1a5329391f5e99c749460f0a\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"3753b3287037c305a290262e11d44d48\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:08:18+09:00",
+          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
+            "exit_code": 0,
+            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"9974bb5acf058898f259b6706b5a48cc\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"4c4b246d85e404038b4701611f6c19e2\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:18:43+09:00",
+          "def_hash": "sha256:5864758d822c35dc083cb7c76f60d8f264daaee937a16d9cacf1011376f9f841",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c1.sh",
+            "exit_code": 0,
+            "log": "控えた approvals.json の shasum: a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129\n控えた s2-c2 の result: null\n承認の応答: 200 {\"message\":\"ペルソナ `two-machine-dev` を承認しました\",\"ok\":true,\"undo\":\"07b5d8a25779545094ee30cd41238a98\"}\nOK: 承認の応答は JSON で、知らせに出す文がある（ペルソナ `two-machine-dev` を承認しました）\nOK: 承認の応答に取り消しの印がある\n違う合言葉の取り消しの応答: 403 {\"error\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"message\":\"合言葉が無いか違うので、記録しませんでした（ページを開き直してから押してください）\",\"ok\":false}\nOK: 違う合言葉の取り消しは 403 で断られた\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認済み\nOK: 断られたとき two-machine-dev は承認済みのまま\n正しい取り消しの応答: 200 {\"message\":\"取り消しました（ペルソナ `two-machine-dev` を承認しました）\",\"ok\":true}\ndaihon status:   @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\nOK: 正しい取り消しのあと two-machine-dev は承認後に変更ありに戻った\nOK: approvals.json の shasum が控えたものと同じ\n「落ちた」の応答: 200 {\"message\":\"done-notify の s2-c2 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"433c7fb3c8e366ac0765eff116d5a78f\"}\n「落ちた」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s2-c2 を「落ちた」と記録しました）\",\"ok\":true}\nOK: 取り消したあと s2-c2 の result が控えたものと同じ（null）\n通った"
+          }
         }
       ]
     },
@@ -1102,12 +1102,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:53:42+09:00",
+        "at": "2026-12-10T03:28:27+09:00",
         "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
           "exit_code": 0,
-          "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"05ced5a91a80c1765051fbf70df14220\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"670687166f805d5fff5437faa0f38590\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"97d918dabd8d8f3eff47a03e1c08e3b6\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った",
+          "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"675160970bd8db8e432ac27f8010a465\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261210-done-notify-1）\",\"ok\":true,\"undo\":\"11e4ff7094e82cd1d36a13c6efb34ca4\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261210-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261210-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"8107a26a0c42e15550a1a7cb375421cf\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261210-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1127,8 +1127,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1150,61 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:09:47+09:00",
-          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
-            "exit_code": 0,
-            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"5913e063a209c380b93a25cb4c00cb4a\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261208-done-notify-1）\",\"ok\":true,\"undo\":\"886834f53330a8a475a0a8db4313924b\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261208-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261208-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261208-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"cf758933c46905726f54324c8b1da0c5\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261208-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261208-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:46:36+09:00",
-          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
-            "exit_code": 0,
-            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"361fedca9f46a4efdaf213341233cb44\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"f42b3726b10327eced06a712cc14f9e5\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"c1b6d244cd20b94db956a8960fe57964\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:58:05+09:00",
-          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
-            "exit_code": 0,
-            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"0f49acfd8679bd3957c17faeb5532759\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"c466e118c279f225bbad244d10d1f640\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"d1d3aae882d9aab56a89a1002098f958\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:28:12+09:00",
-          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
-            "exit_code": 0,
-            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"5b506dc389b7352e2174ca338b6527b9\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"581d29fa2d27c8e1823e27dcb1aa118b\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"9d3da0e5bcb02a7318fb347b4f58cf6d\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:17:57+09:00",
-          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
-            "exit_code": 0,
-            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"836d5c7b65a66ba177c14d5166a4d802\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"f4f6f4112d848d7cde2e75def738a43f\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"ea224855fba4086b15fdd81edf96bd8c\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1369,6 +1314,61 @@
             "exit_code": 0,
             "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"f1fcb187e6bf55a5cbbf16bd0095de5f\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"b63c54167c7b7e2c2402254ed2eb0755\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"c7a51b47e5f5936a748e74dcce49bee3\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:53:42+09:00",
+          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
+            "exit_code": 0,
+            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"05ced5a91a80c1765051fbf70df14220\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"670687166f805d5fff5437faa0f38590\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"97d918dabd8d8f3eff47a03e1c08e3b6\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:36:41+09:00",
+          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
+            "exit_code": 0,
+            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"963d8a718e05bd950b066859b4a20691\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"d383c77723ff4decedc0d2b9e9b97abc\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"582f4260fb3f8e0d690b290e620ed47f\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:34:43+09:00",
+          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
+            "exit_code": 0,
+            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"6f2d713966c04507d94d29182b6526a9\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1）\",\"ok\":true,\"undo\":\"4f969556b1f0073ff6a628bdac817bea\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261209-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261209-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"eb7f8cc8e8346597f2a67ede5098e198\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261209-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261209-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:08:19+09:00",
+          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
+            "exit_code": 0,
+            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"961574a24bf712d0fe6d22c4fb3b40a4\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261210-done-notify-1）\",\"ok\":true,\"undo\":\"dad89a2fe6fec792bebc9f978541fc1d\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261210-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261210-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"382ea6dc9fe5412c243c30e7d4c54c33\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261210-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:18:44+09:00",
+          "def_hash": "sha256:f251a1c4bdae8ff501792b335f0bd4ab5cb0396581cf117f28e76a131dc51906",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c2.sh",
+            "exit_code": 0,
+            "log": "「落ちた」の応答: 200 {\"message\":\"done-notify の s1-c1 を「落ちた」と記録しました\",\"ok\":true,\"undo\":\"c4e85216c616a59763cedf31ad238c28\"}\n控えた発見の一覧（4 件）:\n  f-20261201-notify-permission-1.json\n  f-20261202-session-handoff-1.json\n  f-20261202-session-handoff-9.json\n  f-20261202-session-start-1.json\n「作り直しを頼む」の応答: 200 {\"message\":\"done-notify の s1-c1 の作り直しを頼みました（発見 f-20261210-done-notify-1）\",\"ok\":true,\"undo\":\"e6f73f421271eb37da6ba25c02be13f1\"}\nOK: 「作り直しを頼む」を送った直後に発見が 1 件増えた（f-20261210-done-notify-1.json ）\n「作り直しを頼む」の取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 の作り直しを頼みました（発見 f-20261210-done-notify-1））\",\"ok\":true}\nOK: 「作り直しを頼む」を取り消したあと、発見の一覧が控えたものと同じに戻った\n「Sakka と相談する」の応答: 200 {\"message\":\"詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます）\",\"ok\":true,\"undo\":\"50a13d4a5e69b7349fa3723f809333c3\"}\nOK: 「Sakka と相談する」を送った直後に発見が 1 件増えた（f-20261210-session-handoff-1.json ）\n「Sakka と相談する」の取り消しの応答: 200 {\"message\":\"取り消しました（詰まりの知らせ f-20261202-session-handoff-9 で「Sakka と相談する」を選びました（発見 f-20261210-session-handoff-1。次の Sakka の回で台本に書きます））\",\"ok\":true}\nOK: 「Sakka と相談する」を取り消したあと、発見の一覧が控えたものと同じに戻った\nOK: 取り直したページの判断に、詰まりの知らせ f-20261202-session-handoff-9 がまた出ている\n通った"
+          }
         }
       ]
     },
@@ -1376,12 +1376,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:53:43+09:00",
+        "at": "2026-12-10T03:28:28+09:00",
         "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
           "exit_code": 0,
-          "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"c85a73c8b9cb05706f59ad9299969992\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った",
+          "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"54a0067b76bb19dcb86f9c0a61893316\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1401,8 +1401,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1424,61 +1424,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:09:48+09:00",
-          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
-            "exit_code": 0,
-            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"0fae69a404754bf41217accc61e73f57\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:46:37+09:00",
-          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
-            "exit_code": 0,
-            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"466a007ce5fdc0bf30a2d22cdf5800c5\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:58:07+09:00",
-          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
-            "exit_code": 0,
-            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"88bde59cd749a55095aab143be46b948\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:28:13+09:00",
-          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
-            "exit_code": 0,
-            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"1df1ac60adef14c32ae720e0dfd036ad\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:17:58+09:00",
-          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
-            "exit_code": 0,
-            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"49f2e9d60dcd988bfa4edf5516b598e8\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1643,6 +1588,61 @@
             "exit_code": 0,
             "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"c7c70aec2078f6af1522a0c92c557314\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:53:43+09:00",
+          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
+            "exit_code": 0,
+            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"c85a73c8b9cb05706f59ad9299969992\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:36:42+09:00",
+          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
+            "exit_code": 0,
+            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"7205fcb99b0b8efbcdcc7a7b78278a67\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:34:44+09:00",
+          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
+            "exit_code": 0,
+            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"a95176fac12fd32fe3c4e2c99b07f8a8\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:08:20+09:00",
+          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
+            "exit_code": 0,
+            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"6d8d17bf9b03187e489bedef92e9a853\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:18:45+09:00",
+          "def_hash": "sha256:a3eab6bcfc8abb5f8afceed983c545e6a361297847ea91fdcd3b1b7105296208",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c3.sh",
+            "exit_code": 0,
+            "log": "「通った」の応答: 200 {\"message\":\"done-notify の s1-c1 を「通った」と記録しました\",\"ok\":true,\"undo\":\"c192a538dcf79d9126a48d803b403594\"}\nOK: 「通った」の送信に 200 が返った\n「通った」で変わったファイル:\n  ./scenarios/done-notify.json\n  ./spikes/notify-permission.json\n{\"result\":\"passed\",\"foundation\":\"passed\"}\n{\"result\":\"go\",\"by\":\"human\"}\n取り消しの応答: 200 {\"message\":\"取り消しました（done-notify の s1-c1 を「通った」と記録しました）\",\"ok\":true}\nOK: 取り消しの送信に 200 が返った\nOK: kill -INT から 5 秒以内にサーバが終わった\nOK: daihon/state/ の下のファイルの shasum が控えたものとすべて同じ\n通った"
+          }
         }
       ]
     },
@@ -1650,7 +1650,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:53:43+09:00",
+        "at": "2026-12-10T03:28:29+09:00",
         "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
@@ -1675,8 +1675,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1698,61 +1698,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:09:48+09:00",
-          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
-            "exit_code": 0,
-            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:46:37+09:00",
-          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
-            "exit_code": 0,
-            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:58:07+09:00",
-          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
-            "exit_code": 0,
-            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:28:13+09:00",
-          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
-            "exit_code": 0,
-            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:17:58+09:00",
-          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
-            "exit_code": 0,
-            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1911,6 +1856,61 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T20:15:51+09:00",
+          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
+            "exit_code": 0,
+            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:53:43+09:00",
+          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
+            "exit_code": 0,
+            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:36:42+09:00",
+          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
+            "exit_code": 0,
+            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:34:45+09:00",
+          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
+            "exit_code": 0,
+            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:08:20+09:00",
+          "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",
+            "exit_code": 0,
+            "log": "OK: - 例外: `daihon view --serve` のページのボタン（「作り直しを頼む」・判断のカードの選択肢）が置いた発見（`from: human`）は、まだ仕分けられていなければ（`triage.md` に id が無ければ）、その押下の取り消し（右上の知らせの「取り消す」）で消してよい。仕分けられたあとは消さない。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:18:46+09:00",
           "def_hash": "sha256:ff2ae4a9737046fce36a34d3c1402dbee0ea0cdb82f595713f643ce764ea2651",
           "evidence": {
             "script": "docs/daihon/state/scripts/view-choices-undo/s2-c4.sh",

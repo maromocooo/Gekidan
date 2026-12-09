@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:49:20+09:00",
+        "at": "2026-12-10T03:24:04+09:00",
         "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
         "evidence": {
           "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
           "exit_code": 0,
-          "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 20:49。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK",
+          "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-10 03:23。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -31,8 +31,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -54,61 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:05:27+09:00",
-          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-08 23:05。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:42:14+09:00",
-          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 00:42。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:53:33+09:00",
-          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 01:53。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:23:42+09:00",
-          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 02:23。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:13:34+09:00",
-          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
-            "exit_code": 0,
-            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 03:13。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +218,61 @@
             "exit_code": 0,
             "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 20:11。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:49:20+09:00",
+          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 20:49。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:32:17+09:00",
+          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 22:32。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:30:16+09:00",
+          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 23:30。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:03:59+09:00",
+          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-10 00:03。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:14:13+09:00",
+          "def_hash": "sha256:b8b9bc37e2d97c2f2ad36a51a56670c17f2c74d4f8ef075ab421862f8f29bfb3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c1.sh",
+            "exit_code": 0,
+            "log": "…-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-10 02:14。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。名指しした session-handoff の検証待ち（session-handoff/s1-c1）は確かめていない）\n------------------------\nOK"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:49:29+09:00",
+        "at": "2026-12-10T03:24:13+09:00",
         "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
         "evidence": {
           "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
@@ -305,8 +305,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -328,61 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:05:35+09:00",
-          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:42:23+09:00",
-          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:53:42+09:00",
-          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:23:50+09:00",
-          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:13:42+09:00",
-          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +492,61 @@
             "exit_code": 0,
             "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:49:29+09:00",
+          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:32:26+09:00",
+          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:30:24+09:00",
+          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:04:07+09:00",
+          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:14:22+09:00",
+          "def_hash": "sha256:549a54116c153f2bfad957bb4e545849e26e9270a44c722993d65885cc135a39",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: 1\n{\n  \"merge\": \"blocked\",\n  \"newly_failed\": [\n    \"session-start/s1-c2\"\n  ],\n  \"already_failed\": [],\n  \"queued\": null\n}\nkantoku fix --queue の出力:\n修正ループの順番待ちは空です。\nOK"
+          }
         }
       ]
     },
@@ -554,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:49:34+09:00",
+        "at": "2026-12-10T03:24:19+09:00",
         "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
         "evidence": {
           "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
@@ -579,8 +579,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -602,61 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:05:41+09:00",
-          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:42:29+09:00",
-          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:53:48+09:00",
-          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:23:56+09:00",
-          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:13:48+09:00",
-          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +766,61 @@
             "exit_code": 0,
             "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:49:34+09:00",
+          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:32:32+09:00",
+          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:30:31+09:00",
+          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:04:13+09:00",
+          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:14:27+09:00",
+          "def_hash": "sha256:b9dbd1e204480fb510ba87a4601df7c7aae0ca0ba459c398b95ba99a1ccbd9d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…が要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-handoff` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（--no-model なので確かめていない。開発役は呼んでいない）: session-handoff/s1-c1\nsession-handoff: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-handoff）\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック（1 件: session-start/s1-c2。この直しのせいではないので merge を止めない）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  修正ループの順番待ちに session-start（s1-c2）を入れました。シナリオを指定しない次の kantoku fix で先に直します（kantoku fix --queue で見る）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2, session-handoff/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-handoff の検証待ち（session-handoff/s1-c1）が残っていて、確かめていない。担当の session-handoff に落ちている auto のチェックはなく、新しく落ちたチェックはない。前から落ちていた 1 件は merge を止めない）\n------------------------\nOK"
+          }
         }
       ]
     },
@@ -828,12 +828,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:49:41+09:00",
+        "at": "2026-12-10T03:24:26+09:00",
         "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
         "evidence": {
           "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
           "exit_code": 0,
-          "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 20:49。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK",
+          "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-10 03:24。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -853,8 +853,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -876,61 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:05:48+09:00",
-          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
-            "exit_code": 0,
-            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-08 23:05。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:42:36+09:00",
-          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
-            "exit_code": 0,
-            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 00:42。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:53:55+09:00",
-          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
-            "exit_code": 0,
-            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 01:53。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:24:03+09:00",
-          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
-            "exit_code": 0,
-            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 02:23。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:13:55+09:00",
-          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
-            "exit_code": 0,
-            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 03:13。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1095,6 +1040,61 @@
             "exit_code": 0,
             "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 20:11。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:49:41+09:00",
+          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
+            "exit_code": 0,
+            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 20:49。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:32:39+09:00",
+          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
+            "exit_code": 0,
+            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 22:32。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:30:38+09:00",
+          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
+            "exit_code": 0,
+            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-09 23:30。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:04:20+09:00",
+          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
+            "exit_code": 0,
+            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-10 00:04。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:14:34+09:00",
+          "def_hash": "sha256:fc7de8b517f382d9b940ac8fcea53807ec90bd7c2518c06d96888e0a3605933a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s3-c1.sh",
+            "exit_code": 0,
+            "log": "… 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s1-c2: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ done-notify/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nsession-handoff: 落ちていたチェックが通りました（試行 1 回）\n  試行 1（cmd:sh）: 通った\n台本全体をモデルなしで見張り直しました（通った 5・落ちた 1・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック（1 件）:\n    - session-start/s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n  merge していない前の修正ループの変更が残っているので、最後に merge した時点（2026-12-10 02:14。merge していない変更が無かった最後の修正ループを始めた時点）も基準に使いました（両方の時点で落ちていたものだけを「前から落ちていた」に数えた）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: 無し\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-handoff --yes を打ち直して、通っていないチェック（session-handoff/s1-c1）を確かめる\n判定: merge しない（修正ループのあいだに落ちるようになったチェックがある: session-start/s1-c2。担当の session-handoff の自動のチェックに通っていないものがある: session-handoff/s1-c1（検証待ち））\n------------------------\nOK"
+          }
         }
       ]
     },
@@ -1102,7 +1102,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:49:42+09:00",
+        "at": "2026-12-10T03:24:26+09:00",
         "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
         "evidence": {
           "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
@@ -1127,8 +1127,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1150,61 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:05:49+09:00",
-          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:42:36+09:00",
-          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:53:55+09:00",
-          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:24:03+09:00",
-          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:13:55+09:00",
-          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1363,6 +1308,61 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T20:11:41+09:00",
+          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:49:42+09:00",
+          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:32:39+09:00",
+          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:30:38+09:00",
+          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:04:20+09:00",
+          "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README に merge していない変更があるあいだの判定の基準と、数えない変更が書いてある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:14:35+09:00",
           "def_hash": "sha256:ed510b7403a7851a51faf947e0a93d9d870a64845e32bb5b7fdf018eedc86481",
           "evidence": {
             "script": "docs/daihon/state/scripts/recheck-base-merged/s4-c1.sh",
