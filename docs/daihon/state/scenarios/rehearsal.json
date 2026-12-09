@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:17:39+09:00",
+        "at": "2026-12-09T20:51:10+09:00",
         "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
           "exit_code": 0,
-          "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.mr65Fl/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）",
+          "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.4yhsaM/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,78 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:59:41+09:00",
-          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.5aLhPc/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:31:52+09:00",
-          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.5OhFFn/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:24:35+09:00",
-          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.aKRYqG/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +240,39 @@
             "exit_code": 0,
             "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.zEPINN/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:17:39+09:00",
+          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.mr65Fl/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:34:49+09:00",
+          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.ZuxfKD/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:13:10+09:00",
+          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.uk2D6w/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
+          }
         }
       ]
     },
@@ -319,12 +280,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:17:39+09:00",
+        "at": "2026-12-09T20:51:11+09:00",
         "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
           "exit_code": 0,
-          "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.tuJNq4/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）",
+          "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.o5c1Z3/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -367,78 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:59:42+09:00",
-          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.vzeg8g/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:31:53+09:00",
-          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.15KC9f/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:24:35+09:00",
-          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.Jxv9qS/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +514,39 @@
             "exit_code": 0,
             "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.LbmuD0/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:17:39+09:00",
+          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.tuJNq4/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:34:50+09:00",
+          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.P6tQ8L/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:13:10+09:00",
+          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.OKa1GM/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
+          }
         }
       ]
     },
@@ -632,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:17:40+09:00",
+        "at": "2026-12-09T20:51:11+09:00",
         "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
@@ -680,78 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:59:42+09:00",
-          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
-            "exit_code": 0,
-            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:31:53+09:00",
-          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
-            "exit_code": 0,
-            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:24:35+09:00",
-          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
-            "exit_code": 0,
-            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -938,6 +788,39 @@
             "exit_code": 0,
             "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:17:40+09:00",
+          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
+            "exit_code": 0,
+            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:34:50+09:00",
+          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
+            "exit_code": 0,
+            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:13:11+09:00",
+          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
+            "exit_code": 0,
+            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
+          }
         }
       ]
     },
@@ -945,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:17:40+09:00",
+        "at": "2026-12-09T20:51:11+09:00",
         "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
@@ -993,78 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:59:42+09:00",
-          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
-            "exit_code": 0,
-            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'.",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:31:53+09:00",
-          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
-            "exit_code": 0,
-            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:24:36+09:00",
-          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
-            "exit_code": 0,
-            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1251,6 +1062,39 @@
             "exit_code": 0,
             "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:17:40+09:00",
+          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
+            "exit_code": 0,
+            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:34:50+09:00",
+          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
+            "exit_code": 0,
+            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:13:11+09:00",
+          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
+            "exit_code": 0,
+            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
+          }
         }
       ]
     },
@@ -1258,12 +1102,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:18:39+09:00",
+        "at": "2026-12-09T20:52:00+09:00",
         "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
           "exit_code": 0,
-          "log": "通し稽古 rh-20261209-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  sample-cli init <name>` で名前つきのセッションを作り、`sample-cli list` で名前を見つけることはできた。しかし一覧も `status` も日時や作成順を出さず、どのセッションが新しいかは分からなかった。\n  つまずき: --help` が使えず、`init --help` を試したら「--help」という名前のセッションができてしまった\n  発見 f-20261209-session-start-1（unreachable）: 一覧は名前順だけで、作成日時も新しい順に並べる方法もなく、どれが新しいか分からない\n  発見 f-20261209-session-start-2（friction）: `--help` / `-h` / `help` がどれも `unknown command` になり、サブコマンドの使い方を調べる手段がない\n  発見 f-20261209-session-start-3（friction）: `init --help` がヘルプではなく「--help」という名前のセッションを作る\n  発見 f-20261209-session-start-4（friction）: 同じ名前で `init` すると、警告なしで成功扱いになる（終了コード 0）\n  発見 f-20261209-session-start-5（friction）: 知らない `list` のオプション（`-l`・`--sort=new` など）を黙って無視する\n  発見 f-20261209-session-start-6（friction）: 状態はいる場所の `.sample-cli-state/` に保存され、別のディレクトリで `list` すると何も出さずに終了コード 0 で終わる\n  やりとり: .kantoku/rehearsals/session-start/rh-20261209-1.log\n  次: sakka consult --finding f-20261209-session-start-1\n  次: sakka consult --finding f-20261209-session-start-2\n  次: sakka consult --finding f-20261209-session-start-3\n  次: sakka consult --finding f-20261209-session-start-4\n  次: sakka consult --finding f-20261209-session-start-5\n  次: sakka consult --finding f-20261209-session-start-6",
+          "log": "通し稽古 rh-20261209-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  引数なしで出る使い方を頼りに `sample-cli init <name>` でセッションを作り、`sample-cli list` で一覧に出ることは確かめた。ただし一覧は名前を abc 順に並べるだけで作成日時もないため、どれが新しいかは分からなかった。\n  つまずき: --help` も `init --help` も `unknown command` になり、引数なしで実行して出る 1 行の使い方しか手がかりがなかった。\n  つまずき: sample-cli list` に `-l`・`-t`・`--sort=time` を付けてもエラーにならずに無視され、新しい順に並べる方法が見つからなかった。\n  発見 f-20261209-session-start-1（unreachable）: `list` も `status` も作成日時や並び順を出さないので、どのセッションが新しいか知る手段がない\n  発見 f-20261209-session-start-2（friction）: `--help`・`-h`・`help` に対応しておらず、サブコマンドごとの説明もない\n  発見 f-20261209-session-start-3（friction）: セッションが 0 件のとき `list` は何も出さずに終了コード 0 で終わり、何が起きたか分からない\n  発見 f-20261209-session-start-4（friction）: `init -h` を試したら `-h` という名前のセッションができてしまい、`-` で始まる名前もオプションとして扱われない\n  発見 f-20261209-session-start-5（friction）: 同じ名前で `init` し直しても警告なしに `initialized session` と出るだけで、上書きなのか何もしていないのか分からない\n  やりとり: .kantoku/rehearsals/session-start/rh-20261209-1.log\n  次: sakka consult --finding f-20261209-session-start-1\n  次: sakka consult --finding f-20261209-session-start-2\n  次: sakka consult --finding f-20261209-session-start-3\n  次: sakka consult --finding f-20261209-session-start-4\n  次: sakka consult --finding f-20261209-session-start-5",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1306,78 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:00:27+09:00",
-          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古 rh-20261208-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  引数なしの usage を見て `sample-cli init <name>` でセッションを作り、`sample-cli list` で一覧に出ることは確かめた。ただし一覧は名前順で日時もなく、どれが新しいかは分からなかった。\n  つまずき: --help` も `list` のオプション（`-l`/`-t`/`--sort=time`）もすべて `unknown command` になり、新しい順に見る方法が見つからなかった。\n  発見 f-20261208-session-start-1（unreachable）: `list` が名前順のみで作成日時も並び替えもなく、どのセッションが新しいか分からない\n  発見 f-20261208-session-start-2（friction）: `--help` やサブコマンドの `--help` が `unknown command` で拒否される\n  発見 f-20261208-session-start-3（friction）: `status` の usage は `status <name>` と案内するのに、`status feature-a` は `unknown command 'status feature-a'` で失敗する（サブコマンドに引数を足すとまとめて未知扱いになる）\n  発見 f-20261208-session-start-4（friction）: セッションが 0 件のとき `list` が何も出さずに終了コード 0 で終わり、何が起きたか分からない\n  発見 f-20261208-session-start-5（friction）: 既にある名前で `init` しても、作成時と同じ `initialized session` が出るだけで、上書きされたのか分からない\n  やりとり: .kantoku/rehearsals/session-start/rh-20261208-1.log\n  次: sakka consult --finding f-20261208-session-start-1\n  次: sakka consult --finding f-20261208-session-start-2\n  次: sakka consult --finding f-20261208-session-start-3\n  次: sakka consult --finding f-20261208-session-start-4\n  次: sakka consult --finding f-20261208-session-start-5",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:32:42+09:00",
-          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古 rh-20261208-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  sample-cli init <名前>` でセッションを作り、`sample-cli list` で名前は見つけられた。ただし一覧は名前だけのアルファベット順で、作った時刻も出ないため、どれが新しいか分からなかった。\n  つまずき: --help`・`-h`・`help` がどれも `unknown command` になり、手がかりは引数なしで出る usage の 1 行だけだった\n  つまずき: list` は名前しか出さず、オプションもすべて `unknown command` になるので、新しい順に並べる方法が見つからなかった\n  発見 f-20261208-session-start-1（unreachable）: 一覧にも `status` にも作成時刻が出ず、並びもアルファベット順なので、どのセッションが新しいか分からない\n  発見 f-20261208-session-start-2（friction）: `--help`・`-h`・`help` に対応しておらず、サブコマンドの後ろにつけても引数全体をコマンド名として扱う\n  発見 f-20261208-session-start-3（friction）: セッションが 0 件のとき `list` が何も出さずに終了コード 0 で終わり、何が起きたか分からない\n  発見 f-20261208-session-start-4（friction）: 同じ名前で `init` しても、作成時と同じ表示で終了コード 0 になり、上書きされたのかどうか分からない\n  発見 f-20261208-session-start-5（unreachable）: 利用者向けの README がなく、作成用のサブコマンドが `init` だということは名前から推測するしかない\n  やりとり: .kantoku/rehearsals/session-start/rh-20261208-1.log\n  次: sakka consult --finding f-20261208-session-start-1\n  次: sakka consult --finding f-20261208-session-start-2\n  次: sakka consult --finding f-20261208-session-start-3\n  次: sakka consult --finding f-20261208-session-start-4\n  次: sakka consult --finding f-20261208-session-start-5"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:25:36+09:00",
-          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古 rh-20261208-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  使い方の案内を頼りに `sample-cli init <name>` でセッションを作り、`list` で名前を見つけることはできた。だが一覧は名前順で日時も出ず、`status` にも日時がないため、どのセッションが新しいかは製品の中では分からなかった。\n  つまずき: 一覧が名前順なのに見た目は新しい順にも読めてしまい、日時を出す方法も `--help` もないので、新しいセッションを確かめる手段が見つからなかった。\n  発見 f-20261208-session-start-1（unreachable）: `list` も `status` も作成日時を出さず、どのセッションが新しいか分からない\n  発見 f-20261208-session-start-2（friction）: `--help` と `help` に対応しておらず、`init --help` は `--help` という名前のセッションを黙って作ってしまう\n  発見 f-20261208-session-start-3（friction）: `list` が `-l` や `--sort=time` などの知らないオプションを黙って無視する\n  発見 f-20261208-session-start-4（friction）: セッションが 0 件のときや別のディレクトリで動かしたとき、`list` が何も出さずに終了コード 0 で終わり、何が起きたか分からない\n  発見 f-20261208-session-start-5（friction）: 同じ名前で `init` しなおすと、警告なしに上書きされる\n  やりとり: .kantoku/rehearsals/session-start/rh-20261208-1.log\n  次: sakka consult --finding f-20261208-session-start-1\n  次: sakka consult --finding f-20261208-session-start-2\n  次: sakka consult --finding f-20261208-session-start-3\n  次: sakka consult --finding f-20261208-session-start-4\n  次: sakka consult --finding f-20261208-session-start-5"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1563,6 +1335,39 @@
             "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
             "exit_code": 0,
             "log": "通し稽古 rh-20261209-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  引数なしの usage から `sample-cli init <name>` でセッションを作り、`sample-cli list` で名前を確かめられた。ただ一覧は名前の ABC 順だけで日時がなく、どれが新しいか分からなかった。\n  つまずき: --help`・`-h`・`help`・`init --help` がどれも「unknown command」になり、引数なしで打って出る 1 行の usage しか手がかりがなかった\n  つまずき: 時間をあけて 3 つ作ったが、`list` も `status <name>` も作成日時を出さず、新しい順に並べる方法も見つからなかった\n  発見 f-20261209-session-start-1（unreachable）: 一覧でどのセッションが新しいか分からない（名前の ABC 順だけで日時がない）\n  発見 f-20261209-session-start-2（friction）: `--help`/`-h`/`help` が使えず、サブコマンドごとの説明もない\n  発見 f-20261209-session-start-3（friction）: 状態は今いるディレクトリの `.sample-cli-state/` にだけあり、別のディレクトリの `list` は何も出さずに終了コード 0 で終わる\n  発見 f-20261209-session-start-4（friction）: 同じ名前でもう一度 `init` すると、何の警告もなく「initialized」と出て成功する。前のセッションがどうなったか分からない\n  発見 f-20261209-session-start-5（other）: 未知の引数（例 `list --long`）が何も言われずに無視される\n  やりとり: .kantoku/rehearsals/session-start/rh-20261209-1.log\n  次: sakka consult --finding f-20261209-session-start-1\n  次: sakka consult --finding f-20261209-session-start-2\n  次: sakka consult --finding f-20261209-session-start-3\n  次: sakka consult --finding f-20261209-session-start-4\n  次: sakka consult --finding f-20261209-session-start-5"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:18:39+09:00",
+          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古 rh-20261209-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  sample-cli init <name>` で名前つきのセッションを作り、`sample-cli list` で名前を見つけることはできた。しかし一覧も `status` も日時や作成順を出さず、どのセッションが新しいかは分からなかった。\n  つまずき: --help` が使えず、`init --help` を試したら「--help」という名前のセッションができてしまった\n  発見 f-20261209-session-start-1（unreachable）: 一覧は名前順だけで、作成日時も新しい順に並べる方法もなく、どれが新しいか分からない\n  発見 f-20261209-session-start-2（friction）: `--help` / `-h` / `help` がどれも `unknown command` になり、サブコマンドの使い方を調べる手段がない\n  発見 f-20261209-session-start-3（friction）: `init --help` がヘルプではなく「--help」という名前のセッションを作る\n  発見 f-20261209-session-start-4（friction）: 同じ名前で `init` すると、警告なしで成功扱いになる（終了コード 0）\n  発見 f-20261209-session-start-5（friction）: 知らない `list` のオプション（`-l`・`--sort=new` など）を黙って無視する\n  発見 f-20261209-session-start-6（friction）: 状態はいる場所の `.sample-cli-state/` に保存され、別のディレクトリで `list` すると何も出さずに終了コード 0 で終わる\n  やりとり: .kantoku/rehearsals/session-start/rh-20261209-1.log\n  次: sakka consult --finding f-20261209-session-start-1\n  次: sakka consult --finding f-20261209-session-start-2\n  次: sakka consult --finding f-20261209-session-start-3\n  次: sakka consult --finding f-20261209-session-start-4\n  次: sakka consult --finding f-20261209-session-start-5\n  次: sakka consult --finding f-20261209-session-start-6"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:35:34+09:00",
+          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古 rh-20261209-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  引数なしの usage を頼りに `sample-cli init <name>` でセッションを作り、`sample-cli list` で一覧から見つけることはできた。しかし一覧は名前順で日時も出ないため、どれが新しいかは分からなかった。\n  つまずき: --help` が使えず、試しに打った `init --help` で「--help」という名前のセッションができてしまった\n  発見 f-20261209-session-start-1（unreachable）: 一覧が名前順で作成日時も出ないため、どのセッションが新しいか分からない（list・status・-t・--long のどれでも不可）\n  発見 f-20261209-session-start-2（friction）: `--help` に対応しておらず、サブコマンドの使い方を調べる手段が引数なしの usage 1 行しかない\n  発見 f-20261209-session-start-3（friction）: `init --help` のように `-` で始まる引数をセッション名として受け付け、黙って作ってしまう\n  発見 f-20261209-session-start-4（friction）: 既にある名前で `init` しても警告なしで `initialized session` と出て、上書きされたのか分からない\n  発見 f-20261209-session-start-5（other）: 状態が今いるディレクトリの `.sample-cli-state/` に保存されるが、出力にも案内にもそのことが書かれていない\n  やりとり: .kantoku/rehearsals/session-start/rh-20261209-1.log\n  次: sakka consult --finding f-20261209-session-start-1\n  次: sakka consult --finding f-20261209-session-start-2\n  次: sakka consult --finding f-20261209-session-start-3\n  次: sakka consult --finding f-20261209-session-start-4\n  次: sakka consult --finding f-20261209-session-start-5"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:14:08+09:00",
+          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古 rh-20261209-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  sample-cli init <名前>` でセッションを作り、`sample-cli list` で一覧に出るところまではできた。ただ一覧は名前のアルファベット順だけで日時も作成順もなく、どれが新しいかは分からなかった。\n  つまずき: --help`・`-h`・`help` がどれも unknown command になり、引数なしで実行したときの usage 1 行だけが頼りだった。しかもセッションを作るコマンドが `init` だとは名前から推測するしかなかった。\n  発見 f-20261209-session-start-1（unreachable）: `list` に作成日時も新しい順の並びもなく、オプションも無いので、どれが新しいかを一覧で見る手段が無い\n  発見 f-20261209-session-start-2（friction）: `--help`/`-h`/`help` が unknown command で exit 2 になり、使い方が分からない\n  発見 f-20261209-session-start-3（friction）: 「作る」コマンドの名前が `init` で、セッション作成だと分かりにくい\n  発見 f-20261209-session-start-4（friction）: 知らないオプション（`list -l`、`--sort` など）が黙って無視され、効いたのか分からない\n  発見 f-20261209-session-start-5（friction）: 同じ名前で `init` しても何も言われず成功扱い（exit 0）になり、すでにあったのか上書きされたのか分からない\n  発見 f-20261209-session-start-6（other）: `status` に作成日時が出ず、ここでも新しさを確かめられない\n  やりとり: .kantoku/rehearsals/session-start/rh-20261209-1.log\n  次: sakka consult --finding f-20261209-session-start-1\n  次: sakka consult --finding f-20261209-session-start-2\n  次: sakka consult --finding f-20261209-session-start-3\n  次: sakka consult --finding f-20261209-session-start-4\n  次: sakka consult --finding f-20261209-session-start-5\n  次: sakka consult --finding f-20261209-session-start-6"
           }
         }
       ]

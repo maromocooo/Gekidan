@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:11+09:00",
+        "at": "2026-12-09T21:11:31+09:00",
         "def_hash": "sha256:55628c37f104aab73f98bc0fe2b6baef5aa56723f8c09c4a658473625a78e3f2",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-spike-commit/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T01:40:17+09:00",
-          "def_hash": "sha256:20d1f35a481027375dd8a2056af46c09efbbf281df4806190750d4c937972e23",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: HEAD の .daihon.toml を TOML として読むと commit.spikes が真でない（強いモデルの所見: gekidan new は exit=0、git status は空、daihon validate は v=0 だが、HEAD の .daihon.toml の [commit] は approvals = true だけで commit.spikes が無い（真でない））",
-            "script": "docs/daihon/state/scripts/new-spike-commit/s1-c1.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: HEAD の .daihon.toml を TOML として読むと commit.spikes が真でない\nv=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -256,6 +243,39 @@
             "exit_code": 0,
             "log": "exit=0\nv=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:11+09:00",
+          "def_hash": "sha256:55628c37f104aab73f98bc0fe2b6baef5aa56723f8c09c4a658473625a78e3f2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nv=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:13+09:00",
+          "def_hash": "sha256:55628c37f104aab73f98bc0fe2b6baef5aa56723f8c09c4a658473625a78e3f2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nv=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:41+09:00",
+          "def_hash": "sha256:55628c37f104aab73f98bc0fe2b6baef5aa56723f8c09c4a658473625a78e3f2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nv=0"
+          }
         }
       ]
     },
@@ -263,7 +283,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:12+09:00",
+        "at": "2026-12-09T21:11:32+09:00",
         "def_hash": "sha256:79569b1006a38bb110ab6c0b0184d7559e95a23d46cd53e27dd8192299e584da",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-spike-commit/s2-c1.sh",
@@ -311,19 +331,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T01:42:17+09:00",
-          "def_hash": "sha256:62c4fc1c6175fce775cf29da680a1dc375149a86d377efca7bb61f5344f19543",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: commit の数が 3 でない（2）（強いモデルの所見: gekidan new が作る .daihon.toml の [commit] に spikes = true が無く、spike run は exit=0 だが「commit していません」と出して commit の数は 2 のまま、git status に daihon/state/・prototypes/ が残り、clone した先では pane-api が「未決」で prototypes/pane-api も無い）",
-            "script": "docs/daihon/state/scripts/new-spike-commit/s2-c1.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: commit の数が 3 でない（2）\nNG: HEAD の commit のファイルが pane-api.json・.gitignore・README.md の 3 つだけでない: daihon/personas/plugin-user.md daihon/scenarios.md daihon/spikes/pane-api.md\nNG: git status --porcelain に .kantoku/・.daihon/ のほかの行がある: daihon/state/ prototypes/\nNG: clone した先の daihon status で pane-api が「可」でない:   [P1] pane-list  詳細なし  @plugin-user  開いているペインの一覧を見る  依存待ち: spike:pane-api   pane-api  未決  期限 2999-12-31 \nNG: clone した先に prototypes/pane-api が無い\n--- spike.txt ---\n先行調査 pane-api: 可（cmd:sh）\n  問い: ペインの一覧を読めるか？\n  根拠: 偽の強いモデルで試した\n  合格条件: p1 満たした\n  試作の箱: prototypes/pane-api/\n  記録: daihon/state/spikes/pane-api.json\n  やりとり: .kantoku/spikes/pane-api/20261209-014217.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/pane-api.json prototypes/pane-api/ && git commit -m \"kantoku spike run pane-api: go\" -- daihon/state/spikes/pane-api.json prototypes/pane-api/"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -513,6 +520,39 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:12+09:00",
+          "def_hash": "sha256:79569b1006a38bb110ab6c0b0184d7559e95a23d46cd53e27dd8192299e584da",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:13+09:00",
+          "def_hash": "sha256:79569b1006a38bb110ab6c0b0184d7559e95a23d46cd53e27dd8192299e584da",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:42+09:00",
+          "def_hash": "sha256:79569b1006a38bb110ab6c0b0184d7559e95a23d46cd53e27dd8192299e584da",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -520,7 +560,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:12+09:00",
+        "at": "2026-12-09T21:11:32+09:00",
         "def_hash": "sha256:0190fbc8264b818c1faa80f9fd3e4c88de5238a337cafe653537f15146e06a4a",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-spike-commit/s3-c1.sh",
@@ -738,6 +778,36 @@
             "script": "docs/daihon/state/scripts/new-spike-commit/s3-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:12+09:00",
+          "def_hash": "sha256:0190fbc8264b818c1faa80f9fd3e4c88de5238a337cafe653537f15146e06a4a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:14+09:00",
+          "def_hash": "sha256:0190fbc8264b818c1faa80f9fd3e4c88de5238a337cafe653537f15146e06a4a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:42+09:00",
+          "def_hash": "sha256:0190fbc8264b818c1faa80f9fd3e4c88de5238a337cafe653537f15146e06a4a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s3-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -745,7 +815,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:12+09:00",
+        "at": "2026-12-09T21:11:33+09:00",
         "def_hash": "sha256:3251c5144c426b63b9733de482749bbd16b844cd1443917e25ec9fe6c4b7d38c",
         "evidence": {
           "script": "docs/daihon/state/scripts/new-spike-commit/s3-c2.sh",
@@ -975,6 +1045,39 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T17:50:22+09:00",
+          "def_hash": "sha256:3251c5144c426b63b9733de482749bbd16b844cd1443917e25ec9fe6c4b7d38c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README の build-tools.sh を含むコードブロックは f3ab30a と同じ。README.md のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:12+09:00",
+          "def_hash": "sha256:3251c5144c426b63b9733de482749bbd16b844cd1443917e25ec9fe6c4b7d38c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README の build-tools.sh を含むコードブロックは f3ab30a と同じ。README.md のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:14+09:00",
+          "def_hash": "sha256:3251c5144c426b63b9733de482749bbd16b844cd1443917e25ec9fe6c4b7d38c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/new-spike-commit/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの README の build-tools.sh を含むコードブロックは f3ab30a と同じ。README.md のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:43+09:00",
           "def_hash": "sha256:3251c5144c426b63b9733de482749bbd16b844cd1443917e25ec9fe6c4b7d38c",
           "evidence": {
             "script": "docs/daihon/state/scripts/new-spike-commit/s3-c2.sh",
