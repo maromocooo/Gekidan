@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-ask/s4-c2
-# def-hash: sha256:14f2588cc3994355226d785b3dd3430ff30ab85a76cd0cd91733be9997df387b
+# def-hash: sha256:fc30de411c004066f69ae8583debda501d62122887114f9407ceccf72a71cb03
 # --help の一覧に ask があり approve・check が無い。何も変えない代役で頼むと、changes と enqueued が空で、git status も変わらない。
 set -u
 
-if [ -n "${DAIHON_AGENT:-}" ]; then
-  echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない（ask は目印があると断る）"
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない（ask は印があると断る）"
   exit 77
 fi
 for c in jq git cargo; do
@@ -23,7 +23,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

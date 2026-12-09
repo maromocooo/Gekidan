@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: inside-run-mark/s2-c1
-# def-hash: sha256:6c55878acf91f1b83bba6db46f801bf0bd575b83e938a12d32f4edfa54ebf2a4
+# def-hash: sha256:e9975fbd4744631c42928eeb76039c0a2f609cf27129ce340dbda0a7f5b7d02a
 # 目印 DAIHON_AGENT だけを付けた秘書が gekidan ask で頼むと、断られずに順番待ちまで通る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
@@ -23,7 +24,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -31,6 +33,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: status-enqueue-ready/s1-c3
-# def-hash: sha256:88e1c29e42aec337373f741c78960369dfa58bd3ee426c1451bbf80021225961
+# def-hash: sha256:0e8eda631c8f9a9b02ade9d6c769d16791d921044ef26f26c3cf48e0878e21a5
 # 頼んで足した行でも、ペルソナが承認されていない行（session-rename）や依存が通っていない行（session-tag）は
 # enqueue_ready に出ない。changes には両方出て、waiting にはペルソナ two-machine-dev の承認待ちが出る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 中から呼ばれた印があれば、外さずに何も変えないまま終わる
@@ -30,7 +31,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（gekidan-ask の s1-c1。置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -38,6 +40,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"

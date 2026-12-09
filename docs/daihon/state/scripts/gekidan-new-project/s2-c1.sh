@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-new-project/s2-c1
-# def-hash: sha256:b0e6964698201d44ee2ca981d74257e1c7837de0587e77b5f7050bee0f324a31
+# def-hash: sha256:50b86a49d47f4c7975b75771ea567e526365b28868e2d47ae659e07e31efa901
 # gekidan new は、置き場にファイルがある・名前が登録済み・名前が id の形でない・中から呼ばれた印があるときに、何も作らずに断る。
 set -u
 
@@ -24,7 +24,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N
+# 準備 N（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

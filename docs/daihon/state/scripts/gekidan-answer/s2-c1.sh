@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-answer/s2-c1
-# def-hash: sha256:6871f91dbd1974015cc84ff2367c6f4e80051f7e7ca24fbf11b306402c309de5
+# def-hash: sha256:22925e174acd2ad9f787390da6eb4ce7bfcb4d485eb4b8b1ecf3d5ceb6298561
 # 形の合わない答え・知らない id やプロジェクト・目印と中から呼ばれた印つきの呼び出しは、代役を起動せず、何も書き換えずに断られる。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 目印の無いシェルが要る。目印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+# 中から呼ばれた印があると s1-c1 と同じ「頼む」ができないので、印の無いシェルが要る（外さずに終わる）
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -24,7 +30,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -32,6 +39,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"
@@ -126,7 +141,11 @@ run_case b "${G}" answer app --id "${Q}"
 run_case c "${G}" answer app --id "${Q}" --yes --no
 run_case d "${G}" answer app --id "${Q}" --yes --by boss
 run_case e "${G}" answer nope --id "${Q}" --yes
-run_case f env DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=sakka "${G}" answer app --id "${Q}" --yes
+# (f) 目印と、中から呼ばれた印の両方を付ける
+DAIHON_AGENT=caller-x GEKIDAN_INSIDE_RUN=sakka "${G}" answer app --id "${Q}" --yes > "${D}/out-f.txt" 2>&1
+cf=$?
+echo "exit=${cf}" | tee -a "${D}/out-f.txt"
+[ "${cf}" != "0" ] || ng "(f) の終了コードが 0（断られていない）: $(head -c 300 "${D}/out-f.txt" | tr '\n' ' ')"
 
 grep -qF -- "q-nope" "${D}/out-a.txt" || ng "(a) の出力に q-nope が無い: $(head -c 300 "${D}/out-a.txt" | tr '\n' ' ')"
 grep -v '^exit=' "${D}/out-e.txt" | grep -qF -- "nope" || ng "(e) の出力に nope が無い: $(head -c 300 "${D}/out-e.txt" | tr '\n' ' ')"

@@ -1,15 +1,29 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-build-info/s1-c1
-# def-hash: sha256:7b70e98abb43821248d8df36de424179d82cd494a0612090241d07d87487f81e
-# gekidan がビルドの情報を出す: --version・build-info --json・build-info を確かめる。
+# def-hash: sha256:869829f3aa9b94ffcd01635a68e4c327faa3a91ec6f0648bac3536a2f7db0d06
+# gekidan がビルドの情報を出す: 自分用のビルドの置き場（.tmp/gekidan-target）でビルドし、
+# --version・build-info --json・build-info を確かめる。
 set -u
 
 export PATH="${HOME}/.cargo/bin:${PATH}"
 command -v cargo >/dev/null 2>&1 || { echo "cargo が無いので実行できない"; exit 77; }
 command -v jq >/dev/null 2>&1 || { echo "jq が無いので実行できない"; exit 77; }
 
+ROOT="$(pwd)"
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
+
+# 定義どおりの置き場を使う。この回で新しく作ったときだけ、終わりに片づける。
+had_tmp=1; [ -d "${ROOT}/.tmp" ] || had_tmp=0
+had_target=1; [ -d "${CARGO_TARGET_DIR}" ] || had_target=0
+
 d="$(mktemp -d)"
-trap 'rm -rf "${d}"' EXIT
+cleanup() {
+  rm -rf "${d}"
+  if [ "${had_target}" -eq 0 ]; then rm -rf "${CARGO_TARGET_DIR}"; fi
+  if [ "${had_tmp}" -eq 0 ]; then rmdir "${ROOT}/.tmp" 2>/dev/null; fi
+  return 0
+}
+trap cleanup EXIT
 
 if ! scripts/build-gekidan.sh >"${d}/build.log" 2>&1; then
   tail -n 20 "${d}/build.log"
@@ -31,7 +45,7 @@ lines="$(awk 'END { print NR }' "${d}/ver.out")"
 ver_line="$(cat "${d}/ver.out")"
 case "${ver_line}" in
   "gekidan "*) ;;
-  *) echo "NG: --version の出力が gekidan で始まらない: ${ver_line}"; exit 1 ;;
+  *) echo "NG: --version の出力が「gekidan 」で始まらない: ${ver_line}"; exit 1 ;;
 esac
 ver="${ver_line#gekidan }"
 

@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-new-project/s1-c1
-# def-hash: sha256:4b0ef3df6da122fd6f8805b6478bc2790b6b626b8e70741597f8c9bee9bc8acf
+# def-hash: sha256:92724dfa05cd29745b2e1b6c8fb7d57528b25bd7947e658f0cfabfae723096b7
 # gekidan new で新しいプロジェクトを作ると、dev の 1 commit のリポジトリができ、台本の雛形とスキルが入り、入口に登録される。
 set -u
 
 # 目印の無いシェルが要る。目印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+# 中から呼ばれた印があると gekidan new は断るので、印も外さずに終わる
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -24,7 +29,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N
+# 準備 N（gekidan のビルドの置き場は、リポジトリのルートの .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

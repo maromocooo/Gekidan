@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: new-spike-commit/s1-c1
-# def-hash: sha256:20d1f35a481027375dd8a2056af46c09efbbf281df4806190750d4c937972e23
+# def-hash: sha256:55628c37f104aab73f98bc0fe2b6baef5aa56723f8c09c4a658473625a78e3f2
 # gekidan new で作ったプロジェクトの最初の commit の .daihon.toml で commit.approvals と commit.spikes が真、
 # 作業中のフォルダがきれいで、daihon validate が通る。
 set -u
@@ -29,7 +29,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N（gekidan-new-project と同じ）
+# 準備 N（gekidan-new-project と同じ。gekidan のビルドの置き場は、リポジトリのルートの .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-status/s2-c1
-# def-hash: sha256:0bf57c15842765600d7d3f5a3a49ae2e2915b5d2e9b20e7b5f15136b0d254646
+# def-hash: sha256:0a01f8ac180463f7f26b5f32d0443f609ce07089743c2d29052bf06531d71681
 # gekidan status --json に、進み・自分待ち（承認・人の確認・判断・質問）・頼んだ差分・ページが出ることを確かめる。
 set -u
 
@@ -16,12 +16,13 @@ fi
 
 ROOT="$(pwd)"
 
-# 1. ビルド（s1-c1 と同じ）
+# 1. ビルド（s1-c1 と同じく、置き場は自分用の .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 if [ ! -f scripts/build-gekidan.sh ]; then
   echo "NG: scripts/build-gekidan.sh が無い（入口をビルドできない）"
   exit 1
 fi
-build_out="$(bash scripts/build-gekidan.sh 2>&1; echo "exit=$?")"
+build_out="$(scripts/build-gekidan.sh 2>&1; echo "exit=$?")"
 build_exit="$(printf '%s\n' "${build_out}" | tail -n 1)"
 if [ "${build_exit}" != "exit=0" ]; then
   printf '%s\n' "${build_out}" | tail -n 5
@@ -85,9 +86,10 @@ if [ "${bcode}" -ne 0 ]; then
   echo "NG: 準備の sakka brief が exit=${bcode} で終わった: $(head -c 300 "${D}/brief.err" | tr '\n' ' ')"
   exit 1
 fi
-QID="$(jq -r --arg q "${Q1}" '[.questions[]? | select(.question == $q) | .id] | first // empty' "${D}/brief.json" 2>/dev/null)"
+# sakka brief の返した問答の id（session）
+QID="$(jq -r '.session // empty | strings' "${D}/brief.json" 2>/dev/null)"
 if [ -z "${QID}" ]; then
-  echo "NG: 準備の sakka brief の出力から問答の id が取れない: $(head -c 300 "${D}/brief.json" | tr '\n' ' ')"
+  echo "NG: 準備の sakka brief の出力から問答の id（session）が取れない: $(head -c 300 "${D}/brief.json" | tr '\n' ' ')"
   exit 1
 fi
 

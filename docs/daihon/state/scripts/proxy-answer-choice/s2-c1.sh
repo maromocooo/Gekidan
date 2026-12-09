@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: proxy-answer-choice/s2-c1
-# def-hash: sha256:9a199dd85d01ba13326a468a00e41d51bd044cfe1bf695d1be397b11f6fe6287
+# def-hash: sha256:70fac8b9cdab7b71307e3a66b449c3cf2aaefb16e576a3ae57d4ffcbc4c1da02
 # 頼んだ回で足した行・変えたペルソナが、質問に答えたあとも gekidan status の changes に残る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 中から呼ばれた印があれば、外さずに何も変えないまま終わる
@@ -29,7 +30,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（gekidan-ask の s1-c1。置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -37,8 +39,32 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
-trap 'rm -rf "${D}"' EXIT
+# 入口が裏で起こした待つ役（gekidan __enqueue-wait / __hold-wait）を、終わる前に止めてから消す
+cleanup() {
+  pids=""
+  for w in $(find "${D}/home" -name .waiter.json 2>/dev/null); do
+    p="$(jq -r '.pid // empty' "${w}" 2>/dev/null)"
+    [ -n "${p}" ] && pids="${pids} ${p}"
+  done
+  p="$(jq -r '[ .. | objects | .enqueue_waiter? | numbers ][]' "${D}/st.json" 2>/dev/null)"
+  pids="${pids} ${p}"
+  for p in ${pids}; do
+    case "$(ps -o command= -p "${p}" 2>/dev/null)" in
+      *"${G}"*__enqueue-wait*|*"${G}"*__hold-wait*) kill "${p}" 2>/dev/null ;;
+    esac
+  done
+  rm -rf "${D}"
+}
+trap cleanup EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"
 
 cp -R Daihon/examples/v2 "${D}/app" && cd "${D}/app" && git init -q -b dev \

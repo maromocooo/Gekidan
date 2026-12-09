@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-ask-hold/s2-c3
-# def-hash: sha256:dcd032f56db2ccc2c7bff7d345c24ac72d52da142803e17c3bb5777465c13e8c
+# def-hash: sha256:7d5dc0a398030e35084ac49e503f44b4703bb05cd3fc0a66b59ff0eefb5df2d0
 # 印の pid が別の動いているプロセスに書き換わっているあいだは書かせず、そのプロセスが止まったら書かせる。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 目印の無いシェルが要る（待つ役は目印があると書かせない）。目印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+# 中から呼ばれた印があると gekidan ask は断るので、印の無いシェルが要る（外さずに終わる）
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -24,7 +30,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -32,6 +39,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 P=""
 P2=""
@@ -41,6 +56,7 @@ cleanup() {
   [ -n "${P}" ] && kill "${P}" 2>/dev/null
   [ -n "${P2}" ] && kill "${P2}" 2>/dev/null
   is_num "${W}" && kill "${W}" 2>/dev/null
+  # 待つ役は、置き場（$D の下）ごと消すと、次に見たとき（1 秒ごと）に預かりも登録も無いので自分で終わる
   rm -rf "${D}"
 }
 trap cleanup EXIT

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-new-project/s1-c2
-# def-hash: sha256:b1062794cfb580091ab03cee6f51eb51c3748aa4d2e4e482f383bb6fd8a21afa
+# def-hash: sha256:111411a8e3e8e69ffe989cb66beb678b022752186b78a609eeeace3099e8e19c
 # gekidan new --agent codex で作ると、Sakka のスキルが codex 向けの場所に入り、.claude はできず、次の頼み方が出る。
 set -u
 
-# gekidan new は目印 DAIHON_AGENT があると断る作り（r7）なので、目印があれば外さずに終わる
-if [ -n "${DAIHON_AGENT:-}" ]; then
-  echo "DAIHON_AGENT が空でないので、gekidan new が断る。目印の無いシェルが要るこのチェックは確かめられない"
+# gekidan new は中から呼ばれた印 GEKIDAN_INSIDE_RUN があると断る作り（r7）なので、印があれば外さずに終わる
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので gekidan new が断る。印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in git cargo; do
@@ -24,7 +24,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N
+# 準備 N（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

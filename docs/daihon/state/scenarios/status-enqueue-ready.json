@@ -6,8 +6,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:00:42+09:00",
-        "def_hash": "sha256:01c97ae7e68d36d8c8da8b251834aa62eaae10dac3f59e589c06608dd6939f6e",
+        "at": "2026-12-09T10:11:46+09:00",
+        "def_hash": "sha256:ef0a0e35b9d7ffe24192549f69072501a15ca06667da4701b5947e5057d8d63f",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c1.sh",
           "exit_code": 0,
@@ -54,28 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:24:13+09:00",
-          "def_hash": "sha256:01c97ae7e68d36d8c8da8b251834aa62eaae10dac3f59e589c06608dd6939f6e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 答えたあと session-rename が enqueue_ready に入れるコマンドつきで出て、status は何も変えず順番待ちにも入れなかった"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:16:48+09:00",
-          "def_hash": "sha256:01c97ae7e68d36d8c8da8b251834aa62eaae10dac3f59e589c06608dd6939f6e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 答えたあと session-rename が enqueue_ready に入れるコマンドつきで出て、status は何も変えず順番待ちにも入れなかった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +290,30 @@
             "exit_code": 0,
             "log": "OK: 答えたあと session-rename が enqueue_ready に入れるコマンドつきで出て、status は何も変えず順番待ちにも入れなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:00:42+09:00",
+          "def_hash": "sha256:01c97ae7e68d36d8c8da8b251834aa62eaae10dac3f59e589c06608dd6939f6e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 答えたあと session-rename が enqueue_ready に入れるコマンドつきで出て、status は何も変えず順番待ちにも入れなかった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:26:41+09:00",
+          "def_hash": "sha256:ef0a0e35b9d7ffe24192549f69072501a15ca06667da4701b5947e5057d8d63f",
+          "evidence": {
+            "summary": "入口が自分では入れない設定で頼んで答えると、質問が残るあいだ session-rename は enqueue_ready に出ず、答えたあと（enqueued は空）は enqueue_ready に $D/app の場所を含む `kantoku fix --enqueue session-rename --root` つきで 1 つだけ出た。waiting には出ず、文字の出力にもそのコマンドがあり、status の前後で git の状態は変わらず、順番待ちにも入らなかった（2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 答えたあと session-rename が enqueue_ready に入れるコマンドつきで出て、status は何も変えず順番待ちにも入れなかった"
+          }
         }
       ]
     },
@@ -319,8 +321,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:00:43+09:00",
-        "def_hash": "sha256:2e5857367bbafd7bcd99badb33253c1004db153fed206fd0bebb1f782c888210",
+        "at": "2026-12-09T10:11:47+09:00",
+        "def_hash": "sha256:c8db7dafacd71413749fb898e7be5b18610022abef79eb7dbc5bb7eaf45156b8",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c2.sh",
           "exit_code": 0,
@@ -367,28 +369,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:24:14+09:00",
-          "def_hash": "sha256:2e5857367bbafd7bcd99badb33253c1004db153fed206fd0bebb1f782c888210",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: enqueue_ready の next を実行すると session-rename が作る理由で順番待ちに入り、enqueue_ready から消えて fix_queue に出た"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:16:49+09:00",
-          "def_hash": "sha256:2e5857367bbafd7bcd99badb33253c1004db153fed206fd0bebb1f782c888210",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: enqueue_ready の next を実行すると session-rename が作る理由で順番待ちに入り、enqueue_ready から消えて fix_queue に出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +605,30 @@
             "exit_code": 0,
             "log": "OK: enqueue_ready の next を実行すると session-rename が作る理由で順番待ちに入り、enqueue_ready から消えて fix_queue に出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:00:43+09:00",
+          "def_hash": "sha256:2e5857367bbafd7bcd99badb33253c1004db153fed206fd0bebb1f782c888210",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: enqueue_ready の next を実行すると session-rename が作る理由で順番待ちに入り、enqueue_ready から消えて fix_queue に出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:27:24+09:00",
+          "def_hash": "sha256:c8db7dafacd71413749fb898e7be5b18610022abef79eb7dbc5bb7eaf45156b8",
+          "evidence": {
+            "summary": "答えたあとの st2.json の enqueue_ready にある session-rename の next をそのまま実行すると exit=0 になり、q2.json に session-rename が reason=build で入り、st3.json では enqueue_ready が空になって progress.fix_queue に session-rename が出た（続けて 2 回走らせ、どちらも終了コード 0）",
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: enqueue_ready の next を実行すると session-rename が作る理由で順番待ちに入り、enqueue_ready から消えて fix_queue に出た"
+          }
         }
       ]
     },
@@ -632,8 +636,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:00:44+09:00",
-        "def_hash": "sha256:88e1c29e42aec337373f741c78960369dfa58bd3ee426c1451bbf80021225961",
+        "at": "2026-12-09T10:11:48+09:00",
+        "def_hash": "sha256:0e8eda631c8f9a9b02ade9d6c769d16791d921044ef26f26c3cf48e0878e21a5",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c3.sh",
           "exit_code": 0,
@@ -680,28 +684,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:24:14+09:00",
-          "def_hash": "sha256:88e1c29e42aec337373f741c78960369dfa58bd3ee426c1451bbf80021225961",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c3.sh",
-            "exit_code": 0,
-            "log": "OK: changes に session-rename と session-tag が出て、どちらも enqueue_ready に出ず、waiting に two-machine-dev の承認待ちがある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:16:50+09:00",
-          "def_hash": "sha256:88e1c29e42aec337373f741c78960369dfa58bd3ee426c1451bbf80021225961",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c3.sh",
-            "exit_code": 0,
-            "log": "OK: changes に session-rename と session-tag が出て、どちらも enqueue_ready に出ず、waiting に two-machine-dev の承認待ちがある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -938,6 +920,30 @@
             "exit_code": 0,
             "log": "OK: changes に session-rename と session-tag が出て、どちらも enqueue_ready に出ず、waiting に two-machine-dev の承認待ちがある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:00:44+09:00",
+          "def_hash": "sha256:88e1c29e42aec337373f741c78960369dfa58bd3ee426c1451bbf80021225961",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: changes に session-rename と session-tag が出て、どちらも enqueue_ready に出ず、waiting に two-machine-dev の承認待ちがある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:28:14+09:00",
+          "def_hash": "sha256:0e8eda631c8f9a9b02ade9d6c769d16791d921044ef26f26c3cf48e0878e21a5",
+          "evidence": {
+            "summary": "印の無いシェルで .tmp/gekidan-target にビルドした gekidan で頼んでから様子を見ると、app の changes に + session-rename と + session-tag が出て、enqueue_ready（配列）にはどちらも無く、waiting に kind が approval で id が two-machine-dev の要素があった（再実行用スクリプトは続けて 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: changes に session-rename と session-tag が出て、どちらも enqueue_ready に出ず、waiting に two-machine-dev の承認待ちがある"
+          }
         }
       ]
     },
@@ -945,7 +951,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:00:44+09:00",
+        "at": "2026-12-09T10:11:48+09:00",
         "def_hash": "sha256:6a9665ffaa7e4946917fb74c8572135e3aed90a942dbebecf9a17ce9e00c9ef6",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-enqueue-ready/s2-c1.sh",
@@ -993,28 +999,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:24:15+09:00",
-          "def_hash": "sha256:6a9665ffaa7e4946917fb74c8572135e3aed90a942dbebecf9a17ce9e00c9ef6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.md と README.ja.md の gekidan status の節に enqueue_ready と kantoku fix --enqueue があり、README.md のコードブロックの外にかなが無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:16:50+09:00",
-          "def_hash": "sha256:6a9665ffaa7e4946917fb74c8572135e3aed90a942dbebecf9a17ce9e00c9ef6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/status-enqueue-ready/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK: README.md と README.ja.md の gekidan status の節に enqueue_ready と kantoku fix --enqueue があり、README.md のコードブロックの外にかなが無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1245,6 +1229,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T07:29:23+09:00",
+          "def_hash": "sha256:6a9665ffaa7e4946917fb74c8572135e3aed90a942dbebecf9a17ce9e00c9ef6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md と README.ja.md の gekidan status の節に enqueue_ready と kantoku fix --enqueue があり、README.md のコードブロックの外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:00:44+09:00",
+          "def_hash": "sha256:6a9665ffaa7e4946917fb74c8572135e3aed90a942dbebecf9a17ce9e00c9ef6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-enqueue-ready/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: README.md と README.ja.md の gekidan status の節に enqueue_ready と kantoku fix --enqueue があり、README.md のコードブロックの外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T09:28:14+09:00",
           "def_hash": "sha256:6a9665ffaa7e4946917fb74c8572135e3aed90a942dbebecf9a17ce9e00c9ef6",
           "evidence": {
             "script": "docs/daihon/state/scripts/status-enqueue-ready/s2-c1.sh",

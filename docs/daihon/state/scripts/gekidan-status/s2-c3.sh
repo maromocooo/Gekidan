@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-status/s2-c3
-# def-hash: sha256:b4b061594a8e39a98a0b51e798aa235e1bd7742b3fc2f6d1f28610c1203e2ad4
+# def-hash: sha256:cf7a2a1391b42fcb1ccb61a1bf23cfe9e3029e81950a0273f18627766bb96e30
 # kantoku が PATH に無いときと、台本の無いプロジェクトがあるときも、gekidan status --json が exit=0 で読めた分と error を出すことを確かめる。
 set -u
 
@@ -16,12 +16,13 @@ fi
 
 ROOT="$(pwd)"
 
-# 1. ビルド（s1-c1 と同じ）
+# 1. ビルド（s1-c1 と同じく、置き場は自分用の .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 if [ ! -f scripts/build-gekidan.sh ]; then
   echo "NG: scripts/build-gekidan.sh が無い（入口をビルドできない）"
   exit 1
 fi
-build_out="$(bash scripts/build-gekidan.sh 2>&1; echo "exit=$?")"
+build_out="$(scripts/build-gekidan.sh 2>&1; echo "exit=$?")"
 build_exit="$(printf '%s\n' "${build_out}" | tail -n 1)"
 if [ "${build_exit}" != "exit=0" ]; then
   printf '%s\n' "${build_out}" | tail -n 5

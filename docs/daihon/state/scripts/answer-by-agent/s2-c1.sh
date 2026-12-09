@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 # daihon-check: answer-by-agent/s2-c1
-# def-hash: sha256:51574c5ca0e99338b173710490c45f41e182d1a329369081a6aef38a62079089
+# def-hash: sha256:f11cd9d7fcbdb3f06074fe3d7a7a0cc14adc9f2150a852cac83a71b3d943e03b
 # 目印 DAIHON_AGENT=secretary-x のある呼び手が、--by owner や by が owner の答えのファイルで
 # gekidan answer を打つと、Sakka を呼ばず何も書き換えずに断られる。目印なしの答えは本人の答えで残る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 中から呼ばれた印があれば、印を外さずに何も変えないまま終わる
 if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
   echo "GEKIDAN_INSIDE_RUN が空でないので、この環境では確かめられない"
+  exit 77
+fi
+# 最後の答えは「目印を付けずに」打つので、目印の無いシェルが要る（外さずに終わる）
+if [ -n "${DAIHON_AGENT:-}" ]; then
+  echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -25,7 +31,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -33,6 +40,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"

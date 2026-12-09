@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: enqueue-when-ready/s2-c1
-# def-hash: sha256:f0544cb0187a71ab8a065e33c058bc931f1144297b0fc06e085fc418438fd9d1
+# def-hash: sha256:db2590e6145fc46c8a143c3aadb6a616238f84450645b004dadb149eb01b2d87
 # 依存先 session-start が通っていなくて断られた session-tag は、session-start が通った形にすると入口の待つ役が「作る」で順番待ちに入れる。
 set -u
 
@@ -29,7 +29,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -37,6 +38,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 WPID=""
 cleanup() {
