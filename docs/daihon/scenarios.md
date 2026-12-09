@@ -50,6 +50,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-09（6 回目）: Issue #82（強いモデルが書いた再実行用スクリプトが絶対パスの検査で置かれず、下書きも当たった行も残らない）と Issue #84（ページの判断で dev に入れたあと、次の回が前の回で通ったチェックでまた判断待ちになる）を直す行を、status-sakka-writing のすぐ下に作る順（#82 → #84）で足した（とりまとめ役の依頼。オーナーの言葉「#81 の次でかまいません」「#82 を先に入れてください」）。#82 は 4 本に分けた: script-reject-keep-draft（下書きと当たった行を残す。案 b。オーナーの言葉のとおり最初）→ script-path-after-var（変数のあとの home を当てない。案 d）→ script-path-retry（同じ見張りで書き直させる。案 a）→ fix-unplaced-not-failed（判定と知らせで「落ちた」と分ける。案 c。3 回の数に入れるかをオーナーに聞くので未詳細）。案 e は足さなかった（script-path-after-var のメモ）。#84 は decision-merge-baseline の 1 本。どれも Kantoku を直す。前からあるチェックの文は変えていない。くわしくは各詳細のメモと、下のメモ。
 2026-12-09（7 回目）: オーナーが足したい機能「詰まったときの調べ役」を、グループ「詰まったときの調べ役」に 7 本の行と先行調査 2 つにして、一覧の最後に置いた（とりまとめ役の依頼。今回は行と質問まで。詳細は書いていない。順番待ちには入れない）。足りない記録の 2 本（stuck-same-reason・stuck-materials）→ 最初の段（investigate-command・daemon-investigate）→ 仕分けの記録（stuck-cause-repeat）→ 次の段（investigate-multi・investigate-rebuttal）の順。#82 の行（script-reject-keep-draft・fix-unplaced-not-failed）のあとに after で縛った。くわしくは下のメモ。
 2026-12-09（8 回目）: Issue #85（Kantoku の `dev` の Linux の CI で、見張りのテストが 1 本だけ、強いモデルの呼び出しが 1 回多くて落ちた）を直す行 script-start-busy-retry を、decision-merge-baseline のすぐ下（readme-ci-badge より上）に足し、詳細まで書いた（とりまとめ役の依頼。CI が赤い commit を Gekidan の `dev` が指せないので、ほかの行より先に作る）。Kantoku の再実行用スクリプトの起動が「Text file busy」で断られたら、起動の所だけ少し待ってやり直す。落ちたテストの中身は変えない（オーナーの今夜の決まり）。linux-ci-pass をこの行にも after で縛った。前からあるチェックの文は変えていない。くわしくは詳細のメモ。
+2026-12-10（2 回目）: オーナーの答え（案 C、v0.2.1 として出す）を受けて、v0.2.1 を出すための行をそろえた（とりまとめ役の依頼）。example-deadline-steady をオーナーの答えに合わせて直し（原本の期限はとりまとめ役が修正ループの前に書き換える。形式チェックのテストの日付も直す）、グループ「v0.2.1 を出す」を足した。作る順は一覧の並びのとおり example-deadline-steady → yanked-crates-swap（取り下げられた版の入れ替え。4 つのリポジトリを 1 本で）→ daihon-version-up →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ gekidan-version-up → readme-v021-note → version-set-pin。版上げの 3 本は 0.2.0 のときと同じく新しい行にせず 0.2.1 に書き直して、このグループに移した（グループ「版を 0.2.0 に上げる」は空になったので見出しを消した）。`main` とタグは行にしない。くわしくはメモの「v0.2.1 を出す」と各詳細のメモ。
 
 ## シナリオ
 
@@ -340,11 +341,6 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `status-enqueue-ready` [P1] @solo-dev: 様子を見るに、いま順番待ちに入れられる行が、入れるコマンドつきで出る
   - after: enqueue-check, proxy-answer-choice, gekidan-answer
 
-### 版を 0.2.0 に上げる
-- `daihon-version-up` [P1] @solo-dev: Daihon の版が 0.2.0 になり、版の表示でそれが分かる
-- `gekidan-version-up` [P1] @solo-dev: 入口の gekidan の版も 0.2.0 になり、Daihon と同じ版が表示で分かる
-- `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.2.0 になり、同じ版の Daihon の commit に固定される
-
 ### tag の前に README を足す
 - `readme-tag-notes` [P1] @solo-dev: README で、12/7 の試しでやったこととまだ見ていないこと、承認の記録の commit と承認し直しを読む
   - after: readme-own-project, gekidan-new-project
@@ -396,6 +392,15 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 
 ### 日付が進んで落ちたもの（2026-12-10）
 - `example-deadline-steady` [P0] @solo-dev: 日付が進んでも、見本の先行調査の期限切れで、道具のテストと台本のチェックが落ちない
+
+### v0.2.1 を出す
+- `yanked-crates-swap` [P1] @solo-dev: 取り下げられた版の依存（pin-project-lite・sha2・serde の 3 つ組）が入れ替わり、今までどおり動く
+  - after: example-deadline-steady
+- `daihon-version-up` [P1] @solo-dev: Daihon の版が 0.2.1 になり、版の表示でそれが分かる
+- `gekidan-version-up` [P1] @solo-dev: 入口の gekidan の版も 0.2.1 になり、Daihon と同じ版が表示で分かる
+- `readme-v021-note` [P1] @solo-dev: README のいまの段階で、v0.2.0 のテストが 12/10 から落ちることと、v0.2.1 で直ったことを読む
+  - after: example-deadline-steady
+- `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.2.1 になり、同じ版の Daihon の commit に固定される
 
 ### 詰まったときの調べ役
 - `stuck-same-reason` [P1] @solo-dev: 同じ行が前の回と同じ理由で入れられなかったら、デーモンの知らせに「同じ理由で 2 回め」と出る
@@ -701,6 +706,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 修正ループは 3 本: daihon-version-up（Daihon）→ とりまとめ役が Daihon の dev に入れて push し、CI が通る → gekidan-version-up（Gekidan）→ version-set-pin（Kantoku と Sakka）。after は 0.1.1 のときのオーナーの指示に合わせて付けていない。
   - 直した前からあるチェックは 2 つだけ: daihon-version-up/s1-c1 と version-set-pin/s2-c1（版の下限を `0.1.1` から `0.2.0` にした）。どちらも直す前の版では落ち、上げたあとは通る。ほかに本物の版（`0.1.1`・gekidan の `0.1.0`）を期待に書いたチェックは無かった（Sakka が全部のチェックの行を探した。fix-tool-fresh などの `0.1.0` は試験用の偽の道具の版。sakka-agent-mark・script-keep-mark・dev-everywhere・fix-queue-reason・fix-queue-request の `0.1.1` は概要かメモの経緯なので直していない）。
   - `main` への早送りと tag（`v0.2.0`）は台本に書かない（とりまとめ役の依頼。オーナーの OK をもらって、とりまとめ役が行う）。
+- v0.2.1 を出す（yanked-crates-swap・daihon-version-up・gekidan-version-up・readme-v021-note・version-set-pin。example-deadline-steady を先に作る）: 2026-12-10（とりまとめ役の依頼。オーナーの言葉は各詳細のメモにそのまま写した。本人の答え）。
+  - 版上げの 3 本は、0.2.0 のときの決まり（同じことを確かめる行を 2 組持たない）に合わせて、新しい行にせず 0.2.1 に書き直した。変えたのは各行の説明・要件の版・チェックの下限（`0.2.0` 以上 → `0.2.1` 以上）だけ。0.2.0 のときに確かめた記録は、下限を変えたチェックだけが検証待ちに戻る。
+  - 取り下げられた版の入れ替えは 1 本（yanked-crates-swap）にした。Kantoku と Sakka の指す Daihon の commit を動かさないので、push を待つ所が無く、4 つのリポジトリを 1 本の修正ループで作れる。指し直しは version-set-pin の 1 回だけ（0.2.1 にした Daihon の commit に合わせる。Sakka の判断。依頼では「2 と 3 のどちらでもよい」）。
+  - README の 1 行は readme-v021-note にした（版上げとは確かめる中身が違うので別の行。Gekidan の README だけ。ほかの README に書くかは聞きたかったこと）。
+  - after は、yanked-crates-swap と readme-v021-note に example-deadline-steady を付けただけ（yanked-crates-swap の確かめはテストを回すので、見本の期限の直しが入るまで落ちる。readme-v021-note は書く中身がその直しを指す）。版上げの 3 本には、前と同じく付けていない。
+  - `main` への早送り、タグ（`v0.2.1`）、Gekidan の `dev` のサブモジュールの指し直し、4 つの `cargo audit` の報告は台本に書かない（とりまとめ役が 4 つの `dev` の CI が通ったところで表を出し、オーナーの OK を待つ）。
 - tag の前に README を足す（readme-tag-notes）: 2026-12-08（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。
   - 1 本にした（どちらも Gekidan の 2 つの README を直すだけ。Sakka の判断。代理の答えは「任せる」）。版上げの 3 本とは直すファイルが重ならないので after で縛らない。after は、書く中身の土台になる readme-own-project（Project status の 3 つの並び）と gekidan-new-project（入口の説明の節）。
   - Project status は 4 つ目の並びを足さず、やったことを `Tried once by hand:` の並びに、まだ見ていないことを Not verified yet の並びに 1 項目ずつ足す形にした（readme-own-project の s1-c1 が並びの数をちょうど 3 つと見ているため。代理の答えの「まとまりを 1 つ足す」とは違う形）。

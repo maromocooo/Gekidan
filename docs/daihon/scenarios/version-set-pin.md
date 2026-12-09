@@ -5,13 +5,14 @@ id: version-set-pin
 ## 概要
 Daihon を 0.2.0 にしたあとで、Kantoku と Sakka も 0.2.0 にし、2 つが使う Daihon の共通の部品を、その Daihon の決まった commit に固定する（GitHub の Issue #21 の b。オーナー「お勧めの b（Cargo.toml で commit を固定する）にしてください」）。
 いまは、Kantoku と Sakka が Daihon の開発用の枝を指している。手元で clone してビルドするときは前から固定されているが、固定の控えを使わずに GitHub から直接入れると、その時点の枝の先頭が使われ、3 つの道具の組み合わせがずれることがある。commit で指せば、どう入れても同じ組み合わせになる。3 つの版の番号もそろえ、使う人が版の表示でどの組み合わせかを確かめられるようにする。
+2026-12-10 からは、v0.2.1 を出すために Kantoku と Sakka も 0.2.1 にし、0.2.1 にした Daihon の commit に指し直す（オーナー「直しを main に入れて、v0.2.1 として出します。」）。
 
 ## 要件
 - r1: `Sakka/Cargo.toml` と `Kantoku/crates/kantoku-core/Cargo.toml` の `daihon-core` は、GitHub の Daihon を 40 桁の commit（`rev`）で指し、`branch` も `tag` も書かない。2 つの `rev` は同じ
 - r2: その commit は Daihon の `dev` に入った commit（Gekidan の中の Daihon の履歴にある）で、その commit の `daihon` と `daihon-core` の版が、Kantoku と Sakka の版と同じ（3 つの組み合わせがそろう）
 - r3: Sakka と Kantoku の `Cargo.lock` の `daihon-core` は、その commit をその版で指していて、`branch=dev` を指すものは残っていない
-- r4: Kantoku の版が書いてある所（`crates/kantoku-cli`・`crates/kantoku-core`・`crates/kantoku-judge`・`src-tauri` の `Cargo.toml`、`Cargo.lock` のそれらの版、`package.json`、`package-lock.json`、`src-tauri/tauri.conf.json`）と、Sakka の版（`Cargo.toml`、`Cargo.lock`）が、全部同じ `0.2.0`
-- r5: `kantoku --version`・`kantoku build-info`・`sakka --version`・`sakka build-info` の 1 行めが、それぞれ `kantoku 0.2.0`・`sakka 0.2.0`
+- r4: Kantoku の版が書いてある所（`crates/kantoku-cli`・`crates/kantoku-core`・`crates/kantoku-judge`・`src-tauri` の `Cargo.toml`、`Cargo.lock` のそれらの版、`package.json`、`package-lock.json`、`src-tauri/tauri.conf.json`）と、Sakka の版（`Cargo.toml`、`Cargo.lock`）が、全部同じ `0.2.1`
+- r5: `kantoku --version`・`kantoku build-info`・`sakka --version`・`sakka build-info` の 1 行めが、それぞれ `kantoku 0.2.1`・`sakka 0.2.1`
 - r6: Sakka と Kantoku で `Cargo.toml` と `Cargo.lock` が食い違っておらず、`Cargo.lock` を書き換えずに依存を解決できる
 - r7: Kantoku と Sakka の README（英語と日本語）に、`daihon-core` を Daihon の commit で固定していることと、Daihon を上げるときは `Cargo.toml` の `rev` の 1 行を直して `Cargo.lock` を更新することが書いてある
 
@@ -29,9 +30,9 @@ Daihon を 0.2.0 にしたあとで、Kantoku と Sakka も 0.2.0 にし、2 つ
   - title: 2 つの Cargo.lock も、同じ commit を同じ版で指している
 
 ### Step 2: 3 つの版がそろう
-- [auto] s2-c1: リポジトリのルートで、`Kantoku` の `crates/kantoku-cli/Cargo.toml`・`crates/kantoku-core/Cargo.toml`・`crates/kantoku-judge/Cargo.toml`・`src-tauri/Cargo.toml` の `[package]` の `version`、`Kantoku/Cargo.lock` の `kantoku-cli`・`kantoku-core`・`kantoku-judge`・`kantoku-app` の `version`、`Kantoku/package.json` の `.version`、`Kantoku/package-lock.json` の `.version` と `.packages[""].version`、`Kantoku/src-tauri/tauri.conf.json` の `.version`、`Sakka/Cargo.toml` の `[package]` の `version`、`Sakka/Cargo.lock` の `sakka` の `version` を読む → どれも同じ値で、その値は版の番号として比べて `0.2.0` 以上
+- [auto] s2-c1: リポジトリのルートで、`Kantoku` の `crates/kantoku-cli/Cargo.toml`・`crates/kantoku-core/Cargo.toml`・`crates/kantoku-judge/Cargo.toml`・`src-tauri/Cargo.toml` の `[package]` の `version`、`Kantoku/Cargo.lock` の `kantoku-cli`・`kantoku-core`・`kantoku-judge`・`kantoku-app` の `version`、`Kantoku/package.json` の `.version`、`Kantoku/package-lock.json` の `.version` と `.packages[""].version`、`Kantoku/src-tauri/tauri.conf.json` の `.version`、`Sakka/Cargo.toml` の `[package]` の `version`、`Sakka/Cargo.lock` の `sakka` の `version` を読む → どれも同じ値で、その値は版の番号として比べて `0.2.1` 以上
   - covers: r4
-  - title: Kantoku と Sakka の版が書いてある所が、全部 0.2.0 以上の同じ値
+  - title: Kantoku と Sakka の版が書いてある所が、全部 0.2.1 以上の同じ値
 - [auto] s2-c2: リポジトリのルートで `.tools/bin/kantoku --version`・`.tools/bin/kantoku build-info`・`.tools/bin/sakka --version`・`.tools/bin/sakka build-info` を実行する → 1 行めがそれぞれ `kantoku <版>`・`kantoku <版>`・`sakka <版>`・`sakka <版>` で、`<版>` は s2-c1 で読んだ値と同じ
   - covers: r5
   - title: kantoku と sakka の版の表示が、そろえた版と同じ
@@ -66,7 +67,13 @@ Daihon を 0.2.0 にしたあとで、Kantoku と Sakka も 0.2.0 にし、2 つ
   - `gekidan` の版は、この行に足さず gekidan-version-up にした（gekidan は Daihon に依存せず、直すリポジトリも Gekidan で別なので、1 本を小さくするため。Sakka の判断）。
   - 作る順: daihon-version-up → gekidan-version-up → この行（一覧の並び）。after は付けていない（0.1.1 のときのオーナーの指示に合わせた）。
   - 前からあるチェックで、本物の版（`0.1.1`・gekidan の `0.1.0`）を期待に書いているものは、この行と daihon-version-up のほかに無かった（Sakka が台本の全部のチェックの行を探した。`fix-tool-fresh` などの `0.1.0` は試験用の偽の道具の版、`sakka-agent-mark`・`script-keep-mark`・`dev-everywhere`・`fix-queue-reason`・`fix-queue-request` の `0.1.1` は概要かメモの経緯なので直していない）。
+- 2026-12-10: 0.2.1 に上げるために書き直した（とりまとめ役の依頼。オーナーの言葉は daihon-version-up のメモ）。新しい行を足さずにこの行を書き直した（daihon-version-up と同じ理由）。
+  - 変えたのは概要に足した 1 文、r4・r5 の文、s2-c1 の下限（`0.2.0` 以上 → `0.2.1` 以上）と見出しだけ。ほかのチェックは版の数字を持たず、「同じ値」と「指す commit の版と同じ」を見るので変えていない。
+  - **直す前に落ちるもの**: いま（Kantoku・Sakka とも 0.2.0、`bed8a4a` を指す）は s2-c1 が落ちる。Kantoku と Sakka を 0.2.1 にして `rev` を古いままにすると、s1-c2 も落ちる（指す commit の版 0.2.0 と合わない）。0.2.1 に上げた Daihon の commit に `rev` と `Cargo.lock` を向けると、全部が通る。commit の番号は決め打たない（前と同じ）。
+  - **指す commit**: daihon-version-up の直しを Daihon の `dev` に入れたあとの commit（とりまとめ役が push し、CI が通ってから、この行を回す）。その commit には example-deadline-steady と yanked-crates-swap の Daihon の分も入っている。Kantoku と Sakka の指し直しはこの行の 1 回だけにした（yanked-crates-swap のメモ。依頼では「2 と 3 のどちらでもよい」）。
+  - 指し直しで `Cargo.lock` が動くのは `daihon-core` の指す先と、Kantoku・Sakka の自分の版だけの見込み（Daihon の `Cargo.toml` の依存は 0.2.0 から変わらない）。ほかの部品が動いたら、作業の報告に名前と版を書く。yanked-crates-swap で入れ替えた版は戻さない（`cargo update -p daihon-core` だけを打つ）。
 
 ## 変更の要約
 - 2026-12-06: Kantoku と Sakka を 0.1.1 にし、Daihon の commit に固定する確かめを書いた
 - 2026-12-08: 確かめる版を 0.1.1 から 0.2.0 に上げた
+- 2026-12-10: 確かめる版を 0.2.0 から 0.2.1 に上げた
