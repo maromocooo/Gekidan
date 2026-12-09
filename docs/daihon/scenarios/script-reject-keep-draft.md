@@ -18,12 +18,12 @@ id: script-reject-keep-draft
 ## ステップ
 
 ### Step 1: 絶対パスで置かれなかった下書きと当たった行
-- [auto] s1-c1: リポジトリのルートで、script-keep-mark の s1-c1 と同じ作りの偽の強いモデル `$T/fake-strong.sh` と写し（`session-start.md` に `s2-c2` を 1 個だけ足す）を、新しい `D=$(mktemp -d); T=$D/tools` に作る。ただし偽物の本文の `FAKE_MODE` に `abspath` を足す: 毎回、本文を 4 行 `set -euo pipefail`・`P=/Users/someone/w`・`printf '%s\n' "$P" >/dev/null`・`echo ok` にする（`/Users/someone` の文字列は、この再実行用スクリプト自身が絶対パスの検査に当たらないよう、偽物の本文も探す文字列も `/Us` と `ers/someone` のように分けてつないで作る）。`FAKE_MODE=abspath` で script-keep-mark の s1-c1 と同じ `kantoku watch` を、`--json` を付けずに `> "$D/out.txt" 2>&1` で実行する → `daihon/state/scripts/session-start/s2-c2.sh` が無く、`s2-c2` の記録は `passed` ではない。`$D/out.txt` で `s2-c2` を含む行のどれかに `P=~/w` があり、`s2-c2` を含む行のどれかに `.kantoku/verify/` で始まり `.sh` で終わる場所があって、その場所は `.kantoku/verify/drafts/`・`.kantoku/verify/rerun/`・`.kantoku/verify/lint/` のどれでも始まらない。その場所のファイルがあり、`# daihon-check: session-start/s2-c2` の行と、つないで作った `P=/Users/someone/w` の行がある。`$D/out.txt` に `someone` が無い
+- [auto] s1-c1: リポジトリのルートで、script-keep-mark の s1-c1 と同じ作りの偽の強いモデル `$T/fake-strong.sh` と写し（`session-start.md` に `s2-c2` を 1 個だけ足す）を、新しい `D=$(mktemp -d); T=$D/tools` に作る。ただし偽物の本文の `FAKE_MODE` に `abspath` を足す: 毎回、本文を 4 行 `set -euo pipefail`・`P=/Users/someone/w`・`printf '%s\n' "$P" >/dev/null`・`echo ok` にする（`/Users/someone` の文字列は、この再実行用スクリプト自身が絶対パスの検査に当たらないよう、偽物の本文も探す文字列も `/Us` と `ers/someone` のように分けてつないで作る）。`FAKE_MODE=abspath` で script-keep-mark の s1-c1 と同じ `kantoku watch` を、`--json` を付けずに `> "$D/out.txt" 2>&1` で実行する → `daihon/state/scripts/session-start/s2-c2.sh` が無く、`s2-c2` の記録は `passed` ではない。`$D/out.txt` で `s2-c2` を含む行のどれかに `P=~/w` がある。`s2-c2` を含む行にある、`.kantoku/verify/` で始まり `.sh` で終わり、`.kantoku/verify/drafts/`・`.kantoku/verify/rerun/`・`.kantoku/verify/lint/` のどれでも始まらない場所（見本の写しでは s1-c3 など、ほかのチェックの下書きの場所も出ることがあるので、最初の 1 つだけでなく全部を見る）のうち、その場所のファイルがあって `# daihon-check: session-start/s2-c2` の行があるものが 1 つ以上あり、そのファイルに、つないで作った `P=/Users/someone/w` の行もある。`$D/out.txt` に `someone` が無い
   - covers: r1, r2, r3, r4, r5
   - title: 絶対パスで置かれなかった下書きが残り、当たった行が伏せ字で出る
 
 ### Step 2: 書き直しの上限で打ち切った下書き
-- [auto] s1-c2: リポジトリのルートで、s1-c1 と同じ偽物と写しを新しい `D=$(mktemp -d); T=$D/tools` に作る。ただし偽物の本文の `FAKE_MODE` に `badsyntax` を足す: 毎回、本文を 2 行 `set -euo pipefail`・`if then` にする（`bash -n` が通らない）。`FAKE_MODE=badsyntax` で script-keep-mark の s1-c1 と同じ `kantoku watch`（`--json` 付き。`> "$D/out.json" 2> "$D/err.txt"`）を実行する → `daihon/state/scripts/session-start/s2-c2.sh` が無い。`$D/out.json` の中に、`.kantoku/verify/` で始まり `.sh` で終わり、`.kantoku/verify/drafts/`・`.kantoku/verify/rerun/`・`.kantoku/verify/lint/` のどれでも始まらない文字列があり、その場所のファイルがあって、`# daihon-check: session-start/s2-c2` の行と `if then` の行がある
+- [auto] s1-c2: リポジトリのルートで、s1-c1 と同じ偽物と写しを新しい `D=$(mktemp -d); T=$D/tools` に作る。ただし偽物の本文の `FAKE_MODE` に `badsyntax` を足す: 毎回、本文を 2 行 `set -euo pipefail`・`if then` にする（`bash -n` が通らない）。`FAKE_MODE=badsyntax` で script-keep-mark の s1-c1 と同じ `kantoku watch`（`--json` 付き。`> "$D/out.json" 2> "$D/err.txt"`）を実行する → `daihon/state/scripts/session-start/s2-c2.sh` が無い。`$D/out.json` の中の、`.kantoku/verify/` で始まり `.sh` で終わり、`.kantoku/verify/drafts/`・`.kantoku/verify/rerun/`・`.kantoku/verify/lint/` のどれでも始まらない文字列（見本の写しでは s1-c3 も書き直しの上限で打ち切られ、その下書きの場所も出るので、最初の 1 つだけでなく全部を見る）のうち、その場所のファイルがあって `# daihon-check: session-start/s2-c2` の行があるものが 1 つ以上あり、そのファイルに `if then` の行がある
   - covers: r1, r3, r5
   - title: 書き直しの上限で打ち切った下書きも残り、場所が出る
 
@@ -35,8 +35,10 @@ id: script-reject-keep-draft
 - `P=/Users/someone/w` は、`=` のすぐあとの `/Users/…` なので、script-path-after-var のあとも当たる。`someone` は架空の名前。
 - s1-c1・s1-c2 の「残した場所」は、下書きを書かせる場所などと別の場所に限った。下書きを書かせる場所に前の下書きがたまたま残っていても、直す前の道具で通ってしまわないように。
 - 偽の強いモデルで確かめ、本物のモデルは呼ばない。
+- 2026-12-09（修正ループの止まりを受けて）: 見本の写しの session-start には置かれた再実行用スクリプトの無い s1-c3 もあり、偽物は s1-c3 にも同じ下書きを返すので、s1-c3 の下書きも置かれずに残り、その場所も出力に出る（開発役の報告。とりまとめ役の見立ても同じ）。前の s1-c2 の文は「出力の中の場所」を 1 つに決めておらず、最初に見つかった s1-c3 の分を開いて落ちる読み方ができた。要件は変えず、s1-c2 と s1-c1 の文を「出てきた場所のうち、見出しの行が `session-start/s2-c2` のものが 1 つ以上あり、そのファイルに … の行がある」に直した（s1-c1 は開発役の直しで通っていたが、同じ読み違いを避けるため同じ形にした）。どのチェックの場所かを出力の並びや JSON の形で決めないのは、出し方は製品が決めること（r3 は「そのチェックの所に出る」まで）だから。
 - 直す前の道具では、s1-c1 は出力に当たった行も残した場所も出ないので落ちる。s1-c2 は出力に残した場所が出ないので落ちる。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中の、見張りの出力と実行時の置き場）。先行調査は作らない。P1 はデーモンだけで回すプロジェクトで実際に止まった所のため。
 
 ## 変更の要約
 - 2026-12-09: 置かれなかった下書きを残し、当たった行を伏せ字で出す確認を書いた
+- 2026-12-09: 下書きが複数出ても、確かめたいチェックの下書きを選んで見る書き方に直した

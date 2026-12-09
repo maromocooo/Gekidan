@@ -108,3 +108,4 @@
 - `f-20261209-portable-scripts-stuck-1` [applied] portable-scripts script-os-rule skill-os-rule own-scripts-no-mac-tools: 見張りだけで確かめる行に組み直し、作る所を 3 本に分けた。決まりは作業中のフォルダで読み、textutil はチェックの行とスクリプトだけで探す形にした（12/9。分け方は代理の答えをもとにした Sakka の判断）
 - `f-20261209-linux-ci-pass-stuck-2` [declined]: 台本は変えない。前と同じ決定で、12/9 に組み直した行。作っている途中で、残りの readme-ci-badge・ci-result-record はオーナーの答え待ち（代理の答え）
 - `f-20261209-linux-ci-pass-stuck-3` [declined]: 台本は変えない。前と同じ決定で、12/9 に組み直した行。作っている途中で、残りの readme-ci-badge・ci-result-record はオーナーの答え待ち（仮の答え。代理の答え）
+- `f-20261209-script-reject-keep-draft-stuck-1` [applied] script-reject-keep-draft: 開発役の報告どおり台本の側の食い違いだった。見本の写しでは s1-c3 の下書きも置かれずに残って出力に出るのに、s1-c2 の文が見る場所を 1 つに決めておらず、最初に見つかった s1-c3 の分を開いて落ちた（とりまとめ役の見立ても同じ。代理の答え）。s1-c2 を「出てきた場所のうち、見出しの行が session-start/s2-c2 のものが 1 つ以上あり、そのファイルに if then の行がある」に直し、同じ読み違いを避けるため s1-c1 も同じ形にした。要件と、ほかの期待は変えていない（s1-c1・s1-c2 の定義が変わり、スクリプトは作り直される）。製品（開発役の Kantoku の変更）はそのままでよく、修正ループはもう一度回せばよい
