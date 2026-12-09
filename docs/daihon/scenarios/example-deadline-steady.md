@@ -1,0 +1,71 @@
+---
+id: example-deadline-steady
+---
+
+## 概要
+Daihon の見本の台本には、まだ結果の出ていない先行調査が 1 つあり、その期限が 2026-12-09 になっていた。同じ見本の写しが、Kantoku と Sakka のテストの土台にもある。日付が 2026-12-10 に変わった日から、その先行調査は「期限を過ぎて未決」と扱われるようになった。これは製品としては正しい動きだが、見本の先行調査が期限内であることを前提にしていたテストが落ち始め、そのテストを回す Gekidan 自身の台本のチェックも落ちた。
+そのため、修正ループの判定はどの行でも「merge しない」になり、Daihon と Kantoku は次の push で CI が赤くなり、公開した版を clone して 12/10 より後にテストを回した人も同じ所で落ちる。日付が進むだけで落ちるテストは、壊れたのか時間が過ぎただけなのかを見分けられなくし、門の判定を信じられなくする。
+この行では、日付が進んでもテストとチェックが見本の期限で落ちないようにし、次に同じ落ち方をする前に気づけるようにする。期限を過ぎた未決の先行調査の動き（ページの「期限を延ばす」、先行調査を回すのを断る、一覧の「期限切れ」）は変えず、わざと過ぎた日付にした写しで確かめ続ける。
+直し方はオーナーが選ぶ（メモの「直し方の案」）。下の要件とチェックは、とりまとめ役のお勧めの案 C（見本と写しの期限を遠い日付にする ＋ 近い期限を書いたら落ちるテストを足す）で書いた。
+
+## 要件
+- r1: 今日の日付が 2026-12-10 より後でも、Daihon・Kantoku・Sakka のそれぞれで `cargo test --locked` が、見本の先行調査の期限のせいで落ちない。見本をそのまま写した台本で、先行調査が「期限切れ」と扱われない。道具に、今日の日付を差し替える口は作らない（案 C）
+- r2: 見本の原本 `Daihon/examples/v2/daihon/spikes/` と、その写し 3 か所（`Kantoku/crates/kantoku-cli/tests/fixtures/daihon-v2/daihon/spikes/`・`Kantoku/crates/kantoku-core/tests/fixtures/daihon/v2-example/daihon/spikes/`・`Sakka/tests/fixtures/example-v2/daihon/spikes/`）の先行調査の期限（`global-hotkey.md` と `notify-permission.md` の `deadline:`）を、8 つとも同じ遠い日付（仮決め: `2099-12-31`）にそろえる。期限のほかの中身（問い・合格条件・状態のファイル・ほかの見本のファイル）は変えない
+- r3: 期限を過ぎた未決の先行調査の動き（ページの判断のカードに「期限を延ばす」が出る、`kantoku spike run` が終了コード 5 で断る、`kantoku spike list` と `daihon status` に期限切れと出る）は変えない。それを確かめるテストは、テストの中で写しの期限を過ぎた日付に書き換えて持ち、書き換えが本当に効いている（置き換える元の文字列が見つからずに何も変わらない、にならない）。Daihon には、期限切れのときにページに「期限を延ばす」が出ることを確かめるテストが無い（いまあるのは、期限内なので出ないことの確かめだけ）ので、足す
+- r4: 前からあるテストは消さない。書き換えてよいのは、見本の期限の日付に頼っている所の日付の値だけ。読んで分かっているのは 3 か所: Daihon の `crates/daihon-core/tests/examples_v2.rs` の「2026-12-10 には `global-hotkey` が期限切れ」の確かめ、Kantoku の `crates/kantoku-cli/tests/agent_runs_cli.rs` の「頼む文に `2026-12-09` が入る」の確かめと、「`deadline: 2026-12-09` を `2020-01-01` に置き換える」所。確かめる中身は弱めない。Daihon の `crates/daihon-core/tests/rules.rs` の `2026-12-31`（形式チェックの見本で、期限切れの判定には使われない）は変えない
+- r5: 見本の原本と写しのどれかに、2090-01-01 より前の期限が書かれたら、そのファイルを持つリポジトリの `cargo test --locked` が落ち、落ちた出力に、そのファイルのリポジトリからのパスと「期限」の文字が出る。1 回の実行で、当たったファイルを全部並べる。3 つのリポジトリがそれぞれ、自分の持つ見本か写しを確かめる（境目の 2090-01-01 は仮決め）
+
+## ステップ
+
+### Step 1: いまの日付で、テストと見本の写しが期限で落ちない
+- [auto] s1-c1: リポジトリのルートで `T=$(mktemp -d)` のあと `cd Daihon && CARGO_TARGET_DIR="$T" cargo test --locked > "$T/daihon-test.txt" 2>&1; echo "test=$?"` を実行する → `test=0`。`$T/daihon-test.txt` に `FAILED` の行が無く、`decide_cards_have_choice_buttons ... ok` の行がある
+  - covers: r1
+  - title: Daihon のテストが今日の日付で全部通る
+- [auto] s1-c2: リポジトリのルートで `T=$(mktemp -d)` のあと `(cd Kantoku && CARGO_TARGET_DIR="$T/k" cargo test --locked > "$T/kantoku-test.txt" 2>&1; echo "kantoku=$?")` と `(cd Sakka && CARGO_TARGET_DIR="$T/s" cargo test --locked > "$T/sakka-test.txt" 2>&1; echo "sakka=$?")` を実行する → `kantoku=0`・`sakka=0`。2 つの出力のどちらにも `FAILED` の行が無く、`$T/kantoku-test.txt` に `spike_run_records_no_go_with_evidence_a_finding_and_a_notice ... ok` の行がある
+  - covers: r1
+  - title: Kantoku と Sakka のテストが今日の日付で全部通る
+- [auto] s1-c3: `T=$(mktemp -d)` のあと `cp -R Daihon/examples/v2/. "$T/w"` で見本をそのまま写し、`cd "$T/w" && git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` のあと `kantoku spike list --root .` と `daihon status` を実行する → どちらも終了コード 0。`kantoku spike list` の `global-hotkey` の行に `[未決]` があり、どちらの出力にも `期限切れ` が無い
+  - covers: r1
+  - title: 見本をそのまま写した台本で、先行調査が期限切れにならない
+- [auto] s1-c4: リポジトリのルートで `grep -n '^deadline:' Daihon/examples/v2/daihon/spikes/*.md Kantoku/crates/kantoku-cli/tests/fixtures/daihon-v2/daihon/spikes/*.md Kantoku/crates/kantoku-core/tests/fixtures/daihon/v2-example/daihon/spikes/*.md Sakka/tests/fixtures/example-v2/daihon/spikes/*.md` を実行し、続けて `git -C Daihon diff bed8a4a -- examples/v2`・`git -C Kantoku diff 72cceec -- crates/kantoku-cli/tests/fixtures crates/kantoku-core/tests/fixtures`・`git -C Sakka diff 6cd81b0 -- tests/fixtures` を読む → grep の出力はちょうど 8 行で、8 行とも同じ日付、その日付は 2090-01-01 以降。3 つの差分で変わった行は、`spikes/` の下の `deadline:` の行だけ
+  - covers: r2
+  - title: 見本と写しの 8 つの期限が同じ遠い日付になり、ほかは変わっていない
+
+### Step 2: 期限切れの動きは、過ぎた日付の写しで確かめ続ける
+- [auto] s2-c1: `T=$(mktemp -d)` のあと `cp -R Daihon/examples/v2/. "$T/w"` で見本を写し、写しの `daihon/spikes/global-hotkey.md` の `deadline:` の行を `sed 's/^deadline: .*/deadline: 2020-01-01/' daihon/spikes/global-hotkey.md > g.tmp && mv g.tmp daihon/spikes/global-hotkey.md` で書き換え、`git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` のあと `kantoku spike list --root .` と `kantoku spike run global-hotkey --root .; echo "run=$?"` を実行する → `kantoku spike list` の `global-hotkey` の行に `期限切れ` がある。`spike run` はモデルを呼ばずに `run=5` で終わり、出力に `2020-01-01` と `過ぎて未決` がある。写しの `daihon/state/spikes/global-hotkey.json` はできていない
+  - covers: r3
+  - title: 期限を過ぎた先行調査は、今までどおり期限切れと出て、回すのを断られる
+- [auto] s2-c2: Daihon の `crates/daihon-core/src`・`crates/daihon-core/tests` と Kantoku の `crates/kantoku-cli/tests`・`crates/kantoku-core/tests` と Sakka の `tests` のテストを `grep -rn -e 'deadline' -e 'overdue' -e 'extend' -e '期限'` を起点に読む → Daihon に、見本の写しの `global-hotkey` の期限をテストの中で過ぎた日付に書き換えてから、ページの「あなたがやること」に `data-pick="extend"` が出ることを確かめるテストがある。Kantoku の「期限を過ぎた先行調査は回す前に断る」テスト（`spike_run_asks_what_to_do_with_an_overdue_spike_before_running`）と「期限切れを 1 回だけ知らせる」テスト（`overdue_spike_prompts_and_notifies_once`）が残っている。期限を過ぎた日付に書き換えるテストはどれも、書き換える元を今の写しにある文字列（または `deadline:` で始まる行）で探していて、見つからなければ何も変えずに進む形になっていない
+  - covers: r3
+  - title: 期限切れの動きを確かめるテストが、過ぎた日付の写しで 3 つのリポジトリにそろっている
+- [auto] s2-c3: `git -C Daihon diff bed8a4a -- crates`・`git -C Kantoku diff 72cceec -- crates`・`git -C Sakka diff 6cd81b0 -- src tests` を読み、比べる元の commit にあった `#[test]` の付いた関数の名前と、今のそれを比べる → 比べる元にあったテストの名前が全部今も残っている。前からあるテストの変更は、見本の期限の日付の値を変える所だけで、`assert` の行を消す・期待を緩める変更が無い。`crates/daihon-core/tests/rules.rs` の `2026-12-31` の 2 か所は変わっていない。Kantoku の差分のうち、script-start-busy-retry の直し（書いたばかりのスクリプトの起動のやり直し）の分は、この確かめから除く
+  - covers: r4
+  - title: 前からあるテストは残り、変えたのは期限の日付の値だけ
+
+### Step 3: 近い期限を書いたら、テストが落ちて気づける
+- [auto] s3-c1: `T=$(mktemp -d)` のあと `(cd Daihon && tar cf - --exclude=./target .) | (mkdir -p "$T/d" && cd "$T/d" && tar xf -)` で Daihon を target を除いて写し、写しの `examples/v2/daihon/spikes/global-hotkey.md` の `deadline:` の行を `sed` で `deadline: 2027-06-30` に書き換えた別のファイルを作って置き換えてから、`cd "$T/d" && CARGO_TARGET_DIR="$T/t" cargo test --locked > "$T/out.txt" 2>&1; echo "test=$?"` を実行する → `test=0` ではない。`$T/out.txt` に `examples/v2/daihon/spikes/global-hotkey.md` と `期限` の両方を含む行がある
+  - covers: r5
+  - title: Daihon の見本に近い期限を書くと、Daihon のテストが落ちてそのファイルを名指しする
+- [auto] s3-c2: s3-c1 と同じやり方で Kantoku と Sakka をそれぞれ target を除いて一時フォルダに写し、Kantoku の写しでは `crates/kantoku-cli/tests/fixtures/daihon-v2/daihon/spikes/global-hotkey.md` と `crates/kantoku-core/tests/fixtures/daihon/v2-example/daihon/spikes/notify-permission.md` の、Sakka の写しでは `tests/fixtures/example-v2/daihon/spikes/global-hotkey.md` の `deadline:` の行を `deadline: 2027-06-30` に書き換えてから、それぞれの写しで `cargo test --locked`（`CARGO_TARGET_DIR` は一時フォルダ）を実行する → どちらも終了コード 0 ではない。Kantoku の出力に、書き換えた 2 つのファイルのパスが両方とも `期限` の文字と同じ行に出る。Sakka の出力に、書き換えたファイルのパスが `期限` の文字と同じ行に出る
+  - covers: r5
+  - title: Kantoku と Sakka の写しに近い期限を書くと、それぞれのテストが落ちてファイルを名指しする
+
+## メモ
+- 2026-12-10: とりまとめ役の依頼で書いた。依頼にあった事実（12/10 の 0 時台に確かめたもの）は概要と下に写した。直し方はオーナーが選ぶ。**オーナーが選ぶまで作り始めない。修正ループの順番待ちにも入れない**（依頼のとおり。オーナーの決まり「試験台の原本を変えるのはオーナーの指示があるときだけ」「前からあるテストを消したり書き換えたりする直しはオーナーを待つ」）。
+- **Sakka が読んで確かめたこと**（12/10）:
+  - 案 A でも、前からあるテストの書き換えは避けられない。見本の期限の日付そのものに頼っているテストが 3 か所ある（r4 に並べた）。とくに Daihon の `examples_v2.rs` は、日付を 2026-12-10 に決め打ちして「期限切れ」を確かめているので、期限を遠い日付にすると落ちる。Kantoku の `agent_runs_cli.rs` の置き換えは、元の文字列 `deadline: 2026-12-09` が無くなると何も変えずに進むので、期限切れの確かめが黙って効かなくなる（s2-c2 で見る）。直し方は、Kantoku の `notices_cli.rs` の `set_deadline`（`deadline:` で始まる行を探して書き換える）と同じ形がよい。
+  - 期限切れの動きを確かめるテストは、Kantoku にはある（`agent_runs_cli.rs` の `spike_run_asks_what_to_do_with_an_overdue_spike_before_running` は `2020-01-01`、`notices_cli.rs` の `overdue_spike_prompts_and_notifies_once` は `2026-01-01` に書き換えて確かめる）。Kantoku の `2020-01-01` は、わざと過ぎた日付にしたもの。Daihon にはページに「期限を延ばす」が出ることの確かめが無く（`choice.rs` の `spike_choices` は期限切れのときに足すが、テストは出ないことの確かめだけ）、`examples_v2.rs` の決め打ちの日付の確かめだけがある。だから r3 で足す。
+  - `rules.rs` の `2026-12-31` は、形式チェックの見本の先行調査の期限で、`rules.rs` には期限切れの判定（`status_report`・`overdue`）を使う所が無い。形式チェックは期限切れを指摘にしない（仕様 16 章）。読んだ限り、2027-01-01 からも落ちない（日付を進めて回しては確かめていない）。
+  - `notify-permission` の期限（2026-12-05）は、結果（条件つき可）があるので今は期限切れにならない。ただ、先行調査の定義が変わって結果が古くなると期限切れになるので、r2 で一緒に遠い日付にする。期限は定義のハッシュに入らないので、記録した結果は古くならない。
+- **直し方の案**（とりまとめ役の案。決めるのはオーナー。お勧めは C）。案ごとに変わる所:
+  - 案 A（見本と写しの期限を書き換えるだけ）: r5 と Step 3 を消す。ほかは C と同じ。
+  - 案 C（A ＋ 近い期限で落ちるテスト）: いま書いてある形。境目 2090-01-01 と期限 2099-12-31 は Sakka の仮決め。
+  - 案 B（道具が今日を読む所を差し替えられるようにして、テストとチェックは決まった日付で回す）: 見本は変えないので r2 と s1-c4 を消し、r5 と Step 3 も消す。r1 は「Daihon と Kantoku が今日の日付を環境変数（名前は作る側が決める）で受け取り、テストはその口で決まった日付（たとえば 2026-12-02）で回す」に変える。s1-c3 は見本を写した台本で、その環境変数を付けたときに期限切れと出ないことを見る形に変える。前からあるテストのうち、見本を写して回すものはどれも、決まった日付を渡すように書き換えが要る（数が多い）。Gekidan 自身の台本で見本を写して `kantoku spike run` を回す spike-first/s2-c2 も、その環境変数を付けるように Sakka が書き直す。製品に「今日を差し替える口」が増えるので、使い方を README に書くかも決める。
+  - Sakka の案 D（参考）: 見本の原本は変えず、見本を写して回すテストの側で、写しの期限をテストの中で遠い日付に書き換える（Kantoku の `set_deadline` の形）。原本は変わらないが、前からあるテストの書き換えは B と同じくらい多く、見本のページ（view-example）を開いた初めての人には、先行調査が「期限切れ」と出る。お勧めしない。
+- **CI の run はチェックにしない**（gekidan-test-steady のメモと同じ理由。修正ループの開発役は push しないので、門を通れない）。merge して push したあと、とりまとめ役が Daihon と Kantoku の CI の run を見て、run の URL を添えて報告する（人の確認として記録しない）。Kantoku の `dev` の CI は、Issue #85（script-start-busy-retry）の分でも赤いので、この行だけでは緑にならないことがある。
+- **P0 にした**（Sakka の案）: 直るまで、修正ループの判定がどの行でも「merge しない」になり、ほかの行が入れられないため。リスクフラグの条件にはどれも当たらない（確かめは手元の macOS で済む。CI の run はチェックにしない）。
+- Gekidan 自身の台本で 12/10 から落ちた 4 つ（deps-vuln-bump/s2-c1・serde-json-bump/s2-c1・yaml-crate-swap/s2-c1・spike-first/s2-c2）は、案 A か C なら台本を書き換えずに戻る見込み（どれも Daihon の `cargo test` か、見本の写しでの `kantoku spike run` を回していて、落ちた理由は見本の期限）。案 B なら spike-first/s2-c2 の書き直しが要る。
+- 比べる元の commit（s1-c4・s2-c3）は、この台本を書いたときの各リポジトリの `dev` の先頭: Daihon `bed8a4a`、Kantoku `72cceec`、Sakka `6cd81b0`。Kantoku の作業中のフォルダには script-start-busy-retry の直し（commit していない）が残っているので、s2-c3 ではその分を除いて見る。
+
+## 変更の要約
+- 2026-12-10: 見本の期限切れで落ちたテストの直しを、お勧めの案で書いた

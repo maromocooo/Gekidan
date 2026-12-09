@@ -394,6 +394,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `view-daemon-card-words` [P3] @solo-dev: ページのデーモンの判断待ちのカードが、詰まりの知らせでなく判断待ちと分かる言葉で出る
   - after: daemon-auto-merge
 
+### 日付が進んで落ちたもの（2026-12-10）
+- `example-deadline-steady` [P0] @solo-dev: 日付が進んでも、見本の先行調査の期限切れで、道具のテストと台本のチェックが落ちない
+
 ### 詰まったときの調べ役
 - `stuck-same-reason` [P1] @solo-dev: 同じ行が前の回と同じ理由で入れられなかったら、デーモンの知らせに「同じ理由で 2 回め」と出る
   - after: fix-unplaced-not-failed
