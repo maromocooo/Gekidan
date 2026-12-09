@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: answer-by-agent/s1-c1
-# def-hash: sha256:7587c3b2729cedffdba273dc611d89f013f46e3cc02775dfef4048c71ac01459
+# def-hash: sha256:a996e46e68dbcfe40aaa61044691e75802f9e5c385e48cb7f162d4b4710cef83
 # 目印 DAIHON_AGENT=secretary-x だけを付けて gekidan answer で答えると、
 # 目印の値つきの代理の答えとして残り、gekidan status の proxy_answers に出る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 中から呼ばれた印があれば、印を外さずに何も変えないまま終わる
@@ -25,7 +26,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -33,6 +35,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"

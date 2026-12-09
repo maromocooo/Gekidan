@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: answer-by-agent/s1-c2
-# def-hash: sha256:b2785a63de0618f315ec9e1555e0c372b3aa49c33426d39d170df1cc203a34e8
+# def-hash: sha256:1238270e04e3098bfa54943a1688743c673cd59ad407869809a404d8b4aa1734
 # 目印の無い呼び手が gekidan answer --by proxy で答えると、目印の値の無い代理の答えとして残り、
 # gekidan status の proxy_answers に agent が null で出る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 中から呼ばれた印があれば、印を外さずに何も変えないまま終わる
@@ -30,7 +31,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -38,6 +40,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"

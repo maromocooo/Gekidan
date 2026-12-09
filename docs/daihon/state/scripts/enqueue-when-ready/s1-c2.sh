@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: enqueue-when-ready/s1-c2
-# def-hash: sha256:b71c465f7ca2aff3672da76f01055772e20f342e355332592a02f5ece271be7c
+# def-hash: sha256:140acb8c710961142e980811e044f2920ef1457773de6a5909e8db3a89b505f5
 # 人が読む形でも、待つ行は「入れられるようになったら入口が入れる」、入れた行は「入口が入れた」で出て、待つ役は終わる。
 set -u
 
@@ -29,7 +29,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -37,6 +38,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 cleanup() {
   # 待つ役が残っていれば止める（status --json の pid と、登録の置き場の下の記録から）

@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:04:07+09:00",
+        "at": "2026-12-09T10:15:09+09:00",
         "def_hash": "sha256:5a3bb2a4fe269cd4fe349afea282cfb374e548dc7ea69c8888b6868804c46a28",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T16:34:25+09:00",
-          "def_hash": "sha256:5a3bb2a4fe269cd4fe349afea282cfb374e548dc7ea69c8888b6868804c46a28",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: ls に出たのが s2-c2・s2-c3・s2-c4・s2-c5 の 4 つだけではない（）（強いモデルの所見: 2 回目の --no-model の見張りで 9 個とも走らず（ran が空）、印を両方渡す s2-c2〜s2-c5 も印を外す書き方として引っかかって pending に戻った。足りない印の名前は s2-c6 と s2-c7 で期待と逆、s2-c10 は DAIHON_AGENT だけで、Kantoku のソースに env -i の印の受け渡しを数える処理がまだ無い）",
-            "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s1-c1.sh",
-            "exit_code": 1,
-            "log": "…IDAN_INSIDE_RUN を外す書き方）: env -i PATH=\"${PATH}\" GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\" true\n  │ session-start/s2-c7: モデル待ち — 再実行用スクリプトが 中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c7.sh）: 4 行目（中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: env -i PATH=\"${PATH}\" GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\" true\n  │ session-start/s2-c8: 確かめています\n  │ session-start/s2-c8: 置いてある再実行用スクリプトが 目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので走らせず、前の「通った」を当てにせず検証待ちに戻しました（スクリプト: daihon/state/scripts/session-start/s2-c8.sh）: 4 行目（目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: env -i PATH=\"${PATH}\" DAIHON_AGENT= GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\" true\n  │ session-start/s2-c8: モデル待ち — 再実行用スクリプトが 目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c8.sh）: 4 行目（目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: env -i PATH=\"${PATH}\" DAIHON_AGENT= GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\" true\n  │ session-start/s2-c9: 確かめています\n  │ session-start/s2-c9: 置いてある再実行用スクリプトが 目印 DAIHON_AGENT を外す書き方なので走らせず、前の「通った」を当てにせず検証待ちに戻しました（スクリプト: daihon/state/scripts/session-start/s2-c9.sh）: 4 行目（目印 DAIHON_AGENT を外す書き方）: env -i PATH=\"${PATH}\" \\\n  │ session-start/s2-c9: モデル待ち — 再実行用スクリプトが 目印 DAIHON_AGENT を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c9.sh）: 4 行目（目印 DAIHON_AGENT を外す書き方）: env -i PATH=\"${PATH}\" \\\n  │ session-start/s2-c10: 確かめています\n  │ session-start/s2-c10: 置いてある再実行用スクリプトが 目印 DAIHON_AGENT を外す書き方なので走らせず、前の「通った」を当てにせず検証待ちに戻しました（スクリプト: daihon/state/scripts/session-start/s2-c10.sh）: 4 行目（目印 DAIHON_AGENT を外す書き方）: env -i PATH=\"${PATH}\" true\n  │ session-start/s2-c10: モデル待ち — 再実行用スクリプトが 目印 DAIHON_AGENT を外す書き方なので、前の「通った」を当てにせず検証待ちに戻した（走らせなかった。作り直しに強いモデルが要る。スクリプト: daihon/state/scripts/session-start/s2-c10.sh）: 4 行目（目印 DAIHON_AGENT を外す書き方）: env -i PATH=\"${PATH}\" true"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -315,6 +302,17 @@
             "exit_code": 0,
             "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c2 s2-c3 s2-c4 s2-c5\ns2-c2 の result.state: passed\ns2-c3 の result.state: passed\ns2-c4 の result.state: passed\ns2-c5 の result.state: passed\ns2-c6 の result.state: pending\ns2-c7 の result.state: pending\ns2-c8 の result.state: pending\ns2-c9 の result.state: pending\ns2-c10 の result.state: pending\n通った: 2 つの印を渡す 4 個だけが走って passed のまま、ほかの 5 個は pending に戻り、引っかかった文には足りない印だけが出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:04:07+09:00",
+          "def_hash": "sha256:5a3bb2a4fe269cd4fe349afea282cfb374e548dc7ea69c8888b6868804c46a28",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s1-c1.sh",
+            "exit_code": 0,
+            "log": "1 回目の kantoku watch exit=0\n2 回目の kantoku watch exit=0\nran: s2-c2 s2-c3 s2-c4 s2-c5\ns2-c2 の result.state: passed\ns2-c3 の result.state: passed\ns2-c4 の result.state: passed\ns2-c5 の result.state: passed\ns2-c6 の result.state: pending\ns2-c7 の result.state: pending\ns2-c8 の result.state: pending\ns2-c9 の result.state: pending\ns2-c10 の result.state: pending\n通った: 2 つの印を渡す 4 個だけが走って passed のまま、ほかの 5 個は pending に戻り、引っかかった文には足りない印だけが出た"
+          }
         }
       ]
     },
@@ -322,7 +320,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:04:08+09:00",
+        "at": "2026-12-09T10:15:10+09:00",
         "def_hash": "sha256:75235aff610b9d550383d340fd6e7d5d8d7a995098a5d3dc8228c4ae1e556979",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s1-c2.sh",
@@ -370,19 +368,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T16:35:58+09:00",
-          "def_hash": "sha256:75235aff610b9d550383d340fd6e7d5d8d7a995098a5d3dc8228c4ae1e556979",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: ls に出たのが s2-c2 だけではない（）（強いモデルの所見: --no-record の見張りでは s2-c2（2 つの印を渡す env -i）も印を外す書き方として走らず ls が空。s2-c3 の理由には GEKIDAN_INSIDE_RUN ではなく DAIHON_AGENT が出た。st0.json と st1.json は同じだった（lint.rs はまだ env -i をすべて引っかける））",
-            "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s1-c2.sh",
-            "exit_code": 1,
-            "log": "準備の kantoku watch exit=0\n--no-record の kantoku watch exit=0\nran: \nNG: ls に出たのが s2-c2 だけではない（）\nNG: out3.txt に、s2-c3 を走らせていないことと、理由に GEKIDAN_INSIDE_RUN を外す書き方であることを示す行が無い\n--- out3.txt\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った\n    session-start/s2-c1: 走らせていない — 再実行用スクリプトがまだないので走らせていない（手順を読んで確かめる）\n    session-start/s2-c2: 走らせていない — 目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c2.sh`。見張りが強いモデルに作り直させる）: 4 行目（目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: env -i PATH=\"${PATH}\" DAIHON_AGENT=\"${DAIHON_AGENT-}\" GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\" true\n    session-start/s2-c3: 走らせていない — 目印 DAIHON_AGENT を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c3.sh`。見張りが強いモデルに作り直させる）: 4 行目（目印 DAIHON_AGENT を外す書き方）: env -i PATH=\"${PATH}\" DAIHON_AGENT=\"${DAIHON_AGENT-}\" true\n再実行の結果: 通った 3・落ちた 0・走らせていない 3\n記録は変えていません（--no-record。チェックを付けるのは見張り役だけです）\n\n--- err3.txt\n  │ session-start/s1-c1: daihon/state/scripts/session-start/s1-c1.sh を走らせます\n  │ session-start/s1-c2: daihon/state/scripts/session-start/s1-c2.sh を走らせます\n  │ session-start/s1-c3: daihon/state/scripts/session-start/s1-c3.sh を走らせます\n  │ session-start/s2-c2: 目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c2.sh`。見張りが強いモデルに作り直させる）: 4 行目（目印 DAIHON_AGENT・中から呼ばれた印 GEKIDAN_INSIDE_RUN を外す書き方）: env -i PATH=\"${PATH}\" DAIHON_AGENT=\"${DAIHON_AGENT-}\" GEKIDAN_INSIDE_RUN=\"${GEKIDAN_INSIDE_RUN-}\" true\n  │ session-start/s2-c3: 目印 DAIHON_AGENT を外す書き方なので走らせられない（`daihon/state/scripts/session-start/s2-c3.sh`。見張りが強いモデルに作り直させる）: 4 行目（目印 DAIHON_AGENT を外す書き方）: env -i PATH=\"${PATH}\" DAIHON_AGENT=\"${DAIHON_AGENT-}\" true"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -631,6 +616,17 @@
             "exit_code": 0,
             "log": "準備の kantoku watch exit=0\n--no-record の kantoku watch exit=0\nran: s2-c2\n通った: 2 つの印を渡す s2-c2 だけが走り、s2-c3 は GEKIDAN_INSIDE_RUN を外す書き方として走らず、記録は変わらなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:04:08+09:00",
+          "def_hash": "sha256:75235aff610b9d550383d340fd6e7d5d8d7a995098a5d3dc8228c4ae1e556979",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s1-c2.sh",
+            "exit_code": 0,
+            "log": "準備の kantoku watch exit=0\n--no-record の kantoku watch exit=0\nran: s2-c2\n通った: 2 つの印を渡す s2-c2 だけが走り、s2-c3 は GEKIDAN_INSIDE_RUN を外す書き方として走らず、記録は変わらなかった"
+          }
         }
       ]
     },
@@ -638,7 +634,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:04:10+09:00",
+        "at": "2026-12-09T10:15:11+09:00",
         "def_hash": "sha256:d146649e94a715029e3d0fcfa5958d0dc0bae5debc1886fd9e1b86ac75d24b8d",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s2-c1.sh",
@@ -935,6 +931,17 @@
             "exit_code": 0,
             "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\n通った: s2-c2 は passed、プロンプトは 1 つ（書き直しなし）、置かれたスクリプトに 2 つの印を渡す形があり、頼みに新しい決まりがある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:04:10+09:00",
+          "def_hash": "sha256:d146649e94a715029e3d0fcfa5958d0dc0bae5debc1886fd9e1b86ac75d24b8d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\n通った: s2-c2 は passed、プロンプトは 1 つ（書き直しなし）、置かれたスクリプトに 2 つの印を渡す形があり、頼みに新しい決まりがある"
+          }
         }
       ]
     },
@@ -942,7 +949,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T08:04:10+09:00",
+        "at": "2026-12-09T10:15:12+09:00",
         "def_hash": "sha256:a8e11887db2bb6802532a93ac869a0be7c7ac7b9ecf3f7e9e2c0f47333345018",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s3-c1.sh",
@@ -1233,6 +1240,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T07:32:50+09:00",
+          "def_hash": "sha256:a8e11887db2bb6802532a93ac869a0be7c7ac7b9ecf3f7e9e2c0f47333345018",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 両方の README の段落に必要な文があり、README.md のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:04:10+09:00",
           "def_hash": "sha256:a8e11887db2bb6802532a93ac869a0be7c7ac7b9ecf3f7e9e2c0f47333345018",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-env-i-keep-marks/s3-c1.sh",

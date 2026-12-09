@@ -6,8 +6,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:58:17+09:00",
-        "def_hash": "sha256:2ff19fd84bcbecfe99925a850875dbfab56ea49881de95a41cbbfc3e2c36d7ee",
+        "at": "2026-12-09T10:09:22+09:00",
+        "def_hash": "sha256:1732c82986c4a328c24191b3c6771b471de38edd3ac2fb3013fd7db329d5392d",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
           "exit_code": 0,
@@ -54,28 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:21:49+09:00",
-          "def_hash": "sha256:2ff19fd84bcbecfe99925a850875dbfab56ea49881de95a41cbbfc3e2c36d7ee",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK: 回しているあいだの頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:14:23+09:00",
-          "def_hash": "sha256:2ff19fd84bcbecfe99925a850875dbfab56ea49881de95a41cbbfc3e2c36d7ee",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK: 回しているあいだの頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +290,30 @@
             "exit_code": 0,
             "log": "exit=0\nOK: 回しているあいだの頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:58:17+09:00",
+          "def_hash": "sha256:2ff19fd84bcbecfe99925a850875dbfab56ea49881de95a41cbbfc3e2c36d7ee",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだの頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:07:22+09:00",
+          "def_hash": "sha256:1732c82986c4a328c24191b3c6771b471de38edd3ac2fb3013fd7db329d5392d",
+          "evidence": {
+            "summary": ".tmp/gekidan-target でビルドした gekidan で、回しているあいだの頼みが exit=0 で預かられた（held の id・session-handoff・23:59 あり、enqueued は空）。status に held-6a1 の預かりが 1 個出て、kill の前は代役が呼ばれず、kill のあとに 1 回だけ呼ばれて prompt に held-6a1 があり、held が空になって session-rename が build で順番待ちに入り、待つ役は終わった（スクリプトを続けて 2 回走らせ、どちらも 0）",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだの頼みが預かられ、止まったあと待つ役が書かせて session-rename が build で順番待ちに入った"
+          }
         }
       ]
     },
@@ -319,8 +321,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:58:19+09:00",
-        "def_hash": "sha256:c09f070ea5f5e120f6bd49570f8b5056eeeb35e7c212917653abcf49248abd7a",
+        "at": "2026-12-09T10:09:24+09:00",
+        "def_hash": "sha256:da0c023df046627d2c8caf3ccfae48096067867fb62e39393f9776709f0b8a04",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
           "exit_code": 0,
@@ -367,28 +369,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:21:51+09:00",
-          "def_hash": "sha256:c09f070ea5f5e120f6bd49570f8b5056eeeb35e7c212917653abcf49248abd7a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK: 回しているあいだの頼みの返事に、預かったことと session-handoff と 23:59 が出た"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:14:25+09:00",
-          "def_hash": "sha256:c09f070ea5f5e120f6bd49570f8b5056eeeb35e7c212917653abcf49248abd7a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
-            "exit_code": 0,
-            "log": "exit=0\nOK: 回しているあいだの頼みの返事に、預かったことと session-handoff と 23:59 が出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +605,30 @@
             "exit_code": 0,
             "log": "exit=0\nOK: 回しているあいだの頼みの返事に、預かったことと session-handoff と 23:59 が出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:58:19+09:00",
+          "def_hash": "sha256:c09f070ea5f5e120f6bd49570f8b5056eeeb35e7c212917653abcf49248abd7a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだの頼みの返事に、預かったことと session-handoff と 23:59 が出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:08:28+09:00",
+          "def_hash": "sha256:da0c023df046627d2c8caf3ccfae48096067867fb62e39393f9776709f0b8a04",
+          "evidence": {
+            "summary": "回しているあいだに --json なしで頼むと、終了コード 0 で out.txt に「頼みを預かりました」・回しているシナリオ session-handoff・書き始める見込み 23:59 が出て、kill $P のあとすぐ $D/calls ができた（スクリプトは 2 回とも 0、約 2 秒）",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだの頼みの返事に、預かったことと session-handoff と 23:59 が出た"
+          }
         }
       ]
     },
@@ -632,8 +636,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:58:27+09:00",
-        "def_hash": "sha256:151ace845847118244970814c3da71716012a73125bd96c61c058553db03d610",
+        "at": "2026-12-09T10:09:32+09:00",
+        "def_hash": "sha256:cb3ddcf8882f90b3d53dfb4d299173bfb81e55283fb90f6b1c75d34052d7ada2",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c1.sh",
           "exit_code": 0,
@@ -680,28 +684,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:21:59+09:00",
-          "def_hash": "sha256:151ace845847118244970814c3da71716012a73125bd96c61c058553db03d610",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 待つ役のいない預かりを gekidan status が（台本を変えずに）起こし直し、書かれて held が空になった"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:14:32+09:00",
-          "def_hash": "sha256:151ace845847118244970814c3da71716012a73125bd96c61c058553db03d610",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 待つ役のいない預かりを gekidan status が（台本を変えずに）起こし直し、書かれて held が空になった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -938,6 +920,30 @@
             "exit_code": 0,
             "log": "OK: 待つ役のいない預かりを gekidan status が（台本を変えずに）起こし直し、書かれて held が空になった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:58:27+09:00",
+          "def_hash": "sha256:151ace845847118244970814c3da71716012a73125bd96c61c058553db03d610",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 待つ役のいない預かりを gekidan status が（台本を変えずに）起こし直し、書かれて held が空になった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:09:58+09:00",
+          "def_hash": "sha256:cb3ddcf8882f90b3d53dfb4d299173bfb81e55283fb90f6b1c75d34052d7ada2",
+          "evidence": {
+            "summary": "待つ役を止めたあと sleep 5 のあいだ $D/calls は無く、st1.json の app の progress.held は 1 個、gekidan status の直前と直後の git status --porcelain は同じで、そのあと $D/calls が 1 行になり held が空になった（再実行用スクリプトは続けて 2 回とも終了コード 0、約 7 秒）",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 待つ役のいない預かりを gekidan status が（台本を変えずに）起こし直し、書かれて held が空になった"
+          }
         }
       ]
     },
@@ -945,8 +951,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:58:34+09:00",
-        "def_hash": "sha256:d3574d4c5c58e401069a9ceb19724fad2ca872aa5894f0998c4a665540f18e68",
+        "at": "2026-12-09T10:09:39+09:00",
+        "def_hash": "sha256:05d7775f6362bb4e998c8a250846f686120da66f7c3dd3d5f33b28f2941df64a",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c2.sh",
           "exit_code": 0,
@@ -993,28 +999,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:22:06+09:00",
-          "def_hash": "sha256:d3574d4c5c58e401069a9ceb19724fad2ca872aa5894f0998c4a665540f18e68",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 書けなかった預かりは 1 回だけ書かせて error を残し、session-broken は順番待ちに入らなかった"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:14:40+09:00",
-          "def_hash": "sha256:d3574d4c5c58e401069a9ceb19724fad2ca872aa5894f0998c4a665540f18e68",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 書けなかった預かりは 1 回だけ書かせて error を残し、session-broken は順番待ちに入らなかった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1251,6 +1235,30 @@
             "exit_code": 0,
             "log": "OK: 書けなかった預かりは 1 回だけ書かせて error を残し、session-broken は順番待ちに入らなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:58:34+09:00",
+          "def_hash": "sha256:d3574d4c5c58e401069a9ceb19724fad2ca872aa5894f0998c4a665540f18e68",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 書けなかった預かりは 1 回だけ書かせて error を残し、session-broken は順番待ちに入らなかった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:11:11+09:00",
+          "def_hash": "sha256:05d7775f6362bb4e998c8a250846f686120da66f7c3dd3d5f33b28f2941df64a",
+          "evidence": {
+            "summary": "合わない一覧を書く代役で、回している役を止めると待つ役は 1 回だけ書かせ（`$D/calls` は 5 秒後も 1 行）、`gekidan status --json` の app の `progress.held` は 1 個で `error` は空でない文字列、`kantoku fix --queue` に `session-broken` は無かった（再実行用スクリプトは続けて 2 回とも終了コード 0、各 7 秒）",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 書けなかった預かりは 1 回だけ書かせて error を残し、session-broken は順番待ちに入らなかった"
+          }
         }
       ]
     },
@@ -1258,8 +1266,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:58:44+09:00",
-        "def_hash": "sha256:dcd032f56db2ccc2c7bff7d345c24ac72d52da142803e17c3bb5777465c13e8c",
+        "at": "2026-12-09T10:09:49+09:00",
+        "def_hash": "sha256:7d5dc0a398030e35084ac49e503f44b4703bb05cd3fc0a66b59ff0eefb5df2d0",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c3.sh",
           "exit_code": 0,
@@ -1306,28 +1314,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:22:16+09:00",
-          "def_hash": "sha256:dcd032f56db2ccc2c7bff7d345c24ac72d52da142803e17c3bb5777465c13e8c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c3.sh",
-            "exit_code": 0,
-            "log": "OK: 印の pid（P2）が動いているあいだは書かれず held が 1 個、P2 を止めたら $D/calls が 1 行になった"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:14:50+09:00",
-          "def_hash": "sha256:dcd032f56db2ccc2c7bff7d345c24ac72d52da142803e17c3bb5777465c13e8c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c3.sh",
-            "exit_code": 0,
-            "log": "OK: 印の pid（P2）が動いているあいだは書かれず held が 1 個、P2 を止めたら $D/calls が 1 行になった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1564,6 +1550,30 @@
             "exit_code": 0,
             "log": "OK: 印の pid（P2）が動いているあいだは書かれず held が 1 個、P2 を止めたら $D/calls が 1 行になった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:58:44+09:00",
+          "def_hash": "sha256:dcd032f56db2ccc2c7bff7d345c24ac72d52da142803e17c3bb5777465c13e8c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 印の pid（P2）が動いているあいだは書かれず held が 1 個、P2 を止めたら $D/calls が 1 行になった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T09:12:31+09:00",
+          "def_hash": "sha256:7d5dc0a398030e35084ac49e503f44b4703bb05cd3fc0a66b59ff0eefb5df2d0",
+          "evidence": {
+            "summary": "印の pid を P2 に書き換えて最初のプロセスを止めると、P2 が動いているあいだ（sleep 5 のあと）は $D/calls が無く、gekidan status --json の app の progress.held が 1 個だった。P2 を止めると $D/calls が 1 行になった（モデルなしの再実行を 2 回とも終了コード 0 で確認）",
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s2-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 印の pid（P2）が動いているあいだは書かれず held が 1 個、P2 を止めたら $D/calls が 1 行になった"
+          }
         }
       ]
     },
@@ -1571,7 +1581,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:58:44+09:00",
+        "at": "2026-12-09T10:09:49+09:00",
         "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",
@@ -1619,28 +1629,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:22:16+09:00",
-          "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",
-            "exit_code": 0,
-            "log": "README.md: 節「## Seeing all your projects in one place (`gekidan status`)」に語が全部ある\nREADME.ja.md: 節「## いくつものプロジェクトを 1 か所で見る（`gekidan status`）」に語が全部ある\nREADME.md: コードブロックの外にひらがな・カタカナは無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:14:50+09:00",
-          "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",
-            "exit_code": 0,
-            "log": "README.md: 節「## Seeing all your projects in one place (`gekidan status`)」に語が全部ある\nREADME.ja.md: 節「## いくつものプロジェクトを 1 か所で見る（`gekidan status`）」に語が全部ある\nREADME.md: コードブロックの外にひらがな・カタカナは無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1871,6 +1859,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T07:27:24+09:00",
+          "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md: 節「## Seeing all your projects in one place (`gekidan status`)」に語が全部ある\nREADME.ja.md: 節「## いくつものプロジェクトを 1 か所で見る（`gekidan status`）」に語が全部ある\nREADME.md: コードブロックの外にひらがな・カタカナは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:58:44+09:00",
+          "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md: 節「## Seeing all your projects in one place (`gekidan status`)」に語が全部ある\nREADME.ja.md: 節「## いくつものプロジェクトを 1 か所で見る（`gekidan status`）」に語が全部ある\nREADME.md: コードブロックの外にひらがな・カタカナは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T09:12:32+09:00",
           "def_hash": "sha256:d395969dbc47e3e5df199c332bcaad62909f46b91ac130bcadc0c09ef9e59761",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-ask-hold/s3-c1.sh",

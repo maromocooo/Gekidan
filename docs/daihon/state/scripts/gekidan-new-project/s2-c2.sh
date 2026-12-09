@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-new-project/s2-c2
-# def-hash: sha256:48118576135246fc7aa6c7a84ae7280cc08bc5238c43e249082bc5b6ce57b7cc
+# def-hash: sha256:bf861ae2e2fc60b456d4ef2417491403480c9c70ddfcbf7e968e27f7af724b7d
 # git の名義が無くて commit できないとき、gekidan new は作ったものを残し、commit できなかったことと打つコマンド（git config）を出す。
 set -u
 
-# gekidan new は目印 DAIHON_AGENT があると断る作り（r7）なので、目印があれば外さずに終わる
-if [ -n "${DAIHON_AGENT:-}" ]; then
-  echo "DAIHON_AGENT が空でないので、gekidan new が断る。目印の無いシェルが要るこのチェックは確かめられない"
+# 中から呼ばれた印があると gekidan new は断るので、印があれば外さずに終わる
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in git cargo; do
@@ -24,7 +24,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N
+# 準備 N（gekidan のビルドの置き場は、リポジトリのルートの .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

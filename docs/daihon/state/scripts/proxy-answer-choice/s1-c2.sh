@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: proxy-answer-choice/s1-c2
-# def-hash: sha256:5a45755337be4e6ccd1d19ba23c8091494b010ed24e1b302d8059594b9cb020a
+# def-hash: sha256:909a2ec449fb0ea8b1455b6f4595c5ba5e97ef04f44dd9c6dfb1653d2d36c948
 # 代理が 4 つの質問に答えたあと、gekidan status の人が読む文に、選んだ中身（お勧めの文・いいえ（お勧め…）・文の答え）が出る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 中から呼ばれた印があれば、外さずに何も変えないまま終わる
@@ -24,7 +25,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（gekidan-ask の s1-c1。置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -32,6 +34,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"
@@ -138,6 +148,7 @@ fi
 
 if [ "${fail}" -ne 0 ]; then
   echo "--- st.txt の関係する行"; grep -F -e "${QA_T}" -e "${QB_T}" -e "${QC_T}" -e "${QD_T}" -e "gekidan ask app" -e "代理が答えた質問" "${T}" 2>/dev/null | head -n 20
+  echo "--- st.err"; head -c 500 "${D}/st.err"
   echo "--- err2.txt"; head -c 500 "${D}/err2.txt"
   exit 1
 fi

@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-ask/s4-c1
-# def-hash: sha256:4583062be3b21c70357f459abb9c5f4547df25d88638a7cdcf8682540d2b350c
+# def-hash: sha256:1fc110ae288bb6bb23cffa176ac2376d8f1ad90a6a65c89f1e4ebdc2ee344602
 # 目印 DAIHON_AGENT と中から呼ばれた印 GEKIDAN_INSIDE_RUN のある所からは、sakka も kantoku も呼ばずに断る。登録していない名前・空の文も断る。
 set -u
 
 # 目印の無いシェルが要る。目印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -24,7 +28,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

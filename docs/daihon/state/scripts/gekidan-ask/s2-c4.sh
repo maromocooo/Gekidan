@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-ask/s2-c4
-# def-hash: sha256:a7af8b4f0afb169cd3abff69a8d858b9263ab72298d5b9b0320ec3cd52c3eb23
+# def-hash: sha256:1fd86284751138e624fa4044c185fe9d6f7b98af9ccfe606dad6847f97d0de2c
 # 代役が形の合わない行を書くと、gekidan ask は ok=false・0 でない終了コードで終わり、何も順番待ちに入れない。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 目印の無いシェルが要る。目印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+# 中から呼ばれた印があると gekidan ask は断るので、印の無いシェルが要る（外さずに終わる）
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -24,7 +30,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -32,8 +39,37 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
-trap 'rm -rf "${D}"' EXIT
+# gekidan ask が裏で待つ役（gekidan __enqueue-wait）を起こしていたら、消す前に止める
+stop_waiters() {
+  local f pid
+  if [ -d "${D}/home" ]; then
+    find "${D}/home" -name .waiter.json -type f 2>/dev/null | while IFS= read -r f; do
+      pid="$(jq -r '.pid // empty' "${f}" 2>/dev/null)"
+      case "${pid}" in
+        ''|*[!0-9]*) ;;
+        *) kill "${pid}" 2>/dev/null ;;
+      esac
+    done
+  fi
+  if [ -s "${D}/out.json" ]; then
+    pid="$(jq -r '.enqueue_wait.waiter_pid // empty' "${D}/out.json" 2>/dev/null)"
+    case "${pid}" in
+      ''|*[!0-9]*) ;;
+      *) kill "${pid}" 2>/dev/null ;;
+    esac
+  fi
+  return 0
+}
+trap 'stop_waiters; rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"
 
 cp -R Daihon/examples/v2 "${D}/app" && cd "${D}/app" && git init -q -b dev \
@@ -78,6 +114,8 @@ else
 fi
 
 if [ "${fail}" -ne 0 ]; then
+  echo "--- out.json"; head -c 1500 "${D}/out.json"
+  echo "--- err.txt"; head -c 500 "${D}/err.txt"
   exit 1
 fi
 echo "OK: 形の合わない行では ok=false・終了コード ${code} で、session-broken は順番待ちに入らなかった"

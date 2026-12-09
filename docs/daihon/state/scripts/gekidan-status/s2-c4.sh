@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-status/s2-c4
-# def-hash: sha256:375266a47485bf986b3ae3b96a8b0ab127809352edf5d4e234d8d4a69f8f0305
+# def-hash: sha256:78294f7df3d687a4425dedc7859ca58ec5a9d49c68b3dd340a46c841bf6dae69
 # 目印 DAIHON_AGENT のある呼び出しからも gekidan status --json が使え、--help に approve・check が無く、プロジェクトのファイルを変えないことを確かめる。
 set -u
 
@@ -16,7 +16,8 @@ fi
 
 ROOT="$(pwd)"
 
-# 1. ビルド（s1-c1 と同じ）
+# 1. ビルド（s1-c1 と同じく、置き場は自分用の .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 if [ ! -f scripts/build-gekidan.sh ]; then
   echo "NG: scripts/build-gekidan.sh が無い（入口をビルドできない）"
   exit 1

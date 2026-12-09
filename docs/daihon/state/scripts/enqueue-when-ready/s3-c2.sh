@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: enqueue-when-ready/s3-c2
-# def-hash: sha256:436977407bded8ba6ac368b5fa4cf741cc713501084c2258f4cf8f0f8c029a7b
+# def-hash: sha256:2661ed8bc36c22323d8054a7ef6dac2939fe1860102760ac00b0184d556ea87e
 # 質問が残った行と、「読んでから入れる」設定のときの行は待つ行にならず、待つ役も起きない。
 set -u
 
@@ -29,7 +29,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -37,15 +38,29 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 PIDS=""
 add_pid() {
-  case "$1" in
+  case "${1:-}" in
     ''|*[!0-9]*) ;;
     *) PIDS="${PIDS} $1" ;;
   esac
 }
 cleanup() {
+  # 思いがけず起きた待つ役があれば、記録にある pid も止める
+  if [ -d "${D}/home" ]; then
+    for f in $(find "${D}/home" -name '*.json' 2>/dev/null); do
+      add_pid "$(jq -r 'if type == "object" and (.pid | type) == "number" then .pid else empty end' "${f}" 2>/dev/null)"
+    done
+  fi
   for p in ${PIDS}; do
     kill "${p}" 2>/dev/null
   done

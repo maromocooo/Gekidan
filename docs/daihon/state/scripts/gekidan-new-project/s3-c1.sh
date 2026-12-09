@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-new-project/s3-c1
-# def-hash: sha256:674f994dd5f0a03310ddc1d020bdd4e5243cc9ce020fff0a2fcea3fd63c13b74
+# def-hash: sha256:d510da352af4dbe740c7579d644ae3f21675e30d899f6aa5dede386282eb960b
 # gekidan new で作ったプロジェクトに gekidan ask で頼み、ペルソナが足されると承認待ちになって順番待ちに入らず、status の自分待ちに出る。
 set -u
 
-# 目印の無いシェルが要る。目印があれば外さずに終わる
+# 目印の無いシェルが要る。目印や中から呼ばれた印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので gekidan new が断る。印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -24,7 +28,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N
+# 準備 N（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -107,7 +112,7 @@ fi
 if ! jq -e . "${D}/q.json" >/dev/null 2>&1; then
   ng "q.json が JSON として読めない: $(head -c 200 "${D}/q.json" "${D}/q.err" 2>/dev/null | tr '\n' ' ')"
 else
-  if jq -e '[ .. | objects | select(any(.[]?; . == "pane-list")) ] | length > 0' "${D}/q.json" >/dev/null 2>&1; then
+  if jq -e '[ .. | objects | select(any(.[]?; type == "string" and (. == "pane-list" or startswith("pane-list/")))) ] | length > 0' "${D}/q.json" >/dev/null 2>&1; then
     ng "q.json に pane-list の項目がある: $(head -c 300 "${D}/q.json" | tr '\n' ' ')"
   fi
 fi

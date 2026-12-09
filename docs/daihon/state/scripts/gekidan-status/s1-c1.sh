@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-status/s1-c1
-# def-hash: sha256:d98ffd8206e63850ef62eb4d8084d07f11eb4cdcaecb2d2e7d35966aa6d68b6f
-# 入口 gekidan をビルドし、プロジェクトの登録・一覧・外す・断る・置き場を確かめる。
+# def-hash: sha256:126fd1f1c08fdf75cb2ecdaa0cf1bcab471eff5b371111994199ba7c791f4040
+# 入口 gekidan を自分用の置き場（.tmp/gekidan-target）でビルドし、
+# プロジェクトの登録・一覧・外す・断る・置き場を確かめる。
 set -u
 
 if ! command -v jq >/dev/null 2>&1; then
@@ -12,7 +13,9 @@ fi
 fail=0
 ng() { echo "NG: $1"; fail=1; }
 
-# 1. ビルド（本物の HOME のまま）
+# 1. ビルド（置き場は自分用の .tmp/gekidan-target。本物の HOME のまま）
+ROOT="$(pwd)"
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_out="$(scripts/build-gekidan.sh 2>&1; echo "exit=$?")"
 build_exit="$(printf '%s\n' "${build_out}" | tail -n 1)"
 if [ "${build_exit}" != "exit=0" ]; then
@@ -24,6 +27,10 @@ fi
 G="$(scripts/tools-dir.sh)/gekidan"
 if [ ! -x "${G}" ]; then
   echo "NG: ${G} が実行できる形で無い"
+  exit 1
+fi
+if ! "${G}" --help >/dev/null 2>&1; then
+  echo "NG: ${G} --help が実行できない"
   exit 1
 fi
 

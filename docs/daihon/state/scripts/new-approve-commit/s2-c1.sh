@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: new-approve-commit/s2-c1
-# def-hash: sha256:ec565a44eb74e7351074e4f7d8c0ef1f3cbfa446e5acfcba30329941bbd3d44f
+# def-hash: sha256:493cb2b4779ab84ec64bfc1c41e6a9a8c1d843285891a5b81c5c238588fdeb84
 # gekidan new で作ったプロジェクトで、最初の daihon approve persona が
 # daihon/state/approvals.json だけを dev に commit し、clone した先でも承認済みと出る。
 set -u
@@ -8,6 +8,11 @@ set -u
 # 目印の無いシェルが要る。目印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+# 中から呼ばれた印があると gekidan new は断るので、印も外さずに終わる
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in git cargo awk; do
@@ -25,7 +30,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N（s1-c1 と同じ）
+# 準備 N（s1-c1 と同じ。gekidan のビルドの置き場は、リポジトリのルートの .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

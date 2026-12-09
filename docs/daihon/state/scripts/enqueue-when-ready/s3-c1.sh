@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: enqueue-when-ready/s3-c1
-# def-hash: sha256:7028106d9f977e806f8a891185a3f8b2877805cfd3db18904930157c24068121
+# def-hash: sha256:b106c090af2ef1950a21c2d1a76d33988d3720dba0943603ef17e9d48d6ebbeb
 # 待つ役を止めると入らず、中から呼ばれた様子見では起きず、印の無い様子見が待つ役を起こし直して「作る」で入れる。
 set -u
 
@@ -29,7 +29,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -37,6 +38,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 PIDS=""
 add_pid() {

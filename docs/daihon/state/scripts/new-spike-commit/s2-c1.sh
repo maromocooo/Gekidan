@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: new-spike-commit/s2-c1
-# def-hash: sha256:62c4fc1c6175fce775cf29da680a1dc375149a86d377efca7bb61f5344f19543
+# def-hash: sha256:79569b1006a38bb110ab6c0b0184d7559e95a23d46cd53e27dd8192299e584da
 # gekidan new で作ったプロジェクトで、最初の kantoku spike run が結果と試作の箱だけを dev に commit し、
 # 作業中のフォルダに .kantoku/・.daihon/ の外の変更が残らず、clone した先にも結果と箱がある。
 set -u
@@ -25,7 +25,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 N（gekidan-new-project と同じ）
+# 準備 N（gekidan-new-project と同じ。gekidan のビルドの置き場は、リポジトリのルートの .tmp/gekidan-target）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5

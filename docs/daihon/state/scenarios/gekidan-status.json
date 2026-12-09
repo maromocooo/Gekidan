@@ -6,8 +6,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:54:33+09:00",
-        "def_hash": "sha256:d98ffd8206e63850ef62eb4d8084d07f11eb4cdcaecb2d2e7d35966aa6d68b6f",
+        "at": "2026-12-09T10:05:38+09:00",
+        "def_hash": "sha256:126fd1f1c08fdf75cb2ecdaa0cf1bcab471eff5b371111994199ba7c791f4040",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-status/s1-c1.sh",
           "exit_code": 0,
@@ -53,26 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:18:04+09:00",
-          "def_hash": "sha256:d98ffd8206e63850ef62eb4d8084d07f11eb4cdcaecb2d2e7d35966aa6d68b6f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:10:40+09:00",
-          "def_hash": "sha256:d98ffd8206e63850ef62eb4d8084d07f11eb4cdcaecb2d2e7d35966aa6d68b6f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -291,6 +271,28 @@
             "script": "docs/daihon/state/scripts/gekidan-status/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:54:33+09:00",
+          "def_hash": "sha256:d98ffd8206e63850ef62eb4d8084d07f11eb4cdcaecb2d2e7d35966aa6d68b6f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T08:37:03+09:00",
+          "def_hash": "sha256:126fd1f1c08fdf75cb2ecdaa0cf1bcab471eff5b371111994199ba7c791f4040",
+          "evidence": {
+            "summary": "自分用の置き場 .tmp/gekidan-target でのビルドが exit=0 で gekidan が実行でき、1 つ目の一覧に app-a・app-b が $D/a・$D/b の絶対パスで出て、外したあとは app-a だけ、同じ名前と無いパスの登録はどちらも exit=2 で断られ、$D/home に projects.json ができて $D/fakehome は空だった",
+            "script": "docs/daihon/state/scripts/gekidan-status/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -298,7 +300,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:54:33+09:00",
+        "at": "2026-12-09T10:05:38+09:00",
         "def_hash": "sha256:a15e354e39ee9574a69a47f88bd3b88835a0b60aa8451358e8f5f55c23a8183c",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-status/s1-c2.sh",
@@ -346,28 +348,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:18:04+09:00",
-          "def_hash": "sha256:a15e354e39ee9574a69a47f88bd3b88835a0b60aa8451358e8f5f55c23a8183c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s1-c2.sh",
-            "exit_code": 0,
-            "log": "root=1\nsakka=0\nREADME.md: コードブロックは 0d73000 と同じ\nREADME.ja.md: コードブロックは 0d73000 と同じ"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:10:40+09:00",
-          "def_hash": "sha256:a15e354e39ee9574a69a47f88bd3b88835a0b60aa8451358e8f5f55c23a8183c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s1-c2.sh",
-            "exit_code": 0,
-            "log": "root=1\nsakka=0\nREADME.md: コードブロックは 0d73000 と同じ\nREADME.ja.md: コードブロックは 0d73000 と同じ"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -604,6 +584,28 @@
             "exit_code": 0,
             "log": "root=1\nsakka=0\nREADME.md: コードブロックは 0d73000 と同じ\nREADME.ja.md: コードブロックは 0d73000 と同じ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:54:33+09:00",
+          "def_hash": "sha256:a15e354e39ee9574a69a47f88bd3b88835a0b60aa8451358e8f5f55c23a8183c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s1-c2.sh",
+            "exit_code": 0,
+            "log": "root=1\nsakka=0\nREADME.md: コードブロックは 0d73000 と同じ\nREADME.ja.md: コードブロックは 0d73000 と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:37:03+09:00",
+          "def_hash": "sha256:a15e354e39ee9574a69a47f88bd3b88835a0b60aa8451358e8f5f55c23a8183c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s1-c2.sh",
+            "exit_code": 0,
+            "log": "root=1\nsakka=0\nREADME.md: コードブロックは 0d73000 と同じ\nREADME.ja.md: コードブロックは 0d73000 と同じ"
+          }
         }
       ]
     },
@@ -611,8 +613,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:54:34+09:00",
-        "def_hash": "sha256:0bf57c15842765600d7d3f5a3a49ae2e2915b5d2e9b20e7b5f15136b0d254646",
+        "at": "2026-12-09T10:05:39+09:00",
+        "def_hash": "sha256:0a01f8ac180463f7f26b5f32d0443f609ce07089743c2d29052bf06531d71681",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-status/s2-c1.sh",
           "exit_code": 0,
@@ -659,28 +661,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:18:05+09:00",
-          "def_hash": "sha256:0bf57c15842765600d7d3f5a3a49ae2e2915b5d2e9b20e7b5f15136b0d254646",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:10:41+09:00",
-          "def_hash": "sha256:0bf57c15842765600d7d3f5a3a49ae2e2915b5d2e9b20e7b5f15136b0d254646",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -917,6 +897,30 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:54:34+09:00",
+          "def_hash": "sha256:0bf57c15842765600d7d3f5a3a49ae2e2915b5d2e9b20e7b5f15136b0d254646",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T08:38:06+09:00",
+          "def_hash": "sha256:0a01f8ac180463f7f26b5f32d0443f609ce07089743c2d29052bf06531d71681",
+          "evidence": {
+            "summary": ".tmp/gekidan-target でビルドした gekidan の status --json は exit=0。projects は app-a の 1 個、error は null。waiting に approval（two-machine-dev・daihon approve persona）、manual（done-notify・next は daihon view）、decision（f-20261206-session-start-stuck-1・sakka consult --finding）、question（名前に使える文字を絞りますか？・sakka answer --session と brief の返した session id）がある。changes に「+ session-rename」、progress.by_status.failed=1 と fix_queue の配列、page に daihon view があった",
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -924,8 +928,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:54:35+09:00",
-        "def_hash": "sha256:8d1f6a0156e6d4246c4b2127ea015f7e173bf52ba1d24b7c0b8568f2bf77788d",
+        "at": "2026-12-09T10:05:40+09:00",
+        "def_hash": "sha256:05165f479da0c25177e3a78870cf41ce14632dcbc2f0c671ea6a979cc77c5649",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-status/s2-c2.sh",
           "exit_code": 0,
@@ -972,28 +976,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:18:06+09:00",
-          "def_hash": "sha256:8d1f6a0156e6d4246c4b2127ea015f7e173bf52ba1d24b7c0b8568f2bf77788d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c2.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:10:42+09:00",
-          "def_hash": "sha256:8d1f6a0156e6d4246c4b2127ea015f7e173bf52ba1d24b7c0b8568f2bf77788d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c2.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1230,6 +1212,30 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:54:35+09:00",
+          "def_hash": "sha256:8d1f6a0156e6d4246c4b2127ea015f7e173bf52ba1d24b7c0b8568f2bf77788d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T08:38:58+09:00",
+          "def_hash": "sha256:05165f479da0c25177e3a78870cf41ce14632dcbc2f0c671ea6a979cc77c5649",
+          "evidence": {
+            "summary": "s2-c1 と同じ準備のあとに gekidan status を --json なしで実行し、終了コード 0 で、出力に app-a・daihon approve persona two-machine-dev・sakka consult --finding f-20261206-session-start-stuck-1・sakka answer・+ session-rename・daihon view がすべて出ることを確かめた（再実行用スクリプトは 2 回とも終了コード 0）",
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -1237,8 +1243,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:54:36+09:00",
-        "def_hash": "sha256:b4b061594a8e39a98a0b51e798aa235e1bd7742b3fc2f6d1f28610c1203e2ad4",
+        "at": "2026-12-09T10:05:41+09:00",
+        "def_hash": "sha256:cf7a2a1391b42fcb1ccb61a1bf23cfe9e3029e81950a0273f18627766bb96e30",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-status/s2-c3.sh",
           "exit_code": 0,
@@ -1285,28 +1291,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:18:07+09:00",
-          "def_hash": "sha256:b4b061594a8e39a98a0b51e798aa235e1bd7742b3fc2f6d1f28610c1203e2ad4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c3.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:10:43+09:00",
-          "def_hash": "sha256:b4b061594a8e39a98a0b51e798aa235e1bd7742b3fc2f6d1f28610c1203e2ad4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c3.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1543,6 +1527,30 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:54:36+09:00",
+          "def_hash": "sha256:b4b061594a8e39a98a0b51e798aa235e1bd7742b3fc2f6d1f28610c1203e2ad4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T08:39:38+09:00",
+          "def_hash": "sha256:cf7a2a1391b42fcb1ccb61a1bf23cfe9e3029e81950a0273f18627766bb96e30",
+          "evidence": {
+            "summary": "kantoku を PATH から外して gekidan status --json を実行すると exit=0 だった。app-a の waiting に approval があり、app-a の error に「kantoku が PATH に見つかりません」と出た。app-c の error も空でない文字列だった（再実行用スクリプトは続けて 2 回とも 0）",
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -1550,8 +1558,8 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:54:36+09:00",
-        "def_hash": "sha256:375266a47485bf986b3ae3b96a8b0ab127809352edf5d4e234d8d4a69f8f0305",
+        "at": "2026-12-09T10:05:42+09:00",
+        "def_hash": "sha256:78294f7df3d687a4425dedc7859ca58ec5a9d49c68b3dd340a46c841bf6dae69",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-status/s2-c4.sh",
           "exit_code": 0,
@@ -1598,28 +1606,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:18:07+09:00",
-          "def_hash": "sha256:375266a47485bf986b3ae3b96a8b0ab127809352edf5d4e234d8d4a69f8f0305",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c4.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:10:43+09:00",
-          "def_hash": "sha256:375266a47485bf986b3ae3b96a8b0ab127809352edf5d4e234d8d4a69f8f0305",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s2-c4.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1856,6 +1842,30 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:54:36+09:00",
+          "def_hash": "sha256:375266a47485bf986b3ae3b96a8b0ab127809352edf5d4e234d8d4a69f8f0305",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c4.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T08:40:36+09:00",
+          "def_hash": "sha256:78294f7df3d687a4425dedc7859ca58ec5a9d49c68b3dd340a46c841bf6dae69",
+          "evidence": {
+            "summary": "目印 DAIHON_AGENT=caller-x つきの gekidan status --json は exit=0 で、waiting に kind=approval（two-machine-dev）があった。--help のサブコマンドの一覧に approve も check も無く、前後 2 回の git status --porcelain はどちらも空で同じだった。再実行用スクリプトは 2 回走らせて 2 回とも 0 で終わった",
+            "script": "docs/daihon/state/scripts/gekidan-status/s2-c4.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -1863,7 +1873,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:54:37+09:00",
+        "at": "2026-12-09T10:05:42+09:00",
         "def_hash": "sha256:8d0b9d54e9067a7b4550414cd08a4dc52612ceb064bf71ad0ea51a844507a91b",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-status/s3-c1.sh",
@@ -1911,28 +1921,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:18:08+09:00",
-          "def_hash": "sha256:8d0b9d54e9067a7b4550414cd08a4dc52612ceb064bf71ad0ea51a844507a91b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s3-c1.sh",
-            "exit_code": 0,
-            "log": "README.md と README.ja.md の gekidan status の節を確かめた"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T16:10:44+09:00",
-          "def_hash": "sha256:8d0b9d54e9067a7b4550414cd08a4dc52612ceb064bf71ad0ea51a844507a91b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-status/s3-c1.sh",
-            "exit_code": 0,
-            "log": "README.md と README.ja.md の gekidan status の節を確かめた"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2163,6 +2151,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T07:23:17+09:00",
+          "def_hash": "sha256:8d0b9d54e9067a7b4550414cd08a4dc52612ceb064bf71ad0ea51a844507a91b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md と README.ja.md の gekidan status の節を確かめた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:54:37+09:00",
+          "def_hash": "sha256:8d0b9d54e9067a7b4550414cd08a4dc52612ceb064bf71ad0ea51a844507a91b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-status/s3-c1.sh",
+            "exit_code": 0,
+            "log": "README.md と README.ja.md の gekidan status の節を確かめた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T08:40:36+09:00",
           "def_hash": "sha256:8d0b9d54e9067a7b4550414cd08a4dc52612ceb064bf71ad0ea51a844507a91b",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-status/s3-c1.sh",

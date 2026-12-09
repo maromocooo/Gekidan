@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: status-enqueue-ready/s1-c1
-# def-hash: sha256:01c97ae7e68d36d8c8da8b251834aa62eaae10dac3f59e589c06608dd6939f6e
+# def-hash: sha256:ef0a0e35b9d7ffe24192549f69072501a15ca06667da4701b5947e5057d8d63f
 # 入口が自分では入れない設定（enqueue: review）で、頼んで足した行に答えて質問が残らなくなると、
 # gekidan status の enqueue_ready に入れるコマンドつきで出る。status は何も書き換えず、順番待ちにも入れない。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 # 中から呼ばれた印があれば、外さずに何も変えないまま終わる
@@ -30,7 +31,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G（gekidan-ask の s1-c1）
+# 準備 G（gekidan-ask の s1-c1。置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -38,6 +40,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"

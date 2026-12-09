@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:53:23+09:00",
+        "at": "2026-12-09T10:04:29+09:00",
         "def_hash": "sha256:8b6a04e1a7d3892bea0163e186ba7db9ca8972d34153fd0b398b687ae51110b2",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-close-and-allow/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:16:56+09:00",
-          "def_hash": "sha256:8b6a04e1a7d3892bea0163e186ba7db9ca8972d34153fd0b398b687ae51110b2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-close-and-allow/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 人の記録は注意に入らず、「人の記録」の行と done-notify.json・approvals.json が出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +301,17 @@
             "exit_code": 0,
             "log": "OK: 人の記録は注意に入らず、「人の記録」の行と done-notify.json・approvals.json が出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:53:23+09:00",
+          "def_hash": "sha256:8b6a04e1a7d3892bea0163e186ba7db9ca8972d34153fd0b398b687ae51110b2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-close-and-allow/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 人の記録は注意に入らず、「人の記録」の行と done-notify.json・approvals.json が出た"
+          }
         }
       ]
     },
@@ -319,7 +319,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:53:24+09:00",
+        "at": "2026-12-09T10:04:30+09:00",
         "def_hash": "sha256:7575f098efcfdf6a5155336beece86ef55a2b771b6469375663485186a92a93d",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-close-and-allow/s1-c2.sh",
@@ -367,17 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:16:57+09:00",
-          "def_hash": "sha256:7575f098efcfdf6a5155336beece86ef55a2b771b6469375663485186a92a93d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-close-and-allow/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- out2.txt\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:\n  daihon/state/approvals.json\n人の記録が対話のあいだにありました（daihon check・daihon approve・ページのボタン。戻さなくてかまいません）:\n  daihon/state/scenarios/done-notify.json\n--no-commit が付いているので、commit しませんでした。\nOK: 注意の一覧には approvals.json だけが出て、done-notify.json は「人の記録」の側に出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +614,17 @@
             "exit_code": 0,
             "log": "--- out2.txt\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:\n  daihon/state/approvals.json\n人の記録が対話のあいだにありました（daihon check・daihon approve・ページのボタン。戻さなくてかまいません）:\n  daihon/state/scenarios/done-notify.json\n--no-commit が付いているので、commit しませんでした。\nOK: 注意の一覧には approvals.json だけが出て、done-notify.json は「人の記録」の側に出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:53:24+09:00",
+          "def_hash": "sha256:7575f098efcfdf6a5155336beece86ef55a2b771b6469375663485186a92a93d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-close-and-allow/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- out2.txt\nSakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。\n\n── Sakka の締め ──\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2）: エラー 0 件、警告 2 件\n今回足した・変えたシナリオ: 変更なし（対話の前と比べて）\n注意: Sakka が書かない場所（state/）が対話のあいだに変わりました。意図しない変更なら元に戻してください:\n  daihon/state/approvals.json\n人の記録が対話のあいだにありました（daihon check・daihon approve・ページのボタン。戻さなくてかまいません）:\n  daihon/state/scenarios/done-notify.json\n--no-commit が付いているので、commit しませんでした。\nOK: 注意の一覧には approvals.json だけが出て、done-notify.json は「人の記録」の側に出た"
+          }
         }
       ]
     },
@@ -632,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:53:25+09:00",
+        "at": "2026-12-09T10:04:30+09:00",
         "def_hash": "sha256:910ad61186ff7a917d4d437bbea38a4d41bbf92e9a0899845d78d6df620e0bb3",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-close-and-allow/s2-c1.sh",
@@ -679,16 +679,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:16:57+09:00",
-          "def_hash": "sha256:910ad61186ff7a917d4d437bbea38a4d41bbf92e9a0899845d78d6df620e0bb3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-close-and-allow/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -917,6 +907,16 @@
             "script": "docs/daihon/state/scripts/write-close-and-allow/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:53:25+09:00",
+          "def_hash": "sha256:910ad61186ff7a917d4d437bbea38a4d41bbf92e9a0899845d78d6df620e0bb3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-close-and-allow/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -924,7 +924,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:53:25+09:00",
+        "at": "2026-12-09T10:04:31+09:00",
         "def_hash": "sha256:4b8d2096795f4eee494f3160c0a28a4f4bc8df5381c9484684865f386a09fbfe",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-close-and-allow/s2-c2.sh",
@@ -972,17 +972,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:16:58+09:00",
-          "def_hash": "sha256:4b8d2096795f4eee494f3160c0a28a4f4bc8df5381c9484684865f386a09fbfe",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-close-and-allow/s2-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 人の記録のあとに書き換えられた done-notify.json が、注意の一覧に出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1230,6 +1219,17 @@
             "exit_code": 0,
             "log": "OK: 人の記録のあとに書き換えられた done-notify.json が、注意の一覧に出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:53:25+09:00",
+          "def_hash": "sha256:4b8d2096795f4eee494f3160c0a28a4f4bc8df5381c9484684865f386a09fbfe",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-close-and-allow/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 人の記録のあとに書き換えられた done-notify.json が、注意の一覧に出た"
+          }
         }
       ]
     },
@@ -1237,7 +1237,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:53:26+09:00",
+        "at": "2026-12-09T10:04:31+09:00",
         "def_hash": "sha256:d90544f09bf1629f8ac1e5b16efbd2b594d67bd04eba266fd3b8792c7d496a18",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-close-and-allow/s3-c1.sh",
@@ -1285,17 +1285,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:16:59+09:00",
-          "def_hash": "sha256:d90544f09bf1629f8ac1e5b16efbd2b594d67bd04eba266fd3b8792c7d496a18",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-close-and-allow/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 両方の README の節に、許すコマンド・許さないコマンド・--allowedTools の例がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1543,6 +1532,17 @@
             "exit_code": 0,
             "log": "OK: 両方の README の節に、許すコマンド・許さないコマンド・--allowedTools の例がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:53:26+09:00",
+          "def_hash": "sha256:d90544f09bf1629f8ac1e5b16efbd2b594d67bd04eba266fd3b8792c7d496a18",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-close-and-allow/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の節に、許すコマンド・許さないコマンド・--allowedTools の例がある"
+          }
         }
       ]
     },
@@ -1550,7 +1550,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T07:53:26+09:00",
+        "at": "2026-12-09T10:04:32+09:00",
         "def_hash": "sha256:756ad6a5e0aa818aa86a0b3e5f531fe01b82d5c15294d7470c3b2c70e2e05ba3",
         "evidence": {
           "script": "docs/daihon/state/scripts/write-close-and-allow/s3-c2.sh",
@@ -1598,17 +1598,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T15:16:59+09:00",
-          "def_hash": "sha256:756ad6a5e0aa818aa86a0b3e5f531fe01b82d5c15294d7470c3b2c70e2e05ba3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/write-close-and-allow/s3-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 9 個（daihon diff,daihon spec,daihon status,daihon validate,kantoku manual,kantoku spike,sakka prompt,sakka summary,sakka validate）がどちらの README の節にもある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1850,6 +1839,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T07:22:07+09:00",
+          "def_hash": "sha256:756ad6a5e0aa818aa86a0b3e5f531fe01b82d5c15294d7470c3b2c70e2e05ba3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/write-close-and-allow/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 9 個（daihon diff,daihon spec,daihon status,daihon validate,kantoku manual,kantoku spike,sakka prompt,sakka summary,sakka validate）がどちらの README の節にもある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T07:53:26+09:00",
           "def_hash": "sha256:756ad6a5e0aa818aa86a0b3e5f531fe01b82d5c15294d7470c3b2c70e2e05ba3",
           "evidence": {
             "script": "docs/daihon/state/scripts/write-close-and-allow/s3-c2.sh",

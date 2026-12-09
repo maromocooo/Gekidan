@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # daihon-check: inside-run-mark/s2-c2
-# def-hash: sha256:aa43f320b930f5937ee3a23b1c2c4e0244391c8d95953752c8ff2daf7c468f5a
+# def-hash: sha256:2985edab57f30f0b175ab316833e9c98191b79f8de9476b46db41a211d6aa2de
 # 中から呼ばれた印 GEKIDAN_INSIDE_RUN があると、ask・answer・new が sakka も kantoku も呼ばずに断る。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
 if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
@@ -23,7 +24,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -31,6 +33,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 trap 'rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"

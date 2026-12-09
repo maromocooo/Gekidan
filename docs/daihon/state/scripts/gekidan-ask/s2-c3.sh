@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-ask/s2-c3
-# def-hash: sha256:b6928d56c16cc3c2db9de8598490e9b0ef8d02136a45fea4f06ab823c8b4c20a
+# def-hash: sha256:f50f5bb86ccf32f21b5d332e1b8b859cd2a218bb6c410a404b84c2430aa27f02
 # 代役が足した session-rename に after: session-handoff（見本で落ちている）が付くと、gekidan ask は順番待ちに入れず、理由に session-handoff を返す。
+# gekidan は自分用の置き場（.tmp/gekidan-target）でビルドする。
 set -u
 
-# 準備 G と代役は、目印の無いシェルを前提にしている。目印があれば外さずに終わる
+# 目印の無いシェルが要る。目印があれば外さずに終わる
 if [ -n "${DAIHON_AGENT:-}" ]; then
   echo "DAIHON_AGENT が空でないので、目印の無いシェルが要るこのチェックは確かめられない"
+  exit 77
+fi
+# 中から呼ばれた印があると gekidan ask は断るので、印の無いシェルが要る（外さずに終わる）
+if [ -n "${GEKIDAN_INSIDE_RUN:-}" ]; then
+  echo "GEKIDAN_INSIDE_RUN が空でないので、印の無いシェルが要るこのチェックは確かめられない"
   exit 77
 fi
 for c in jq git cargo; do
@@ -19,12 +25,13 @@ done
 ROOT="$(pwd)"
 for t in kantoku sakka daihon; do
   if [ ! -x "${ROOT}/.tools/bin/${t}" ]; then
-    echo ".tools/bin/${t} が無いので確かめられない"
+    echo "${ROOT}/.tools/bin/${t} が無いので確かめられない"
     exit 77
   fi
 done
 
-# 準備 G
+# 準備 G（置き場は自分用の .tmp/gekidan-target。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -32,8 +39,38 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない（${G}）"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
-trap 'rm -rf "${D}"' EXIT
+# gekidan ask は承認待ちの行を覚えると、裏で待つ役（gekidan __enqueue-wait）を起こす。
+# 終わる前に、この回の登録の置き場（$D/home）に記録された待つ役を止めてから消す
+stop_waiters() {
+  local f pid
+  if [ -d "${D}/home" ]; then
+    find "${D}/home" -name .waiter.json -type f 2>/dev/null | while IFS= read -r f; do
+      pid="$(jq -r '.pid // empty' "${f}" 2>/dev/null)"
+      case "${pid}" in
+        ''|*[!0-9]*) ;;
+        *) kill "${pid}" 2>/dev/null ;;
+      esac
+    done
+  fi
+  if [ -s "${D}/out.json" ]; then
+    pid="$(jq -r '.enqueue_wait.waiter_pid // empty' "${D}/out.json" 2>/dev/null)"
+    case "${pid}" in
+      ''|*[!0-9]*) ;;
+      *) kill "${pid}" 2>/dev/null ;;
+    esac
+  fi
+  return 0
+}
+trap 'stop_waiters; rm -rf "${D}"' EXIT
 export GEKIDAN_HOME="${D}/home" KANTOKU_STATE_DIR="${D}/ks" KANTOKU_DB_PATH="${D}/k.db" PATH="${ROOT}/.tools/bin:${PATH}"
 
 cp -R Daihon/examples/v2 "${D}/app" && cd "${D}/app" && git init -q -b dev \

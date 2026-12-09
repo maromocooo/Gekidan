@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: enqueue-when-ready/s2-c2
-# def-hash: sha256:1571532568156366665ff765086151b8745903093e12f4f62f1a7d45d1f7d065
+# def-hash: sha256:7b9665778194b5078ab3a114ea6d64fc32fc30c3619cf9d718f8f00201bf07fd
 # 「読んでから入れる」設定（review）のあいだは待つ役が入れず、now に戻すと「作る」で順番待ちに入れる。
 set -u
 
@@ -29,7 +29,8 @@ for t in kantoku sakka daihon; do
   fi
 done
 
-# 準備 G
+# 準備 G（gekidan は自分用の置き場 .tmp/gekidan-target でビルドする。ルートの target には書かない）
+export CARGO_TARGET_DIR="${ROOT}/.tmp/gekidan-target"
 build_log="$(scripts/build-gekidan.sh 2>&1)"
 if [ $? -ne 0 ]; then
   printf '%s\n' "${build_log}" | tail -n 5
@@ -37,6 +38,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 G="$(scripts/tools-dir.sh)/gekidan"
+case "${G}" in
+  "${ROOT}/.tmp/gekidan-target/"*) ;;
+  *) echo "NG: gekidan の置き場が .tmp/gekidan-target でない"; exit 1 ;;
+esac
+if [ ! -x "${G}" ]; then
+  echo "NG: .tmp/gekidan-target に gekidan ができていない"
+  exit 1
+fi
 D="$(mktemp -d)"
 WPID=""
 cleanup() {
