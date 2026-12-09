@@ -47,6 +47,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-09（3 回目）: linux-leftover-check を入れて push したら、Kantoku の CI（Linux）で別のテストが 2 本落ちた（テストが、動かす機械に git の名義が設定されていることに頼っていた。とりまとめ役が確かめた事実）。直す行 kantoku-test-no-git-name を linux-leftover-check のすぐあとに足し、詳細まで書いた（とりまとめ役の依頼。要件とチェックは代理の答えの案のとおり）。linux-ci-pass をこの行にも after で縛った（push のあとの CI が通るにはこの直しが要るため）。ほかの行のチェックの文は変えていない。くわしくは詳細のメモ。
 2026-12-09（4 回目）: portable-scripts（12/3 に書いた。チェック 5 個のうち落ちた 4 個）を、linux-ci-pass と同じく、作る行ではなく見張りだけで確かめる行に組み直した（とりまとめ役の依頼。分け方は代理の答えをもとにした Sakka の判断）。作る所を 3 本に分けて、そのすぐ上に作る順に置いた: script-os-rule（Kantoku の強いモデルへの頼みに決まりを足す。詳細まで書いた）→ skill-os-rule（Sakka のスキルに決まりを足す。詳細まで書いた）→ own-scripts-no-mac-tools（いまあるチェックの文とスクリプトを直す。修正ループでは作れないので未詳細。やり方は portable-scripts の詳細のメモ）。要件の中身は変えていない。あわせて、オーナーが 12/8 夜に足すと決めた行 own-check-gekidan-target（gekidan をビルドするチェックが、作業中のフォルダと共有するビルドの置き場に書かない）を portable-scripts のすぐ下に置き、詳細まで書いた。この行も、開発役が直すコードは無く、Sakka がチェックの文を直して見張りの強いモデルがスクリプトを作り直す流れで作る。前からあるほかの行のチェックの文は変えていない。くわしくは各詳細のメモ。
 2026-12-09（5 回目）: Issue #81（Sakka が台本を書いている最中に、デーモンが同じ作業中のフォルダで次の修正ループを始める）を直す行を、リポジトリごとに 3 本にして、オーナーの言葉のとおり readme-ci-badge と ci-result-record のすぐ上に置き、詳細まで書いた（とりまとめ役の依頼）。作る順は一覧の並びのとおり sakka-writing-mark（Sakka が書いているあいだ `.kantoku/sakka-writing.json` を置き、終われば消す）→ daemon-wait-sakka（デーモンがその印を見て待ち、状況の表示に出す。手で打つ修正ループは注意だけ）→ status-sakka-writing（`gekidan status` に出す）。after で縛った。印の場所、知らせを書かないこと、手で打つ修正ループを断らないことは Sakka の仮決め（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは各詳細のメモ。
+2026-12-09（6 回目）: Issue #82（強いモデルが書いた再実行用スクリプトが絶対パスの検査で置かれず、下書きも当たった行も残らない）と Issue #84（ページの判断で dev に入れたあと、次の回が前の回で通ったチェックでまた判断待ちになる）を直す行を、status-sakka-writing のすぐ下に作る順（#82 → #84）で足した（とりまとめ役の依頼。オーナーの言葉「#81 の次でかまいません」「#82 を先に入れてください」）。#82 は 4 本に分けた: script-reject-keep-draft（下書きと当たった行を残す。案 b。オーナーの言葉のとおり最初）→ script-path-after-var（変数のあとの home を当てない。案 d）→ script-path-retry（同じ見張りで書き直させる。案 a）→ fix-unplaced-not-failed（判定と知らせで「落ちた」と分ける。案 c。3 回の数に入れるかをオーナーに聞くので未詳細）。案 e は足さなかった（script-path-after-var のメモ）。#84 は decision-merge-baseline の 1 本。どれも Kantoku を直す。前からあるチェックの文は変えていない。くわしくは各詳細のメモと、下のメモ。
 
 ## シナリオ
 
@@ -96,6 +97,16 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: daemon-auto-fix, sakka-writing-mark
 - `status-sakka-writing` [P1] @solo-dev: 様子を見るで、Sakka が台本を書いている最中のプロジェクトが分かる
   - after: gekidan-status, sakka-writing-mark
+- `script-reject-keep-draft` [P1] @solo-dev: 置かれなかった再実行用スクリプトの下書きが残り、どの行が検査に当たったかが見張りの出力で分かる
+  - after: script-lint
+- `script-path-after-var` [P1] @solo-dev: 一時フォルダの下に作った home などのフォルダが、ホームディレクトリの絶対パスと取り違えられない
+  - after: script-lint
+- `script-path-retry` [P1] @solo-dev: 絶対パスで置かれなかったスクリプトは、当たった行を伝えて同じ見張りの中で書き直させる
+  - after: script-reject-keep-draft
+- `fix-unplaced-not-failed` [P1] @solo-dev: スクリプトが置かれず確かめられなかった回は、判定とデーモンの知らせで「落ちた」と分けて言われる
+  - after: script-path-retry, daemon-auto-fix
+- `decision-merge-baseline` [P1] @solo-dev: ページの判断で dev に入れた直しのあと、次の回が前の回で通ったチェックで判断待ちにならない
+  - after: daemon-auto-merge, fix-hints-new-and-inline
 - `readme-ci-badge` [P1] @solo-dev: Kantoku と Daihon の README の先頭にも、Sakka と同じく CI の結果の印が付く
   - risk: third-party-app
   - after: spike:headless-linux
@@ -680,3 +691,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - portable-scripts の組み直し（2026-12-09。とりまとめ役の依頼。分け方は代理の答えをもとにした Sakka の判断）: 作る所の 3 本のうち、script-os-rule（r5 の中身）と skill-os-rule（r4 の中身）は修正ループで作れる。リポジトリが違うので 2 本にした（script-env-i-keep-marks と skill-env-i-form と同じ分け方）。互いに after で縛らない（どちらも文を足すだけで、先に入っても困らない）。own-scripts-no-mac-tools（r1〜r3・r6 の中身）は、直すのがチェックの文（Sakka）と再実行用スクリプト（見張りの強いモデル）だけなので、修正ループでは作れない。未詳細で置き、やり方は portable-scripts の詳細のメモに書いた。3 本ともリスクフラグの条件に当たらない（portable-scripts と同じく、文字列と手元の macOS の見張りで確かめる）。P2 は portable-scripts に合わせた。after の first-verify・write-script は、上に足す土台（強いモデルがスクリプトを書く作り、Sakka がチェックの文を書く作り）を示すためのもので、どちらも通っている。
 - own-check-gekidan-target（2026-12-09。オーナーの言葉は詳細のメモにそのまま写した）: P1 は代理の答えのお勧めのまま（判定の出し直しが減る）。置き場所は、オーナーの「順の 7 のあとに 1 本」のとおり、順の 7 の 5 本（copy-link-build-only → stale-on-testbed → first-verify → linux-ci-pass → portable-scripts）のあと。portable-scripts を分けた 3 本のうち own-scripts-no-mac-tools より先に作るかは、聞きたかったこと。リスクフラグの条件にはどれも当たらない。
 - sakka-writing-mark・daemon-wait-sakka・status-sakka-writing（2026-12-09。Issue #81。とりまとめ役の依頼。オーナーの言葉は各詳細の概要に写した）: いまの守りは片方向（Sakka はデーモンが回しているあいだ断るが、デーモンは Sakka を見ない）なので、逆の向きの印を足す。直すリポジトリごとに 3 本に分けた（Sakka の判断。sakka-busy-refuse と daemon-auto-fix を分けたのと同じ理由）。印の形は書く側の Sakka が決め、Kantoku と入口は読むだけ（`daihon-core` には入れない）。置いた場所は readme-ci-badge のすぐ上（オーナー: その 2 本より前）。3 本ともリスクフラグの条件に当たらない。同じプロジェクトで Sakka が 2 つ同時に書くときに断るかは、この 3 本に入れていない（聞きたかったこと）。
+- Issue #82 と #84 の行（2026-12-09。とりまとめ役の依頼。事実はとりまとめ役が確かめたもので、本物のプロジェクトの名前と中身は書いていない）: 置いた場所は、オーナーの「#81 の次」のとおり #81 の 3 本のすぐ下。#82 の 4 本は Issue の案ごとに分けた（Sakka の判断）。after は本当に要るものだけにした: script-path-retry は script-reject-keep-draft のあと（打ち切ったときに下書きが残る形の上に足す）、fix-unplaced-not-failed は script-path-retry のあと（書き直しても置かれなかったときだけが「確かめられなかった」になるため）。script-path-after-var は単独で作れるので縛らず、作る順は一覧の並びで決まる。decision-merge-baseline も #82 の行とは直す所が重ならないので縛らない。
+  - fix-unplaced-not-failed は未詳細。「置かれなかったので確かめられなかった」回を、デーモンの 3 回の数に入れるか（入れないなら、台本の側の詰まりとして知らせる）を、オーナーに聞いてから詳細を書く（聞きたかったこと）。
+  - 5 本ともリスクフラグの条件に当たらない（1 台の機械の中の、見張りの検査・出力とデーモンの状態。decision-merge-baseline はページを使うが、確かめは同じ機械の `curl` で行う）。チェックは、偽の強いモデル・偽の開発役・試し用の状態フォルダで回し、本物のモデルは呼ばない。足したチェックは、どれも直す前の道具で落ちる形にした（各詳細のメモ）。
+  - decision-merge-baseline の原因について、Sakka がソースを読んだ見立ては、とりまとめ役の事実と 1 つ違う（自動で入れる道も控えを新しくしていない見込み）。くわしくは詳細のメモ。

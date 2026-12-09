@@ -1,0 +1,42 @@
+---
+id: decision-merge-baseline
+---
+
+## 概要
+デーモンだけで回す本物のプロジェクトで、修正ループが「merge してよい」で終わったが、締めの一覧に出たものがあり、オーナーの判断を待った。オーナーがページで「dev に入れる」を選び、デーモンが直しのブランチを dev に入れた。同じ行に足されたチェックがあったので、デーモンはすぐもう 1 回回したが、その回もまた判断待ちになった（GitHub の Issue #84）。締めの一覧の「今回足した・変えたチェックのうち着手前から通っていたもの」に、前の回で通ったチェックが全部出たため。どれも、そのあと足しても変えてもいなかった。
+締めの一覧は、通っているチェックのうち、いまの定義での最初の記録が「最後に merge した時点の控え」の日時より新しいものを、今回足した・変えたものと数える。ところが、直しのブランチを dev に入れても、その控えは新しくならない。そのため、次の回は、前の回より前の時点と比べて、前の回で通ったチェックを今回足したものと数える。
+オーナーの今夜の進め方の決まり（12/9）「詰まったときは、読むだけで原因を調べ、道具の側なら Gekidan の Issue と直しの行に、台本の側なら Sakka への頼みにする。」（この行は、その決まりで道具の側の直しの行にした）
+この行では、直しのブランチを dev に入れたら控えを新しくし、オーナーが受け入れた直しのあと、実のない理由でまた判断待ちにならないようにする。
+
+## 要件
+- r1: 修正ループの直しのブランチを dev に入れたとき（ページの判断の「dev に入れる」で入れたときも、締めの一覧が空でデーモンが自分で入れたときも）、最後に merge した時点の控え（`.kantoku/merged-baseline.json`）を、入れた時点のものに新しくする
+- r2: dev に入れたあとの、同じリポジトリの次の修正ループの締めの一覧の「今回足した・変えたチェックのうち着手前から通っていたもの」に、入れた時点までに通ったチェック（入れたあとに足しても変えてもいないもの）は出ない。そのチェックだけが理由で判断待ちにならない
+- r3: 入れたあとに足した・変えたチェックで、次の回の着手前に通っていたものは、今までどおりその欄に出る（fix-hints-new-and-inline の印は変わらない）
+
+## ステップ
+
+### Step 1: ページの判断で入れたあとの次の回
+- [auto] s1-c1: （この確認で作る見本の写しは、commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで daemon-auto-merge の s2-c1 と同じ準備をする。ただし偽の開発役は 1 つ `$T/two.sh` にし、呼ばれたとき `$T/calls` がまだ無ければ daemon-auto-merge の s2-c1 の `$T/doc.sh` と同じこと（`touch fixed.txt` と `echo more >> notes.md`）を、あれば `touch fixed2.txt` だけをして（どちらも、そのあと `$T/calls` に 1 行足す）、`KANTOKU_SUMMARY:` の行を出す。準備のうち commit の前に、写しの `daihon/scenarios/session-handoff.md` の末尾に `- [auto] s2-c3: 空の SAMPLE_CLI_HOME で sample-cli init alpha を実行する → 終了コード 0 で終わる` を足す。base の commit のあと、script-keep-mark の s1-c1 の偽の強いモデル（`FAKE_MODE=good`）を `$T/fake-strong.sh` に作り、写しで `FAKE_MODE=good KANTOKU_STRONG_MODEL="cmd:sh $T/fake-strong.sh" kantoku watch --once --scenario session-handoff > /dev/null 2>&1`（`SAMPLE_CLI_FULL` は付けない）を打って `s2-c3` の再実行用スクリプトを置かせ、`jq 'del(.checks["s2-c3"])'` で写しの `daihon/state/scenarios/session-handoff.json` から `s2-c3` の記録だけを除き、`git add daihon && git commit -qm placed` を打つ（`.kantoku/` は commit しない）（スクリプトは置いたまま、`s2-c3` の初めての「通った」が 1 回目の修正ループの中で付くようにする）。daemon-auto-merge の s2-c3 と同じ流れで、1 回目の判断待ちを、ページの `dev に入れる` で受け入れ（ポートは `18821`）、`.auto_fix.repos[0].decisions` が空になるまで待って、デーモンを止める。続けて写しの `session-handoff.md` の末尾に `- [auto] s2-c4: 空の SAMPLE_CLI_HOME で sample-cli init beta を実行する → 終了コード 0 で終わる` を足し、さっきと同じ偽の強いモデルの見張りを `SAMPLE_CLI_FULL=1` を付けて打って `s2-c4` のスクリプトを置かせ、同じやり方で `s2-c4` の記録だけを除いて `git add daihon && git commit -qm second` を打つ。`kantoku fix --enqueue session-handoff` を打ち、`SAMPLE_CLI_FULL=1 kantoku daemon start` を実行して、`$T/calls` が 2 行になり、さらに `.auto_fix.repos[0].last.outcome` が `merged` か `decision` になるまで（最大 60 秒）待ち、`sleep 3` のあと `kantoku daemon status --json > "$T/st2.json"` を実行して、デーモンを止める → 1 回目のあと、写しの `daihon/state/scenarios/session-handoff.json` で `s2-c3` が `passed` だった（2 回目を始める前に控えて確かめる）。`st2.json` の `.auto_fix.repos[0].last.outcome` が `merged` で、`.auto_fix.repos[0].decisions` が空。`git ls-tree -r --name-only dev` に `fixed2.txt` がある。`.kantoku/notifications.jsonl` の `data.reason` が `owner_decision` の行はちょうど 1 つ（1 回目の分だけ）。`daihon/state/findings/` の、`kind` が `stuck` で `summary` と `detail` をつないだ文に `今回足した・変えたチェックのうち着手前から通っていたもの` があるファイルのどれにも、`s2-c3` が無い
+  - covers: r1, r2
+  - title: ページで受け入れた直しのあと、次の回は前の回で通ったチェックで判断待ちにならない
+
+### Step 2: 自動で入れたあとの次の回と、入れたあとに足したチェック
+- [auto] s2-c1: （この確認で作る見本の写しは、commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、s1-c1 と同じ準備をする。ただし `notes.md` は足さず、偽の開発役 `$T/two.sh` は、1 回目は `touch fixed.txt` だけを、2 回目からは `touch fixed2.txt` だけをする。1 回目は判断待ちにならずにデーモンが自分で dev に入れるので、`.auto_fix.repos[0].last.outcome` が `merged` になるまで（最大 60 秒）待ってデーモンを止める。続けて写しの `session-handoff.md` の末尾に、s1-c1 の `s2-c4` と、`- [auto] s2-c5: 空の SAMPLE_CLI_HOME で sample-cli init gamma を実行する → 終了コード 0 で終わる` の 2 行を足し、s1-c1 と同じ偽の強いモデルの見張りを `SAMPLE_CLI_FULL=1` を付けて打って 2 つのスクリプトを置かせ、`s2-c5` の記録だけを除いて（`s2-c4` は「通った」のまま残す）`git add daihon && git commit -qm second` を打つ。`kantoku fix --enqueue session-handoff` を打ち、s1-c1 と同じくデーモンを起動して、`$T/calls` が 2 行になり、さらに `.auto_fix.repos[0].decisions` の長さが 1 になるまで（最大 60 秒）待ち、`sleep 3` のあと `kantoku daemon status --json > "$T/st2.json"` を実行して、デーモンを止める → `st2.json` の `.auto_fix.repos[0].decisions` の長さが 1 で、その `finding` の発見ファイルの `summary` と `detail` をつないだ文に、`今回足した・変えたチェックのうち着手前から通っていたもの` と `s2-c4` を含む行があり、その行に `s2-c3` も `s2-c5` も無い
+  - covers: r1, r2, r3
+  - title: 自動で入れたあとも前の回のチェックは出ず、入れたあとに足して通ったものは出る
+
+## メモ
+- 2026-12-09: とりまとめ役の依頼で詳細を書いた。GitHub の Issue #84。事実と原因はとりまとめ役がソースを読んで確かめたもの（`crates/kantoku-core/src/agent_runs/review_hints.rs` の `ChecksBefore::capture_with_merged_at`、`crates/kantoku-core/src/auto_fix.rs` の `apply_decisions` → `auto_merge::merge_into_dev`）。本物のプロジェクトの名前と中身は書いていない。
+- **自動で入れる道も控えを新しくしていない見込み**（Sakka がソースを読んだ見立て。とりまとめ役の事実とは違う所）: 控え（`.kantoku/merged-baseline.json`）を書くのは、`crates/kantoku-core/src/agent_runs/recheck.rs` の `Baseline::capture_for_fix`（修正ループを始めるときに、merge していない変更が無ければ書く）だけで、`merge_into_dev` は、自動で入れる道（`auto_fix.rs` の 1830 行あたり）と判断で入れる道の両方から呼ばれ、どちらも控えに触らない。次の回の締めは、控えを書き換える前の日時（前の回を始めた時点）を読むので、自動で入れたあとも同じことが起きるはず。そのため r1 は両方の道で控えを新しくすると書き、s2-c1 で自動で入れる道も見る。**もし直す前の道具で s2-c1 が通ったら**（自動で入れる道は別の仕組みで守られていた）、足した確認が直す前に通ったことになるので、merge せずに Sakka に戻してほしい（s2-c1 を、r3 だけを見る形に直す）。
+- 控えの「落ちていたチェック」（`failed`）を入れた時点で取り直すかは、作る側に任せた（recheck-base-merged の「前から落ちていた」の見分けに使う）。dev に入れた時点の作業中のフォルダは入れた中身なので、その時点の落ちを控えるのが自然、という見当だけ書いておく。
+- 判断待ちを「修正ループの順番待ちに戻す」「このシナリオを止める」で扱ったとき（dev に入れなかったとき）は控えを変えない見込みだが、確かめる確認は書いていない（直す前の道具でも通ってしまうため）。
+- s1-c1 の準備で `s2-c3` のスクリプトを先に置き、記録だけを除くのは、デーモンの修正ループが本物の強いモデルを使わない（`KANTOKU_STRONG_MODEL=none`）まま、1 回目の中で `s2-c3` の初めての「通った」を付けさせるため。記録を除くのは一時フォルダの写しの中の準備で、人の記録ではない。2 回目で `s2-c4` を足して順番待ちに入れるのは、本物の流れ（同じ行に足されたチェックがあって、もう 1 回回した）に合わせたもの。`s2-c4` は 2 回目の着手前には記録が無いので、s1-c1 では「着手前から通っていた」に出ない。
+- s2-c1 は、入れたあとに足した `s2-c4` を 2 回目の前に通しておくことで、入れたあとに足して着手前から通っていたチェックが今までどおり出ること（r3）を見る。2 回目は `s2-c4` が出るので判断待ちになる（これは正しい振る舞い）。`s2-c5` を記録なしで足すのは、行を「人の確認待ち」にせず、`kantoku fix --enqueue` で順番待ちに入れられるようにするため（自動のチェックが全部通っていると、作るとして入れても外れる）。
+- 本物のモデルは呼ばない（偽の開発役、偽の強いモデル、デーモンは試し用の状態フォルダ。daemon-auto-fix の準備 A の `KANTOKU_STATE_DIR`）。
+- 直す前の道具では、s1-c1 は 2 回目の締めの一覧に `s2-c3` が出て、また判断待ちになる（`owner_decision` が 2 つ、`last.outcome` が `decision`）ので落ちる。s2-c1 は 2 回目の欄に `s2-c3` も出るので落ちる見込み（上の見立て）。
+- ポートは `18821`。daemon-auto-merge の `18811`〜`18814` と重ならない。
+- after は daemon-auto-merge（判断待ちと dev に入れる流れの上に足す）と fix-hints-new-and-inline（「今回足した・変えた」の印の上に足す）。Issue #82 の行とは直す所が重ならないので縛らない。作る順は一覧の並び（#82 の行のあと）。
+- リスクフラグ: `multi-machine` は立てない。ページは使うが、確かめは同じ機械の `curl` で行い、別の機械のブラウザに頼らない（view-jump-to-todo と同じ扱い）。ほかの条件にも当たらない。
+
+## 変更の要約
+- 2026-12-09: 判断で dev に入れたあと、次の回が前の回のチェックで判断待ちにならない確認を書いた
