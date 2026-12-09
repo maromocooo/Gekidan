@@ -107,3 +107,4 @@
 - `f-20261209-linux-ci-pass-stuck-1` [declined]: 台本は変えない。12/9 に組み直した行で、作っている途中。残りの readme-ci-badge・ci-result-record はオーナーの答え待ち（代理の答え）
 - `f-20261209-portable-scripts-stuck-1` [applied] portable-scripts script-os-rule skill-os-rule own-scripts-no-mac-tools: 見張りだけで確かめる行に組み直し、作る所を 3 本に分けた。決まりは作業中のフォルダで読み、textutil はチェックの行とスクリプトだけで探す形にした（12/9。分け方は代理の答えをもとにした Sakka の判断）
 - `f-20261209-linux-ci-pass-stuck-2` [declined]: 台本は変えない。前と同じ決定で、12/9 に組み直した行。作っている途中で、残りの readme-ci-badge・ci-result-record はオーナーの答え待ち（代理の答え）
+- `f-20261209-linux-ci-pass-stuck-3` [declined]: 台本は変えない。前と同じ決定で、12/9 に組み直した行。作っている途中で、残りの readme-ci-badge・ci-result-record はオーナーの答え待ち（仮の答え。代理の答え）
