@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T16:38:52+09:00",
+        "at": "2026-12-09T17:20:49+09:00",
         "def_hash": "sha256:2cfc30aa6340bd194629d825aa02c32778d9018bb8503485873202c70d134646",
         "evidence": {
           "script": "docs/daihon/state/scripts/v1-read/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T19:31:16+09:00",
-          "def_hash": "sha256:2cfc30aa6340bd194629d825aa02c32778d9018bb8503485873202c70d134646",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/v1-read/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK  ./Kantoku/scenarios/01-kantoku-overseer-e2e-dev.md (id: kantoku-overseer-e2e-dev)\nOK  ./Kantoku/scenarios/02-kantoku-cross-project-memory-qa.md (id: kantoku-cross-project-memory-qa)\nOK  ./Kantoku/scenarios/03-kantoku-overseer-e2e-dev-persistent-memory.md (id: kantoku-overseer-e2e-dev-persistent-memory)\nOK  ./Kantoku/scenarios/04-kantoku-overseer-e2e-dev-context-graph.md (id: kantoku-overseer-e2e-dev-context-graph)\n\n形式チェック完了: 4 件すべて OK\nPASS: 終了コード 0、V2- の指摘なし"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +301,17 @@
             "exit_code": 0,
             "log": "OK  ./Kantoku/scenarios/01-kantoku-overseer-e2e-dev.md (id: kantoku-overseer-e2e-dev)\nOK  ./Kantoku/scenarios/02-kantoku-cross-project-memory-qa.md (id: kantoku-cross-project-memory-qa)\nOK  ./Kantoku/scenarios/03-kantoku-overseer-e2e-dev-persistent-memory.md (id: kantoku-overseer-e2e-dev-persistent-memory)\nOK  ./Kantoku/scenarios/04-kantoku-overseer-e2e-dev-context-graph.md (id: kantoku-overseer-e2e-dev-context-graph)\n\n形式チェック完了: 4 件すべて OK\nPASS: 終了コード 0、V2- の指摘なし"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T16:38:52+09:00",
+          "def_hash": "sha256:2cfc30aa6340bd194629d825aa02c32778d9018bb8503485873202c70d134646",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/v1-read/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK  ./Kantoku/scenarios/01-kantoku-overseer-e2e-dev.md (id: kantoku-overseer-e2e-dev)\nOK  ./Kantoku/scenarios/02-kantoku-cross-project-memory-qa.md (id: kantoku-cross-project-memory-qa)\nOK  ./Kantoku/scenarios/03-kantoku-overseer-e2e-dev-persistent-memory.md (id: kantoku-overseer-e2e-dev-persistent-memory)\nOK  ./Kantoku/scenarios/04-kantoku-overseer-e2e-dev-context-graph.md (id: kantoku-overseer-e2e-dev-context-graph)\n\n形式チェック完了: 4 件すべて OK\nPASS: 終了コード 0、V2- の指摘なし"
+          }
         }
       ]
     },
@@ -319,7 +319,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T16:38:52+09:00",
+        "at": "2026-12-09T17:20:49+09:00",
         "def_hash": "sha256:ecdd068b3aa9d0a4d75a6a4fe0bb54c5430b0e81952e4cd71cbc4295bd3e6cbc",
         "evidence": {
           "script": "docs/daihon/state/scripts/v1-read/s1-c2.sh",
@@ -367,17 +367,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T19:31:17+09:00",
-          "def_hash": "sha256:ecdd068b3aa9d0a4d75a6a4fe0bb54c5430b0e81952e4cd71cbc4295bd3e6cbc",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/v1-read/s1-c2.sh",
-            "exit_code": 0,
-            "log": "scenarios  台本 v1: scenarios/\n\nシナリオ\n  [P0] rio-herdr-cross-machine  止まっている  Rio から herdr を使い、Mac Studio と Ubuntu をまたいで開発を続ける\n      チェック 3/7 通過（legacy 3） ／ 失敗 1 ／ 未検証 3\n      止まっている: s2-c2（legacy・codex）Ubuntu 側へセッションコンテキストを引き継ぐサブコマンドが未実装のため終了コード 2 で失敗\n  [P1] sample-project-workflow  未検証  試験台 CLI でセッション作成・引き継ぎ・再開の一連の流れが通る\n      チェック 0/5 通過 ／ 未検証 5\n  [P1] rio-herdr-reconnect-latency  未検証  再接続とホスト切替の遅延が 500ms 以内に収まる  依存待ち: rio-herdr-cross-machine\n      チェック 0/2 通過 ／ 未検証 2\nok: rio-herdr-cross-machine は止まっている、sample-project-workflow は未検証"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +614,17 @@
             "exit_code": 0,
             "log": "scenarios  台本 v1: scenarios/\n\nシナリオ\n  [P0] rio-herdr-cross-machine  止まっている  Rio から herdr を使い、Mac Studio と Ubuntu をまたいで開発を続ける\n      チェック 3/7 通過（legacy 3） ／ 失敗 1 ／ 未検証 3\n      止まっている: s2-c2（legacy・codex）Ubuntu 側へセッションコンテキストを引き継ぐサブコマンドが未実装のため終了コード 2 で失敗\n  [P1] sample-project-workflow  未検証  試験台 CLI でセッション作成・引き継ぎ・再開の一連の流れが通る\n      チェック 0/5 通過 ／ 未検証 5\n  [P1] rio-herdr-reconnect-latency  未検証  再接続とホスト切替の遅延が 500ms 以内に収まる  依存待ち: rio-herdr-cross-machine\n      チェック 0/2 通過 ／ 未検証 2\nok: rio-herdr-cross-machine は止まっている、sample-project-workflow は未検証"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T16:38:52+09:00",
+          "def_hash": "sha256:ecdd068b3aa9d0a4d75a6a4fe0bb54c5430b0e81952e4cd71cbc4295bd3e6cbc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/v1-read/s1-c2.sh",
+            "exit_code": 0,
+            "log": "scenarios  台本 v1: scenarios/\n\nシナリオ\n  [P0] rio-herdr-cross-machine  止まっている  Rio から herdr を使い、Mac Studio と Ubuntu をまたいで開発を続ける\n      チェック 3/7 通過（legacy 3） ／ 失敗 1 ／ 未検証 3\n      止まっている: s2-c2（legacy・codex）Ubuntu 側へセッションコンテキストを引き継ぐサブコマンドが未実装のため終了コード 2 で失敗\n  [P1] sample-project-workflow  未検証  試験台 CLI でセッション作成・引き継ぎ・再開の一連の流れが通る\n      チェック 0/5 通過 ／ 未検証 5\n  [P1] rio-herdr-reconnect-latency  未検証  再接続とホスト切替の遅延が 500ms 以内に収まる  依存待ち: rio-herdr-cross-machine\n      チェック 0/2 通過 ／ 未検証 2\nok: rio-herdr-cross-machine は止まっている、sample-project-workflow は未検証"
+          }
         }
       ]
     },
@@ -632,7 +632,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T16:38:52+09:00",
+        "at": "2026-12-09T17:20:49+09:00",
         "def_hash": "sha256:804f9d0beab9705a11187327a52e13ec9d3b90e7e32972d39469c84950ac647a",
         "evidence": {
           "script": "docs/daihon/state/scripts/v1-read/s1-c3.sh",
@@ -680,17 +680,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T19:31:17+09:00",
-          "def_hash": "sha256:804f9d0beab9705a11187327a52e13ec9d3b90e7e32972d39469c84950ac647a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/v1-read/s1-c3.sh",
-            "exit_code": 0,
-            "log": "rio-herdr-cross-machine s1-c1: by=legacy source=scenarios/01-rio-herdr-cross-machine.md\nok: rio-herdr-cross-machine の s1-c1 の根拠は legacy（scenarios/01-rio-herdr-cross-machine.md）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -938,6 +927,17 @@
             "exit_code": 0,
             "log": "rio-herdr-cross-machine s1-c1: by=legacy source=scenarios/01-rio-herdr-cross-machine.md\nok: rio-herdr-cross-machine の s1-c1 の根拠は legacy（scenarios/01-rio-herdr-cross-machine.md）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T16:38:52+09:00",
+          "def_hash": "sha256:804f9d0beab9705a11187327a52e13ec9d3b90e7e32972d39469c84950ac647a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/v1-read/s1-c3.sh",
+            "exit_code": 0,
+            "log": "rio-herdr-cross-machine s1-c1: by=legacy source=scenarios/01-rio-herdr-cross-machine.md\nok: rio-herdr-cross-machine の s1-c1 の根拠は legacy（scenarios/01-rio-herdr-cross-machine.md）"
+          }
         }
       ]
     },
@@ -945,7 +945,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T16:38:53+09:00",
+        "at": "2026-12-09T17:20:50+09:00",
         "def_hash": "sha256:15f374ebc18a4d4cff6cffbe0e44ccc8b2d85d657b909c7e214257312f22106f",
         "evidence": {
           "script": "docs/daihon/state/scripts/v1-read/s2-c1.sh",
@@ -993,17 +993,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T19:31:17+09:00",
-          "def_hash": "sha256:15f374ebc18a4d4cff6cffbe0e44ccc8b2d85d657b909c7e214257312f22106f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/v1-read/s2-c1.sh",
-            "exit_code": 0,
-            "log": "更新完了: sample-project-workflow / s1-c1 -> 全体状態: in_progress\nok: 終了コード 0、scenarios/02-sample-project-workflow.md の s1-c1 が本文で [x] に書き戻された"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1251,6 +1240,17 @@
             "exit_code": 0,
             "log": "更新完了: sample-project-workflow / s1-c1 -> 全体状態: in_progress\nok: 終了コード 0、scenarios/02-sample-project-workflow.md の s1-c1 が本文で [x] に書き戻された"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T16:38:53+09:00",
+          "def_hash": "sha256:15f374ebc18a4d4cff6cffbe0e44ccc8b2d85d657b909c7e214257312f22106f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/v1-read/s2-c1.sh",
+            "exit_code": 0,
+            "log": "更新完了: sample-project-workflow / s1-c1 -> 全体状態: in_progress\nok: 終了コード 0、scenarios/02-sample-project-workflow.md の s1-c1 が本文で [x] に書き戻された"
+          }
         }
       ]
     },
@@ -1258,7 +1258,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T16:38:53+09:00",
+        "at": "2026-12-09T17:20:50+09:00",
         "def_hash": "sha256:ebac219a0961015844ec8bd86d6b3a08a48c852ac1c1e94cb393e3f1e7ccab0e",
         "evidence": {
           "script": "docs/daihon/state/scripts/v1-read/s2-c2.sh",
@@ -1306,17 +1306,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T19:31:17+09:00",
-          "def_hash": "sha256:ebac219a0961015844ec8bd86d6b3a08a48c852ac1c1e94cb393e3f1e7ccab0e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/v1-read/s2-c2.sh",
-            "exit_code": 0,
-            "log": "更新完了: sample-project-workflow / s1-c1 -> 全体状態: in_progress\ntest -e daihon/state; echo $? -> 1\nok: daihon check のあとも daihon/state はなく（1）、state/ は作られていない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1558,6 +1547,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T15:50:20+09:00",
+          "def_hash": "sha256:ebac219a0961015844ec8bd86d6b3a08a48c852ac1c1e94cb393e3f1e7ccab0e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/v1-read/s2-c2.sh",
+            "exit_code": 0,
+            "log": "更新完了: sample-project-workflow / s1-c1 -> 全体状態: in_progress\ntest -e daihon/state; echo $? -> 1\nok: daihon check のあとも daihon/state はなく（1）、state/ は作られていない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T16:38:53+09:00",
           "def_hash": "sha256:ebac219a0961015844ec8bd86d6b3a08a48c852ac1c1e94cb393e3f1e7ccab0e",
           "evidence": {
             "script": "docs/daihon/state/scripts/v1-read/s2-c2.sh",
