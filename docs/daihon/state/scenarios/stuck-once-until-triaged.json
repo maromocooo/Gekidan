@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T10:15:19+09:00",
+        "at": "2026-12-09T14:33:25+09:00",
         "def_hash": "sha256:0a7606813c5ed07e4f57507ea14121bee5904729f74135fd68b2e8ee70b9c76d",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s1-c1.sh",
@@ -53,19 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T18:01:30+09:00",
-          "def_hash": "sha256:2ba5b5d5543909bc80b8ec983d9c58253cbb1713956c54afa64e24e4ba03bcec",
-          "evidence": {
-            "summary": "手順どおり見張りを 1 回、sleep 70 のあと 24 回回したところ、s1-c1 の history は 20 件、session-start-stuck の発見は 1 つ（f-20261208-session-start-stuck-1）、stuck の知らせも 1 行で、期待と一致した。再実行用スクリプトは時間の上限に収めるため、70 秒待つ代わりに一時フォルダの state の落ちた記録の日時を 2 分前にずらし、続けて 2 回走らせて 2 回とも終了コード 0",
-            "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s1-c1.sh",
-            "exit_code": 0,
-            "log": "history=20 findings=1 stuck-notices=1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -299,6 +286,16 @@
             "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T10:15:19+09:00",
+          "def_hash": "sha256:0a7606813c5ed07e4f57507ea14121bee5904729f74135fd68b2e8ee70b9c76d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -306,7 +303,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T10:15:27+09:00",
+        "at": "2026-12-09T14:33:32+09:00",
         "def_hash": "sha256:1ff9c9a59d6b1e008336d42632f9a755debd00ac5d9f372fd838e93d147ce964",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s1-c2.sh",
@@ -575,6 +572,16 @@
             "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T10:15:27+09:00",
+          "def_hash": "sha256:1ff9c9a59d6b1e008336d42632f9a755debd00ac5d9f372fd838e93d147ce964",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -582,7 +589,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T10:15:35+09:00",
+        "at": "2026-12-09T14:33:41+09:00",
         "def_hash": "sha256:9d3e77b4f5ea6212e5f40698c64c410250fed11f42a2bfb6e9fd54e6a3982465",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s2-c1.sh",
@@ -881,6 +888,17 @@
             "exit_code": 0,
             "log": "findings 1 -> 2, stuck-notices 1 -> 2, untriaged 1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T10:15:35+09:00",
+          "def_hash": "sha256:9d3e77b4f5ea6212e5f40698c64c410250fed11f42a2bfb6e9fd54e6a3982465",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s2-c1.sh",
+            "exit_code": 0,
+            "log": "findings 1 -> 2, stuck-notices 1 -> 2, untriaged 1"
+          }
         }
       ]
     },
@@ -888,7 +906,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T10:15:37+09:00",
+        "at": "2026-12-09T14:33:42+09:00",
         "def_hash": "sha256:2b8011a647f72417be3a7cd5081ba9b8742350f501691ef568615d8f7df8f517",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s3-c1.sh",
@@ -1181,6 +1199,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T08:04:35+09:00",
+          "def_hash": "sha256:2b8011a647f72417be3a7cd5081ba9b8742350f501691ef568615d8f7df8f517",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s3-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix は台本の側と報告されて止め、最後は「merge しない」。stuck の発見は watcher/false と true の 2 つ、知らせは 2 件"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T10:15:37+09:00",
           "def_hash": "sha256:2b8011a647f72417be3a7cd5081ba9b8742350f501691ef568615d8f7df8f517",
           "evidence": {
             "script": "docs/daihon/state/scripts/stuck-once-until-triaged/s3-c1.sh",
