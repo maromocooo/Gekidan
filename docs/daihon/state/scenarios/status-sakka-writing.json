@@ -1,0 +1,85 @@
+{
+  "daihon": 2,
+  "scenario": "status-sakka-writing",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-09T15:56:07+09:00",
+        "def_hash": "sha256:5cc59f2b53ab4c67430e08c96a3f2ccae51fb7acdeff3e44c36771d3d54ffe99",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/status-sakka-writing/s1-c1.sh",
+          "exit_code": 0,
+          "log": "exit=0\nexit=0\nexit=0\nOK: app-a に brief（10:00）が出て、app-b は null、印は 2 つとも元のまま",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-09T15:46:00+09:00",
+          "def_hash": "sha256:5cc59f2b53ab4c67430e08c96a3f2ccae51fb7acdeff3e44c36771d3d54ffe99",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: app-a の .sakka_writing.command が brief でない（<none>）（強いモデルの所見: ビルドと gekidan status（--json あり・なし）はどれも exit=0 で、印のファイルも 2 つとも元のまま残ったが、app-a の要素に sakka_writing が無く（command が brief にならない）、st.txt に「Sakka が台本を書いている」の行が 0 行だった（gekidan/src に sakka_writing の実装がまだ無い））",
+            "script": "docs/daihon/state/scripts/status-sakka-writing/s1-c1.sh",
+            "exit_code": 1,
+            "log": "…\n  順番待ちに入れられる行: なし\n  ページ: daihon view --workdir $TMPDIR/tmp.ZdErTJvHZh/a --serve\n\n■ app-b  $TMPDIR/tmp.ZdErTJvHZh/b\n  進み: シナリオ 7 本（in_progress 1・failed 1・undetailed 1・ready_for_manual 1・pending 1・declined 2）\n  修正ループの順番待ち: なし\n  見張り: デーモン 動いている（pid 47410）・いまの見張り なし・定期の見張り 未登録\n  自分待ち（5 件）:\n    [承認] ペルソナ「2 台のマシンを行き来する人」の承認（承認のあとで中身が変わった）\n       次: cd $TMPDIR/tmp.ZdErTJvHZh/b && daihon approve persona two-machine-dev  # 自分の端末で打つ（エージェントからは記録できない）\n    [人の確認] session-handoff: 仮想では通ったが実機と食い違う（s2-c1）— 仮想では作業コピーの中に SAMPLE_CLI_HOME を置いていたので届いたが、実機の既定の置き場所はリポジトリの外だった\n       次: daihon view --workdir $TMPDIR/tmp.ZdErTJvHZh/b --serve  # ページのボタンで記録する（一覧は cd $TMPDIR/tmp.ZdErTJvHZh/b && kantoku manual）\n    [人の確認] done-notify s1-c1: 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n       次: daihon view --workdir $TMPDIR/tmp.ZdErTJvHZh/b --serve  # ページのボタンで記録する（一覧は cd $TMPDIR/tmp.ZdErTJvHZh/b && kantoku manual）\n    [人の確認] done-notify s2-c2: 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n       次: daihon view --workdir $TMPDIR/tmp.ZdErTJvHZh/b --serve  # ページのボタンで記録する（一覧は cd $TMPDIR/tmp.ZdErTJvHZh/b && kantoku manual）\n    [人の確認] 先行調査 notify-permission の見極め: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n       次: daihon view --workdir $TMPDIR/tmp.ZdErTJvHZh/b --serve  # ページのボタンで記録する（一覧は cd $TMPDIR/tmp.ZdErTJvHZh/b && kantoku manual）\n  順番待ちに入れられる行: なし\n  ページ: daihon view --workdir $TMPDIR/tmp.ZdErTJvHZh/b --serve"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T15:48:39+09:00",
+          "def_hash": "sha256:5cc59f2b53ab4c67430e08c96a3f2ccae51fb7acdeff3e44c36771d3d54ffe99",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/status-sakka-writing/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nexit=0\nexit=0\nOK: app-a に brief（10:00）が出て、app-b は null、印は 2 つとも元のまま"
+          }
+        }
+      ]
+    }
+  }
+}

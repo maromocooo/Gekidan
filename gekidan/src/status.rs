@@ -109,6 +109,39 @@ fn arr<'a>(v: &'a Value, key: &str) -> impl Iterator<Item = &'a Value> {
     v.get(key).and_then(Value::as_array).into_iter().flatten()
 }
 
+/// Sakka が台本を書いているあいだの印（プロジェクトのルートからの相対パス）。形は Sakka が決める。
+pub const SAKKA_WRITING_FILE: &str = ".kantoku/sakka-writing.json";
+
+/// Sakka が書いている最中なら `{command, started_at, pid}`、そうでなければ `null`。
+/// 印のファイルを読むだけで、消さない・書き換えない。無い・読めない・`pid` のプロセスが動いていない（古い印）ときは `null`。
+pub fn sakka_writing(dir: &Path) -> Value {
+    sakka_writing_with(dir, crate::hold::pid_alive)
+}
+
+fn sakka_writing_with(dir: &Path, alive: impl Fn(u32) -> bool) -> Value {
+    let Ok(text) = std::fs::read_to_string(dir.join(SAKKA_WRITING_FILE)) else {
+        return Value::Null;
+    };
+    let Ok(v) = serde_json::from_str::<Value>(&text) else {
+        return Value::Null;
+    };
+    let Some(pid) = v
+        .get("pid")
+        .and_then(Value::as_u64)
+        .and_then(|p| u32::try_from(p).ok())
+    else {
+        return Value::Null;
+    };
+    if !alive(pid) {
+        return Value::Null;
+    }
+    json!({
+        "command": s(&v, "command"),
+        "started_at": s(&v, "started_at"),
+        "pid": pid,
+    })
+}
+
 fn waiting(kind: &str, id: String, summary: String, next: String) -> Value {
     json!({ "kind": kind, "id": id, "summary": summary, "next": next })
 }
@@ -498,6 +531,7 @@ fn project_json(
     json!({
         "name": p.name,
         "path": p.path.to_string_lossy(),
+        "sakka_writing": sakka_writing(&p.path),
         "progress": progress,
         "waiting": waiting,
         "changes": changes,
@@ -526,6 +560,22 @@ pub fn render(projects: &[Value]) -> String {
             o.push('\n');
         }
         o.push_str(&format!("■ {}  {}\n", s(p, "name"), s(p, "path")));
+        if let Some(w) = p.get("sakka_writing").filter(|w| w.is_object()) {
+            let or_unknown = |k: &str| {
+                let v = s(w, k);
+                if v.is_empty() {
+                    "不明".to_string()
+                } else {
+                    v.to_string()
+                }
+            };
+            o.push_str(&format!(
+                "  Sakka が台本を書いている（command {}、started_at {}、pid {}）。書き終わるまで、デーモンは次の修正ループを始めない\n",
+                or_unknown("command"),
+                or_unknown("started_at"),
+                w.get("pid").cloned().unwrap_or(Value::Null)
+            ));
+        }
         let pr = &p["progress"];
         if let Some(by) = pr.get("by_status").and_then(Value::as_object) {
             let parts: Vec<String> = by.iter().map(|(k, v)| format!("{k} {}", v)).collect();
@@ -788,6 +838,63 @@ mod tests {
             "{out}"
         );
         assert!(out.contains("自分待ち: なし"), "{out}");
+    }
+
+    fn tmp_dir(tag: &str) -> std::path::PathBuf {
+        let d = std::env::temp_dir().join(format!(
+            "gekidan-sakka-writing-{tag}-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join(".kantoku")).unwrap();
+        d
+    }
+
+    #[test]
+    fn a_live_sakka_mark_is_shown_and_left_untouched() {
+        let d = tmp_dir("live");
+        let body = r#"{"pid":4242,"command":"brief","started_at":"2026-12-09T10:00:00+09:00"}"#;
+        std::fs::write(d.join(SAKKA_WRITING_FILE), body).unwrap();
+        let w = sakka_writing_with(&d, |p| p == 4242);
+        assert_eq!(w["command"], "brief");
+        assert!(w["started_at"].as_str().unwrap().contains("10:00"));
+        assert_eq!(
+            std::fs::read_to_string(d.join(SAKKA_WRITING_FILE)).unwrap(),
+            body
+        );
+        let v = json!([{
+            "name": "app", "path": "/tmp/app", "sakka_writing": w, "progress": {}, "waiting": [],
+            "changes": [], "enqueue_ready": [], "page": "p", "error": null
+        }]);
+        let out = render(v.as_array().unwrap());
+        let lines: Vec<&str> = out
+            .lines()
+            .filter(|l| l.contains("Sakka が台本を書いている"))
+            .collect();
+        assert_eq!(lines.len(), 1, "{out}");
+        assert!(lines[0].contains("brief"), "{out}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn missing_broken_or_stale_sakka_marks_are_null() {
+        let d = tmp_dir("stale");
+        assert!(sakka_writing_with(&d, |_| true).is_null());
+        std::fs::write(d.join(SAKKA_WRITING_FILE), "{not json").unwrap();
+        assert!(sakka_writing_with(&d, |_| true).is_null());
+        std::fs::write(
+            d.join(SAKKA_WRITING_FILE),
+            r#"{"pid":4242,"command":"answer","started_at":"x"}"#,
+        )
+        .unwrap();
+        assert!(sakka_writing_with(&d, |_| false).is_null());
+        assert!(d.join(SAKKA_WRITING_FILE).exists());
+        let v = json!([{
+            "name": "app", "path": "/tmp/app", "sakka_writing": null, "progress": {}, "waiting": [],
+            "changes": [], "enqueue_ready": [], "page": "p", "error": null
+        }]);
+        assert!(!render(v.as_array().unwrap()).contains("Sakka が台本を書いている"));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]
