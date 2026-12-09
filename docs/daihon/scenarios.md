@@ -46,6 +46,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-09（2 回目）: linux-ci-pass（12/3 に書いた。チェック 11 個のうち落ちた 5 個）を、修正ループで作れる形に組み直した（とりまとめ役の依頼。分け方は代理の答え）。linux-ci-pass は push のあとに見張りだけで確かめる行にし（quick-start-ci と同じ扱い）、作る所を 3 本に分けて、そのすぐ上に置いた。作る順は一覧の並びのとおり kantoku-ci-test（Kantoku の CI でテストを回す。詳細まで書いた）→ readme-ci-badge（README の印。印のブランチをオーナーに聞くので未詳細）→ ci-result-record（CI の結果の記録の口。形をオーナーに聞くので未詳細）→（とりまとめ役が push して CI が通る）→ linux-ci-pass を見張る。linux-ci-pass は 3 本に after で縛った。要件の中身は変えず、変えたのは Sakka も `dev` を見ることと、`origin` を見なくてよい README の一文の確かめを作業中のフォルダで見る形にしたこと。くわしくは linux-ci-pass と kantoku-ci-test の詳細のメモ。
 2026-12-09（3 回目）: linux-leftover-check を入れて push したら、Kantoku の CI（Linux）で別のテストが 2 本落ちた（テストが、動かす機械に git の名義が設定されていることに頼っていた。とりまとめ役が確かめた事実）。直す行 kantoku-test-no-git-name を linux-leftover-check のすぐあとに足し、詳細まで書いた（とりまとめ役の依頼。要件とチェックは代理の答えの案のとおり）。linux-ci-pass をこの行にも after で縛った（push のあとの CI が通るにはこの直しが要るため）。ほかの行のチェックの文は変えていない。くわしくは詳細のメモ。
 2026-12-09（4 回目）: portable-scripts（12/3 に書いた。チェック 5 個のうち落ちた 4 個）を、linux-ci-pass と同じく、作る行ではなく見張りだけで確かめる行に組み直した（とりまとめ役の依頼。分け方は代理の答えをもとにした Sakka の判断）。作る所を 3 本に分けて、そのすぐ上に作る順に置いた: script-os-rule（Kantoku の強いモデルへの頼みに決まりを足す。詳細まで書いた）→ skill-os-rule（Sakka のスキルに決まりを足す。詳細まで書いた）→ own-scripts-no-mac-tools（いまあるチェックの文とスクリプトを直す。修正ループでは作れないので未詳細。やり方は portable-scripts の詳細のメモ）。要件の中身は変えていない。あわせて、オーナーが 12/8 夜に足すと決めた行 own-check-gekidan-target（gekidan をビルドするチェックが、作業中のフォルダと共有するビルドの置き場に書かない）を portable-scripts のすぐ下に置き、詳細まで書いた。この行も、開発役が直すコードは無く、Sakka がチェックの文を直して見張りの強いモデルがスクリプトを作り直す流れで作る。前からあるほかの行のチェックの文は変えていない。くわしくは各詳細のメモ。
+2026-12-09（5 回目）: Issue #81（Sakka が台本を書いている最中に、デーモンが同じ作業中のフォルダで次の修正ループを始める）を直す行を、リポジトリごとに 3 本にして、オーナーの言葉のとおり readme-ci-badge と ci-result-record のすぐ上に置き、詳細まで書いた（とりまとめ役の依頼）。作る順は一覧の並びのとおり sakka-writing-mark（Sakka が書いているあいだ `.kantoku/sakka-writing.json` を置き、終われば消す）→ daemon-wait-sakka（デーモンがその印を見て待ち、状況の表示に出す。手で打つ修正ループは注意だけ）→ status-sakka-writing（`gekidan status` に出す）。after で縛った。印の場所、知らせを書かないこと、手で打つ修正ループを断らないことは Sakka の仮決め（聞きたかったこと）。前からあるチェックの文は変えていない。くわしくは各詳細のメモ。
 
 ## シナリオ
 
@@ -89,6 +90,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `kantoku-test-no-git-name` [P1] @solo-dev: Kantoku のテストが、git の名義を設定していない機械（CI の Linux など）でも通る
   - risk: third-party-app
   - after: spike:headless-linux, kantoku-ci-test
+- `sakka-writing-mark` [P1] @solo-dev: Sakka が台本を書いているあいだ、プロジェクトに書いている印があり、書き終えると消える
+  - after: sakka-busy-refuse
+- `daemon-wait-sakka` [P1] @solo-dev: Sakka が台本を書いているあいだ、デーモンは次の修正ループを始めずに書き終えるのを待つ
+  - after: daemon-auto-fix, sakka-writing-mark
+- `status-sakka-writing` [P1] @solo-dev: 様子を見るで、Sakka が台本を書いている最中のプロジェクトが分かる
+  - after: gekidan-status, sakka-writing-mark
 - `readme-ci-badge` [P1] @solo-dev: Kantoku と Daihon の README の先頭にも、Sakka と同じく CI の結果の印が付く
   - risk: third-party-app
   - after: spike:headless-linux
@@ -672,3 +679,4 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - linux-leftover-check（2026-12-09。とりまとめ役の依頼。要件とチェックの案は代理の答え）: kantoku-ci-test を入れて push したら、Kantoku の CI のテストの job が Linux で 2 本落ちた。その直しの行。Kantoku の dev が赤いあいだは Kantoku を変えるほかの行を入れられないので、先に作る（P1。一覧で kantoku-ci-test のすぐ下に置いた）。`third-party-app` と先行調査 headless-linux（可）は kantoku-ci-test に合わせた（直ったかが分かるのは GitHub Actions の Linux の run だけのため）。push のあとの CI の run は linux-ci-pass が見るので、linux-ci-pass の after にこの行を足した。くわしくは詳細のメモ。
 - portable-scripts の組み直し（2026-12-09。とりまとめ役の依頼。分け方は代理の答えをもとにした Sakka の判断）: 作る所の 3 本のうち、script-os-rule（r5 の中身）と skill-os-rule（r4 の中身）は修正ループで作れる。リポジトリが違うので 2 本にした（script-env-i-keep-marks と skill-env-i-form と同じ分け方）。互いに after で縛らない（どちらも文を足すだけで、先に入っても困らない）。own-scripts-no-mac-tools（r1〜r3・r6 の中身）は、直すのがチェックの文（Sakka）と再実行用スクリプト（見張りの強いモデル）だけなので、修正ループでは作れない。未詳細で置き、やり方は portable-scripts の詳細のメモに書いた。3 本ともリスクフラグの条件に当たらない（portable-scripts と同じく、文字列と手元の macOS の見張りで確かめる）。P2 は portable-scripts に合わせた。after の first-verify・write-script は、上に足す土台（強いモデルがスクリプトを書く作り、Sakka がチェックの文を書く作り）を示すためのもので、どちらも通っている。
 - own-check-gekidan-target（2026-12-09。オーナーの言葉は詳細のメモにそのまま写した）: P1 は代理の答えのお勧めのまま（判定の出し直しが減る）。置き場所は、オーナーの「順の 7 のあとに 1 本」のとおり、順の 7 の 5 本（copy-link-build-only → stale-on-testbed → first-verify → linux-ci-pass → portable-scripts）のあと。portable-scripts を分けた 3 本のうち own-scripts-no-mac-tools より先に作るかは、聞きたかったこと。リスクフラグの条件にはどれも当たらない。
+- sakka-writing-mark・daemon-wait-sakka・status-sakka-writing（2026-12-09。Issue #81。とりまとめ役の依頼。オーナーの言葉は各詳細の概要に写した）: いまの守りは片方向（Sakka はデーモンが回しているあいだ断るが、デーモンは Sakka を見ない）なので、逆の向きの印を足す。直すリポジトリごとに 3 本に分けた（Sakka の判断。sakka-busy-refuse と daemon-auto-fix を分けたのと同じ理由）。印の形は書く側の Sakka が決め、Kantoku と入口は読むだけ（`daihon-core` には入れない）。置いた場所は readme-ci-badge のすぐ上（オーナー: その 2 本より前）。3 本ともリスクフラグの条件に当たらない。同じプロジェクトで Sakka が 2 つ同時に書くときに断るかは、この 3 本に入れていない（聞きたかったこと）。
