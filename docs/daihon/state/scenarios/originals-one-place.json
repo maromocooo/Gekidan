@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:37:42+09:00",
+        "at": "2026-12-09T21:11:03+09:00",
         "def_hash": "sha256:81cca6b5c3c458f3580169841b0abdd95aa92e4938384c7e0110ff4fa2c3155b",
         "evidence": {
           "script": "docs/daihon/state/scripts/originals-one-place/s1-c1.sh",
@@ -54,42 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T22:04:13+09:00",
-          "def_hash": "sha256:81cca6b5c3c458f3580169841b0abdd95aa92e4938384c7e0110ff4fa2c3155b",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: rev d6348aa61dd810e1992947e3ac4d7d2ec1374666 に crates/daihon-core/src/originals.rs が無い（cat-file -e が 0 で終わらない）（強いモデルの所見: 2 つの rev はどちらも d6348aa で同じで、commit があることと HEAD の祖先であることは確かめられた（どちらも 0）。しかしその commit に crates/daihon-core/src/originals.rs が無く（cat-file -e は 128）、lib.rs に pub mod originals; の行も無い）",
-            "script": "docs/daihon/state/scripts/originals-one-place/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: rev d6348aa61dd810e1992947e3ac4d7d2ec1374666 に crates/daihon-core/src/originals.rs が無い（cat-file -e が 0 で終わらない）\nNG: rev d6348aa61dd810e1992947e3ac4d7d2ec1374666 の crates/daihon-core/src/lib.rs に pub mod originals; の行が無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:09:39+09:00",
-          "def_hash": "sha256:81cca6b5c3c458f3580169841b0abdd95aa92e4938384c7e0110ff4fa2c3155b",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/originals-one-place/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: rev=bed8a4ac31628404c6d0a03a1b9160e5cfc63238、3 つのコマンドは 0、lib.rs に pub mod originals; がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:44:39+09:00",
-          "def_hash": "sha256:81cca6b5c3c458f3580169841b0abdd95aa92e4938384c7e0110ff4fa2c3155b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/originals-one-place/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: rev=bed8a4ac31628404c6d0a03a1b9160e5cfc63238、3 つのコマンドは 0、lib.rs に pub mod originals; がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +240,39 @@
             "exit_code": 0,
             "log": "OK: rev=bed8a4ac31628404c6d0a03a1b9160e5cfc63238、3 つのコマンドは 0、lib.rs に pub mod originals; がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:37:42+09:00",
+          "def_hash": "sha256:81cca6b5c3c458f3580169841b0abdd95aa92e4938384c7e0110ff4fa2c3155b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: rev=bed8a4ac31628404c6d0a03a1b9160e5cfc63238、3 つのコマンドは 0、lib.rs に pub mod originals; がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:54:44+09:00",
+          "def_hash": "sha256:81cca6b5c3c458f3580169841b0abdd95aa92e4938384c7e0110ff4fa2c3155b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: rev=bed8a4ac31628404c6d0a03a1b9160e5cfc63238、3 つのコマンドは 0、lib.rs に pub mod originals; がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:13+09:00",
+          "def_hash": "sha256:81cca6b5c3c458f3580169841b0abdd95aa92e4938384c7e0110ff4fa2c3155b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: rev=bed8a4ac31628404c6d0a03a1b9160e5cfc63238、3 つのコマンドは 0、lib.rs に pub mod originals; がある"
+          }
         }
       ]
     },
@@ -283,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:37:42+09:00",
+        "at": "2026-12-09T21:11:03+09:00",
         "def_hash": "sha256:f5a162ba043ff1545719064d20c804af2dd34a68a19585524479471e9fae3a22",
         "evidence": {
           "script": "docs/daihon/state/scripts/originals-one-place/s1-c2.sh",
@@ -331,42 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T22:04:43+09:00",
-          "def_hash": "sha256:f5a162ba043ff1545719064d20c804af2dd34a68a19585524479471e9fae3a22",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku-core のソースに sha2 / Sha256 がある（own=0）（強いモデルの所見: kantoku-core の watch/originals.rs が sha2 の Sha256 を自分で使い（own=0）、kantoku-core/Cargo.toml に sha2 = \"0.10\" の依存があり（dep=0）、ソースに OriginalsStamp::capture が無い（use=1））",
-            "script": "docs/daihon/state/scripts/originals-one-place/s1-c2.sh",
-            "exit_code": 1,
-            "log": "Kantoku/crates/kantoku-core/src/watch/originals.rs:20:use sha2::{Digest, Sha256};\nKantoku/crates/kantoku-core/src/watch/originals.rs:40:    let digest = Sha256::digest(&bytes);\nNG: kantoku-core のソースに sha2 / Sha256 がある（own=0）\nKantoku/crates/kantoku-core/Cargo.toml:30:sha2 = \"0.10\"\nNG: Kantoku の Cargo.toml に sha2 の依存がある（dep=0）\nNG: kantoku-core のソースに OriginalsStamp::capture が無い（use=1）\nown=0 dep=0 use=1"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:09:39+09:00",
-          "def_hash": "sha256:f5a162ba043ff1545719064d20c804af2dd34a68a19585524479471e9fae3a22",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/originals-one-place/s1-c2.sh",
-            "exit_code": 0,
-            "log": "own=1 dep=1 use=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:44:39+09:00",
-          "def_hash": "sha256:f5a162ba043ff1545719064d20c804af2dd34a68a19585524479471e9fae3a22",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/originals-one-place/s1-c2.sh",
-            "exit_code": 0,
-            "log": "own=1 dep=1 use=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -553,6 +514,39 @@
             "exit_code": 0,
             "log": "own=1 dep=1 use=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:37:42+09:00",
+          "def_hash": "sha256:f5a162ba043ff1545719064d20c804af2dd34a68a19585524479471e9fae3a22",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s1-c2.sh",
+            "exit_code": 0,
+            "log": "own=1 dep=1 use=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:54:44+09:00",
+          "def_hash": "sha256:f5a162ba043ff1545719064d20c804af2dd34a68a19585524479471e9fae3a22",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s1-c2.sh",
+            "exit_code": 0,
+            "log": "own=1 dep=1 use=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:13+09:00",
+          "def_hash": "sha256:f5a162ba043ff1545719064d20c804af2dd34a68a19585524479471e9fae3a22",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s1-c2.sh",
+            "exit_code": 0,
+            "log": "own=1 dep=1 use=0"
+          }
         }
       ]
     },
@@ -560,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:37:43+09:00",
+        "at": "2026-12-09T21:11:04+09:00",
         "def_hash": "sha256:e0cdb6c6a8c4d6c1d75930ac9728b69a9c0a0e48db573ab531937a2594d0ce4b",
         "evidence": {
           "script": "docs/daihon/state/scripts/originals-one-place/s2-c1.sh",
@@ -608,30 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T22:10:51+09:00",
-          "def_hash": "sha256:e0cdb6c6a8c4d6c1d75930ac9728b69a9c0a0e48db573ab531937a2594d0ce4b",
-          "evidence": {
-            "summary": "kantoku watch で session-start の s1-c1・s1-c2 が通ったと出て、daihon status の検証待ちに出ず、s1-c1 の evidence.originals は dirs が testbed の 1 つ、files のキーが testbed/link・testbed/sample-cli・testbed/sub/notes.txt のちょうど 3 つで、値はどれも sha256: と中身（link は sample-cli）の SHA-256 の小文字 16 進 64 桁と一致した",
-            "script": "docs/daihon/state/scripts/originals-one-place/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nevidence.originals: {\"dirs\":[\"testbed\"],\"files\":{\"testbed/link\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sample-cli\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sub/notes.txt\":\"sha256:5a3de531efc9df57994b60b3f4f1799281b342871872539fd30ab27f04e11e2f\"}}"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:44:40+09:00",
-          "def_hash": "sha256:e0cdb6c6a8c4d6c1d75930ac9728b69a9c0a0e48db573ab531937a2594d0ce4b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/originals-one-place/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nevidence.originals: {\"dirs\":[\"testbed\"],\"files\":{\"testbed/link\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sample-cli\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sub/notes.txt\":\"sha256:5a3de531efc9df57994b60b3f4f1799281b342871872539fd30ab27f04e11e2f\"}}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -818,6 +788,39 @@
             "exit_code": 0,
             "log": "…-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nevidence.originals: {\"dirs\":[\"testbed\"],\"files\":{\"testbed/link\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sample-cli\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sub/notes.txt\":\"sha256:5a3de531efc9df57994b60b3f4f1799281b342871872539fd30ab27f04e11e2f\"}}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:37:43+09:00",
+          "def_hash": "sha256:e0cdb6c6a8c4d6c1d75930ac9728b69a9c0a0e48db573ab531937a2594d0ce4b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nevidence.originals: {\"dirs\":[\"testbed\"],\"files\":{\"testbed/link\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sample-cli\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sub/notes.txt\":\"sha256:5a3de531efc9df57994b60b3f4f1799281b342871872539fd30ab27f04e11e2f\"}}"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:54:45+09:00",
+          "def_hash": "sha256:e0cdb6c6a8c4d6c1d75930ac9728b69a9c0a0e48db573ab531937a2594d0ce4b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nevidence.originals: {\"dirs\":[\"testbed\"],\"files\":{\"testbed/link\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sample-cli\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sub/notes.txt\":\"sha256:5a3de531efc9df57994b60b3f4f1799281b342871872539fd30ab27f04e11e2f\"}}"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:14+09:00",
+          "def_hash": "sha256:e0cdb6c6a8c4d6c1d75930ac9728b69a9c0a0e48db573ab531937a2594d0ce4b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\nevidence.originals: {\"dirs\":[\"testbed\"],\"files\":{\"testbed/link\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sample-cli\":\"sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f\",\"testbed/sub/notes.txt\":\"sha256:5a3de531efc9df57994b60b3f4f1799281b342871872539fd30ab27f04e11e2f\"}}"
+          }
         }
       ]
     },
@@ -825,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:37:44+09:00",
+        "at": "2026-12-09T21:11:05+09:00",
         "def_hash": "sha256:918aa964fdeba1f87b83f0285c26a17d0a52b2ab1a3c9c13a938e66824cbea87",
         "evidence": {
           "script": "docs/daihon/state/scripts/originals-one-place/s2-c2.sh",
@@ -873,30 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T22:11:49+09:00",
-          "def_hash": "sha256:918aa964fdeba1f87b83f0285c26a17d0a52b2ab1a3c9c13a938e66824cbea87",
-          "evidence": {
-            "summary": "s2-c1 の状態を作ってから testbed/sub/notes.txt に 1 行足して daihon status を見ると、session-start に「検証待ち（原本の場所のファイルが変わった: testbed/sub/notes.txt）: s1-c1, s1-c2」と出て、理由に testbed/sample-cli と testbed/link は出なかった（再実行用スクリプトを 2 回続けて走らせ、どちらも終了コード 0）",
-            "script": "docs/daihon/state/scripts/originals-one-place/s2-c2.sh",
-            "exit_code": 0,
-            "log": "…プトがない（初回の検証に強いモデルが要る）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 1/4 通過（judge 1） ／ 未検証 1 ／ 検証待ち（原本の場所のファイルが変わった: testbed/sub/notes.txt）: s1-c1, s1-c2 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:44:41+09:00",
-          "def_hash": "sha256:918aa964fdeba1f87b83f0285c26a17d0a52b2ab1a3c9c13a938e66824cbea87",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/originals-one-place/s2-c2.sh",
-            "exit_code": 0,
-            "log": "…プトがない（初回の検証に強いモデルが要る）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 1/4 通過（judge 1） ／ 未検証 1 ／ 検証待ち（原本の場所のファイルが変わった: testbed/sub/notes.txt）: s1-c1, s1-c2 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1083,6 +1062,39 @@
             "exit_code": 0,
             "log": "…プトがない（初回の検証に強いモデルが要る）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 1/4 通過（judge 1） ／ 未検証 1 ／ 検証待ち（原本の場所のファイルが変わった: testbed/sub/notes.txt）: s1-c1, s1-c2 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:37:44+09:00",
+          "def_hash": "sha256:918aa964fdeba1f87b83f0285c26a17d0a52b2ab1a3c9c13a938e66824cbea87",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…プトがない（初回の検証に強いモデルが要る）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 1/4 通過（judge 1） ／ 未検証 1 ／ 検証待ち（原本の場所のファイルが変わった: testbed/sub/notes.txt）: s1-c1, s1-c2 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:54:46+09:00",
+          "def_hash": "sha256:918aa964fdeba1f87b83f0285c26a17d0a52b2ab1a3c9c13a938e66824cbea87",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…プトがない（初回の検証に強いモデルが要る）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 1/4 通過（judge 1） ／ 未検証 1 ／ 検証待ち（原本の場所のファイルが変わった: testbed/sub/notes.txt）: s1-c1, s1-c2 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:15+09:00",
+          "def_hash": "sha256:918aa964fdeba1f87b83f0285c26a17d0a52b2ab1a3c9c13a938e66824cbea87",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…プトがない（初回の検証に強いモデルが要る）\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 1/4 通過（judge 1） ／ 未検証 1 ／ 検証待ち（原本の場所のファイルが変わった: testbed/sub/notes.txt）: s1-c1, s1-c2 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2026-12-09\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない"
+          }
         }
       ]
     },
@@ -1090,12 +1102,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:37:49+09:00",
+        "at": "2026-12-09T21:11:09+09:00",
         "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
         "evidence": {
           "script": "docs/daihon/state/scripts/originals-one-place/s3-c1.sh",
           "exit_code": 0,
-          "log": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない",
+          "log": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1138,30 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T22:12:35+09:00",
-          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
-          "evidence": {
-            "summary": "Sakka で cargo build --offline --locked と cargo test --offline --locked がどちらも終了コード 0 で終わり、test result: の 5 行はどれも 0 failed、Sakka/Cargo.lock は写しと中身が同じだった",
-            "script": "docs/daihon/state/scripts/originals-one-place/s3-c1.sh",
-            "exit_code": 0,
-            "log": "test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.81s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:44:45+09:00",
-          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/originals-one-place/s3-c1.sh",
-            "exit_code": 0,
-            "log": "test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1348,6 +1336,39 @@
             "exit_code": 0,
             "log": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:37:49+09:00",
+          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s3-c1.sh",
+            "exit_code": 0,
+            "log": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:54:50+09:00",
+          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s3-c1.sh",
+            "exit_code": 0,
+            "log": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:19+09:00",
+          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s3-c1.sh",
+            "exit_code": 0,
+            "log": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s\ntest result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nOK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
+          }
         }
       ]
     },
@@ -1355,7 +1376,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:05+09:00",
+        "at": "2026-12-09T21:11:26+09:00",
         "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
         "evidence": {
           "script": "docs/daihon/state/scripts/originals-one-place/s3-c2.sh",
@@ -1403,30 +1424,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "actor": "claude",
-          "at": "2026-12-08T22:15:24+09:00",
-          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
-          "evidence": {
-            "summary": "Kantoku で cargo build --workspace と cargo test -p kantoku-core（どちらも --offline --locked）が終了コード 0 で終わり、21 行の test result: はどれも 0 failed で、Cargo.lock は写しと同じだった",
-            "script": "docs/daihon/state/scripts/originals-one-place/s3-c2.sh",
-            "exit_code": 0,
-            "log": "OK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:45:02+09:00",
-          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/originals-one-place/s3-c2.sh",
-            "exit_code": 0,
-            "log": "OK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1607,6 +1604,39 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T17:50:15+09:00",
+          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:05+09:00",
+          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:07+09:00",
+          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/originals-one-place/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: build と test が 0 で終わり、test result: はどれも 0 failed、Cargo.lock は変わらない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:36+09:00",
           "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
           "evidence": {
             "script": "docs/daihon/state/scripts/originals-one-place/s3-c2.sh",

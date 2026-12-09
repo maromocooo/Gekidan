@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:23+09:00",
+        "at": "2026-12-09T20:44:05+09:00",
         "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
@@ -54,78 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:16+09:00",
-          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:27+09:00",
-          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:09+09:00",
-          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +240,39 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:23+09:00",
+          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:39+09:00",
+          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:03+09:00",
+          "def_hash": "sha256:0d4bb3ffff7d23fc96152b306ef066875df9383e37bbdace82886f7975c68b3a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は検査に引っかかったあと書き直されて passed、置かれたスクリプトは波かっこで囲んだ書き方"
+          }
         }
       ]
     },
@@ -319,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:24+09:00",
+        "at": "2026-12-09T20:44:05+09:00",
         "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
@@ -367,78 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:16+09:00",
-          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
-            "exit_code": 0,
-            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:27+09:00",
-          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
-            "exit_code": 0,
-            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:09+09:00",
-          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
-            "exit_code": 0,
-            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +514,39 @@
             "exit_code": 0,
             "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:24+09:00",
+          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:39+09:00",
+          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:03+09:00",
+          "def_hash": "sha256:0461184e5fee4175a22c9d91c6cf379941a643542b0784a51dd8f1c3dbd1b235",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 1 つ目に ${code} の決まり、2 つ目に引っかかった行と言語で分けた直し方がある"
+          }
         }
       ]
     },
@@ -632,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:25+09:00",
+        "at": "2026-12-09T20:44:06+09:00",
         "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
@@ -680,78 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:17+09:00",
-          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:28+09:00",
-          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:10+09:00",
-          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -938,6 +788,39 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:25+09:00",
+          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:40+09:00",
+          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:04+09:00",
+          "def_hash": "sha256:442b06b14f482d6ef7803c994532a6fe1f45c541d5a64cd2a6f5a82fe4ddab0c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は bash -n の検査に引っかかったあと書き直されて passed、2 つ目のプロンプトに文法の誤りの知らせがあり、置かれたスクリプトは bash -n を通る"
+          }
         }
       ]
     },
@@ -945,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:26+09:00",
+        "at": "2026-12-09T20:44:08+09:00",
         "def_hash": "sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
@@ -993,78 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:18+09:00",
-          "def_hash": "sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:30+09:00",
-          "def_hash": "sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:11+09:00",
-          "def_hash": "sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1251,6 +1062,39 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:26+09:00",
+          "def_hash": "sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:42+09:00",
+          "def_hash": "sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:06+09:00",
+          "def_hash": "sha256:4773b5d76a9f3f020dbb9f20b75ba34588312b5ccfc8f4fc3eb1963aef9f763e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s2-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に検査に通らなかったことと引っかかった行があり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
+          }
         }
       ]
     },
@@ -1258,7 +1102,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:28+09:00",
+        "at": "2026-12-09T20:44:10+09:00",
         "def_hash": "sha256:58ebbf688f03a87b8b32af256fc58643525fc08b16d4ee01239ff83dfdc5b3e6",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
@@ -1306,78 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:21+09:00",
-          "def_hash": "sha256:58ebbf688f03a87b8b32af256fc58643525fc08b16d4ee01239ff83dfdc5b3e6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（run1）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（run2）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 つだけ",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:32+09:00",
-          "def_hash": "sha256:58ebbf688f03a87b8b32af256fc58643525fc08b16d4ee01239ff83dfdc5b3e6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（run1）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（run2）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 つだけ"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:14+09:00",
-          "def_hash": "sha256:58ebbf688f03a87b8b32af256fc58643525fc08b16d4ee01239ff83dfdc5b3e6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（run1）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（run2）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 つだけ"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1564,6 +1336,39 @@
             "exit_code": 0,
             "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（run1）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（run2）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 つだけ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:28+09:00",
+          "def_hash": "sha256:58ebbf688f03a87b8b32af256fc58643525fc08b16d4ee01239ff83dfdc5b3e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（run1）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（run2）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 つだけ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:44+09:00",
+          "def_hash": "sha256:58ebbf688f03a87b8b32af256fc58643525fc08b16d4ee01239ff83dfdc5b3e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（run1）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（run2）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 つだけ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:08+09:00",
+          "def_hash": "sha256:58ebbf688f03a87b8b32af256fc58643525fc08b16d4ee01239ff83dfdc5b3e6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（run1）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（run2）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 2 回とも s2-c2 は「まだ作っていない」で failed、切り分けのプロンプトは 1 つだけ"
+          }
         }
       ]
     },
@@ -1571,7 +1376,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:31+09:00",
+        "at": "2026-12-09T20:44:12+09:00",
         "def_hash": "sha256:313f56b5a955bd08142d390aba5f70ed137952d8362462327a6fb81000f3c6f4",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
@@ -1619,78 +1424,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:23+09:00",
-          "def_hash": "sha256:313f56b5a955bd08142d390aba5f70ed137952d8362462327a6fb81000f3c6f4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（prev）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（last）の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、切り分けのプロンプトが 1 つあり、その中にスクリプトの出力の unbound variable がある",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:34+09:00",
-          "def_hash": "sha256:313f56b5a955bd08142d390aba5f70ed137952d8362462327a6fb81000f3c6f4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（prev）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（last）の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、切り分けのプロンプトが 1 つあり、その中にスクリプトの出力の unbound variable がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:16+09:00",
-          "def_hash": "sha256:313f56b5a955bd08142d390aba5f70ed137952d8362462327a6fb81000f3c6f4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（prev）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（last）の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、切り分けのプロンプトが 1 つあり、その中にスクリプトの出力の unbound variable がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1877,6 +1610,39 @@
             "exit_code": 0,
             "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（prev）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（last）の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、切り分けのプロンプトが 1 つあり、その中にスクリプトの出力の unbound variable がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:31+09:00",
+          "def_hash": "sha256:313f56b5a955bd08142d390aba5f70ed137952d8362462327a6fb81000f3c6f4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（prev）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（last）の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、切り分けのプロンプトが 1 つあり、その中にスクリプトの出力の unbound variable がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:47+09:00",
+          "def_hash": "sha256:313f56b5a955bd08142d390aba5f70ed137952d8362462327a6fb81000f3c6f4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（prev）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（last）の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、切り分けのプロンプトが 1 つあり、その中にスクリプトの出力の unbound variable がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:11+09:00",
+          "def_hash": "sha256:313f56b5a955bd08142d390aba5f70ed137952d8362462327a6fb81000f3c6f4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（prev）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（last）の終了コード: 1（確かめるのは下の期待だけ）\n通った: s2-c2 は unbound variable で failed、切り分けのプロンプトが 1 つあり、その中にスクリプトの出力の unbound variable がある"
+          }
         }
       ]
     },
@@ -1884,7 +1650,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:33+09:00",
+        "at": "2026-12-09T20:44:15+09:00",
         "def_hash": "sha256:15cdff4df429de5c786dda4060e16fec212a83e35d2645f85ab2e81794864636",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
@@ -1932,78 +1698,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:25+09:00",
-          "def_hash": "sha256:15cdff4df429de5c786dda4060e16fec212a83e35d2645f85ab2e81794864636",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（second）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:37+09:00",
-          "def_hash": "sha256:15cdff4df429de5c786dda4060e16fec212a83e35d2645f85ab2e81794864636",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（second）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:19+09:00",
-          "def_hash": "sha256:15cdff4df429de5c786dda4060e16fec212a83e35d2645f85ab2e81794864636",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（second）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2190,6 +1884,39 @@
             "exit_code": 0,
             "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（second）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:33+09:00",
+          "def_hash": "sha256:15cdff4df429de5c786dda4060e16fec212a83e35d2645f85ab2e81794864636",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（second）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:49+09:00",
+          "def_hash": "sha256:15cdff4df429de5c786dda4060e16fec212a83e35d2645f85ab2e81794864636",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（second）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:13+09:00",
+          "def_hash": "sha256:15cdff4df429de5c786dda4060e16fec212a83e35d2645f85ab2e81794864636",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s3-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（first）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（second）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 切り分けで作り直された s2-c2.sh は検査で書き直されてから置かれて passed、プロンプトは切り分けの依頼（${code} の決まり）と書き直しの依頼（引っかかった行と言語で分けた直し方）の 2 つ"
+          }
         }
       ]
     },
@@ -2197,7 +1924,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:35+09:00",
+        "at": "2026-12-09T20:44:17+09:00",
         "def_hash": "sha256:d80713ebbd1cc52709cb542977cc647b256cfeb90b848dc0bc7d143256a37dc5",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s4-c1.sh",
@@ -2245,78 +1972,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:28+09:00",
-          "def_hash": "sha256:d80713ebbd1cc52709cb542977cc647b256cfeb90b848dc0bc7d143256a37dc5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s4-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は 2 回の結果が違ったあと書き直されて passed、置かれたスクリプトは続けて 2 回とも終了コード 0",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:39+09:00",
-          "def_hash": "sha256:d80713ebbd1cc52709cb542977cc647b256cfeb90b848dc0bc7d143256a37dc5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s4-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は 2 回の結果が違ったあと書き直されて passed、置かれたスクリプトは続けて 2 回とも終了コード 0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:21+09:00",
-          "def_hash": "sha256:d80713ebbd1cc52709cb542977cc647b256cfeb90b848dc0bc7d143256a37dc5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s4-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は 2 回の結果が違ったあと書き直されて passed、置かれたスクリプトは続けて 2 回とも終了コード 0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2503,6 +2158,39 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は 2 回の結果が違ったあと書き直されて passed、置かれたスクリプトは続けて 2 回とも終了コード 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:35+09:00",
+          "def_hash": "sha256:d80713ebbd1cc52709cb542977cc647b256cfeb90b848dc0bc7d143256a37dc5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s4-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は 2 回の結果が違ったあと書き直されて passed、置かれたスクリプトは続けて 2 回とも終了コード 0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:51+09:00",
+          "def_hash": "sha256:d80713ebbd1cc52709cb542977cc647b256cfeb90b848dc0bc7d143256a37dc5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s4-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は 2 回の結果が違ったあと書き直されて passed、置かれたスクリプトは続けて 2 回とも終了コード 0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:15+09:00",
+          "def_hash": "sha256:d80713ebbd1cc52709cb542977cc647b256cfeb90b848dc0bc7d143256a37dc5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s4-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は 2 回の結果が違ったあと書き直されて passed、置かれたスクリプトは続けて 2 回とも終了コード 0"
+          }
         }
       ]
     },
@@ -2510,7 +2198,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:38+09:00",
+        "at": "2026-12-09T20:44:19+09:00",
         "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s4-c2.sh",
@@ -2561,78 +2249,6 @@
         {
           "state": "passed",
           "by": "script",
-          "at": "2026-12-08T20:55:30+09:00",
-          "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s4-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:41+09:00",
-          "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s4-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:24+09:00",
-          "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s4-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
           "at": "2026-12-08T23:03:06+09:00",
           "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
           "evidence": {
@@ -2816,6 +2432,39 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:38+09:00",
+          "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s4-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:53+09:00",
+          "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s4-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:18+09:00",
+          "def_hash": "sha256:2c2447e4d5afa7384c08b0cf2d1d657f80e8203d78668cecbaeaec71ca3bf52f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s4-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（確かめるのは下の期待だけ）\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力に 2 回の結果が違ったことがあり、s2-c2.sh は置かれず、記録は なし、詰まりの知らせと発見がある"
+          }
         }
       ]
     },
@@ -2823,7 +2472,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:38+09:00",
+        "at": "2026-12-09T20:44:20+09:00",
         "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s5-c1.sh",
@@ -2874,78 +2523,6 @@
         {
           "state": "passed",
           "by": "script",
-          "at": "2026-12-08T20:55:31+09:00",
-          "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c1.sh",
-            "exit_code": 0,
-            "log": "ok: 置く前の時間の上限の設定と既定の 60 秒がある\nok: 1 個ごとの時間の上限の設定と既定の秒数がある\nok: 本物のモデルを呼ぶスクリプトの印の書き方と、1 回だけ走らせることがある\nREADME に必要な説明がそろっている",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:27:42+09:00",
-          "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c1.sh",
-            "exit_code": 0,
-            "log": "ok: 置く前の時間の上限の設定と既定の 60 秒がある\nok: 1 個ごとの時間の上限の設定と既定の秒数がある\nok: 本物のモデルを呼ぶスクリプトの印の書き方と、1 回だけ走らせることがある\nREADME に必要な説明がそろっている"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:24+09:00",
-          "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c1.sh",
-            "exit_code": 0,
-            "log": "ok: 置く前の時間の上限の設定と既定の 60 秒がある\nok: 1 個ごとの時間の上限の設定と既定の秒数がある\nok: 本物のモデルを呼ぶスクリプトの印の書き方と、1 回だけ走らせることがある\nREADME に必要な説明がそろっている"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
           "at": "2026-12-08T23:03:06+09:00",
           "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
           "evidence": {
@@ -3129,6 +2706,39 @@
             "exit_code": 0,
             "log": "ok: 置く前の時間の上限の設定と既定の 60 秒がある\nok: 1 個ごとの時間の上限の設定と既定の秒数がある\nok: 本物のモデルを呼ぶスクリプトの印の書き方と、1 回だけ走らせることがある\nREADME に必要な説明がそろっている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:38+09:00",
+          "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 置く前の時間の上限の設定と既定の 60 秒がある\nok: 1 個ごとの時間の上限の設定と既定の秒数がある\nok: 本物のモデルを呼ぶスクリプトの印の書き方と、1 回だけ走らせることがある\nREADME に必要な説明がそろっている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:27:54+09:00",
+          "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 置く前の時間の上限の設定と既定の 60 秒がある\nok: 1 個ごとの時間の上限の設定と既定の秒数がある\nok: 本物のモデルを呼ぶスクリプトの印の書き方と、1 回だけ走らせることがある\nREADME に必要な説明がそろっている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:18+09:00",
+          "def_hash": "sha256:82974dc39ca73d9c0b469f9ea6352c99ef9458d3f042d202d8ca481a7bec2715",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 置く前の時間の上限の設定と既定の 60 秒がある\nok: 1 個ごとの時間の上限の設定と既定の秒数がある\nok: 本物のモデルを呼ぶスクリプトの印の書き方と、1 回だけ走らせることがある\nREADME に必要な説明がそろっている"
+          }
         }
       ]
     },
@@ -3136,7 +2746,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:11:56+09:00",
+        "at": "2026-12-09T20:44:38+09:00",
         "def_hash": "sha256:83c4ed45945b23828bc67e19c018a2f9f27433ff21b2dfcb61ba3411b0f41cd3",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s5-c2.sh",
@@ -3184,78 +2794,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:49+09:00",
-          "def_hash": "sha256:83c4ed45945b23828bc67e19c018a2f9f27433ff21b2dfcb61ba3411b0f41cd3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は時間が上限の 2 秒を超えたあと書き直されて passed、置かれたスクリプトに sleep 4 は無い",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:00+09:00",
-          "def_hash": "sha256:83c4ed45945b23828bc67e19c018a2f9f27433ff21b2dfcb61ba3411b0f41cd3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は時間が上限の 2 秒を超えたあと書き直されて passed、置かれたスクリプトに sleep 4 は無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:42+09:00",
-          "def_hash": "sha256:83c4ed45945b23828bc67e19c018a2f9f27433ff21b2dfcb61ba3411b0f41cd3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は時間が上限の 2 秒を超えたあと書き直されて passed、置かれたスクリプトに sleep 4 は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3442,6 +2980,39 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は時間が上限の 2 秒を超えたあと書き直されて passed、置かれたスクリプトに sleep 4 は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:11:56+09:00",
+          "def_hash": "sha256:83c4ed45945b23828bc67e19c018a2f9f27433ff21b2dfcb61ba3411b0f41cd3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は時間が上限の 2 秒を超えたあと書き直されて passed、置かれたスクリプトに sleep 4 は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:12+09:00",
+          "def_hash": "sha256:83c4ed45945b23828bc67e19c018a2f9f27433ff21b2dfcb61ba3411b0f41cd3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は時間が上限の 2 秒を超えたあと書き直されて passed、置かれたスクリプトに sleep 4 は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:36+09:00",
+          "def_hash": "sha256:83c4ed45945b23828bc67e19c018a2f9f27433ff21b2dfcb61ba3411b0f41cd3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n通った: s2-c2 は時間が上限の 2 秒を超えたあと書き直されて passed、置かれたスクリプトに sleep 4 は無い"
+          }
         }
       ]
     },
@@ -3449,12 +3020,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:01+09:00",
+        "at": "2026-12-09T20:44:42+09:00",
         "def_hash": "sha256:81366492955ef1e04d0693c9d19a33d7f4fbd511b376b5261558f6840b5a8307",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s5-c3.sh",
           "exit_code": 0,
-          "log": "elapsed=4\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 4 秒で終わり、状態は failed",
+          "log": "elapsed=3\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 3 秒で終わり、状態は failed",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -3497,78 +3068,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:53+09:00",
-          "def_hash": "sha256:81366492955ef1e04d0693c9d19a33d7f4fbd511b376b5261558f6840b5a8307",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c3.sh",
-            "exit_code": 0,
-            "log": "elapsed=3\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 3 秒で終わり、状態は failed",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:04+09:00",
-          "def_hash": "sha256:81366492955ef1e04d0693c9d19a33d7f4fbd511b376b5261558f6840b5a8307",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c3.sh",
-            "exit_code": 0,
-            "log": "elapsed=3\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 3 秒で終わり、状態は failed"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:47+09:00",
-          "def_hash": "sha256:81366492955ef1e04d0693c9d19a33d7f4fbd511b376b5261558f6840b5a8307",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c3.sh",
-            "exit_code": 0,
-            "log": "elapsed=4\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 4 秒で終わり、状態は failed"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3755,6 +3254,39 @@
             "exit_code": 0,
             "log": "elapsed=4\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 4 秒で終わり、状態は failed"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:01+09:00",
+          "def_hash": "sha256:81366492955ef1e04d0693c9d19a33d7f4fbd511b376b5261558f6840b5a8307",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c3.sh",
+            "exit_code": 0,
+            "log": "elapsed=4\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 4 秒で終わり、状態は failed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:16+09:00",
+          "def_hash": "sha256:81366492955ef1e04d0693c9d19a33d7f4fbd511b376b5261558f6840b5a8307",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c3.sh",
+            "exit_code": 0,
+            "log": "elapsed=3\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 3 秒で終わり、状態は failed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:41+09:00",
+          "def_hash": "sha256:81366492955ef1e04d0693c9d19a33d7f4fbd511b376b5261558f6840b5a8307",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c3.sh",
+            "exit_code": 0,
+            "log": "elapsed=3\njq: failed\n通った: s2-c2 は時間切れ（上限 3 秒）で落ち、見張りは 3 秒で終わり、状態は failed"
+          }
         }
       ]
     },
@@ -3762,12 +3294,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:02+09:00",
+        "at": "2026-12-09T20:44:44+09:00",
         "def_hash": "sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s5-c4.sh",
           "exit_code": 0,
-          "log": "elapsed=0\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 0 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った",
+          "log": "elapsed=1\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 1 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -3810,78 +3342,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:55+09:00",
-          "def_hash": "sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c4.sh",
-            "exit_code": 0,
-            "log": "elapsed=1\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 1 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:06+09:00",
-          "def_hash": "sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c4.sh",
-            "exit_code": 0,
-            "log": "elapsed=1\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 1 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:48+09:00",
-          "def_hash": "sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c4.sh",
-            "exit_code": 0,
-            "log": "elapsed=0\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 0 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -4068,6 +3528,39 @@
             "exit_code": 0,
             "log": "elapsed=0\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 0 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:02+09:00",
+          "def_hash": "sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c4.sh",
+            "exit_code": 0,
+            "log": "elapsed=0\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 0 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:18+09:00",
+          "def_hash": "sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c4.sh",
+            "exit_code": 0,
+            "log": "elapsed=1\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 1 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:42+09:00",
+          "def_hash": "sha256:6653bd65fc87fc489722a5ab3e712161a34889c53ba31c0a9c39661c92b43cae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c4.sh",
+            "exit_code": 0,
+            "log": "elapsed=0\ns2-c2 の状態: passed\nwc -l: 1\n通った: s2-c2 は passed のまま、見張りは 0 秒で終わり、裏に残ったプロセスは止められ、スクリプトは 1 回だけ走った"
+          }
         }
       ]
     },
@@ -4075,7 +3568,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:04+09:00",
+        "at": "2026-12-09T20:44:46+09:00",
         "def_hash": "sha256:9a5f3a29c8496ee56f33e82076accb34aefb7dd2838a24461ab11f7c64837108",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s5-c5.sh",
@@ -4123,78 +3616,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:55:57+09:00",
-          "def_hash": "sha256:9a5f3a29c8496ee56f33e82076accb34aefb7dd2838a24461ab11f7c64837108",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c5.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（見張りは終わった。確かめるのは下の期待だけ）\nチェック s2-c2: を含むプロンプト: 3 個\ns2-c2 の状態: なし\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力と知らせに裏にプロセスが残ったことがあり、s2-c2.sh は置かれず、記録は なし、発見があり、裏のプロセスはどれも止められている",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:08+09:00",
-          "def_hash": "sha256:9a5f3a29c8496ee56f33e82076accb34aefb7dd2838a24461ab11f7c64837108",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c5.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（見張りは終わった。確かめるのは下の期待だけ）\nチェック s2-c2: を含むプロンプト: 3 個\ns2-c2 の状態: なし\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力と知らせに裏にプロセスが残ったことがあり、s2-c2.sh は置かれず、記録は なし、発見があり、裏のプロセスはどれも止められている"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:51+09:00",
-          "def_hash": "sha256:9a5f3a29c8496ee56f33e82076accb34aefb7dd2838a24461ab11f7c64837108",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s5-c5.sh",
-            "exit_code": 0,
-            "log": "kantoku watch の終了コード: 1（見張りは終わった。確かめるのは下の期待だけ）\nチェック s2-c2: を含むプロンプト: 3 個\ns2-c2 の状態: なし\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力と知らせに裏にプロセスが残ったことがあり、s2-c2.sh は置かれず、記録は なし、発見があり、裏のプロセスはどれも止められている"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -4381,6 +3802,39 @@
             "exit_code": 0,
             "log": "kantoku watch の終了コード: 1（見張りは終わった。確かめるのは下の期待だけ）\nチェック s2-c2: を含むプロンプト: 3 個\ns2-c2 の状態: なし\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力と知らせに裏にプロセスが残ったことがあり、s2-c2.sh は置かれず、記録は なし、発見があり、裏のプロセスはどれも止められている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:04+09:00",
+          "def_hash": "sha256:9a5f3a29c8496ee56f33e82076accb34aefb7dd2838a24461ab11f7c64837108",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c5.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（見張りは終わった。確かめるのは下の期待だけ）\nチェック s2-c2: を含むプロンプト: 3 個\ns2-c2 の状態: なし\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力と知らせに裏にプロセスが残ったことがあり、s2-c2.sh は置かれず、記録は なし、発見があり、裏のプロセスはどれも止められている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:20+09:00",
+          "def_hash": "sha256:9a5f3a29c8496ee56f33e82076accb34aefb7dd2838a24461ab11f7c64837108",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c5.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（見張りは終わった。確かめるのは下の期待だけ）\nチェック s2-c2: を含むプロンプト: 3 個\ns2-c2 の状態: なし\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力と知らせに裏にプロセスが残ったことがあり、s2-c2.sh は置かれず、記録は なし、発見があり、裏のプロセスはどれも止められている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:44+09:00",
+          "def_hash": "sha256:9a5f3a29c8496ee56f33e82076accb34aefb7dd2838a24461ab11f7c64837108",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s5-c5.sh",
+            "exit_code": 0,
+            "log": "kantoku watch の終了コード: 1（見張りは終わった。確かめるのは下の期待だけ）\nチェック s2-c2: を含むプロンプト: 3 個\ns2-c2 の状態: なし\n通った: 見張りは書き直しを 2 回で打ち切って終わり、プロンプトは 3 つ、s2-c2 の出力と知らせに裏にプロセスが残ったことがあり、s2-c2.sh は置かれず、記録は なし、発見があり、裏のプロセスはどれも止められている"
+          }
         }
       ]
     },
@@ -4388,7 +3842,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:07+09:00",
+        "at": "2026-12-09T20:44:48+09:00",
         "def_hash": "sha256:3d2dbb076717ce71857d276f784b58ac5223adb0b5271740a8a1fb05dbd82f69",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s6-c1.sh",
@@ -4436,78 +3890,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:56:00+09:00",
-          "def_hash": "sha256:3d2dbb076717ce71857d276f784b58ac5223adb0b5271740a8a1fb05dbd82f69",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 初めて通ったあとの 2 回目が File exists で落ち、切り分けを飛ばして 1 回で書き直させ、s2-c2 は mktemp -d のスクリプトで passed",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:11+09:00",
-          "def_hash": "sha256:3d2dbb076717ce71857d276f784b58ac5223adb0b5271740a8a1fb05dbd82f69",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 初めて通ったあとの 2 回目が File exists で落ち、切り分けを飛ばして 1 回で書き直させ、s2-c2 は mktemp -d のスクリプトで passed"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:53+09:00",
-          "def_hash": "sha256:3d2dbb076717ce71857d276f784b58ac5223adb0b5271740a8a1fb05dbd82f69",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 初めて通ったあとの 2 回目が File exists で落ち、切り分けを飛ばして 1 回で書き直させ、s2-c2 は mktemp -d のスクリプトで passed"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -4694,6 +4076,39 @@
             "exit_code": 0,
             "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 初めて通ったあとの 2 回目が File exists で落ち、切り分けを飛ばして 1 回で書き直させ、s2-c2 は mktemp -d のスクリプトで passed"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:07+09:00",
+          "def_hash": "sha256:3d2dbb076717ce71857d276f784b58ac5223adb0b5271740a8a1fb05dbd82f69",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 初めて通ったあとの 2 回目が File exists で落ち、切り分けを飛ばして 1 回で書き直させ、s2-c2 は mktemp -d のスクリプトで passed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:23+09:00",
+          "def_hash": "sha256:3d2dbb076717ce71857d276f784b58ac5223adb0b5271740a8a1fb05dbd82f69",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 初めて通ったあとの 2 回目が File exists で落ち、切り分けを飛ばして 1 回で書き直させ、s2-c2 は mktemp -d のスクリプトで passed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:47+09:00",
+          "def_hash": "sha256:3d2dbb076717ce71857d276f784b58ac5223adb0b5271740a8a1fb05dbd82f69",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n通った: 初めて通ったあとの 2 回目が File exists で落ち、切り分けを飛ばして 1 回で書き直させ、s2-c2 は mktemp -d のスクリプトで passed"
+          }
         }
       ]
     },
@@ -4701,7 +4116,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:09+09:00",
+        "at": "2026-12-09T20:44:50+09:00",
         "def_hash": "sha256:84d1e6dfa52b82572370d645b15e0d1176cd18e7b47130c3ecb51c00af5d477d",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s6-c2.sh",
@@ -4749,78 +4164,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:56:02+09:00",
-          "def_hash": "sha256:84d1e6dfa52b82572370d645b15e0d1176cd18e7b47130c3ecb51c00af5d477d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 最後の --no-model の見張りで s2-c2 は初めて通ったあとの 2 回目が落ちたことを理由に failed、モデルは呼んでいない",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:13+09:00",
-          "def_hash": "sha256:84d1e6dfa52b82572370d645b15e0d1176cd18e7b47130c3ecb51c00af5d477d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 最後の --no-model の見張りで s2-c2 は初めて通ったあとの 2 回目が落ちたことを理由に failed、モデルは呼んでいない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:55+09:00",
-          "def_hash": "sha256:84d1e6dfa52b82572370d645b15e0d1176cd18e7b47130c3ecb51c00af5d477d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 最後の --no-model の見張りで s2-c2 は初めて通ったあとの 2 回目が落ちたことを理由に failed、モデルは呼んでいない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -5007,6 +4350,39 @@
             "exit_code": 0,
             "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 最後の --no-model の見張りで s2-c2 は初めて通ったあとの 2 回目が落ちたことを理由に failed、モデルは呼んでいない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:09+09:00",
+          "def_hash": "sha256:84d1e6dfa52b82572370d645b15e0d1176cd18e7b47130c3ecb51c00af5d477d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 最後の --no-model の見張りで s2-c2 は初めて通ったあとの 2 回目が落ちたことを理由に failed、モデルは呼んでいない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:25+09:00",
+          "def_hash": "sha256:84d1e6dfa52b82572370d645b15e0d1176cd18e7b47130c3ecb51c00af5d477d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 最後の --no-model の見張りで s2-c2 は初めて通ったあとの 2 回目が落ちたことを理由に failed、モデルは呼んでいない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:49+09:00",
+          "def_hash": "sha256:84d1e6dfa52b82572370d645b15e0d1176cd18e7b47130c3ecb51c00af5d477d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 1（確かめるのは下の期待だけ）\n通った: 最後の --no-model の見張りで s2-c2 は初めて通ったあとの 2 回目が落ちたことを理由に failed、モデルは呼んでいない"
+          }
         }
       ]
     },
@@ -5014,7 +4390,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:11+09:00",
+        "at": "2026-12-09T20:44:53+09:00",
         "def_hash": "sha256:e1260bf86697c5be5dd99a1c77b428bf007078a1e8de0c3e0bf406d6797e2194",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s6-c3.sh",
@@ -5062,78 +4438,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:56:04+09:00",
-          "def_hash": "sha256:e1260bf86697c5be5dd99a1c77b428bf007078a1e8de0c3e0bf406d6797e2194",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n1 回目の見張りのあと: state=passed wc -l=2\nkantoku watch（w4）の終了コード: 0（確かめるのは下の期待だけ）\n2 回目の見張りのあと: state=passed wc -l=3\n通った: 初めて通った見張りで続けて 2 回走らせ（wc -l=2）、出力にもそのことが出て、次の見張りは 1 回だけ（wc -l=3）、どちらも passed",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:15+09:00",
-          "def_hash": "sha256:e1260bf86697c5be5dd99a1c77b428bf007078a1e8de0c3e0bf406d6797e2194",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n1 回目の見張りのあと: state=passed wc -l=2\nkantoku watch（w4）の終了コード: 0（確かめるのは下の期待だけ）\n2 回目の見張りのあと: state=passed wc -l=3\n通った: 初めて通った見張りで続けて 2 回走らせ（wc -l=2）、出力にもそのことが出て、次の見張りは 1 回だけ（wc -l=3）、どちらも passed"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:58+09:00",
-          "def_hash": "sha256:e1260bf86697c5be5dd99a1c77b428bf007078a1e8de0c3e0bf406d6797e2194",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s6-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n1 回目の見張りのあと: state=passed wc -l=2\nkantoku watch（w4）の終了コード: 0（確かめるのは下の期待だけ）\n2 回目の見張りのあと: state=passed wc -l=3\n通った: 初めて通った見張りで続けて 2 回走らせ（wc -l=2）、出力にもそのことが出て、次の見張りは 1 回だけ（wc -l=3）、どちらも passed"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -5320,6 +4624,39 @@
             "exit_code": 0,
             "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n1 回目の見張りのあと: state=passed wc -l=2\nkantoku watch（w4）の終了コード: 0（確かめるのは下の期待だけ）\n2 回目の見張りのあと: state=passed wc -l=3\n通った: 初めて通った見張りで続けて 2 回走らせ（wc -l=2）、出力にもそのことが出て、次の見張りは 1 回だけ（wc -l=3）、どちらも passed"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:11+09:00",
+          "def_hash": "sha256:e1260bf86697c5be5dd99a1c77b428bf007078a1e8de0c3e0bf406d6797e2194",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n1 回目の見張りのあと: state=passed wc -l=2\nkantoku watch（w4）の終了コード: 0（確かめるのは下の期待だけ）\n2 回目の見張りのあと: state=passed wc -l=3\n通った: 初めて通った見張りで続けて 2 回走らせ（wc -l=2）、出力にもそのことが出て、次の見張りは 1 回だけ（wc -l=3）、どちらも passed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:27+09:00",
+          "def_hash": "sha256:e1260bf86697c5be5dd99a1c77b428bf007078a1e8de0c3e0bf406d6797e2194",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n1 回目の見張りのあと: state=passed wc -l=2\nkantoku watch（w4）の終了コード: 0（確かめるのは下の期待だけ）\n2 回目の見張りのあと: state=passed wc -l=3\n通った: 初めて通った見張りで続けて 2 回走らせ（wc -l=2）、出力にもそのことが出て、次の見張りは 1 回だけ（wc -l=3）、どちらも passed"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:51+09:00",
+          "def_hash": "sha256:e1260bf86697c5be5dd99a1c77b428bf007078a1e8de0c3e0bf406d6797e2194",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s6-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku watch（w1）の終了コード: 0（確かめるのは下の期待だけ）\nkantoku watch（w2）の終了コード: 1（確かめるのは下の期待だけ）\nkantoku watch（w3）の終了コード: 0（確かめるのは下の期待だけ）\n1 回目の見張りのあと: state=passed wc -l=2\nkantoku watch（w4）の終了コード: 0（確かめるのは下の期待だけ）\n2 回目の見張りのあと: state=passed wc -l=3\n通った: 初めて通った見張りで続けて 2 回走らせ（wc -l=2）、出力にもそのことが出て、次の見張りは 1 回だけ（wc -l=3）、どちらも passed"
+          }
         }
       ]
     },
@@ -5327,7 +4664,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:13+09:00",
+        "at": "2026-12-09T20:44:54+09:00",
         "def_hash": "sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s7-c1.sh",
@@ -5375,78 +4712,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:56:06+09:00",
-          "def_hash": "sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c1.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\nls marked: s1-c3-1\ns2-c2-1\n通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（s1-c3-1 s2-c2-1）、s2-c2.sh に印（# kantoku: real-model）がある",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:17+09:00",
-          "def_hash": "sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c1.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\nls marked: s1-c3-1\ns2-c2-1\n通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（s1-c3-1 s2-c2-1）、s2-c2.sh に印（# kantoku: real-model）がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:20:59+09:00",
-          "def_hash": "sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c1.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\nls marked: s1-c3-1\ns2-c2-1\n通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（s1-c3-1 s2-c2-1）、s2-c2.sh に印（# kantoku: real-model）がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -5633,6 +4898,39 @@
             "exit_code": 0,
             "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\nls marked: s1-c3-1\ns2-c2-1\n通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（s1-c3-1 s2-c2-1）、s2-c2.sh に印（# kantoku: real-model）がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:13+09:00",
+          "def_hash": "sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c1.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\nls marked: s1-c3-1\ns2-c2-1\n通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（s1-c3-1 s2-c2-1）、s2-c2.sh に印（# kantoku: real-model）がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:29+09:00",
+          "def_hash": "sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c1.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\nls marked: s1-c3-1\ns2-c2-1\n通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（s1-c3-1 s2-c2-1）、s2-c2.sh に印（# kantoku: real-model）がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:53+09:00",
+          "def_hash": "sha256:8b0ede7ae39856a9edebcc93ef9b0483b5de5e331eadebdbcadaee0b8f8b3b7f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c1.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\nls marked: s1-c3-1\ns2-c2-1\n通った: s2-c2 は passed、プロンプトは 1 つ、marked に s2-c2-1 があり -2 で終わる名前は無い（s1-c3-1 s2-c2-1）、s2-c2.sh に印（# kantoku: real-model）がある"
+          }
         }
       ]
     },
@@ -5640,12 +4938,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:14+09:00",
+        "at": "2026-12-09T20:44:55+09:00",
         "def_hash": "sha256:8eea30cab7ef4d0340b9ef90dcb8b1029cb7b52261a68d3ba7895da0b6a36e23",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s7-c2.sh",
           "exit_code": 0,
-          "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-09 18:12:14] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ",
+          "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-09 20:44:55] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -5688,78 +4986,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:56:07+09:00",
-          "def_hash": "sha256:8eea30cab7ef4d0340b9ef90dcb8b1029cb7b52261a68d3ba7895da0b6a36e23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c2.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-08 20:56:07] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:18+09:00",
-          "def_hash": "sha256:8eea30cab7ef4d0340b9ef90dcb8b1029cb7b52261a68d3ba7895da0b6a36e23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c2.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-08 21:28:18] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:21:00+09:00",
-          "def_hash": "sha256:8eea30cab7ef4d0340b9ef90dcb8b1029cb7b52261a68d3ba7895da0b6a36e23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c2.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-08 22:21:00] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -5946,6 +5172,39 @@
             "exit_code": 0,
             "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-09 17:24:36] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:14+09:00",
+          "def_hash": "sha256:8eea30cab7ef4d0340b9ef90dcb8b1029cb7b52261a68d3ba7895da0b6a36e23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c2.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-09 18:12:14] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:30+09:00",
+          "def_hash": "sha256:8eea30cab7ef4d0340b9ef90dcb8b1029cb7b52261a68d3ba7895da0b6a36e23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c2.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-09 19:28:30] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:54+09:00",
+          "def_hash": "sha256:8eea30cab7ef4d0340b9ef90dcb8b1029cb7b52261a68d3ba7895da0b6a36e23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c2.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\n--- 見張りの出力の終わり ---\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n[2026-12-09 20:06:54] 合格: 通った 4・落ちた 0・据え置き 1（モデル呼び出し 2 回）\n    session-start/s1-c1: 通った\n    session-start/s1-c2: 通った\n    session-start/s1-c3: 通った — 偽物: s1-c3 の 1 回目\n    session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n    session-start/s2-c2: 通った — 偽物: s2-c2 の 1 回目\n    本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\ngrep で数えた数: 2\n見張りの出力の行:     本物のモデルを呼ぶ印（`# kantoku: real-model`）の付いた再実行用スクリプト: 2 個（見張ったシナリオの分。続けて 2 回ではなく 1 回だけ走らせる）\n通った: 見張りの出力の終わりに印の付いたスクリプトの数（2）が出て、grep の数（2）と同じ"
+          }
         }
       ]
     },
@@ -5953,7 +5212,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:12:15+09:00",
+        "at": "2026-12-09T20:44:56+09:00",
         "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",
@@ -6001,78 +5260,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T20:56:08+09:00",
-          "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nREADME の --json の項目: real_model_scripts\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\njq が取り出した real_model_scripts: 2\ngrep で数えた数: 2\n通った: README の --json の項目 real_model_scripts を jq で取り出した数（2）が grep の数（2）と同じ",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:28:19+09:00",
-          "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nREADME の --json の項目: real_model_scripts\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\njq が取り出した real_model_scripts: 2\ngrep で数えた数: 2\n通った: README の --json の項目 real_model_scripts を jq で取り出した数（2）が grep の数（2）と同じ"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:21:01+09:00",
-          "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",
-            "exit_code": 0,
-            "log": "README の印: # kantoku: real-model\nREADME の --json の項目: real_model_scripts\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\njq が取り出した real_model_scripts: 2\ngrep で数えた数: 2\n通った: README の --json の項目 real_model_scripts を jq で取り出した数（2）が grep の数（2）と同じ"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -6253,6 +5440,39 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T17:24:37+09:00",
+          "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nREADME の --json の項目: real_model_scripts\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\njq が取り出した real_model_scripts: 2\ngrep で数えた数: 2\n通った: README の --json の項目 real_model_scripts を jq で取り出した数（2）が grep の数（2）と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:12:15+09:00",
+          "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nREADME の --json の項目: real_model_scripts\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\njq が取り出した real_model_scripts: 2\ngrep で数えた数: 2\n通った: README の --json の項目 real_model_scripts を jq で取り出した数（2）が grep の数（2）と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:28:31+09:00",
+          "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",
+            "exit_code": 0,
+            "log": "README の印: # kantoku: real-model\nREADME の --json の項目: real_model_scripts\nkantoku watch の終了コード: 0（確かめるのは下の期待だけ）\njq が取り出した real_model_scripts: 2\ngrep で数えた数: 2\n通った: README の --json の項目 real_model_scripts を jq で取り出した数（2）が grep の数（2）と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:06:55+09:00",
           "def_hash": "sha256:9386597f183c2efd1e22533265e213222bd2bff0546ac960b1d23cf2a49bd6ce",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-lint/s7-c3.sh",

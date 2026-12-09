@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:24:00+09:00",
+        "at": "2026-12-09T20:57:21+09:00",
         "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
           "exit_code": 0,
-          "log": "[2026-12-09 18:23:59] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.dvmSiwMf8h/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.dvmSiwMf8h/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った",
+          "log": "[2026-12-09 20:57:20] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.IbGwqzT8HH/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.IbGwqzT8HH/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,78 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:05:45+09:00",
-          "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
-            "exit_code": 0,
-            "log": "[2026-12-08 21:05:44] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.c4djfcaaIV/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.c4djfcaaIV/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:37:59+09:00",
-          "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
-            "exit_code": 0,
-            "log": "[2026-12-08 21:37:58] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.Ydhg9DaR2D/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.Ydhg9DaR2D/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:30:53+09:00",
-          "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
-            "exit_code": 0,
-            "log": "[2026-12-08 22:30:52] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.8uIXv2fDg1/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.8uIXv2fDg1/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -312,6 +240,39 @@
             "exit_code": 0,
             "log": "[2026-12-09 17:36:11] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.kSHNVvXXBv/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.kSHNVvXXBv/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:24:00+09:00",
+          "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[2026-12-09 18:23:59] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.dvmSiwMf8h/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.dvmSiwMf8h/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:41:01+09:00",
+          "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[2026-12-09 19:41:01] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.TV1yMrqLEw/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.TV1yMrqLEw/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:19:30+09:00",
+          "def_hash": "sha256:c7bfe03957355c411f79ef4f6f0668c756e67aac6b0a31a33baf27018159fb5f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s1-c1.sh",
+            "exit_code": 0,
+            "log": "[2026-12-09 20:19:29] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n見張りの終了コード: 0\n   Compiling greet v0.1.0 ($TMPDIR/tmp.9C2CGqddL6/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- seen.txt\nhi\ntest 0\n--- ls -A snaps\n\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.9C2CGqddL6/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った"
+          }
         }
       ]
     },
@@ -319,12 +280,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:24:04+09:00",
+        "at": "2026-12-09T20:57:25+09:00",
         "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
           "exit_code": 0,
-          "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 18:24:02] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 18:24:03] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.QwruHG1URz/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.QwruHG1URz/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s",
+          "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 20:57:23] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 20:57:24] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.isNHqvEaYz/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.isNHqvEaYz/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -367,78 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:05:49+09:00",
-          "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
-            "exit_code": 0,
-            "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-08 21:05:47] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-08 21:05:48] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.84Jn6jZcBt/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.84Jn6jZcBt/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:38:02+09:00",
-          "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
-            "exit_code": 0,
-            "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-08 21:38:00] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-08 21:38:02] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.FITCtVUmKW/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.FITCtVUmKW/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.13s"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:30:57+09:00",
-          "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
-            "exit_code": 0,
-            "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-08 22:30:55] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-08 22:30:56] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.ehcOJZC1Bu/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.ehcOJZC1Bu/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -625,6 +514,39 @@
             "exit_code": 0,
             "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 17:36:14] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 17:36:15] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.HwbPZQ6o2s/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.HwbPZQ6o2s/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:24:04+09:00",
+          "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
+            "exit_code": 0,
+            "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 18:24:02] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 18:24:03] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.QwruHG1URz/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.QwruHG1URz/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:41:05+09:00",
+          "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
+            "exit_code": 0,
+            "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 19:41:03] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 19:41:04] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.J82iFZ5atf/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.J82iFZ5atf/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:19:33+09:00",
+          "def_hash": "sha256:244d57d351b4fc3864311ce1198e09be41951b9bd889bdba2022200923d4139f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s2-c1.sh",
+            "exit_code": 0,
+            "log": "--- 見張り 1 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 20:19:32] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張り 2 回目（終了コード 0）\n  │ build/s1-c1: 確かめています\n  │ build/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ build/s1-c1: 通った — fake: cargo test --offline が通った\n[2026-12-09 20:19:33] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    build/s1-c1: 通った — fake: cargo test --offline が通った\n--- 見張りのあとの cargo test --offline（終了コード 0）\n   Compiling greet v0.1.0 ($TMPDIR/tmp.BRLhF8egMH/try-copy-build)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/main.rs (target/debug/build/greet/a0986f75fcf0b5bc/out/greet-a0986f75fcf0b5bc)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests/greet.rs (target/debug/build/greet/0ec39dcd373011eb/out/greet-0ec39dcd373011eb)\n\nrunning 2 tests\ntest fixture_says_hi ... ok\ntest binary_says_hi ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\n--- cat seen.txt\nhi\ntest 0\nhi\ntest 0\n--- grep -rl try-copy-build-tools/snaps/ target\n\nOK\n   Compiling greet v0.1.0 ($TMPDIR/tmp.BRLhF8egMH/try-copy-build)\n    Finished `release` profile [optimized] target(s) in 0.12s"
+          }
         }
       ]
     },
@@ -632,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:24:04+09:00",
+        "at": "2026-12-09T20:57:25+09:00",
         "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
         "evidence": {
           "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
@@ -680,78 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:05:49+09:00",
-          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
-            "exit_code": 0,
-            "log": "A: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った",
-            "originals": {
-              "dirs": [
-                "Daihon/examples"
-              ],
-              "files": {
-                "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
-                "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
-                "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
-                "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
-                "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
-                "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
-                "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
-                "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
-                "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
-                "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
-                "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
-                "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
-                "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
-                "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-                "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-                "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
-                "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
-                "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
-                "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
-                "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
-                "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
-                "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
-                "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
-                "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
-                "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
-                "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
-                "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
-              }
-            }
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T21:38:03+09:00",
-          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
-            "exit_code": 0,
-            "log": "A: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T22:30:57+09:00",
-          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
-            "exit_code": 0,
-            "log": "A: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -932,6 +782,39 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T17:36:16+09:00",
+          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
+            "exit_code": 0,
+            "log": "A: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:24:04+09:00",
+          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
+            "exit_code": 0,
+            "log": "A: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:41:05+09:00",
+          "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",
+            "exit_code": 0,
+            "log": "A: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Of the folders Git ignores, only the build folders `target/`, `node_modules/` and `.tools/` (at any depth, such as `web/node_modules/`) are brought into a copy, so what you have already built and installed is used there without rebuilding; all other ignored folders (`.tmp/`, `out/`, logs and the like) are not in the copy at all, so what a run writes there in the copy never appears in the working folder (it is removed with the copy).\n---\nB: Builds and tests in a copy get a build folder of their own: a Cargo build folder (an ignored folder with cargo's `CACHEDIR.TAG`, such as `target/`) is cloned copy-on-write into the copy instead of linked (`cp -c` on APFS, `cp --reflink=always` on btrfs or XFS), so what you have already built in the working folder (the executables in `target/release/`, compiled dependencies, test binaries) is reused in the copy without being rebuilt.\n---\nA: What a build or test in the copy compiles stays in the copy's own build folder and is removed with the copy, so it is never left behind in the working folder's `target/` after the copy is gone (a test binary built in a copy remembers the copy's paths, and used to make `cargo test` in the working folder fail after the copy was removed, Issue #37).\n---\n(a) 写しの生成物が作業中のフォルダに残らない: 書いてある\n(b) 作業中のフォルダのビルド済みを写しで作り直さず使える: 書いてある\n通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:19:34+09:00",
           "def_hash": "sha256:0983fa502ffbe32114427144e389f5c89ee7788a8d734696a7fcac98e3447147",
           "evidence": {
             "script": "docs/daihon/state/scripts/copy-build-no-stale/s3-c1.sh",

@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:06+09:00",
+        "at": "2026-12-09T21:11:26+09:00",
         "def_hash": "sha256:0f1434e6d13381812fc74635ccc0d6b82ad0643a26d993beb7d32a239a9c51cd",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-run-commit/s1-c1.sh",
           "exit_code": 0,
-          "log": "exit=0\nOK: runner|kantoku spike run global-hotkey: no_go / 1b4648e",
+          "log": "exit=0\nOK: runner|kantoku spike run global-hotkey: no_go / f949a74",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T00:21:03+09:00",
-          "def_hash": "sha256:0f1434e6d13381812fc74635ccc0d6b82ad0643a26d993beb7d32a239a9c51cd",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: commit の数が 1（2 でない）（強いモデルの所見: [commit] spikes = true を足した見本で FAKE_RESULT=no_go の spike run を回すと exit=0 で結果と発見は記録されたが、commit されず（数は 1 のまま、HEAD は base）、結果・発見・prototypes/ は未追跡（??）のまま残り、out.txt に commit の id も commit しなかった知らせも出ない（Kantoku のソースに spike の commit の実装が無い））",
-            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c1.sh",
-            "exit_code": 1,
-            "log": "…_go が無い: base\nNG: HEAD の commit に daihon/state/spikes/global-hotkey.json が無い\nNG: HEAD の commit に prototypes/global-hotkey/.gitignore が無い\nNG: HEAD の commit に prototypes/global-hotkey/README.md が無い\nNG: HEAD の commit の発見ファイルが 0 個（1 でない）\nNG: HEAD の commit のファイルが 28 個（4 でない）: .daihon.toml daihon/personas/solo-dev.md daihon/personas/two-machine-dev.md daihon/scenarios.md daihon/scenarios/done-notify.md daihon/scenarios/hotkey-resume.md daihon/scenarios/session-handoff.md daihon/scenarios/session-start.md daihon/spec.md daihon/spikes/global-hotkey.md daihon/spikes/notify-permission.md daihon/state/approvals.json daihon/state/findings/f-20261201-notify-permission-1.json daihon/state/findings/f-20261202-session-handoff-1.json daihon/state/findings/f-20261202-session-start-1.json daihon/state/scenarios/done-notify.json daihon/state/scenarios/session-handoff.json daihon/state/scenarios/session-start.json daihon/state/scripts/done-notify/s1-c2.sh daihon/state/scripts/done-notify/s2-c1.sh daihon/state/scripts/session-handoff/s1-c1.sh daihon/state/scripts/session-handoff/s1-c2.sh daihon/state/scripts/session-handoff/s2-c1.sh daihon/state/scripts/session-start/s1-c1.sh daihon/state/scripts/session-start/s1-c2.sh daihon/state/spikes/notify-permission.json daihon/triage.md memo.txt\nNG: git status に daihon/ か prototypes/ で始まるパスの行がある:  M memo.txt A  notes.txt ?? daihon/state/findings/f-20261209-global-hotkey-1.json ?? daihon/state/spikes/global-hotkey.json ?? prototypes/\nNG: out.txt に HEAD の commit の先頭 7 文字（5930dd6）が無い\n--- out.txt ---\n先行調査 global-hotkey: 不可（cmd:sh）\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  根拠: 偽の強いモデルで試した\n  合格条件: p1 満たさない\n  試作の箱: prototypes/global-hotkey/\n  記録: daihon/state/spikes/global-hotkey.json\n  発見: f-20261209-global-hotkey-1\n  知らせ: $TMPDIR/tmp.R4OPcMTgTL/app/.kantoku/notifications.jsonl\n  やりとり: .kantoku/spikes/global-hotkey/20261209-002103.log\n  次: sakka consult --spike global-hotkey"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -254,6 +241,39 @@
             "exit_code": 0,
             "log": "exit=0\nOK: runner|kantoku spike run global-hotkey: no_go / 311a47f"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:06+09:00",
+          "def_hash": "sha256:0f1434e6d13381812fc74635ccc0d6b82ad0643a26d993beb7d32a239a9c51cd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: runner|kantoku spike run global-hotkey: no_go / 1b4648e"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:08+09:00",
+          "def_hash": "sha256:0f1434e6d13381812fc74635ccc0d6b82ad0643a26d993beb7d32a239a9c51cd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: runner|kantoku spike run global-hotkey: no_go / 8d40763"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:36+09:00",
+          "def_hash": "sha256:0f1434e6d13381812fc74635ccc0d6b82ad0643a26d993beb7d32a239a9c51cd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: runner|kantoku spike run global-hotkey: no_go / 720d00f"
+          }
         }
       ]
     },
@@ -261,12 +281,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:07+09:00",
+        "at": "2026-12-09T21:11:27+09:00",
         "def_hash": "sha256:b8d4b1b035d148d4014a3f87bd4213ea070b3e57ac55e95e97d31452346d202f",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-run-commit/s1-c2.sh",
           "exit_code": 0,
-          "log": "exit=0\nOK: 0c076bd019bae6fa4305b73a0d471fc821d1dd2e / {\"branch\":\"dev\",\"files\":[\"daihon/state/spikes/global-hotkey.json\",\"prototypes/global-hotkey/.gitignore\",\"prototypes/global-hotkey/README.md\"],\"id\":\"0c076bd019bae6fa4305b73a0d471fc821d1dd2e\",\"made\":true,\"short\":\"0c076bd\"}",
+          "log": "exit=0\nOK: d3226f839d9246d5bc5b745f08512baeec483ff2 / {\"branch\":\"dev\",\"files\":[\"daihon/state/spikes/global-hotkey.json\",\"prototypes/global-hotkey/.gitignore\",\"prototypes/global-hotkey/README.md\"],\"id\":\"d3226f839d9246d5bc5b745f08512baeec483ff2\",\"made\":true,\"short\":\"d3226f8\"}",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -309,19 +329,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T00:22:22+09:00",
-          "def_hash": "sha256:b8d4b1b035d148d4014a3f87bd4213ea070b3e57ac55e95e97d31452346d202f",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: HEAD の commit のファイルが期待の 3 つと違う: .daihon.toml daihon/personas/solo-dev.md daihon/personas/two-machine-dev.md daihon/scenarios.md daihon/scenarios/done-notify.md daihon/scenarios/hotkey-resume.md da（強いモデルの所見: exit=0 で結果は go（daihon status も「可」）と記録されたが、commit は作られず（HEAD は base のまま、git status に daihon/state/spikes/global-hotkey.json と prototypes/ が残る）、--json の出力に commit が無い（jq -c .commit が null））",
-            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c2.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: HEAD の commit のファイルが期待の 3 つと違う: .daihon.toml daihon/personas/solo-dev.md daihon/personas/two-machine-dev.md daihon/scenarios.md daihon/scenarios/done-notify.md daihon/scenarios/hotkey-resume.md daihon/scenarios/session-handoff.md daihon/scenarios/session-start.md daihon/spec.md daihon/spikes/global-hotkey.md daihon/spikes/notify-p\nNG: git status に .kantoku/ と .daihon/ のほかの行がある: daihon/state/spikes/global-hotkey.json prototypes/\nNG: jq -c .commit の made が true でない: null\nNG: jq -c .commit に id が無い: null\n--- out.json ---\n{\n  \"actor\": \"cmd:sh\",\n  \"box\": \"prototypes/global-hotkey/\",\n  \"criteria\": {\n    \"p1\": \"met\"\n  },\n  \"evidence\": \"偽の強いモデルで試した\",\n  \"next\": [\n    \"kantoku manual --root $TMPDIR/tmp.NMwKzheNy8/app（土台の確認が要るシナリオ: hotkey-resume）\"\n  ],\n  \"notes\": [],\n  \"outcome\": \"recorded\",\n  \"question\": \"端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\",\n  \"result\": \"go\",\n  \"result_label\": \"可\",\n  \"spike\": \"global-hotkey\",\n  \"state_file\": \"daihon/state/spikes/global-hotkey.json\",\n  \"transcript\": \".kantoku/spikes/global-hotkey/20261209-002221.log\"\n}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -509,6 +516,39 @@
             "exit_code": 0,
             "log": "exit=0\nOK: 40f0269efba3877cf6f84cb9affcb1a630b1a6b7 / {\"branch\":\"dev\",\"files\":[\"daihon/state/spikes/global-hotkey.json\",\"prototypes/global-hotkey/.gitignore\",\"prototypes/global-hotkey/README.md\"],\"id\":\"40f0269efba3877cf6f84cb9affcb1a630b1a6b7\",\"made\":true,\"short\":\"40f0269\"}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:07+09:00",
+          "def_hash": "sha256:b8d4b1b035d148d4014a3f87bd4213ea070b3e57ac55e95e97d31452346d202f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 0c076bd019bae6fa4305b73a0d471fc821d1dd2e / {\"branch\":\"dev\",\"files\":[\"daihon/state/spikes/global-hotkey.json\",\"prototypes/global-hotkey/.gitignore\",\"prototypes/global-hotkey/README.md\"],\"id\":\"0c076bd019bae6fa4305b73a0d471fc821d1dd2e\",\"made\":true,\"short\":\"0c076bd\"}"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:08+09:00",
+          "def_hash": "sha256:b8d4b1b035d148d4014a3f87bd4213ea070b3e57ac55e95e97d31452346d202f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 26dbc3ecfca95db564e9751ac88e024342ef7ef9 / {\"branch\":\"dev\",\"files\":[\"daihon/state/spikes/global-hotkey.json\",\"prototypes/global-hotkey/.gitignore\",\"prototypes/global-hotkey/README.md\"],\"id\":\"26dbc3ecfca95db564e9751ac88e024342ef7ef9\",\"made\":true,\"short\":\"26dbc3e\"}"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:37+09:00",
+          "def_hash": "sha256:b8d4b1b035d148d4014a3f87bd4213ea070b3e57ac55e95e97d31452346d202f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: d70bcbd2bb7cfe027b9a70ce7823d2ba4cee37fb / {\"branch\":\"dev\",\"files\":[\"daihon/state/spikes/global-hotkey.json\",\"prototypes/global-hotkey/.gitignore\",\"prototypes/global-hotkey/README.md\"],\"id\":\"d70bcbd2bb7cfe027b9a70ce7823d2ba4cee37fb\",\"made\":true,\"short\":\"d70bcbd\"}"
+          }
         }
       ]
     },
@@ -516,7 +556,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:08+09:00",
+        "at": "2026-12-09T21:11:28+09:00",
         "def_hash": "sha256:c5453019e1d62f09eaf8c202d91e4936cf811b34e3c48217d3d8828ac44ba85f",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-run-commit/s2-c1.sh",
@@ -752,6 +792,39 @@
             "exit_code": 0,
             "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、コマンドを出した"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:08+09:00",
+          "def_hash": "sha256:c5453019e1d62f09eaf8c202d91e4936cf811b34e3c48217d3d8828ac44ba85f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、コマンドを出した"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:09+09:00",
+          "def_hash": "sha256:c5453019e1d62f09eaf8c202d91e4936cf811b34e3c48217d3d8828ac44ba85f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、コマンドを出した"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:38+09:00",
+          "def_hash": "sha256:c5453019e1d62f09eaf8c202d91e4936cf811b34e3c48217d3d8828ac44ba85f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、コマンドを出した"
+          }
         }
       ]
     },
@@ -759,7 +832,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:09+09:00",
+        "at": "2026-12-09T21:11:29+09:00",
         "def_hash": "sha256:0e9bdb3115d67cf5be1240617293f3f76484d6d3b03b4c9830f12b37dcd11434",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-run-commit/s2-c2.sh",
@@ -995,6 +1068,39 @@
             "exit_code": 0,
             "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、HEAD と index を変えずにコマンドを出した"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:09+09:00",
+          "def_hash": "sha256:0e9bdb3115d67cf5be1240617293f3f76484d6d3b03b4c9830f12b37dcd11434",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c2.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、HEAD と index を変えずにコマンドを出した"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:10+09:00",
+          "def_hash": "sha256:0e9bdb3115d67cf5be1240617293f3f76484d6d3b03b4c9830f12b37dcd11434",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c2.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、HEAD と index を変えずにコマンドを出した"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:39+09:00",
+          "def_hash": "sha256:0e9bdb3115d67cf5be1240617293f3f76484d6d3b03b4c9830f12b37dcd11434",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c2.sh",
+            "exit_code": 0,
+            "log": "(a) exit=0\n(b) exit=0\nOK: (a)(b) とも commit せず結果だけ記録し、HEAD と index を変えずにコマンドを出した"
+          }
         }
       ]
     },
@@ -1002,7 +1108,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:09+09:00",
+        "at": "2026-12-09T21:11:30+09:00",
         "def_hash": "sha256:f2cc90456846766f1dd8f56caf1f6e8629f43375bf95c37c2e3d72ed5bf074ec",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-run-commit/s2-c3.sh",
@@ -1238,6 +1344,39 @@
             "exit_code": 0,
             "log": "exit1=0\ncount1=1\nexit2=0\ncount2=2\nOK: 印が生きているあいだは commit せずコマンドを出し、古い印では結果と箱だけを commit した"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:09+09:00",
+          "def_hash": "sha256:f2cc90456846766f1dd8f56caf1f6e8629f43375bf95c37c2e3d72ed5bf074ec",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit1=0\ncount1=1\nexit2=0\ncount2=2\nOK: 印が生きているあいだは commit せずコマンドを出し、古い印では結果と箱だけを commit した"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:11+09:00",
+          "def_hash": "sha256:f2cc90456846766f1dd8f56caf1f6e8629f43375bf95c37c2e3d72ed5bf074ec",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit1=0\ncount1=1\nexit2=0\ncount2=2\nOK: 印が生きているあいだは commit せずコマンドを出し、古い印では結果と箱だけを commit した"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:40+09:00",
+          "def_hash": "sha256:f2cc90456846766f1dd8f56caf1f6e8629f43375bf95c37c2e3d72ed5bf074ec",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit1=0\ncount1=1\nexit2=0\ncount2=2\nOK: 印が生きているあいだは commit せずコマンドを出し、古い印では結果と箱だけを commit した"
+          }
         }
       ]
     },
@@ -1245,7 +1384,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:10+09:00",
+        "at": "2026-12-09T21:11:30+09:00",
         "def_hash": "sha256:da4c2105c3959b71b0b5e8b2779366f79b13abb65b821dbc05c13e00378f2e31",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-run-commit/s3-c1.sh",
@@ -1481,6 +1620,39 @@
             "exit_code": 0,
             "log": "exit=1\nls=1\nls: daihon/state/spikes/global-hotkey.json: No such file or directory"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:10+09:00",
+          "def_hash": "sha256:da4c2105c3959b71b0b5e8b2779366f79b13abb65b821dbc05c13e00378f2e31",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\nls=1\nls: daihon/state/spikes/global-hotkey.json: No such file or directory"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:12+09:00",
+          "def_hash": "sha256:da4c2105c3959b71b0b5e8b2779366f79b13abb65b821dbc05c13e00378f2e31",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\nls=1\nls: daihon/state/spikes/global-hotkey.json: No such file or directory"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:40+09:00",
+          "def_hash": "sha256:da4c2105c3959b71b0b5e8b2779366f79b13abb65b821dbc05c13e00378f2e31",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s3-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\nls=1\nls: daihon/state/spikes/global-hotkey.json: No such file or directory"
+          }
         }
       ]
     },
@@ -1488,7 +1660,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T18:38:10+09:00",
+        "at": "2026-12-09T21:11:31+09:00",
         "def_hash": "sha256:55801833ca09dec1a3b8e1ea1228c387ff4f0f49859496349b7a089d4d1c8e42",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-run-commit/s3-c2.sh",
@@ -1701,6 +1873,36 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T17:50:20+09:00",
+          "def_hash": "sha256:55801833ca09dec1a3b8e1ea1228c387ff4f0f49859496349b7a089d4d1c8e42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T18:38:10+09:00",
+          "def_hash": "sha256:55801833ca09dec1a3b8e1ea1228c387ff4f0f49859496349b7a089d4d1c8e42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T19:55:12+09:00",
+          "def_hash": "sha256:55801833ca09dec1a3b8e1ea1228c387ff4f0f49859496349b7a089d4d1c8e42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-run-commit/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:33:41+09:00",
           "def_hash": "sha256:55801833ca09dec1a3b8e1ea1228c387ff4f0f49859496349b7a089d4d1c8e42",
           "evidence": {
             "script": "docs/daihon/state/scripts/spike-run-commit/s3-c2.sh",
