@@ -1,0 +1,19 @@
+{
+  "daihon": 2,
+  "id": "f-20261209-decision-merge-baseline-stuck-1",
+  "at": "2026-12-09T21:31:43.445+09:00",
+  "from": "watcher",
+  "kind": "stuck",
+  "summary": "止まっている: ページの判断で dev に入れた直しのあと、次の回が前の回で通ったチェックで判断待ちにならない（開発役が原因を台本の側と報告した: 準備の `kantoku watch --once --scenario session-handoff` が、見本で依存先の session-start/s1-c3 に記録が無いため「依存が満たされていない」と断り、s2-c3 のスクリプ…。食い違うチェック: s1-c1, s2-c1）",
+  "detail": "■ 止まっている: ページの判断で dev に入れた直しのあと、次の回が前の回で通ったチェックで判断待ちにならない（decision-merge-baseline）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない。食い違うチェック: s1-c1, s2-c1）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: 準備の `kantoku watch --once --scenario session-handoff` が、見本で依存先の session-start/s1-c3 に記録が無いため「依存が満たされていない」と断り、s2-c3 のスクリプトが置かれず手順の最初で止…\n    - 食い違うチェック（開発役の報告）: s1-c1, s2-c1\n\n■ 試したこと\n  1. 試行 1: 開発役（claude）が 準備の `kantoku watch --once --scenario session-handoff` が、見本で依存先の session-start/s1-c3 に記録が無いため「依存が満たされていない」と断り、s2-c3 のスクリプトが置かれず手順の最初で止まる（2 回目の… → だめ: 開発役が原因を台本の側と報告した: 準備の `kantoku watch --once --scenario session-handoff` が、見本で依存先の session-start/s1-c3 に記録が無いため「依存が満たされていない」と断り、s2-c3 のスクリプトが置かれず手順の最初で止まる（2 回目の …\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: 準備の `kantoku watch --once --scenario session-handoff` が、見本で依存先の session-start/s1-c3 に記録が無いため「依存が満たされていない」と断り、s2-c3 のスクリプトが置かれず手順の最初で止まる（2 回目の…（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - review-changes（Sakka が見せる今回の差分と、ペルソナとシナリオの 1 行だけを読む）は止めていない\n  - detail-soon（着手が近いシナリオだけ、Sakka に操作手順とチェックを書かせる）は止めていない\n  - judge-swap（判定モデルを設定で差し替え、同じ問いの判定ログで比べる）は止めていない\n\n相談: sakka consult --finding f-20261209-decision-merge-baseline-stuck-1\n",
+  "suggestion": "別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す（影響: 台本は変わらない。理由は次のタスクに載る） / 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る（影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオはない）",
+  "scenario": "decision-merge-baseline",
+  "kantoku_fix_stop": {
+    "cause": "script",
+    "checks": [
+      "s1-c1",
+      "s2-c1"
+    ],
+    "report": "準備の `kantoku watch --once --scenario session-handoff` が、見本で依存先の session-start/s1-c3 に記録が無いため「依存が満たされていない」と断り、s2-c3 のスクリプトが置かれず手順の最初で止まる（2 回目の `kantoku fix --enqueue` も依存とペルソナ two-machine-dev の未承認で断られる）。依存で止める動きは製品の決まりで、製品を直しても通らないので変更はしていない。準備に `--ignore-dependencies` を足すか、依存の記録やペルソナの承認を補うかを Sakka で決めてほしい"
+  }
+}

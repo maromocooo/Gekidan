@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:45:59+09:00",
+        "at": "2026-12-10T03:19:50+09:00",
         "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
@@ -31,8 +31,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -54,42 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T04:34:04+09:00",
-          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: cargo test の終了コードが 101（0 でない）（強いモデルの所見: 名義の無い環境で cargo test -p kantoku-cli --test watch_cli を打つと終了コード 101 で、watch_ignore_dependencies_verifies_blocked_scenarios_too と watch_v2_no_model_json_reports_checks_and_skips_unchanged_code が FAILED になった（watch_cli.rs:42 の補助の関数 git の中で git commit -qm base が失敗）。test result: FAILED. 4 passed; 2 failed）",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: cargo test の終了コードが 101（0 でない）\nNG: watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok の行が無い\nNG: watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok の行が無い\nNG: test result: ok. の行が無い\nNG: FAILED の行がある: test watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... FAILED test watch_ignore_dependencies_verifies_blocked_scenarios_too ... FAILED test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s \n\n---- watch_v2_no_model_json_reports_checks_and_skips_unchanged_code stdout ----\n\nthread 'watch_v2_no_model_json_reports_checks_and_skips_unchanged_code' (133984642) panicked at crates/kantoku-cli/tests/watch_cli.rs:42:5:\ngit [\"commit\", \"-qm\", \"base\"]\n\n---- watch_ignore_dependencies_verifies_blocked_scenarios_too stdout ----\n\nthread 'watch_ignore_dependencies_verifies_blocked_scenarios_too' (133984639) panicked at crates/kantoku-cli/tests/watch_cli.rs:42:5:\ngit [\"commit\", \"-qm\", \"base\"]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    watch_ignore_dependencies_verifies_blocked_scenarios_too\n    watch_v2_no_model_json_reports_checks_and_skips_unchanged_code\n\ntest result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s\n\nerror: test failed, to rerun pass `-p kantoku-cli --test watch_cli`"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:42:45+09:00",
-          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:54:54+09:00",
-          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -232,6 +196,83 @@
             "exit_code": 0,
             "log": "OK: 名義の無い環境で watch_cli のテストが通った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:45:59+09:00",
+          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:28:20+09:00",
+          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:26:06+09:00",
+          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:59:47+09:00",
+          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:09:58+09:00",
+          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:44:37+09:00",
+          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T03:05:56+09:00",
+          "def_hash": "sha256:76be90d92eb5497fc7bc3488f5dc8216c2458f03aa9b52be94f8952e540e65fa",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 名義の無い環境で watch_cli のテストが通った"
+          }
         }
       ]
     },
@@ -239,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:46:27+09:00",
+        "at": "2026-12-10T03:20:18+09:00",
         "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
@@ -264,8 +305,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -287,42 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T04:38:27+09:00",
-          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: cargo test の終了コードが 0 でない（101）（強いモデルの所見: 名義の無い環境で cargo test を打つと終了コード 101 で、watch_cli の 2 本（watch_v2_no_model_json_reports_checks_and_skips_unchanged_code・watch_ignore_dependencies_verifies_blocked_scenarios_too）が watch_cli.rs:42 の git commit -qm base で落ち、test result: FAILED と FAILED の行が出た（ほかの test result はどれも ok.））",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: cargo test の終了コードが 0 でない（101）\nNG: test result: ok. で始まらない test result: の行がある（test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s）\nNG: FAILED の行がある（test watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... FAILED）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:43:48+09:00",
-          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:55:22+09:00",
-          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -465,6 +470,83 @@
             "exit_code": 0,
             "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:46:27+09:00",
+          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:28:49+09:00",
+          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:26:34+09:00",
+          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:00:17+09:00",
+          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:10:26+09:00",
+          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:45:25+09:00",
+          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T03:06:45+09:00",
+          "def_hash": "sha256:9a437cea37da0e2b85185f83011dfbb2b0dae8905f0c6dee3682e03500bf16a7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 終了コード 0、test result: の行はどれも ok.、FAILED の行は無い"
+          }
         }
       ]
     },
@@ -472,12 +554,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:46:29+09:00",
+        "at": "2026-12-10T03:20:20+09:00",
         "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
           "exit_code": 0,
-          "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s",
+          "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -497,8 +579,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -520,30 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T04:44:23+09:00",
-          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
-          "evidence": {
-            "summary": "Kantoku/ の中で環境を変えずに cargo test -p kantoku-cli --test watch_cli を打つと終了コード 0 で、test result: ok. 6 passed; 0 failed の行が出て、FAILED の行は無かった（再実行用スクリプトも 2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
-            "exit_code": 0,
-            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:55:24+09:00",
-          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
-            "exit_code": 0,
-            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -686,6 +744,83 @@
             "exit_code": 0,
             "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:46:29+09:00",
+          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:28:50+09:00",
+          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:26:36+09:00",
+          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:00:19+09:00",
+          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:10:28+09:00",
+          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:45:27+09:00",
+          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T03:06:47+09:00",
+          "def_hash": "sha256:e1fc20fadad33eaeac4ea652f6efc26c21019347e6827eb02dbf19c7d2ab4055",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s1-c3.sh",
+            "exit_code": 0,
+            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running tests/watch_cli.rs (target/debug/build/kantoku-cli/f92c70ded0c151a5/out/watch_cli-f92c70ded0c151a5)\n\nrunning 6 tests\ntest watch_once_runs_without_a_database_and_skips_unchanged_code ... ok\ntest watch_once_without_a_script_reports_not_connected ... ok\ntest foreground_interval_loop_runs_until_stopped ... ok\ntest watch_ignore_dependencies_verifies_blocked_scenarios_too ... ok\ntest watch_v2_no_model_json_reports_checks_and_skips_unchanged_code ... ok\ntest interval_watch_is_taken_over_by_a_running_daemon ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s"
+          }
         }
       ]
     },
@@ -693,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:46:29+09:00",
+        "at": "2026-12-10T03:20:20+09:00",
         "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
@@ -718,8 +853,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -741,30 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T04:46:36+09:00",
-          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
-          "evidence": {
-            "summary": "Kantoku/crates のテストで git に commit させている 39 箇所は、どれも名義の環境変数 4 つ・-c user.name/user.email・テスト用リポジトリでの git config のどれかで名義を渡していて、watch_cli.rs の補助の関数 git も名義の環境変数 4 つを渡しており、漏れは無かった",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:55:24+09:00",
-          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
-            "exit_code": 0,
-            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -907,6 +1018,83 @@
             "exit_code": 0,
             "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:46:29+09:00",
+          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:28:51+09:00",
+          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:26:36+09:00",
+          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:00:19+09:00",
+          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:10:28+09:00",
+          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:45:28+09:00",
+          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T03:06:47+09:00",
+          "def_hash": "sha256:60dcd3d72933a05f9e50dc60a6e02bc2c844ea3f27a31ce577bd60a59398aaff",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c1.sh",
+            "exit_code": 0,
+            "log": "…es/kantoku-core/src/auto_merge.rs:421 sh のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:612 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/watch/snapshot.rs:665 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:415 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:447 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:450 git が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:484 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:491 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:505 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:510 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:525 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:528 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/workspace.rs:531 git_in が -c で名義を渡す\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:553 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/src/workers/worktree.rs:627 run のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/app_native_watch.rs:42 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/common/e2e.rs:217 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/phase1_capabilities.rs:48 git のリポジトリに git config で名義を設定\nOK Kantoku/crates/kantoku-core/tests/watch_redact.rs:50 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:79 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_snapshot.rs:319 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:56 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:297 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:472 git が env で名義を渡す\nOK Kantoku/crates/kantoku-core/tests/watch_v2.rs:952 git が env で名義を渡す\ncommit の箇所: 39 / 漏れ: 0\nwatch_cli.rs の補助の関数 git は名義を渡している"
+          }
         }
       ]
     },
@@ -914,7 +1102,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:46:30+09:00",
+        "at": "2026-12-10T03:20:21+09:00",
         "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
@@ -939,8 +1127,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -962,30 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T04:46:57+09:00",
-          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
-          "evidence": {
-            "summary": "リポジトリのルートで 2 つのコマンドを打つと、どちらの grep も 1 行も出さずに `ci=1` と `ignore=1` が出た（0701893 からの差分は crates/kantoku-cli/tests/watch_cli.rs の 5 行の追加だけで、.github の変更は無い）",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
-            "exit_code": 0,
-            "log": "ci=1\nignore=1"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:55:25+09:00",
-          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
-            "exit_code": 0,
-            "log": "ci=1\nignore=1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1128,6 +1292,83 @@
             "exit_code": 0,
             "log": "ci=1\nignore=1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:46:30+09:00",
+          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ci=1\nignore=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:28:51+09:00",
+          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ci=1\nignore=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:26:36+09:00",
+          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ci=1\nignore=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:00:19+09:00",
+          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ci=1\nignore=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:10:29+09:00",
+          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ci=1\nignore=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:45:28+09:00",
+          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ci=1\nignore=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T03:06:47+09:00",
+          "def_hash": "sha256:a39b7978a0b3faaa3f094e3d434541a8b97c73b9de174b5f49e1fd91844ac6ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ci=1\nignore=1"
+          }
         }
       ]
     },
@@ -1135,12 +1376,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:46:33+09:00",
-        "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
+        "at": "2026-12-10T03:20:24+09:00",
+        "def_hash": "sha256:6e3d1bff90b62e16e53e700a2afa4be07b682baa6908d05704ca2f4586135c0e",
         "evidence": {
           "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
           "exit_code": 0,
-          "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+937 行 / -70 行）",
+          "log": "ok: 0701893 のテスト 544 本の名前が全部残り、テストの中の assert の消し・期待の緩めは無い（許された日付の書き換え 2 つのみ）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1160,8 +1401,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1183,30 +1424,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T04:48:11+09:00",
-          "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
-          "evidence": {
-            "summary": "git -C Kantoku diff 0701893 -- crates は watch_cli.rs の補助の関数 git に名義の環境変数 4 つを足す +5 行だけで消えた行は無い。0701893 の #[test] の関数 544 本はどれも今も残っていて、assert の行を消す・期待を緩める変更は無い",
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
-            "exit_code": 0,
-            "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+5 行 / -0 行）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T04:55:28+09:00",
-          "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
-            "exit_code": 0,
-            "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+5 行 / -0 行）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1348,6 +1565,88 @@
             "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
             "exit_code": 0,
             "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+937 行 / -70 行）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:46:33+09:00",
+          "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
+            "exit_code": 0,
+            "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+937 行 / -70 行）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:28:55+09:00",
+          "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
+            "exit_code": 0,
+            "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+972 行 / -78 行）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:26:40+09:00",
+          "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
+            "exit_code": 0,
+            "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+1186 行 / -83 行）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T00:00:23+09:00",
+          "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
+            "exit_code": 0,
+            "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nOK: 0701893 のテストの名前は全部残っていて、差分に assert を消す・期待を緩める変更は無い（+1186 行 / -83 行）"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-10T02:10:32+09:00",
+          "def_hash": "sha256:d2daa04ebe79e36ced7b73dc0fac5799f31a944ad0a9499d367873c0d4c7aae9",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 差分で assert の行が消されている・書き換えられている: 8:-    assert!(p.contains(\"2026-12-09\"), \"{p}\");",
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
+            "exit_code": 1,
+            "log": "0701893 のテスト 544 本のうち、無くなったもの 0 本\nNG: 差分で assert の行が消されている・書き換えられている: 8:-    assert!(p.contains(\"2026-12-09\"), \"{p}\");"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-10T02:48:07+09:00",
+          "def_hash": "sha256:b76d8fae6ca3898be2c3898dbdac3f2411e1f937793159c59ae1d0cefaa95034",
+          "evidence": {
+            "summary": "0701893 のテスト 544 本の名前は全部残っている。消えた assert の行は agent_runs_cli.rs の 2026-12-09→2099-12-31 の許された 1 行だけで、ほかに期待を緩める変更（should_panic・ignore の追加を含む）は無い",
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
+            "exit_code": 0,
+            "log": "ok: 0701893 のテスト 544 本の名前が全部残り、assert の消し・期待の緩めは無い（許された日付の書き換えのみ）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-10T03:09:52+09:00",
+          "def_hash": "sha256:6e3d1bff90b62e16e53e700a2afa4be07b682baa6908d05704ca2f4586135c0e",
+          "evidence": {
+            "summary": "0701893 のテスト 544 本の名前は全部残り、テストの中で消えた行は許された日付の書き換え 2 つ（各 1 回）と、recheck.rs のテストで値を変えずに UnverifiedCheck::new に書き替えた 2 行だけで、assert の消し・期待の緩め・#[ignore]/#[should_panic] の追加は無い",
+            "script": "docs/daihon/state/scripts/kantoku-test-no-git-name/s2-c3.sh",
+            "exit_code": 0,
+            "log": "ok: 0701893 のテスト 544 本の名前が全部残り、テストの中の assert の消し・期待の緩めは無い（許された日付の書き換え 2 つのみ）"
           }
         }
       ]

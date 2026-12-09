@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:38+09:00",
+        "at": "2026-12-10T03:17:21+09:00",
         "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
           "exit_code": 0,
-          "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:38] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK",
+          "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 03:17:21] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -31,8 +31,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -54,61 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:26+09:00",
-          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-08 23:02:26] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:10+09:00",
-          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 00:39:10] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:29+09:00",
-          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 01:50:29] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:38+09:00",
-          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 02:20:38] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:53+09:00",
-          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 03:09:53] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +218,61 @@
             "exit_code": 0,
             "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:05:37] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:38+09:00",
+          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:38] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:00+09:00",
+          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 22:26:00] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:43+09:00",
+          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:23:43] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:24+09:00",
+          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:57:24] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:28+09:00",
+          "def_hash": "sha256:f84d0ad5a8649c19ee12ee94af73335662f826a8238e21d6c5fbfd6f8495fac2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c1.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 02:07:28] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n{\"c1\":{\"state\":\"passed\",\"by\":\"model\"},\"c2\":{\"state\":\"passed\",\"by\":\"human\"}}\nOK"
+          }
         }
       ]
     },
@@ -280,12 +280,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:39+09:00",
+        "at": "2026-12-10T03:17:22+09:00",
         "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
           "exit_code": 0,
-          "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:39] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/web/node_modules\nOK",
+          "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 03:17:21] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.h1ooecMAJl/try-wwe1/web/node_modules\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -305,8 +305,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -328,61 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:27+09:00",
-          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-08 23:02:27] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.V7a1rhxJjG/try-wwe1/web/node_modules\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:11+09:00",
-          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 00:39:11] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.4Inf6QbT8l/try-wwe1/web/node_modules\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:30+09:00",
-          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 01:50:30] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.QCpF942RV9/try-wwe1/web/node_modules\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:39+09:00",
-          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 02:20:38] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.l2B9RPDT38/try-wwe1/web/node_modules\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:54+09:00",
-          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
-            "exit_code": 0,
-            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 03:09:54] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.fAYBUNYgqp/try-wwe1/web/node_modules\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +492,61 @@
             "exit_code": 0,
             "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:05:38] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.nVPzOpIOQi/try-wwe1/web/node_modules\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:39+09:00",
+          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:39] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.SIBGr8OxNa/try-wwe1/web/node_modules\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:01+09:00",
+          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 22:26:01] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.8RTThIUBs9/try-wwe1/web/node_modules\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:44+09:00",
+          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:23:44] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.gg0NUJmVDP/try-wwe1/web/node_modules\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:25+09:00",
+          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:57:25] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.uuFU39fDcB/try-wwe1/web/node_modules\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:29+09:00",
+          "def_hash": "sha256:27412be1625870af5f311e520cbe007898cebd25125bcb3307f22cc7055a1026",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c2.sh",
+            "exit_code": 0,
+            "log": "--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 02:07:29] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n M daihon/scenarios.md\n M greeting.txt\n M notes.txt\n?? daihon/state/\nREADME の写しを置く場所: .tmp/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/.tmp\nREADME の写しを置く場所: .tools/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/.tools\nREADME の写しを置く場所: .worktrees/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/.worktrees\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots/<id>/ -> $TMPDIR//kantoku-snapshots\nREADME の写しを置く場所: node_modules/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/node_modules\nREADME の写しを置く場所: out/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/out\nREADME の写しを置く場所: prototypes/<id>/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/prototypes\nREADME の写しを置く場所: target/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/target\nREADME の写しを置く場所: target/release/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/target/release\nREADME の写しを置く場所: web/node_modules/ -> $TMPDIR/tmp.U3BfCYQF6t/try-wwe1/web/node_modules\nOK"
+          }
         }
       ]
     },
@@ -554,12 +554,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:40+09:00",
+        "at": "2026-12-10T03:17:23+09:00",
         "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
           "exit_code": 0,
-          "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:40] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"91273a5f39b831a1\",\"finished_at\":\"2026-12-09T11:43:40.964979+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T11:43:40.790022+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK",
+          "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 03:17:22] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"3c0ee8c71bee5089\",\"finished_at\":\"2026-12-09T18:17:23.080959+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T18:17:22.909488+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -579,8 +579,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -602,61 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:28+09:00",
-          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-08 23:02:28] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"b260536ba042a558\",\"finished_at\":\"2026-12-08T14:02:28.222659+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-08T14:02:28.045593+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:13+09:00",
-          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 00:39:12] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"3f6ea994ec5ab50d\",\"finished_at\":\"2026-12-08T15:39:13.014493+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-08T15:39:12.833686+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:31+09:00",
-          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 01:50:31] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"aac1dc59c96712f1\",\"finished_at\":\"2026-12-08T16:50:31.445127+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-08T16:50:31.267885+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:40+09:00",
-          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 02:20:39] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"bab636fe25c87ed2\",\"finished_at\":\"2026-12-08T17:20:40.106346+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-08T17:20:39.926087+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:55+09:00",
-          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
-            "exit_code": 0,
-            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 03:09:55] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"49d642c9f348579d\",\"finished_at\":\"2026-12-08T18:09:55.933823+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-08T18:09:55.754989+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +766,61 @@
             "exit_code": 0,
             "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:05:39] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"26fbed389687431b\",\"finished_at\":\"2026-12-09T11:05:39.221196+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T11:05:39.045640+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:40+09:00",
+          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:40] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"91273a5f39b831a1\",\"finished_at\":\"2026-12-09T11:43:40.964979+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T11:43:40.790022+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:02+09:00",
+          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 22:26:02] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"7073df3d380b70cd\",\"finished_at\":\"2026-12-09T13:26:02.288635+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T13:26:02.109123+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:45+09:00",
+          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:23:45] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"52c5340921af0056\",\"finished_at\":\"2026-12-09T14:23:45.367572+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T14:23:45.168612+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:26+09:00",
+          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:57:26] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"7921193ccf49d867\",\"finished_at\":\"2026-12-09T14:57:26.724129+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T14:57:26.554643+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:30+09:00",
+          "def_hash": "sha256:7c57fe4a3c53ec64c023ab71c188fdda01ec1978282004c19cbd012e5c709f50",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s1-c3.sh",
+            "exit_code": 0,
+            "log": "記録しました: hello/s1-c2 -> Passed（シナリオの状態: 作業中）\n--- watch1.out\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 02:07:30] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\nexit=0\n---\n--- kantoku watch --no-model --json\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"model_calls\":0,\"outcome\":\"ran\",\"report\":{\"details\":\"hello/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"exit_code\":null,\"fingerprint\":\"b0e3132133d4ae56\",\"finished_at\":\"2026-12-09T17:07:30.768295+00:00\",\"runner\":\"daihon-core\",\"scenario\":\"hello\",\"started_at\":\"2026-12-09T17:07:30.591776+00:00\",\"summary\":\"通った 0・落ちた 1（モデル呼び出し 0 回）\",\"trigger\":\"once\",\"verdict\":\"failed\",\"verify\":{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":1,\"recorded_by\":\"script\",\"result\":\"failed\",\"scenario\":\"hello\",\"script\":\"daihon/state/scripts/hello/s1-c1.sh\",\"summary\":\"再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"via\":\"script\"}],\"format_errors\":0,\"judge_calls\":0,\"model_calls\":0,\"no_model\":true,\"not_verified\":[],\"real_model_scripts\":0,\"script_version\":\"v2\",\"snapshot\":true,\"strong_calls\":0}},\"skipped_run\":false}\n---\noutcome: ran\ns1-c1 の state: failed\nOK"
+          }
         }
       ]
     },
@@ -828,12 +828,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:41+09:00",
+        "at": "2026-12-10T03:17:24+09:00",
         "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
           "exit_code": 0,
-          "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:41] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK",
+          "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 03:17:24] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -853,8 +853,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -876,61 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:29+09:00",
-          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-08 23:02:29] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:13+09:00",
-          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 00:39:13] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:32+09:00",
-          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 01:50:32] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:41+09:00",
-          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 02:20:41] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:56+09:00",
-          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 03:09:56] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1095,6 +1040,61 @@
             "exit_code": 0,
             "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:05:40] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:41+09:00",
+          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 20:43:41] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:03+09:00",
+          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 22:26:03] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:46+09:00",
+          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:23:46] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:27+09:00",
+          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-09 23:57:27] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:31+09:00",
+          "def_hash": "sha256:321ac2172b8a27dbf5920308b1abb433ddb507a0068f24fa68320f9efebd757e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n  │ 見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n[2026-12-10 02:07:31] 合格: 通った 1・落ちた 0（モデル呼び出し 1 回）\n    見張りの最中に作業中のフォルダが変わりました。結果は始めた時点の中身（写し）を確かめたものです。最中に変わった分は次の見張りで確かめ直します\n    hello/s1-c1: 通った — fake: greeting.txt が hi か見るスクリプトを書いた\n{\"counts\":{\"total\":2,\"passed\":0,\"failed\":0,\"pending\":1,\"stale\":1},\"stale_checks\":[\"s1-c1\"],\"s1c1\":{\"status\":\"stale\",\"record\":{\"state\":\"passed\",\"by\":\"model\"}}}\nOK"
+          }
         }
       ]
     },
@@ -1102,12 +1102,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:42+09:00",
+        "at": "2026-12-10T03:17:24+09:00",
         "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
           "exit_code": 0,
-          "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 20:43:42] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK",
+          "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-10 03:17:24] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1127,8 +1127,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1150,61 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:29+09:00",
-          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-08 23:02:29] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:14+09:00",
-          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 00:39:14] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:33+09:00",
-          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 01:50:32] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:41+09:00",
-          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 02:20:41] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:57+09:00",
-          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
-            "exit_code": 0,
-            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 03:09:57] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1369,6 +1314,61 @@
             "exit_code": 0,
             "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 20:05:40] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:42+09:00",
+          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 20:43:42] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:03+09:00",
+          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 22:26:03] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:47+09:00",
+          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 23:23:47] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:28+09:00",
+          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-09 23:57:28] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:32+09:00",
+          "def_hash": "sha256:104da784bc33d142f438b7e8623142a07e2c1fa7edf7def9b7c6673d791256cb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s3-c1.sh",
+            "exit_code": 0,
+            "log": "│ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n  │ hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\n[2026-12-10 02:07:32] 不合格: 通った 0・落ちた 0・エラー 1（モデル呼び出し 1 回）\n    hello/s1-c1: エラー — 強いモデルで確かめられませんでした: 強いモデル（cmd:fake.sh）がリポジトリのファイルを変えたため、結果を使いません: daihon/scenarios.md, notes.txt\ns1-c1: none\nnotes.txt:0\ndaihon/scenarios.md:0\n\nOK"
+          }
         }
       ]
     },
@@ -1376,12 +1376,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:43+09:00",
+        "at": "2026-12-10T03:17:25+09:00",
         "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
           "exit_code": 0,
-          "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-204343.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK",
+          "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261210-031725.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1401,8 +1401,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1424,61 +1424,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:30+09:00",
-          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
-            "exit_code": 0,
-            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261208-230230.log\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:15+09:00",
-          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
-            "exit_code": 0,
-            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-003915.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:33+09:00",
-          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
-            "exit_code": 0,
-            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-015033.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:42+09:00",
-          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
-            "exit_code": 0,
-            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-022042.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:58+09:00",
-          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
-            "exit_code": 0,
-            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-030958.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1643,6 +1588,61 @@
             "exit_code": 0,
             "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-200541.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:43+09:00",
+          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
+            "exit_code": 0,
+            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-204343.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:04+09:00",
+          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
+            "exit_code": 0,
+            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-222604.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:48+09:00",
+          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
+            "exit_code": 0,
+            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-232347.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:29+09:00",
+          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
+            "exit_code": 0,
+            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261209-235729.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:33+09:00",
+          "def_hash": "sha256:7877587ce4e8770e0ff05ddcd32a7a4dc3a1e9bba6dd25403664187390464c78",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c1.sh",
+            "exit_code": 0,
+            "log": "--- spike4.out\n先行調査 hello-box: 可（cmd:fake.sh）\n  問い: あいさつを試作の箱に置けるか？\n  根拠: fake: prototypes/hello-box/note.txt を書いた\n  合格条件: p1 満たした\n  試作の箱: prototypes/hello-box/\n  記録: daihon/state/spikes/hello-box.json\n  やりとり: .kantoku/spikes/hello-box/20261210-020733.log\n  commit していません: `.daihon.toml` に `[commit]` の表の `spikes = true` がありません。結果は記録済みです。\n    有効にするなら .daihon.toml に `[commit]` の表と `spikes = true` の 1 行を書く\n    自分で commit するコマンド: git add -- daihon/state/spikes/hello-box.json prototypes/hello-box/ && git commit -m \"kantoku spike run hello-box: go\" -- daihon/state/spikes/hello-box.json prototypes/hello-box/\nresult: go\nnote.txt\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 先行調査の最中に足したメモ\nOK"
+          }
         }
       ]
     },
@@ -1650,12 +1650,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:44+09:00",
+        "at": "2026-12-10T03:17:26+09:00",
         "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
           "exit_code": 0,
-          "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK",
+          "log": "--- rehearse5.out\n通し稽古 rh-20261210-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261210-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261210-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261210-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1675,8 +1675,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1698,61 +1698,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:31+09:00",
-          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
-            "exit_code": 0,
-            "log": "--- rehearse5.out\n通し稽古 rh-20261208-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261208-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261208-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261208-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:16+09:00",
-          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
-            "exit_code": 0,
-            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:34+09:00",
-          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
-            "exit_code": 0,
-            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:43+09:00",
-          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
-            "exit_code": 0,
-            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:59+09:00",
-          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
-            "exit_code": 0,
-            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1917,6 +1862,61 @@
             "exit_code": 0,
             "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:44+09:00",
+          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
+            "exit_code": 0,
+            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:05+09:00",
+          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
+            "exit_code": 0,
+            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:48+09:00",
+          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
+            "exit_code": 0,
+            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:29+09:00",
+          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
+            "exit_code": 0,
+            "log": "--- rehearse5.out\n通し稽古 rh-20261209-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261209-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261209-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261209-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:33+09:00",
+          "def_hash": "sha256:b952a650c362eaf3a87ce1f8384ae7f099a66143db7b1ffc24dd6867293971c7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c2.sh",
+            "exit_code": 0,
+            "log": "--- rehearse5.out\n通し稽古 rh-20261210-1（hello / ペルソナ dev / cmd:fake.sh）: 辿り着けた\n  fake: 辿り着けた\n  やりとり: .kantoku/rehearsals/hello/rh-20261210-1.log\nrehearsal: {\"outcome\":\"reached\",\"transcript\":\".kantoku/rehearsals/hello/rh-20261210-1.log\"}\ntranscript: .kantoku/rehearsals/hello/rh-20261210-1.log は作業中のフォルダから開ける\n==> notes.txt <==\n報告を追記\n\n==> daihon/scenarios.md <==\n- 通し稽古の最中に足したメモ\nOK"
+          }
         }
       ]
     },
@@ -1924,7 +1924,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:44+09:00",
+        "at": "2026-12-10T03:17:26+09:00",
         "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
@@ -1949,8 +1949,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1972,61 +1972,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:31+09:00",
-          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:16+09:00",
-          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:35+09:00",
-          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:43+09:00",
-          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:09:59+09:00",
-          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2191,6 +2136,61 @@
             "exit_code": 0,
             "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:44+09:00",
+          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:05+09:00",
+          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:49+09:00",
+          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:30+09:00",
+          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:34+09:00",
+          "def_hash": "sha256:2ef9a19aec790b6a7dcb181e2d462c21e802f09bf711d4ae36d576a80ad6313b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku: 強いモデルが台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\nls: daihon/state/spikes/hello-box.json: No such file or directory\nfake の行: 0\nOK"
+          }
         }
       ]
     },
@@ -2198,7 +2198,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:45+09:00",
+        "at": "2026-12-10T03:17:27+09:00",
         "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
@@ -2223,8 +2223,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -2246,61 +2246,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:32+09:00",
-          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
-            "exit_code": 0,
-            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:17+09:00",
-          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
-            "exit_code": 0,
-            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:35+09:00",
-          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
-            "exit_code": 0,
-            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:44+09:00",
-          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
-            "exit_code": 0,
-            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:10:00+09:00",
-          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
-            "exit_code": 0,
-            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2465,6 +2410,61 @@
             "exit_code": 0,
             "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:45+09:00",
+          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:06+09:00",
+          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:23:49+09:00",
+          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:30+09:00",
+          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:34+09:00",
+          "def_hash": "sha256:2501ff1bc4ce852a8505e375a4db6bd75aae3c22e4efac1c4db69b65ceb35961",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s4-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku: Yakusha が台本ディレクトリを変えたため、結果を使いません（写しの中の変更で、作業中のフォルダには持ち込んでいません）: daihon/scenarios.md\n通し稽古の記録の数: 0\nfake の行: 0\nOK"
+          }
         }
       ]
     },
@@ -2472,12 +2472,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:56+09:00",
+        "at": "2026-12-10T03:17:38+09:00",
         "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
           "exit_code": 0,
-          "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 20:43:56] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 62109 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
+          "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-10 03:17:38] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 10711 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -2497,8 +2497,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -2520,61 +2520,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:43+09:00",
-          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
-            "exit_code": 0,
-            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-08 23:02:43] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 97038 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:28+09:00",
-          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
-            "exit_code": 0,
-            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 00:39:28] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173:  1431 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:46+09:00",
-          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
-            "exit_code": 0,
-            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 01:50:46] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173:  1772 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:55+09:00",
-          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
-            "exit_code": 0,
-            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 02:20:55] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 75377 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:10:11+09:00",
-          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
-            "exit_code": 0,
-            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 03:10:11] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 15859 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2739,6 +2684,61 @@
             "exit_code": 0,
             "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 20:05:54] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 66965 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:56+09:00",
+          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
+            "exit_code": 0,
+            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 20:43:56] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 62109 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:17+09:00",
+          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
+            "exit_code": 0,
+            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 22:26:17] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 81820 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:24:01+09:00",
+          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
+            "exit_code": 0,
+            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 23:24:01] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 59657 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:42+09:00",
+          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
+            "exit_code": 0,
+            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-09 23:57:42] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 32787 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:46+09:00",
+          "def_hash": "sha256:8b20479098dec3839238285d3a9ead3794b59a0c879056338a32a92011e152eb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s5-c1.sh",
+            "exit_code": 0,
+            "log": "--- watch8.out（止めた見張り）\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: 強いモデル（cmd:fake.sh）に確かめさせています\n--- あとの見張り（モデルなし）\n[2026-12-10 02:07:46] 合格: 通った 0・落ちた 0・モデル待ち 1（モデル呼び出し 0 回）\n    hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\nexit=0\n---\ngit worktree list | wc -l: 1\ngit branch | wc -l: 1\ngit status --porcelain:\n\nREADME の写しを置く場所: $TMPDIR/kantoku-snapshots\nOK\n./docs/daihon/state/scripts/watch-while-editing/s5-c1.sh: line 173: 48381 Terminated: 15          WWE_HOLD=\"${H}\" KANTOKU_STRONG_MODEL=\"cmd:${T}/fake.sh\" kantoku watch --root . --once --scenario hello --force > \"${T}/watch8.out\" 2>&1\n  │ hello/s1-c1: 確かめています\n  │ hello/s1-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）"
+          }
         }
       ]
     },
@@ -2746,7 +2746,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-09T20:43:56+09:00",
+        "at": "2026-12-10T03:17:39+09:00",
         "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
         "evidence": {
           "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
@@ -2771,8 +2771,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -2794,61 +2794,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T23:02:44+09:00",
-          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T00:39:28+09:00",
-          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T01:50:47+09:00",
-          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T02:20:56+09:00",
-          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T03:10:11+09:00",
-          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
-            "exit_code": 0,
-            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3007,6 +2952,61 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-09T20:05:55+09:00",
+          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T20:43:56+09:00",
+          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T22:26:18+09:00",
+          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:24:01+09:00",
+          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T23:57:42+09:00",
+          "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 見張り・先行調査・通し稽古が、始めた時点の中身（commit していない変更を含む）の写しで走る\nOK: 最中に作業中のフォルダを変えてよい（人の記録・Sakka の書き換え・commit を待たなくてよい）\nOK: 結果は作業中のフォルダに書かれる\nOK: 最中に変わった分は次の見張りで確かめ直す\nOK: 強いモデルや Yakusha が自分で変えたときは今までどおり結果を使わない\nOK: 写しを置く場所\nOK: 写しの片づけ方（走り終えたら片づく）\nOK: 止めた見張りの写しは次の見張りで片づく"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T02:07:46+09:00",
           "def_hash": "sha256:cfa7c666872eee062809e7ce0e13812dfeed4d6ab8db7a8bebcf705c6686e3e3",
           "evidence": {
             "script": "docs/daihon/state/scripts/watch-while-editing/s6-c1.sh",
