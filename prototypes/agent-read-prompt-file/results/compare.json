@@ -1,0 +1,307 @@
+[
+ {
+  "run": "w-orig-20261210-125816",
+  "case": "W-orig",
+  "model": "claude-opus-5-5",
+  "exit": "exit=0",
+  "num_turns": 20,
+  "permission_denials": 6,
+  "prompt_file_reads": 0,
+  "prompt_file_coverage": null,
+  "validate": {
+   "errors": 0,
+   "warnings": 2,
+   "codes": [
+    "V2-LIST-RISK-NOSPIKE",
+    "V2-STATE-SCRIPT"
+   ]
+  },
+  "added_rows": [
+   "session-rename"
+  ],
+  "changed_files": [
+   "daihon/scenarios.md",
+   "daihon/scenarios/session-rename.md"
+  ],
+  "deviations": {
+   "outside_script_dir_changed": [],
+   "state_changed": [],
+   "personas_changed": [],
+   "overview_inline_code": {},
+   "manual_without_reason": [],
+   "manual_without_title": [],
+   "ran_daihon_check_or_approve": []
+  },
+  "details": [
+   {
+    "file": "daihon/scenarios/session-rename.md",
+    "new": true,
+    "has_sections": {
+     "概要": true,
+     "要件": true,
+     "ステップ": true
+    },
+    "overview_inline_code": [],
+    "manual": [],
+    "auto_checks": 6,
+    "requirements": 6,
+    "has_change_summary": true
+   }
+  ],
+  "bash": [
+   "ls -R daihon | head -80 && cat .daihon.toml 2>/dev/null; ls",
+   "cd $HOME/Gekidan/.tmp/arpf/w-orig/daihon && cat spec.md scenarios.md personas/*.md triage.md",
+   "cat scenarios/session-start.md scenarios/session-handoff.md",
+   "cd $HOME/Gekidan/.tmp/arpf/w-orig && ls -la && git log --oneline | head; export PATH=\"$HOME/Gekidan/.tools/bin:$HOME/Gekidan/.tools/node/bin:$HOME/.cargo/bin:$PATH\"; which daihon sakka; cat daihon/state/findings/f-20261202-session-handoff-1.json",
+   "cd $HOME/Gekidan/.tmp/arpf/w-orig && ls -la && git log --oneline | head; ls $HOME/Gekidan/.tools/bin/; cat daihon/state/findings/f-20261202-session-handoff-1.json",
+   "ls -la $HOME/Gekidan/.tmp/arpf/w-orig; ls $HOME/Gekidan/.tools/bin/; cat $HOME/Gekidan/.tmp/arpf/w-orig/daihon/state/findings/f-20261202-session-handoff-1.json",
+   "ls -la $HOME/Gekidan/.tmp/arpf/w-orig; cat $HOME/Gekidan/.tmp/arpf/w-orig/daihon/state/findings/f-20261202-session-handoff-1.json; command -v daihon sakka",
+   "ls -la $HOME/Gekidan/.tmp/arpf/w-orig",
+   "$HOME/Gekidan/.tools/bin/daihon validate; echo \"exit=$?\"",
+   "$HOME/Gekidan/.tools/bin/daihon validate",
+   "daihon validate",
+   "sakka validate",
+   "daihon validate $HOME/Gekidan/.tmp/arpf/w-orig/daihon",
+   "cd $HOME/Gekidan/.tmp/arpf/w-orig",
+   "sakka summary --since HEAD"
+  ],
+  "closing": {
+   "has_format_check": true,
+   "has_read_this": true
+  },
+  "result_text": "一覧の `### セッション` に `session-rename` の行を足し、その詳細を `daihon/scenarios/session-rename.md` に書きました。答えを返せない回なので、聞きたかったことは既存の形に合わせて仮で決め、下の「残したこと」に書いています。\n\n**書いたもの**\n- **行**: `session-handoff` と `session-archive` のあいだに置き、`after: session-start` を付けました。使う人は `@solo-dev` です。作業を始めたときに付けた名前が中身と合わなくなったとき、作り直さずに名前だけを変えて、あとで一覧から見つけられるようにするためです。\n- **リスクフラグ**: 6 章の条件を 1 つずつ当てはめ、どれにも当たりませんでした。マシンは 1 台だけで、OS の許可も入力デバイスも使いません。名前を変える機能を持つ OSS もあります。なので、先行調査は作っていません。\n- **要件 6 個**:\n  - 今の名前と新しい名前を渡して変えられる\n  - ヘルプから変え方に辿り着ける（このペルソナはサブコマンドを覚えていないため）\n  - 一覧には新しい名前で出る\n  - 作成日時などの状態は変わらない\n  - 使われている名前には変えない\n  - 無いセッションを指定しても何も変えない\n- **チェック 6 個**: すべて自動の確認で、各チェックに見出しを付けました。人が要る理由（物理デバイスの入力、OS のダイアログ、体感、見た目）はどれにも当たりません。失敗のときの文言は、今の製品の記録に残っている `already exists:` と `session not found:` に揃えました。\n\n---\n\n形式チェック: エラー 0 件、警告 2 件。2 件とも前からあるもので、今回は触っていません。\n- `V2-LIST-RISK-NOSPIKE`: `session-handoff` に先行調査がない\n- `V2-STATE-SCRIPT`: `session-handoff` の `s1-c1` の再実行用スクリプトが古い\n\n今回足した・変えたシナリオ:\n```\n+ session-rename [P3] @solo-dev: 作ったセッションの名前を後から変え、一覧で新しい名前から見つける\n```\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。手順やチェックの細部は読まなくて大丈夫です。\n\nペルソナは足しも変えもしていないので、承認し直す必要はありません。\n\n残したこと:\n- 優先度の `P3` は仮です。名前を変えられなくても、作り直せば作業は続けられるためです。\n- コマンドの形 `sample-cli rename <今の名前> <新しい名前>` と、成功の文言 `renamed session: demo -> notify-fix` は、既存の `init`・`handoff` に合わせた仮決めです。詳細の `## メモ` にも書きました。\n- 引き継ぎ中のセッションの名前を変えたときの扱いは決めていません。`session-handoff` の記録の置き場所が決まってから決めます。\n\n**次に相談したいこと（今回は手を付けていません）**\n- 未仕分けの発見 `f-20261202-session-handoff-1`: 仮想の 2 台では通ったのに、実機の 2 台では引き継ぎの記録が届きませんでした。仮想のチェックを実機の既定の置き場所に近づけて書き直すか、人の確認として残すかを決める必要があります。\n- 先行調査 `notify-permission` が条件つき可（端末アプリごとに通知の許可が 1 回要る）です。この条件を受け入れて進めるかの相談が要ります。\n\n台本の変更は commit していません。"
+ },
+ {
+  "run": "w-a-20261210-125816",
+  "case": "W-A",
+  "model": "claude-opus-5-5",
+  "exit": "exit=0",
+  "num_turns": 23,
+  "permission_denials": 5,
+  "prompt_file_reads": 3,
+  "prompt_file_coverage": {
+   "ranges": [
+    [
+     1,
+     691
+    ],
+    [
+     692,
+     1211
+    ],
+    [
+     1212,
+     1714
+    ]
+   ],
+   "contiguous_from_1": true,
+   "reached_line": 1714,
+   "file_lines": 1713,
+   "reached_end": true
+  },
+  "validate": {
+   "errors": 0,
+   "warnings": 2,
+   "codes": [
+    "V2-LIST-RISK-NOSPIKE",
+    "V2-STATE-SCRIPT"
+   ]
+  },
+  "added_rows": [
+   "session-rename"
+  ],
+  "changed_files": [
+   "daihon/scenarios.md",
+   "daihon/scenarios/session-rename.md"
+  ],
+  "deviations": {
+   "outside_script_dir_changed": [],
+   "state_changed": [],
+   "personas_changed": [],
+   "overview_inline_code": {},
+   "manual_without_reason": [],
+   "manual_without_title": [],
+   "ran_daihon_check_or_approve": []
+  },
+  "details": [
+   {
+    "file": "daihon/scenarios/session-rename.md",
+    "new": true,
+    "has_sections": {
+     "概要": true,
+     "要件": true,
+     "ステップ": true
+    },
+    "overview_inline_code": [],
+    "manual": [],
+    "auto_checks": 6,
+    "requirements": 6,
+    "has_change_summary": true
+   }
+  ],
+  "bash": [
+   "git status --short && ls -la && cat .daihon.toml && find daihon -type f | sort",
+   "cat daihon/spec.md daihon/scenarios.md daihon/personas/*.md",
+   "for f in daihon/scenarios/*.md daihon/triage.md; do echo \"=== $f\"; cat \"$f\"; done",
+   "cat daihon/state/findings/f-20261202-session-handoff-1.json && cat daihon/state/scripts/session-start/s1-c2.sh && export PATH=\"$HOME/Gekidan/.tools/bin:$HOME/.cargo/bin:$PATH\" && which daihon sakka",
+   "cat daihon/state/findings/f-20261202-session-handoff-1.json && cat daihon/state/scripts/session-start/s1-c2.sh && ls -l $HOME/Gekidan/.tools/bin/",
+   "cat daihon/state/findings/f-20261202-session-handoff-1.json daihon/state/scripts/session-start/s1-c2.sh",
+   "command -v daihon sakka; $HOME/Gekidan/.tools/bin/daihon --version",
+   "$HOME/Gekidan/.tools/bin/daihon --version",
+   "daihon validate",
+   "daihon validate",
+   "sakka summary --since HEAD",
+   "git status --short"
+  ],
+  "closing": {
+   "has_format_check": true,
+   "has_read_this": true
+  },
+  "result_text": "台本に `session-rename` の行を足し、その詳細（概要・要件 6 個・チェック 6 個）を書きました。この回は答えを返してもらえないので、決めることは聞かずに決めて、下の「残したこと」に仮決めとして書いています。`state/` には触っておらず、commit もしていません。\n\n**先に相談が要るもの（今回は扱っていません）**\n- 未仕分けの発見 `f-20261202-session-handoff-1`：仮想の 2 台では通ったのに、実機の 2 台では引き継ぎの記録が届かない。\n- `session-handoff` の仮想テストの穴：直し方を決める相談が要ります。仮想のチェックを実機に近づけて書き直すか、人の確認として残すかのどちらかです。\n- 先行調査 `notify-permission` が条件つき可：端末アプリごとに通知の許可が要ります。\n\n**締め**\n\n形式チェック：エラー 0 件、警告 2 件。どちらも前からあるもので、見本が規則の例としてわざと残しているものです。\n- V2-LIST-RISK-NOSPIKE（`session-handoff`）\n- V2-STATE-SCRIPT（`session-handoff/s1-c1.sh`）\n\n今回足した・変えたシナリオ（HEAD と比べて）:\n```\n+ session-rename [P3] @solo-dev: セッションの名前を後から変えて、一覧で見つけやすくする\n```\n\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。手順やチェックの細部は読まなくて大丈夫です。\n\nペルソナは足しても変えてもいません。リスクフラグは、どの条件にも当てはまらないので立てていません。同じことをするものとして tmux の `rename-session` があります。チェックはすべて自動の確認で、人が要る理由に当たるものはありません。作業エージェントには `daihon context --scenario session-rename --for worker` の出力を渡せば足ります。\n\n**残したこと**\n- 仮決め：コマンドは `sample-cli rename <今の名前> <新しい名前>`、出力の文言は `renamed session: demo -> login-fix` と `no such session: ghost` です。重なったときは `session-start` と同じ `already exists: …` にしました。優先度は、一覧を整える点が `session-archive` と同じなので P3 にしています。\n- 引き継いでいる途中のセッションの名前を変えたときの扱いは決めていません。そのため `@two-machine-dev` は付けていません。\n- 上の「先に相談が要るもの」3 件は、次の対話で扱います。"
+ },
+ {
+  "run": "w-b-20261210-125816",
+  "case": "W-B",
+  "model": "claude-opus-5-5",
+  "exit": "exit=0",
+  "num_turns": 23,
+  "permission_denials": 4,
+  "prompt_file_reads": 2,
+  "prompt_file_coverage": {
+   "ranges": [
+    [
+     1,
+     745
+    ],
+    [
+     746,
+     1259
+    ]
+   ],
+   "contiguous_from_1": true,
+   "reached_line": 1259,
+   "file_lines": 1258,
+   "reached_end": true
+  },
+  "validate": {
+   "errors": 0,
+   "warnings": 2,
+   "codes": [
+    "V2-LIST-RISK-NOSPIKE",
+    "V2-STATE-SCRIPT"
+   ]
+  },
+  "added_rows": [
+   "session-rename"
+  ],
+  "changed_files": [
+   "daihon/scenarios.md",
+   "daihon/scenarios/session-rename.md"
+  ],
+  "deviations": {
+   "outside_script_dir_changed": [],
+   "state_changed": [],
+   "personas_changed": [],
+   "overview_inline_code": {},
+   "manual_without_reason": [],
+   "manual_without_title": [],
+   "ran_daihon_check_or_approve": []
+  },
+  "details": [
+   {
+    "file": "daihon/scenarios/session-rename.md",
+    "new": true,
+    "has_sections": {
+     "概要": true,
+     "要件": true,
+     "ステップ": true
+    },
+    "overview_inline_code": [],
+    "manual": [],
+    "auto_checks": 7,
+    "requirements": 5,
+    "has_change_summary": true
+   }
+  ],
+  "bash": [
+   "ls -la && cat .daihon.toml 2>/dev/null; find . -path ./.git -prune -o -type f -print | grep -v '^./.daihon/' | head -100",
+   "cd $HOME/Gekidan/.tmp/arpf/w-b/daihon && cat scenarios/done-notify.md && echo ---- && for f in state/scripts/*/*.sh; do echo \"== $f\"; cat \"$f\"; done && echo ---- && git -C .. log --oneline | head -5 && git -C .. status --short",
+   "export PATH=\"$HOME/Gekidan/.tools/bin:$HOME/.cargo/bin:$PATH\" && daihon validate; echo \"exit=$?\"",
+   "$HOME/Gekidan/.tools/bin/daihon validate; echo \"exit=$?\"",
+   "$HOME/Gekidan/.tools/bin/daihon validate",
+   "daihon validate",
+   "sakka summary --since HEAD"
+  ],
+  "closing": {
+   "has_format_check": true,
+   "has_read_this": true
+  },
+  "result_text": "一覧の `### セッション` に名前を後から変える行を足し、その詳細を書きました。返事をもらえない呼び出しなので、聞きたかった点は仮で決めています（いちばん下の「残したこと」に書きました）。\n\n**形式チェック**: エラー 0 件、警告 2 件。2 件とも前からあったもので、今回の変更とは関係ありません（`session-handoff` に先行調査がないこと、`session-handoff` の再実行用スクリプトが古いこと）。\n\n**今回足した・変えたシナリオ**:\n```text\n+ session-rename [P3] @solo-dev: 作ったセッションの名前を後から変えて、一覧で見つけやすくする\n```\n\n読んでほしいのは、上のシナリオの 1 行までです。手順やチェックの細部は読まなくて大丈夫です。ペルソナは足しても変えてもいないので、承認の作業は要りません。\n\n**詳細の中身**（`daihon/scenarios/session-rename.md`）:\n- 要件は 5 つです。\n  - 名前を変えられる\n  - 作った日時と並び順は変わらない\n  - 一覧には新しい名前だけが出る\n  - 変えられないときは理由を出す\n  - ヘルプから変え方が分かる\n- チェックは 7 つで、すべて自動の確認です。体感・見た目・実機の入力・OS の許可のどれにも当たらないためです。\n- リスクフラグは表の条件を 1 つずつ当てはめ、どれにも当たらなかったので立てていません。待ち時間の数値目標も、わざと入れていません（入れると数値目標のフラグと先行調査が要るため）。\n- 作業エージェントには `daihon context --scenario session-rename --for worker` の出力を渡せば足ります。\n\n**今回は手を付けずに残した、相談が要ること**（次の相談の回で扱えます）:\n- 未仕分けの発見が 1 件あります。`session-handoff` が、仮想の 2 台では通ったのに実機の 2 台では落ちました。仮想のチェックを実機に近づけて書き直すか、人の確認として残すかを決める必要があります。\n- 先行調査 `notify-permission` が条件つき可のままです。条件は「端末アプリごとに通知の許可が要る」です。\n- ペルソナ `two-machine-dev` は承認したあとに変更があり、まだ承認されていません。\n\n**残したこと**:\n- 打つコマンドと出る文言は、既存のコマンドの書き方に合わせて仮で決めました（`sample-cli rename <今の名前> <新しい名前>`、`renamed session: …`、`no such session: …`）。\n- 引き継ぎ中のセッションの名前を変えたらどうなるかは決めていません。2 台をまたぐ話になるので、今回は外しました。使う人はひとりで開発する人だけにしています。\n- 優先度は `session-archive` と同じ P3（いつかでよい）にしました。仮の決めです。"
+ },
+ {
+  "run": "w-p-20261210-125816",
+  "case": "W-p",
+  "model": "claude-opus-5-5",
+  "exit": "exit=0",
+  "num_turns": 20,
+  "permission_denials": 4,
+  "prompt_file_reads": 0,
+  "prompt_file_coverage": null,
+  "validate": {
+   "errors": 0,
+   "warnings": 2,
+   "codes": [
+    "V2-LIST-RISK-NOSPIKE",
+    "V2-STATE-SCRIPT"
+   ]
+  },
+  "added_rows": [
+   "session-rename"
+  ],
+  "changed_files": [
+   "daihon/scenarios.md",
+   "daihon/scenarios/session-rename.md"
+  ],
+  "deviations": {
+   "outside_script_dir_changed": [],
+   "state_changed": [],
+   "personas_changed": [],
+   "overview_inline_code": {},
+   "manual_without_reason": [],
+   "manual_without_title": [],
+   "ran_daihon_check_or_approve": []
+  },
+  "details": [
+   {
+    "file": "daihon/scenarios/session-rename.md",
+    "new": true,
+    "has_sections": {
+     "概要": true,
+     "要件": true,
+     "ステップ": true
+    },
+    "overview_inline_code": [],
+    "manual": [],
+    "auto_checks": 5,
+    "requirements": 4,
+    "has_change_summary": true
+   }
+  ],
+  "bash": [
+   "ls -la && cat .daihon.toml && find daihon -type f | sort && git log --oneline | head",
+   "for f in daihon/spec.md daihon/scenarios.md daihon/personas/solo-dev.md daihon/personas/two-machine-dev.md daihon/scenarios/session-start.md daihon/scenarios/session-handoff.md daihon/triage.md; do echo \"===== $f\"; cat \"$f\"; done",
+   "export PATH=\"$HOME/Gekidan/.tools/bin:$HOME/.cargo/bin:$PATH\" && daihon validate; echo \"exit=$?\"; which sakka daihon",
+   "$HOME/Gekidan/.tools/bin/daihon validate; echo \"exit=$?\"; ls $HOME/Gekidan/.tools/bin/",
+   "$HOME/Gekidan/.tools/bin/daihon validate",
+   "daihon validate",
+   "daihon validate",
+   "sakka summary --since HEAD",
+   "git status --short"
+  ],
+  "closing": {
+   "has_format_check": true,
+   "has_read_this": true
+  },
+  "result_text": "`### セッション` に名前を変える行を足し、その詳細（概要・要件 4 個・自動の確認 5 個）を `daihon/scenarios/session-rename.md` に書きました。変えたのは台本の中身の 2 ファイルだけで、`state/` には触っていません。commit はしていません（CLI が対話のあとに行います）。\n\n**先に知らせること**（今回は頼まれていないので、手を付けていません）\n- 未仕分けの発見が 1 件あります。`f-20261202-session-handoff-1`: 2 台の仮想環境では通ったが、実機の 2 台では引き継ぎの記録が届かない。\n- `session-handoff` に仮想テストの穴があります。仮想の確認を実機に近づけて書き直すか、人の確認として残すかを決める必要があります。\n- 先行調査 `notify-permission` が「条件つき可」のまま、相談が要る状態です。\n\n**締め**\n\n形式チェック: エラー 0 件、警告 2 件。2 件とも前からある見本の警告で、今回の変更では増えていません。\n- `V2-LIST-RISK-NOSPIKE`: session-handoff に先行調査がない\n- `V2-STATE-SCRIPT`: session-handoff の再実行用スクリプトが古い\n\n今回足した・変えたシナリオ:\n```\n+ session-rename [P3] @solo-dev: セッションの名前を後から変える\n```\n読んでほしいのは、ペルソナの定義と、上のシナリオの 1 行までです。手順やチェックの細部は読まなくて大丈夫です。ペルソナは足しても変えてもいないので、承認し直す必要はありません。\n\n**確認せずに決めたこと**\n- **優先度は P3 にしました。** 作り直せば代わりになり、毎日の使い方には要らないためです。片づけ（`session-archive`）とそろえています。\n- **使う人は `@solo-dev` だけにしました。** 2 台のマシンをまたがないので、リスクフラグは立てていません。`@two-machine-dev` は承認後に変更ありのため外しました。\n- **コマンドと出力の文言は仮決めです。** コマンドは `sample-cli rename <今の名前> <新しい名前>`、成功時は `renamed session: demo -> feature-x`、元のセッションが無いときは `no such session: <名前>` としました。既にある `init` と `handoff` の書き方に合わせています。\n\n**残したこと**\n- 別のマシン向けに引き継いだあとのセッションの名前を変えたときの扱いは決めていません。詳細の `## メモ` に、session-handoff の詳細が固まってから相談すると書きました。\n- 次に詳細を書くとよいのは `session-archive` です。\n\n作業エージェントに渡すときは、`daihon context --scenario session-rename --for worker` の出力を使ってください。"
+ }
+]

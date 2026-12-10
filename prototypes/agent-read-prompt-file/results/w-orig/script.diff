@@ -1,0 +1,13 @@
+diff --git a/daihon/scenarios.md b/daihon/scenarios.md
+index 0cd08cf..d4c0240 100644
+--- a/daihon/scenarios.md
++++ b/daihon/scenarios.md
+@@ -9,6 +9,8 @@
+ - `session-handoff` [P0] @two-machine-dev: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する
+   - risk: multi-machine
+   - after: session-start
++- `session-rename` [P3] @solo-dev: 作ったセッションの名前を後から変え、一覧で新しい名前から見つける
++  - after: session-start
+ - `session-archive` [P3] @solo-dev @two-machine-dev: 終わったセッションを片づけて、一覧を短く保つ
+   - after: session-start
+ 

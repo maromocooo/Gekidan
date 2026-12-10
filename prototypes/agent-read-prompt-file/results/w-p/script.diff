@@ -1,0 +1,13 @@
+diff --git a/daihon/scenarios.md b/daihon/scenarios.md
+index 0cd08cf..066bef8 100644
+--- a/daihon/scenarios.md
++++ b/daihon/scenarios.md
+@@ -11,6 +11,8 @@
+   - after: session-start
+ - `session-archive` [P3] @solo-dev @two-machine-dev: 終わったセッションを片づけて、一覧を短く保つ
+   - after: session-start
++- `session-rename` [P3] @solo-dev: セッションの名前を後から変える
++  - after: session-start
+ 
+ ### 知らせと呼び出し
+ - `done-notify` [P1] @solo-dev: 長い作業が終わったら、デスクトップの通知で知る

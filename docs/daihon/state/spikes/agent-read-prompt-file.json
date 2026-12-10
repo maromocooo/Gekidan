@@ -1,0 +1,26 @@
+{
+  "daihon": 2,
+  "spike": "agent-read-prompt-file",
+  "result": "conditional",
+  "by": "model",
+  "actor": "claude",
+  "at": "2026-12-10T13:03:51+09:00",
+  "def_hash": "sha256:472bb298cd1e87d8a6f9708fd84f51c784a134c7d319571920f6270df1eab871",
+  "conditions": "形 A・B とも p1〜p3・p5〜p10 が通った。オーナーが形を選び（勧めは A）、対話の起動はオーナーが p4（行 sakka-prompt-in-file の s5-c1）で確かめる。短い文には「最後の行まで、1 回で読みきれなければ分けて読む」を必ず入れる（1 回目の読みは道具の上限で切られ、モデルに返る文には知らせが無いため）",
+  "criteria": {
+    "p1": "met",
+    "p10": "met",
+    "p2": "met",
+    "p3": "met",
+    "p4": "untested",
+    "p5": "met",
+    "p6": "met",
+    "p7": "met",
+    "p8": "met",
+    "p9": "met"
+  },
+  "evidence": {
+    "summary": "どちらの形でも、1 回目の Read は記録の欄に truncatedByTokenCap: true が付き、A は 691 行・B は 745 行で切られた（モデルに返った文に知らせは無い）。モデルは offset と limit で続きを読み、範囲はつながっていた。codex 0.173.0・agy 1.5.26 のヘルプに、システムの指示に載せる専用の旗は無い。記録は prototypes/agent-read-prompt-file/results/ にある"
+  },
+  "box": "prototypes/agent-read-prompt-file/"
+}
