@@ -1,0 +1,11 @@
+{
+  "daihon": 2,
+  "id": "f-20261211-kantoku-agent-prompt-input-1",
+  "at": "2026-12-11T08:08:20+09:00",
+  "from": "spike",
+  "kind": "spike-result",
+  "summary": "先行調査 kantoku-agent-prompt-input は条件つき可: codex-cli 0.173.0 の exec --help に「[PROMPT] を省くか - で stdin から読む」とある。agy 1.5.26 の --help で stdin に触れているのは「--input-format stream-json（1 行 1 つの NDJSON）」だけ。どちらにも、頼みを…",
+  "detail": "問い: Kantoku が組み込みのエージェントを非対話で起こすとき、131072 バイトより大きい頼みを引数に載せずに（標準入力で、または 32768 バイト以下に分けたファイルと短い文で）渡すと、Claude Code は確認を出さずに頼みの最後まで受け取って答え、codex と agy にも同じ渡し方がヘルプに見えるか？\n結果: 条件つき可\n根拠: codex-cli 0.173.0 の exec --help に「[PROMPT] を省くか - で stdin から読む」とある。agy 1.5.26 の --help で stdin に触れているのは「--input-format stream-json（1 行 1 つの NDJSON）」だけ。どちらにも、頼みをファイルから読む旗は無い。\n条件: codex と agy は本物の CLI で確かめていない（ヘルプだけ。README にそう書いた）。試したのは macOS だけで、Linux では試していない。agy は、標準入力から読むとヘルプにあるのが 1 行 1 つの JSON（--input-format stream-json）だけなので、標準入力の形（A）を選ぶなら agy だけ包み方が変わる。どのエージェントも同じ形にするなら、分けたファイルと短い文（B）にする。\n試作の箱: prototypes/kantoku-agent-prompt-input/",
+  "suggestion": "- 標準入力で受け取れないエージェントがあれば、どのエージェントも分けたファイルと短い文（#91 の A2 と同じ形）にする（エージェントごとに渡し方を変えない） / - 分けたファイルが 32768 バイトでも切られるなら、線を下げる（たとえば 16384 バイト。ファイルが増えるだけで形は同じ） / - どちらの形も通らなければ、頼みの大きさに上限を置き、超えたら起こす前に止めて理由を出す（範囲を縮める。頼みが大きいときは起こせないまま）",
+  "spike": "kantoku-agent-prompt-input"
+}

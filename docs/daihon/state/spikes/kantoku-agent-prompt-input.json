@@ -1,0 +1,21 @@
+{
+  "daihon": 2,
+  "spike": "kantoku-agent-prompt-input",
+  "result": "conditional",
+  "by": "model",
+  "actor": "claude",
+  "at": "2026-12-11T08:08:20+09:00",
+  "def_hash": "sha256:81375db82ad9e832235a2d32aa9eb67f22fe95b0d08229e0d83c745eae3c21d9",
+  "conditions": "codex と agy は本物の CLI で確かめていない（ヘルプだけ。README にそう書いた）。試したのは macOS だけで、Linux では試していない。agy は、標準入力から読むとヘルプにあるのが 1 行 1 つの JSON（--input-format stream-json）だけなので、標準入力の形（A）を選ぶなら agy だけ包み方が変わる。どのエージェントも同じ形にするなら、分けたファイルと短い文（B）にする。",
+  "criteria": {
+    "p1": "met",
+    "p2": "met",
+    "p3": "met",
+    "p4": "met",
+    "p5": "untested"
+  },
+  "evidence": {
+    "summary": "codex-cli 0.173.0 の exec --help に「[PROMPT] を省くか - で stdin から読む」とある。agy 1.5.26 の --help で stdin に触れているのは「--input-format stream-json（1 行 1 つの NDJSON）」だけ。どちらにも、頼みをファイルから読む旗は無い。"
+  },
+  "box": "prototypes/kantoku-agent-prompt-input/"
+}
