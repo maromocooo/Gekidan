@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:02+09:00",
+        "at": "2026-12-10T18:30:33+09:00",
         "def_hash": "sha256:f25579a7e2490ea8d5d9be1ac4a882aedca40bf20efee9ff49398d718abb0b42",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c1.sh",
           "exit_code": 0,
-          "log": "kantoku watch exit=1\ns2-c2 記録=なし\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163102.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163102.sh\n通った: s2-c2.sh は置かれず記録も passed ではない。出力に伏せ字の当たった行と残した下書きの場所が出て、下書きに見出しと元の行が残っている",
+          "log": "kantoku watch exit=1\ns2-c2 記録=なし\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-183032.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-183032.sh\n通った: s2-c2.sh は置かれず記録も passed ではない。出力に伏せ字の当たった行と残した下書きの場所が出て、下書きに見出しと元の行が残っている",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,32 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T16:26:02+09:00",
-          "def_hash": "sha256:526a1f0973ab6492643b9e0b2608abc79484d0f0bdba8c51d81396ca27f720a4",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out.txt の s2-c2 を含む行に P=~/w が無い（強いモデルの所見: FAKE_MODE=abspath で見張ると s2-c2.sh は置かれず記録も passed ではなく、出力に someone も出ないが、s2-c2 の行は「絶対パスが入っている（置かなかった）」だけで、伏せ字の当たった行 P=~/w も残した下書きの場所も出ず、写しの .kantoku/ にも下書きが残っていない）",
-            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c1.sh",
-            "exit_code": 1,
-            "log": "kantoku watch exit=1\ns2-c2 記録=なし\nNG: out.txt の s2-c2 を含む行に P=~/w が無い\n残した下書き=なし\nNG: out.txt の s2-c2 を含む行に、drafts・rerun・lint 以外の .kantoku/verify/…sh の場所が無い\n--- out.txt の s2-c2 を含む行\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: エラー — 再実行用スクリプトに絶対パス（ホームディレクトリ・一時フォルダ・リポジトリのルート）が入っている（置かなかった。次の見張りで強いモデルに書き直させる）\n    session-start/s2-c2: エラー — 再実行用スクリプトに絶対パス（ホームディレクトリ・一時フォルダ・リポジトリのルート）が入っている（置かなかった。次の見張りで強いモデルに書き直させる）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T16:36:16+09:00",
-          "def_hash": "sha256:f25579a7e2490ea8d5d9be1ac4a882aedca40bf20efee9ff49398d718abb0b42",
-          "evidence": {
-            "summary": "abspath の偽物で kantoku watch を走らせると、s2-c2.sh は置かれず記録も passed ではなかった。出力の s2-c2 の行に伏せ字の `P=~/w` と残した下書き `.kantoku/verify/unplaced/session-start/s2-c2-<日時>.sh` が出て、その下書きに見出しの行と元の絶対パスの行が残り、出力に `someone` は出なかった（モデルなしで 2 回走らせ、2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch exit=1\ns2-c2 記録=なし\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261209-163616.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261209-163616.sh\n通った: s2-c2.sh は置かれず記録も passed ではない。出力に伏せ字の当たった行と残した下書きの場所が出て、下書きに見出しと元の行が残っている"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -277,6 +251,28 @@
             "exit_code": 0,
             "log": "kantoku watch exit=1\ns2-c2 記録=なし\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-154642.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-154642.sh\n通った: s2-c2.sh は置かれず記録も passed ではない。出力に伏せ字の当たった行と残した下書きの場所が出て、下書きに見出しと元の行が残っている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:02+09:00",
+          "def_hash": "sha256:f25579a7e2490ea8d5d9be1ac4a882aedca40bf20efee9ff49398d718abb0b42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=1\ns2-c2 記録=なし\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163102.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163102.sh\n通った: s2-c2.sh は置かれず記録も passed ではない。出力に伏せ字の当たった行と残した下書きの場所が出て、下書きに見出しと元の行が残っている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:09+09:00",
+          "def_hash": "sha256:f25579a7e2490ea8d5d9be1ac4a882aedca40bf20efee9ff49398d718abb0b42",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=1\ns2-c2 記録=なし\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-173809.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-173809.sh\n通った: s2-c2.sh は置かれず記録も passed ではない。出力に伏せ字の当たった行と残した下書きの場所が出て、下書きに見出しと元の行が残っている"
+          }
         }
       ]
     },
@@ -284,12 +280,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:03+09:00",
+        "at": "2026-12-10T18:30:34+09:00",
         "def_hash": "sha256:f74f44f08693b3aa5110dd926ed5848d7fd17f460053c479d8bcc841699f66ec",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c2.sh",
           "exit_code": 0,
-          "log": "kantoku watch exit=1\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s1-c3-20261210-163103.sh\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163103.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163103.sh\n通った: s2-c2.sh は置かれず、out.json に残した下書きの場所が出て、その下書きに見出しと if then の行が残っている",
+          "log": "kantoku watch exit=1\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s1-c3-20261210-183033.sh\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-183034.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-183034.sh\n通った: s2-c2.sh は置かれず、out.json に残した下書きの場所が出て、その下書きに見出しと if then の行が残っている",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -332,32 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T16:26:56+09:00",
-          "def_hash": "sha256:beb68ee9db95ef6dc1163b30eacfa1b3ec5152492839cce2e25a49bb7de2955a",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out.json に、drafts・rerun・lint 以外の .kantoku/verify/…sh の場所が無い（強いモデルの所見: FAKE_MODE=badsyntax の kantoku watch --json は 2 回の書き直しで打ち切り、s2-c2.sh は置かれなかった。しかし out.json に .kantoku/verify/ で始まる下書きの場所が無く、写しの .kantoku/ の下にも下書きのファイルが残っていない）",
-            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c2.sh",
-            "exit_code": 1,
-            "log": "…ear unexpected token `then' / 5 行目（bash -n の文法の検査）: スクリプト: line 5: `if then'\",\"via\":\"model\"},{\"check\":\"s2-c2\",\"result\":\"error\",\"rewrites_exhausted\":{\"drafts\":[\"検査に引っかかった: 5 行目（bash -n の文法の検査）: スクリプト: line 5: syntax error near unexpected token `then' / 5 行目（bash -n の文法の検査）: スクリプト: line 5: `if then'\",\"検査に引っかかった: 5 行目（bash -n の文法の検査）: スクリプト: line 5: syntax error near unexpected token `then' / 5 行目（bash -n の文法の検査）: スクリプト: line 5: `if then'\",\"検査に引っかかった: 5 行目（bash -n の文法の検査）: スクリプト: line 5: syntax error near unexpected token `then' / 5 行�\n--- err.txt の末尾\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: 据え置き — 確かめ直さない（判定: no re-verification needed (P(yes)=0.20)）\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: 強いモデルが書いたスクリプトが検査に引っかかったため、置かずに書き直させています（1 回目）: 5 行目（bash -n の文法の検査）: スクリプト: line 5: syntax error near unexpected token `then' / 5 行目（bash -n の文法の検査）: スクリプト: line 5: `if then'\n  │ session-start/s2-c2: 強いモデルが書いたスクリプトが検査に引っかかったため、置かずに書き直させています（2 回目）: 5 行目（bash -n の文法の検査）: スクリプト: line 5: syntax error near unexpected token `then' / 5 行目（bash -n の文法の検査）: スクリプト: line 5: `if then'\n  │ session-start/s2-c2: 強いモデルが書いたスクリプトが、2 回書き直させても検査に通らなかったため、書き直しを打ち切りました（置かない）: 5 行目（bash -n の文法の検査）: スクリプト: line 5: syntax error near unexpected token `then' / 5 行目（bash -n の文法の検査）: スクリプト: line 5: `if then'\n  │ session-start/s2-c2: エラー — 強いモデルが書いたスクリプトが、2 回書き直させても検査に通らなかったため置かなかった（通ったにしない）: 5 行目（bash -n の文法の検査）: スクリプト: line 5: syntax error near unexpected token `then' / 5 行目（bash -n の文法の検査）: スクリプト: line 5: `if then'\n  │ session-start/s1-c3: 書き直しを打ち切ったため詰まりの知らせを出した（$TMPDIR/tmp.5GXB0J662g/w/.kantoku/notifications.jsonl、sakka consult --finding f-20261209-session-start-stuck-1）\n  │ session-start/s2-c2: 書き直しを打ち切ったため詰まりの知らせを出した（$TMPDIR/tmp.5GXB0J662g/w/.kantoku/notifications.jsonl、sakka consult --finding f-20261209-session-start-stuck-2）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T16:37:20+09:00",
-          "def_hash": "sha256:f74f44f08693b3aa5110dd926ed5848d7fd17f460053c479d8bcc841699f66ec",
-          "evidence": {
-            "summary": "badsyntax の偽物で kantoku watch --json を走らせると s2-c2.sh は置かれず、out.json に s1-c3 と s2-c2 の下書きの場所（.kantoku/verify/unplaced/session-start/…）が出て、s2-c2 の下書きのファイルに見出しの行と `if then` の行が残っていた（モデルなしで 2 回走らせ、2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku watch exit=1\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s1-c3-20261209-163720.sh\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261209-163720.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261209-163720.sh\n通った: s2-c2.sh は置かれず、out.json に残した下書きの場所が出て、その下書きに見出しと if then の行が残っている"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -554,6 +524,28 @@
             "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c2.sh",
             "exit_code": 0,
             "log": "kantoku watch exit=1\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s1-c3-20261210-154643.sh\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-154643.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-154643.sh\n通った: s2-c2.sh は置かれず、out.json に残した下書きの場所が出て、その下書きに見出しと if then の行が残っている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:03+09:00",
+          "def_hash": "sha256:f74f44f08693b3aa5110dd926ed5848d7fd17f460053c479d8bcc841699f66ec",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=1\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s1-c3-20261210-163103.sh\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163103.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-163103.sh\n通った: s2-c2.sh は置かれず、out.json に残した下書きの場所が出て、その下書きに見出しと if then の行が残っている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:11+09:00",
+          "def_hash": "sha256:f74f44f08693b3aa5110dd926ed5848d7fd17f460053c479d8bcc841699f66ec",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-reject-keep-draft/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=1\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s1-c3-20261210-173810.sh\n下書きの場所の候補=.kantoku/verify/unplaced/session-start/s2-c2-20261210-173811.sh\n残した下書き=.kantoku/verify/unplaced/session-start/s2-c2-20261210-173811.sh\n通った: s2-c2.sh は置かれず、out.json に残した下書きの場所が出て、その下書きに見出しと if then の行が残っている"
           }
         }
       ]
