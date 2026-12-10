@@ -1,6 +1,7 @@
 //! `gekidan answer <プロジェクトの名前> ...`: `gekidan ask` で返ってきた質問に答える。
 //!
 //! - `--id <質問の id> --yes|--no|--text <文> [--by owner|proxy]` で 1 つの質問に答える（`--by` を省くと本人）。
+//!   `--text -`（`--text=-`）なら、答えの文を標準入力から読む（末尾の改行だけを除き、シェルに通さずそのまま渡す）。
 //! - `<答えのファイル>`（sakka-answer の `answers` の配列）をそのまま渡して、いくつもの質問にまとめて答える。
 //! - `--session` を省くと、`sakka sessions --json` で残っている質問にその id を持つ問答を使う
 //!   （当たる問答が 2 つ以上なら、問答の id を出して断る）。
@@ -33,6 +34,12 @@ pub const ANSWER_HELP: &str = "\
 
 gekidan ask で返ってきた質問に答える。Sakka（sakka answer）が前の問答を踏まえて台本の続きを書く。
   --yes / --no / --text <文>   答え（どれか 1 つ）。--text は「その他」の答えとして文を渡す
+  --text -（--text=- も同じ）  答えの文を標準入力から読む。末尾の改行だけを除き、途中の改行や記号・引用符・
+                               バッククォートはそのまま答えになる（シェルに通さない）。標準入力が空のときは断る。
+                               引用符つきのヒアドキュメントで渡すと、文の中の記号を気にしなくてよい:
+                                 gekidan answer app --id q1 --text - <<'EOF'
+                                 名前は 40 文字までにする（$ や ` や \"…\" もそのまま）
+                                 EOF
   --by owner|proxy             本人の答えか、代理の答えか（省くと owner＝本人。DAIHON_AGENT があるときは proxy）
   --session <問答の id>        省くと、残っている質問にその id を持つ問答を使う（2 つ以上当たれば断る）
 答えのファイルは sakka answer と同じ JSON（answers の配列に id・answer（yes・no・other）・text・by）で、
@@ -77,8 +84,44 @@ fn by_error(by: &str) -> String {
     format!("--by は owner（本人）か proxy（代理）にしてください（いまは「{by}」）")
 }
 
+/// `--text -`（`--text=-`）のときの、標準入力の印。
+const STDIN_MARK: &str = "-";
+
+/// 標準入力から答えの文を読む（`--text -` のとき）。
+fn read_stdin() -> Result<String, String> {
+    use std::io::Read;
+    let mut s = String::new();
+    std::io::stdin()
+        .read_to_string(&mut s)
+        .map_err(|e| format!("--text - の答えの文が標準入力から読めません: {e}"))?;
+    Ok(s)
+}
+
+/// 標準入力から読んだ答えの文を整える（末尾の改行だけを除き、途中の改行や記号はそのまま）。
+/// 空か、空白と改行だけなら `Err`。
+fn stdin_text(raw: &str) -> Result<String, String> {
+    let text = raw.trim_end_matches(['\n', '\r']);
+    if text.trim().is_empty() {
+        return Err(
+            "--text - の答えの文が標準入力にありません（標準入力が空か、空白と改行だけです）。\
+             答えの文を標準入力で渡してください（例: gekidan answer <プロジェクトの名前> --id <質問の id> --text - <<'EOF'）"
+                .into(),
+        );
+    }
+    Ok(text.to_string())
+}
+
 /// 引数を読む。`Ok(None)` は使い方の表示。形の合わない答えは `Err`（どの道具も呼ばない）。
+/// `--text -` のときは、引数の形を確かめてから標準入力を読む。
 pub fn parse_args(args: &[String]) -> Result<Option<AnswerArgs>, String> {
+    parse_args_with(args, read_stdin)
+}
+
+/// `parse_args` の中身。`stdin` は `--text -` のときだけ、引数の形を確かめたあとに 1 回呼ぶ。
+pub fn parse_args_with(
+    args: &[String],
+    stdin: impl FnOnce() -> Result<String, String>,
+) -> Result<Option<AnswerArgs>, String> {
     let mut json = false;
     let mut id: Option<String> = None;
     let mut by: Option<String> = None;
@@ -172,16 +215,20 @@ pub fn parse_args(args: &[String]) -> Result<Option<AnswerArgs>, String> {
                     return Err(by_error(b));
                 }
             }
-            let (answer, text) = match marks.as_slice() {
+            let (answer, mut text) = match marks.as_slice() {
                 [] => return Err(format!(
                     "質問 {id} への答えがありません。--yes・--no・--text <文> のどれか 1 つを付けてください"
                 )),
                 [one] => one.clone(),
                 _ => return Err(format!(
-                    "答えは 1 つだけにしてください（--yes・--no・--text が {} つ付いています）",
+                    "答えは 1 つだけにしてください（--yes・--no・--text・--text - が {} つ付いています）",
                     marks.len()
                 )),
             };
+            // --text -: 答えの文を標準入力から読む（文はシェルに通さず、そのまま渡す）
+            if answer == "other" && text == STDIN_MARK {
+                text = stdin_text(&stdin()?)?;
+            }
             if answer == "other" && text.trim().is_empty() {
                 return Err("--text のあとに答えの文を書いてください".into());
             }
@@ -754,6 +801,52 @@ mod tests {
         let a = parse_args(&strings(&["app", "a.json"])).unwrap().unwrap();
         assert_eq!(a.form, Form::File("a.json".into()));
         assert!(parse_args(&strings(&["--help"])).unwrap().is_none());
+    }
+
+    #[test]
+    fn text_dash_reads_stdin_as_is() {
+        let raw = "名前は 40 文字まで $(touch x) `touch y` \"二重\" '一重'\n2 行め\n";
+        for flag in [vec!["--text", "-"], vec!["--text=-"]] {
+            let mut args = strings(&["app", "--id", "q1"]);
+            args.extend(strings(&flag));
+            let a = parse_args_with(&args, || Ok(raw.to_string()))
+                .unwrap()
+                .unwrap();
+            assert_eq!(
+                a.form,
+                Form::One {
+                    id: "q1".into(),
+                    answer: "other".into(),
+                    text: "名前は 40 文字まで $(touch x) `touch y` \"二重\" '一重'\n2 行め".into(),
+                    by: None
+                }
+            );
+        }
+        // 空・空白と改行だけは、標準入力の理由で断る
+        for empty in ["", "  \n\n", "\n"] {
+            let e = parse_args_with(&strings(&["app", "--id", "q1", "--text", "-"]), || {
+                Ok(empty.to_string())
+            })
+            .unwrap_err();
+            assert!(e.contains("標準入力"), "{e}");
+        }
+        // ほかの答えの印と一緒なら、標準入力を読まずに断る
+        for bad in [
+            vec!["app", "--id", "q1", "--text", "-", "--yes"],
+            vec!["app", "--id", "q1", "--no", "--text=-"],
+            vec!["app", "--id", "q1", "--text", "-", "--text", "x"],
+            vec!["app", "a.json", "--text", "-"],
+        ] {
+            let e = parse_args_with(&strings(&bad), || panic!("標準入力を読んだ: {bad:?}"));
+            assert!(e.is_err(), "{bad:?}");
+        }
+        // 引数の --text <文> は今までどおり（標準入力は読まない）
+        let a = parse_args_with(&strings(&["app", "--id", "q1", "--text", "a-b"]), || {
+            panic!("標準入力を読んだ")
+        })
+        .unwrap()
+        .unwrap();
+        assert!(matches!(a.form, Form::One { ref text, .. } if text == "a-b"));
     }
 
     #[test]

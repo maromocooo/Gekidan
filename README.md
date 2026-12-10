@@ -181,7 +181,16 @@ gekidan answer my-app answers.json                           # answer several qu
 gekidan answer my-app --id q1 --yes --session <session> --json
 ```
 
+To pass the answer on standard input, use `--text -` (`--text=-` is the same). A quoted here-document (`<<'EOF'`) keeps `$`, backquotes and quotes as they are, so you do not have to escape anything:
+
+```bash
+gekidan answer my-app --id q1 --text - <<'EOF'
+Up to 40 characters. $HOME, `backquotes`, "double" and 'single' quotes stay as typed.
+EOF
+```
+
 - Give exactly one of `--yes`, `--no` or `--text <words>`. `--by owner` (the default) means the answer is the owner's own; `--by proxy` marks it as given on the owner's behalf, and Sakka sees it that way.
+- With `--text -` the answer is read from standard input. Only the trailing newline is removed; newlines in the middle, symbols, quotes and backquotes are passed to Sakka as they are, and the words never go through a shell. Everything else works as with `--text <words>` (`--by`, `--session`, `--json`, proxy answers with `DAIHON_AGENT`, the queue, and answers held while the daemon is running). An empty standard input (or only spaces and newlines), or `--text -` together with `--yes`, `--no` or `--text <words>`, is refused without starting Sakka's agent and without changing anything; the reason for an empty input names standard input.
 - The answers file is the same JSON as for `sakka answer`: an `answers` array, each with `id` (the question id), `answer` (`yes`, `no` or `other`), `text` (required for `other`) and `by` (`owner` or `proxy`). It is passed to Sakka as it is.
 - Without `--session`, it uses the session that still has a question with that id (`sakka sessions --json`). If two or more sessions match, it lists their ids and refuses; pick one with `--session <session>`.
 - It runs `sakka answer --session <session> --json` once. When no question is left (`questions` is empty) and no persona waits for approval (`approvals` is empty), it queues the scenarios added or changed in that session, including those from earlier rounds (`kantoku fix --enqueue <scenario> --root <folder>`, reason `build`). With `{"enqueue": "review"}` in `config.json` nothing is queued. Because `sakka sessions` keeps only the latest round, the front door also keeps the lines of every round in `GEKIDAN_HOME/sessions/<project>/<session>.json`.
