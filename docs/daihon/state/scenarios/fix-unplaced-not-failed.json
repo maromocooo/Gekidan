@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:12+09:00",
+        "at": "2026-12-10T18:30:43+09:00",
         "def_hash": "sha256:fd8367aa88980d32fb33301241f83bee646512956f192940c5706378f792b675",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c1.sh",
           "exit_code": 0,
-          "log": "kantoku fix exit=1\n下書きの場所=.kantoku/verify/unplaced/session-start/s1-c3-20261210-163110.sh\n通った: s1-c3 は落ちたではなく置かれなかったとして出て、下書きの場所と、それを見る次の一手が出た",
+          "log": "kantoku fix exit=1\n下書きの場所=.kantoku/verify/unplaced/session-start/s1-c3-20261210-183040.sh\n通った: s1-c3 は落ちたではなく置かれなかったとして出て、下書きの場所と、それを見る次の一手が出た",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T18:44:40+09:00",
-          "def_hash": "sha256:8fc5f3a018c8d581b187434dd2fd15600216135c2f0b5a2bc119e950bf181cf6",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: session-start/s1-c3 を含む行に、「確かめられなかった」「再実行用スクリプトが置かれなかった」と、ファイルのある .kantoku/verify/…sh の場所をそろえて持つものが無い（強いモデルの所見: kantoku fix は「判定: merge しない」で終わり、下書きも残ったが、s1-c3 の行が「エラー: …置かなかった」のままで「確かめられなかった」「再実行用スクリプトが置かれなかった」が無く、判定の行が s1-c3 と「落ち」を両方含み、次の一手も「強いモデルを使える打ち方」のままで .kantoku/verify/ が無い）",
-            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c1.sh",
-            "exit_code": 1,
-            "log": "…「次の一手:」で始まる行に「強いモデルを使える打ち方」がある\n--- out.txt（末尾）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 通った\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 初めて通ったので、続けてもう 1 回走らせました（2 回目も通った）\n  │ session-handoff/s2-c1: 通った — 初めて通ったので、続けてもう 1 回走らせ、2 回目も通った\n  │ done-notify/s1-c2: 確かめています\n  │ done-notify/s1-c2: 通った\n  │ done-notify/s1-c3: 確かめています\n  │ done-notify/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ done-notify/s2-c1: 確かめています\n  │ done-notify/s2-c1: 通った\n  │ hotkey-resume/s1-c2: 確かめています\n  │ hotkey-resume/s1-c2: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ hotkey-resume/s2-c1: 確かめています\n  │ hotkey-resume/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n`session-start` に落ちている auto のチェックはありません\n検証待ちのチェックが確かめられないまま残っています（s1-c3: エラー — 再実行用スクリプトに絶対パス（ホームディレクトリ・一時フォルダ・リポジトリのルート）が入っているため、2 回書き直させても置かなかった（通ったにしない）: 絶対パスが当たった行（伏せ字）: 5 行目: P=~/w（置かなかった下書きを残した…）: session-start/s1-c3\nsession-start: 開発役は呼んでいません（検証待ちを確かめるには、強いモデルを使える打ち方で kantoku fix --scenario session-start）\n台本全体をモデルなしで見張り直しました（通った 6・落ちた 0・モデルが要る 6・モデル呼び出し 0 回）\n  修正ループのあいだに落ちるようになったチェック: 無し\n  前から落ちていたチェック: 無し\n  修正ループのあいだに人が記録したもの: 無し\n  確かめるのにモデルが要るチェック: 6 件（再実行用スクリプトがない・古いので落ちたに数えない。id の一覧は --json の needs_model）\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-start/s1-c3: エラー: 再実行用スクリプトに絶対パス（ホームディレクトリ・一時フォルダ・リポジトリのルート）が入っているため、2 回書き直させても置かなかった（通ったにしない）: 絶対パスが当たった行（伏せ字）: 5 行目: P=~/w（置かなかった下書きを残した場所: .kantoku/verify/unplaced/session-start/s1-c3-20261209-184438.sh ）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-start/s1-c1, session-start/s1-c2, session-start/s2-c1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n次の一手: 強いモデルを使える打ち方で kantoku fix --scenario session-start --yes を打ち直して、検証待ちを確かめる\n判定: merge しない（名指しした session-start の検証待ち（session-start/s1-c3）が残っていて、確かめていない。担当の session-start に落ちている auto のチェックはなく、ほかに落ちているチェックはない）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -268,6 +255,28 @@
             "exit_code": 0,
             "log": "kantoku fix exit=1\n下書きの場所=.kantoku/verify/unplaced/session-start/s1-c3-20261210-154650.sh\n通った: s1-c3 は落ちたではなく置かれなかったとして出て、下書きの場所と、それを見る次の一手が出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:12+09:00",
+          "def_hash": "sha256:fd8367aa88980d32fb33301241f83bee646512956f192940c5706378f792b675",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix exit=1\n下書きの場所=.kantoku/verify/unplaced/session-start/s1-c3-20261210-163110.sh\n通った: s1-c3 は落ちたではなく置かれなかったとして出て、下書きの場所と、それを見る次の一手が出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:20+09:00",
+          "def_hash": "sha256:fd8367aa88980d32fb33301241f83bee646512956f192940c5706378f792b675",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix exit=1\n下書きの場所=.kantoku/verify/unplaced/session-start/s1-c3-20261210-173817.sh\n通った: s1-c3 は落ちたではなく置かれなかったとして出て、下書きの場所と、それを見る次の一手が出た"
+          }
         }
       ]
     },
@@ -275,12 +284,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:16+09:00",
+        "at": "2026-12-10T18:30:47+09:00",
         "def_hash": "sha256:e412a3ebc20f77062a5f7b87dbdc5c61b07e22b101e4eec568853a77e67a1361",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c2.sh",
           "exit_code": 0,
-          "log": "kantoku fix exit=1\nunplaced=true\ndraft=.kantoku/verify/unplaced/session-start/s1-c3-20261210-163114.sh\n通った: unverified の session-start/s1-c3 に unplaced: true と、写しの下にある下書きの場所が入っていた",
+          "log": "kantoku fix exit=1\nunplaced=true\ndraft=.kantoku/verify/unplaced/session-start/s1-c3-20261210-183044.sh\n通った: unverified の session-start/s1-c3 に unplaced: true と、写しの下にある下書きの場所が入っていた",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -323,19 +332,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T18:45:51+09:00",
-          "def_hash": "sha256:e412a3ebc20f77062a5f7b87dbdc5c61b07e22b101e4eec568853a77e67a1361",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: unverified の session-start/s1-c3 の unplaced が true でない: null（強いモデルの所見: kantoku fix --json の unverified の session-start/s1-c3 の項目は check と reason だけで、unplaced も draft も無い（jq では null）。下書きの場所（.kantoku/verify/unplaced/…sh）は reason の文の中にしか出ていない）",
-            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c2.sh",
-            "exit_code": 1,
-            "log": "kantoku fix exit=1\nunplaced=null\nNG: unverified の session-start/s1-c3 の unplaced が true でない: null\ndraft=null\nNG: unverified の session-start/s1-c3 の draft が .kantoku/verify/ で始まり .sh で終わらない: null\n--- out.json の unverified\n[{\"check\":\"session-start/s1-c3\",\"reason\":\"エラー: 再実行用スクリプトに絶対パス（ホームディレクトリ・一時フォルダ・リポジトリのルート）が入っているため、2 回書き直させても置かなかった（通ったにしない）: 絶対パスが当たった行（伏せ字）: 5 行目: P=~/w（置かなかった下書きを残した場所: .kantoku/verify/unplaced/session-start/s1-c3-20261209-184548.sh ）\"}]"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -534,6 +530,28 @@
             "exit_code": 0,
             "log": "kantoku fix exit=1\nunplaced=true\ndraft=.kantoku/verify/unplaced/session-start/s1-c3-20261210-154654.sh\n通った: unverified の session-start/s1-c3 に unplaced: true と、写しの下にある下書きの場所が入っていた"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:16+09:00",
+          "def_hash": "sha256:e412a3ebc20f77062a5f7b87dbdc5c61b07e22b101e4eec568853a77e67a1361",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix exit=1\nunplaced=true\ndraft=.kantoku/verify/unplaced/session-start/s1-c3-20261210-163114.sh\n通った: unverified の session-start/s1-c3 に unplaced: true と、写しの下にある下書きの場所が入っていた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:24+09:00",
+          "def_hash": "sha256:e412a3ebc20f77062a5f7b87dbdc5c61b07e22b101e4eec568853a77e67a1361",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix exit=1\nunplaced=true\ndraft=.kantoku/verify/unplaced/session-start/s1-c3-20261210-173821.sh\n通った: unverified の session-start/s1-c3 に unplaced: true と、写しの下にある下書きの場所が入っていた"
+          }
         }
       ]
     },
@@ -541,7 +559,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:26+09:00",
+        "at": "2026-12-10T18:30:57+09:00",
         "def_hash": "sha256:62883bc6e47cdcf067dca6819d4577419f2aef198b42afe274149c1d910c2fa5",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c1.sh",
@@ -771,6 +789,26 @@
             "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:26+09:00",
+          "def_hash": "sha256:62883bc6e47cdcf067dca6819d4577419f2aef198b42afe274149c1d910c2fa5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:34+09:00",
+          "def_hash": "sha256:62883bc6e47cdcf067dca6819d4577419f2aef198b42afe274149c1d910c2fa5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -778,7 +816,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:44+09:00",
+        "at": "2026-12-10T18:31:14+09:00",
         "def_hash": "sha256:e7be5b594de6466eeb31bd02d5c9a5dcb0c8a883c6267132e730a89016c09aa8",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c2.sh",
@@ -1020,6 +1058,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T15:47:24+09:00",
+          "def_hash": "sha256:e7be5b594de6466eeb31bd02d5c9a5dcb0c8a883c6267132e730a89016c09aa8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 仕分けるまで runs_today は 1 のまま、仕分けたあと 2 になった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:44+09:00",
+          "def_hash": "sha256:e7be5b594de6466eeb31bd02d5c9a5dcb0c8a883c6267132e730a89016c09aa8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 仕分けるまで runs_today は 1 のまま、仕分けたあと 2 になった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:51+09:00",
           "def_hash": "sha256:e7be5b594de6466eeb31bd02d5c9a5dcb0c8a883c6267132e730a89016c09aa8",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s2-c2.sh",
@@ -1543,7 +1603,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:59+09:00",
+        "at": "2026-12-10T18:31:15+09:00",
         "def_hash": "sha256:a45dd3065e4fb6cf1af89fe374998289defefce9c307eb2c4b84b40de8028f4a",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s4-c1.sh",
@@ -1768,6 +1828,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T15:47:40+09:00",
+          "def_hash": "sha256:a45dd3065e4fb6cf1af89fe374998289defefce9c307eb2c4b84b40de8028f4a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s4-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:59+09:00",
+          "def_hash": "sha256:a45dd3065e4fb6cf1af89fe374998289defefce9c307eb2c4b84b40de8028f4a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s4-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:52+09:00",
           "def_hash": "sha256:a45dd3065e4fb6cf1af89fe374998289defefce9c307eb2c4b84b40de8028f4a",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-unplaced-not-failed/s4-c1.sh",

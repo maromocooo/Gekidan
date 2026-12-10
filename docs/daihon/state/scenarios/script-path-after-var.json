@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T16:31:05+09:00",
+        "at": "2026-12-10T18:30:36+09:00",
         "def_hash": "sha256:1c589c8089e447812e1ab31ddce0fedb1aefeacc0ddec4be73c44a3995e8eac7",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-path-after-var/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T17:16:00+09:00",
-          "def_hash": "sha256:1c589c8089e447812e1ab31ddce0fedb1aefeacc0ddec4be73c44a3995e8eac7",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: s2-c2 が passed になっていない（記録: なし、出力: error）（強いモデルの所見: s2-c2 の下書き（`\"${d}/home/…\"`・`\"$(cd …)/Users/…\"`）が `}` と `)` のあとでも絶対パスとして当たり、置かれず passed にもならない（s2-c3 は期待どおり当たって置かれず、プロンプトの数 1 も合っている））",
-            "script": "docs/daihon/state/scripts/script-path-after-var/s1-c1.sh",
-            "exit_code": 1,
-            "log": "kantoku watch exit=1\ns2-c2 記録=なし 出力=error\nNG: s2-c2 が passed になっていない（記録: なし、出力: error）\nNG: daihon/state/scripts/session-start/s2-c2.sh が置かれていない\ns2-c2 のプロンプトの数=1\ns2-c3 記録=なし\n--- s2-c2・s2-c3 を含む行（先頭 20 行）\n{\"checks\":[{\"check\":\"s1-c1\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c1.sh\",\"via\":\"script\"},{\"check\":\"s1-c2\",\"exit_code\":0,\"recorded_by\":\"script\",\"result\":\"passed\",\"scenario\":\"session-start\",\"script\":\"daihon/state/scripts/session-start/s1-c2.sh\",\"via\":\"script\"},{\"check\":\"s1-c3\",\"exit_code\":0,\"recorded_by\":\"mod\n  │ session-start/s2-c2: 確かめています\n  │ session-start/s2-c2: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c2: エラー — 再実行用スクリプトに絶対パス（ホームディレクトリ・一時フォルダ・リポジトリのルート）が入っている（置かなかった。次の見張りで強いモデルに書き直させる）（置かなかった下書きを残した場所: .kantoku/verify/unplaced/session-start/s2-c2-20261209-171600.sh 。絶対パスが当たった行（伏せ字）: 6 行目: mkdir -p \"${d}~\" \"$(cd \"$d\" && pwd)~\"）\n  │ session-start/s2-c3: 確かめています\n  │ session-start/s2-c3: 強いモデル（cmd:sh）に確かめさせています\n  │ session-start/s2-c3: エラー — 再実行用スクリプトに絶対パス（ホームディレクトリ・一時フォルダ・リポジトリのルート）が入っている（置かなかった。次の見張りで強いモデルに書き直させる）（置かなかった下書きを残した場所: .kantoku/verify/unplaced/session-start/s2-c3-20261209-171600.sh 。絶対パスが当たった行（伏せ字）: 5 行目: X=\"~/x\"）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -259,6 +246,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T15:46:46+09:00",
+          "def_hash": "sha256:1c589c8089e447812e1ab31ddce0fedb1aefeacc0ddec4be73c44a3995e8eac7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-path-after-var/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=1\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\ns2-c3 記録=なし\n通った: s2-c2 は書き直しなしで passed になり置かれ、s2-c3 は絶対パスとして置かれず passed でもない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T16:31:05+09:00",
+          "def_hash": "sha256:1c589c8089e447812e1ab31ddce0fedb1aefeacc0ddec4be73c44a3995e8eac7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-path-after-var/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=1\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプトの数=1\ns2-c3 記録=なし\n通った: s2-c2 は書き直しなしで passed になり置かれ、s2-c3 は絶対パスとして置かれず passed でもない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T17:38:13+09:00",
           "def_hash": "sha256:1c589c8089e447812e1ab31ddce0fedb1aefeacc0ddec4be73c44a3995e8eac7",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-path-after-var/s1-c1.sh",
