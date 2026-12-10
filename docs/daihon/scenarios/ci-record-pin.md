@@ -21,7 +21,7 @@ Gekidan の台本に CI の記録を書くのは、この行が入ってから�
   - title: Kantoku と Sakka が、CI の記録の入った Daihon を指している
 
 ### Step 2: CI の記録のある台本を、Kantoku と Sakka が読める
-- [auto] s2-c1: 始めに環境変数 `GEKIDAN_INSIDE_RUN` が空でないかを確かめ、空でなければ、印を外さず（`unset` も `env -u` も使わず）に何も変えないまま「この環境では確かめられない」（終了コード 77）で終わる。空のときだけ、ci-result-record の準備 C（`Daihon/examples/v2` を一時フォルダに写して git に入れ、`PATH` の頭に `$ROOT/.tools/bin` を足す）のあと、`DAIHON_AGENT=ci-test` を付けて ci-result-record の s2-c1 の `notify-permission` のコマンドと s1-c1 の 1 つめの記録のコマンドを実行してから、`kantoku spike list --root . --json > "$D/spikes.json"; echo "k=$?"` と `sakka prompt --root . > "$D/prompt.txt"; echo "s=$?"` を実行する → `k=0` で、`spikes.json` の `notify-permission` の結果が可（`go`）。`s=0` で、`prompt.txt` の `spike:notify-permission` を含む行に「可」がある。`spikes.json` と `prompt.txt` のどちらにも `V2-STATE-RECORD` と `V2-LAYOUT-UNKNOWN` が無い
+- [auto] s2-c1: 始めに環境変数 `GEKIDAN_INSIDE_RUN` が空でないかを確かめ、空でなければ、印を外さず（`unset` も `env -u` も使わず）に何も変えないまま「この環境では確かめられない」（終了コード 77）で終わる。空のときだけ、ci-result-record の準備 C（`Daihon/examples/v2` を一時フォルダに写して git に入れ、`PATH` の頭に `$ROOT/.tools/bin` を足す）のあと、`DAIHON_AGENT=ci-test` を付けて ci-result-record の s2-c1 の `notify-permission` のコマンドと s1-c1 の 1 つめの記録のコマンドを実行してから、`kantoku spike list --root . --json > "$D/spikes.json"; echo "k=$?"` と `sakka prompt --root . > "$D/prompt.txt"; echo "s=$?"` を実行する → `k=0` で、`spikes.json` の `notify-permission` の結果が可（`go`）。`s=0` で、`prompt.txt` の `spike:notify-permission` を含む行に「可」がある。`spikes.json` の全体と、`prompt.txt` のうち今の台本の要約の章（`# 3. 今の台本` の行から `# 4. 形式の仕様` で始まる行の手前まで）のどちらにも、`V2-STATE-RECORD` と `V2-LAYOUT-UNKNOWN` が無い
   - covers: r2
   - title: CI の記録のある台本を、Kantoku と Sakka がエラーにせずに読む
 
@@ -42,7 +42,9 @@ Gekidan の台本に CI の記録を書くのは、この行が入ってから�
 - s2-c1 は、`.tools/bin/` の `kantoku` と `sakka` が、合わせ直したあとのソースで作り直されていることが前提（修正ループの道具の比べ fix-tool-fresh が見る）。古い `daihon-core` が `by: ci` をどう扱うか（エラーにするか、読み飛ばすか）は確かめていない。読み飛ばして通ってしまう場合でも、s1-c1 が直す前は落ちる。
 - s3-c1・s3-c2 は serde-json-pin の s2-c1・s2-c2 と同じ形（直す前でも通る、今までどおり動くことを守るチェック）。`--offline` で新しい commit の Daihon が手元の cargo のキャッシュに無くて落ちたときは「この環境では確かめられない」（終了コード 77）として、`--locked` の食い違いの文が出たときと、ビルドか確かめが落ちたときだけ落ちたとする。
 - Gekidan の `dev` のサブモジュールの指し直しは、とりまとめ役が行う（CI が通った commit だけ。CLAUDE.md）。
+- 2026-12-11: s2-c1 の「コードの名前が無い」を、`prompt.txt` の全体から、今の台本の要約の章（形式チェックのエラーと警告が出る所）だけに絞った（発見 f-20261211-ci-record-pin-stuck-1。`sakka prompt` の出力には形式の仕様の全文が入り、コードの表に 2 つの名前がいつもあるため。とりまとめ役の依頼）。`spikes.json` は形式の仕様を含まないので、全体を見るままにした。同じ形（`sakka prompt` の出力の全体にコードの名前が無いことを見る）のチェックは、ほかの行には無かった（v1-migrate の s2-c1 は、あることを見る）。
 - リスクフラグの条件にはどれも当たらない（指す先を合わせ直すだけ。GitHub から取ることは、前の serde-json-pin と同じく `third-party-app` に数えない）。P1 は、linux-ci-pass の残りが待つため。
 
 ## 変更の要約
 - 2026-12-11: Kantoku と Sakka が CI の記録の入った Daihon を指し、その台本を読める確かめを書いた
+- 2026-12-11: Sakka の出力でエラーの名前が無いかを見る所を、台本の要約の章だけに絞った
