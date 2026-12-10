@@ -13,7 +13,7 @@ id: spike-run-commit
 - r3: 設定が無い（既定）・`false`・真偽値でない値のときは commit しない。真偽値でない値でも、ほかのコマンド（`daihon validate`・`daihon status`・`daihon approve` など）は今までどおり動く
 - r4: commit しない・できないとき（設定が無効、git のリポジトリの中でない、HEAD がブランチを指していない、git の名義が無くて commit に失敗した）は、結果を今までどおり記録して今までと同じ終了コードで終わり、締めの行に、commit していないことと、その理由と、自分で commit するコマンド（commit していないファイルのパスと `git commit` を含む）を出す。設定が無効のときは、有効にする書き方（`[commit]` の表の `spikes = true`）も出す。commit を試して失敗したときに、index や作業中のフォルダをほかの形に変えたまま残さない
 - r5: 修正ループが回っているあいだ（リポジトリのルートにデーモンの印 `.kantoku/auto-fix-running.json` があってその `pid` のプロセスが動いている、または修正ループの錠 `.kantoku/fix/running.lock` がほかのプロセスに握られている）は commit せず、r4 と同じく結果だけ記録して、修正ループが回っているので commit しなかったことと、回し終わってから打つコマンドを出す。デーモンの印が古い（`pid` のプロセスが動いていない）ときは回していないとみなして commit する
-- r6: 結果を記録しないとき（強いモデルが決められなかった、強いモデルが台本ディレクトリを変えた、答えに結果や根拠の行が無い、もう結果がある・期限切れで走らせなかった、など）は commit せず、git の HEAD と index を変えない
+- r6: 結果を記録しないとき（強いモデルが決められなかった、強いモデルが台本ディレクトリを変えた、答えに結果や根拠の行が無い、もう結果がある・期限切れで走らせなかった、など）は、結果も発見も commit せず、台本ディレクトリを含む commit を作らず、index を変えない。強いモデルが決められなかった回に残した試作の箱だけは spike-undecided-keep-box のとおり扱う（ほかの、記録しないときは commit せず、HEAD も変えない）
 - r7: `kantoku spike run --json` の出力に `commit` があり、`made`（真偽値）と、作ったときは `id`、作らなかったときは `reason` と `command` を持つ
 - r8: Kantoku の README（英語と日本語）に、設定の書き方（`.daihon.toml` の `[commit]` の表の `spikes = true`）、commit するもの（結果・発見・試作の箱。無視に当たるファイルは入れない）、commit しないときにコマンドが出ること、すでにあるプロジェクトでは 1 行足せば有効になることが書かれている。英語の README のコードブロックの外にひらがなとカタカナを書かない
 
@@ -39,9 +39,9 @@ id: spike-run-commit
   - title: デーモンが修正ループを回しているあいだは commit せず、印が古ければ commit する
 
 ### Step 3: 前からの約束を崩さない
-- [auto] s3-c1: リポジトリのルートで準備 S をし、`git rev-parse HEAD > "$D/head.txt"` のあと、`FAKE_RESULT=undecided kantoku spike run global-hotkey --force > "$D/out.txt" 2>&1; echo "exit=$?"` を実行し、`git rev-parse HEAD`・`git diff --cached --name-only`・`ls daihon/state/spikes/global-hotkey.json; echo "ls=$?"` を実行する → HEAD が `head.txt` と同じ、`git diff --cached --name-only` の出力が空、`ls=` のあとが 0 でない（結果は記録されていない）
+- [auto] s3-c1: リポジトリのルートで準備 S をし、`git rev-parse HEAD > "$D/head.txt"` のあと、`FAKE_RESULT=undecided kantoku spike run global-hotkey --force > "$D/out.txt" 2>&1; echo "exit=$?"` を実行し、`git log --format=%H "$(cat "$D/head.txt")..HEAD" -- daihon/`・`git diff --cached --name-only`・`ls daihon/state/spikes/global-hotkey.json; echo "ls=$?"` を実行する → `git log` の出力が空（台本ディレクトリを含む commit は無い）、`git diff --cached --name-only` の出力が空、`ls=` のあとが 0 でない（結果は記録されていない）
   - covers: r6
-  - title: 強いモデルが決められなかったときは、何も記録せず commit もしない
+  - title: 強いモデルが決められなかったときは、結果を記録せず、台本ディレクトリを commit しない
 - [auto] s3-c2: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` を読む → どちらの README にも `[commit]`・`spikes = true`・`kantoku spike run`・`prototypes/` がある。`Kantoku/README.md` のコードブロック（行頭のバッククォート 3 つで囲まれた所）の外に、ひらがなとカタカナが 1 文字も無い
   - covers: r8
   - title: 設定の書き方と commit するものが Kantoku の README にある
@@ -67,6 +67,8 @@ id: spike-run-commit
 - 直す前のコードで落ちるか（オーナーの決まり 12/8）: 直す前の `kantoku spike run` は commit しないので、s1-c1・s1-c2・s2-c3 は落ちる。s2-c1・s2-c2 は締めの行に `git commit` が無いので落ちる（s2-c1 は `--json` に `commit` も無い）。s3-c2 は README に `spikes = true` が無いので落ちる。**s3-c1 は直す前でも通る守りのチェック**（記録しないときに commit しない決まりを守るため）。
 - リスクフラグの条件にはどれも当たらない（手元の git と台本だけ。偽の強いモデルで確かめ、外のサービスに頼らない）。P1 は、オーナーが残りの 4 本より先に置いたため。
 - 前提（after）: spike-first（先行調査を回す口の上に足すため）、approve-commit（同じ設定の表と commit の決まりに合わせるため）、daemon-auto-fix（デーモンが待つ理由を消すための直しのため）。どれも通っている。
+- 2026-12-11（とりまとめ役の依頼。spike-undecided-keep-box を足した回）: オーナーの答え（12/11）で、強いモデルが決められなかった回も試作の箱を残すことになり、設定が有効なら箱だけを commit する形にした（Sakka の判断。理由は spike-undecided-keep-box のメモ）。それと食い違う r6 を「結果も発見も commit せず、台本ディレクトリを含む commit を作らない」に直し、s3-c1 の期待を「HEAD が同じ」から「台本ディレクトリを含む commit が無い」に直した。直す前の道具（commit しない）でも直したあとの道具（箱だけ commit する）でも通る。直した s3-c1 は検証待ちに戻り、再実行用スクリプトは作り直しになる。ほかのチェックの文は変えていない。
 
 ## 変更の要約
 - 2026-12-09: 設定で有効なら、先行調査の結果と試作の箱だけをその場で commit する確かめを書いた
+- 2026-12-11: 決められなかった回の確かめを、箱だけの commit を許す形にした

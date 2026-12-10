@@ -95,6 +95,7 @@ Daihon の見本の台本には、まだ結果の出ていない先行調査が 
   - 同じ形の守りは gekidan-test-steady の s1-c4 にもあった（文は「テストの中の」だが、再実行用スクリプトは `gekidan/src` の消えた行のうち `unwrap`・`expect` のある行を全部見ていた）ので、同じように直した。kantoku-test-no-git-name/s2-c3・script-start-busy-retry/s3-c2・sakka-test-steady/s1-c4 は、文もスクリプトもテストの中（またはテストのファイル）だけを見ているので変えていない。
   - 定義が変わったので s2-c3 は検証待ちに戻り、再実行用スクリプトは作り直しになる。
 - **v0.2.1 の行との関わり**: 作る順はこの行 → yanked-crates-swap → 版上げ（daihon-version-up → gekidan-version-up → readme-v021-note → version-set-pin）。Kantoku と Sakka の指す Daihon の commit は、この行では動かさない（Kantoku と Sakka のテストは自分の写しを使い、`daihon-core` の中身はこの行で変わらないため）。0.2.1 にした Daihon の commit に合わせるのは version-set-pin。`main` とタグは行にしない（とりまとめ役が 4 つの `dev` の CI が通ったところで表を出し、オーナーの OK を待つ）。
+- 2026-12-11（1 時台。とりまとめ役の取り次ぎ）: 12/10 の夜に仮に決めた、守りのチェックをテストのコードだけにする形（上の 5 回目の s2-c3 の直し）は、オーナーが「7 つとも、そのままでかまいません」と追認した（追認済み）。
 
 ## 変更の要約
 - 2026-12-10: 見本の期限切れで落ちたテストの直しを、お勧めの案で書いた
