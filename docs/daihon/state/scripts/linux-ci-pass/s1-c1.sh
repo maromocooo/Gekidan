@@ -1,28 +1,20 @@
 #!/usr/bin/env bash
 # daihon-check: linux-ci-pass/s1-c1
-# def-hash: sha256:a0ec34f5cf69f25ab383798ce9595f09df0d85a9845a78fba5fc401ae994cee5
-# Kantoku の origin/dev の .github/workflows/ci.yml が、Linux で dev への push と
+# def-hash: sha256:214b43bde180a0bf970b288ef9e6f84cfd3c1ba6ebe3d01277dc52033a9e5f1f
+# 作業中のフォルダの Kantoku/.github/workflows/ci.yml が、Linux で dev への push と
 # pull_request で走り、ビルド・見張り・デーモン・3 クレートのテストを走らせ、sudo と apt を使わないこと。
 set -u
 
-repo="${HOME}/Gekidan/Kantoku"
-if [ ! -d "${repo}/.git" ] && [ ! -f "${repo}/.git" ]; then
-  echo "Kantoku のリポジトリ（~/Gekidan/Kantoku）が無いので確かめられない"
-  exit 77
+src="Kantoku/.github/workflows/ci.yml"
+if [ ! -f "${src}" ]; then
+  echo "NG: 作業中のフォルダに ${src} が無い"
+  exit 1
 fi
 
 d="$(mktemp -d)"
 trap 'rm -rf "${d}"' EXIT
 
-if ! git -C "${repo}" fetch -q origin 2>"${d}/fetch.err"; then
-  echo "origin から fetch できない（ネットワークなど）: $(head -n 1 "${d}/fetch.err")"
-  exit 77
-fi
-if ! git -C "${repo}" show origin/dev:.github/workflows/ci.yml >"${d}/ci.yml" 2>"${d}/show.err"; then
-  echo "NG: origin/dev に .github/workflows/ci.yml が無い: $(head -n 1 "${d}/show.err")"
-  exit 1
-fi
-
+cp "${src}" "${d}/ci.yml"
 ci="${d}/ci.yml"
 # コメント行を除いた本文（手順があるかはこちらで見る）
 grep -vE '^[[:space:]]*#' "${ci}" >"${d}/body.yml"

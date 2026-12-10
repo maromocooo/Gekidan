@@ -5,10 +5,12 @@
     "s1-c1": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-10T23:22:39+09:00",
-        "def_hash": "sha256:a0ec34f5cf69f25ab383798ce9595f09df0d85a9845a78fba5fc401ae994cee5",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:16:15+09:00",
+        "def_hash": "sha256:214b43bde180a0bf970b288ef9e6f84cfd3c1ba6ebe3d01277dc52033a9e5f1f",
         "evidence": {
+          "summary": "作業中のフォルダの Kantoku/.github/workflows/ci.yml は、3 つのジョブとも runs-on: ubuntu-latest で、on: に push（branches: [dev, main]）と pull_request（ブランチの絞り込みなし）があり、cargo build -p kantoku-cli --release、kantoku watch --root . --once --scenario session-start --force --no-model、daemon start・status・stop、cargo test -p kantoku-cli -p kantoku-core -p kantoku-judge の手順があり、sudo と apt はどこにも無い",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c1.sh",
           "exit_code": 0,
           "log": "OK: ci.yml は ubuntu-latest・dev への push と pull_request・ビルド・見張り・デーモン・3 クレートのテストがあり、sudo と apt は無い",
@@ -54,17 +56,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T20:09:49+09:00",
-          "def_hash": "sha256:a0ec34f5cf69f25ab383798ce9595f09df0d85a9845a78fba5fc401ae994cee5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: ci.yml は ubuntu-latest・dev への push と pull_request・ビルド・見張り・デーモン・3 クレートのテストがあり、sudo と apt は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,19 +264,32 @@
             "exit_code": 0,
             "log": "OK: ci.yml は ubuntu-latest・dev への push と pull_request・ビルド・見張り・デーモン・3 クレートのテストがあり、sudo と apt は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T23:22:39+09:00",
+          "def_hash": "sha256:a0ec34f5cf69f25ab383798ce9595f09df0d85a9845a78fba5fc401ae994cee5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: ci.yml は ubuntu-latest・dev への push と pull_request・ビルド・見張り・デーモン・3 クレートのテストがあり、sudo と apt は無い"
+          }
         }
       ]
     },
     "s1-c2": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-10T23:22:41+09:00",
-        "def_hash": "sha256:2c505d258d485748919533b2d2d99306aee727130888c657cfd896e1942e93c2",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:16:51+09:00",
+        "def_hash": "sha256:571f8caa6fb2cb5a1eb1750323373c0b9f6bf3ab8016162c18765755b115cb0e",
         "evidence": {
+          "summary": "Daihon/.github/workflows/ci.yml は runs-on: ubuntu-latest で、on: に dev への push（branches: [dev, main]）と pull_request があり、cargo build --workspace と cargo test --workspace の手順があり、sudo と apt はどこにも無い",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c2.sh",
           "exit_code": 0,
-          "log": "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし",
+          "log": "OK: ci.yml は ubuntu-latest・dev への push と pull_request・cargo build --workspace と cargo test --workspace があり、sudo と apt は無い",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -328,17 +332,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T20:09:51+09:00",
-          "def_hash": "sha256:2c505d258d485748919533b2d2d99306aee727130888c657cfd896e1942e93c2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,19 +540,32 @@
             "exit_code": 0,
             "log": "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T23:22:41+09:00",
+          "def_hash": "sha256:2c505d258d485748919533b2d2d99306aee727130888c657cfd896e1942e93c2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし"
+          }
         }
       ]
     },
     "s1-c3": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-09T02:22:07+09:00",
-        "def_hash": "sha256:37a493a8fedfa4af9ec1dbe6bdfb6a97b61e882d78f6298a2d1141caf00d4486",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:17:49+09:00",
+        "def_hash": "sha256:dbc4d267cd1a545c7beb3e6383aeeaf6ce0abc63c9feda5b91a0a99c86f4127a",
         "evidence": {
+          "summary": "Sakka/.github/workflows/ci.yml は 2 つのジョブとも runs-on: ubuntu-latest で、on: の push の branches に dev があり、pull_request は branches を絞っておらず、run: で cargo build と cargo test を実行し、sudo と apt はどこにも無い",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c3.sh",
           "exit_code": 0,
-          "log": "OK: runs-on: ubuntu-latest、on: に main への push と pull_request、cargo build と cargo test の手順があり、sudo と apt は無い",
+          "log": "OK: ci.yml は ubuntu-latest・dev への push と pull_request・cargo build と cargo test があり、sudo と apt は無い",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -579,8 +585,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -602,17 +608,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T08:54:11+09:00",
-          "def_hash": "sha256:37a493a8fedfa4af9ec1dbe6bdfb6a97b61e882d78f6298a2d1141caf00d4486",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c3.sh",
-            "exit_code": 0,
-            "log": "OK: runs-on: ubuntu-latest、on: に main への push と pull_request、cargo build と cargo test の手順があり、sudo と apt は無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -860,19 +855,32 @@
             "exit_code": 0,
             "log": "OK: runs-on: ubuntu-latest、on: に main への push と pull_request、cargo build と cargo test の手順があり、sudo と apt は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:22:07+09:00",
+          "def_hash": "sha256:37a493a8fedfa4af9ec1dbe6bdfb6a97b61e882d78f6298a2d1141caf00d4486",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: runs-on: ubuntu-latest、on: に main への push と pull_request、cargo build と cargo test の手順があり、sudo と apt は無い"
+          }
         }
       ]
     },
     "s2-c1": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-10T23:22:43+09:00",
-        "def_hash": "sha256:afeb50b1e4c2ccd66c50384c9d85adf1080c535ef94b4adcda206ecdae7bef7e",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:18:30+09:00",
+        "def_hash": "sha256:e89006eaa6fdbd868099454f4c516aa098d298c35537d7a6a43319311aefea56",
         "evidence": {
+          "summary": "Kantoku の commit ee302b1 の CI の記録（maromocooo/Kantoku・ci.yml）が 1 件あり、一番新しいものは conclusion=success・tests 通過 570・失敗 0、run_url は https://github.com/maromocooo/Kantoku/actions/runs/48612355332 だった",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c1.sh",
           "exit_code": 0,
-          "log": "run 48561559268（e1ca38aead3a5ed1c284d94d022379880f77ee22）は success で、ビルド・見張り・デーモン・テストのステップがどれも success",
+          "log": "OK: Kantoku ee302b13851424e2afbef201ff77e7c2a398b3d3 の CI の記録 conclusion=success tests={\"passed\":570,\"failed\":0} https://github.com/maromocooo/Kantoku/actions/runs/48612355332",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -915,17 +923,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T20:09:52+09:00",
-          "def_hash": "sha256:afeb50b1e4c2ccd66c50384c9d85adf1080c535ef94b4adcda206ecdae7bef7e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c1.sh",
-            "exit_code": 0,
-            "log": "run 48272981036（4b2ef90b80c65aae3b633c4e8bc00d3306157866）は success で、ビルド・見張り・デーモン・テストのステップがどれも success"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1139,19 +1136,32 @@
             "exit_code": 0,
             "log": "run 48543342416（5e4e6ebd2b005a2f37ca6bea946157ed87e1638a）は success で、ビルド・見張り・デーモン・テストのステップがどれも success"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T23:22:43+09:00",
+          "def_hash": "sha256:afeb50b1e4c2ccd66c50384c9d85adf1080c535ef94b4adcda206ecdae7bef7e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c1.sh",
+            "exit_code": 0,
+            "log": "run 48561559268（e1ca38aead3a5ed1c284d94d022379880f77ee22）は success で、ビルド・見張り・デーモン・テストのステップがどれも success"
+          }
         }
       ]
     },
     "s2-c2": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-10T23:22:46+09:00",
-        "def_hash": "sha256:fe10e3f14c717bfef64e926fb62354739bfb5c4f2b8ebaa09189b564e5d93a4c",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:19:00+09:00",
+        "def_hash": "sha256:213a09d79b301f583425311f21eee3e32a6fe3ccec8dc14ab89531890a630712",
         "evidence": {
+          "summary": "Daihon のサブモジュールの commit 1591b3ad に repo=maromocooo/Daihon・workflow=ci.yml の記録が 1 件あり、conclusion=success、tests は通過 138・失敗 0、run_url は https://github.com/maromocooo/Daihon/actions/runs/48599537892 だった",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c2.sh",
           "exit_code": 0,
-          "log": "run 48464480346（56630646fa0082d5174fcd995cbe471dc4146638）は success で、ワークスペースのビルドとテストのステップがどちらも success",
+          "log": "OK: Daihon 1591b3ad512b8b05fa775fc3246a9fb76a5f0fc4 の CI の記録 conclusion=success tests={\"passed\":138,\"failed\":0} https://github.com/maromocooo/Daihon/actions/runs/48599537892",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1194,17 +1204,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T20:09:55+09:00",
-          "def_hash": "sha256:fe10e3f14c717bfef64e926fb62354739bfb5c4f2b8ebaa09189b564e5d93a4c",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c2.sh",
-            "exit_code": 0,
-            "log": "run 48064114046（bed8a4ac31628404c6d0a03a1b9160e5cfc63238）は success で、ワークスペースのビルドとテストのステップがどちらも success"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1413,19 +1412,32 @@
             "exit_code": 0,
             "log": "run 48464480346（56630646fa0082d5174fcd995cbe471dc4146638）は success で、ワークスペースのビルドとテストのステップがどちらも success"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T23:22:46+09:00",
+          "def_hash": "sha256:fe10e3f14c717bfef64e926fb62354739bfb5c4f2b8ebaa09189b564e5d93a4c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c2.sh",
+            "exit_code": 0,
+            "log": "run 48464480346（56630646fa0082d5174fcd995cbe471dc4146638）は success で、ワークスペースのビルドとテストのステップがどちらも success"
+          }
         }
       ]
     },
     "s2-c3": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-09T02:22:15+09:00",
-        "def_hash": "sha256:f9bf596b940f615bee10078005a7e4b239ebb1d1913d5bd2bcb0d07fc186077a",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:19:24+09:00",
+        "def_hash": "sha256:7409150324b5e6d7c9ed118b9cd1dfe8f3db3243685e497ecbade2982a3333df",
         "evidence": {
+          "summary": "Sakka の commit 7b4504eb の CI の記録（maromocooo/Sakka, ci.yml）が 1 件あり、一番新しいものは conclusion=success、tests は通過 96・失敗 0、run_url は https://github.com/maromocooo/Sakka/actions/runs/48612415905 で、期待どおりだった",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c3.sh",
           "exit_code": 0,
-          "log": "run 47929572584（22b6f9590bce9b3c93a262aa296e40e76e2e7810）は success で、ビルドとテストのステップがどちらも success",
+          "log": "OK: Sakka 7b4504eb0954b766f677103a3672545f9b56a7a7 の CI の記録 conclusion=success tests={\"passed\":96,\"failed\":0} https://github.com/maromocooo/Sakka/actions/runs/48612415905",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1445,8 +1457,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -1468,17 +1480,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T08:54:19+09:00",
-          "def_hash": "sha256:f9bf596b940f615bee10078005a7e4b239ebb1d1913d5bd2bcb0d07fc186077a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c3.sh",
-            "exit_code": 0,
-            "log": "run 47929572584（22b6f9590bce9b3c93a262aa296e40e76e2e7810）は success で、ビルドとテストのステップがどちらも success"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1726,35 +1727,74 @@
             "exit_code": 0,
             "log": "run 47929572584（22b6f9590bce9b3c93a262aa296e40e76e2e7810）は success で、ビルドとテストのステップがどちらも success"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:22:15+09:00",
+          "def_hash": "sha256:f9bf596b940f615bee10078005a7e4b239ebb1d1913d5bd2bcb0d07fc186077a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s2-c3.sh",
+            "exit_code": 0,
+            "log": "run 47929572584（22b6f9590bce9b3c93a262aa296e40e76e2e7810）は success で、ビルドとテストのステップがどちらも success"
+          }
         }
       ]
     },
     "s3-c1": {
       "result": {
-        "state": "failed",
-        "by": "script",
-        "at": "2026-12-10T23:22:46+09:00",
-        "def_hash": "sha256:845acd6fbe0206ac466bfdb0c63b27c332bf8b02d1f7843904c9b0d5c21b46f2",
+        "state": "passed",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:19:57+09:00",
+        "def_hash": "sha256:bd42fbaeaa9286662ffadf3f2057725339f172dc35e13b7e9199a7288c1d447d",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い",
+          "summary": "Kantoku・Daihon・Sakka の README は 3 つとも最初の 20 行に自分のリポジトリの ci.yml/badge.svg?branch=main の画像があり（Kantoku と Daihon は 15 行目、Sakka は 5 行目）、3 つのどこにも badge.svg?branch=dev は無かった",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c1.sh",
-          "exit_code": 1,
-          "log": "NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い\nNG: Daihon の README（origin/dev）の最初の 10 行に maromocooo/Daihon の actions/workflows/ci.yml/badge.svg を指す画像が無い\nok: Sakka の README の最初の 10 行に branch=main の印がある"
+          "exit_code": 0,
+          "log": "OK: 3 つの README に ci.yml の印（branch=main）があり、branch=dev の印は無い",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-09T20:09:56+09:00",
-          "def_hash": "sha256:845acd6fbe0206ac466bfdb0c63b27c332bf8b02d1f7843904c9b0d5c21b46f2",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c1.sh",
-            "exit_code": 1,
-            "log": "NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い\nNG: Daihon の README（origin/dev）の最初の 10 行に maromocooo/Daihon の actions/workflows/ci.yml/badge.svg を指す画像が無い\nok: Sakka の README の最初の 10 行に branch=main の印がある"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -1982,19 +2022,33 @@
             "exit_code": 1,
             "log": "NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い\nNG: Daihon の README（origin/dev）の最初の 10 行に maromocooo/Daihon の actions/workflows/ci.yml/badge.svg を指す画像が無い\nok: Sakka の README の最初の 10 行に branch=main の印がある"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-10T23:22:46+09:00",
+          "def_hash": "sha256:845acd6fbe0206ac466bfdb0c63b27c332bf8b02d1f7843904c9b0d5c21b46f2",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c1.sh",
+            "exit_code": 1,
+            "log": "NG: Kantoku の README（origin/dev）の最初の 10 行に maromocooo/Kantoku の actions/workflows/ci.yml/badge.svg を指す画像が無い\nNG: Daihon の README（origin/dev）の最初の 10 行に maromocooo/Daihon の actions/workflows/ci.yml/badge.svg を指す画像が無い\nok: Sakka の README の最初の 10 行に branch=main の印がある"
+          }
         }
       ]
     },
     "s3-c2": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-10T23:22:47+09:00",
-        "def_hash": "sha256:7fa2721f5c28e130a6beb63d9414808f7b3a8da882ebdb2d91a005854513a824",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:20:28+09:00",
+        "def_hash": "sha256:1daaf86bacf46a2a648a477b9c6f31aaee4564e83a526dfa68ba51213260eeb2",
         "evidence": {
+          "summary": "Kantoku・Daihon・Sakka の `.github/workflows/ci.yml` は 3 つともあり、どれも `on:` の `push:` の `branches:` が `[dev, main]` で `main` を含む（README の印のリンク先も各自の ci.yml）",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c2.sh",
           "exit_code": 0,
-          "log": "ok: Kantoku の印 https://github.com/maromocooo/Kantoku/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Daihon の印 https://github.com/maromocooo/Daihon/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Sakka の印 https://github.com/maromocooo/Sakka/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある",
+          "log": "ok: Kantoku/.github/workflows/ci.yml の on.push.branches に main がある（dev main）\nok: Daihon/.github/workflows/ci.yml の on.push.branches に main がある（dev main）\nok: Sakka/.github/workflows/ci.yml の on.push.branches に main がある（dev main）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -2037,17 +2091,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T20:09:57+09:00",
-          "def_hash": "sha256:7fa2721f5c28e130a6beb63d9414808f7b3a8da882ebdb2d91a005854513a824",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c2.sh",
-            "exit_code": 0,
-            "log": "ok: Kantoku の印 https://github.com/maromocooo/Kantoku/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Daihon の印 https://github.com/maromocooo/Daihon/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Sakka の印 https://github.com/maromocooo/Sakka/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2256,16 +2299,29 @@
             "exit_code": 0,
             "log": "ok: Kantoku の印 https://github.com/maromocooo/Kantoku/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Daihon の印 https://github.com/maromocooo/Daihon/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Sakka の印 https://github.com/maromocooo/Sakka/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T23:22:47+09:00",
+          "def_hash": "sha256:7fa2721f5c28e130a6beb63d9414808f7b3a8da882ebdb2d91a005854513a824",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c2.sh",
+            "exit_code": 0,
+            "log": "ok: Kantoku の印 https://github.com/maromocooo/Kantoku/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Daihon の印 https://github.com/maromocooo/Daihon/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある\nok: Sakka の印 https://github.com/maromocooo/Sakka/actions/workflows/ci.yml/badge.svg?branch=main の SVG に passing がある"
+          }
         }
       ]
     },
     "s3-c3": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-09T02:22:21+09:00",
-        "def_hash": "sha256:f40088274ecf8d012fd7b2cdf789e2de4f58b2144f3d21429865a4f86ea0c34a",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:21:00+09:00",
+        "def_hash": "sha256:5a347d3d55d9b412f9da20f2839f47ac8abf2d3284c274a08d3f314663c4550e",
         "evidence": {
+          "summary": "Kantoku/README.md の 25 行目、Kantoku/README.ja.md の 25 行目、README.md の 20 行目に、デスクトップのアプリは macOS のみで、見張りと CLI は Linux でも動くことが、それぞれ一文で書いてある",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
           "exit_code": 0,
           "originals": {
@@ -2287,8 +2343,8 @@
               "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
               "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
               "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
-              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:1e38bcb0ef888d266dbfcf36d4a902574522c8d5a57efb2792fa18338b9c8e50",
-              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:49f35dc84bbf0aa39e6a1823880b23c57e35692b773d7f3ee6f31d2ef5162780",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
               "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
               "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
               "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
@@ -2310,16 +2366,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-08T08:54:25+09:00",
-          "def_hash": "sha256:f40088274ecf8d012fd7b2cdf789e2de4f58b2144f3d21429865a4f86ea0c34a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2548,35 +2594,72 @@
             "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-09T02:22:21+09:00",
+          "def_hash": "sha256:f40088274ecf8d012fd7b2cdf789e2de4f58b2144f3d21429865a4f86ea0c34a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s3-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
     "s4-c1": {
       "result": {
-        "state": "failed",
-        "by": "script",
-        "at": "2026-12-10T23:22:48+09:00",
-        "def_hash": "sha256:2e481b212b8cc0dbef3169b22811729e2a9ece5e0066246479e9f50943c8ec4b",
+        "state": "passed",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:21:31+09:00",
+        "def_hash": "sha256:dad8b27851c14df4cc065ffbbf15cc1922ccfe80bc60a625f2e7f1f46de6f74a",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: by が model で、CI の結果と分かる値になっていない",
+          "summary": "headless-linux.json は result が go、by が ci、run_url が https://github.com/maromocooo/Kantoku/actions/runs/48612355332、commit が 40 桁の 16 進（ee302b1…）、run_checked が false で、daihon validate はエラー 0 件（警告 9 件）だった",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c1.sh",
-          "exit_code": 1,
-          "log": "NG: by が model で、CI の結果と分かる値になっていない"
+          "exit_code": 0,
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-09T20:09:57+09:00",
-          "def_hash": "sha256:2e481b212b8cc0dbef3169b22811729e2a9ece5e0066246479e9f50943c8ec4b",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: by が model で、CI の結果と分かる値になっていない",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c1.sh",
-            "exit_code": 1,
-            "log": "NG: by が model で、CI の結果と分かる値になっていない"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -2804,35 +2887,74 @@
             "exit_code": 1,
             "log": "NG: by が model で、CI の結果と分かる値になっていない"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-10T23:22:48+09:00",
+          "def_hash": "sha256:2e481b212b8cc0dbef3169b22811729e2a9ece5e0066246479e9f50943c8ec4b",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: by が model で、CI の結果と分かる値になっていない",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c1.sh",
+            "exit_code": 1,
+            "log": "NG: by が model で、CI の結果と分かる値になっていない"
+          }
         }
       ]
     },
     "s4-c2": {
       "result": {
-        "state": "failed",
-        "by": "script",
-        "at": "2026-12-10T23:22:49+09:00",
-        "def_hash": "sha256:9a85fcbe2c6d8b806a53af1a73d4f5f8d4367fb0b7da25d9e25aea9e43834206",
+        "state": "passed",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-11T03:22:53+09:00",
+        "def_hash": "sha256:aa906129d6fa196d34f62af1f5cd52bbfb78f571ed1fd1e3df3ae608200af831",
         "evidence": {
-          "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-status の headless-linux の項目に run の URL が出ない",
+          "summary": "daihon status とページの両方で、先行調査 headless-linux の「可」が「CI の記録」「道具は run を確かめていない」と s4-c1 の run の URL（Kantoku の run 48612355332）つきで出ていて、headless-linux を含む行に「人の記録」「人が確かめた」は無かった（ページに載るこのチェック自身の定義文の行は数えていない）",
           "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
-          "exit_code": 1,
-          "log": "NG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
+          "exit_code": 0,
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-09T20:09:58+09:00",
-          "def_hash": "sha256:9a85fcbe2c6d8b806a53af1a73d4f5f8d4367fb0b7da25d9e25aea9e43834206",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-status の headless-linux の項目に run の URL が出ない",
-            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
-            "exit_code": 1,
-            "log": "NG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -3059,6 +3181,18 @@
             "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
             "exit_code": 1,
             "log": "NG: daihon-status の headless-linux の項目に CI の結果だと分かる言葉が出ない\nNG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-10T23:22:49+09:00",
+          "def_hash": "sha256:9a85fcbe2c6d8b806a53af1a73d4f5f8d4367fb0b7da25d9e25aea9e43834206",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon-status の headless-linux の項目に run の URL が出ない",
+            "script": "docs/daihon/state/scripts/linux-ci-pass/s4-c2.sh",
+            "exit_code": 1,
+            "log": "NG: daihon-status の headless-linux の項目に run の URL が出ない\nNG: ci-view.txt の headless-linux の項目に「可」が出ない\nNG: ci-view.txt の headless-linux の項目に run の URL が出ない"
           }
         }
       ]

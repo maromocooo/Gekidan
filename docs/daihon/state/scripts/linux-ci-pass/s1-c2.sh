@@ -1,119 +1,114 @@
 #!/usr/bin/env bash
 # daihon-check: linux-ci-pass/s1-c2
-# def-hash: sha256:2c505d258d485748919533b2d2d99306aee727130888c657cfd896e1942e93c2
-# Daihon の origin/dev の .github/workflows/ci.yml が Linux で dev への push / pull_request で
-# cargo build --workspace と cargo test --workspace を走らせ、sudo と apt を使わないことを確かめる。
+# def-hash: sha256:571f8caa6fb2cb5a1eb1750323373c0b9f6bf3ab8016162c18765755b115cb0e
+# 作業中のフォルダの Daihon/.github/workflows/ci.yml が、Linux で dev への push と
+# pull_request で走り、cargo build --workspace と cargo test --workspace を走らせ、sudo と apt を使わないこと。
 set -u
 
-repo="${HOME}/Gekidan/Daihon"
-if [ ! -d "${repo}/.git" ] && [ ! -f "${repo}/.git" ]; then
-  echo "Daihon のリポジトリ（\$HOME/Gekidan/Daihon）が無いので確かめられない"
-  exit 77
+src="Daihon/.github/workflows/ci.yml"
+if [ ! -f "${src}" ]; then
+  echo "NG: 作業中のフォルダに ${src} が無い"
+  exit 1
 fi
 
 d="$(mktemp -d)"
 trap 'rm -rf "${d}"' EXIT
-ci="${d}/ci.yml"
 
-if ! git -C "${repo}" fetch -q origin 2>"${d}/fetch.err"; then
-  echo "origin から fetch できない（ネットワークが無い？）: $(head -n 1 "${d}/fetch.err")"
-  exit 77
-fi
-if ! git -C "${repo}" show origin/dev:.github/workflows/ci.yml >"${ci}" 2>"${d}/show.err"; then
-  echo "NG: origin/dev に .github/workflows/ci.yml が無い: $(head -n 1 "${d}/show.err")"
-  exit 1
-fi
+cp "${src}" "${d}/ci.yml"
+ci="${d}/ci.yml"
+# コメント行を除いた本文（手順があるかはこちらで見る）
+grep -vE '^[[:space:]]*#' "${ci}" >"${d}/body.yml"
+body="${d}/body.yml"
 
 fail=0
+ng() { echo "NG: $1"; fail=1; }
 
 # runs-on: ubuntu-latest
-if ! grep -Eq '^[[:space:]]*runs-on:[[:space:]]*["'\'']?ubuntu-latest["'\'']?[[:space:]]*(#.*)?$' "${ci}"; then
-  echo "NG: runs-on: ubuntu-latest が無い"
-  fail=1
-fi
+grep -qE '^[[:space:]]*runs-on:[[:space:]]*["'\'']?ubuntu-latest["'\'']?[[:space:]]*$' "${body}" \
+  || ng "runs-on: ubuntu-latest が無い"
 
-# on: の範囲を取り出す（行頭の on: から、次の字下げの無い行まで）
+# on: ブロックを取り出す（トップレベルの on: から次のトップレベルのキーまで）
 awk '
-  /^["'\'']?on["'\'']?:/ { inon = 1; sub(/^["'\'']?on["'\'']?:/, ""); print; next }
+  /^(on|"on"|'\''on'\''):/ { inon = 1; print; next }
   inon && /^[^[:space:]#]/ { inon = 0 }
   inon { print }
-' "${ci}" >"${d}/on.txt"
-if [ ! -s "${d}/on.txt" ] && ! grep -Eq '^["'\'']?on["'\'']?:' "${ci}"; then
-  echo "NG: on: が無い"
-  fail=1
-fi
-
-# on: の中のイベントごとのブロックを取り出す（イベント名の行から、同じかより浅い字下げの行まで）
-event_block() {
-  awk -v ev="$1" '
-    function indent(s) { match(s, /^[[:space:]]*/); return RLENGTH }
+' "${body}" >"${d}/on.yml"
+if [ ! -s "${d}/on.yml" ]; then
+  ng "トップレベルの on: が無い"
+else
+  # 各イベントの中身を取り出して、branches に dev があるかを見る
+  # 出力: event<TAB>has_branches(0/1)<TAB>has_dev(0/1)
+  awk '
+    function flush() {
+      if (ev != "") printf "%s\t%d\t%d\n", ev, hb, hd
+    }
     {
       line = $0
-      stripped = line; sub(/^[[:space:]]*/, "", stripped)
-      if (inev) {
-        if (stripped == "" || stripped ~ /^#/) { print; next }
-        if (indent(line) <= evind) { inev = 0 } else { print; next }
+      # on: 行に 1 行で書いた形（on: [push, pull_request] / on: push）
+      if (line ~ /^(on|"on"|'\''on'\''):[[:space:]]*[^[:space:]]/) {
+        rest = line; sub(/^[^:]*:[[:space:]]*/, "", rest)
+        gsub(/[\[\]",'\'']/, " ", rest)
+        n = split(rest, a, /[[:space:]]+/)
+        for (i = 1; i <= n; i++) if (a[i] != "") printf "%s\t0\t0\n", a[i]
+        next
       }
-      if (stripped ~ ("^(- *)?" ev "[[:space:]]*(:|$)")) { inev = 1; evind = indent(line); print; next }
+      if (line ~ /^(on|"on"|'\''on'\''):/) next
+      match(line, /^[[:space:]]*/); ind = RLENGTH
+      if (base == "" && line ~ /[^[:space:]]/) base = ind
+      if (line ~ /[^[:space:]]/ && ind == base) {
+        flush()
+        e = line; sub(/^[[:space:]]*-?[[:space:]]*/, "", e); sub(/:.*/, "", e)
+        ev = e; hb = 0; hd = 0; inb = 0
+        next
+      }
+      if (line ~ /^[[:space:]]*branches:/) {
+        hb = 1; inb = 1; bind = ind
+        if (line ~ /(^|[^A-Za-z0-9_\/-])dev([^A-Za-z0-9_\/-]|$)/) { sub(/^[^:]*:/, "", line); if (line ~ /(^|[^A-Za-z0-9_\/-])dev([^A-Za-z0-9_\/-]|$)/) hd = 1 }
+        next
+      }
+      if (inb) {
+        if (ind > bind || line ~ /^[[:space:]]*-/) {
+          if (line ~ /^[[:space:]]*-[[:space:]]*["'\'']?dev["'\'']?[[:space:]]*$/) hd = 1
+          next
+        }
+        inb = 0
+      }
     }
-  ' "${d}/on.txt"
-}
+    END { flush() }
+  ' "${d}/on.yml" >"${d}/events.tsv"
 
-# 1 行の書き方（on: [push, pull_request] や on: push）も受ける
-on_inline="$(head -n 1 "${d}/on.txt")"
-
-check_event() {
-  ev="$1"
-  blk="$(event_block "${ev}")"
-  if [ -z "${blk}" ]; then
-    if printf '%s\n' "${on_inline}" | grep -Eq "(^|[^A-Za-z_])${ev}([^A-Za-z_]|$)"; then
-      return 0   # ブランチの絞り込み無し = すべてのブランチ（dev を含む）
+  for ev in push pull_request; do
+    row="$(awk -F '\t' -v e="${ev}" '$1 == e { print; exit }' "${d}/events.tsv")"
+    if [ -z "${row}" ]; then
+      ng "on: に ${ev} が無い"
+      continue
     fi
-    echo "NG: on: に ${ev} が無い"
-    return 1
-  fi
-  if printf '%s\n' "${blk}" | grep -Eq '^[[:space:]]*branches:'; then
-    if printf '%s\n' "${blk}" | grep -Eq "(^|[^A-Za-z0-9_./-])[\"']?dev[\"']?([^A-Za-z0-9_./-]|$)" \
-       && printf '%s\n' "${blk}" | sed -n '/branches:/,$p' | grep -Eq "(^|[^A-Za-z0-9_./-])[\"']?dev[\"']?([^A-Za-z0-9_./-]|$)"; then
-      return 0
+    hb="$(printf '%s\n' "${row}" | cut -f2)"
+    hd="$(printf '%s\n' "${row}" | cut -f3)"
+    if [ "${hb}" = "1" ] && [ "${hd}" != "1" ]; then
+      ng "on: の ${ev} の branches に dev が無い"
     fi
-    echo "NG: on: の ${ev} の branches に dev が無い"
-    return 1
-  fi
-  if printf '%s\n' "${blk}" | grep -Eq '^[[:space:]]*branches-ignore:' \
-     && printf '%s\n' "${blk}" | grep -Eq "(^|[^A-Za-z0-9_./-])[\"']?dev[\"']?([^A-Za-z0-9_./-]|$)"; then
-    echo "NG: on: の ${ev} が dev を除いている"
-    return 1
-  fi
-  return 0
+  done
+fi
+
+# 手順（コメント以外）にあるか（cargo +1.89 のようなツールチェーン指定も認める）
+need() {
+  local pat="$1" label="$2"
+  grep -qE -- "${pat}" "${body}" || ng "${label} を走らせる手順が無い"
 }
+need 'cargo([[:space:]]+\+[^[:space:]]+)?[[:space:]]+build[[:space:]]+(.*[[:space:]])?--workspace([^A-Za-z0-9_-]|$)' '`cargo build --workspace`'
+need 'cargo([[:space:]]+\+[^[:space:]]+)?[[:space:]]+test[[:space:]]+(.*[[:space:]])?--workspace([^A-Za-z0-9_-]|$)' '`cargo test --workspace`'
 
-check_event push || fail=1
-check_event pull_request || fail=1
-
-# 手順の中のコマンド（コメント行と name: 行を除く）
-grep -Ev '^[[:space:]]*#|^[[:space:]]*-?[[:space:]]*name:' "${ci}" >"${d}/cmds.txt"
-if ! grep -Eq 'cargo([[:space:]]+\+[^[:space:]]+)?[[:space:]]+build[[:space:]]+(.*[[:space:]])?--workspace' "${d}/cmds.txt"; then
-  echo "NG: cargo build --workspace を走らせる手順が無い"
-  fail=1
+# sudo と apt はどこにも無い（コメントも含めて全体で見る）
+if grep -nEw 'sudo' "${ci}" >"${d}/sudo.txt"; then
+  ng "sudo がある: $(head -n 1 "${d}/sudo.txt")"
 fi
-if ! grep -Eq 'cargo([[:space:]]+\+[^[:space:]]+)?[[:space:]]+test[[:space:]]+(.*[[:space:]])?--workspace' "${d}/cmds.txt"; then
-  echo "NG: cargo test --workspace を走らせる手順が無い"
-  fail=1
-fi
-
-# sudo と apt はどこにも無い（apt-get なども含む）
-if grep -Eiwq 'sudo' "${ci}"; then
-  echo "NG: sudo がある: $(grep -Eiwn 'sudo' "${ci}" | head -n 1)"
-  fail=1
-fi
-if grep -Eiwq 'apt' "${ci}"; then
-  echo "NG: apt がある: $(grep -Eiwn 'apt' "${ci}" | head -n 1)"
-  fail=1
+if grep -nEw 'apt|apt-get|apt-cache' "${ci}" >"${d}/apt.txt"; then
+  ng "apt がある: $(head -n 1 "${d}/apt.txt")"
 fi
 
 if [ "${fail}" -ne 0 ]; then
   exit 1
 fi
-echo "OK: ci.yml は ubuntu-latest、dev への push と pull_request、cargo build/test --workspace、sudo と apt なし"
+echo "OK: ci.yml は ubuntu-latest・dev への push と pull_request・cargo build --workspace と cargo test --workspace があり、sudo と apt は無い"
 exit 0

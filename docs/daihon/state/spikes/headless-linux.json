@@ -2,11 +2,30 @@
   "daihon": 2,
   "spike": "headless-linux",
   "result": "go",
-  "by": "model",
-  "actor": "claude（とりまとめ役。CI の run を読んで記録）",
-  "at": "2026-12-03T13:33:07+09:00",
+  "by": "ci",
+  "actor": "orchestrator",
+  "at": "2026-12-11T03:14:14+09:00",
   "def_hash": "sha256:03d0946c3deb8ccb274571cd5b75d5a5127f72cefb9ebfb1fd685fb45d5eda41",
   "evidence": {
-    "summary": "人の確認ではない。CI の Linux（GitHub Actions の ubuntu-latest）で可。Kantoku の試し用ブランチ ci/linux の run 47035470131（https://github.com/maromocooo/Kantoku/actions/runs/47035470131）で、p1（cargo build -p kantoku-cli --release が終了コード 0、kantoku 0.1.0 ができた）、p2（見張りが終了コード 0、session-start.json の by: script の記録が 2 → 4）、p3（daemon start 0、status 0「デーモン: 稼働中」）、p4（daemon stop 0、status 3「デーモン: 停止中」）が、それぞれ別のステップで成功。sudo と apt は使っていない。1 つ前の run 47034751094 も同じ結果。実機の Ubuntu では確かめていない（watch-on-linux に着手するときに回す）"
-  }
+    "summary": "人の確認ではない。CI の Linux（GitHub Actions の ubuntu-latest）で可。Kantoku の dev（ee302b1）の run 48612355332 の「headless kantoku on Linux (build, watch, daemon)」で、p1（cargo build -p kantoku-cli --release が終了コード 0、kantoku 0.2.1 ができた）、p2（見張りが終了コード 0、session-start.json の by: script の記録が 2 → 4）、p3（daemon start 0、status 0「デーモン: 稼働中」）、p4（daemon stop 0、status 3「デーモン: 停止中」）が、それぞれ別のステップの notice で出ている。同じ run の「test the CLI crates on Linux」は、ログの test result: を合わせて 570 passed・0 failed・1 ignored。とりまとめ役が run のログを読んで記録した",
+    "run_url": "https://github.com/maromocooo/Kantoku/actions/runs/48612355332",
+    "commit": "ee302b13851424e2afbef201ff77e7c2a398b3d3",
+    "tests": {
+      "passed": 570,
+      "failed": 0
+    },
+    "run_checked": false
+  },
+  "history": [
+    {
+      "result": "go",
+      "by": "model",
+      "actor": "claude（とりまとめ役。CI の run を読んで記録）",
+      "at": "2026-12-03T13:33:07+09:00",
+      "def_hash": "sha256:03d0946c3deb8ccb274571cd5b75d5a5127f72cefb9ebfb1fd685fb45d5eda41",
+      "evidence": {
+        "summary": "人の確認ではない。CI の Linux（GitHub Actions の ubuntu-latest）で可。Kantoku の試し用ブランチ ci/linux の run 47035470131（https://github.com/maromocooo/Kantoku/actions/runs/47035470131）で、p1（cargo build -p kantoku-cli --release が終了コード 0、kantoku 0.1.0 ができた）、p2（見張りが終了コード 0、session-start.json の by: script の記録が 2 → 4）、p3（daemon start 0、status 0「デーモン: 稼働中」）、p4（daemon stop 0、status 3「デーモン: 停止中」）が、それぞれ別のステップで成功。sudo と apt は使っていない。1 つ前の run 47034751094 も同じ結果。実機の Ubuntu では確かめていない（watch-on-linux に着手するときに回す）"
+      }
+    }
+  ]
 }
