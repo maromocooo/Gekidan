@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T04:05:58+09:00",
+        "at": "2026-12-11T05:01:47+09:00",
         "def_hash": "sha256:362e0232d4cd46ca12f5d6cac00de12c90ac5446d47fdfcc52a4dc2e9a24843b",
         "evidence": {
           "script": "docs/daihon/state/scripts/serde-json-bump/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T00:21:59+09:00",
-          "def_hash": "sha256:362e0232d4cd46ca12f5d6cac00de12c90ac5446d47fdfcc52a4dc2e9a24843b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/serde-json-bump/s1-c1.sh",
-            "exit_code": 0,
-            "log": "ok: Daihon/Cargo.lock serde_json 1.0.157 >= 1.0.157\nok: gekidan/Cargo.lock serde_json 1.0.157 >= 1.0.157"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +262,17 @@
             "exit_code": 0,
             "log": "ok: Daihon/Cargo.lock serde_json 1.0.157 >= 1.0.157\nok: gekidan/Cargo.lock serde_json 1.0.157 >= 1.0.157"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T04:05:58+09:00",
+          "def_hash": "sha256:362e0232d4cd46ca12f5d6cac00de12c90ac5446d47fdfcc52a4dc2e9a24843b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/serde-json-bump/s1-c1.sh",
+            "exit_code": 0,
+            "log": "ok: Daihon/Cargo.lock serde_json 1.0.157 >= 1.0.157\nok: gekidan/Cargo.lock serde_json 1.0.157 >= 1.0.157"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T04:06:01+09:00",
+        "at": "2026-12-11T05:01:50+09:00",
         "def_hash": "sha256:3d07f7dc927691ff713b3a04b5f75e8db7581cd1c1553d3a44e5eb81ba5c933d",
         "evidence": {
           "script": "docs/daihon/state/scripts/serde-json-bump/s2-c1.sh",
@@ -328,18 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-10T00:22:01+09:00",
-          "def_hash": "sha256:3d07f7dc927691ff713b3a04b5f75e8db7581cd1c1553d3a44e5eb81ba5c933d",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: error: test failed, to rerun pass `-p daihon-core --lib`",
-            "script": "docs/daihon/state/scripts/serde-json-bump/s2-c1.sh",
-            "exit_code": 1,
-            "log": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s\ntest viewserve::tests::decide_cards_have_choice_buttons ... FAILED\ntest git::tests::unborn_head_is_empty_but_unknown_ref_is_error ... ok\nthread 'viewserve::tests::decide_cards_have_choice_buttons' (157533694) panicked at crates/daihon-core/src/viewserve.rs:790:9:\ntest result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s\nerror: test failed, to rerun pass `-p daihon-core --lib`\nNG: cargo test --workspace --offline --locked が終了コード 101 で終わった\n$TMPDIR/tmp.0jcbIvQR32/test.log:test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s\nNG: 0 failed でない test result: の行がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -549,6 +537,17 @@
             "exit_code": 0,
             "log": "OK: build と test が終了コード 0、test result: はどれも 0 failed、Cargo.lock は写しと同じ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T04:06:01+09:00",
+          "def_hash": "sha256:3d07f7dc927691ff713b3a04b5f75e8db7581cd1c1553d3a44e5eb81ba5c933d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/serde-json-bump/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: build と test が終了コード 0、test result: はどれも 0 failed、Cargo.lock は写しと同じ"
+          }
         }
       ]
     },
@@ -556,12 +555,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T04:06:05+09:00",
+        "at": "2026-12-11T05:01:54+09:00",
         "def_hash": "sha256:543a3e738eed6300f6ac70976bafd84c4f0b7fe20db7da01d96837dfd95ed6b7",
         "evidence": {
           "script": "docs/daihon/state/scripts/serde-json-bump/s2-c2.sh",
           "exit_code": 0,
-          "log": "test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s\nOK: build と test が終了コード 0、Cargo.lock は変わらない",
+          "log": "test result: ok. 58 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s\nOK: build と test が終了コード 0、Cargo.lock は変わらない",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -604,17 +603,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T00:22:05+09:00",
-          "def_hash": "sha256:543a3e738eed6300f6ac70976bafd84c4f0b7fe20db7da01d96837dfd95ed6b7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/serde-json-bump/s2-c2.sh",
-            "exit_code": 0,
-            "log": "test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s\nOK: build と test が終了コード 0、Cargo.lock は変わらない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -822,6 +810,17 @@
             "script": "docs/daihon/state/scripts/serde-json-bump/s2-c2.sh",
             "exit_code": 0,
             "log": "test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s\nOK: build と test が終了コード 0、Cargo.lock は変わらない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T04:06:05+09:00",
+          "def_hash": "sha256:543a3e738eed6300f6ac70976bafd84c4f0b7fe20db7da01d96837dfd95ed6b7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/serde-json-bump/s2-c2.sh",
+            "exit_code": 0,
+            "log": "test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s\nOK: build と test が終了コード 0、Cargo.lock は変わらない"
           }
         }
       ]

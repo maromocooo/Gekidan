@@ -181,7 +181,16 @@ gekidan answer my-app answers.json                           # 答えのファ�
 gekidan answer my-app --id q1 --yes --session <問答の id> --json
 ```
 
+答えの文は、`--text -`（`--text=-` も同じ）で標準入力から渡せます。引用符つきのヒアドキュメント（`<<'EOF'`）で渡すと、`$`・バッククォート・引用符がそのまま残るので、文の中の記号を気にしなくてかまいません。
+
+```bash
+gekidan answer my-app --id q1 --text - <<'EOF'
+名前は 40 文字までにする。$HOME や `バッククォート`、"二重" や '一重' の引用符もそのまま
+EOF
+```
+
 - 答えは `--yes`・`--no`・`--text <文>` のどれか 1 つです。`--by owner`（省いたとき）は本人の答え、`--by proxy` は代理の答えで、Sakka にもそのとおりに渡ります。
+- `--text -` のときは、答えの文を標準入力から読みます。末尾の改行だけを除き、途中の改行と、記号・引用符・バッククォートは手を加えずにそのまま Sakka に渡します（文をシェルに通しません）。ほかは `--text <文>` と同じです（`--by`・`--session`・`--json`、`DAIHON_AGENT` があるときの代理の答え、順番待ち、デーモンが回しているあいだの預かり）。標準入力が空か空白と改行だけのとき、`--text -` と `--yes`・`--no`・`--text <文>` を一緒に付けたときは、Sakka のエージェントを起動せず、何も書き換えずに断ります（空のときの理由には「標準入力」が入ります）。
 - 答えのファイルは `sakka answer` と同じ JSON です。`answers` の配列に、1 つずつ `id`（質問の id）・`answer`（`yes`・`no`・`other`）・`text`（`other` のときは必須）・`by`（`owner`・`proxy`）を書きます。中身はそのまま Sakka に渡ります。
 - `--session` を省くと、残っている質問にその id を持つ問答（`sakka sessions --json`）を使います。当たる問答が 2 つ以上あれば、問答の id を出して断るので、`--session <問答の id>` で選びます。
 - `sakka answer --session <問答の id> --json` を 1 回呼び、質問が残らず（`questions` が空）、承認が要るペルソナも無い（`approvals` が空）なら、その問答で足した・変えたシナリオ（前の回の差分を含む）を順番待ちに入れます（`kantoku fix --enqueue <シナリオ> --root <場所>`、入った理由は「作る」）。`config.json` の `enqueue` が `review` なら入れません。`sakka sessions` には最後の回の差分しか残らないので、入口は回ごとの差分を `GEKIDAN_HOME/sessions/<プロジェクトの名前>/<問答の id>.json` に控えます。
