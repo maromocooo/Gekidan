@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T19:35:42+09:00",
+        "at": "2026-12-10T20:42:42+09:00",
         "def_hash": "sha256:dda13f21a065458e1297cee5f2acb0e5b4b4e5c3d9a7a6a714f32341dd3e9f85",
         "evidence": {
           "script": "docs/daihon/state/scripts/decision-merge-baseline/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T21:26:57+09:00",
-          "def_hash": "sha256:ceccbbdc775a8b68d6afde292c0602522e1c87b2f0dc616071cab55b6d1fff03",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 準備の kantoku watch --once --scenario session-handoff で s2-c3 の再実行用スクリプトが置かれない: [2026-12-09 21:26:57] 確かめていない: session-handoff は確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）（強いモデルの所見: 定義どおりの手順は、最初の準備で止まりました。止めたのは製品ではなく、台本（チェックの定義）と見本の食い違いです。見本の写しでは session-start/s1-c3 の記録が無いため、`kantoku watch --once --scenario session-handoff` は「依存が満たされていない」と出して session-handoff を確かめず、s2-c3 の再実行用スクリプトが置かれません。2 回目の準備の `kantoku fix --enqueue session-handoff` も、同じ依存と、ペルソナ two-machine-dev が承認されていないことを理由に断られます。診断用の別の写しで依存を無視させて回すと、1 回目は通りました（ページで受け入れて dev に入り、s2-c3 は passed）。ただし 2 回目は、順番待ちを手で書いて commit しても、デーモンが 60 秒のうちに回し始めず、製品が期待どおりに動くかは確かめられませんでした。手順を足して合わせるかどうかは Sakka 側で決めてほしいです。再実行用スクリプトは定義どおりに書きました。モデルなしで続けて 2 回走らせ、2 回とも終了コード 1 で、理由の `NG:` の行も同じでした（それぞれ 1 秒未満）。）",
-            "script": "docs/daihon/state/scripts/decision-merge-baseline/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 準備の kantoku watch --once --scenario session-handoff で s2-c3 の再実行用スクリプトが置かれない: [2026-12-09 21:26:57] 確かめていない: session-handoff は確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）"
-          }
-        },
         {
           "state": "failed",
           "by": "model",
@@ -281,6 +268,17 @@
             "exit_code": 0,
             "log": "OK: 1 回目のあと s2-c3 は passed、2 回目は判断待ちにならず merged で dev に fixed2.txt、owner_decision の通知は 1 つ、締めの一覧の発見に s2-c3 は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T19:35:42+09:00",
+          "def_hash": "sha256:dda13f21a065458e1297cee5f2acb0e5b4b4e5c3d9a7a6a714f32341dd3e9f85",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/decision-merge-baseline/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 1 回目のあと s2-c3 は passed、2 回目は判断待ちにならず merged で dev に fixed2.txt、owner_decision の通知は 1 つ、締めの一覧の発見に s2-c3 は無い"
+          }
         }
       ]
     },
@@ -288,7 +286,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T19:35:55+09:00",
+        "at": "2026-12-10T20:42:55+09:00",
         "def_hash": "sha256:36531f8892f53cbe1c84f47f9b142854697305fc387f46a5230bdd65fc19bed4",
         "evidence": {
           "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",
@@ -336,19 +334,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T21:30:32+09:00",
-          "def_hash": "sha256:9de63ebe72bf8138bc47da37ac3479c88a01d81ba60b91ba66dcd2fa56a4ec5e",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 準備の kantoku watch --once --scenario session-handoff で s2-c3 の再実行用スクリプトが置かれない: [2026-12-09 21:30:32] 確かめていない: session-handoff は確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）（強いモデルの所見: 準備の `kantoku watch --once --scenario session-handoff` が「依存が満たされていない: session-start（通っていない: session-start/s1-c3）」と出て s2-c3 のスクリプトを置かず、手順の最初で止まった（s1-c1 と同じく、製品ではなく定義と見本の食い違い）。別の写しで依存を外すと、1 回目はデーモンが自分で dev に入れて merged になったが、2 回目は `kantoku fix --enqueue` が「ペルソナ two-machine-dev が承認されていない」として断り、順番待ちを手で書いてもデーモンが回し始めなかったので、期待は確かめられなかった。スクリプトは定義どおりで、2 回とも終了コード 1、`NG:` の行も同じ）",
-            "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 準備の kantoku watch --once --scenario session-handoff で s2-c3 の再実行用スクリプトが置かれない: [2026-12-09 21:30:32] 確かめていない: session-handoff は確かめていない — 依存が満たされていない: session-start（通っていない: session-start/s1-c3）"
-          }
-        },
         {
           "state": "failed",
           "by": "model",
@@ -557,6 +542,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T18:31:47+09:00",
+          "def_hash": "sha256:36531f8892f53cbe1c84f47f9b142854697305fc387f46a5230bdd65fc19bed4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 回目の判断待ちは 1 つで、発見 f-20261210-session-handoff-stuck-2 の「今回足した・変えたチェックのうち着手前から通っていたもの」の行に s2-c4 があり、s2-c3 も s2-c5 も無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T19:35:55+09:00",
           "def_hash": "sha256:36531f8892f53cbe1c84f47f9b142854697305fc387f46a5230bdd65fc19bed4",
           "evidence": {
             "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",
