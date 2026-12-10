@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T08:45:08+09:00",
+        "at": "2026-12-10T09:29:23+09:00",
         "def_hash": "sha256:a29342241fcb1885bbb613143da76496e0f140c12c4841c2fea3381fc0b0ba00",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-os-rule/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T06:20:03+09:00",
-          "def_hash": "sha256:a29342241fcb1885bbb613143da76496e0f140c12c4841c2fea3381fc0b0ba00",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: プロンプトに「OS に依存」と 77 をどちらも含む行が無い（強いモデルの所見: s2-c2 は passed になり、前からある DAIHON_AGENT・GEKIDAN_INSIDE_RUN・env -i の行はプロンプトにあったが、「OS に依存」と 77 をどちらも含む行が無い（Kantoku のソースにもその指示が無い））",
-            "script": "docs/daihon/state/scripts/script-os-rule/s1-c1.sh",
-            "exit_code": 1,
-            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプト=0002.txt\nNG: プロンプトに「OS に依存」と 77 をどちらも含む行が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -270,6 +257,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T03:22:42+09:00",
+          "def_hash": "sha256:a29342241fcb1885bbb613143da76496e0f140c12c4841c2fea3381fc0b0ba00",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-os-rule/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed 出力=passed\ns2-c2 のプロンプト=0002.txt\n通った: s2-c2 は passed、プロンプトに OS の決まり（77・macOS）と前からある 2 つの印の決まりと環境を空にする書き方がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T08:45:08+09:00",
           "def_hash": "sha256:a29342241fcb1885bbb613143da76496e0f140c12c4841c2fea3381fc0b0ba00",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-os-rule/s1-c1.sh",
