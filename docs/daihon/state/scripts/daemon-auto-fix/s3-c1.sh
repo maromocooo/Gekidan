@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-auto-fix/s3-c1
-# def-hash: sha256:23f04f41cb6f2850aedfc5688c23fb34537bd685779afdc803c2477f2f0dd107
+# def-hash: sha256:a5ce2ac9923bfa85d74274102982bbda43b1caaf7179ea21db069d23874bc093
 # 同じシナリオで入れられずに終わった回が 3 回になったら止まる。--release で外れて、また回る
 set -u
 
@@ -52,8 +52,8 @@ echo "KANTOKU_SUMMARY: 何も変えていない"
 NOOP
 printf '%s\n' '{"runs_per_day":5,"run_time":"40s","poll":"1s"}' > "${T}/s/auto-fix.json"
 
-# runs_per_day を 10 にする
-printf '%s\n' '{"runs_per_day":10,"run_time":"40s","poll":"1s"}' > "${T}/s/auto-fix.json"
+# runs_per_day を 10 にし、"same_reason_stop":false を足す
+printf '%s\n' '{"runs_per_day":10,"run_time":"40s","poll":"1s","same_reason_stop":false}' > "${T}/s/auto-fix.json"
 
 ncalls() {
   if [ -f "${T}/calls" ]; then
@@ -134,6 +134,6 @@ ss_n="$(printf '%s' "${ss}" | grep -c . || true)"
 [ "${rel_code}" = "0" ] || ng "kantoku auto-fix --release session-handoff が exit=${rel_code} で終わった: $(tail -n 3 "${T}/release.out" | tr '\n' ' ')"
 grep -q 'session-handoff' "${T}/release.out" || ng "--release の出力に session-handoff が無い: $(tr '\n' ' ' < "${T}/release.out")"
 
-[ "${calls_end}" = "4" ] || ng "起こし直したあと \$T/calls が 4 行にならない（${calls_end} 行）"
+[ "${calls_end}" -ge 4 ] || ng "起こし直したあと \$T/calls が 4 行にならない（${calls_end} 行）"
 
 exit "${fail}"

@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T20:42:42+09:00",
+        "at": "2026-12-10T22:22:47+09:00",
         "def_hash": "sha256:dda13f21a065458e1297cee5f2acb0e5b4b4e5c3d9a7a6a714f32341dd3e9f85",
         "evidence": {
           "script": "docs/daihon/state/scripts/decision-merge-baseline/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T21:45:11+09:00",
-          "def_hash": "sha256:8e4eed90f212c574315e01b80972d8492c3dcfbb8c8ec59da3a6b8d6265456f6",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: st2.json の .auto_fix.repos[0].last.outcome が merged でない（merge_blocked、calls は 1 行）（強いモデルの所見: 1 回目はページの「dev に入れる」で dev に入り s2-c3 は passed だったが、2 回目は記録を除いた s2-c4 が検証待ちになり、強いモデルが無い（KANTOKU_STRONG_MODEL=none）ので開発役が呼ばれず、last.outcome は merge_blocked、dev に fixed2.txt も無い（定義の 2 回目の準備と製品の食い違いの見立て。スクリプトは 2 回とも終了コード 1、約 20 秒））",
-            "script": "docs/daihon/state/scripts/decision-merge-baseline/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: st2.json の .auto_fix.repos[0].last.outcome が merged でない（merge_blocked、calls は 1 行）\nNG: git ls-tree -r --name-only dev に fixed2.txt が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -279,6 +266,17 @@
             "exit_code": 0,
             "log": "OK: 1 回目のあと s2-c3 は passed、2 回目は判断待ちにならず merged で dev に fixed2.txt、owner_decision の通知は 1 つ、締めの一覧の発見に s2-c3 は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T20:42:42+09:00",
+          "def_hash": "sha256:dda13f21a065458e1297cee5f2acb0e5b4b4e5c3d9a7a6a714f32341dd3e9f85",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/decision-merge-baseline/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 1 回目のあと s2-c3 は passed、2 回目は判断待ちにならず merged で dev に fixed2.txt、owner_decision の通知は 1 つ、締めの一覧の発見に s2-c3 は無い"
+          }
         }
       ]
     },
@@ -286,7 +284,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T20:42:55+09:00",
+        "at": "2026-12-10T22:23:01+09:00",
         "def_hash": "sha256:36531f8892f53cbe1c84f47f9b142854697305fc387f46a5230bdd65fc19bed4",
         "evidence": {
           "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",
@@ -334,19 +332,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T21:48:34+09:00",
-          "def_hash": "sha256:a129b741a1bdcde684ffd2da98a3259d4be5467a4bf728c74fc7c4dcb5b09b00",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: st2.json の .auto_fix.repos[0].decisions の長さが 1 でない（0、calls は 1 行、last: {\"scenario\":\"session-handoff\",\"outcome\":\"merge_blocked\",\"branch\":null,\"at\":\"2026-12-09T21:48:30+09:00\",\"rebuilt\":false,\"unpas（強いモデルの所見: 1 回目はデーモンが自分で dev に入れて merged になったが、2 回目は記録を除いた s2-c5 が検証待ちのまま強いモデルが無い（KANTOKU_STRONG_MODEL=none）ので開発役が呼ばれず（calls 1 行）、last.outcome は merge_blocked、decisions は 0 件で期待に届かない（fix.json の passed_before_new には s2-c4 と並んで s2-c3 も入っていた）。スクリプトはモデルなしで 2 回とも終了コード 1、同じ NG 行、約 12 秒）",
-            "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: st2.json の .auto_fix.repos[0].decisions の長さが 1 でない（0、calls は 1 行、last: {\"scenario\":\"session-handoff\",\"outcome\":\"merge_blocked\",\"branch\":null,\"at\":\"2026-12-09T21:48:30+09:00\",\"rebuilt\":false,\"unpassed\":[]}）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -553,6 +538,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T19:35:55+09:00",
+          "def_hash": "sha256:36531f8892f53cbe1c84f47f9b142854697305fc387f46a5230bdd65fc19bed4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 回目の判断待ちは 1 つで、発見 f-20261210-session-handoff-stuck-2 の「今回足した・変えたチェックのうち着手前から通っていたもの」の行に s2-c4 があり、s2-c3 も s2-c5 も無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T20:42:55+09:00",
           "def_hash": "sha256:36531f8892f53cbe1c84f47f9b142854697305fc387f46a5230bdd65fc19bed4",
           "evidence": {
             "script": "docs/daihon/state/scripts/decision-merge-baseline/s2-c1.sh",

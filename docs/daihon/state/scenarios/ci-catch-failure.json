@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T21:09:46+09:00",
+        "at": "2026-12-10T22:49:57+09:00",
         "def_hash": "sha256:4c5b6c250a7f1cc710157e6bf6b847ec932c2e1375d2ff73d9fa81f8c8528513",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-catch-failure/s1-c1.sh",
@@ -155,6 +155,17 @@
             "exit_code": 0,
             "log": "OK: .github/workflows/quick-start.yml のステップ「quick-start-linux/Quick start を、checkout とは別の場所で上から順に打つ」の 106 行目（次の行の PIPESTATUS）: bash \"$RUNNER_TEMP/quick-start.sh\" 2>&1 | tee \"$RUNNER_TEMP/quick-start.log\"\nOK: Daihon/.github/workflows/ci.yml のステップ「build-test/Build (cargo build --workspace)」の 60 行目（前の行の set ... pipefail）: if ! cargo build --workspace 2>&1 | tee \"$log\"; then\nOK: Daihon/.github/workflows/ci.yml のステップ「build-test/Test (cargo test --workspace)」の 70 行目（前の行の set ... pipefail）: if ! cargo test --workspace 2>&1 | tee \"$log\"; then\nOK: Daihon/.github/workflows/ci.yml のステップ「msrv/Build (cargo +1.89 build --workspace)」の 106 行目（前の行の set ... pipefail）: if ! cargo +1.89 build --workspace 2>&1 | tee \"$log\"; then\nOK: Sakka/.github/workflows/ci.yml のステップ「build-test/Build (cargo build)」の 61 行目（前の行の set ... pipefail）: if ! cargo build 2>&1 | tee \"$log\"; then\nOK: Sakka/.github/workflows/ci.yml のステップ「build-test/Test (cargo test)」の 71 行目（前の行の set ... pipefail）: if ! cargo test 2>&1 | tee \"$log\"; then\nOK: Sakka/.github/workflows/ci.yml のステップ「msrv/Build (cargo +1.89 build)」の 107 行目（前の行の set ... pipefail）: if ! cargo +1.89 build 2>&1 | tee \"$log\"; then\nOK: Kantoku/.github/workflows/ci.yml のステップ「headless-linux/p1: cargo build -p kantoku-cli --release」の 71 行目（前の行の set ... pipefail）: if ! cargo build -p kantoku-cli --release 2>&1 | tee \"$log\"; then\nOK: Kantoku/.github/workflows/ci.yml のステップ「test-linux/Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge)」の 263 行目（前の行の set ... pipefail）: if ! cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge 2>&1 | tee \"$log\"; then\nOK: Kantoku/.github/workflows/ci.yml のステップ「msrv/Build (cargo +1.89 build -p kantoku-core -p kantoku-judge -p kantoku-cli)」の 300 行目（前の行の set ... pipefail）: if ! cargo +1.89 build -p kantoku-core -p kantoku-judge -p kantoku-cli 2>&1 | tee \"$log\"; then\n拾えない行: 0 件"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T21:09:46+09:00",
+          "def_hash": "sha256:4c5b6c250a7f1cc710157e6bf6b847ec932c2e1375d2ff73d9fa81f8c8528513",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-catch-failure/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: .github/workflows/quick-start.yml のステップ「quick-start-linux/Quick start を、checkout とは別の場所で上から順に打つ」の 106 行目（次の行の PIPESTATUS）: bash \"$RUNNER_TEMP/quick-start.sh\" 2>&1 | tee \"$RUNNER_TEMP/quick-start.log\"\nOK: Daihon/.github/workflows/ci.yml のステップ「build-test/Build (cargo build --workspace)」の 60 行目（前の行の set ... pipefail）: if ! cargo build --workspace 2>&1 | tee \"$log\"; then\nOK: Daihon/.github/workflows/ci.yml のステップ「build-test/Test (cargo test --workspace)」の 70 行目（前の行の set ... pipefail）: if ! cargo test --workspace 2>&1 | tee \"$log\"; then\nOK: Daihon/.github/workflows/ci.yml のステップ「msrv/Build (cargo +1.89 build --workspace)」の 106 行目（前の行の set ... pipefail）: if ! cargo +1.89 build --workspace 2>&1 | tee \"$log\"; then\nOK: Sakka/.github/workflows/ci.yml のステップ「build-test/Build (cargo build)」の 61 行目（前の行の set ... pipefail）: if ! cargo build 2>&1 | tee \"$log\"; then\nOK: Sakka/.github/workflows/ci.yml のステップ「build-test/Test (cargo test)」の 71 行目（前の行の set ... pipefail）: if ! cargo test 2>&1 | tee \"$log\"; then\nOK: Sakka/.github/workflows/ci.yml のステップ「msrv/Build (cargo +1.89 build)」の 107 行目（前の行の set ... pipefail）: if ! cargo +1.89 build 2>&1 | tee \"$log\"; then\nOK: Kantoku/.github/workflows/ci.yml のステップ「headless-linux/p1: cargo build -p kantoku-cli --release」の 71 行目（前の行の set ... pipefail）: if ! cargo build -p kantoku-cli --release 2>&1 | tee \"$log\"; then\nOK: Kantoku/.github/workflows/ci.yml のステップ「test-linux/Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge)」の 263 行目（前の行の set ... pipefail）: if ! cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge 2>&1 | tee \"$log\"; then\nOK: Kantoku/.github/workflows/ci.yml のステップ「msrv/Build (cargo +1.89 build -p kantoku-core -p kantoku-judge -p kantoku-cli)」の 300 行目（前の行の set ... pipefail）: if ! cargo +1.89 build -p kantoku-core -p kantoku-judge -p kantoku-cli 2>&1 | tee \"$log\"; then\n拾えない行: 0 件"
+          }
         }
       ]
     },
@@ -162,7 +173,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T21:09:46+09:00",
+        "at": "2026-12-10T22:49:57+09:00",
         "def_hash": "sha256:295aaa98a867fa73b48455e861c6f273a8ca977a8695ad9bcdb1ab7c45415cdb",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-catch-failure/s2-c1.sh",
@@ -311,6 +322,17 @@
             "exit_code": 0,
             "log": "Daihon / build-test / Build (cargo build --workspace): exit=1 ::error=yes\nDaihon / build-test / Test (cargo test --workspace): exit=1 ::error=yes\nDaihon / msrv / Build (cargo +1.89 build --workspace): exit=1 ::error=yes\nDaihon: cargo の出力を流しているステップ 3 個\nSakka / build-test / Build (cargo build): exit=1 ::error=yes\nSakka / build-test / Test (cargo test): exit=1 ::error=yes\nSakka / msrv / Build (cargo +1.89 build): exit=1 ::error=yes\nSakka: cargo の出力を流しているステップ 3 個\nKantoku / headless-linux / p1: cargo build -p kantoku-cli --release: exit=1 ::error=yes\nKantoku / test-linux / Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge): exit=1 ::error=yes\nKantoku / msrv / Build (cargo +1.89 build -p kantoku-core -p kantoku-judge -p kantoku-cli): exit=1 ::error=yes\nKantoku: cargo の出力を流しているステップ 3 個\n合計: 9 個"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T21:09:46+09:00",
+          "def_hash": "sha256:295aaa98a867fa73b48455e861c6f273a8ca977a8695ad9bcdb1ab7c45415cdb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-catch-failure/s2-c1.sh",
+            "exit_code": 0,
+            "log": "Daihon / build-test / Build (cargo build --workspace): exit=1 ::error=yes\nDaihon / build-test / Test (cargo test --workspace): exit=1 ::error=yes\nDaihon / msrv / Build (cargo +1.89 build --workspace): exit=1 ::error=yes\nDaihon: cargo の出力を流しているステップ 3 個\nSakka / build-test / Build (cargo build): exit=1 ::error=yes\nSakka / build-test / Test (cargo test): exit=1 ::error=yes\nSakka / msrv / Build (cargo +1.89 build): exit=1 ::error=yes\nSakka: cargo の出力を流しているステップ 3 個\nKantoku / headless-linux / p1: cargo build -p kantoku-cli --release: exit=1 ::error=yes\nKantoku / test-linux / Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge): exit=1 ::error=yes\nKantoku / msrv / Build (cargo +1.89 build -p kantoku-core -p kantoku-judge -p kantoku-cli): exit=1 ::error=yes\nKantoku: cargo の出力を流しているステップ 3 個\n合計: 9 個"
+          }
         }
       ]
     },
@@ -318,7 +340,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T21:09:47+09:00",
+        "at": "2026-12-10T22:49:58+09:00",
         "def_hash": "sha256:9d1f4ecfa069b821b6262931da7e8d0730a54d13398f847034381363692bd9d9",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-catch-failure/s2-c2.sh",
@@ -449,6 +471,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T20:02:38+09:00",
+          "def_hash": "sha256:9d1f4ecfa069b821b6262931da7e8d0730a54d13398f847034381363692bd9d9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-catch-failure/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 3 つの ci.yml にビルド・テスト・1.89 のビルドの行があり、continue-on-error・|| true・--skip が無く、::error の行が 3 つ以上ある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T21:09:47+09:00",
           "def_hash": "sha256:9d1f4ecfa069b821b6262931da7e8d0730a54d13398f847034381363692bd9d9",
           "evidence": {
             "script": "docs/daihon/state/scripts/ci-catch-failure/s2-c2.sh",
