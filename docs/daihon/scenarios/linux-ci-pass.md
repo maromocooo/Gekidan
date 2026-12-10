@@ -100,6 +100,11 @@ Kantoku のデスクトップのアプリ（画面のライブラリが要り、
   - **直す前に落ちるか**: s2-c1〜s2-c3・s4-c1・s4-c2 は、いまの Daihon（`daihon ci` が無い、`by` が `model`）で落ちる。s1-c1〜s1-c3・s3-c1〜s3-c3 は、いまの作業中のフォルダでも通る見込み（Daihon と Kantoku と Sakka の README には、もう `branch=main` の印がある）。定義を変えたので、どれも検証待ちに戻る。
   - **確かめる手順**（前と同じく修正ループでは回さない）: readme-ci-badge → ci-result-record → ci-record-pin が入り、とりまとめ役が push して CI が回ったら、3 つの CI のログの `test result:` を読んで `daihon ci record … --tests <通過>,<失敗>` で記録し、headless-linux も記録し直し、Gekidan のサブモジュールを指し直してから、`kantoku watch --scenario linux-ci-pass` を走らせる。
   - Gekidan の README の「`linux-ci-pass` は、まだ通っていない（残りは README の CI の印と、CI の結果を記録する口）」の文（readme-ci-facts の r4・s1-c3）は、この行が通ってから、Sakka が事実に合わせて直す行を書く（12/9 のメモのとおり）。作る側の行の開発役は、この文を変えない。
+- 2026-12-11（3 時台）: この行が通った（とりまとめ役の知らせ。事実）。readme-ci-badge・ci-result-record・ci-record-pin が入り（Daihon の `dev` は 1591b3a、Kantoku は ee302b1、Sakka は 7b4504e、Gekidan は c534b8d）、3 つの CI はどれも成功で、ログの `test result:` は Daihon 138・Kantoku 570・Sakka 96 passed、どれも 0 failed。とりまとめ役が 3 つの run をテストの数つきで `daihon ci record` で記録し（`by: ci`、打った者は `orchestrator`、`run_checked: false`）、headless-linux も `--ci-run` で記録し直した（前は仮に `by: model`）。そのあと修正ループなしで `kantoku watch --scenario linux-ci-pass` を 1 回走らせ、11 個とも通った（どれも強いモデルの確かめ）。チェックの定義は変えていない。
+  - 上の宿題の行（Gekidan の README の文）は、readme-linux-ci-passed として足し、readme-ci-facts の r4・s1-c3 を直した。
+  - **これからの運び**（事実。とりまとめ役の知らせ）: Gekidan の `dev` のサブモジュールの指す先を動かすたびに、とりまとめ役が、その commit の CI のログを読んで `daihon ci record` で記録してから、Gekidan に入れる（s2-c1〜s2-c3 は、Gekidan が指している commit の記録を見るため。記録が無い commit を指すと、この行は落ちる）。
+  - オーナーの言葉（12/11。取り次ぎ）: 「E（CI の記録を、目印のあるエージェントも打てる）は、それでかまいません。ただ、main とタグの前は、今までどおり、ログを読んで表に書いてください。」（main とタグの前は、`daihon ci record` に加えて、今までどおりログを読んで表に書く。）
+  - quick-start-ci は、まだ GitHub を見に行くチェックのまま。CI の記録を読む形にするかは、あとで相談する（今回は直していない。Gekidan 自身の CI は「Quick start」と「gekidan のビルドとテスト」の 2 つ）。
 
 ## 変更の要約
 - 2026-12-09: push のあとに見張りだけで確かめる行にし、Sakka も dev を見て、README の一文は手元で見る形にした

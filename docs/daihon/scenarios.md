@@ -443,6 +443,8 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - tags: エージェントごとの先行調査のあと
 
 ### v0.2.1 のあと
+- `readme-linux-ci-passed` [P1] @solo-dev: README のまだ確かめていない所で、3 つの道具が CI の Linux でテストまで通ったと根拠つきで読む
+  - after: linux-ci-pass
 - `gekidan-answer-stdin` [P1] @solo-dev: 答えの文を標準入力で渡して質問に答えられ、文の中の記号や引用符を気にしなくてよい
   - after: gekidan-answer, answer-by-agent
 - `spike-undecided-keep-box` [P2] @solo-dev: 先行調査が「決められず」で終わっても試作の箱が残り、箱を見て自分で記録するやり方が出る
@@ -804,3 +806,6 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - v0.2.1 のあと: 2026-12-11（1 時台）。とりまとめ役の依頼で、オーナーの答え（取り次ぎ）から 2 本を詳細つきで足した。どちらも v0.2.1 には入れない。作る順はとりまとめ役が決める（とりまとめ役の考え: gekidan-answer-stdin は別のプロジェクトが待っているので早め、spike-undecided-keep-box は急がない）。
   - gekidan-answer-stdin（P1）: 使う人は solo-dev（ファイルを書かない決まりのエージェントに答えを取り次がせる場面）。口の形 `--text -` は Sakka の判断（頼むほうの `-` と揃う）。リスクフラグの条件にはどれも当たらない。
   - spike-undecided-keep-box（P2）: 使う人は solo-dev（人が実機で見る先行調査で、箱を受け取って自分で結果を記録する場面）。Issue #94 の 1 つめの案。決められなかった回の箱を、設定が有効なら箱だけ commit するのは Sakka の判断（Issue #77 と同じく、デーモンが残った箱で待たないため）。spike-run-commit の r6 と s3-c1 を合わせて直した。人が見る先行調査を待っているものの一覧に出す案（Issue の 2 つめ）は入れていない。リスクフラグの条件にはどれも当たらない。
+- 2026-12-11（3 時台）: linux-ci-pass が通った（11/11）ので、12/9 のメモの宿題の行を足した（とりまとめ役の依頼。事実だけで、質問は増やさない形）。
+  - readme-linux-ci-passed（P1）: 使う人は solo-dev（Gekidan の README で、確かめ済みの所とまだの所を読む場面。readme-own-project と同じ）。作る行で、開発役が両方の README の 1 項目を直す。あわせて readme-ci-facts の r4・s1-c3 を、通ったあとの事実に合わせて直した（s1-c3 は検証待ちに戻り、直す前の README で落ちる）。after は linux-ci-pass だけにした（readme-ci-facts は s1-c3 が検証待ちに戻るので、縛ると着手できない）。P1 は readme-ci-facts と同じ。リスクフラグの条件にはどれも当たらない（手元の README を読むだけ）。
+  - own-scripts-no-mac-tools の詳細も書いた。作るのは Sakka（browser-view のチェックの文）と見張りの強いモデル（スクリプトの作り直し）で、修正ループの順番待ちには入れない。くわしくは詳細のメモ。
