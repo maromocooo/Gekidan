@@ -404,7 +404,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `ci-catch-failure` [P1] @solo-dev: 3 つの道具の CI が、ビルドやテストが落ちたら赤くなり、緑ならテストが通ったと読める
   - risk: third-party-app
   - after: spike:headless-linux
-- `sakka-prompt-in-file` [P1] @solo-dev: Sakka が指示の全文をファイルで渡し、Linux でも台本が大きくても、エージェントを起こせる
+- `sakka-prompt-in-file` [P1] @solo-dev: Sakka が指示の大きい部分をファイルで渡し、Linux でも台本が大きくても、エージェントを起こせる
   - risk: third-party-app
   - after: spike:agent-read-prompt-file, ci-catch-failure
 - `readme-v021-note` [P1] @solo-dev: README のいまの段階で、v0.2.0 のテストの日付の落ちと Linux の Sakka の不具合が、v0.2.1 で直ったと読む

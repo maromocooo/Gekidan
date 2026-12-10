@@ -23,10 +23,10 @@ Gekidan 自身の台本には Sakka のテストを回すチェックがある�
 - [auto] s1-c2: `Sakka/tests/cli.rs` と `Sakka/tests/readme.rs` を全部読み、テストの中でファイルを書く・消す・名前を変える所を全部洗い出す（`fs::write`・`File::create`・`fs::remove_file`・`fs::rename`・`fs::copy` などを起点に、補助の関数の中も含める）→ どの所も、書く先が「そのテストだけの一時フォルダの中」か、「全部のテストで共有するが、テストが走っているあいだに中身が空や書きかけに見えることが起こりえない形」になっている。たとえば、共有のファイルを最初の 1 回だけ書いてから使う、別の名前で書き終えてから名前を変えて置く、テストごとに別のファイルにする、のどれか、または同じ効果のある別のやり方。`sakka` と `git` を起動する補助の関数は、今も `GIT_CONFIG_GLOBAL` にテスト用の設定（名義の入ったもの）を指定して `GIT_CONFIG_NOSYSTEM=1` を付け、名義なしを試すテストは今も `GIT_CONFIG_GLOBAL` を `/dev/null` にしている。漏れた所が無い
   - covers: r1, r2
   - title: 共有のファイルをテストの最中に書き直して、ほかのテストが空の中身を読みうる所が無い
-- [auto] s1-c3: リポジトリのルートで `git -C Sakka diff --quiet ea2ac44 -- .github/workflows/ci.yml; echo "ci=$?"` と `grep -rn -e '#\[ignore' -e 'test-threads' -e 'RUST_TEST_THREADS' Sakka/src Sakka/tests Sakka/Cargo.toml Sakka/.github/workflows; echo "grep=$?"` と `ls -a Sakka` を実行する → `ci=0`、grep は 1 行も出さずに `grep=1`、`ls -a Sakka` に `.cargo` が無い
+- [auto] s1-c3: リポジトリのルートで `git -C Sakka diff --quiet 8316fc6 -- .github/workflows/ci.yml; echo "ci=$?"` と `grep -rn -e '#\[ignore' -e 'test-threads' -e 'RUST_TEST_THREADS' Sakka/src Sakka/tests Sakka/Cargo.toml Sakka/.github/workflows; echo "grep=$?"` と `ls -a Sakka` を実行する → `ci=0`、grep は 1 行も出さずに `grep=1`、`ls -a Sakka` に `.cargo` が無い
   - covers: r4
   - title: CI の仕事は変えず、テストを飛ばしたり 1 本ずつ走らせたりしていない
-- [auto] s1-c4: リポジトリのルートで `git -C Sakka diff ea2ac44 -- tests` を読み、`git -C Sakka show ea2ac44:tests/cli.rs` と `git -C Sakka show ea2ac44:tests/readme.rs` の `#[test]` の付いた関数の名前と、今の `Sakka/tests/cli.rs`・`Sakka/tests/readme.rs` のそれを比べる → ea2ac44 にあったテストの名前が全部今も残っている。差分に、テストの中の `assert` の行を消す・期待を緩める（比べる値を広げる、commit ができたかの確かめを外す、落ちても通るようにする など）変更が無い
+- [auto] s1-c4: リポジトリのルートで `git -C Sakka diff ea2ac44 8316fc6 -- tests` を読み、`git -C Sakka show ea2ac44:tests/cli.rs` と `git -C Sakka show ea2ac44:tests/readme.rs` の `#[test]` の付いた関数の名前と、今の `Sakka/tests/cli.rs`・`Sakka/tests/readme.rs` のそれを比べる → ea2ac44 にあったテストの名前が全部今も残っている。差分（ea2ac44 から 8316fc6 まで）に、テストの中の `assert` の行を消す・期待を緩める（比べる値を広げる、commit ができたかの確かめを外す、落ちても通るようにする など）変更が無い
   - covers: r4
   - title: 前からあるテストは全部残り、確かめる中身は弱まっていない
 
@@ -44,6 +44,14 @@ Gekidan 自身の台本には Sakka のテストを回すチェックがある�
 - 気づいたこと（確かめていない）: Sakka のテストも、偽のエージェントのシェルスクリプトを書いてすぐ `sakka` に起動させている（`write_script`）。gekidan-test-steady で見当をつけた Linux の「Text file busy」と同じ作りかもしれないが、今回の落ち方（名義が無い）とは別で、まだ見ていないので、この行には入れていない。
 - **テストの数を直した**（12/8。とりまとめ役が確かめた事実）: 最初に書いた「`tests/cli.rs` に 49 個」はとりまとめ役の数え違いで、`ea2ac44` の `tests/cli.rs` の `#[test]` は 46 個（ほかに `tests/readme.rs` が 2 個、`src/` の中が 38 個で、全部で 86 個）。修正ループの開発役が台本の側の食い違いと報告して止まった（発見 `f-20261208-sakka-test-steady-stuck-1`）。r4 の数と s1-c1 の `--test cli` の passed の下限を 46 に直した。全部で 86 個はそのまま。ほかの期待とチェックは変えていない。
 
+- 2026-12-10 昼: s1-c3 と s1-c4 の比べる先を直した（とりまとめ役の依頼）。
+  - **s1-c3**: ci-catch-failure が、3 つの道具の CI の設定に `set -o pipefail` を足した（Sakka は 3 行。ビルドやテストが落ちたら CI が赤くなるようにする、正しい直し）。そのため ea2ac44 と比べる s1-c3 が「NG: ci=1」で落ち、ci-catch-failure の判定が「merge しない」になった（とりまとめ役は、オーナーの条件に当たるとして 3 つのリポジトリに入れた: Sakka 8316fc6）。このチェックの狙いは、開発役が CI の設定をゆるめてテストを通さないこと。比べる先を、ci-catch-failure が入った Sakka の commit `8316fc6` に変えた（いまの正しい CI の設定。Sakka の `dev` の先頭であることを、Sakka が実行時ディレクトリの記録で確かめた）。意味は変えていない。テストを飛ばす・1 本ずつ走らせる印の grep と `.cargo` の確かめはそのまま。
+  - **同じ形の守りはほかに無い**（Sakka が台本を探した）: CI の設定を決まった commit と比べるのは、ほかに gekidan-test-steady の s1-c3（Gekidan の `.github/workflows/gekidan.yml` と 3a3fd16）と gekidan-ci の s1-c1（`quick-start.yml` と af219e4）だけで、どちらも Gekidan のファイル。ci-catch-failure は Daihon・Kantoku・Sakka の CI だけを変え、Gekidan のワークフローには `set -o pipefail` が無い（Sakka が読んだ）ので、直さない。Daihon と Kantoku の CI の設定を commit と比べる守りは無い。
+  - **s1-c4**: sakka-prompt-in-file で、オーナーが前からある Sakka のテストの書き換えを、条件つきでその行に限って認めた（偽のエージェントの起こし方と指示の読み方だけ。そこの r11）。s1-c4 は ea2ac44 から今までのテストの差分で、assert の行が消える・書き換わることを見るので、その書き換えで落ちる。assert を見る差分を、この行の直しが入ったあとの `8316fc6` までに区切った。テストの名前が全部残っていることは、今までどおり今の中身と比べる。8316fc6 よりあとのテストの書き換えは、それを認めた行の守り（sakka-prompt-in-file の s3-c2・s3-c3）が見る。
+  - s1-c3・s1-c4 は定義が変わったので、検証待ちに戻り、スクリプトは作り直される。
+
 ## 変更の要約
 - 2026-12-08: Sakka のテストがテストどうしの干渉でたまに落ちない直しの確かめを書いた
 - 2026-12-08: 結合テストの数の数え違いを直した（49 個でなく 46 個。全部で 86 個は同じ）
+- 2026-12-10: CI の設定を比べる先を、落ちを見つける直しが入ったあとの版にした
+- 2026-12-10: assert を見る範囲を、テストの書き換えを認めた行の前までに区切った
