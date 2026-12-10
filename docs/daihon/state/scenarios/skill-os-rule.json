@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T09:29:23+09:00",
+        "at": "2026-12-10T10:13:55+09:00",
         "def_hash": "sha256:6d069ab22bb75d292149ce917b4e1bf163ae4e17b14c9548a170c1564bffb644",
         "evidence": {
           "script": "docs/daihon/state/scripts/skill-os-rule/s1-c1.sh",
@@ -53,19 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T07:00:04+09:00",
-          "def_hash": "sha256:6d069ab22bb75d292149ce917b4e1bf163ae4e17b14c9548a170c1564bffb644",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Sakka/skills/sakka/SKILL.md の 5 章に、「OS に依存」と「77」をどちらも含む行が無い（強いモデルの所見: Sakka/skills/sakka/SKILL.md の「## 5. 詳細を書く」の節（117〜146 行目）に「OS に依存」と「77」をどちらも含む行が無い（「OS に依存」は skills の中のどこにも無い））",
-            "script": "docs/daihon/state/scripts/skill-os-rule/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: Sakka/skills/sakka/SKILL.md の 5 章に、「OS に依存」と「77」をどちらも含む行が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -256,6 +243,16 @@
             "script": "docs/daihon/state/scripts/skill-os-rule/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T09:29:23+09:00",
+          "def_hash": "sha256:6d069ab22bb75d292149ce917b4e1bf163ae4e17b14c9548a170c1564bffb644",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/skill-os-rule/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -263,7 +260,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T09:29:23+09:00",
+        "at": "2026-12-10T10:13:56+09:00",
         "def_hash": "sha256:e564f0c34cd0321c1b6b86e08710e087761f855ff2c4aad94dbfd0373025bd74",
         "evidence": {
           "script": "docs/daihon/state/scripts/skill-os-rule/s2-c1.sh",
@@ -311,19 +308,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T07:00:44+09:00",
-          "def_hash": "sha256:e564f0c34cd0321c1b6b86e08710e087761f855ff2c4aad94dbfd0373025bd74",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: SKILL.md の 5 章に「OS に依存」と「77」を含む行がない（比べる行が見つからない）（強いモデルの所見: sakka prompt と sakka install は動き、cmp の終了コードは 0 だったが、Sakka/skills/sakka/SKILL.md の 5 章に「OS に依存」と「77」を含む行がなく、prompt.txt にもその文が入っていない）",
-            "script": "docs/daihon/state/scripts/skill-os-rule/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: SKILL.md の 5 章に「OS に依存」と「77」を含む行がない（比べる行が見つからない）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -527,6 +511,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T08:45:09+09:00",
+          "def_hash": "sha256:e564f0c34cd0321c1b6b86e08710e087761f855ff2c4aad94dbfd0373025bd74",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/skill-os-rule/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: prompt.txt に 5 章の行が入り、入れたスキルは原本と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T09:29:23+09:00",
           "def_hash": "sha256:e564f0c34cd0321c1b6b86e08710e087761f855ff2c4aad94dbfd0373025bd74",
           "evidence": {
             "script": "docs/daihon/state/scripts/skill-os-rule/s2-c1.sh",
