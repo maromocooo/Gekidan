@@ -1,5 +1,8 @@
 # Gekidan
 
+[![Quick start](https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml/badge.svg?branch=main)](https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml)
+[![gekidan](https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml/badge.svg?branch=main)](https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml)
+
 **English** | [日本語](README.ja.md)
 
 Gekidan (劇団, *"theater company"*) is an ecosystem of tools for scenario-driven development with coding agents.
