@@ -19,6 +19,10 @@ The desktop app (the Kantoku app) runs on macOS only; the watcher and the comman
 ## Project status
 
 Gekidan is a young project. Some parts are verified and some parts are not verified yet.
+If you cloned v0.2.0 and its tests fail from 2026-12-10, nothing is broken: the deadline of a sample spike in the examples has passed, and v0.2.1 fixes this (`example-deadline-steady`).
+In v0.2.0, Sakka could not start the agent on Linux; v0.2.1 fixes this (`sakka-prompt-in-file`).
+If you set your own command with `SAKKA_AGENT_CMD` and it has neither `{prompt}` nor `{prompt_file}`, the last argument is now a short text telling the agent to read the instruction file, not the full prompt.
+
 You can see how far it has come in Gekidan's own script (`docs/daihon/`). After building the tools (see Quick start below), run this at the repository root:
 
 ```bash
