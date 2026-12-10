@@ -54,6 +54,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-10（3 回目）: 「詰まったときの調べ役」の質問 8 つにオーナーの答え（全部お勧めのとおり）が出たので、最初の段の 5 本（stuck-same-reason・stuck-materials・investigate-command・daemon-investigate・stuck-cause-repeat）の詳細を書いた（とりまとめ役の依頼）。次の段の 2 本は未詳細のまま、質問 8 の答えを `tags` に書いた（`after` には台本の中の id しか書けないため）。同じ理由で 2 回めに止めることとぶつかる前からある 2 つのチェック（daemon-auto-fix の s3-c1、daemon-auto-merge の s1-c2）に、止めない設定を足した（期待は変えていない）。作り始めるのは v0.2.1 と別のプロジェクトの作業のあと（とりまとめ役）。くわしくはメモの「詰まったときの調べ役」と各詳細のメモ。
 2026-12-10（4 回目）: 先行調査 investigator-readonly の結果（条件つき可。p1〜p6 は全部満たした）を、investigate-command と daemon-investigate の要件とチェックに入れた（とりまとめ役の依頼）。既定の Claude Code の呼び方を 1 か所にまとめて設定で差し替えられる形にし、偽の claude で確かめるチェックと README の確かめを足した。条件の「ユーザーの CLAUDE.md があるときの扱い」は新しい先行調査 investigator-user-memory にし、daemon-investigate の after にだけ足した。条件つき可のカードを選ぶのはオーナー。前の回の質問 3 つへのとりまとめ役の仮の答え（代理の答え）は、どれもお勧めのとおりで、要件は変えていない（stuck-same-reason・investigate-command・daemon-investigate の各メモに書いた）。発見 f-20261210-investigator-readonly-1 を仕分けた。
 2026-12-10（5 回目）: 相談役が見つけた 2 つの問題（Gekidan の Issue #90・#91）を直す行を、グループ「v0.2.1 を出す」に足した（とりまとめ役の依頼。オーナーの言葉は各詳細のメモにそのまま写した）。ci-catch-failure（3 つの道具の CI が失敗を拾う。再発を止めるチェックも同じ行）→ sakka-prompt-in-file（指示の全文をファイルで渡す。先行調査 agent-read-prompt-file が先）→ readme-v021-note（Linux の Sakka の 1 文を足し、after に sakka-prompt-in-file を足した）の順。前の回の質問 2 つは、とりまとめ役がお勧めのとおりに仮に決めた（代理の答え。オーナーの追認待ち）。くわしくはメモの「v0.2.1 を出す（Issue #90・#91）」と各詳細のメモ。
+2026-12-10（6 回目）: 先行調査 agent-read-prompt-file（条件つき可）を受けて、オーナーが指示の渡し方を A2（読む道具が 1 回で読みきれる大きさのファイルに分け、各ファイルの最後の行に何番めかの印を置く）に決めたので、sakka-prompt-in-file をその形に直した（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。claude では短い文をシステムの指示にも載せ、まとめ直されたら読み直すように言う。A2 で新しく確かめること（分けた形で切られずに読むか、道具の側で印を確かめられるか）は、前の先行調査を書き換えずに、新しい先行調査 agent-read-split-prompt にして after に足した。readme-v021-note は、Linux の文を「起こせなかった」と書くことにオーナーの答えが出た（中身は前のまま）。発見 f-20261210-agent-read-prompt-file-1 を仕分けた。
 
 ## シナリオ
 
@@ -404,9 +405,9 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `ci-catch-failure` [P1] @solo-dev: 3 つの道具の CI が、ビルドやテストが落ちたら赤くなり、緑ならテストが通ったと読める
   - risk: third-party-app
   - after: spike:headless-linux
-- `sakka-prompt-in-file` [P1] @solo-dev: Sakka が指示の大きい部分をファイルで渡し、Linux でも台本が大きくても、エージェントを起こせる
+- `sakka-prompt-in-file` [P1] @solo-dev: Sakka が指示を小分けのファイルで渡し、Linux でも台本が大きくても、エージェントを起こせる
   - risk: third-party-app
-  - after: spike:agent-read-prompt-file, ci-catch-failure
+  - after: spike:agent-read-prompt-file, spike:agent-read-split-prompt, ci-catch-failure
 - `readme-v021-note` [P1] @solo-dev: README のいまの段階で、v0.2.0 のテストの日付の落ちと Linux の Sakka の不具合が、v0.2.1 で直ったと読む
   - after: example-deadline-steady, sakka-prompt-in-file
 - `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.2.1 になり、同じ版の Daihon の commit に固定される
