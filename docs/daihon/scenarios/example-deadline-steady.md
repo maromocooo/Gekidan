@@ -38,7 +38,7 @@ Daihon の見本の台本には、まだ結果の出ていない先行調査が 
 - [auto] s2-c2: Daihon の `crates/daihon-core/src`・`crates/daihon-core/tests` と Kantoku の `crates/kantoku-cli/tests`・`crates/kantoku-core/tests` と Sakka の `tests` のテストを `grep -rn -e 'deadline' -e 'overdue' -e 'extend' -e '期限'` を起点に読む → Daihon に、見本の写しの `global-hotkey` の期限をテストの中で過ぎた日付に書き換えてから、ページの「あなたがやること」に `data-pick="extend"` が出ることを確かめるテストがある。Kantoku の「期限を過ぎた先行調査は回す前に断る」テスト（`spike_run_asks_what_to_do_with_an_overdue_spike_before_running`）と「期限切れを 1 回だけ知らせる」テスト（`overdue_spike_prompts_and_notifies_once`）が残っている。期限を過ぎた日付に書き換えるテストはどれも、書き換える元を今の写しにある文字列（または `deadline:` で始まる行）で探していて、見つからなければ何も変えずに進む形になっていない
   - covers: r3
   - title: 期限切れの動きを確かめるテストが、過ぎた日付の写しで 3 つのリポジトリにそろっている
-- [auto] s2-c3: `git -C Daihon diff bed8a4a -- crates`・`git -C Kantoku diff 72cceec -- crates`・`git -C Sakka diff b23339f -- src tests` を読み、比べる元の commit にあった `#[test]` の付いた関数の名前と、今のそれを比べる → 比べる元にあったテストの名前が全部今も残っている。前からあるテストの変更は、見本と形式チェックのテストの期限の日付の値を変える所だけで、`assert` の行を消す・期待を緩める変更が無い。Kantoku の差分のうち、script-start-busy-retry の直し（書いたばかりのスクリプトの起動のやり直し）の分は、この確かめから除く
+- [auto] s2-c3: `git -C Daihon diff bed8a4a -- crates`・`git -C Kantoku diff 72cceec -- crates`・`git -C Sakka diff b23339f -- src tests` のうち、テストのコードの行だけを読み、比べる元の commit にあった `#[test]` の付いた関数の名前と、今のそれを比べる。テストのコードとは、`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行（消えた行がどれに当たるかは比べる元の commit のファイルで決める）。それ以外の製品のコードの行が消えた・書き換わったことは、このチェックでは見ない → 比べる元にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行は、見本と形式チェックのテストの期限の日付の値だけを変えた行だけで、前からあるテストの `assert` の行を消す・期待を緩める変更が無い。差分に `#[ignore]` を足した行が無い。Kantoku の差分のうち、script-start-busy-retry の直し（書いたばかりのスクリプトの起動のやり直し）がテストのコードを変えた分は、この確かめから除く
   - covers: r4
   - title: 前からあるテストは残り、変えたのは期限の日付の値だけ
 - [auto] s2-c4: リポジトリのルートで `grep -c '2026-12-31' Daihon/crates/daihon-core/tests/rules.rs` と `grep -c 'deadline: 2099-12-31' Daihon/crates/daihon-core/tests/rules.rs` を実行し、`git -C Daihon diff bed8a4a -- crates/daihon-core/tests/rules.rs` を読む → 1 つめの数は `0`、2 つめの数は `2`。差分で変わった行は 2 行だけで、どちらも、変わる前の行の `2026-12-31` を `2099-12-31` に置き換えた行と同じ
@@ -88,9 +88,16 @@ Daihon の見本の台本には、まだ結果の出ていない先行調査が 
   - 直したあとは、比べる元の名前に新しい 2 つの名前が入り、前の 2 つの名前は入らない。代わりに、`6cd81b0` から `b23339f` までの Sakka のテストの変更（この行の写しの期限の直しと、sakka-prompt-in-file の直し）は、s2-c3 の確かめから外れる。この行の分は直したときの見張りで通っていて、sakka-prompt-in-file の分は、その行の s3-c2・s3-c3 と、とりまとめ役のレビュー（書き換えた 5 本の名前と中身）が見ている。
   - **同じ形の守りはほかに直していない**（Sakka が台本を探した）: Sakka を決まった commit と比べるチェックは、ほかに s1-c4（`tests/fixtures` だけを見るので、今回の書き換えに当たらない）、sakka-test-steady の s1-c3・s1-c4（CI の設定と、`tests/cli.rs`・`tests/readme.rs` の名前だけを見る。`tests/cli.rs` の書き換えたテストは名前が変わっていない）、sakka-prompt-in-file の s3-c2・s3-c3（この行の書き換えを見る守りそのもの）。とりまとめ役の見た判定でも、どれも通っている。
   - 定義が変わったので s2-c3 は検証待ちに戻り、再実行用スクリプトは作り直しになる。
+- 2026-12-10（5 回目。とりまとめ役の依頼。18:10）: s2-c3 の文を、見るのはテストのコードだけと読める形に直した。要件 r4 の意味（前からあるテストを消さない・弱めない）は変えていない。比べる元（Daihon `bed8a4a`、Kantoku `72cceec`、Sakka `b23339f`）も変えていない。
+  - **わけ**（とりまとめ役が伝えた事実）: stuck-same-reason の修正ループで、担当のチェックは 4/4 で通ったが、s2-c3 が Kantoku の `crates/kantoku-core/src/auto_fix.rs` の製品のコードの行（設定を読む所。テストのモジュールより前）が書き換わったことで落ち、判定が「merge しない」になった。前の再実行用スクリプトは `.rs` の消えた行の全部を見ていたので、比べる元が固定されている限り、Daihon と Kantoku の製品のコードを 1 行でも変える直しは、どの行でもこのチェックで落ちる形だった。
+  - 残したこと: 比べる元にあった `#[test]` の関数の名前が全部残る、前からあるテストの `assert` を消す・期待を緩める変更が無い（日付の値だけはよい）、`#[ignore]` を足していない（前の文では「期待を緩める」に含めて読んでいたものを、はっきり書いた）。
+  - 876a9fc（script-start-busy-retry の直し）を除く文は残し、「テストのコードを変えた分」と範囲を合わせた（Sakka の判断）。876a9fc がテストのコードを変えていなければ何も除かないだけで害が無く、変えていれば今までどおり除く要がある。
+  - 同じ形の守りは gekidan-test-steady の s1-c4 にもあった（文は「テストの中の」だが、再実行用スクリプトは `gekidan/src` の消えた行のうち `unwrap`・`expect` のある行を全部見ていた）ので、同じように直した。kantoku-test-no-git-name/s2-c3・script-start-busy-retry/s3-c2・sakka-test-steady/s1-c4 は、文もスクリプトもテストの中（またはテストのファイル）だけを見ているので変えていない。
+  - 定義が変わったので s2-c3 は検証待ちに戻り、再実行用スクリプトは作り直しになる。
 - **v0.2.1 の行との関わり**: 作る順はこの行 → yanked-crates-swap → 版上げ（daihon-version-up → gekidan-version-up → readme-v021-note → version-set-pin）。Kantoku と Sakka の指す Daihon の commit は、この行では動かさない（Kantoku と Sakka のテストは自分の写しを使い、`daihon-core` の中身はこの行で変わらないため）。0.2.1 にした Daihon の commit に合わせるのは version-set-pin。`main` とタグは行にしない（とりまとめ役が 4 つの `dev` の CI が通ったところで表を出し、オーナーの OK を待つ）。
 
 ## 変更の要約
 - 2026-12-10: 見本の期限切れで落ちたテストの直しを、お勧めの案で書いた
 - 2026-12-10: 案 C に決まり、原本の期限はとりまとめ役が直す形にし、形式チェックのテストの日付の確認を足した
 - 2026-12-10: 前からあるテストが残る確認で、Sakka の比べる元を今回入った版にした
+- 2026-12-10: 前からあるテストが残る確認を、テストのコードだけを見る形にした
