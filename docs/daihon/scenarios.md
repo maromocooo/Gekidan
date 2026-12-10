@@ -56,6 +56,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-10（5 回目）: 相談役が見つけた 2 つの問題（Gekidan の Issue #90・#91）を直す行を、グループ「v0.2.1 を出す」に足した（とりまとめ役の依頼。オーナーの言葉は各詳細のメモにそのまま写した）。ci-catch-failure（3 つの道具の CI が失敗を拾う。再発を止めるチェックも同じ行）→ sakka-prompt-in-file（指示の全文をファイルで渡す。先行調査 agent-read-prompt-file が先）→ readme-v021-note（Linux の Sakka の 1 文を足し、after に sakka-prompt-in-file を足した）の順。前の回の質問 2 つは、とりまとめ役がお勧めのとおりに仮に決めた（代理の答え。オーナーの追認待ち）。くわしくはメモの「v0.2.1 を出す（Issue #90・#91）」と各詳細のメモ。
 2026-12-10（6 回目）: 先行調査 agent-read-prompt-file（条件つき可）を受けて、オーナーが指示の渡し方を A2（読む道具が 1 回で読みきれる大きさのファイルに分け、各ファイルの最後の行に何番めかの印を置く）に決めたので、sakka-prompt-in-file をその形に直した（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。claude では短い文をシステムの指示にも載せ、まとめ直されたら読み直すように言う。A2 で新しく確かめること（分けた形で切られずに読むか、道具の側で印を確かめられるか）は、前の先行調査を書き換えずに、新しい先行調査 agent-read-split-prompt にして after に足した。readme-v021-note は、Linux の文を「起こせなかった」と書くことにオーナーの答えが出た（中身は前のまま）。発見 f-20261210-agent-read-prompt-file-1 を仕分けた。
 2026-12-10（7 回目）: 先行調査 agent-read-split-prompt が可（p1〜p6 を全部満たした）になったので、sakka-prompt-in-file に、1 回きりの既定の起動で Sakka が各ファイルの印を答えの `SAKKA-READ:` の行と比べ、読み落としなら失敗と知らせて commit しない要件とチェックを足した（とりまとめ役の依頼。質問は増やさず、足すだけ）。読み落としのときに止める動きは、とりまとめ役の仮決めで、オーナーの追認待ち（詳細のメモ）。
+2026-12-10（8 回目）: 先行調査 investigator-user-memory が決められずに終わった（試し用の場所を渡すとサインインが通らず、モデルまで届かなかった。記録なし）ので、daemon-investigate を先行調査の「不可のとき」の 1 つめ（範囲を縮める）の形に直し、この先行調査を待たずに作り始められるようにした（とりまとめ役の依頼と仮決め。オーナーの追認待ち）。詰まりの発見（台本に commit されるもの）には、仕分け・細かい種類・全文の場所など、モデルが自由に書いた文でないものだけを入れる。見立て・根拠・頼む文の案は、git に入れない `.kantoku/investigations/` の全文で読む。広げる分は新しい行 investigate-card-text（未詳細。先行調査 investigator-user-memory を待つ）にした。stuck-cause-repeat は要件もチェックも変えていない。くわしくは daemon-investigate のメモ。
 
 ## シナリオ
 
@@ -421,11 +422,14 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `investigate-command` [P1] @solo-dev: 止まった行を調べ役に渡すと、読むだけで原因を 4 つに仕分け、根拠と直す先が決まった型で返る
   - risk: third-party-app
   - after: spike:investigator-readonly, stuck-materials
-- `daemon-investigate` [P1] @solo-dev: デーモンが行を止めると調べ役が回り、原因の見立てと頼む文の案が詰まりのカードに付く
+- `daemon-investigate` [P1] @solo-dev: デーモンが行を止めると調べ役が回り、原因の仕分けがカードに付き、見立ての全文は手元に残る
   - risk: third-party-app
-  - after: spike:investigator-readonly, spike:investigator-user-memory, investigate-command, stuck-same-reason, daemon-auto-fix
+  - after: spike:investigator-readonly, investigate-command, stuck-same-reason, daemon-auto-fix
 - `stuck-cause-repeat` [P2] @solo-dev: 詰まりの原因の仕分けが記録に残り、同じ種類が続くとカードと一覧で分かる
   - after: daemon-investigate
+- `investigate-card-text` [P2] @solo-dev: CLAUDE.md の扱いを確かめたあと、調べ役の見立てと頼む文の案も詰まりのカードで読める
+  - risk: third-party-app
+  - after: spike:investigator-user-memory, daemon-investigate
 - `investigate-multi` [P2] @solo-dev: 設定したエージェントが同じ材料を別々に調べ、見立てが一致すれば採用、割れたら違いが並ぶ
   - risk: third-party-app
   - after: spike:investigator-multi-agent, investigate-command, daemon-investigate
@@ -787,3 +791,4 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
     - 例 3（開発役のはみ出し）: チェックの準備が直す前の製品では最後まで進まない形だったので、開発役がチェックを通すために要件に無い製品の動きを足した。判定は通りうるが、差分を読まないと見つからない。仕分けは台本の側（チェックの準備）で、あわせて「開発役の変更に、要件に無いものがある」と言える（答えの型の `overreach`）。
     - 例 4（環境・時間）: 日付が変わっただけで見本の先行調査の期限が過ぎ、テストとチェックが落ち始め、どの行の判定も「新しく落ちたチェックがある」になった。仕分けは道具の側（見本とテストが日付に頼っている）。コードが変わっていないのに日付をまたいで落ち始めたことは、回の記録の HEAD と時刻（stuck-materials）と、ほかの行の回の記録（investigate-command の材料）で見える。
     - 例 5（外の様子を見に行くチェック）: CI の結果を外に見に行くチェックが台本全体の見張り直しに入っていて、CI が赤いあいだ、どの行の判定も「merge しない」になり、その CI を直す行そのものも入れられなくなった。仕分けは台本の側（チェックの形）。
+  - **2026-12-10（あと）: カードに入れるものを縮めた（とりまとめ役の仮決め。オーナーの追認待ち）**: 先行調査 investigator-user-memory が決められずに終わったため、オーナーの答えの「カードには伏せ字の見立てと原因の印」のうち、見立ての文をカードに入れるのを止め、原因の印・細かい種類・全文の場所だけにした（daemon-investigate）。見立てと頼む文の案をカードに戻すのは新しい行 investigate-card-text（先行調査の結果を待つ）。理由と、オーナーに聞くことは daemon-investigate のメモ。investigate-card-text の `third-party-app` は、ユーザーの CLAUDE.md を読み込まないことが Claude Code（他社のアプリ）の挙動に頼るため。使う人は solo-dev（別の Mac のページで詰まりのカードを読み、だれに何を頼むかを決める場面）。
