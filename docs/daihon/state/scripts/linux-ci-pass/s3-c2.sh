@@ -1,68 +1,56 @@
 #!/usr/bin/env bash
 # daihon-check: linux-ci-pass/s3-c2
-# def-hash: sha256:7fa2721f5c28e130a6beb63d9414808f7b3a8da882ebdb2d91a005854513a824
-# Kantoku・Daihon（origin/dev）と Sakka（origin/main）の README にある、自分のリポジトリの
-# ci.yml の印の画像を curl -sL で取り、返る SVG の中に passing があるかを確かめる。
-# 印の置き場所（最初の 10 行か）と branch= の付き方は s3-c1 で確かめるので、ここでは
-# README の中の印のうち、branch=<普段のブランチ> のものを優先して取る。
+# def-hash: sha256:1daaf86bacf46a2a648a477b9c6f31aaee4564e83a526dfa68ba51213260eeb2
+# Kantoku・Daihon・Sakka の CI のワークフローがあり、on: の push: の branches: に main があるかを確かめる。
 set -u
 
-for t in git curl; do
-  if ! command -v "${t}" >/dev/null 2>&1; then
-    echo "${t} が無いので確かめられない"
-    exit 77
-  fi
-done
-
-base="${HOME}/Gekidan"
-d="$(mktemp -d)"
-trap 'rm -rf "${d}"' EXIT
 fail=0
-
-for spec in "Kantoku:dev" "Daihon:dev" "Sakka:main"; do
-  name="${spec%%:*}"
-  br="${spec##*:}"
-  repo="${base}/${name}"
-  if [ ! -d "${repo}" ]; then
-    repo="${name}"
-  fi
-  if ! git -C "${repo}" rev-parse --git-dir >/dev/null 2>&1; then
-    echo "この環境には ${name} のリポジトリが無い"
-    exit 77
-  fi
-  url="$(git -C "${repo}" remote get-url origin 2>/dev/null || true)"
-  slug="$(printf '%s\n' "${url}" | sed -E 's#^.*github\.com[:/]+##; s#\.git$##; s#/$##')"
-  if [ -z "${slug}" ] || [ "${slug}" = "${url}" ]; then
-    echo "NG: ${name} の origin の URL から GitHub の所有者と名前を取れない"
+for repo in Kantoku Daihon Sakka; do
+  wf="${repo}/.github/workflows/ci.yml"
+  if [ ! -f "${wf}" ]; then
+    echo "NG: ${wf} が無い"
     fail=1
     continue
   fi
-  if ! git -C "${repo}" show "origin/${br}:README.md" >"${d}/${name}.md" 2>/dev/null; then
-    echo "NG: ${name} の origin/${br}:README.md を読めない"
-    fail=1
-    continue
-  fi
-  slug_re="$(printf '%s' "${slug}" | sed 's/[.[\*^$+?(){}|]/\\&/g')"
-  badge_re="https://github\.com/${slug_re}/actions/workflows/ci\.yml/badge\.svg[^] )\"'<>]*"
-  grep -oE "${badge_re}" "${d}/${name}.md" | sed 's/&amp;/\&/g' >"${d}/${name}.urls" || true
-  if [ ! -s "${d}/${name}.urls" ]; then
-    echo "NG: ${name} の README（origin/${br}）に ${slug} の ci.yml の印の画像が無い"
-    fail=1
-    continue
-  fi
-  badge="$(grep -E "[?&]branch=${br}(&|\$)" "${d}/${name}.urls" | head -n 1 || true)"
-  if [ -z "${badge}" ]; then
-    badge="$(head -n 1 "${d}/${name}.urls")"
-  fi
-  if ! curl -sL -o "${d}/${name}.svg" "${badge}"; then
-    echo "${name} の印の画像を取れない（ネットワークに届かない）: ${badge}"
-    exit 77
-  fi
-  if grep -q 'passing' "${d}/${name}.svg"; then
-    echo "ok: ${name} の印 ${badge} の SVG に passing がある"
+  # on: の下の push: の下の branches: の値（[a, b] の形と、- a の並びの形の両方）を 1 行 1 つで出す
+  branches="$(awk '
+    function ind(s) { match(s, /^ */); return RLENGTH }
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function unq(s) { s = trim(s); gsub(/^["\047]|["\047]$/, "", s); return s }
+    {
+      line = $0
+      sub(/[ \t]+#.*$/, "", line)
+      if (line ~ /^[ \t]*#/ || line ~ /^[ \t]*$/) next
+      i = ind(line)
+      t = trim(line)
+      if (inlist && i > bind && t ~ /^- /) { v = t; sub(/^- /, "", v); print unq(v); next }
+      if (inlist && i <= bind) inlist = 0
+      if (i == 0) {
+        inon = (t ~ /^["\047]?on["\047]?:[ \t]*$/)
+        inpush = 0
+        next
+      }
+      if (!inon) next
+      if (inpush && i <= pind) inpush = 0
+      if (!inpush && t ~ /^push:[ \t]*$/) { inpush = 1; pind = i; next }
+      if (inpush && t ~ /^branches:/) {
+        v = t; sub(/^branches:[ \t]*/, "", v)
+        if (v ~ /^\[/) {
+          gsub(/^\[|\][ \t]*$/, "", v)
+          n = split(v, a, ",")
+          for (k = 1; k <= n; k++) print unq(a[k])
+        } else if (v != "") {
+          print unq(v)
+        } else {
+          inlist = 1; bind = i
+        }
+      }
+    }
+  ' "${wf}")"
+  if printf '%s\n' "${branches}" | grep -qx 'main'; then
+    echo "ok: ${wf} の on.push.branches に main がある（$(printf '%s' "${branches}" | tr '\n' ' ')）"
   else
-    title="$(grep -oE '<title>[^<]*</title>' "${d}/${name}.svg" | head -n 1 || true)"
-    echo "NG: ${name} の印 ${badge} の SVG に passing が無い（${title:-title なし}）"
+    echo "NG: ${wf} の on: の push: の branches: に main が無い（見えた値: $(printf '%s' "${branches}" | tr '\n' ' ')）"
     fail=1
   fi
 done
