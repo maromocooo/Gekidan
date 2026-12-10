@@ -1,186 +1,125 @@
 #!/usr/bin/env bash
 # daihon-check: example-deadline-steady/s2-c3
-# def-hash: sha256:82b8352c19863d9bdea9f9b6388f32c8a7df57bf736310638cefb9115e0b81b6
-# 比べる元の commit にあった #[test] の関数が今も全部あり、前からあるテストの変更が
-# 日付の値だけ（assert の行を消す・期待を緩める変更が無い）ことを確かめる。
-# Kantoku の script-start-busy-retry の直しの分は、その commit を比べる元にして除く。
+# def-hash: sha256:1aec894ed85bf69c948745b0e7815652d81cf3e1c8dc2b0dfd47eb3c0ffe8e8c
+#
+# 比べる元の commit にあった #[test] の関数の名前が今も全部残っていて、
+# 前からあるテストの変更が期限の日付の値だけ（assert を消す・期待を緩める変更が無い）かを確かめる。
+# Kantoku の script-start-busy-retry の直し（commit 876a9fc）で消えた行は、変更の確かめから除く。
 set -u
-
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "python3 が無いので確かめられない" >&2
-  exit 77
-fi
 
 d="$(mktemp -d)"
 trap 'rm -rf "${d}"' EXIT
 
-cat > "${d}/check.py" <<'PY'
-import collections, os, re, subprocess, sys
+ng=0
+fail() { echo "NG: $1"; ng=1; }
 
-REPOS = [
-    ("Daihon", "bed8a4a", ["crates"], None),
-    ("Kantoku", "72cceec", ["crates"], "script-start-busy-retry"),
-    ("Sakka", "6cd81b0", ["src", "tests"], None),
-]
-ng = []
+# #[test] の付いた関数の名前を標準入力から抜き出す（間に別の属性やコメントがあってもよい）
+test_names() {
+  awk '
+    /^[[:space:]]*#\[test\]/ { pending = 1; sub(/^[[:space:]]*#\[test\]/, "") }
+    pending {
+      if (match($0, /fn[[:space:]]+[A-Za-z_][A-Za-z0-9_]*/)) {
+        s = substr($0, RSTART, RLENGTH); sub(/^fn[[:space:]]+/, "", s); print s; pending = 0
+      }
+    }
+  '
+}
 
-def git(repo, *args, check=True):
-    p = subprocess.run(["git", "-C", repo] + list(args), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    if check and p.returncode != 0:
-        raise RuntimeError("git %s: %s" % (" ".join(args), p.stderr.decode("utf-8", "replace").strip()))
-    return p.stdout.decode("utf-8", "replace")
+# 日付の値を目印に置き換える（日付の値だけの変更を同じ行とみなすため）
+normalize() {
+  sed -E -e 's/[0-9]{4}-[0-9]{2}-[0-9]{2}/<DATE>/g' \
+         -e 's/from_ymd_opt\([[:space:]]*[0-9]+[[:space:]]*,[[:space:]]*[0-9]+[[:space:]]*,[[:space:]]*[0-9]+[[:space:]]*\)/from_ymd_opt(<DATE>)/g' \
+         -e 's/[[:space:]]+$//'
+}
 
-FN = re.compile(r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)')
-TEST = re.compile(r'^\s*#\[test\]\s*$')
+# 統一差分（.rs だけ）から、ファイルごとに「ファイル<TAB>行」で消えた行・足した行を出す
+diff_lines() { # $1 = - か +
+  awk -v sign="$1" '
+    /^diff --git / { file = ""; next }
+    /^\+\+\+ / { f = $0; sub(/^\+\+\+ (b\/)?/, "", f); if (f != "/dev/null") file = f; next }
+    /^--- / { f = $0; sub(/^--- (a\/)?/, "", f); if (f != "/dev/null") file = f; next }
+    file !~ /\.rs$/ { next }
+    substr($0, 1, 1) == sign { print file "\t" substr($0, 2) }
+  '
+}
 
-def test_names(text):
-    names, pending = [], False
-    for line in text.splitlines():
-        if TEST.match(line):
-            pending = True
-            continue
-        if pending:
-            m = FN.match(line)
-            if m:
-                names.append(m.group(1))
-                pending = False
-            elif line.strip() == "" or line.strip().startswith(("#[", "//")):
-                continue
-            else:
-                pending = False
-    return names
+check_repo() { # $1 = リポジトリ, $2 = 比べる元, $3 = 除く commit（空なら無し）, 残り = パス
+  repo="$1"; base="$2"; skip="$3"; shift 3
+  if ! git -C "${repo}" cat-file -e "${base}^{commit}" 2>/dev/null; then
+    fail "${repo} に比べる元の commit ${base} が無い"
+    return
+  fi
+  w="${d}/${repo}"
+  mkdir -p "${w}"
 
-def norm(line):
-    s = re.sub(r'from_ymd_opt\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)', 'from_ymd_opt(DATE)', line)
-    s = re.sub(r'\d{4}-\d{2}-\d{2}', 'DATE', s)
-    return s.strip()
+  # 1) テストの名前: 比べる元と今（作業中のファイル）
+  : > "${w}/base-names"
+  git -C "${repo}" ls-tree -r --name-only "${base}" -- "$@" | grep '\.rs$' > "${w}/base-files" || true
+  while IFS= read -r f; do
+    git -C "${repo}" show "${base}:${f}" | test_names >> "${w}/base-names"
+  done < "${w}/base-files"
+  : > "${w}/now-names"
+  for p in "$@"; do
+    [ -e "${repo}/${p}" ] || continue
+    find "${repo}/${p}" -type f -name '*.rs' | while IFS= read -r f; do
+      test_names < "${f}"
+    done >> "${w}/now-names"
+  done
+  sort -u "${w}/base-names" > "${w}/base-sorted"
+  sort -u "${w}/now-names" > "${w}/now-sorted"
+  if [ ! -s "${w}/base-sorted" ]; then
+    fail "${repo} の比べる元 ${base} に #[test] の関数が 1 つも見つからない"
+  fi
+  comm -23 "${w}/base-sorted" "${w}/now-sorted" > "${w}/missing"
+  if [ -s "${w}/missing" ]; then
+    fail "${repo} で比べる元にあったテストが消えた: $(tr '\n' ' ' < "${w}/missing")"
+  fi
 
-def test_region_start(path, text):
-    # tests/ の下のファイルは全部、src のファイルは #[cfg(test)] から後ろをテストの所とみる
-    if path.startswith("tests/") or "/tests/" in path:
-        return 1
-    for i, line in enumerate(text.splitlines(), 1):
-        if line.strip().startswith("#[cfg(test)]"):
-            return i
-    return None
+  # 2) 消えた行は、日付の値だけを変えた行（同じファイルに、日付を除いて同じ行が足されている）でなければならない
+  git -C "${repo}" diff "${base}" -- "$@" > "${w}/diff"
+  diff_lines - < "${w}/diff" > "${w}/removed"
+  diff_lines + < "${w}/diff" > "${w}/added"
+  : > "${w}/skip"
+  if [ -n "${skip}" ]; then
+    git -C "${repo}" show --format= "${skip}" | diff_lines - > "${w}/skip"
+  fi
+  normalize < "${w}/added" | sort -u > "${w}/added-norm"
+  : > "${w}/bad"
+  while IFS= read -r line; do
+    body="${line#*	}"
+    case "${body}" in
+      *[![:space:]]*) ;;
+      *) continue ;;
+    esac
+    if grep -Fxq -- "${line}" "${w}/skip"; then
+      continue
+    fi
+    n="$(printf '%s\n' "${line}" | normalize)"
+    if ! grep -Fxq -- "${n}" "${w}/added-norm"; then
+      printf '%s\n' "${line}" >> "${w}/bad"
+    fi
+  done < "${w}/removed"
+  if [ -s "${w}/bad" ]; then
+    while IFS= read -r b; do
+      case "${b#*	}" in
+        *assert*) fail "${repo} で assert の行が消えた（日付の値だけの変更ではない）: ${b}" ;;
+        *) fail "${repo} で日付の値だけではない変更がある: ${b}" ;;
+      esac
+    done < "${w}/bad"
+  fi
 
-HUNK = re.compile(r'^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@')
+  # 3) 期待を緩める変更: テストを止める #[ignore] を足していない
+  if grep -E '^[^	]*	[[:space:]]*#\[ignore' "${w}/added" > "${w}/ignore"; then
+    fail "${repo} でテストを止める #[ignore] が足された: $(head -n 1 "${w}/ignore")"
+  fi
+}
 
-def parse_diff(repo, base, paths):
-    out = git(repo, "diff", "-U0", "--no-renames", "--no-color", "--no-ext-diff", base, "--", *paths)
-    files = collections.OrderedDict()
-    cur = None
-    for line in out.splitlines():
-        if line.startswith("diff --git "):
-            m = re.match(r'^diff --git a/(.*) b/(.*)$', line)
-            cur = m.group(1) if m else None
-            files.setdefault(cur, [])
-            continue
-        m = HUNK.match(line)
-        if m and cur is not None:
-            files[cur].append({"old": int(m.group(1)), "rem": [], "add": []})
-            continue
-        if not files.get(cur):
-            continue
-        if line.startswith("-"):
-            files[cur][-1]["rem"].append(line[1:])
-        elif line.startswith("+"):
-            files[cur][-1]["add"].append(line[1:])
-    return files
+check_repo Daihon bed8a4a "" crates
+check_repo Kantoku 72cceec 876a9fc crates
+check_repo Sakka b23339f "" src tests
 
-total_base_tests = 0
-for repo, base, paths, exclude in REPOS:
-    try:
-        git(repo, "rev-parse", "--verify", "-q", base + "^{commit}")
-    except Exception:
-        ng.append("NG: %s に比べる元の commit %s が無い" % (repo, base))
-        continue
-    # 除く直しの commit（Kantoku の script-start-busy-retry）が触ったファイルは、その直しの後を比べる元にする
-    ex_files, ex_ref = set(), None
-    if exclude:
-        ex_ref = git(repo, "log", "-1", "--format=%H", "--grep=" + exclude, base + "..HEAD").strip() or None
-        if ex_ref:
-            for f in git(repo, "log", "--format=", "--name-only", "--grep=" + exclude, base + "..HEAD", "--", *paths).splitlines():
-                if f.strip():
-                    ex_files.add(f.strip())
-
-    def base_ref_for(f):
-        return ex_ref if f in ex_files else base
-
-    # 1) 比べる元にあったテストの名前
-    base_files = [f for f in git(repo, "ls-tree", "-r", "--name-only", base, "--", *paths).splitlines() if f.endswith(".rs")]
-    base_files_ex = []
-    if ex_ref:
-        base_files_ex = [f for f in git(repo, "ls-tree", "-r", "--name-only", ex_ref, "--", *sorted(ex_files)).splitlines() if f.endswith(".rs")]
-    base_tests = []
-    for f in sorted(set([x for x in base_files if x not in ex_files] + base_files_ex)):
-        text = git(repo, "show", "%s:%s" % (base_ref_for(f), f), check=False)
-        for n in test_names(text):
-            base_tests.append((f, n))
-    total_base_tests += len(base_tests)
-    if not base_tests:
-        ng.append("NG: %s の比べる元 %s から #[test] の関数の名前が 1 つも取れない" % (repo, base))
-        continue
-
-    # 今のテストの名前（作業中のフォルダ。まだ commit していない新しいファイルも含む）
-    cur_files = [f for f in git(repo, "ls-files", "-co", "--exclude-standard", "--", *paths).splitlines() if f.endswith(".rs")]
-    cur_by_file, cur_all = {}, set()
-    for f in cur_files:
-        p = os.path.join(repo, f)
-        if not os.path.isfile(p):
-            continue
-        with open(p, encoding="utf-8", errors="replace") as fh:
-            names = set(test_names(fh.read()))
-        cur_by_file[f] = names
-        cur_all |= names
-    for f, n in base_tests:
-        if n in cur_by_file.get(f, set()) or n in cur_all:
-            continue
-        ng.append("NG: %s の比べる元にあったテスト %s（%s）が今は無い" % (repo, n, f))
-
-    # 2) 前からあるテストの所で消えた・変わった行が、日付の値を変えただけか
-    diffs = []
-    other = parse_diff(repo, base, paths)
-    for f, hs in other.items():
-        if f not in ex_files:
-            diffs.append((f, base, hs))
-    if ex_ref and ex_files:
-        for f, hs in parse_diff(repo, ex_ref, sorted(ex_files)).items():
-            diffs.append((f, ex_ref, hs))
-    for f, ref, hs in diffs:
-        btext = git(repo, "show", "%s:%s" % (ref, f), check=False)
-        start = test_region_start(f, btext)
-        if start is None:
-            continue
-        for h in hs:
-            rem = [(h["old"] + i, l) for i, l in enumerate(h["rem"])]
-            rem = [(no, l) for no, l in rem if no >= start]
-            if not rem:
-                continue
-            added = collections.Counter(norm(l) for l in h["add"])
-            for no, l in rem:
-                k = norm(l)
-                if k == "":
-                    continue
-                if added[k] > 0:
-                    added[k] -= 1
-                    continue
-                kind = "assert の行が消えたか変わった" if "assert" in l else "日付の値のほかに変わった行がある"
-                ng.append("NG: %s の %s %d 行目: %s: %s" % (repo, f, no, kind, l.strip()[:160]))
-
-for line in ng:
-    print(line)
-if ng:
-    sys.exit(1)
-print("比べる元にあったテスト %d 個が今も全部あり、前からあるテストの変更は日付の値だけ" % total_base_tests)
-PY
-
-python3 -I "${d}/check.py"
-code=$?
-if [ "${code}" -ne 0 ] && [ "${code}" -ne 1 ]; then
-  echo "NG: 確かめのスクリプトが途中で止まった（終了コード ${code}）"
-fi
-if [ "${code}" -ne 0 ]; then
+if [ "${ng}" -ne 0 ]; then
   exit 1
 fi
+echo "OK: 比べる元のテストの名前は全部残り、前からあるテストの変更は日付の値だけ"
 exit 0

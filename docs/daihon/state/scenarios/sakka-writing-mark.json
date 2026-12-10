@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:57:52+09:00",
+        "at": "2026-12-10T15:46:26+09:00",
         "def_hash": "sha256:a7e0dfd093249d261e3f5625825486a32b22b4ba5909d144c40fa79f4b419d6d",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c1.sh",
@@ -54,31 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T13:57:25+09:00",
-          "def_hash": "sha256:a7e0dfd093249d261e3f5625825486a32b22b4ba5909d144c40fa79f4b419d6d",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: エージェントの実行中に .kantoku/sakka-writing.json が無かった（seen.json が無い）（強いモデルの所見: sakka brief は exit=0 で終わり、.changes に「+ session-rename」も出たが、エージェントが動いているあいだに .kantoku/sakka-writing.json が無く、seen.json と alive が作られない（Sakka のソースに sakka-writing の処理が見当たらない））",
-            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c1.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: エージェントの実行中に .kantoku/sakka-writing.json が無かった（seen.json が無い）\nNG: 印の pid のプロセスがエージェントの実行中に生きていなかった（alive が無い）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T14:01:29+09:00",
-          "def_hash": "sha256:a7e0dfd093249d261e3f5625825486a32b22b4ba5909d144c40fa79f4b419d6d",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c1.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +251,28 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:57:52+09:00",
+          "def_hash": "sha256:a7e0dfd093249d261e3f5625825486a32b22b4ba5909d144c40fa79f4b419d6d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:15+09:00",
+          "def_hash": "sha256:a7e0dfd093249d261e3f5625825486a32b22b4ba5909d144c40fa79f4b419d6d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -283,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:57:52+09:00",
+        "at": "2026-12-10T15:46:27+09:00",
         "def_hash": "sha256:036b1e6ffc6777131a1ddf22729db6df8dc9c94a28fc793a9734e860807261fb",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c2.sh",
@@ -331,31 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T13:58:10+09:00",
-          "def_hash": "sha256:036b1e6ffc6777131a1ddf22729db6df8dc9c94a28fc793a9734e860807261fb",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: エージェントの実行中に .kantoku/sakka-writing.json が無かった（seen.json が無い）: Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。 注意: エージェントが終了コード Some(3) で終わりました。  ── Sakka の締め ── daihon/scenarios.md:9: 警告 [V（強いモデルの所見: sakka write は代役のエージェントを起動し、エージェントは exit 3 で終わったが、エージェントが動くフォルダに .kantoku/ が無く、$W/seen.json はできなかった（印が置かれない。Sakka のソースに sakka-writing の実装が無い）。終わったあと印は無い）",
-            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c2.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: エージェントの実行中に .kantoku/sakka-writing.json が無かった（seen.json が無い）: Sakka: `sh` を起動します（モード: write）。終わったら形式チェックと今回の差分を出します。 注意: エージェントが終了コード Some(3) で終わりました。  ── Sakka の締め ── daihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-hand"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T14:01:30+09:00",
-          "def_hash": "sha256:036b1e6ffc6777131a1ddf22729db6df8dc9c94a28fc793a9734e860807261fb",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c2.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -553,6 +525,28 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:57:52+09:00",
+          "def_hash": "sha256:036b1e6ffc6777131a1ddf22729db6df8dc9c94a28fc793a9734e860807261fb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:15+09:00",
+          "def_hash": "sha256:036b1e6ffc6777131a1ddf22729db6df8dc9c94a28fc793a9734e860807261fb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -560,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:57:53+09:00",
+        "at": "2026-12-10T15:46:27+09:00",
         "def_hash": "sha256:41439e2fbc9924f4e171697f1296bb6fc395b0a65ca7bbefbd45d4ee83bbbf9b",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c3.sh",
@@ -608,19 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T14:02:11+09:00",
-          "def_hash": "sha256:41439e2fbc9924f4e171697f1296bb6fc395b0a65ca7bbefbd45d4ee83bbbf9b",
-          "evidence": {
-            "summary": "準備 C のあと `sleep 60` のプロセス番号を `$W/p` に書き、代役のエージェントで印をその番号（started_at 2026-12-09T10:00:00+09:00）に書き直して 1 行を足させ、`sakka brief … --json` を実行したところ exit=0。終わったあとも `.kantoku/sakka-writing.json` は残っていて JSON として読め、`.pid` は `$P`、`.started_at` は 2026-12-09T10:00:00+09:00 のままだった（ほかの pid の印は消さない）。再実行用スクリプトは文法・ASCII でない文字・印を外す書き方の検査を通り、続けて 2 回走らせてどちらも終了コード 0（1 秒以内）",
-            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c3.sh",
-            "exit_code": 0,
-            "log": "exit=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -818,6 +799,28 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:57:53+09:00",
+          "def_hash": "sha256:41439e2fbc9924f4e171697f1296bb6fc395b0a65ca7bbefbd45d4ee83bbbf9b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:16+09:00",
+          "def_hash": "sha256:41439e2fbc9924f4e171697f1296bb6fc395b0a65ca7bbefbd45d4ee83bbbf9b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s1-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -825,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:57:53+09:00",
+        "at": "2026-12-10T15:46:28+09:00",
         "def_hash": "sha256:6fd83045f0c913659b392c0f21366c7e35d1dfe990d5015ab363b97fd88d442a",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-writing-mark/s2-c1.sh",
@@ -873,19 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T14:02:44+09:00",
-          "def_hash": "sha256:6fd83045f0c913659b392c0f21366c7e35d1dfe990d5015ab363b97fd88d442a",
-          "evidence": {
-            "summary": "デーモンの印（生きている sleep の pid）を置いて sakka brief --json を実行すると exit=75 で断り、.kantoku/sakka-writing.json も $W/seen.json も無かった（再実行用スクリプトを 2 回続けて走らせ、どちらも 0）",
-            "script": "docs/daihon/state/scripts/sakka-writing-mark/s2-c1.sh",
-            "exit_code": 0,
-            "log": "exit=75"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1083,6 +1073,28 @@
             "exit_code": 0,
             "log": "exit=75"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:57:53+09:00",
+          "def_hash": "sha256:6fd83045f0c913659b392c0f21366c7e35d1dfe990d5015ab363b97fd88d442a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=75"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:16+09:00",
+          "def_hash": "sha256:6fd83045f0c913659b392c0f21366c7e35d1dfe990d5015ab363b97fd88d442a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=75"
+          }
         }
       ]
     },
@@ -1090,7 +1102,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:57:53+09:00",
+        "at": "2026-12-10T15:46:28+09:00",
         "def_hash": "sha256:5639d70da4b177903bb97948c1ecab1b0637bae771ac0ecebd42f3778492605a",
         "evidence": {
           "script": "docs/daihon/state/scripts/sakka-writing-mark/s3-c1.sh",
@@ -1137,18 +1149,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T14:03:15+09:00",
-          "def_hash": "sha256:5639d70da4b177903bb97948c1ecab1b0637bae771ac0ecebd42f3778492605a",
-          "evidence": {
-            "summary": "Sakka/README.md と README.ja.md のどちらにも sakka-writing.json・pid・started_at を含む段落があり（90 行目）、README.md のコードブロックの外にひらがなとカタカナは無い",
-            "script": "docs/daihon/state/scripts/sakka-writing-mark/s3-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1323,6 +1323,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T10:55:43+09:00",
+          "def_hash": "sha256:5639d70da4b177903bb97948c1ecab1b0637bae771ac0ecebd42f3778492605a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:57:53+09:00",
+          "def_hash": "sha256:5639d70da4b177903bb97948c1ecab1b0637bae771ac0ecebd42f3778492605a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/sakka-writing-mark/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:16+09:00",
           "def_hash": "sha256:5639d70da4b177903bb97948c1ecab1b0637bae771ac0ecebd42f3778492605a",
           "evidence": {
             "script": "docs/daihon/state/scripts/sakka-writing-mark/s3-c1.sh",
