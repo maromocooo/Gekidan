@@ -58,6 +58,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-10（7 回目）: 先行調査 agent-read-split-prompt が可（p1〜p6 を全部満たした）になったので、sakka-prompt-in-file に、1 回きりの既定の起動で Sakka が各ファイルの印を答えの `SAKKA-READ:` の行と比べ、読み落としなら失敗と知らせて commit しない要件とチェックを足した（とりまとめ役の依頼。質問は増やさず、足すだけ）。読み落としのときに止める動きは、とりまとめ役の仮決めで、オーナーの追認待ち（詳細のメモ）。
 2026-12-10（8 回目）: 先行調査 investigator-user-memory が決められずに終わった（試し用の場所を渡すとサインインが通らず、モデルまで届かなかった。記録なし）ので、daemon-investigate を先行調査の「不可のとき」の 1 つめ（範囲を縮める）の形に直し、この先行調査を待たずに作り始められるようにした（とりまとめ役の依頼と仮決め。オーナーの追認待ち）。詰まりの発見（台本に commit されるもの）には、仕分け・細かい種類・全文の場所など、モデルが自由に書いた文でないものだけを入れる。見立て・根拠・頼む文の案は、git に入れない `.kantoku/investigations/` の全文で読む。広げる分は新しい行 investigate-card-text（未詳細。先行調査 investigator-user-memory を待つ）にした。stuck-cause-repeat は要件もチェックも変えていない。くわしくは daemon-investigate のメモ。
 2026-12-11（1 時台）: オーナーの答えを受けて、道具の側の行を 2 本、グループ「v0.2.1 のあと」に詳細つきで足した（とりまとめ役の依頼。オーナーの言葉は各詳細の概要にそのまま写した）。gekidan-answer-stdin（`gekidan answer` に答えの文を標準入力で受ける口 `--text -`）と spike-undecided-keep-box（先行調査が「決められず」でも試作の箱を残す。Issue #94）。2 本めにあわせて、spike-run-commit の r6 と s3-c1 を直した（決められなかった回の箱だけの commit を許す形。直す前でも通る）。v0.2.1 には入れない。あわせて、12/10 の夜に仮に決めた 7 つ（調べ役のカードから見立てを外す、CI の記録を目印のあるエージェントも打てる、Gekidan の README の CI の印、など）は、オーナーが 12/11 に「7 つとも、そのままでかまいません」と追認した（各詳細のメモに追認済みと書き足した）。
+2026-12-11（8 時台）: 順 8 の最初として、Kantoku が組み込みのエージェントに頼みの全文を 1 つの引数で渡している問題（Gekidan の Issue #92）を直す行 kantoku-prompt-not-arg を、グループ「順 8」に詳細つきで足した（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。渡し方はオーナーの言葉どおり、先行調査 kantoku-agent-prompt-input で CLI の受け取り方を確かめてからオーナーが選ぶ。再発を止めるテストは同じ行に入れた。あわせて、残っていた詰まりの発見 2 つを仕分けた（どちらも台本は変えない）。
 
 ## シナリオ
 
@@ -450,6 +451,11 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `spike-undecided-keep-box` [P2] @solo-dev: 先行調査が「決められず」で終わっても試作の箱が残り、箱を見て自分で記録するやり方が出る
   - after: spike-run-commit, watch-while-editing
 
+### 順 8
+- `kantoku-prompt-not-arg` [P1] @solo-dev: 修正ループや見張りの頼みが大きくなっても、Linux でも Kantoku が組み込みのエージェントを起こせる
+  - risk: third-party-app
+  - after: spike:kantoku-agent-prompt-input, sakka-prompt-in-file, ci-catch-failure
+
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
   - reason: 見張り役のモードで足りる。モードをあとでアプリに切り出すのは簡単だが、作ったアプリを畳むのは手間がかかる（設計メモ 2 章）
@@ -809,3 +815,6 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - 2026-12-11（3 時台）: linux-ci-pass が通った（11/11）ので、12/9 のメモの宿題の行を足した（とりまとめ役の依頼。事実だけで、質問は増やさない形）。
   - readme-linux-ci-passed（P1）: 使う人は solo-dev（Gekidan の README で、確かめ済みの所とまだの所を読む場面。readme-own-project と同じ）。作る行で、開発役が両方の README の 1 項目を直す。あわせて readme-ci-facts の r4・s1-c3 を、通ったあとの事実に合わせて直した（s1-c3 は検証待ちに戻り、直す前の README で落ちる）。after は linux-ci-pass だけにした（readme-ci-facts は s1-c3 が検証待ちに戻るので、縛ると着手できない）。P1 は readme-ci-facts と同じ。リスクフラグの条件にはどれも当たらない（手元の README を読むだけ）。
   - own-scripts-no-mac-tools の詳細も書いた。作るのは Sakka（browser-view のチェックの文）と見張りの強いモデル（スクリプトの作り直し）で、修正ループの順番待ちには入れない。くわしくは詳細のメモ。
+- 順 8: 2026-12-11（8 時台）。とりまとめ役の依頼で、Issue #92 を直す行を詳細つきで足した。ほかの順 8 の Issue（#88・#89・#93 など）は、この回では書いていない（オーナーが順を決めてから）。
+  - kantoku-prompt-not-arg（P1）: 使う人は solo-dev（修正ループや見張りを Linux の機械でも回す場面）。Sakka の #91（sakka-prompt-in-file）と同じ問題の Kantoku の側。渡し方はオーナーの言葉どおり先行調査 kantoku-agent-prompt-input で確かめてからオーナーが選ぶので、要件はどの形でも当てはまるように書き、r2 は選んだあとに書き直す。再発を止めるテスト（名前に `arg_size`）は同じ行に入れた（Sakka の判断。直しと同じ回で入れないと、直しの証拠にならないため）。after に sakka-prompt-in-file を入れたのは、オーナーの「#91 の形が決まってから」による。リスクフラグは third-party-app だけが当たる（他社の CLI の受け取り方に頼る）。くわしくは詳細のメモ。
+  - 先行調査 kantoku-agent-prompt-input: claude は標準入力と分けたファイルの両方を本物で試し、codex と agy はヘルプで見える範囲だけを書く（入れる・サインインするのはオーナー）。期限は 1 週間後の 2026-12-18（Sakka の案）。
