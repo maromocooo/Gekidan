@@ -25,7 +25,7 @@ id: stuck-same-reason
 - [auto] s2-c1: リポジトリのルートで、s1-c1 と同じ準備をし、`$T/s/auto-fix.json` に `"same_reason_stop":false` を足して、s1-c1 と同じ `kantoku auto-fix --enable` と `kantoku daemon start` を実行する。`session-handoff` の `stopped` が `true` になるまで（最大 80 秒）待ち、さらに `sleep 3` のあと `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → `st.json` で `session-handoff` の `failures` が `3`、`stopped` が `true`。`data.reason` が `merge_blocked` の行が 3 つあり、1 つめに `同じ理由` が無く、2 つめに `同じ理由で 2 回め`、3 つめに `同じ理由で 3 回め` がある。`data.reason` が `scenario_stopped` の行はちょうど 1 つ
   - covers: r2, r3
   - title: 設定で止めないようにすると、3 回まで数え、知らせの言い分けだけが残る
-- [auto] s2-c2: リポジトリのルートで daemon-auto-fix の s1-c1 の準備 A をし、`$T/s/auto-fix.json` を `{"runs_per_day":10,"run_time":"30s","poll":"1s"}` にする。偽の開発役 `$T/alt.sh`（`$T/calls` に 1 行足し、足したあと `$T/calls` が 1 行なら `sleep 60` をし、2 行以上なら何も変えずに `KANTOKU_SUMMARY: 何も変えていない` を出す）を作り、`kantoku auto-fix --enable --worker "cmd:sh $T/alt.sh" --max-retries 1` と `kantoku daemon start`（`SAMPLE_CLI_FULL` は付けない）を実行する。`.kantoku/notifications.jsonl` に `data.reason` が `merge_blocked` の行ができるまで（最大 120 秒）待ち、さらに `sleep 3` のあと `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める（1 回めは時間の上限、2 回めは「merge しない」で、理由が違う） → `data.reason` が `run_time` の行と `merge_blocked` の行がどちらもあり、どちらにも `同じ理由` が無く、`data.same_reason` が `true` の行が無い。`st.json` で `session-handoff` の `failures` が `2`、`stopped` が `false`。`data.reason` が `scenario_stopped` の行が無い
+- [auto] s2-c2: リポジトリのルートで daemon-auto-fix の s1-c1 の準備 A をし、`$T/s/auto-fix.json` を `{"runs_per_day":10,"run_time":"30s","poll":"1s"}` にする。偽の開発役 `$T/alt.sh`（`$T/calls` に 1 行足し、足したあと `$T/calls` が 2 行なら何も変えずに `KANTOKU_SUMMARY: 何も変えていない` を出し、それ以外（1 行、または 3 行以上）なら `sleep 60` をする）を作り、`kantoku auto-fix --enable --worker "cmd:sh $T/alt.sh" --max-retries 1` と `kantoku daemon start`（`SAMPLE_CLI_FULL` は付けない）を実行する。`.kantoku/notifications.jsonl` に `data.reason` が `merge_blocked` の行ができるまで（最大 120 秒）待ち、さらに `sleep 3` のあと `kantoku daemon status --json > "$T/st.json"` と `cp .kantoku/notifications.jsonl "$T/n.jsonl"` を実行して、デーモンを止める（1 回めは時間の上限、2 回めは「merge しない」で、理由が違う。3 回めは時間の上限まで待つので、状態を見る時点ではまだ終わっていない） → `$T/n.jsonl` に `data.reason` が `run_time` の行がちょうど 1 つと `merge_blocked` の行がちょうど 1 つあり（`run_time` の行が先）、どちらにも `同じ理由` が無く、`data.same_reason` が `true` の行が無い。`$T/n.jsonl` に `data.reason` が `scenario_stopped` の行が無い。`st.json` で `session-handoff` の `failures` が `2`、`stopped` が `false`
   - covers: r1, r2
   - title: 理由が違う 2 回では、同じ理由と言わず、止まらない
 
@@ -42,9 +42,11 @@ id: stuck-same-reason
 - **前の回の質問への答え**（2026-12-10。とりまとめ役の**仮の答え**。代理の答え。オーナーの決まり「お勧めで仮に進めてよい」による。オーナーがあとで覆すことがある）: 質問 1「同じ理由は、結果の種類と、通っていないチェックの集まりが同じかどうかで見る」はお勧めのとおり。r1 は前の回の案のまま変えていない。
 - 知らせの `data.same_reason`・`data.previous_at`、設定の名前 `same_reason_stop` は Sakka の案（チェックがキーと値で見るので決めた）。
 - s2-c2 は、理由が違うと言わないことの確かめで、直す前の道具でも通る（直した証拠にはならない。証拠は s1-c1・s2-c1）。`run_time` を 30 秒にしたのは、何も変えない開発役の回が上限の中で終わるため（見本の写しの修正ループは数秒〜十数秒の見込み）。
+- 2026-12-10: s2-c2 を直した（発見 `f-20261210-stuck-same-reason-stuck-1`。開発役の報告どおり台本の側の揺れ）。前の形では偽の開発役が 2 回め以降ずっと何も変えずに約 2 秒で終わるので、`merge_blocked` の行から `sleep 3` のあいだに 3 回めが同じ理由で終わり、`failures` が 3・止まる、になって、製品を直しても期待と合わなかった。3 回めを時間の上限まで待たせ（状態を見る時点では終わっていない）、知らせは状態を見たときの写しで数える形にした。狙い（理由が違う 2 回では同じ理由と言わず、止まらない）は変えていない。s1-c1・s2-c1 は止まるのを待ってから見るので揺れない。s3-c1 は README だけ。同じ形の揺れがあった fix-unplaced-not-failed の s3-c1・s3-c2 には `"same_reason_stop":false` を足した。
 - 直す前の道具では、s1-c1 は 2 回めでは止まらず `同じ理由で 2 回め` も出ないので落ちる。s2-c1 は `同じ理由で 2 回め` が出ないので落ちる。s3-c1 は README に書かれていないので落ちる。
 - チェックの書き方は daemon-auto-fix のメモのとおり（状態のフォルダとデータベースを一時フォルダに向ける、launchd を使わない、スクリプトの終わりに `kantoku daemon stop` を打つ、本物のモデルを呼ばない）。
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中の、デーモンの数えと知らせ）。先行調査は作らない。
 
 ## 変更の要約
 - 2026-12-10: 同じ理由で 2 回めなら知らせにそう出して止める確かめを書いた
+- 2026-12-10: 理由が違う 2 回の確かめで、3 回めが割り込んで結果が揺れないようにした

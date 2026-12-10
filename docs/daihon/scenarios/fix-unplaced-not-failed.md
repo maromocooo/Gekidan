@@ -38,10 +38,10 @@ id: fix-unplaced-not-failed
   - title: 発見を仕分けると、そのシナリオがまた回る
 
 ### Step 3: 数え方の切り替えと、落ちたものが混ざった回
-- [auto] s3-c1: リポジトリのルートで、s2-c1 と同じ準備をし、`$T/s/auto-fix.json` に `"count_unplaced":true` を足して、s2-c1 と同じ `kantoku auto-fix --enable` と `kantoku daemon start` を実行する。`.kantoku/notifications.jsonl` に `kind` が `auto_fix` の行ができるまで（最大 90 秒、1 秒おき）待ち、さらに `sleep 3` のあと `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → 最初の `auto_fix` の行の `data.reason` が `merge_blocked` で、`data.scenario` が `session-start`、その行に `確かめられなかった` と `再実行用スクリプトが置かれなかった` がある。`data.reason` が `script_unplaced` の行は無い。`st.json` で `session-start` の `failures` が `1` 以上。`daihon/state/findings/` に、`kind` が `stuck` で `scenario` が `session-start` の発見は無い
+- [auto] s3-c1: リポジトリのルートで、s2-c1 と同じ準備をし、`$T/s/auto-fix.json` に `"count_unplaced":true` と `"same_reason_stop":false` を足して、s2-c1 と同じ `kantoku auto-fix --enable` と `kantoku daemon start` を実行する。`.kantoku/notifications.jsonl` に `kind` が `auto_fix` の行ができるまで（最大 90 秒、1 秒おき）待ち、さらに `sleep 3` のあと `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → 最初の `auto_fix` の行の `data.reason` が `merge_blocked` で、`data.scenario` が `session-start`、その行に `確かめられなかった` と `再実行用スクリプトが置かれなかった` がある。`data.reason` が `script_unplaced` の行は無い。`st.json` で `session-start` の `failures` が `1` 以上。`daihon/state/findings/` に、`kind` が `stuck` で `scenario` が `session-start` の発見は無い
   - covers: r8
   - title: 設定で数えるようにすると、今までどおり数え、言い方だけ分ける
-- [auto] s3-c2: リポジトリのルートで、s2-c1 と同じ準備をする。ただし、commit の前に script-keep-mark の s1-c1 と同じ `s2-c2` の行を `$T/w/daihon/scenarios/session-start.md` に足し、偽の強いモデルの本文の `FAKE_MODE` に `mixed` を足す: プロンプトに `チェック s2-c2:` があれば、fix-verify-pending の s1-c1 の `fail` と同じ本文と答え（`KANTOKU_VERIFY_RESULT: failed` と `KANTOKU_VERIFY_CAUSE: product`）、ほかは `abspath` と同じ本文。`FAKE_MODE=mixed` で s2-c1 と同じ `kantoku auto-fix --enable` と `kantoku daemon start` を実行し、`.kantoku/notifications.jsonl` に `kind` が `auto_fix` の行ができるまで（最大 90 秒、1 秒おき）待ち、さらに `sleep 3` のあと `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → 最初の `auto_fix` の行の `data.reason` が `merge_blocked` で、`data.scenario` が `session-start`。`data.reason` が `script_unplaced` の行は無い。`st.json` で `session-start` の `failures` が `1` 以上。`daihon/state/findings/` に、`kind` が `stuck` で `scenario` が `session-start` の発見は無い
+- [auto] s3-c2: リポジトリのルートで、s2-c1 と同じ準備をし、`$T/s/auto-fix.json` に `"same_reason_stop":false` を足す。ただし、commit の前に script-keep-mark の s1-c1 と同じ `s2-c2` の行を `$T/w/daihon/scenarios/session-start.md` に足し、偽の強いモデルの本文の `FAKE_MODE` に `mixed` を足す: プロンプトに `チェック s2-c2:` があれば、fix-verify-pending の s1-c1 の `fail` と同じ本文と答え（`KANTOKU_VERIFY_RESULT: failed` と `KANTOKU_VERIFY_CAUSE: product`）、ほかは `abspath` と同じ本文。`FAKE_MODE=mixed` で s2-c1 と同じ `kantoku auto-fix --enable` と `kantoku daemon start` を実行し、`.kantoku/notifications.jsonl` に `kind` が `auto_fix` の行ができるまで（最大 90 秒、1 秒おき）待ち、さらに `sleep 3` のあと `kantoku daemon status --json > "$T/st.json"` を実行して、デーモンを止める → 最初の `auto_fix` の行の `data.reason` が `merge_blocked` で、`data.scenario` が `session-start`。`data.reason` が `script_unplaced` の行は無い。`st.json` で `session-start` の `failures` が `1` 以上。`daihon/state/findings/` に、`kind` が `stuck` で `scenario` が `session-start` の発見は無い
   - covers: r7
   - title: 落ちたチェックが混ざった回は、今までどおり数える
 
@@ -67,7 +67,9 @@ id: fix-unplaced-not-failed
   - **直し方**（Sakka の判断。r1 の意味は変えていない）: 判定の行は `。` で区切った文ごとに見て、名前を含む文に `落ち`・`検証待ち` が無く `確かめられなかった` があることを見る。判定の行のほかの、名前を含む行は前と同じく `落ち` が無いことを見る。r1 の「検証待ちとも言わない」も見るよう、そのうち締めのそのチェックの所（`確かめられなかった` を含む行）に `検証待ち` が無いことも足した。見張りの途中の「検証待ちを確かめる」のような行は、締めのそのチェックの所ではないので見ない。
   - fix-verdict-all-auto の r2 と s1-c3 は変えていない（判定の行に名前が出る）。r1〜r3 の要件の文も変えていない。
   - 判定の行が 1 つの文で、名前と「落ちている…はなく」を `。` なしに続けて言う形にすると、この見方では落ちる。作る側は、置かれなかったチェックのことと、ほかに落ちているものが無いことを、別の文にする（今の作業中のフォルダの言い回しはそうなっている）。
+- 2026-12-10（stuck-same-reason の s2-c2 を直したとき。とりまとめ役の依頼で、同じ形の揺れを直した）: s3-c1・s3-c2 は最初の `auto_fix` の行から `sleep 3` のあとに状態と発見を見る。stuck-same-reason で同じ理由の 2 回めにその場で止まるようになると、そのあいだに 2 回めが同じ理由で終わったとき、止まって（stuck-materials のあとは）詰まりの発見が置かれ、「発見は無い」が揺れる。2 つとも `"same_reason_stop":false` を足して、2 回めでは止まらないようにした。期待は変えていない。古い道具はこのキーを読まないので、直す前の道具でも結果は同じ。
 
 ## 変更の要約
 - 2026-12-09: 置かれなかった回を判定と知らせで言い分け、デーモンは数えずに仕分けを待つ確認を書いた（数え方は仮の答え）
 - 2026-12-09: 判定の行は名前を含む文だけを見て「落ちた」と言わないことを確かめる形にし、判定に名前を出す決まりとぶつからないようにした
+- 2026-12-10: 数え方の切り替えの 2 つの確認で、同じ理由の 2 回めで止まらない設定にした
