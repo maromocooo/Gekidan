@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T10:58:01+09:00",
+        "at": "2026-12-10T12:00:12+09:00",
         "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
         "evidence": {
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T08:10:05+09:00",
-          "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: docs/daihon/scenarios/gekidan-build-info.md:23 は scripts/build-gekidan.sh を打つ前に CARGO_TARGET_DIR をルートの target でない自分用の場所に決めていない（強いモデルの所見: gekidan をビルドするチェックの行が 31 行あり、どれも `CARGO_TARGET_DIR` を決めずに `scripts/build-gekidan.sh` を打っている（準備 G・準備 N を決めた行も同じで、呼ぶ行にも自分用の置き場の記述がない））",
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
-            "exit_code": 1,
-            "log": "…an.sh を打つ前に CARGO_TARGET_DIR をルートの target でない自分用の場所に決めていない\nNG: docs/daihon/scenarios/gekidan-new-project.md:26 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/gekidan-new-project.md:31 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/gekidan-new-project.md:34 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/gekidan-new-project.md:39 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/status-enqueue-ready.md:20 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/status-enqueue-ready.md:26 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/gekidan-ask-hold.md:21 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/new-approve-commit.md:18 は scripts/build-gekidan.sh を打つ前に CARGO_TARGET_DIR をルートの target でない自分用の場所に決めていない\nNG: docs/daihon/scenarios/proxy-answer-choice.md:21 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/proxy-answer-choice.md:29 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/enqueue-when-ready.md:23 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/enqueue-when-ready.md:31 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/enqueue-when-ready.md:45 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない\nNG: docs/daihon/scenarios/new-spike-commit.md:18 は scripts/build-gekidan.sh を打つ前に CARGO_TARGET_DIR をルートの target でない自分用の場所に決めていない\nNG: docs/daihon/scenarios/gekidan-status.md:25 は scripts/build-gekidan.sh を打つ前に CARGO_TARGET_DIR をルートの target でない自分用の場所に決めていない\nNG: docs/daihon/scenarios/gekidan-version-up.md:20 は scripts/build-gekidan.sh を打つ前に CARGO_TARGET_DIR をルートの target でない自分用の場所に決めていない\nNG: 準備 G を決めた行 docs/daihon/scenarios/gekidan-ask.md:26 が CARGO_TARGET_DIR を自分用の場所に決めてからビルドする書き方になっていない\nNG: 準備 N を決めた行 docs/daihon/scenarios/gekidan-new-project.md:23 が CARGO_TARGET_DIR を自分用の場所に決めてからビルドする書き方になっていない\nNG: 準備 N を決めた行 docs/daihon/scenarios/new-approve-commit.md:18 が CARGO_TARGET_DIR を自分用の場所に決めてからビルドする書き方になっていない\nNG: 準備 N を決めた行 docs/daihon/scenarios/new-spike-commit.md:18 が CARGO_TARGET_DIR を自分用の場所に決めてからビルドする書き方になっていない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +263,17 @@
             "exit_code": 0,
             "log": "OK: gekidan をビルドするチェックの行 32 個が、どれも自分用の置き場でビルドする"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T10:58:01+09:00",
+          "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: gekidan をビルドするチェックの行 32 個が、どれも自分用の置き場でビルドする"
+          }
         }
       ]
     },
@@ -283,7 +281,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T10:58:02+09:00",
+        "at": "2026-12-10T12:00:12+09:00",
         "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
         "evidence": {
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
@@ -331,19 +329,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T08:11:18+09:00",
-          "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: docs/daihon/state/scripts/answer-by-agent/s1-c1.sh の 29 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない（強いモデルの所見: grep` で 55 本見つかり、README の文字を探すだけの gekidan-status/s3-c1 を除いた 54 本が `scripts/build-gekidan.sh` を実際に打つ。そのうち打つ前に `CARGO_TARGET_DIR` を自分用の場所（`\"${d}/target\"`）に決めて export しているのは gekidan-version-up/s1-c2 だけで、残りの 53 本（answer-by-agent/s1-c1・gekidan-build-info/s1-c1・gekidan-status/s2-c2 など）は設定せずにルートの target でビルドしている。`daihon validate` は終了コード 0 で、警告 7 件はどれも linux-ci-pass と portable-scripts のもの。この 54 本の `V2-STATE-SCRIPT` は出ていない。再実行用スクリプトは 2 回とも終了コード 1 で同じ結果。）",
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
-            "exit_code": 1,
-            "log": "…an-status/s2-c4.sh の 24 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/inside-run-mark/s2-c1.sh の 27 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/inside-run-mark/s2-c2.sh の 27 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/inside-run-mark/s2-c4.sh の 28 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/new-approve-commit/s1-c1.sh の 29 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/new-approve-commit/s2-c1.sh の 29 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/new-spike-commit/s1-c1.sh の 33 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/new-spike-commit/s2-c1.sh の 29 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/proxy-answer-choice/s1-c1.sh の 28 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/proxy-answer-choice/s1-c2.sh の 28 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/proxy-answer-choice/s2-c1.sh の 33 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/status-enqueue-ready/s1-c1.sh の 34 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/status-enqueue-ready/s1-c2.sh の 32 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない\nNG: docs/daihon/state/scripts/status-enqueue-ready/s1-c3.sh の 34 行目で scripts/build-gekidan.sh を打つより前に、CARGO_TARGET_DIR をルートの target でない場所に決めて渡していない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -553,6 +538,17 @@
             "exit_code": 0,
             "log": "ビルドする再実行用スクリプト 55 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T10:58:02+09:00",
+          "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ビルドする再実行用スクリプト 55 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い"
+          }
         }
       ]
     },
@@ -560,7 +556,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T10:58:05+09:00",
+        "at": "2026-12-10T12:00:16+09:00",
         "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
         "evidence": {
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
@@ -607,19 +603,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T08:13:16+09:00",
-          "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 写しの中で s1-c1.sh（終了コード 0）を走らせたら target/release/gekidan の中身が変わった（前: 2512934291 1266720 / 後: 1906573084 1266720）（強いモデルの所見: 写しの中で gekidan-build-info/s1-c1.sh を走らせると、CARGO_TARGET_DIR を決めずにビルドするので、手元の target/release/gekidan の cksum が変わり（2512934291 から別の値に）、build-info の最後の行が「いまのソースと: 比べられない（写しの gekidan を読めない）」になった）",
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 写しの中で s1-c1.sh（終了コード 0）を走らせたら target/release/gekidan の中身が変わった（前: 2512934291 1266720 / 後: 1906573084 1266720）\nNG: 走らせた後の build-info の最後の行が「いまのソースと: 同じ」でない: いまのソースと: 比べられない（./.tmp/try-own-target.zPraoL/gekidan を読めない）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -810,6 +793,16 @@
             "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T10:58:05+09:00",
+          "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -817,7 +810,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T10:58:08+09:00",
+        "at": "2026-12-10T12:00:18+09:00",
         "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
         "evidence": {
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
@@ -865,19 +858,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T08:14:04+09:00",
-          "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
-          "evidence": {
-            "summary": "tools-dir.sh は 1 行目にルートの target の絶対パス、2 行目にその下の release を出した。自分用の一時フォルダでのビルドは build=0 で、build.txt の最後の行は「==> できました: <一時フォルダ>/release/gekidan」、--version は「gekidan 0.2.0」だった",
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
-            "exit_code": 0,
-            "log": "build=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1080,6 +1060,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T10:14:05+09:00",
+          "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
+            "exit_code": 0,
+            "log": "build=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T10:58:08+09:00",
           "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
           "evidence": {
             "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
