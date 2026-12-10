@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T00:26:15+09:00",
+        "at": "2026-12-11T01:25:57+09:00",
         "def_hash": "sha256:33e32564bcf2c518ddee04814a7f0af848cf186fae3ca9a6c8c1ef90187a9169",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-path-retry/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T20:46:55+09:00",
-          "def_hash": "sha256:33e32564bcf2c518ddee04814a7f0af848cf186fae3ca9a6c8c1ef90187a9169",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-path-retry/s1-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch exit=0\ns2-c2 記録=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は絶対パスのため書き直されたあと passed、置かれたスクリプトに絶対パスが無く、プロンプトは 2 つで 2 つ目に伏せ字の当たった行と決まりがある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +262,17 @@
             "exit_code": 0,
             "log": "kantoku watch exit=0\ns2-c2 記録=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は絶対パスのため書き直されたあと passed、置かれたスクリプトに絶対パスが無く、プロンプトは 2 つで 2 つ目に伏せ字の当たった行と決まりがある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T00:26:15+09:00",
+          "def_hash": "sha256:33e32564bcf2c518ddee04814a7f0af848cf186fae3ca9a6c8c1ef90187a9169",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-path-retry/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=0\ns2-c2 記録=passed\ns2-c2 のプロンプトの数=2\n通った: s2-c2 は絶対パスのため書き直されたあと passed、置かれたスクリプトに絶対パスが無く、プロンプトは 2 つで 2 つ目に伏せ字の当たった行と決まりがある"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T00:26:17+09:00",
+        "at": "2026-12-11T01:25:59+09:00",
         "def_hash": "sha256:8b03e05b561f5596283a3c6a2558513b8e45f6cb533b70fe84180a9579ea100e",
         "evidence": {
           "script": "docs/daihon/state/scripts/script-path-retry/s2-c1.sh",
@@ -328,17 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T20:46:57+09:00",
-          "def_hash": "sha256:8b03e05b561f5596283a3c6a2558513b8e45f6cb533b70fe84180a9579ea100e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/script-path-retry/s2-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku watch exit=1\ns2-c2 記録=なし\ns2-c2 のプロンプトの数=3\n通った: s2-c2.sh は置かれず記録も passed ではない。プロンプトは 3 つで、出力に絶対パスのため 2 回書き直させても置かなかったことが出て、次の見張りに回すとは言わない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -541,6 +530,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T23:21:10+09:00",
+          "def_hash": "sha256:8b03e05b561f5596283a3c6a2558513b8e45f6cb533b70fe84180a9579ea100e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/script-path-retry/s2-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku watch exit=1\ns2-c2 記録=なし\ns2-c2 のプロンプトの数=3\n通った: s2-c2.sh は置かれず記録も passed ではない。プロンプトは 3 つで、出力に絶対パスのため 2 回書き直させても置かなかったことが出て、次の見張りに回すとは言わない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T00:26:17+09:00",
           "def_hash": "sha256:8b03e05b561f5596283a3c6a2558513b8e45f6cb533b70fe84180a9579ea100e",
           "evidence": {
             "script": "docs/daihon/state/scripts/script-path-retry/s2-c1.sh",
