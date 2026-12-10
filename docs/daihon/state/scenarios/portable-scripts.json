@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T19:36:21+09:00",
+        "at": "2026-12-10T20:43:29+09:00",
         "def_hash": "sha256:21c9a99a69be75069b9518df816585d4afbfd269f289cb3816d4fbddf4a04ddb",
         "evidence": {
           "script": "docs/daihon/state/scripts/portable-scripts/s1-c1.sh",
@@ -53,18 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T23:04:11+09:00",
-          "def_hash": "sha256:f68be740f66ef24e0c79c49859bcb2b2e9b2dad48ad66384a67b09f3e2ef28fa",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない",
-            "script": "docs/daihon/state/scripts/portable-scripts/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: SKILL.md（origin/main）に、OS に依存するコマンドを避ける決まりが書いていない\nNG: SKILL.md（origin/main）に、別の OS では終了コード 77 で抜ける決まりが書いていない"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -270,6 +258,16 @@
             "script": "docs/daihon/state/scripts/portable-scripts/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T19:36:21+09:00",
+          "def_hash": "sha256:21c9a99a69be75069b9518df816585d4afbfd269f289cb3816d4fbddf4a04ddb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/portable-scripts/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -277,7 +275,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T19:36:21+09:00",
+        "at": "2026-12-10T20:43:29+09:00",
         "def_hash": "sha256:fa7f9ff710a67600784d488a365a04111d8183d7f7a0a9db20a6981914e3fb5b",
         "evidence": {
           "script": "docs/daihon/state/scripts/portable-scripts/s1-c2.sh",
@@ -324,18 +322,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T23:04:13+09:00",
-          "def_hash": "sha256:dc04c6347eb859e79adefbdefbdf93f11adc3479c07608be3850e8f88ce85dac",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い",
-            "script": "docs/daihon/state/scripts/portable-scripts/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: 指示の文に「OS に依存するコマンドを避ける」決まりが無い\nNG: 指示の文に「別の OS では終了コード 77 で抜ける」決まりが無い"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -541,6 +527,16 @@
             "script": "docs/daihon/state/scripts/portable-scripts/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T19:36:21+09:00",
+          "def_hash": "sha256:fa7f9ff710a67600784d488a365a04111d8183d7f7a0a9db20a6981914e3fb5b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/portable-scripts/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -548,7 +544,7 @@
       "result": {
         "state": "failed",
         "by": "script",
-        "at": "2026-12-10T19:36:22+09:00",
+        "at": "2026-12-10T20:43:30+09:00",
         "def_hash": "sha256:269d188f72913eb447df597fc8d0fc22fc21b0c3d02ab4299dbc4171781a4c3e",
         "evidence": {
           "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: textutil が 131 か所に残っている（最初: docs/daihon/scenarios/browser-view.md:44: - [auto] s1-c1: `rm -rf ~/Gekidan/.tmp/try-view && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view && cd ~/Gekidan/",
@@ -558,18 +554,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T23:04:13+09:00",
-          "def_hash": "sha256:e43f9afae044dd4c00c55096bcca1fdabed298f7c9ffcc626651bc8db28ec48c",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: grep が何か出した（145 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた",
-            "script": "docs/daihon/state/scripts/portable-scripts/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: grep が何か出した（145 行、終了コード 0。最初の行: docs/daihon/scenarios/recheck-before-merge.md:83:- 同じ日、portable-scripts に合わせて、s4-c5 のページを文字にする道具を macOS にしかない `textutil` から、どの OS にもある `sed -e 's/<[^>]*>/ /g'` に変えた（s4-c5 はまだ記録が無いので、確かめ直しの手間は増えない）。`sed` で文字にすると、`textutil` と違って `<style>`・`<script>` の中身も残る。）"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -798,6 +782,18 @@
             "exit_code": 1,
             "log": "…LI_FULL=1 PATH=\"$HOME/Gekidan/Daihon/examples/sample-project:$PATH\" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker \"cmd:sh $HOME/Gekidan/.tmp/try-view-fix-worker.sh\"` を実行し、修正ループが終わってから `daihon approve persona two-machine-dev` と `daihon view --out v1.html --visit-gap 2s && textutil -convert txt -stdout v1.html > v1.txt` を実行する（開発役は、人が記録し終えるまで待つだけの偽物。開発役が動いているあいだに 1 件、修正ループが終わってから 1 件、人の記録を付ける） → `v1.txt` の「前回見たときからの変更」に、人の記録として `done-notify` の `s2-c2` の「通った」と `two-machine-dev` の承認が、それぞれ付いた時刻（時と分）とともに 1 件ずつ出て、`s2-c2` の記録にだけ、エージェントが動いていたあいだに付いたことを示す印が付いている\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:20:for cmd in git daihon perl curl lsof textutil; do\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:63:  textutil -convert txt -stdout view.html > view.txt\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:67:  echo \"FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが ${rc}\" >&2\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:77:  textutil -convert txt -stdout view.html > view.txt\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:81:  echo \"FAIL: 下ごしらえ（s2-c1 の perl と daihon view と textutil）の終了コードが ${rc}\" >&2\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:91:  textutil -convert txt -stdout now.html > now.txt &&\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:92:  textutil -convert txt -stdout prev.html > prev.txt\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:96:  echo \"FAIL: 下ごしらえ（s2-c2 の git commit・daihon view・textutil）の終了コードが ${rc}\" >&2\ndocs/daihon/state/scripts/browser-view/s1-c1.sh:6:# `daihon view --out view.html` と textutil で view.txt を作り、\ndocs/daihon/state/scripts/browser-view/s1-c1.sh:18:for cmd in git textutil daihon perl; do\ndocs/daihon/state/scripts/browser-view/s1-c1.sh:38:git init -q && git add -A && git commit -qm base && daihon view --out view.html && textutil -convert txt -stdout view.html > view.txt\ndocs/daihon/state/scripts/browser-view/s3-c4.sh:19:for cmd in git daihon perl curl lsof textutil; do"
           }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-10T19:36:22+09:00",
+          "def_hash": "sha256:269d188f72913eb447df597fc8d0fc22fc21b0c3d02ab4299dbc4171781a4c3e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: textutil が 131 か所に残っている（最初: docs/daihon/scenarios/browser-view.md:44: - [auto] s1-c1: `rm -rf ~/Gekidan/.tmp/try-view && cp -R ~/Gekidan/Daihon/examples/v2 ~/Gekidan/.tmp/try-view && cd ~/Gekidan/",
+            "script": "docs/daihon/state/scripts/portable-scripts/s2-c1.sh",
+            "exit_code": 1,
+            "log": "…LI_FULL=1 PATH=\"$HOME/Gekidan/Daihon/examples/sample-project:$PATH\" kantoku fix --root . --scenario session-handoff --yes --no-model --max-retries 1 --worker \"cmd:sh $HOME/Gekidan/.tmp/try-view-fix-worker.sh\"` を実行し、修正ループが終わってから `daihon approve persona two-machine-dev` と `daihon view --out v1.html --visit-gap 2s && textutil -convert txt -stdout v1.html > v1.txt` を実行する（開発役は、人が記録し終えるまで待つだけの偽物。開発役が動いているあいだに 1 件、修正ループが終わってから 1 件、人の記録を付ける） → `v1.txt` の「前回見たときからの変更」に、人の記録として `done-notify` の `s2-c2` の「通った」と `two-machine-dev` の承認が、それぞれ付いた時刻（時と分）とともに 1 件ずつ出て、`s2-c2` の記録にだけ、エージェントが動いていたあいだに付いたことを示す印が付いている\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:20:for cmd in git daihon perl curl lsof textutil; do\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:63:  textutil -convert txt -stdout view.html > view.txt\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:67:  echo \"FAIL: 下ごしらえ（s1-c1 の daihon view --out view.html と textutil）の終了コードが ${rc}\" >&2\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:77:  textutil -convert txt -stdout view.html > view.txt\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:81:  echo \"FAIL: 下ごしらえ（s2-c1 の perl と daihon view と textutil）の終了コードが ${rc}\" >&2\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:91:  textutil -convert txt -stdout now.html > now.txt &&\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:92:  textutil -convert txt -stdout prev.html > prev.txt\ndocs/daihon/state/scripts/browser-view/s3-c1.sh:96:  echo \"FAIL: 下ごしらえ（s2-c2 の git commit・daihon view・textutil）の終了コードが ${rc}\" >&2\ndocs/daihon/state/scripts/browser-view/s1-c1.sh:6:# `daihon view --out view.html` と textutil で view.txt を作り、\ndocs/daihon/state/scripts/browser-view/s1-c1.sh:18:for cmd in git textutil daihon perl; do\ndocs/daihon/state/scripts/browser-view/s1-c1.sh:38:git init -q && git add -A && git commit -qm base && daihon view --out view.html && textutil -convert txt -stdout view.html > view.txt\ndocs/daihon/state/scripts/browser-view/s3-c4.sh:19:for cmd in git daihon perl curl lsof textutil; do"
+          }
         }
       ]
     },
@@ -805,7 +801,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T19:36:23+09:00",
+        "at": "2026-12-10T20:43:30+09:00",
         "def_hash": "sha256:8468930dfd4aaea85780d2d2f0e04d8ab94cc81f3085a2d9a5ceb38c9314f458",
         "evidence": {
           "script": "docs/daihon/state/scripts/portable-scripts/s2-c2.sh",
@@ -853,18 +849,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-08T23:04:13+09:00",
-          "def_hash": "sha256:47c20cab028b232dad9e2fd728023ce6623d72e4801cea5cee21956b7125e4dd",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/",
-            "script": "docs/daihon/state/scripts/portable-scripts/s2-c2.sh",
-            "exit_code": 1,
-            "log": "NG: macOS 専用の道具が出るのに、その前に OS を確かめて exit 77 する行が無いスクリプトがある: docs/daihon/state/scripts/daemon-control/s3-c1.sh docs/daihon/state/scripts/daemon-control/s2-c1.sh docs/daihon/state/scripts/daemon-control/s2-c3.sh docs/daihon/state/scripts/daemon-control/s2-c2.sh docs/daihon/state/scripts/daemon-control/s1-c3.sh docs/daihon/state/scripts/daemon-control/s1-c2.sh docs/daihon/state/scripts/persona-approve/s1-c2.sh docs/daihon/state/scripts/portable-scripts/s2-c2.sh\n門なし: docs/daihon/state/scripts/daemon-control/s3-c1.sh（最初に出る行 28）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c1.sh（最初に出る行 31）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c3.sh（最初に出る行 32）\n門なし: docs/daihon/state/scripts/daemon-control/s2-c2.sh（最初に出る行 33）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c3.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/daemon-control/s1-c2.sh（最初に出る行 29）\n門なし: docs/daihon/state/scripts/persona-approve/s1-c2.sh（最初に出る行 37）\n門なし: docs/daihon/state/scripts/portable-scripts/s2-c2.sh（最初に出る行 10）"
-          }
-        },
         {
           "state": "failed",
           "by": "script",
@@ -1082,6 +1066,17 @@
             "exit_code": 0,
             "log": "ok: docs/daihon/state/scripts/daemon-control/s3-c1.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s2-c1.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s2-c3.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s2-c2.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s1-c3.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s1-c2.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/persona-approve/s1-c2.sh（実際に打つ行が無いか、その前に OS の確かめがある）\n確かめたスクリプト: 7 本。どれも条件を満たす"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T19:36:23+09:00",
+          "def_hash": "sha256:8468930dfd4aaea85780d2d2f0e04d8ab94cc81f3085a2d9a5ceb38c9314f458",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/portable-scripts/s2-c2.sh",
+            "exit_code": 0,
+            "log": "ok: docs/daihon/state/scripts/daemon-control/s3-c1.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s2-c1.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s2-c3.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s2-c2.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s1-c3.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/daemon-control/s1-c2.sh（実際に打つ行が無いか、その前に OS の確かめがある）\nok: docs/daihon/state/scripts/persona-approve/s1-c2.sh（実際に打つ行が無いか、その前に OS の確かめがある）\n確かめたスクリプト: 7 本。どれも条件を満たす"
+          }
         }
       ]
     },
@@ -1089,7 +1084,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T19:36:23+09:00",
+        "at": "2026-12-10T20:43:31+09:00",
         "def_hash": "sha256:03842c34101eb74f7ce06cb9287a1aab22fb6e23d0c410903abda3b85026fc15",
         "evidence": {
           "script": "docs/daihon/state/scripts/portable-scripts/s3-c1.sh",
@@ -1137,17 +1132,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-09T18:14:30+09:00",
-          "def_hash": "sha256:03842c34101eb74f7ce06cb9287a1aab22fb6e23d0c410903abda3b85026fc15",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/portable-scripts/s3-c1.sh",
-            "exit_code": 0,
-            "log": "ok: recheck-before-merge/s4-c5 は通った（by: script）\nok: recheck-before-merge/s4-c6 は通った（by: script）\nok: real-check-once/s1-c2 は通った（by: script）\nok: real-check-once/s2-c2 は通った（by: script）\nok: real-check-once/s4-c1 は通った（by: script）\nok: real-check-once/s4-c2 は通った（by: script）\nok: real-check-once/s6-c1 は通った（by: script）\nok: real-check-once/s6-c5 は通った（by: script）\n通った: 置き換えたチェック 8 個がどれも通った（by: script）で、検証待ちのチェックは無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1352,6 +1336,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T18:32:14+09:00",
+          "def_hash": "sha256:03842c34101eb74f7ce06cb9287a1aab22fb6e23d0c410903abda3b85026fc15",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/portable-scripts/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: recheck-before-merge/s4-c5 は通った（by: script）\nok: recheck-before-merge/s4-c6 は通った（by: script）\nok: real-check-once/s1-c2 は通った（by: script）\nok: real-check-once/s2-c2 は通った（by: script）\nok: real-check-once/s4-c1 は通った（by: script）\nok: real-check-once/s4-c2 は通った（by: script）\nok: real-check-once/s6-c1 は通った（by: script）\nok: real-check-once/s6-c5 は通った（by: script）\n通った: 置き換えたチェック 8 個がどれも通った（by: script）で、検証待ちのチェックは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T19:36:23+09:00",
           "def_hash": "sha256:03842c34101eb74f7ce06cb9287a1aab22fb6e23d0c410903abda3b85026fc15",
           "evidence": {
             "script": "docs/daihon/state/scripts/portable-scripts/s3-c1.sh",
