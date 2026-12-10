@@ -1,5 +1,8 @@
 # Gekidan
 
+[![Quick start](https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml/badge.svg?branch=main)](https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml)
+[![gekidan](https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml/badge.svg?branch=main)](https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml)
+
 [English](README.md) | **日本語**
 
 Gekidan（劇団）は、シナリオ駆動で開発するための道具をまとめたエコシステムです。
