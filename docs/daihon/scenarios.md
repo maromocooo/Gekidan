@@ -119,13 +119,15 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `script-start-busy-retry` [P1] @solo-dev: 書いたばかりの再実行用スクリプトの起動が Linux で一時的に断られても、待ってやり直し、書き直しが増えない
   - risk: third-party-app
   - after: spike:headless-linux, script-lint
-- `readme-ci-badge` [P1] @solo-dev: Kantoku と Daihon の README の先頭にも、Sakka と同じく CI の結果の印が付く
+- `readme-ci-badge` [P1] @solo-dev: 4 つのリポジトリの README の先頭で、公開した main の CI の結果を印で見る
   - risk: third-party-app
   - after: spike:headless-linux
 - `ci-result-record` [P1] @solo-dev: CI の run を根拠にした結果が、人の確認と見分けがつく形で run の URL つきで残る
+- `ci-record-pin` [P1] @solo-dev: Kantoku と Sakka が CI の記録の入った Daihon を指し、CI の記録のある台本を今までどおり読む
+  - after: ci-result-record
 - `linux-ci-pass` [P1] @solo-dev: push したあと、3 つの CI が Linux でビルドとテストまで通ったのを、README の印でも見る
   - risk: third-party-app
-  - after: spike:headless-linux, kantoku-ci-test, linux-leftover-check, kantoku-test-no-git-name, script-start-busy-retry, readme-ci-badge, ci-result-record
+  - after: spike:headless-linux, kantoku-ci-test, linux-leftover-check, kantoku-test-no-git-name, script-start-busy-retry, readme-ci-badge, ci-result-record, ci-record-pin
 - `script-os-rule` [P2] @solo-dev: 見張りの強いモデルが書く再実行用スクリプトに、OS に依存するコマンドが入り込まない
   - after: first-verify
 - `skill-os-rule` [P2] @solo-dev: Sakka が書くチェックの文に、OS に依存するコマンドが入り込まない
