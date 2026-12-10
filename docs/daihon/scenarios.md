@@ -53,6 +53,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-10（2 回目）: オーナーの答え（案 C、v0.2.1 として出す）を受けて、v0.2.1 を出すための行をそろえた（とりまとめ役の依頼）。example-deadline-steady をオーナーの答えに合わせて直し（原本の期限はとりまとめ役が修正ループの前に書き換える。形式チェックのテストの日付も直す）、グループ「v0.2.1 を出す」を足した。作る順は一覧の並びのとおり example-deadline-steady → yanked-crates-swap（取り下げられた版の入れ替え。4 つのリポジトリを 1 本で）→ daihon-version-up →（とりまとめ役が Daihon の dev に入れて push、CI が通る）→ gekidan-version-up → readme-v021-note → version-set-pin。版上げの 3 本は 0.2.0 のときと同じく新しい行にせず 0.2.1 に書き直して、このグループに移した（グループ「版を 0.2.0 に上げる」は空になったので見出しを消した）。`main` とタグは行にしない。くわしくはメモの「v0.2.1 を出す」と各詳細のメモ。
 2026-12-10（3 回目）: 「詰まったときの調べ役」の質問 8 つにオーナーの答え（全部お勧めのとおり）が出たので、最初の段の 5 本（stuck-same-reason・stuck-materials・investigate-command・daemon-investigate・stuck-cause-repeat）の詳細を書いた（とりまとめ役の依頼）。次の段の 2 本は未詳細のまま、質問 8 の答えを `tags` に書いた（`after` には台本の中の id しか書けないため）。同じ理由で 2 回めに止めることとぶつかる前からある 2 つのチェック（daemon-auto-fix の s3-c1、daemon-auto-merge の s1-c2）に、止めない設定を足した（期待は変えていない）。作り始めるのは v0.2.1 と別のプロジェクトの作業のあと（とりまとめ役）。くわしくはメモの「詰まったときの調べ役」と各詳細のメモ。
 2026-12-10（4 回目）: 先行調査 investigator-readonly の結果（条件つき可。p1〜p6 は全部満たした）を、investigate-command と daemon-investigate の要件とチェックに入れた（とりまとめ役の依頼）。既定の Claude Code の呼び方を 1 か所にまとめて設定で差し替えられる形にし、偽の claude で確かめるチェックと README の確かめを足した。条件の「ユーザーの CLAUDE.md があるときの扱い」は新しい先行調査 investigator-user-memory にし、daemon-investigate の after にだけ足した。条件つき可のカードを選ぶのはオーナー。前の回の質問 3 つへのとりまとめ役の仮の答え（代理の答え）は、どれもお勧めのとおりで、要件は変えていない（stuck-same-reason・investigate-command・daemon-investigate の各メモに書いた）。発見 f-20261210-investigator-readonly-1 を仕分けた。
+2026-12-10（5 回目）: 相談役が見つけた 2 つの問題（Gekidan の Issue #90・#91）を直す行を、グループ「v0.2.1 を出す」に足した（とりまとめ役の依頼。オーナーの言葉は各詳細のメモにそのまま写した）。ci-catch-failure（3 つの道具の CI が失敗を拾う。再発を止めるチェックも同じ行）→ sakka-prompt-in-file（指示の全文をファイルで渡す。先行調査 agent-read-prompt-file が先）→ readme-v021-note（Linux の Sakka の 1 文を足し、after に sakka-prompt-in-file を足した）の順。前の回の質問 2 つは、とりまとめ役がお勧めのとおりに仮に決めた（代理の答え。オーナーの追認待ち）。くわしくはメモの「v0.2.1 を出す（Issue #90・#91）」と各詳細のメモ。
 
 ## シナリオ
 
@@ -400,8 +401,14 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: example-deadline-steady
 - `daihon-version-up` [P1] @solo-dev: Daihon の版が 0.2.1 になり、版の表示でそれが分かる
 - `gekidan-version-up` [P1] @solo-dev: 入口の gekidan の版も 0.2.1 になり、Daihon と同じ版が表示で分かる
-- `readme-v021-note` [P1] @solo-dev: README のいまの段階で、v0.2.0 のテストが 12/10 から落ちることと、v0.2.1 で直ったことを読む
-  - after: example-deadline-steady
+- `ci-catch-failure` [P1] @solo-dev: 3 つの道具の CI が、ビルドやテストが落ちたら赤くなり、緑ならテストが通ったと読める
+  - risk: third-party-app
+  - after: spike:headless-linux
+- `sakka-prompt-in-file` [P1] @solo-dev: Sakka が指示の全文をファイルで渡し、Linux でも台本が大きくても、エージェントを起こせる
+  - risk: third-party-app
+  - after: spike:agent-read-prompt-file, ci-catch-failure
+- `readme-v021-note` [P1] @solo-dev: README のいまの段階で、v0.2.0 のテストの日付の落ちと Linux の Sakka の不具合が、v0.2.1 で直ったと読む
+  - after: example-deadline-steady, sakka-prompt-in-file
 - `version-set-pin` [P1] @solo-dev: Kantoku と Sakka も 0.2.1 になり、同じ版の Daihon の commit に固定される
 
 ### 詰まったときの調べ役
@@ -716,6 +723,13 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - README の 1 行は readme-v021-note にした（版上げとは確かめる中身が違うので別の行。Gekidan の README だけ。ほかの README に書くかは聞きたかったこと）。
   - after は、yanked-crates-swap と readme-v021-note に example-deadline-steady を付けただけ（yanked-crates-swap の確かめはテストを回すので、見本の期限の直しが入るまで落ちる。readme-v021-note は書く中身がその直しを指す）。版上げの 3 本には、前と同じく付けていない。
   - `main` への早送り、タグ（`v0.2.1`）、Gekidan の `dev` のサブモジュールの指し直し、4 つの `cargo audit` の報告は台本に書かない（とりまとめ役が 4 つの `dev` の CI が通ったところで表を出し、オーナーの OK を待つ）。
+- v0.2.1 を出す（Issue #90・#91。ci-catch-failure・sakka-prompt-in-file・readme-v021-note への書き足し）: 2026-12-10（とりまとめ役の依頼。オーナーの言葉は本人の言葉で、とりまとめ役が取り次いだ。各詳細のメモにそのまま写した）。
+  - 再発を止めるチェックは、別の行にせず、それぞれの行に入れた（Sakka の判断）。CI の設定の見分けは ci-catch-failure の s1-c1、指示の大きさのテストは sakka-prompt-in-file の s3-c1（テストが効くことを、既定を戻した写しで落ちることで見る）。
+  - 指示の渡し方は「全文はプロジェクトの実行時ディレクトリの下のファイル、引数は短い文」（Sakka の判断。理由は sakka-prompt-in-file のメモ）。claude の本物で確かめる先行調査 agent-read-prompt-file を先に回す。codex と agy は試せないので仮決め（代理の答え。オーナーの追認待ち）。
+  - 大きすぎる自分のテンプレートは、どの OS でも起動する前に止める（代理の答え。仮決め。オーナーの追認待ち）。
+  - オーナーは、ci-catch-failure と sakka-prompt-in-file を CI が赤いあいだに入れることを認めている（各詳細のメモ）。Sakka の CI が赤くなるのを見るのは、とりまとめ役（チェックにしない）。
+  - Daihon の CI の設定だけが変わっても、Kantoku と Sakka の指す Daihon の commit は指し直さない（Sakka の判断。ci-catch-failure のメモ）。
+  - Kantoku の同じ形（指示の全文を 1 つの引数で渡す）は、この回では書かない（オーナーが v0.2.1 に入れるかを決める）。
 - tag の前に README を足す（readme-tag-notes）: 2026-12-08（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。
   - 1 本にした（どちらも Gekidan の 2 つの README を直すだけ。Sakka の判断。代理の答えは「任せる」）。版上げの 3 本とは直すファイルが重ならないので after で縛らない。after は、書く中身の土台になる readme-own-project（Project status の 3 つの並び）と gekidan-new-project（入口の説明の節）。
   - Project status は 4 つ目の並びを足さず、やったことを `Tried once by hand:` の並びに、まだ見ていないことを Not verified yet の並びに 1 項目ずつ足す形にした（readme-own-project の s1-c1 が並びの数をちょうど 3 つと見ているため。代理の答えの「まとまりを 1 つ足す」とは違う形）。
