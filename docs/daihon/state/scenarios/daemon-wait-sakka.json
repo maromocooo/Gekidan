@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:58:00+09:00",
+        "at": "2026-12-10T15:46:34+09:00",
         "def_hash": "sha256:88c9f817d0d126feb002c46e3db0059afc4f99c7dcf81c91698aa4a9d698fdc2",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c1.sh",
@@ -53,19 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T14:40:28+09:00",
-          "def_hash": "sha256:88c9f817d0d126feb002c46e3db0059afc4f99c7dcf81c91698aa4a9d698fdc2",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .auto_fix.repos[0].reason が sakka_writing でない（{\"state\":\"idle\",\"reason\":null}）（強いモデルの所見: 生きている pid の sakka-writing.json があっても、デーモンは state=idle・reason=null のまま修正ループを回し（runs_today=3、止める前に $T/calls ができた）、状況の文に「Sakka が台本を書き終えるのを待っている」も出なかった。Kantoku のソースにも実行ファイルにも sakka-writing を読む処理が無い）",
-            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: .auto_fix.repos[0].reason が sakka_writing でない（{\"state\":\"idle\",\"reason\":null}）\nNG: .auto_fix.runs_today が 0 でない（3）\nNG: st1.txt に「Sakka が台本を書き終えるのを待っている」が無い（デーモン: 稼働中 (pid 1218)   状態フォルダ: $TMPDIR/tmp.HL5z02PjfW/s   ソケット:     $TMPDIR/tmp.HL5z02PjfW/s/kantokud.sock   ログ:         $TMPDIR/tmp.HL5z02PjfW/s/kantokud.log   実行中のプラン: なし   起動元:       $TMPDIR）\nNG: Sakka の印のプロセスを止める前に $T/calls ができている（開発役が呼ばれた）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -246,6 +233,26 @@
             "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:58:00+09:00",
+          "def_hash": "sha256:88c9f817d0d126feb002c46e3db0059afc4f99c7dcf81c91698aa4a9d698fdc2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:22+09:00",
+          "def_hash": "sha256:88c9f817d0d126feb002c46e3db0059afc4f99c7dcf81c91698aa4a9d698fdc2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -253,7 +260,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:58:00+09:00",
+        "at": "2026-12-10T15:46:35+09:00",
         "def_hash": "sha256:e0b5b4d8715c6dfa73d47c33075b5454e466687d6a1091b1f24336e6199b1d13",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c2.sh",
@@ -300,18 +307,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T14:41:09+09:00",
-          "def_hash": "sha256:e0b5b4d8715c6dfa73d47c33075b5454e466687d6a1091b1f24336e6199b1d13",
-          "evidence": {
-            "summary": "終わったプロセスの番号を入れた .kantoku/sakka-writing.json（古い印）では、デーモンが待たずに約 1 秒で開発役を呼んで $T/calls ができ、止めたあとも印は残っていて中身は書いたときのまま（2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -491,6 +486,26 @@
             "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:58:00+09:00",
+          "def_hash": "sha256:e0b5b4d8715c6dfa73d47c33075b5454e466687d6a1091b1f24336e6199b1d13",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:23+09:00",
+          "def_hash": "sha256:e0b5b4d8715c6dfa73d47c33075b5454e466687d6a1091b1f24336e6199b1d13",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -498,7 +513,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:58:01+09:00",
+        "at": "2026-12-10T15:46:36+09:00",
         "def_hash": "sha256:77d5da5ab5a0098a2984cbda96ef26c14491e2bd8785e01384a18adf8d31fa86",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-wait-sakka/s2-c1.sh",
@@ -546,19 +561,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-09T14:42:07+09:00",
-          "def_hash": "sha256:77d5da5ab5a0098a2984cbda96ef26c14491e2bd8785e01384a18adf8d31fa86",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: err.txt に Sakka・書いている・brief・10:00 をどれも含む行が 0 行（ちょうど 1 行でない）:（強いモデルの所見: 手で打った kantoku fix は exit=1（75 でない）で終わり $T/calls もできたが、err.txt に Sakka・書いている・brief・10:00 をどれも含む行が 0 行（Kantoku のソースに sakka-writing の注意を出す処理がまだ無い））",
-            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s2-c1.sh",
-            "exit_code": 1,
-            "log": "exit=1\nNG: err.txt に Sakka・書いている・brief・10:00 をどれも含む行が 0 行（ちょうど 1 行でない）:"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -757,6 +759,28 @@
             "exit_code": 0,
             "log": "exit=1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:58:01+09:00",
+          "def_hash": "sha256:77d5da5ab5a0098a2984cbda96ef26c14491e2bd8785e01384a18adf8d31fa86",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:24+09:00",
+          "def_hash": "sha256:77d5da5ab5a0098a2984cbda96ef26c14491e2bd8785e01384a18adf8d31fa86",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1"
+          }
         }
       ]
     },
@@ -764,7 +788,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-10T11:58:02+09:00",
+        "at": "2026-12-10T15:46:36+09:00",
         "def_hash": "sha256:198f22b13b35acf19d0bc4299a96afdbc1507849047d9f27bafcf411ba594330",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-wait-sakka/s3-c1.sh",
@@ -987,6 +1011,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-10T10:55:51+09:00",
+          "def_hash": "sha256:198f22b13b35acf19d0bc4299a96afdbc1507849047d9f27bafcf411ba594330",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T11:58:02+09:00",
+          "def_hash": "sha256:198f22b13b35acf19d0bc4299a96afdbc1507849047d9f27bafcf411ba594330",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-wait-sakka/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-10T14:25:25+09:00",
           "def_hash": "sha256:198f22b13b35acf19d0bc4299a96afdbc1507849047d9f27bafcf411ba594330",
           "evidence": {
             "script": "docs/daihon/state/scripts/daemon-wait-sakka/s3-c1.sh",
