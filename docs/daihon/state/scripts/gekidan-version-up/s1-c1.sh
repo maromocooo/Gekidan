@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-version-up/s1-c1
-# def-hash: sha256:45d1127e6820e210014e8e6b630062f79901578e5b47c1184ed9595ab79a3add
-# 3 つの版（gekidan/Cargo.toml・gekidan/Cargo.lock の gekidan・Daihon/Cargo.toml）が
-# 同じ値で、版の番号として 0.2.0 以上かを確かめる。
+# def-hash: sha256:2b8bf5b644a8671bf5f840f985bfb16647aadcb0b19d91a2ef1868541d46dfe8
+# gekidan/Cargo.toml・gekidan/Cargo.lock（gekidan）・Daihon/Cargo.toml の版が同じで、0.2.1 以上かを確かめる。
 set -u
+
+min="0.2.1"
 
 for f in gekidan/Cargo.toml gekidan/Cargo.lock Daihon/Cargo.toml; do
   if [ ! -f "${f}" ]; then
@@ -12,84 +13,113 @@ for f in gekidan/Cargo.toml gekidan/Cargo.lock Daihon/Cargo.toml; do
   fi
 done
 
-# [package] の version を読む
-package_version() {
+# Cargo.toml の [package] の version
+pkg_version() {
   awk '
-    /^[[:space:]]*\[/ { in_pkg = ($0 ~ /^[[:space:]]*\[package\][[:space:]]*$/); next }
-    in_pkg && /^[[:space:]]*version[[:space:]]*=/ {
+    /^[[:space:]]*\[/ {
+      sec = $0
+      gsub(/[[:space:]]/, "", sec)
+      inpkg = (sec == "[package]")
+      next
+    }
+    inpkg && /^[[:space:]]*version[[:space:]]*=/ {
       line = $0
-      sub(/^[^=]*=[[:space:]]*"/, "", line)
-      sub(/".*$/, "", line)
+      sub(/^[^=]*=[[:space:]]*/, "", line)
+      sub(/[[:space:]]*(#.*)?$/, "", line)
+      gsub(/"/, "", line)
       print line
       exit
     }
   ' "$1"
 }
 
-# Cargo.lock の name = "gekidan" の [[package]] の version を読む
+# Cargo.lock の name = "gekidan" の [[package]] の version
 lock_version() {
-  awk '
-    /^[[:space:]]*\[\[package\]\]/ { in_pkg = 1; is_g = 0; next }
-    /^[[:space:]]*\[/ { in_pkg = 0; next }
-    in_pkg && /^[[:space:]]*name[[:space:]]*=[[:space:]]*"gekidan"[[:space:]]*$/ { is_g = 1; next }
-    in_pkg && is_g && /^[[:space:]]*version[[:space:]]*=/ {
-      line = $0
-      sub(/^[^=]*=[[:space:]]*"/, "", line)
-      sub(/".*$/, "", line)
-      print line
-      exit
+  awk -v want="$2" '
+    function flush() {
+      if (name == want && ver != "" && !done) { print ver; done = 1 }
     }
+    /^[[:space:]]*\[/ {
+      flush()
+      sec = $0
+      gsub(/[[:space:]]/, "", sec)
+      inpkg = (sec == "[[package]]")
+      name = ""; ver = ""
+      next
+    }
+    inpkg && /^[[:space:]]*name[[:space:]]*=/ {
+      v = $0; sub(/^[^=]*=[[:space:]]*/, "", v); sub(/[[:space:]]*$/, "", v); gsub(/"/, "", v); name = v
+      next
+    }
+    inpkg && /^[[:space:]]*version[[:space:]]*=/ {
+      v = $0; sub(/^[^=]*=[[:space:]]*/, "", v); sub(/[[:space:]]*$/, "", v); gsub(/"/, "", v); ver = v
+      next
+    }
+    END { flush() }
   ' "$1"
 }
 
-g_toml="$(package_version gekidan/Cargo.toml)"
-g_lock="$(lock_version gekidan/Cargo.lock)"
-d_toml="$(package_version Daihon/Cargo.toml)"
+v_toml="$(pkg_version gekidan/Cargo.toml)"
+v_lock="$(lock_version gekidan/Cargo.lock gekidan)"
+v_daihon="$(pkg_version Daihon/Cargo.toml)"
 
-echo "gekidan/Cargo.toml: ${g_toml}"
-echo "gekidan/Cargo.lock (gekidan): ${g_lock}"
-echo "Daihon/Cargo.toml: ${d_toml}"
+echo "gekidan/Cargo.toml: ${v_toml}"
+echo "gekidan/Cargo.lock (gekidan): ${v_lock}"
+echo "Daihon/Cargo.toml: ${v_daihon}"
 
-if [ -z "${g_toml}" ]; then echo "NG: gekidan/Cargo.toml の [package] の version が読めない"; exit 1; fi
-if [ -z "${g_lock}" ]; then echo "NG: gekidan/Cargo.lock に name = \"gekidan\" の version が読めない"; exit 1; fi
-if [ -z "${d_toml}" ]; then echo "NG: Daihon/Cargo.toml の [package] の version が読めない"; exit 1; fi
-
-if [ "${g_toml}" != "${g_lock}" ] || [ "${g_toml}" != "${d_toml}" ]; then
-  echo "NG: 版がそろっていない（gekidan/Cargo.toml=${g_toml}, gekidan/Cargo.lock=${g_lock}, Daihon/Cargo.toml=${d_toml}）"
+if [ -z "${v_toml}" ]; then
+  echo "NG: gekidan/Cargo.toml の [package] に version が無い"
+  exit 1
+fi
+if [ -z "${v_lock}" ]; then
+  echo "NG: gekidan/Cargo.lock に name = \"gekidan\" の [[package]] の version が無い"
+  exit 1
+fi
+if [ -z "${v_daihon}" ]; then
+  echo "NG: Daihon/Cargo.toml の [package] に version が無い"
   exit 1
 fi
 
-# 版の番号として 0.2.0 以上か（major.minor.patch を数で比べる。
-# 本体が 0.2.0 と同じで pre-release 付き（例 0.2.0-alpha）は 0.2.0 より前とみなす）
-ver="${g_toml}"
-core="${ver%%+*}"
-pre=""
-case "${core}" in
-  *-*) pre="${core#*-}"; core="${core%%-*}" ;;
-esac
-if ! printf '%s\n' "${core}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-  echo "NG: 版 ${ver} が版の番号の形（数.数.数）になっていない"
-  exit 1
-fi
-major="${core%%.*}"; rest="${core#*.}"
-minor="${rest%%.*}"; patch="${rest#*.}"
-major=$((10#${major})); minor=$((10#${minor})); patch=$((10#${patch}))
-
-cmp=0
-if [ "${major}" -ne 0 ]; then
-  if [ "${major}" -gt 0 ]; then cmp=1; fi
-elif [ "${minor}" -ne 2 ]; then
-  if [ "${minor}" -gt 2 ]; then cmp=1; else cmp=-1; fi
-elif [ "${patch}" -ne 0 ]; then
-  cmp=1
-else
-  if [ -n "${pre}" ]; then cmp=-1; else cmp=0; fi
-fi
-
-if [ "${cmp}" -lt 0 ]; then
-  echo "NG: 版 ${ver} が 0.2.0 より前"
+if [ "${v_toml}" != "${v_lock}" ] || [ "${v_toml}" != "${v_daihon}" ]; then
+  echo "NG: 3 つの版がそろっていない（gekidan/Cargo.toml=${v_toml}, gekidan/Cargo.lock=${v_lock}, Daihon/Cargo.toml=${v_daihon}）"
   exit 1
 fi
 
-echo "OK: 3 つの版がどれも ${ver} で、0.2.0 以上"
+# 版の番号として比べる（semver: 数字の部分を順に比べ、同じなら pre-release 付きは小さい）
+# 結果: -1 / 0 / 1 を出す。形が版の番号でなければ "bad"。
+cmp_version() {
+  awk -v a="$1" -v b="$2" '
+    function core(s) { sub(/\+.*$/, "", s); sub(/-.*$/, "", s); return s }
+    function pre(s)  { sub(/\+.*$/, "", s); if (index(s, "-") == 0) return ""; sub(/^[^-]*-/, "", s); return s }
+    BEGIN {
+      ca = core(a); cb = core(b)
+      if (ca !~ /^[0-9]+(\.[0-9]+)*$/ || cb !~ /^[0-9]+(\.[0-9]+)*$/) { print "bad"; exit }
+      na = split(ca, pa, "."); nb = split(cb, pb, ".")
+      n = (na > nb) ? na : nb
+      for (i = 1; i <= n; i++) {
+        x = (i <= na) ? pa[i] + 0 : 0
+        y = (i <= nb) ? pb[i] + 0 : 0
+        if (x < y) { print -1; exit }
+        if (x > y) { print 1; exit }
+      }
+      ra = pre(a); rb = pre(b)
+      if (ra == "" && rb == "") { print 0; exit }
+      if (ra != "" && rb == "") { print -1; exit }
+      if (ra == "" && rb != "") { print 1; exit }
+      if (ra < rb) { print -1 } else if (ra > rb) { print 1 } else { print 0 }
+    }
+  '
+}
+
+c="$(cmp_version "${v_toml}" "${min}")"
+if [ "${c}" = "bad" ]; then
+  echo "NG: 版 ${v_toml} を版の番号として読めない"
+  exit 1
+fi
+if [ "${c}" = "-1" ]; then
+  echo "NG: 版 ${v_toml} が ${min} より小さい"
+  exit 1
+fi
+
+echo "OK: 3 つの版がどれも ${v_toml} で、${min} 以上"
 exit 0
