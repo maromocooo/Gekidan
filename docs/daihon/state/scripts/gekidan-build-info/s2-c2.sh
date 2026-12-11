@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-build-info/s2-c2
-# def-hash: sha256:574e64139daa697c5d289fbaec9a532db25afa7b7845678c9a01cc745a92c56b
+# def-hash: sha256:38326a2ab6618c084294eb18aa0294fc298a2ca8e90cccf29c82f68303617b59
 # s2-c1 と同じ準備（見本 v2 の写し + tools/daihon-src、偽の daihon・sakka は source がルートの外）に、
 # 準備 H（session-handoff/s1-c1 を除く）を commit の前にする。偽の gekidan はどの引数でも何も出さず終了コード 2。
 # (a) $W/gekidan/ を足さない写しで --json 付きと --json なし（別の写し）、(b) $W/gekidan/Cargo.toml を足した写しで --json 付き。
@@ -87,10 +87,10 @@ run_fix "${db}" --json
 code_b=$?
 echo "kantoku fix の終了コード: (a) --json ${code_a}、(a) --json なし ${code_t}、(b) --json ${code_b}"
 
-# 1. どれも終了コード 0
+# 1. (a) はどれも終了コード 0、(b) は 0 でない
 [ "${code_a}" -eq 0 ] || ng "(a) --json 付きの終了コードが 0 でない（${code_a}）"
 [ "${code_t}" -eq 0 ] || ng "(a) --json なしの終了コードが 0 でない（${code_t}）"
-[ "${code_b}" -eq 0 ] || ng "(b) --json 付きの終了コードが 0 でない（${code_b}）"
+[ "${code_b}" -ne 0 ] || ng "(b) --json 付きの終了コードが 0"
 
 # 2. (a) の JSON の tools が []
 if ! jq -e . "${da}/out" >/dev/null 2>&1; then
@@ -111,6 +111,8 @@ if ! jq -e . "${db}/out" >/dev/null 2>&1; then
 else
   tools_b="$(jq -c '[.tools[] | {name, source_check}]' "${db}/out" 2>&1)"
   [ "${tools_b}" = '[{"name":"gekidan","source_check":"unknown"}]' ] || ng "(b) の JSON の tools が期待と違う: ${tools_b}"
+  merge_b="$(jq -r '.merge' "${db}/out")"
+  [ "${merge_b}" = "blocked" ] || ng "(b) の JSON の merge が blocked でない: ${merge_b}"
 fi
 
 if [ "${fail}" -ne 0 ]; then
@@ -124,5 +126,5 @@ if [ "${fail}" -ne 0 ]; then
   sed -n '1,60p' "${db}/out"
   exit 1
 fi
-echo "ok: 終了コードはどれも 0、(a) の tools は []・標準出力に gekidan の行なし、(b) の tools は ${tools_b}"
+echo "ok: (a) の終了コードは 0（${code_a}/${code_t}）、(b) は ${code_b}。(a) の tools は []・標準出力に gekidan の行なし、(b) の tools は ${tools_b}・merge は ${merge_b}"
 exit 0

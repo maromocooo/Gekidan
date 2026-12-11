@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: gekidan-outside-source/s1-c1
-# def-hash: sha256:127ee281249b70c155c8328f3ce68b8db6eb7f8a6286ac84ab739e8161d1f3ee
+# def-hash: sha256:e8f80f6bfcaba26c569d9e68441ce50efae814eca72b1ef56a5eae601fb71213
 # fix-tool-fresh の s2-c1 と同じ準備（見本の写し・tools/daihon-src・準備 H）に、commit の前に gekidan/Cargo.toml を足す。
 # 偽の daihon と sakka は source が $D/outside（ルートの外）、偽の gekidan は source が $D/outside/gekidan、source_check が same。
-# kantoku fix を --json なしと --json 付きで（別の写しで）回し、gekidan が「比べられない」と出て、判定は「merge してよい」かを確かめる。
+# kantoku fix を --json なしと --json 付きで（別の写しで）回し、gekidan が「比べられない」と出て、判定は見張り直さずに「merge しない」かを確かめる。
 set -u
 
 export PATH="${HOME}/Gekidan/.tools/bin:${HOME}/.cargo/bin:${PATH}"
@@ -76,17 +76,21 @@ code1=$?
 code2=$?
 echo "kantoku fix の終了コード: --json なし ${code1}、--json 付き ${code2}"
 
-# 1. どちらの終了コードも 0
-[ "${code1}" -eq 0 ] || ng "--json なしの終了コードが 0 でない（${code1}）"
-[ "${code2}" -eq 0 ] || ng "--json 付きの終了コードが 0 でない（${code2}）"
+# 1. どちらの終了コードも 0 でない
+[ "${code1}" -ne 0 ] || ng "--json なしの終了コードが 0"
+[ "${code2}" -ne 0 ] || ng "--json 付きの終了コードが 0"
 
-# 2. 標準出力（--json なし）の最後の空でない行が「判定: merge してよい」で始まる
+# 2. 標準出力（--json なし）の最後の空でない行が「判定: merge しない」で始まり、gekidan を含む
 nonempty="$(grep -v '^[[:space:]]*$' "${d1}/out.txt")"
 last="$(printf '%s\n' "${nonempty}" | tail -n 1)"
 before="$(printf '%s\n' "${nonempty}" | sed '$d')"
 case "${last}" in
-  "判定: merge してよい"*) ;;
-  *) ng "最後の空でない行が「判定: merge してよい」で始まらない: ${last}" ;;
+  "判定: merge しない"*) ;;
+  *) ng "最後の空でない行が「判定: merge しない」で始まらない: ${last}" ;;
+esac
+case "${last}" in
+  *gekidan*) ;;
+  *) ng "最後の空でない行に gekidan が無い: ${last}" ;;
 esac
 
 # 3. それより前に gekidan と「比べられない」をどちらも含む行がある
@@ -102,8 +106,10 @@ want_source="${d2}/outside/gekidan"
 if ! jq -e . "${d2}/out.json" >/dev/null 2>&1; then
   ng "--json の出力が JSON として読めない"
 else
+  merge="$(jq -c '.merge' "${d2}/out.json")"
+  [ "${merge}" = '"blocked"' ] || ng "JSON の merge が blocked でない: ${merge}"
   rechecked="$(jq -c '.rechecked' "${d2}/out.json")"
-  [ "${rechecked}" = "true" ] || ng "JSON の rechecked が true でない: ${rechecked}"
+  [ "${rechecked}" = "false" ] || ng "JSON の rechecked が false でない: ${rechecked}"
   tools="$(jq -c '[.tools[] | {name, source_check, source}]' "${d2}/out.json" 2>/dev/null)"
   want="$(jq -nc --arg s "${want_source}" '[{"name":"gekidan","source_check":"unknown","source":$s}]')"
   [ "${tools}" = "${want}" ] || ng "JSON の tools が期待と違う: ${tools}（期待 ${want}）"
@@ -118,5 +124,5 @@ if [ "${fail}" -ne 0 ]; then
   sed -n '1,60p' "${d2}/out.json"
   exit 1
 fi
-echo "ok: 終了コード ${code1}/${code2}、最後の行は「${last}」、gekidan は「比べられない」、JSON は rechecked=${rechecked}・tools=${tools}"
+echo "ok: 終了コード ${code1}/${code2}、最後の行は「${last}」、gekidan は「比べられない」、JSON は merge=${merge}・rechecked=${rechecked}・tools=${tools}"
 exit 0

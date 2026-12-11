@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: fix-tool-fresh/s2-c2
-# def-hash: sha256:eca6c75cec5bb514cbd87a94a5b809893a585883ae5bced6c67caf7ee3de9a50
+# def-hash: sha256:56fe2cec9c3443959ea4276fbc6d98f2a02c56061b2b0b618193cf15ade47314
 # 見本の台本を写した中に tools/daihon-src を置き、PATH の先頭に偽の daihon（source がルートの中、same）と
 # 偽の sakka（どの引数でも何も出さず終了コード 2）を置いて kantoku fix を回す（--json なしと --json 付きを別の写しで）。
 # 写しは commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で session-handoff/s1-c1 を除いておく。
-# 終了コード 0・最後の行が「判定: merge してよい」・daihon の「同じ」と abcdef0 の行・sakka の「比べられない」の行・JSON の rechecked/tools を確かめる。
+# 終了コードが 0 でない・最後の行が「判定: merge しない」で sakka を含む・直前の行の次の一手・daihon の「同じ」と abcdef0 の行・
+# sakka の「比べられない」の行・JSON の merge/rechecked/tools を確かめる。
 set -u
 
 export PATH="${HOME}/Gekidan/.tools/bin:${HOME}/.cargo/bin:${PATH}"
@@ -72,24 +73,32 @@ code1=$?
 code2=$?
 echo "kantoku fix の終了コード: --json なし ${code1}、--json 付き ${code2}"
 
-# 1. どちらの終了コードも 0
-[ "${code1}" -eq 0 ] || ng "--json なしの終了コードが 0 でない（${code1}）"
-[ "${code2}" -eq 0 ] || ng "--json 付きの終了コードが 0 でない（${code2}）"
+# 1. どちらの終了コードも 0 でない
+[ "${code1}" -ne 0 ] || ng "--json なしの終了コードが 0"
+[ "${code2}" -ne 0 ] || ng "--json 付きの終了コードが 0"
 
-# 2. 標準出力（--json なし）の最後の空でない行
+# 2. 標準出力（--json なし）の最後の空でない行と、その直前の空でない行
 grep -v '^[[:space:]]*$' "${d1}/out.txt" > "${d1}/nonempty.txt"
 n="$(wc -l < "${d1}/nonempty.txt" | tr -d ' ')"
 last="$(tail -n 1 "${d1}/nonempty.txt")"
 case "${last}" in
-  "判定: merge してよい"*) ;;
-  *) ng "最後の空でない行が「判定: merge してよい」で始まらない: ${last}" ;;
+  "判定: merge しない"*) ;;
+  *) ng "最後の空でない行が「判定: merge しない」で始まらない: ${last}" ;;
 esac
-
-# 3. それより前（最後の空でない行より前）の行
-if [ "${n}" -lt 1 ]; then
-  ng "標準出力に空でない行が無い"
+case "${last}" in
+  *sakka*) ;;
+  *) ng "最後の空でない行に sakka が無い: ${last}" ;;
+esac
+if [ "${n}" -lt 2 ]; then
+  ng "標準出力の空でない行が 2 行に満たない"
 else
-  head -n $((n - 1)) "${d1}/nonempty.txt" > "${d1}/before.txt"
+  prev="$(tail -n 2 "${d1}/nonempty.txt" | sed -n '1p')"
+  case "${prev}" in
+    *"kantoku fix --scenario session-handoff --yes"*) ;;
+    *) ng "直前の空でない行に kantoku fix --scenario session-handoff --yes が無い: ${prev}" ;;
+  esac
+  # 3. それより前（最後の 2 行より前）の行
+  head -n $((n - 2)) "${d1}/nonempty.txt" > "${d1}/before.txt"
   if ! grep 'daihon' "${d1}/before.txt" | grep '同じ' | grep -q 'abcdef0'; then
     ng "判定より前に daihon と「同じ」と abcdef0 をどれも含む行が無い"
   fi
@@ -102,8 +111,10 @@ fi
 if ! jq -e . "${d2}/out.json" >/dev/null 2>&1; then
   ng "--json の出力が JSON として読めない"
 else
+  merge="$(jq -r '.merge' "${d2}/out.json")"
+  [ "${merge}" = "blocked" ] || ng "JSON の merge が blocked でない: ${merge}"
   rechecked="$(jq -c '.rechecked' "${d2}/out.json")"
-  [ "${rechecked}" = "true" ] || ng "JSON の rechecked が true でない: ${rechecked}"
+  [ "${rechecked}" = "false" ] || ng "JSON の rechecked が false でない: ${rechecked}"
   tools="$(jq -c '[.tools[] | {name, source_check}] | sort_by(.name)' "${d2}/out.json" 2>&1)"
   [ "${tools}" = '[{"name":"daihon","source_check":"same"},{"name":"sakka","source_check":"unknown"}]' ] || ng "tools の name と source_check が期待と違う: ${tools}"
 fi
@@ -117,5 +128,5 @@ if [ "${fail}" -ne 0 ]; then
   sed -n '1,60p' "${d2}/out.json"
   exit 1
 fi
-echo "ok: 終了コード ${code1}/${code2}、最後の行は「${last}」、daihon の「同じ」と abcdef0 の行・sakka の「比べられない」の行あり、JSON は rechecked=true・tools=${tools}"
+echo "ok: 終了コード ${code1}/${code2}、最後の行は「${last}」、直前の行に次の一手、daihon の「同じ」と abcdef0 の行・sakka の「比べられない」の行あり、JSON は merge=${merge}・rechecked=${rechecked}・tools=${tools}"
 exit 0
