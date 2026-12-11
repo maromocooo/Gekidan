@@ -10,7 +10,7 @@ id: gekidan-outside-source
 ## 要件
 - r1: 修正ループの判定の前の道具の比べで、修正ループのリポジトリのルートに `gekidan/Cargo.toml` があり、`PATH` の `gekidan` が `build-info --json` に答えて、その `source`（作ったときのソースの場所。実体の場所にしてから比べる）がルートの外にあるときは、`gekidan` を外さずに「比べられない」として出す。締めの行は、前からある「比べられない」の 1 行（gekidan-build-info の r7 で、答えない `gekidan` に出すものと同じ行）に `gekidan` の名前が入る
 - r2: r1 のとき、`--json` の `tools` に `gekidan` の要素が 1 つ入り、`source_check` は `unknown`、`source` は `gekidan` が答えた文字のまま。`gekidan` が答えた `source_check` が `same` や `different` でも、`unknown` として扱い、「同じ」「違う」の行には入れない
-- r3: r1 のときの判定は、前からある「比べられない」の決まり（fix-tool-fresh の r9）のとおりで変えない。比べたほかの道具がどれも `different` でなければ、台本全体を見張り直して判定を出す。デーモンの扱い（締めの一覧に「比べられない」道具を数えること）も変えない
+- r3: r1 のときの判定は、前からある「比べられない」の決まり（fix-tool-fresh の r9）のとおり。2026-12-11 からは、違うときと同じく、台本全体を見張り直さずに「merge しない」になる（fix-tool-unknown-blocks。前は、比べたほかの道具がどれも `different` でなければ見張り直して判定を出していた）。デーモンの扱い（締めの一覧に「比べられない」道具を数えること）は変えない
 - r4: ルートに `gekidan/Cargo.toml` が無いときは、`gekidan` の `source` がルートの外でも、今までどおり `gekidan` について何も出さず、`tools` にも入れない
 - r5: ルートに `gekidan/Cargo.toml` があって、`gekidan` の `source` がルートの中にあるときは、今までどおり比べる（`same` なら「同じ」の行に commit の頭 7 桁つきで入り、`different` なら見張り直さずに「merge しない」）
 - r6: `kantoku`・`daihon`・`sakka` の扱いは変えない（`source` がルートの外なら、今までどおり何も出さない）
@@ -19,9 +19,9 @@ id: gekidan-outside-source
 ## ステップ
 
 ### Step 1: 外の場所で作られた gekidan を、比べられないと出す
-- [auto] s1-c1: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、fix-tool-fresh の s2-c1 と同じ準備を新しい `D=$(mktemp -d)` に作る。ただし、commit の前に `$W/gekidan/Cargo.toml`（`[package]` と `name = "gekidan"` の 2 行）を足し、偽の `daihon` と偽の `sakka` はどちらも `source` を `$D/outside`（ルートの外）にし、`$D/bin` に偽の `gekidan` を足す。偽の `gekidan` は引数が `build-info --json` なら、fix-tool-fresh の s2-c1 の偽の `daihon` と同じ形で、`name` が `gekidan`、`source` が `$D/outside/gekidan`（ルートの外。作らない場所）、`source_check` が `same` の JSON を出して終了コード 0、ほかの引数では終了コード 2。fix-tool-fresh の s2-c1 と同じ修正ループを、`--json` なしと `--json > "$D/out.json"` 付きで（別の写しで）実行する → どちらも終了コード 0。標準出力の最後の空でない行が `判定: merge してよい` で始まり、それより前に `gekidan` と `比べられない` をどちらも含む行がある。`gekidan` と `同じ` をどちらも含む行は無い。JSON の `rechecked` が `true` で、`[.tools[] | {name, source_check, source}]` が `[{"name":"gekidan","source_check":"unknown","source":"<偽の gekidan が答えた $D/outside/gekidan の文字のまま>"}]`
+- [auto] s1-c1: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、fix-tool-fresh の s2-c1 と同じ準備を新しい `D=$(mktemp -d)` に作る。ただし、commit の前に `$W/gekidan/Cargo.toml`（`[package]` と `name = "gekidan"` の 2 行）を足し、偽の `daihon` と偽の `sakka` はどちらも `source` を `$D/outside`（ルートの外）にし、`$D/bin` に偽の `gekidan` を足す。偽の `gekidan` は引数が `build-info --json` なら、fix-tool-fresh の s2-c1 の偽の `daihon` と同じ形で、`name` が `gekidan`、`source` が `$D/outside/gekidan`（ルートの外。作らない場所）、`source_check` が `same` の JSON を出して終了コード 0、ほかの引数では終了コード 2。fix-tool-fresh の s2-c1 と同じ修正ループを、`--json` なしと `--json > "$D/out.json"` 付きで（別の写しで）実行する → どちらの終了コードも 0 でない。標準出力の最後の空でない行が `判定: merge しない` で始まって `gekidan` を含み、それより前に `gekidan` と `比べられない` をどちらも含む行がある。`gekidan` と `同じ` をどちらも含む行は無い。JSON の `merge` が `blocked`、`rechecked` が `false` で、`[.tools[] | {name, source_check, source}]` が `[{"name":"gekidan","source_check":"unknown","source":"<偽の gekidan が答えた $D/outside/gekidan の文字のまま>"}]`
   - covers: r1, r2, r3, r6
-  - title: gekidan のソースを持つリポジトリで、外の場所で作られた gekidan は比べられないと出る
+  - title: gekidan のソースを持つリポジトリで、外の場所で作られた gekidan は比べられないと出て、merge しない
 - [auto] s1-c2: （準備 H は s1-c1 と同じ）リポジトリのルートで、s1-c1 と同じ準備を新しい `D=$(mktemp -d)` に作る。ただし `$W/gekidan/` を足さない。s1-c1 と同じ修正ループを、`--json` なしと `--json` 付きで（別の写しで）実行する → どちらも終了コード 0。標準出力の最後の空でない行が `判定: merge してよい` で始まり、標準出力に `gekidan` を含む行が無い。JSON の `tools` が `[]` で、`rechecked` が `true`
   - covers: r4
   - title: gekidan のソースを持たないリポジトリでは、今までどおり何も言わない
@@ -51,5 +51,8 @@ id: gekidan-outside-source
 - 直す前の道具では、s1-c1 は `gekidan` が外れて「比べられない」の行が出ず `tools` が `[]` なので落ちる。s1-c2・s2-c1 は直す前でも通る（壊さないことを見る）。s3-c1 は当たる文が無いので落ちる。
 - tag `v0.2.0` のあとの直しで、`dev` にためる。版の番号は上げない。リスクフラグの条件にはどれも当たらない（1 台の機械の中の直し）。先行調査は作らない。
 
+- 2026-12-11（fix-tool-unknown-blocks を書いたとき。オーナーの言葉は Issue #75「道具を比べられないときは、道具がソースと違うときと同じ扱いにする。判定の最後の行は『merge しない』」）: r3 と s1-c1 の期待を、比べられない `gekidan` があれば「merge しない」（見張り直さない）を見る形に直した。直す前の道具では落ち、fix-tool-unknown-blocks を入れたあとの道具で通る。直した s1-c1 は検証待ちに戻り、再実行用スクリプトは作り直しになる。s1-c2・s2-c1・s3-c1 は変えていない（s2-c1 の (c) はもとから「merge しない」）。
+
 ## 変更の要約
 - 2026-12-08: 外の場所で作られた gekidan を、黙って外さず比べられないと出す確かめを書いた
+- 2026-12-11: 比べられない gekidan があれば merge しないと出る形に、期待を直した

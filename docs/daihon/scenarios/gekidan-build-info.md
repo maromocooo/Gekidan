@@ -31,7 +31,7 @@ id: gekidan-build-info
 - [auto] s2-c1: リポジトリのルートで、fix-tool-fresh の s2-c1 と同じ準備を新しい `D=$(mktemp -d)` に作る。ただし、commit の前に `$W/gekidan/` に 1 行のファイル `lib.rs` を足し、偽の `daihon` と偽の `sakka` はどちらも `source` を `$D/outside`（ルートの外）にし、`$D/bin` に偽の `gekidan` を足す。偽の `gekidan` は引数が `build-info --json` なら `name` が `gekidan`、`source` が `$W/gekidan` の実体の場所、`source_check` が `different` の、fix-tool-fresh の s2-c1 の偽の `daihon` と同じ形の JSON を出して終了コード 0、ほかの引数では終了コード 2。fix-tool-fresh の s2-c1 と同じ修正ループを、`--json` なしと `--json > "$D/out.json"` 付きで（別の写しで）実行する → どちらの終了コードも 0 でない。標準出力の最後の空でない行は `判定: merge しない` で始まって `gekidan` を含む。それより前に `gekidan` と `違う` をどちらも含む行がある。JSON の `merge` が `blocked`、`rechecked` が `false`、`[.tools[] | select(.name=="gekidan") | .source_check]` が `["different"]`
   - covers: r6
   - title: リポジトリの中にソースがある gekidan が違えば、見張り直さずに merge しないと出る
-- [auto] s2-c2: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、s2-c1 と同じ準備を新しい `D=$(mktemp -d)` に作る。ただし偽の `gekidan` は、どの引数でも何も出さずに終了コード 2 で終わるもの（`build-info` を持たない古い `gekidan`）にする。(a) `$W/gekidan/` を足さない写しと、(b) `$W/gekidan/Cargo.toml`（`[package]` と `name = "gekidan"` の 2 行）を足した写しの、それぞれで s2-c1 と同じ修正ループを `--json` 付きで実行し、(a) では `--json` なしでも（別の写しで）実行する → どれも終了コード 0。(a) の JSON の `tools` が `[]` で、`--json` なしの標準出力に `gekidan` を含む行が無い。(b) の JSON の `[.tools[] | {name, source_check}]` が `[{"name":"gekidan","source_check":"unknown"}]`
+- [auto] s2-c2: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、s2-c1 と同じ準備を新しい `D=$(mktemp -d)` に作る。ただし偽の `gekidan` は、どの引数でも何も出さずに終了コード 2 で終わるもの（`build-info` を持たない古い `gekidan`）にする。(a) `$W/gekidan/` を足さない写しと、(b) `$W/gekidan/Cargo.toml`（`[package]` と `name = "gekidan"` の 2 行）を足した写しの、それぞれで s2-c1 と同じ修正ループを `--json` 付きで実行し、(a) では `--json` なしでも（別の写しで）実行する → (a) はどれも終了コード 0 で、(b) は終了コードが 0 でない。(a) の JSON の `tools` が `[]` で、`--json` なしの標準出力に `gekidan` を含む行が無い。(b) の JSON の `[.tools[] | {name, source_check}]` が `[{"name":"gekidan","source_check":"unknown"}]` で、`merge` が `blocked`
   - covers: r7
   - title: 答えない古い gekidan は、gekidan のソースがあるプロジェクトでだけ比べられないと出る
 - [auto] s2-c3: （この確認で作る見本の写しは、commit の前に準備 H をしておく）リポジトリのルートで、s2-c1 と同じ準備を新しい `D=$(mktemp -d)` に作る。ただし偽の `gekidan` の `source` を `$D/outside`（ルートの外）にする（`source_check` は `different` のまま）。s2-c1 と同じ修正ループを `--json` 付きで実行する → 終了コード 0。JSON の `tools` が `[]` で、`rechecked` が `true`
@@ -55,7 +55,9 @@ id: gekidan-build-info
 - 偽の道具で確かめ、本物のモデルは呼ばない。リスクフラグの条件にはどれも当たらない。先行調査は作らない。
 - 2026-12-09（own-check-gekidan-target の作り方の 2。とりまとめ役の依頼）: s1-c1 を、ビルドする前に置き場（`CARGO_TARGET_DIR`）をリポジトリのルートの `.tmp/gekidan-target` に決める書き方にした。見張りの写しの中でビルドしても、作業中のフォルダと共有する `target` の gekidan を上書きしないため。期待・要件・行の説明は変えていない。直す前の道具でも直したあとの道具でも通る（置き場が変わるだけ）。s1-c1 は検証待ちに戻り、再実行用スクリプトは作り直しになる。
   - s1-c2 は gekidan をビルドせず、`scripts/tools-dir.sh` の置き場（作業中のフォルダと共有する `target`）の gekidan を読むだけなので、変えていない。いままでは同じ見張りで s1-c1 がそこに作り直したものを読んでいたが、これからは手元で作った gekidan を読む（中身は変えないので上書きの心配は無い）。手元に gekidan が無い所では落ちるので、s1-c2 も自分用の置き場でビルドしてから読む形にするかは聞きたかったこと。
+- 2026-12-11（fix-tool-unknown-blocks を書いたとき。オーナーの言葉は Issue #75「道具を比べられないときは、道具がソースと違うときと同じ扱いにする。判定の最後の行は『merge しない』」）: s2-c2 の (b)（`gekidan/Cargo.toml` があって、答えない `gekidan`）の期待を、終了コードが 0 でなく JSON の `merge` が `blocked` の形に直した。(a) は変えていない。直す前の道具では (b) の終了コードが 0 なので落ち、fix-tool-unknown-blocks を入れたあとの道具で通る。直した s2-c2 は検証待ちに戻り、再実行用スクリプトは作り直しになる。
 
 ## 変更の要約
 - 2026-12-07: gekidan がビルドの情報を出し、修正ループが gekidan も比べる確かめを書いた
 - 2026-12-09: gekidan を、手元と共有しない自分用の置き場でビルドする書き方にした
+- 2026-12-11: 答えない gekidan があれば merge しないと出る形に、期待を直した

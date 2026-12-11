@@ -59,6 +59,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-10（8 回目）: 先行調査 investigator-user-memory が決められずに終わった（試し用の場所を渡すとサインインが通らず、モデルまで届かなかった。記録なし）ので、daemon-investigate を先行調査の「不可のとき」の 1 つめ（範囲を縮める）の形に直し、この先行調査を待たずに作り始められるようにした（とりまとめ役の依頼と仮決め。オーナーの追認待ち）。詰まりの発見（台本に commit されるもの）には、仕分け・細かい種類・全文の場所など、モデルが自由に書いた文でないものだけを入れる。見立て・根拠・頼む文の案は、git に入れない `.kantoku/investigations/` の全文で読む。広げる分は新しい行 investigate-card-text（未詳細。先行調査 investigator-user-memory を待つ）にした。stuck-cause-repeat は要件もチェックも変えていない。くわしくは daemon-investigate のメモ。
 2026-12-11（1 時台）: オーナーの答えを受けて、道具の側の行を 2 本、グループ「v0.2.1 のあと」に詳細つきで足した（とりまとめ役の依頼。オーナーの言葉は各詳細の概要にそのまま写した）。gekidan-answer-stdin（`gekidan answer` に答えの文を標準入力で受ける口 `--text -`）と spike-undecided-keep-box（先行調査が「決められず」でも試作の箱を残す。Issue #94）。2 本めにあわせて、spike-run-commit の r6 と s3-c1 を直した（決められなかった回の箱だけの commit を許す形。直す前でも通る）。v0.2.1 には入れない。あわせて、12/10 の夜に仮に決めた 7 つ（調べ役のカードから見立てを外す、CI の記録を目印のあるエージェントも打てる、Gekidan の README の CI の印、など）は、オーナーが 12/11 に「7 つとも、そのままでかまいません」と追認した（各詳細のメモに追認済みと書き足した）。
 2026-12-11（8 時台）: 順 8 の最初として、Kantoku が組み込みのエージェントに頼みの全文を 1 つの引数で渡している問題（Gekidan の Issue #92）を直す行 kantoku-prompt-not-arg を、グループ「順 8」に詳細つきで足した（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。渡し方はオーナーの言葉どおり、先行調査 kantoku-agent-prompt-input で CLI の受け取り方を確かめてからオーナーが選ぶ。再発を止めるテストは同じ行に入れた。あわせて、残っていた詰まりの発見 2 つを仕分けた（どちらも台本は変えない）。
+2026-12-11（9 時台）: 順 8 の続きとして、小さな 3 本（status-spike-decisions・brief-changed-ids・view-daemon-card-words）に詳細を書き、Issue #75 を直す行 fix-tool-unknown-blocks と Issue #74 の残りを直す行 stuck-id-steady を、グループ「順 8」に詳細つきで足した（とりまとめ役の依頼）。作る順は一覧の並びのとおり（3 本 → fix-tool-unknown-blocks → stuck-id-steady）で、1 本ずつ修正ループを回す。fix-tool-unknown-blocks で期待が変わる前からあるチェック 3 つ（fix-tool-fresh の s2-c2、gekidan-outside-source の s1-c1、gekidan-build-info の s2-c2）を直した。くわしくはメモの「順 8（小さな 3 本と #75・#74）」。
 
 ## シナリオ
 
@@ -398,7 +399,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `brief-changed-ids` [P2] @solo-dev: Sakka を 1 回回した結果に、足した・変えたシナリオの id が並び、呼んだ側が拾える
   - after: sakka-in-agent
 - `view-daemon-card-words` [P3] @solo-dev: ページのデーモンの判断待ちのカードが、詰まりの知らせでなく判断待ちと分かる言葉で出る
-  - after: daemon-auto-merge
+  - after: fix-stop-owner-return, view-choices-undo
 
 ### 日付が進んで落ちたもの（2026-12-10）
 - `example-deadline-steady` [P0] @solo-dev: 日付が進んでも、見本の先行調査の期限切れで、道具のテストと台本のチェックが落ちない
@@ -458,6 +459,10 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 - `worker-confine-project` [P1] @solo-dev: 開発役と先行調査のモデルが、起動の指定でプロジェクトのフォルダの中に閉じ込められ、外を読めない
   - risk: third-party-app
   - after: spike:agent-confine-project
+- `fix-tool-unknown-blocks` [P1] @solo-dev: 道具をいまのソースと比べられないときも、修正ループは merge しないと出し、作り直してから出し直す
+  - after: fix-verdict-all-auto, daemon-fix-rebuild
+- `stuck-id-steady` [P2] @solo-dev: 落ち続ける行の詰まりの知らせが見張りのたびに新しく数えられず、修正ループの見張り直しにも抑えた 1 行が出る
+  - after: stuck-once-until-triaged
 
 ## 見送り
 - `yakusha-app` [P2] @solo-dev: Yakusha を独立したアプリとして使う
@@ -825,3 +830,20 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - worker-confine-project（P1）: 使う人は solo-dev（修正ループと先行調査をデーモンに任せ、回したモデルがプロジェクトの外の設定や資格情報を見ないと信じて席を外す場面）。オーナーの言葉（本人の言葉。とりまとめ役が取り次いだ。2026-12-10）「道具の指定でふさぎたい。『作業フォルダの外を読めない指定』を先行調査のモデルと開発役にも付けられるか、何が動かなくなるかを調べて案を」。P1 は、外を見たことが 2 回あり、デーモンに任せる前提に関わるため（Sakka の案）。リスクフラグは third-party-app だけが当たる（Claude Code のサンドボックスと読める場所の指定に頼る）。
   - 先行調査 agent-confine-project: 合格条件は 7 つ（ファイルの道具の層、シェルの層、ビルド、git、ネットワーク、起こせること、一時のフォルダ）。期限は 2026-12-18。Linux は試していないと書く。codex・agy は #92 と同じ扱い（ヘルプで見える範囲だけ。本物の起動はオーナーが言ったときだけ）。ユーザーの CLAUDE.md が読み込まれないかは investigator-user-memory に任せた（ホームを差し替えるとサインインできないため）。
   - 代理の答え（とりまとめ役が、Sakka のお勧めのとおりに仮に決めた。オーナーは端末の前にいない。仮決め）: Q1（ネットワークが要る行をどこまで試すか）は、許す一覧を空のままにして、何がどんな出力で落ちるかだけを記録する。許す一覧が効くかは文書の記述として書くにとどめる（外に出ない決まりに沿う）。Q2（ファイルの層は効いたが、シェルのサンドボックスが効かない・ビルドが通らなくなったときの結果）は、条件つき可にし、条件として「files だけ閉じられる、シェルは開いたまま」と、動かなくなったことを書く。どちらも先行調査の試し方と結果の付け方に入れた。
+- 順 8（小さな 3 本と #75・#74）: 2026-12-11（9 時台）。とりまとめ役の依頼。オーナーの言葉（本人の言葉。とりまとめ役が取り次いだ）は、12/8 昼の順「#73 → #72 → (6) #68 → (7) 詰まりの知らせ と #74 → (8) 小さな 3 本 と #75 → (9) #71・#63・#61」、12/8 の #75 について「道具を比べられないときは、道具がソースと違うときと同じ扱いにする。判定の最後の行は『merge しない』（作り直してから、判定を出し直す）」、12/8 夕の #74 について「『id が動くこと自体を直す』は順の 8 と一緒」。小さな 3 本は、12/7 の 24 個の質問の 11・24・20 番の答え（「はい」。上の「v0.2.0 の前に」）から書いた。質問の元の文は台本に残っていないので、行の 1 行と、gekidan-status・daemon-auto-merge のメモの「聞きたかったこと」から読んだ。
+  - 作る順は一覧の並びのとおり（status-spike-decisions → brief-changed-ids → view-daemon-card-words → fix-tool-unknown-blocks → stuck-id-steady）。直すリポジトリは順に Daihon と入口の gekidan、Sakka、Daihon、Kantoku、Kantoku。5 本とも、待つ行（after）は通っている行だけにした。view-daemon-card-words の after を daemon-auto-merge（いま「作業中」）から fix-stop-owner-return・view-choices-undo（どちらも通っている）に替えた。
+  - #74 の残り（知らせの id を動かない形にする、抑えた 1 行を修正ループの見張り直しにも出す）は、ほかの 4 本と直す所が重ならないので、1 本の行 stuck-id-steady にまとめた（Sakka の判断）。
+  - fix-tool-unknown-blocks で期待が成り立たなくなる前からあるチェック 3 つ（fix-tool-fresh の s2-c2、gekidan-outside-source の s1-c1、gekidan-build-info の s2-c2）を、比べられない道具があれば「merge しない」を見る形に直した（直す前の道具では落ち、直したあとで通る）。3 つは検証待ちに戻る。この行を入れたあと、強いモデルを使える見張りで確かめ直すのがよい。
+  - デーモンが dev に入れる条件には、もう「比べられない」の線がある（`auto_merge.rs` の締めの一覧。daemon-auto-merge の r1）。変わるのは、判定が「merge しない」になるので、作り直し（daemon-fix-rebuild）を比べられないときにも広げること（fix-tool-unknown-blocks の r5）。
+  - 仮決め（オーナーの追認待ち）:
+    - status-spike-decisions: 条件つき可の先行調査を、様子を見るの「人の確認」から「判断」に移す（2 回並べない）。
+    - status-spike-decisions: 「決められず」で箱だけが残ったものは、判断に足さない（結果の記録が無く、期限切れになれば並ぶ。Issue #94 の 2 つめの案のほうで扱う）。
+    - status-spike-decisions: どれを判断にするかの決まりを Daihon の `daihon status --json` に足し（キー `decision`）、入口はそれを読むだけにする（ページと同じ決まりを 1 か所に置くため）。
+    - brief-changed-ids: キーの名前 `changed_ids` と 4 つの並び（`added`・`changed`・`declined`・`removed`）。見送りから戻した行は `changed` に入れる。ペルソナと先行調査は入れない。
+    - view-daemon-card-words: 見出しを「デーモンの判断待ち：」にし、選んだらデーモンが次に見るときに反映すると書き、「Sakka と相談する」のボタンを外す。
+    - view-daemon-card-words: 「修正ループの順番待ちに戻す」が順番待ちに入れないことと、2 本とも dev に入れるとぶつかること（Issue #89）は、この行に入れない（#89 の行で）。
+    - fix-tool-unknown-blocks: 比べる口に答えない古い `daihon`・`sakka` も「比べられない」として「merge しない」になる（ふつうのプロジェクトでも）。
+    - fix-tool-unknown-blocks: デーモンの作り直しを、比べられないときにも広げる。
+    - stuck-id-steady: 仕分けたあとも、同じ落ち続けのあいだは知らせを足さない（stuck-once-until-triaged の「多くて 1 つ」の 0 の側）。
+  - 前からあるテストのコードで、変える動きそのものを見ているものは、Sakka が読んだ範囲では見当たらなかった。近いものは fix-tool-unknown-blocks のメモに名前を書いた（Kantoku の `tool_lines_come_before_the_next_step_and_the_verdict`・`rebuild_only_when_a_tool_differs_and_nothing_was_rechecked`）。ほかの 4 本は、作る側が見つけたら書き換えずに止まって名前を伝える、と各詳細のメモに書いた。
+  - 5 本とも v0.2.1 には入れない。別のプロジェクトの中身は書いていない。

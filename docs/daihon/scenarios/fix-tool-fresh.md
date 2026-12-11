@@ -16,7 +16,7 @@ id: fix-tool-fresh
 - r6: 修正ループは、判定のための台本全体の見張り直しの前に、自分（いま動いている `kantoku`）のビルドの情報と、`PATH` にある `daihon`・`sakka` に `build-info --json` で聞いた答えを見る。比べるのは、道具の `source` が修正ループのリポジトリのルートの中にあるときだけ（場所は実体の場所にしてから比べる）。ルートの外にある道具と、`PATH` に無い道具は、何も出さず判定にも数えない
 - r7: 比べた道具が 1 つでも `different` なら、台本全体の見張り直しを走らせず、どの道具がいまのソースと違うかを 1 行で出し、判定を「merge しない」にする。判定の行に違う道具の名前が入り、判定の直前の次の一手の行は、作り直してから `kantoku fix --scenario <id> --yes` を打つこと。道具を自分で作り直さない
 - r8: 比べた道具がどれも `same` なら、判定の行と次の一手の行より前に、道具がいまのソースと同じことが、道具の名前と commit の頭 7 桁つきで 1 行に出る。判定は変わらない
-- r9: `PATH` にあるのに `build-info --json` に答えない（口を持たない古い版など）道具と、ルートの中にソースがあって `source_check` が `unknown` の道具は、比べられないことが道具の名前つきで 1 行に出る。判定は変わらない
+- r9: `PATH` にあるのに `build-info --json` に答えない（口を持たない古い版など）道具と、ルートの中にソースがあって `source_check` が `unknown` の道具は、比べられないことが道具の名前つきで 1 行に出る。判定は、違うとき（r7）と同じく「merge しない」になる（2026-12-11 に fix-tool-unknown-blocks で変えた。前は「判定は変わらない」）
 - r10: `--json` の出力に `tools` が並ぶ。r6 で比べた道具と r9 の道具ごとに `name`・`commit`・`source`・`source_check`（答えない道具は `commit` と `source` が `null`、`source_check` が `unknown`）。当たる道具が無ければ空の配列。判定のための見張り直しを走らせなかったときは、今までどおり `rechecked` が `false`
 - r11: ファイルの時刻は見ない。中身が同じなら、merge・ブランチの切り替え・stash で時刻だけが変わっても `same` になる
 - r12: Kantoku の README（英語と日本語）に、`build-info` と `KANTOKU_BUILD_SOURCE` と、修正ループが判定の前に道具をいまのソースと比べること（ソースがリポジトリのルートの中にある道具だけ）が書いてある。英語の README にはひらがなとカタカナを書かない
@@ -38,9 +38,9 @@ id: fix-tool-fresh
 - [auto] s2-c1: リポジトリのルートで `ROOT=$(pwd); D=$(mktemp -d); W=$D/w; cp -R Daihon/examples/v2 "$W" && mkdir -p "$W/tools/daihon-src" && echo x > "$W/tools/daihon-src/lib.rs" && cd "$W" && git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` のあと、`$D/bin` に偽の `daihon` と偽の `sakka`（どちらもシェルスクリプト）を置く。偽の `daihon` は引数が `build-info --json` なら `{"name":"daihon","version":"0.1.0","commit":"abcdef0123456789abcdef0123456789abcdef01","source":"<$W/tools/daihon-src の実体の場所>","source_hash":"sha256:<a を 64 個>","source_hash_now":"sha256:<b を 64 個>","source_check":"different"}` を出して終了コード 0、ほかの引数では終了コード 2。偽の `sakka` は同じ形で `name` が `sakka`、`source` が `$D/outside`（ルートの外）、`source_check` が `different`。そのフォルダで `SAMPLE_CLI_FULL=1 PATH="$D/bin:$ROOT/Daihon/examples/sample-project:$PATH" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:touch fixed.txt" > "$D/out.txt"` を実行し、同じ準備を別の写しに作り直して、同じ修正ループを `--json > "$D/out.json"` を付けて実行する → どちらの終了コードも 0 でない。標準出力の最後の空でない行は `判定: merge しない` で始まって `daihon` を含み、その直前の空でない行に `kantoku fix --scenario session-handoff --yes` がある。それより前に `daihon` と `違う` をどちらも含む行があり、`sakka` と `違う` をどちらも含む行は無い。JSON の `merge` が `blocked`、`rechecked` が `false`、`[.tools[] | select(.name=="daihon") | .source_check]` が `["different"]` で、`tools` に `name` が `sakka` の要素が無い
   - covers: r6, r7, r10
   - title: リポジトリの中にソースがある道具が違えば、見張り直さずに merge しないと出る
-- [auto] s2-c2: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、s2-c1 と同じ準備を別の `D=$(mktemp -d)` に作り、偽の `daihon` の答えだけを `"source_check":"same"` に変え、偽の `sakka` はどの引数でも何も出さずに終了コード 2 で終わるものにして、s2-c1 と同じ修正ループを `--json` なしと `--json` 付きで（別の写しで）実行する → どちらも終了コード 0。標準出力の最後の空でない行が `判定: merge してよい` で始まり、それより前に `daihon` と `同じ` と `abcdef0` をどれも含む行と、`sakka` と `比べられない` をどちらも含む行がある。JSON の `rechecked` が `true` で、`[.tools[] | {name, source_check}] | sort_by(.name)` が `[{"name":"daihon","source_check":"same"},{"name":"sakka","source_check":"unknown"}]`
+- [auto] s2-c2: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、s2-c1 と同じ準備を別の `D=$(mktemp -d)` に作り、偽の `daihon` の答えだけを `"source_check":"same"` に変え、偽の `sakka` はどの引数でも何も出さずに終了コード 2 で終わるものにして、s2-c1 と同じ修正ループを `--json` なしと `--json` 付きで（別の写しで）実行する → どちらの終了コードも 0 でない。標準出力の最後の空でない行は `判定: merge しない` で始まって `sakka` を含み、その直前の空でない行に `kantoku fix --scenario session-handoff --yes` がある。それより前に `daihon` と `同じ` と `abcdef0` をどれも含む行と、`sakka` と `比べられない` をどちらも含む行がある。JSON の `merge` が `blocked`、`rechecked` が `false` で、`[.tools[] | {name, source_check}] | sort_by(.name)` が `[{"name":"daihon","source_check":"same"},{"name":"sakka","source_check":"unknown"}]`
   - covers: r8, r9, r10
-  - title: 同じなら commit つきで 1 行出て、答えない古い道具は比べられないと出て、判定は変わらない
+  - title: 同じなら commit つきで 1 行出て、答えない古い道具は比べられないと出て、merge しない
 - [auto] s2-c3: （この確認で作る見本の写しは、どれも commit の前に、fix-verdict-all-auto の s2-c1 の準備 H で `session-handoff/s1-c1` を除いておく）リポジトリのルートで、s2-c1 と同じ準備を別の `D=$(mktemp -d)` に作り、偽の `daihon` の `source` も `$D/outside`（ルートの外）にして（`source_check` は 2 つとも `different` のまま）、s2-c1 と同じ修正ループを `--json` なしと `--json` 付きで（別の写しで）実行する → どちらも終了コード 0。標準出力の最後の空でない行が `判定: merge してよい` で始まり、`違う` と、`daihon` か `sakka` をどちらも含む行は無い。JSON の `tools` が `[]` で、`rechecked` が `true`
   - covers: r6, r10
   - title: ソースがリポジトリの外にある道具は、違っていても何も言わない
@@ -74,6 +74,9 @@ id: fix-tool-fresh
 - リスクフラグの条件にはどれも当たらない（1 台の機械の中の直し。git と cargo は手元の道具で `third-party-app` に数えない）。先行調査は作らない。
 - 2026-12-07（とりまとめ役の依頼。Issue #65）: s2-c2・s2-c3 に、写しから見本のいつもの検証待ち `session-handoff/s1-c1` を除く準備（fix-verdict-all-auto の準備 H）を足した。fix-verdict-all-auto が入ると、`session-handoff` を強いモデルなしで回す修正ループは、この検証待ちのせいで「merge しない」になり、期待が成り立たなくなるため。期待は変えていないので、直す前の道具でも直したあとの道具でも通る。書き直したチェックは検証待ちに戻る。
 
+- 2026-12-11（fix-tool-unknown-blocks を書いたとき。とりまとめ役の依頼、オーナーの言葉は Issue #75「道具を比べられないときは、道具がソースと違うときと同じ扱いにする。判定の最後の行は『merge しない』」）: r9 の「判定は変わらない」を「merge しない」に直し、s2-c2 の期待を、答えない `sakka` があるときに「merge しない」（見張り直さない、直前に次の一手）を見る形に直した。直す前の道具では落ち、fix-tool-unknown-blocks を入れたあとの道具で通る。直した s2-c2 は検証待ちに戻り、再実行用スクリプトは作り直しになる。準備 H は残した（害は無い）。
+
 ## 変更の要約
 - 2026-12-05: kantoku のビルドの情報と、判定の前に道具をいまのソースと比べる確かめを書いた
 - 2026-12-07: 見本のいつもの検証待ちを写しから除いて、判定の直しの影響を受けない形にした
+- 2026-12-11: 答えない古い道具があるときは merge しないと出る形に、期待を直した
