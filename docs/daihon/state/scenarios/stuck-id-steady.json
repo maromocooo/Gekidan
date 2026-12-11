@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T15:20:16+09:00",
+        "at": "2026-12-11T19:11:35+09:00",
         "def_hash": "sha256:c435e8cc48030ac1967305f05862fce14938fa189eb83ed8f4603221ff89d6c3",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-id-steady/s1-c1.sh",
@@ -76,6 +76,16 @@
             "script": "docs/daihon/state/scripts/stuck-id-steady/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T15:20:16+09:00",
+          "def_hash": "sha256:c435e8cc48030ac1967305f05862fce14938fa189eb83ed8f4603221ff89d6c3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-id-steady/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -83,7 +93,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T15:20:26+09:00",
+        "at": "2026-12-11T19:11:45+09:00",
         "def_hash": "sha256:828de32144563058e7b04d2010db55c1977a42b860b24f936c4819e67ef1c7ab",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-id-steady/s1-c2.sh",
@@ -153,6 +163,16 @@
             "script": "docs/daihon/state/scripts/stuck-id-steady/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T15:20:26+09:00",
+          "def_hash": "sha256:828de32144563058e7b04d2010db55c1977a42b860b24f936c4819e67ef1c7ab",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-id-steady/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -160,7 +180,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T15:20:32+09:00",
+        "at": "2026-12-11T19:11:51+09:00",
         "def_hash": "sha256:f46fc28bcfe6282cbee619c7d45c0bf7241925505b3d16524181bad3d0d677f7",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-id-steady/s2-c1.sh",
@@ -216,6 +236,17 @@
           "def_hash": "sha256:f46fc28bcfe6282cbee619c7d45c0bf7241925505b3d16524181bad3d0d677f7",
           "evidence": {
             "summary": "見張りを2回回して仕分けていない発見 f-20261211-session-start-stuck-1 を作り、修正ループを2回回した。err.txt にその id と session-start と「新しい知らせは出していない」を含む行がちょうど1行あり、out.json の stuck_held にその id があり、session-start-stuck の発見は1つのままだった",
+            "script": "docs/daihon/state/scripts/stuck-id-steady/s2-c1.sh",
+            "exit_code": 0,
+            "log": "F=f-20261211-session-start-stuck-1\n1 回目の修正ループの終了コード: 0\n2 回目（--json）の修正ループの終了コード: 0\nerr.txt の行:   │ session-start: 仕分けていない「止まっている」の発見（f-20261211-session-start-stuck-1）があるので、新しい知らせは出していない（triage.md で仕分けるまで増やさない）\nOK: err.txt に f-20261211-session-start-stuck-1 と session-start と「新しい知らせは出していない」の行が 1 行、out.json に f-20261211-session-start-stuck-1、発見は 1 つのまま"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T15:20:32+09:00",
+          "def_hash": "sha256:f46fc28bcfe6282cbee619c7d45c0bf7241925505b3d16524181bad3d0d677f7",
+          "evidence": {
             "script": "docs/daihon/state/scripts/stuck-id-steady/s2-c1.sh",
             "exit_code": 0,
             "log": "F=f-20261211-session-start-stuck-1\n1 回目の修正ループの終了コード: 0\n2 回目（--json）の修正ループの終了コード: 0\nerr.txt の行:   │ session-start: 仕分けていない「止まっている」の発見（f-20261211-session-start-stuck-1）があるので、新しい知らせは出していない（triage.md で仕分けるまで増やさない）\nOK: err.txt に f-20261211-session-start-stuck-1 と session-start と「新しい知らせは出していない」の行が 1 行、out.json に f-20261211-session-start-stuck-1、発見は 1 つのまま"
