@@ -62,6 +62,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-11（9 時台）: 順 8 の続きとして、小さな 3 本（status-spike-decisions・brief-changed-ids・view-daemon-card-words）に詳細を書き、Issue #75 を直す行 fix-tool-unknown-blocks と Issue #74 の残りを直す行 stuck-id-steady を、グループ「順 8」に詳細つきで足した（とりまとめ役の依頼）。作る順は一覧の並びのとおり（3 本 → fix-tool-unknown-blocks → stuck-id-steady）で、1 本ずつ修正ループを回す。fix-tool-unknown-blocks で期待が変わる前からあるチェック 3 つ（fix-tool-fresh の s2-c2、gekidan-outside-source の s1-c1、gekidan-build-info の s2-c2）を直した。くわしくはメモの「順 8（小さな 3 本と #75・#74）」。
 2026-12-11（午後）: オーナーの「自律の線」を受けて、開発役が前からある文書を変えただけの直しをデーモンが判断を待たずに dev に入れる行 daemon-merge-doc-edits を、グループ「順 8」に 1 行だけ（詳細なし）足した（とりまとめ役の依頼）。分かれ目は質問 5 つにしてメモの「順 8（文書だけの直しを聞かずに入れる）」に書いた。答えが来てから詳細を書く。
 2026-12-11（18 時台）: オーナーの答えを受けて、順 8 の 3 本に詳細を書き、own-scripts-no-mac-tools を直した（とりまとめ役の依頼）。worker-confine-project（切り替えを入れ、既定は今までどおり）を順 8 の先頭に上げ、kantoku-prompt-not-arg を標準入力の形に書き直し、daemon-merge-doc-edits（文書だけの直しと足しただけのテストを聞かずに入れる）の詳細を書いた。既定が変わって成り立たなくなる前からあるチェック 6 つ（daemon-auto-merge の s2-c1〜s2-c5、decision-merge-baseline の s1-c1）に、今までどおり聞く設定を足した。own-scripts-no-mac-tools は、browser-view から決まった置き場所の Gekidan も外す形にし、(2) の数を出した（browser-view のチェックの文は、まだ直していない）。仕分けていない発見 4 つを仕分けた。くわしくはメモの「順 8（オーナーの答え。12/11 の 18 時台）」。
+2026-12-11（19 時ごろ）: 前の回の質問 Q-a〜Q-g へのオーナーの答えを、順 8 の 4 本に入れた（とりまとめ役の依頼）。daemon-merge-doc-edits に、前からあるテストの関数の中に足した直しと、必ず聞く文書を消した直しを聞く確かめを足し、worker-confine-project に、設定か版が変わったときだけ本番の前に閉じたことを試す要件と確かめを足した（1 回めの要件とチェックは変えていない）。kantoku-prompt-not-arg と own-scripts-no-mac-tools はメモだけ直した（browser-view のチェックの文は、回す直前に直す）。くわしくはメモの「順 8（Q-a〜Q-g の答え。12/11 の 19 時ごろ）」。
 
 ## シナリオ
 
@@ -874,5 +875,11 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - kantoku-prompt-not-arg: オーナーが A（標準入力）を選んだ。r2 を A の形に、r3（分けたファイル）を消して r8（標準入力の詰まり）を足し、チェックを直した。前の回は、頼みの位置を見ていた前からあるテストの書き換えを許していたが（Sakka の判断だった）、とりまとめ役の前提「前からあるテストの行は、書き換えない」と守りのチェック 2 つ（example-deadline-steady の s2-c3、script-start-busy-retry の s3-c2）に合わないので、書き換えずに、起こす直前に頼みを標準入力へ移す口を足す形にした（r7。Sakka の案。聞きたいこと Q-d）。発見 `f-20261211-kantoku-agent-prompt-input-1` を仕分けた。
   - worker-confine-project: オーナーはとりまとめ役のお勧めのとおり（切り替えを入れ、既定は `off`。まず Gekidan と別のプロジェクトで付ける。一時の場所の穴は README に書く。閉じ込められないエージェントは「閉じていません」と出して動かし、設定で起こさないを選べる）。詳細を書き、順 8 の先頭に上げた（オーナー「順を上げてかまいません」。とりまとめ役はこの行を最初に作り、kantoku-prompt-not-arg を続けて作る。after では縛らない）。Gekidan で付けるのに要ること（だれが何を置くか）は詳細のメモ。仮決め H（先行調査の作り方）はオーナーが追認した。発見 `f-20261211-agent-confine-project-1` を仕分けた。
   - own-scripts-no-mac-tools: (1) まとめる → browser-view から `~/Gekidan` も外す要件とチェックを足した。(2) の数を詳細のメモに出した（この行だけなら browser-view の 29 個で 40 分〜1 時間。own-check-gekidan-target は済んでいて足す数は 0。台本全体の `~/Gekidan` も外すなら 198 個で 4 時間 20 分〜6 時間 40 分）。browser-view のチェックの文は、オーナーが (2) を決めるまで直さない。止まっている発見 2 つ（この行と portable-scripts）は、前と同じ決定で仕分けた。
-  - 聞きたいこと（各詳細のメモ。答えが来るまでは、お勧めで書いた）: daemon-merge-doc-edits の Q-a（印の無い止め方）・Q-b（消した文書）・Q-c（聞く文書の一覧を外せるか）、kantoku-prompt-not-arg の Q-d（前からあるテストの扱い）、worker-confine-project の Q-e（起こしたあとに閉じたことを確かめるか）・Q-f（設定の値が読めないとき）、own-scripts-no-mac-tools の Q-g（(2) の決め方）。
+  - 聞きたかったこと（各詳細のメモ。12/11 の 19 時ごろに答えが来た。下の「順 8（Q-a〜Q-g の答え。12/11 の 19 時ごろ）」）: daemon-merge-doc-edits の Q-a（印の無い止め方）・Q-b（消した文書）・Q-c（聞く文書の一覧を外せるか）、kantoku-prompt-not-arg の Q-d（前からあるテストの扱い）、worker-confine-project の Q-e（起こしたあとに閉じたことを確かめるか）・Q-f（設定の値が読めないとき）、own-scripts-no-mac-tools の Q-g（(2) の決め方）。
   - 4 本とも v0.2.1 には入れない。別のプロジェクトの中身は書いていない。
+- 順 8（Q-a〜Q-g の答え。12/11 の 19 時ごろ）: とりまとめ役の依頼。オーナーの言葉は本人の言葉を、とりまとめ役が取り次いだもの（代理の答えではない）。各詳細のメモにそのまま写した。
+  - daemon-merge-doc-edits: Q-a (1) → 前からあるテストの関数の中に足した行も判断待ちにする要件 r12 と確かめ 2 つを足し、それでも拾えない形を README に書く形にした（関数の見当の付け方は Sakka の案）。Q-b (1) → 文書を消した直しも聞かずに入れ、必ず聞く文書を消したときは聞く確かめを足した。Q-c (1) → 変えていない。
+  - kantoku-prompt-not-arg: Q-d (1) → いまの書き方のまま。メモだけ直した。
+  - worker-confine-project: Q-e (2) → 1 回めは Kantoku の `dev` に入ったので、前の要件とチェックは変えずに、試しの呼び出しの要件 r12〜r15 と確かめ 3 つを足した（試しの形はとりまとめ役が任せ、とりまとめ役の考えをもとに Sakka が決めた。おとりは閉じた範囲の中に置かないと試しにならないので、一時の場所ではなく Kantoku の状態の置き場の下にした）。Q-f (1) → いまのまま。
+  - own-scripts-no-mac-tools: Q-g (1) → browser-view の 29 個だけで回す。browser-view のチェックの文は、この回でも直していない（直すと 29 個が検証待ちに戻り、次の 3 本の修正ループの見張り直しに並ぶため。とりまとめ役が回す直前に、もう一度 Sakka に頼む）。
+  - 止まっている発見 1 つ（portable-scripts）は、前と同じ決定で仕分けた。新しい質問は無い。別のプロジェクトの名前と中身は書いていない。

@@ -124,3 +124,4 @@
 - `f-20261211-kantoku-agent-prompt-input-1` [applied] kantoku-prompt-not-arg: 先行調査は条件つき可。オーナーが A（標準入力）を選んだので、r2 を標準入力の形にし（agy だけ 1 行の JSON に包む）、codex・agy は確かめていないと README に書く形のままにした（本人の答え。とりまとめ役が取り次いだ）
 - `f-20261211-own-scripts-no-mac-tools-stuck-2` [declined]: 前の f-20261211-own-scripts-no-mac-tools-stuck-1 と同じ。修正ループでは回さない行で、落ちているのは browser-view の textutil（台本の側で外す所）。この回でオーナーの答え (1) を受けて詳細を直したが、この発見による直しではない。browser-view のチェックの文は、オーナーが (2) を決めてから直す（Sakka の判断）
 - `f-20261211-portable-scripts-stuck-2` [declined]: 台本は変えない。前の f-20261211-portable-scripts-stuck-1 と同じ落ち方（textutil の残り 131 か所）で、新しい事実は無い。own-scripts-no-mac-tools を待つ。修正ループでは回さない（Sakka の判断）
+- `f-20261211-portable-scripts-stuck-3` [declined]: 台本は変えない。前の f-20261211-portable-scripts-stuck-2 と同じ落ち方（textutil の残り 131 か所）で、新しい事実は無い。own-scripts-no-mac-tools を待つ（12/11 の 19 時ごろ、オーナーが browser-view の 29 個で回すと決めた。チェックの文は回す直前に直す）。修正ループでは回さない（Sakka の判断）
