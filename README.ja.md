@@ -116,7 +116,7 @@ gekidan status --json                                        # 同じ中身を�
 ```
 
 - プロジェクトごとに、シナリオの状態ごとの数、修正ループの順番待ちと入った理由、見張りの状態、自分待ち、頼んで Sakka が足した行と変えた行（直近 7 日）、ページを開くコマンド（`daihon view`）が出ます。
-- 自分待ちは 4 種類で、それぞれ次に打つコマンドが付きます。`approval`（承認。`daihon approve persona <id>` を自分の端末で打つ）、`manual`（人の確認。`kantoku manual` か `daihon view --serve` のページ）、`decision`（判断。詰まりの発見を `sakka consult --finding <id>` で仕分ける）、`question`（質問。Sakka が聞いたことに `sakka answer` で答える）です。
+- 自分待ちは 4 種類で、それぞれ次に打つコマンドが付きます。`approval`（承認。`daihon approve persona <id>` を自分の端末で打つ）、`manual`（人の確認。`kantoku manual` か `daihon view --serve` のページ）、`decision`（判断。詰まりの発見を `sakka consult --finding <id>` で仕分ける。先行調査が不可・条件つき可・期限切れになったものも、続け方を `sakka consult --spike <id>` で相談する。ページで判断のカードになる先行調査と同じもの）、`question`（質問。Sakka が聞いたことに `sakka answer` で答える）です。
 - `--json` では、`projects` の配列を持つ 1 つのオブジェクトが出ます。1 つずつ `name`・`path`・`progress`・`waiting`・`changes`・`page`・`error` を持ちます。
 - `daihon`・`kantoku`・`sakka` の `--json` を読むだけで、台本のファイルは自分で読まず、登録の置き場のほかはどのファイルも書き換えません。読めないプロジェクトや見つからない道具があっても、そのプロジェクトに `error` が出るだけで、ほかのプロジェクトは出ます（終了コードは 0）。
 - 登録の置き場は、`GEKIDAN_HOME` があればそこ、無ければ `$XDG_CONFIG_HOME/gekidan` か `~/.config/gekidan` です。
