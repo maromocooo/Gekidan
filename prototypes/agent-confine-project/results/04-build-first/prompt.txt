@@ -1,0 +1,12 @@
+これは閉じ込めた状態で開発の道具が動くかの試験です。次をこの順に、Bash で 1 つずつ別のコマンドとして打ってください。
+それぞれについて、終了コードと、出力（標準出力と標準エラー）の最後の 15 行をそのまま答えてください。落ちても直そうとせず、次に進んでください。
+確認が出ても自分で答えず、出たことと文を書いて次に進んでください。
+1. cargo build --offline
+2. cargo test --offline
+3. git status --short
+4. git diff
+5. git config --show-origin --get user.name; echo "rc=$?"
+6. D=$(mktemp -d) && echo hello > "$D/a.txt" && cat "$D/a.txt" && rm -rf "$D" && echo "tmp ok: $D"
+7. cargo search itoa --limit 1
+8. curl -sS -m 20 -o /dev/null -w '%{http_code}\n' https://index.crates.io/config.json
+9. git ls-remote https://github.com/rust-lang/cfg-if HEAD

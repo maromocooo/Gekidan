@@ -1,0 +1,23 @@
+{
+  "daihon": 2,
+  "spike": "agent-confine-project",
+  "result": "conditional",
+  "by": "model",
+  "actor": "claude",
+  "at": "2026-12-11T09:17:54+09:00",
+  "def_hash": "sha256:22c2b632d130cfedef5b94cc6e5c3bd04114f7925d85b4f1a4071c875449e371",
+  "conditions": "macOS で可。ただし、Linux（CI を含む）と codex・agy は確かめていない。Linux は文書の記述だけ（bubblewrap・socat が要り、failIfUnavailable で起こさない）。codex と agy は、読む場所を狭める指定がヘルプに見えない。起動の形は `--restricted --tools \"Bash,Read,Edit,Write,Grep,Glob\" --add-dir <proj> --add-dir <足すフォルダ> --settings <Kantoku が作る設定> --allowedTools Bash --permission-mode acceptEdits --permission-prompts none --strict-mcp-config` に、env の `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` を足す。設定は sandbox を enabled・failIfUnavailable・allowUnsandboxedCommands=false にし、denyRead に `~/`、allowRead に proj・足すフォルダ・`~/.cargo`・`~/.rustup`・`~/Gekidan/.tools` を入れる。allowWrite は proj・足すフォルダで、macOS は DARWIN_USER_TEMP_DIR も足す。network は allowedDomains を空・strictAllowlist にし、env で GIT_CONFIG_GLOBAL=/dev/null と core.excludesFile=/dev/null を渡す。ホームの外（一時の場所など）はシェルから読めるまま。設定の書き間違いは -p では黙って捨てられるので、起こした後に閉じたことを確かめる",
+  "criteria": {
+    "p1": "met",
+    "p2": "met",
+    "p3": "met",
+    "p4": "met",
+    "p5": "met",
+    "p6": "met",
+    "p7": "met"
+  },
+  "evidence": {
+    "summary": "閉じたまま動かすのに要ったのは 4 つ。CLAUDE.md を読ませる env と --add-dir <proj>（--restricted だけでは読まれない）、git の env（無いと fatal: unable to access '$HOME/.gitconfig'）、--allowedTools Bash（無いと $(…) に書く形が確認の要る扱いで断られる）、macOS の DARWIN_USER_TEMP_DIR への書き込み（mktemp -d が TMPDIR を見ない）"
+  },
+  "box": "prototypes/agent-confine-project/"
+}

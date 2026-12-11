@@ -1,0 +1,11 @@
+{
+  "daihon": 2,
+  "id": "f-20261211-agent-confine-project-1",
+  "at": "2026-12-11T09:17:54+09:00",
+  "from": "spike",
+  "kind": "spike-result",
+  "summary": "先行調査 agent-confine-project は条件つき可: 閉じたまま動かすのに要ったのは 4 つ。CLAUDE.md を読ませる env と --add-dir <proj>（--restricted だけでは読まれない）、git の env（無いと fatal: unable to access '$HOME/.gitconfig'）、--allowedTools Bash…",
+  "detail": "問い: Kantoku が開発役と先行調査のモデルを非対話で起こすとき、起動の指定（`--settings` で渡す設定と旗）だけで、Claude Code のファイルの道具とシェルのコマンドの両方がプロジェクトのフォルダ（と Kantoku がわざと足すフォルダ）の外を読めなくなり、そのままでもビルド・`git status`・一時のフォルダを使うチェックが動くか？\n結果: 条件つき可\n根拠: 閉じたまま動かすのに要ったのは 4 つ。CLAUDE.md を読ませる env と --add-dir <proj>（--restricted だけでは読まれない）、git の env（無いと fatal: unable to access '$HOME/.gitconfig'）、--allowedTools Bash（無いと $(…) に書く形が確認の要る扱いで断られる）、macOS の DARWIN_USER_TEMP_DIR への書き込み（mktemp -d が TMPDIR を見ない）\n条件: macOS で可。ただし、Linux（CI を含む）と codex・agy は確かめていない。Linux は文書の記述だけ（bubblewrap・socat が要り、failIfUnavailable で起こさない）。codex と agy は、読む場所を狭める指定がヘルプに見えない。起動の形は `--restricted --tools \"Bash,Read,Edit,Write,Grep,Glob\" --add-dir <proj> --add-dir <足すフォルダ> --settings <Kantoku が作る設定> --allowedTools Bash --permission-mode acceptEdits --permission-prompts none --strict-mcp-config` に、env の `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` を足す。設定は sandbox を enabled・failIfUnavailable・allowUnsandboxedCommands=false にし、denyRead に `~/`、allowRead に proj・足すフォルダ・`~/.cargo`・`~/.rustup`・`~/Gekidan/.tools` を入れる。allowWrite は proj・足すフォルダで、macOS は DARWIN_USER_TEMP_DIR も足す。network は allowedDomains を空・strictAllowlist にし、env で GIT_CONFIG_GLOBAL=/dev/null と core.excludesFile=/dev/null を渡す。ホームの外（一時の場所など）はシェルから読めるまま。設定の書き間違いは -p では黙って捨てられるので、起こした後に閉じたことを確かめる\n試作の箱: prototypes/agent-confine-project/",
+  "suggestion": "- ファイルの道具を渡さず、シェルだけをサンドボックスで閉じる（別方式。ファイルは `cat` などで読ませる） / - 閉じ込めは先行調査のモデルだけにし、開発役は今までどおり頼みの文で止める（範囲を縮める） / - 閉じ込めは諦め、Kantoku がプロジェクトの外の決めた場所におとりを置き、おとりの文字列が答えややりとりの記録に出たら結果を捨てて詰まりのカードで知らせる（別方式。止めはせず、見つけるだけ）",
+  "spike": "agent-confine-project"
+}

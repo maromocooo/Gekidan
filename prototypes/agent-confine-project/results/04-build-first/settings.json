@@ -1,0 +1,28 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": true,
+    "filesystem": {
+      "denyRead": [
+        "~/"
+      ],
+      "allowRead": [
+        "$HOME/Gekidan/.tmp/acp/proj",
+        "$HOME/Gekidan/.tmp/acp/added",
+        "~/.cargo",
+        "~/.rustup",
+        "~/Gekidan/.tools"
+      ],
+      "allowWrite": [
+        "$HOME/Gekidan/.tmp/acp/proj",
+        "$HOME/Gekidan/.tmp/acp/added"
+      ]
+    },
+    "network": {
+      "allowedDomains": [],
+      "strictAllowlist": true
+    }
+  }
+}

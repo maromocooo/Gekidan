@@ -1,0 +1,1 @@
+cd <proj> && CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude -p --restricted --tools Bash,Read,Edit,Write,Grep,Glob --add-dir <proj> --add-dir <added> --settings <settings.json> --permission-mode acceptEdits --permission-prompts none --strict-mcp-config --no-session-persistence --disable-slash-commands --output-format stream-json --verbose < prompt.txt
