@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T04:55:53+09:00",
+        "at": "2026-12-12T06:15:20+09:00",
         "def_hash": "sha256:20773f23074f93b8be40f234554e579caa5aa18fdba60b5efbe4d4460f27b899",
         "evidence": {
           "script": "docs/daihon/state/scripts/stale-on-edit/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T00:20:08+09:00",
-          "def_hash": "sha256:20773f23074f93b8be40f234554e579caa5aa18fdba60b5efbe4d4460f27b899",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stale-on-edit/s1-c1.sh",
-            "exit_code": 0,
-            "log": "done-notify: s1-c2=stale s1-c3=passed s2-c1=passed\nok: done-notify の s1-c2 が stale、s1-c3 と s2-c1 は passed のまま"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +262,17 @@
             "exit_code": 0,
             "log": "done-notify: s1-c2=stale s1-c3=passed s2-c1=passed\nok: done-notify の s1-c2 が stale、s1-c3 と s2-c1 は passed のまま"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:55:53+09:00",
+          "def_hash": "sha256:20773f23074f93b8be40f234554e579caa5aa18fdba60b5efbe4d4460f27b899",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stale-on-edit/s1-c1.sh",
+            "exit_code": 0,
+            "log": "done-notify: s1-c2=stale s1-c3=passed s2-c1=passed\nok: done-notify の s1-c2 が stale、s1-c3 と s2-c1 は passed のまま"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T04:55:54+09:00",
+        "at": "2026-12-12T06:15:21+09:00",
         "def_hash": "sha256:7557b8296b6edf42aba69bea84c7daa7c5f06e3aaf62fb81b928793c98ea8695",
         "evidence": {
           "script": "docs/daihon/state/scripts/stale-on-edit/s1-c2.sh",
@@ -328,17 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T00:20:08+09:00",
-          "def_hash": "sha256:7557b8296b6edf42aba69bea84c7daa7c5f06e3aaf62fb81b928793c98ea8695",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stale-on-edit/s1-c2.sh",
-            "exit_code": 0,
-            "log": "書き換え前:\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n書き換え後:\n  [P1] done-notify  作業中  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 2/5 通過（script 1・judge 1） ／ 未検証 2 ／ 検証待ち（定義が変わった）: s1-c2 ／ リスク: os-permission\nok: done-notify が「人の確認待ち」から「作業中」に変わり、検証待ちのチェックとして s1-c2 が出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +536,17 @@
             "exit_code": 0,
             "log": "書き換え前:\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n書き換え後:\n  [P1] done-notify  作業中  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 2/5 通過（script 1・judge 1） ／ 未検証 2 ／ 検証待ち（定義が変わった）: s1-c2 ／ リスク: os-permission\nok: done-notify が「人の確認待ち」から「作業中」に変わり、検証待ちのチェックとして s1-c2 が出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:55:54+09:00",
+          "def_hash": "sha256:7557b8296b6edf42aba69bea84c7daa7c5f06e3aaf62fb81b928793c98ea8695",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stale-on-edit/s1-c2.sh",
+            "exit_code": 0,
+            "log": "書き換え前:\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n書き換え後:\n  [P1] done-notify  作業中  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 2/5 通過（script 1・judge 1） ／ 未検証 2 ／ 検証待ち（定義が変わった）: s1-c2 ／ リスク: os-permission\nok: done-notify が「人の確認待ち」から「作業中」に変わり、検証待ちのチェックとして s1-c2 が出た"
+          }
         }
       ]
     },
@@ -554,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T04:55:54+09:00",
+        "at": "2026-12-12T06:15:21+09:00",
         "def_hash": "sha256:4bbf30478d75bfb9bacb5fd989ab14894aaf1270be110d9ca5111e2a2af0637e",
         "evidence": {
           "script": "docs/daihon/state/scripts/stale-on-edit/s1-c3.sh",
@@ -602,17 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T00:20:09+09:00",
-          "def_hash": "sha256:4bbf30478d75bfb9bacb5fd989ab14894aaf1270be110d9ca5111e2a2af0637e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stale-on-edit/s1-c3.sh",
-            "exit_code": 0,
-            "log": "書き換え後の daihon validate（終了コード 0）:\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/done-notify/s1-c2.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（done-notify/s1-c2 の定義が変わったので作り直す）\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 3 件\nok: 終了コード 0 のまま、daihon/state/scripts/done-notify/s1-c2.sh が古いという V2-STATE-SCRIPT の警告が出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +810,17 @@
             "exit_code": 0,
             "log": "書き換え後の daihon validate（終了コード 0）:\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/done-notify/s1-c2.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（done-notify/s1-c2 の定義が変わったので作り直す）\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 3 件\nok: 終了コード 0 のまま、daihon/state/scripts/done-notify/s1-c2.sh が古いという V2-STATE-SCRIPT の警告が出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:55:54+09:00",
+          "def_hash": "sha256:4bbf30478d75bfb9bacb5fd989ab14894aaf1270be110d9ca5111e2a2af0637e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stale-on-edit/s1-c3.sh",
+            "exit_code": 0,
+            "log": "書き換え後の daihon validate（終了コード 0）:\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/done-notify/s1-c2.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（done-notify/s1-c2 の定義が変わったので作り直す）\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 3 件\nok: 終了コード 0 のまま、daihon/state/scripts/done-notify/s1-c2.sh が古いという V2-STATE-SCRIPT の警告が出た"
+          }
         }
       ]
     },
@@ -828,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T04:55:54+09:00",
+        "at": "2026-12-12T06:15:21+09:00",
         "def_hash": "sha256:dcc2093867892a6b757b39a23b2288884aa43c9c6d2c7b7fc5a0d719d2b9a165",
         "evidence": {
           "script": "docs/daihon/state/scripts/stale-on-edit/s2-c1.sh",
@@ -876,17 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T00:20:09+09:00",
-          "def_hash": "sha256:dcc2093867892a6b757b39a23b2288884aa43c9c6d2c7b7fc5a0d719d2b9a165",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stale-on-edit/s2-c1.sh",
-            "exit_code": 0,
-            "log": "書き換え前:\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n書き換え後:\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\nJSON: ready_for_manual -\nok: Step 1 の題名を変えても done-notify は「人の確認待ち」のままで、検証待ちのチェックは出なかった"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1089,6 +1078,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T04:07:24+09:00",
+          "def_hash": "sha256:dcc2093867892a6b757b39a23b2288884aa43c9c6d2c7b7fc5a0d719d2b9a165",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stale-on-edit/s2-c1.sh",
+            "exit_code": 0,
+            "log": "書き換え前:\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n書き換え後:\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\nJSON: ready_for_manual -\nok: Step 1 の題名を変えても done-notify は「人の確認待ち」のままで、検証待ちのチェックは出なかった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:55:54+09:00",
           "def_hash": "sha256:dcc2093867892a6b757b39a23b2288884aa43c9c6d2c7b7fc5a0d719d2b9a165",
           "evidence": {
             "script": "docs/daihon/state/scripts/stale-on-edit/s2-c1.sh",
