@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:39:47+09:00",
+        "at": "2026-12-11T10:34:39+09:00",
         "def_hash": "sha256:2b8bf5b644a8671bf5f840f985bfb16647aadcb0b19d91a2ef1868541d46dfe8",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-version-up/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-10T10:46:20+09:00",
-          "def_hash": "sha256:2b8bf5b644a8671bf5f840f985bfb16647aadcb0b19d91a2ef1868541d46dfe8",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 3 つの版がそろっていない（gekidan/Cargo.toml=0.2.0, gekidan/Cargo.lock=0.2.0, Daihon/Cargo.toml=0.2.1）（強いモデルの所見: gekidan/Cargo.toml と gekidan/Cargo.lock の gekidan の版は 0.2.0、Daihon/Cargo.toml は 0.2.1 で、3 つがそろっておらず gekidan 側は 0.2.1 に届いていない）",
-            "script": "docs/daihon/state/scripts/gekidan-version-up/s1-c1.sh",
-            "exit_code": 1,
-            "log": "gekidan/Cargo.toml: 0.2.0\ngekidan/Cargo.lock (gekidan): 0.2.0\nDaihon/Cargo.toml: 0.2.1\nNG: 3 つの版がそろっていない（gekidan/Cargo.toml=0.2.0, gekidan/Cargo.lock=0.2.0, Daihon/Cargo.toml=0.2.1）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +263,17 @@
             "exit_code": 0,
             "log": "gekidan/Cargo.toml: 0.2.1\ngekidan/Cargo.lock (gekidan): 0.2.1\nDaihon/Cargo.toml: 0.2.1\nOK: 3 つの版がどれも 0.2.1 で、0.2.1 以上"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:39:47+09:00",
+          "def_hash": "sha256:2b8bf5b644a8671bf5f840f985bfb16647aadcb0b19d91a2ef1868541d46dfe8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-version-up/s1-c1.sh",
+            "exit_code": 0,
+            "log": "gekidan/Cargo.toml: 0.2.1\ngekidan/Cargo.lock (gekidan): 0.2.1\nDaihon/Cargo.toml: 0.2.1\nOK: 3 つの版がどれも 0.2.1 で、0.2.1 以上"
+          }
         }
       ]
     },
@@ -283,7 +281,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:39:47+09:00",
+        "at": "2026-12-11T10:34:40+09:00",
         "def_hash": "sha256:11535a2df96544f40b1d519ecbe0b5f4b000134f8a3aa0617537180acc32a83a",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-version-up/s1-c2.sh",
@@ -331,17 +329,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T10:46:24+09:00",
-          "def_hash": "sha256:11535a2df96544f40b1d519ecbe0b5f4b000134f8a3aa0617537180acc32a83a",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-version-up/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: ビルドの終了コード 0、--version・build-info の 1 行め・build-info --json の version がどれも 0.2.0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -550,6 +537,17 @@
             "exit_code": 0,
             "log": "OK: ビルドの終了コード 0、--version・build-info の 1 行め・build-info --json の version がどれも 0.2.1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:39:47+09:00",
+          "def_hash": "sha256:11535a2df96544f40b1d519ecbe0b5f4b000134f8a3aa0617537180acc32a83a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-version-up/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: ビルドの終了コード 0、--version・build-info の 1 行め・build-info --json の version がどれも 0.2.1"
+          }
         }
       ]
     },
@@ -557,7 +555,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:39:47+09:00",
+        "at": "2026-12-11T10:34:40+09:00",
         "def_hash": "sha256:d6c1d24eba22e2647fed48fbb888e27e9db08170b0800e8cbd040c35bc8f3fe3",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-version-up/s2-c1.sh",
@@ -604,16 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T10:46:24+09:00",
-          "def_hash": "sha256:d6c1d24eba22e2647fed48fbb888e27e9db08170b0800e8cbd040c35bc8f3fe3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-version-up/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -798,6 +786,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T06:48:39+09:00",
+          "def_hash": "sha256:d6c1d24eba22e2647fed48fbb888e27e9db08170b0800e8cbd040c35bc8f3fe3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-version-up/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:39:47+09:00",
           "def_hash": "sha256:d6c1d24eba22e2647fed48fbb888e27e9db08170b0800e8cbd040c35bc8f3fe3",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-version-up/s2-c1.sh",
