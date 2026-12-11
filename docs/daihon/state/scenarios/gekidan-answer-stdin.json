@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:42:59+09:00",
+        "at": "2026-12-11T10:37:51+09:00",
         "def_hash": "sha256:c03fcfc16b6a1e89c5779cfb5ea315599fb6accf41364187f8866b0ec7d1de33",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s1-c1.sh",
@@ -111,6 +111,17 @@
             "exit_code": 0,
             "log": "exit=0\nOK: 標準入力の答えが記号・引用符ごとそのまま caller-x の代理の答えになり、シェルに通されず、proxy_answers に末尾の改行なしで残った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:42:59+09:00",
+          "def_hash": "sha256:c03fcfc16b6a1e89c5779cfb5ea315599fb6accf41364187f8866b0ec7d1de33",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 標準入力の答えが記号・引用符ごとそのまま caller-x の代理の答えになり、シェルに通されず、proxy_answers に末尾の改行なしで残った"
+          }
         }
       ]
     },
@@ -118,7 +129,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:43:00+09:00",
+        "at": "2026-12-11T10:37:52+09:00",
         "def_hash": "sha256:a317846d16cd8be96e48cc494cab4e855530f68d8cc5561661da728dc8fe85cf",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s1-c2.sh",
@@ -223,6 +234,17 @@
             "exit_code": 0,
             "log": "exit=0\nOK: パイプで渡した答えが本人の答えとしてそのまま届き、session-rename が build の理由で順番待ちに入った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:43:00+09:00",
+          "def_hash": "sha256:a317846d16cd8be96e48cc494cab4e855530f68d8cc5561661da728dc8fe85cf",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: パイプで渡した答えが本人の答えとしてそのまま届き、session-rename が build の理由で順番待ちに入った"
+          }
         }
       ]
     },
@@ -230,7 +252,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:43:01+09:00",
+        "at": "2026-12-11T10:37:53+09:00",
         "def_hash": "sha256:07cf620fcbcf966d0532c2876ea1fb1aace375ddb08e19f46e0f4c8b9477f2c2",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s2-c1.sh",
@@ -323,6 +345,17 @@
             "exit_code": 0,
             "log": "exit=2\nexit=2\nexit=2\nOK: 3 つとも 0 でない終了コードで断られ（空のときは標準入力の理由つき）、代役は起動せず、HEAD と waiting は控えと同じで、help に --text - がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:43:01+09:00",
+          "def_hash": "sha256:07cf620fcbcf966d0532c2876ea1fb1aace375ddb08e19f46e0f4c8b9477f2c2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=2\nexit=2\nexit=2\nOK: 3 つとも 0 でない終了コードで断られ（空のときは標準入力の理由つき）、代役は起動せず、HEAD と waiting は控えと同じで、help に --text - がある"
+          }
         }
       ]
     },
@@ -330,7 +363,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:43:06+09:00",
+        "at": "2026-12-11T10:37:58+09:00",
         "def_hash": "sha256:53b33f460d8f881b42931d34071f3aab5756134f2bc64da1dc3f17b6daadd610",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s2-c2.sh",
@@ -423,6 +456,17 @@
             "exit_code": 0,
             "log": "exit=0\nOK: 回しているあいだに標準入力で渡した答えが文ごと預かられ、止まったあと書かれて session-rename が build で順番待ちに入った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:43:06+09:00",
+          "def_hash": "sha256:53b33f460d8f881b42931d34071f3aab5756134f2bc64da1dc3f17b6daadd610",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nOK: 回しているあいだに標準入力で渡した答えが文ごと預かられ、止まったあと書かれて session-rename が build で順番待ちに入った"
+          }
         }
       ]
     },
@@ -430,7 +474,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:43:08+09:00",
+        "at": "2026-12-11T10:38:00+09:00",
         "def_hash": "sha256:be8f1fd68eebdf40da3f433c3cbe4c2230e218d84deb85f1cf64ae4306133482",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s2-c3.sh",
@@ -523,6 +567,17 @@
             "exit_code": 0,
             "log": "(A) exit=0\n(B) exit=0\n(C) exit=0\nOK: 答えのファイルの口・--yes の口・引数の --text の口が、今までどおりに答えられた"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:43:08+09:00",
+          "def_hash": "sha256:be8f1fd68eebdf40da3f433c3cbe4c2230e218d84deb85f1cf64ae4306133482",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s2-c3.sh",
+            "exit_code": 0,
+            "log": "(A) exit=0\n(B) exit=0\n(C) exit=0\nOK: 答えのファイルの口・--yes の口・引数の --text の口が、今までどおりに答えられた"
+          }
         }
       ]
     },
@@ -530,7 +585,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T07:43:09+09:00",
+        "at": "2026-12-11T10:38:00+09:00",
         "def_hash": "sha256:137b931c121e4d66d41e3fc72275f3555db93df5b946bfa3bdf524fa95b26cdb",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s3-c1.sh",
@@ -613,6 +668,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T06:52:03+09:00",
+          "def_hash": "sha256:137b931c121e4d66d41e3fc72275f3555db93df5b946bfa3bdf524fa95b26cdb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T07:43:09+09:00",
           "def_hash": "sha256:137b931c121e4d66d41e3fc72275f3555db93df5b946bfa3bdf524fa95b26cdb",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-answer-stdin/s3-c1.sh",
