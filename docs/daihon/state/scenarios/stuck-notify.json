@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T12:08:39+09:00",
+        "at": "2026-12-11T13:00:49+09:00",
         "def_hash": "sha256:803f9527e5afd43599438f127b9e8de3fee2ce2cb861b1a87e75c798681104e5",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-notify/s1-c1.sh",
@@ -53,16 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T12:03:04+09:00",
-          "def_hash": "sha256:803f9527e5afd43599438f127b9e8de3fee2ce2cb861b1a87e75c798681104e5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-notify/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -252,6 +242,16 @@
             "script": "docs/daihon/state/scripts/stuck-notify/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T12:08:39+09:00",
+          "def_hash": "sha256:803f9527e5afd43599438f127b9e8de3fee2ce2cb861b1a87e75c798681104e5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-notify/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -259,12 +259,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T12:08:40+09:00",
+        "at": "2026-12-11T13:00:50+09:00",
         "def_hash": "sha256:5a3adc02e898740f924d92445bff6ac7addb6da6e0c01a7dc1174437c7d7f352",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-notify/s2-c1.sh",
           "exit_code": 0,
-          "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 12:08:40] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n--- ls .kantoku\nnotices.json\nwatch",
+          "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 13:00:50] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n--- ls .kantoku\nnotices.json\nwatch",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -307,17 +307,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T12:03:04+09:00",
-          "def_hash": "sha256:5a3adc02e898740f924d92445bff6ac7addb6da6e0c01a7dc1174437c7d7f352",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-notify/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-10 12:03:04] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n--- ls .kantoku\nnotices.json\nwatch"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -526,6 +515,17 @@
             "exit_code": 0,
             "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 11:20:17] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n--- ls .kantoku\nnotices.json\nwatch"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T12:08:40+09:00",
+          "def_hash": "sha256:5a3adc02e898740f924d92445bff6ac7addb6da6e0c01a7dc1174437c7d7f352",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-notify/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 12:08:40] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n--- ls .kantoku\nnotices.json\nwatch"
+          }
         }
       ]
     },
@@ -533,12 +533,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T12:08:41+09:00",
+        "at": "2026-12-11T13:00:51+09:00",
         "def_hash": "sha256:cdd3404c6e059c9f987a54500b598f16348636582ea1c0a8fcdbb698d76cd7d0",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-notify/s2-c2.sh",
           "exit_code": 0,
-          "log": "…し）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T12:07:25+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T12:08:40+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\"data\":{\"attempts\":[{\"what\":\"見張り（script、2026-12-11T12:07:25+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"},{\"what\":\"見張り（script、2026-12-11T12:08:40+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"}],\"capability\":\"作業セッションを作り、一覧で確かめる\",\"choices\":[{\"impact\":\"時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\",\"kind\":\"alternative\",\"plan\":\"別のやり方（別のエージェント・別の作り）で、もう一巡試す\"},{\"impact\":\"このシナリオの一部のチェックが後回しになる\",\"kind\":\"narrow\",\"plan\":\"通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"最後の失敗からの推定。モデルは使っていない\",\"cause\":\"最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"confidence\":0.3},\"failing_checks\":[\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"],\"finding\":\"f-20261211-session-start-stuck-1\",\"id\":\"watch/session-start/20261211T120725\",\"scenario\":\"session-start\",\"still_moving\":[\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"minutes\":1,\"type\":\"unresolved\"}}}",
+          "log": "…し）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T12:59:35+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T13:00:50+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\"data\":{\"attempts\":[{\"what\":\"見張り（script、2026-12-11T12:59:35+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"},{\"what\":\"見張り（script、2026-12-11T13:00:50+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"}],\"capability\":\"作業セッションを作り、一覧で確かめる\",\"choices\":[{\"impact\":\"時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\",\"kind\":\"alternative\",\"plan\":\"別のやり方（別のエージェント・別の作り）で、もう一巡試す\"},{\"impact\":\"このシナリオの一部のチェックが後回しになる\",\"kind\":\"narrow\",\"plan\":\"通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"最後の失敗からの推定。モデルは使っていない\",\"cause\":\"最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"confidence\":0.3},\"failing_checks\":[\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"],\"finding\":\"f-20261211-session-start-stuck-1\",\"id\":\"watch/session-start/20261211T125935\",\"scenario\":\"session-start\",\"still_moving\":[\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"minutes\":1,\"type\":\"unresolved\"}}}",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -581,17 +581,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T12:03:05+09:00",
-          "def_hash": "sha256:cdd3404c6e059c9f987a54500b598f16348636582ea1c0a8fcdbb698d76cd7d0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-notify/s2-c2.sh",
-            "exit_code": 0,
-            "log": "…し）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-10T12:01:50+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-10T12:03:05+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261210-session-start-stuck-1\\n\",\"data\":{\"attempts\":[{\"what\":\"見張り（script、2026-12-10T12:01:50+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"},{\"what\":\"見張り（script、2026-12-10T12:03:05+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"}],\"capability\":\"作業セッションを作り、一覧で確かめる\",\"choices\":[{\"impact\":\"時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\",\"kind\":\"alternative\",\"plan\":\"別のやり方（別のエージェント・別の作り）で、もう一巡試す\"},{\"impact\":\"このシナリオの一部のチェックが後回しになる\",\"kind\":\"narrow\",\"plan\":\"通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"最後の失敗からの推定。モデルは使っていない\",\"cause\":\"最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"confidence\":0.3},\"failing_checks\":[\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"],\"finding\":\"f-20261210-session-start-stuck-1\",\"id\":\"watch/session-start/20261210T120150\",\"scenario\":\"session-start\",\"still_moving\":[\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"minutes\":1,\"type\":\"unresolved\"}}}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -800,6 +789,17 @@
             "exit_code": 0,
             "log": "…し）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T11:19:02+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T11:20:17+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\"data\":{\"attempts\":[{\"what\":\"見張り（script、2026-12-11T11:19:02+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"},{\"what\":\"見張り（script、2026-12-11T11:20:17+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"}],\"capability\":\"作業セッションを作り、一覧で確かめる\",\"choices\":[{\"impact\":\"時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\",\"kind\":\"alternative\",\"plan\":\"別のやり方（別のエージェント・別の作り）で、もう一巡試す\"},{\"impact\":\"このシナリオの一部のチェックが後回しになる\",\"kind\":\"narrow\",\"plan\":\"通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"最後の失敗からの推定。モデルは使っていない\",\"cause\":\"最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"confidence\":0.3},\"failing_checks\":[\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"],\"finding\":\"f-20261211-session-start-stuck-1\",\"id\":\"watch/session-start/20261211T111902\",\"scenario\":\"session-start\",\"still_moving\":[\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"minutes\":1,\"type\":\"unresolved\"}}}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T12:08:41+09:00",
+          "def_hash": "sha256:cdd3404c6e059c9f987a54500b598f16348636582ea1c0a8fcdbb698d76cd7d0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-notify/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…し）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T12:07:25+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T12:08:40+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\"data\":{\"attempts\":[{\"what\":\"見張り（script、2026-12-11T12:07:25+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"},{\"what\":\"見張り（script、2026-12-11T12:08:40+09:00）で s1-c1・s1-c2 を確かめた\",\"why_failed\":\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"}],\"capability\":\"作業セッションを作り、一覧で確かめる\",\"choices\":[{\"impact\":\"時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\",\"kind\":\"alternative\",\"plan\":\"別のやり方（別のエージェント・別の作り）で、もう一巡試す\"},{\"impact\":\"このシナリオの一部のチェックが後回しになる\",\"kind\":\"narrow\",\"plan\":\"通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"最後の失敗からの推定。モデルは使っていない\",\"cause\":\"最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"confidence\":0.3},\"failing_checks\":[\"s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\",\"s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\"],\"finding\":\"f-20261211-session-start-stuck-1\",\"id\":\"watch/session-start/20261211T120725\",\"scenario\":\"session-start\",\"still_moving\":[\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"minutes\":1,\"type\":\"unresolved\"}}}"
+          }
         }
       ]
     },
@@ -807,12 +807,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T12:08:41+09:00",
+        "at": "2026-12-11T13:00:52+09:00",
         "def_hash": "sha256:1b2e83ffa8f00a336fd9f9bf3cecc15422d70eb3e0cacefcb350691f5233c30f",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-notify/s2-c3.sh",
           "exit_code": 0,
-          "log": "f-20261201-notify-permission-1.json\nf-20261202-session-handoff-1.json\nf-20261202-session-start-1.json\nf-20261211-session-start-stuck-1.json\n{\n  \"daihon\": 2,\n  \"id\": \"f-20261211-session-start-stuck-1\",\n  \"at\": \"2026-12-11T12:08:41+09:00\",\n  \"from\": \"watcher\",\n  \"kind\": \"stuck\",\n  \"summary\": \"止まっている: 作業セッションを作り、一覧で確かめる\",\n  \"detail\": \"■ 止まっている: 作業セッションを作り、一覧で確かめる（session-start）\\n  きっかけ: 1 分たっても解けていない\\n  落ちているチェック:\\n    - s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n    - s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T12:07:26+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T12:08:41+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\n  \"suggestion\": \"別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す（影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む） / 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）（影響: このシナリオの一部のチェックが後回しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる）\",\n  \"scenario\": \"session-start\"\n}",
+          "log": "f-20261201-notify-permission-1.json\nf-20261202-session-handoff-1.json\nf-20261202-session-start-1.json\nf-20261211-session-start-stuck-1.json\n{\n  \"daihon\": 2,\n  \"id\": \"f-20261211-session-start-stuck-1\",\n  \"at\": \"2026-12-11T13:00:51+09:00\",\n  \"from\": \"watcher\",\n  \"kind\": \"stuck\",\n  \"summary\": \"止まっている: 作業セッションを作り、一覧で確かめる\",\n  \"detail\": \"■ 止まっている: 作業セッションを作り、一覧で確かめる（session-start）\\n  きっかけ: 1 分たっても解けていない\\n  落ちているチェック:\\n    - s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n    - s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T12:59:36+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T13:00:51+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\n  \"suggestion\": \"別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す（影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む） / 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）（影響: このシナリオの一部のチェックが後回しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる）\",\n  \"scenario\": \"session-start\"\n}",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -855,17 +855,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T12:03:06+09:00",
-          "def_hash": "sha256:1b2e83ffa8f00a336fd9f9bf3cecc15422d70eb3e0cacefcb350691f5233c30f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-notify/s2-c3.sh",
-            "exit_code": 0,
-            "log": "f-20261201-notify-permission-1.json\nf-20261202-session-handoff-1.json\nf-20261202-session-start-1.json\nf-20261210-session-start-stuck-1.json\n{\n  \"daihon\": 2,\n  \"id\": \"f-20261210-session-start-stuck-1\",\n  \"at\": \"2026-12-10T12:03:06+09:00\",\n  \"from\": \"watcher\",\n  \"kind\": \"stuck\",\n  \"summary\": \"止まっている: 作業セッションを作り、一覧で確かめる\",\n  \"detail\": \"■ 止まっている: 作業セッションを作り、一覧で確かめる（session-start）\\n  きっかけ: 1 分たっても解けていない\\n  落ちているチェック:\\n    - s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n    - s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-10T12:01:51+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-10T12:03:06+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261210-session-start-stuck-1\\n\",\n  \"suggestion\": \"別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す（影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む） / 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）（影響: このシナリオの一部のチェックが後回しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる）\",\n  \"scenario\": \"session-start\"\n}"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1074,6 +1063,17 @@
             "exit_code": 0,
             "log": "f-20261201-notify-permission-1.json\nf-20261202-session-handoff-1.json\nf-20261202-session-start-1.json\nf-20261211-session-start-stuck-1.json\n{\n  \"daihon\": 2,\n  \"id\": \"f-20261211-session-start-stuck-1\",\n  \"at\": \"2026-12-11T11:20:18+09:00\",\n  \"from\": \"watcher\",\n  \"kind\": \"stuck\",\n  \"summary\": \"止まっている: 作業セッションを作り、一覧で確かめる\",\n  \"detail\": \"■ 止まっている: 作業セッションを作り、一覧で確かめる（session-start）\\n  きっかけ: 1 分たっても解けていない\\n  落ちているチェック:\\n    - s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n    - s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T11:19:03+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T11:20:18+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\n  \"suggestion\": \"別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す（影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む） / 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）（影響: このシナリオの一部のチェックが後回しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる）\",\n  \"scenario\": \"session-start\"\n}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T12:08:41+09:00",
+          "def_hash": "sha256:1b2e83ffa8f00a336fd9f9bf3cecc15422d70eb3e0cacefcb350691f5233c30f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-notify/s2-c3.sh",
+            "exit_code": 0,
+            "log": "f-20261201-notify-permission-1.json\nf-20261202-session-handoff-1.json\nf-20261202-session-start-1.json\nf-20261211-session-start-stuck-1.json\n{\n  \"daihon\": 2,\n  \"id\": \"f-20261211-session-start-stuck-1\",\n  \"at\": \"2026-12-11T12:08:41+09:00\",\n  \"from\": \"watcher\",\n  \"kind\": \"stuck\",\n  \"summary\": \"止まっている: 作業セッションを作り、一覧で確かめる\",\n  \"detail\": \"■ 止まっている: 作業セッションを作り、一覧で確かめる（session-start）\\n  きっかけ: 1 分たっても解けていない\\n  落ちているチェック:\\n    - s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n    - s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 試したこと\\n  1. 見張り（script、2026-12-11T12:07:26+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n  2. 見張り（script、2026-12-11T12:08:41+09:00）で s1-c1・s1-c2 を確かめた → だめ: s1-c1: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし） / s1-c2: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\\n\\n■ 原因の見立て\\n  最後の失敗の理由のとおり: 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）（確からしさ: 低い 30%、最後の失敗からの推定。モデルは使っていない）\\n\\n■ 選択肢\\n  A. 別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す\\n     影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む\\n  B. 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）\\n     影響: このシナリオの一部のチェックが後回しになる\\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\\n     影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる\\n\\n■ 止まっている間も進んでいる作業\\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\\n\\n相談: sakka consult --finding f-20261211-session-start-stuck-1\\n\",\n  \"suggestion\": \"別方式で続行: 別のやり方（別のエージェント・別の作り）で、もう一巡試す（影響: 時間と使用量がもう一巡ぶんかかる。ほかのパーツはそのまま進む） / 範囲を縮める: 通らない部分を後回しにして、残りを先に通す（台本の変更は Sakka と決める）（影響: このシナリオの一部のチェックが後回しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオ（session-handoff、session-archive）も止まる）\",\n  \"scenario\": \"session-start\"\n}"
+          }
         }
       ]
     },
@@ -1081,12 +1081,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T12:08:43+09:00",
+        "at": "2026-12-11T13:00:53+09:00",
         "def_hash": "sha256:4487eb824c32784cc3ec9c902787410e6ccb95dd533910f455710f402cbe184b",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-notify/s2-c4.sh",
           "exit_code": 0,
-          "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 12:08:43] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start: 仕分けていない「止まっている」の発見（f-20261211-session-start-stuck-1）があるので、新しい知らせは出していない（triage.md で仕分けるまで増やさない）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n行の数: 前 1 / 後 1",
+          "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 13:00:53] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start: 仕分けていない「止まっている」の発見（f-20261211-session-start-stuck-1）があるので、新しい知らせは出していない（triage.md で仕分けるまで増やさない）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n行の数: 前 1 / 後 1",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1129,17 +1129,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T12:03:07+09:00",
-          "def_hash": "sha256:4487eb824c32784cc3ec9c902787410e6ccb95dd533910f455710f402cbe184b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-notify/s2-c4.sh",
-            "exit_code": 0,
-            "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-10 12:03:07] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start: 仕分けていない「止まっている」の発見（f-20261210-session-start-stuck-1）があるので、新しい知らせは出していない（triage.md で仕分けるまで増やさない）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n行の数: 前 1 / 後 1"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1347,6 +1336,17 @@
             "script": "docs/daihon/state/scripts/stuck-notify/s2-c4.sh",
             "exit_code": 0,
             "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 11:20:20] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start: 仕分けていない「止まっている」の発見（f-20261211-session-start-stuck-1）があるので、新しい知らせは出していない（triage.md で仕分けるまで増やさない）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n行の数: 前 1 / 後 1"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T12:08:43+09:00",
+          "def_hash": "sha256:4487eb824c32784cc3ec9c902787410e6ccb95dd533910f455710f402cbe184b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-notify/s2-c4.sh",
+            "exit_code": 0,
+            "log": "│ session-start/s1-c1: 確かめています\n  │ session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c2: 確かめています\n  │ session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n  │ session-start/s1-c3: 確かめています\n  │ session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n  │ session-start/s2-c1: 確かめています\n  │ session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n[2026-12-11 12:08:43] 不合格: 通った 0・落ちた 2・モデル待ち 2（モデル呼び出し 0 回）\n    session-start/s1-c1: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c2: 落ちた — 再実行用スクリプトが終了コード 1 で落ちた: （出力なし）\n    session-start/s1-c3: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start/s2-c1: モデル待ち — 再実行用スクリプトがない（初回の検証に強いモデルが要る）\n    session-start: 仕分けていない「止まっている」の発見（f-20261211-session-start-stuck-1）があるので、新しい知らせは出していない（triage.md で仕分けるまで増やさない）\n\n次に打つコマンド:\n  落ちたシナリオを作らせる: kantoku fix --scenario session-start\n  ページで見る: daihon view --serve\n行の数: 前 1 / 後 1"
           }
         }
       ]
