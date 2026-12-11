@@ -215,6 +215,28 @@ When `gekidan ask`, `gekidan answer` or the hold waiter could not queue a row fo
 - `gekidan status` shows, for each project, the waiting rows (`progress.enqueue_waiting` with `--json`, each with `scenario`, `session`, `since` and `until`), the waiter (`progress.enqueue_waiter`, its pid or `null`) and the rows the waiter queued in the last 7 days (`progress.auto_enqueued`, each with `scenario`, `session` and `at`). `enqueue_ready` is shown as before.
 - If rows wait but no waiter runs (for example after a restart), `gekidan status` and `gekidan ask` start the waiter again. `gekidan status` only starts it; it queues nothing and changes no file of the project. With `GEKIDAN_INSIDE_RUN` set, `gekidan status` does not start it, and a waiter started with that mark ends without queuing anything.
 
+### Taking a request back (`gekidan cancel`)
+
+Changed your mind after `gekidan ask`? As long as no fix loop has started on it, you can take the request back by pointing at its session id or its hold id.
+
+```bash
+gekidan cancel my-app --session <session> [--json]   # the session id is `session` in the --json reply of gekidan ask / gekidan answer
+gekidan cancel my-app --held <hold id> [--json]      # the hold id is `held.id` in the --json reply of gekidan ask
+```
+
+- Give exactly one of `--session` and `--held`.
+- With `--session`, the front door goes through the rows that session added or changed (the rows in its own record of the session) one by one, and cancels each row that has not started: a row in the fix queue is taken off the queue (the same as `kantoku fix --dequeue`; `from` is `queue`), a row the enqueue waiter waits for is dropped from the waiting rows (`from` is `wait`), and a row whose session still has an open question and that is nowhere yet is cancelled as it is (`from` is `questions`). The cancelled session is marked in `GEKIDAN_HOME/cancelled/<project>/`: the waiter does not queue its rows, `gekidan status` does not offer them in `enqueue_ready`, and `gekidan answer` on that session refuses without calling Sakka and says it was cancelled.
+- With `--held`, a held request that Sakka has not written yet is dropped, and the hold waiter never hands it to Sakka.
+- A row that has started is not cancelled. A row the daemon is running now (the `scenario` or `runs` in `.kantoku/auto-fix-running.json` of that project) comes back in `not_cancelled` with the reason `running` and stays in the fix queue. A row that is neither in the queue nor waiting and has no open question (already run, or taken off) comes back with the reason `not_waiting`.
+- The lines Sakka wrote stay in the script, and its commit stays too: `gekidan cancel` neither reads nor writes the script files and reverts no commit. It does not stop a fix loop that is running. To remove a line, ask for it with `gekidan ask`.
+- With `--json` the output is one JSON object with `ok`, `project`, `session` (`null` with `--held`), `held` (with `--held`: `id` and `cancelled`; `null` with `--session`), `cancelled` (one item per cancelled row, with `scenario` and `from`: `queue`, `wait` or `questions`), `not_cancelled` (one item per row not cancelled, with `scenario` and `reason`: `running` or `not_waiting`) and `error` (`null` when there is none). The text output has one line per cancelled row and per row not cancelled, with the reason.
+- Exit codes:
+  - `0`: every row was cancelled (nothing was left in `not_cancelled`).
+  - `3`: one or more rows could not be cancelled; the rows that could be cancelled were cancelled.
+  - `2`: refused and nothing was cancelled: a project that is not registered, a session id not in the front door's record, a hold id that does not exist, or a wrong use of the options (both `--session` and `--held`, or neither). The reason names the project or the id, and with `--json` `ok` is `false`.
+- `gekidan status` lists, for each project, the sessions cancelled in the last 7 days (`progress.cancelled` with `--json`, each with `session`, `scenarios` and `at`); the text output lists them too, one line per session with its rows.
+- Called with `GEKIDAN_INSIDE_RUN` set (from inside a fix loop or a Sakka run), `gekidan cancel` refuses with a reason that names `GEKIDAN_INSIDE_RUN` and cancels nothing. A caller with only the agent mark `DAIHON_AGENT` is accepted, as with `gekidan ask`.
+
 ## Getting the latest code (for developers)
 
 ```bash

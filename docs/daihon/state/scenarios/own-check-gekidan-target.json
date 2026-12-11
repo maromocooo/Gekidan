@@ -6,12 +6,13 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:53:48+09:00",
+        "at": "2026-12-12T05:04:27+09:00",
         "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
           "exit_code": 0,
-          "log": "OK: gekidan をビルドするチェックの行 32 個が、どれも自分用の置き場でビルドする",
+          "log": "OK: gekidan をビルドするチェックの行 35 個が、どれも自分用の置き場でビルドする",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,28 +55,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T22:23:29+09:00",
-          "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: gekidan をビルドするチェックの行 32 個が、どれも自分用の置き場でビルドする"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T23:22:53+09:00",
-          "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: gekidan をビルドするチェックの行 32 個が、どれも自分用の置き場でビルドする"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +252,29 @@
             "exit_code": 0,
             "log": "OK: gekidan をビルドするチェックの行 32 個が、どれも自分用の置き場でビルドする"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:53:48+09:00",
+          "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: gekidan をビルドするチェックの行 32 個が、どれも自分用の置き場でビルドする"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-12T04:15:58+09:00",
+          "def_hash": "sha256:a34a50707e5d14d62f395dfc183a2119863256803147c387b7f16daf2f807b83",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: docs/daihon/scenarios/gekidan-cancel.md:40 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない",
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: docs/daihon/scenarios/gekidan-cancel.md:40 は準備を呼ぶが、自分用の置き場でビルドすることが書いていない"
+          }
         }
       ]
     },
@@ -280,12 +282,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:53:49+09:00",
+        "at": "2026-12-12T05:04:28+09:00",
         "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
         "evidence": {
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
           "exit_code": 0,
-          "log": "ビルドする再実行用スクリプト 62 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い",
+          "log": "ビルドする再実行用スクリプト 69 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -328,28 +330,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T22:23:30+09:00",
-          "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
-            "exit_code": 0,
-            "log": "ビルドする再実行用スクリプト 55 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T23:22:54+09:00",
-          "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
-            "exit_code": 0,
-            "log": "ビルドする再実行用スクリプト 55 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +527,28 @@
             "exit_code": 0,
             "log": "ビルドする再実行用スクリプト 62 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:53:49+09:00",
+          "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ビルドする再実行用スクリプト 62 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:59+09:00",
+          "def_hash": "sha256:fd1672c29857a28d424abafdec47db578e475ee3d9a4b272339be25a4d32559f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ビルドする再実行用スクリプト 69 本が、どれも自分用の置き場でビルドしていて、V2-STATE-SCRIPT も無い"
+          }
         }
       ]
     },
@@ -554,7 +556,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:53:52+09:00",
+        "at": "2026-12-12T05:04:31+09:00",
         "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
         "evidence": {
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
@@ -601,26 +603,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T22:23:33+09:00",
-          "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T23:22:57+09:00",
-          "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -800,6 +782,26 @@
             "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:53:52+09:00",
+          "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:16:02+09:00",
+          "def_hash": "sha256:d39732532d3b887cef4926b048dc29f6b4d4dd8e1357c6c3fdd5f160eb9d038e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -807,7 +809,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:53:55+09:00",
+        "at": "2026-12-12T05:04:34+09:00",
         "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
         "evidence": {
           "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
@@ -855,28 +857,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T22:23:36+09:00",
-          "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
-            "exit_code": 0,
-            "log": "build=0"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T23:23:00+09:00",
-          "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
-            "exit_code": 0,
-            "log": "build=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1068,6 +1048,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T02:05:48+09:00",
+          "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
+            "exit_code": 0,
+            "log": "build=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:53:55+09:00",
+          "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",
+            "exit_code": 0,
+            "log": "build=0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:16:05+09:00",
           "def_hash": "sha256:be8c4e11d14a49a1d467622b00391a6c5870b355a5fa3f46b805d740726cf4d7",
           "evidence": {
             "script": "docs/daihon/state/scripts/own-check-gekidan-target/s3-c1.sh",

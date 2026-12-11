@@ -215,6 +215,28 @@ EOF
 - `gekidan status` には、プロジェクトごとに、待つ行（`--json` では `progress.enqueue_waiting`。1 つずつ `scenario`・`session`・`since`・`until`）、待つ役（`progress.enqueue_waiter`。pid、いなければ `null`）、直近 7 日に入口の待つ役が入れた行（`progress.auto_enqueued`。1 つずつ `scenario`・`session`・`at`）が出ます。人が読む形では、待つ行は「入れられるようになったら入口が入れる」、入れた行は「入口が入れた」と出ます。`enqueue_ready` は今までどおり出ます。
 - 待つ行があるのに待つ役がいない（機械を起こし直したときなど）ときは、`gekidan status` と `gekidan ask` が待つ役を起こし直します。`gekidan status` は起こすだけで、自分では入れず、プロジェクトのどのファイルも書き換えません。`GEKIDAN_INSIDE_RUN` がある所から呼ばれた `gekidan status` は待つ役を起こさず、その印のある待つ役は何も入れずに終わります。
 
+### 頼んだことを取り消す（`gekidan cancel`）
+
+`gekidan ask` で頼んだあとで「やめた」と思ったら、修正ループが回り始める前なら、問答の id か預かりの id を指して取り消せます。
+
+```bash
+gekidan cancel my-app --session <問答の id> [--json]   # 問答の id は gekidan ask・gekidan answer の --json の session
+gekidan cancel my-app --held <預かりの id> [--json]    # 預かりの id は gekidan ask の --json の held.id
+```
+
+- `--session` と `--held` は、どちらか 1 つだけを付けます。
+- `--session` では、その問答で入口が足した・変えた行（入口の控えにある行）を 1 つずつ見て、回し始めていない行を取り消します。修正ループの順番待ちにある行は順番待ちから外し（`kantoku fix --dequeue` と同じ。`from` は `queue`）、入口の待つ役が待っている行は待ち合わせから外し（`from` は `wait`）、質問が残っていてまだどこにも入っていない行はそのまま取り消します（`from` は `questions`）。取り消した問答には `GEKIDAN_HOME/cancelled/<プロジェクトの名前>/` に印が残り、待つ役はその問答の行を入れず、`gekidan status` の `enqueue_ready` にも出ません。その問答に `gekidan answer` で答えると、Sakka を呼ばずに、取り消したことを理由に断ります。
+- `--held` では、まだ Sakka が書いていない預かりの頼みを外します。預かりの待つ役は、それを Sakka に渡しません。
+- 回し始めた行は取り消しません。いまデーモンが回している行（そのプロジェクトの `.kantoku/auto-fix-running.json` の `scenario` か `runs` にある行）は、理由 `running` で `not_cancelled` に出て、順番待ちにも残ります。順番待ちにも待ち合わせにも無く、質問も残っていない行（回し終えた・外された）は、理由 `not_waiting` で出ます。
+- Sakka が書いた行と commit は台本に残ります。`gekidan cancel` は台本のファイルを読み書きせず、commit も戻しません。回している修正ループも止めません。行を消したいときは `gekidan ask` で頼みます。
+- `--json` を付けると、出力は 1 つの JSON のオブジェクトだけで、`ok`・`project`・`session`（`--held` のときは `null`）・`held`（`--held` のときは `id` と外したかの `cancelled`。`--session` のときは `null`）・`cancelled`（取り消した行ごとに `scenario` と、どこから外したかの `from`〔`queue`・`wait`・`questions`〕）・`not_cancelled`（取り消せなかった行ごとに `scenario` と `reason`〔`running`・`not_waiting`〕）・`error`（無ければ `null`）があります。人が読む形では、取り消した行と取り消せなかった行が理由つきで 1 行ずつ出ます。
+- 終了コード:
+  - `0`: 取り消せなかった行が 1 つも無い。
+  - `3`: 取り消せなかった行が 1 つ以上ある（取り消せる行は取り消す）。
+  - `2`: 断った（何も取り消さない）。登録していないプロジェクトの名前、入口の控えに無い問答の id、無い預かりの id、口の使い方の誤り（`--session` と `--held` の両方か、どちらも無い）のとき。理由に名前か id が入り、`--json` では `ok` が `false` です。
+- `gekidan status` には、プロジェクトごとに、直近 7 日に取り消した問答（`--json` では `progress.cancelled`。1 つずつ `session`・`scenarios`・`at`）が出ます。人が読む形では「取り消した」の語で出ます。
+- `GEKIDAN_INSIDE_RUN` がある所（修正ループや Sakka の実行の中）から呼ばれたときは、`GEKIDAN_INSIDE_RUN` を含む理由で断り、何も取り消しません。目印 `DAIHON_AGENT` だけなら、`gekidan ask` と同じく受け付けます。
+
 ## 取得（開発する人向け）
 
 ```bash
