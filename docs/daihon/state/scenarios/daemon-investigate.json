@@ -6,9 +6,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:09:42+09:00",
+        "at": "2026-12-11T21:59:35+09:00",
         "def_hash": "sha256:8c7fdeb37166c0fda98d50ca4e860ec8cc0f4bda102a9f138e392d05e1457750",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s1-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -236,6 +237,28 @@
             "script": "docs/daihon/state/scripts/daemon-investigate/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:09:42+09:00",
+          "def_hash": "sha256:8c7fdeb37166c0fda98d50ca4e860ec8cc0f4bda102a9f138e392d05e1457750",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:50:02+09:00",
+          "def_hash": "sha256:8c7fdeb37166c0fda98d50ca4e860ec8cc0f4bda102a9f138e392d05e1457750",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku fix --enqueue session-start が失敗した: kantoku: 台本を開けません（$TMPDIR/tmp.fQvsjwmQ6J/w）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: kantoku fix --enqueue session-start が失敗した: kantoku: 台本を開けません（$TMPDIR/tmp.fQvsjwmQ6J/w）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません"
+          }
         }
       ]
     },
@@ -243,9 +266,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:09:49+09:00",
+        "at": "2026-12-11T21:59:50+09:00",
         "def_hash": "sha256:1c947d6fd6e8a2321b6ae9c6dd76d171f18b13aefd7dffa7bdae9f638773711b",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s1-c2.sh",
           "exit_code": 0,
           "originals": {
@@ -473,6 +497,28 @@
             "script": "docs/daihon/state/scripts/daemon-investigate/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:09:49+09:00",
+          "def_hash": "sha256:1c947d6fd6e8a2321b6ae9c6dd76d171f18b13aefd7dffa7bdae9f638773711b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:51:49+09:00",
+          "def_hash": "sha256:1c947d6fd6e8a2321b6ae9c6dd76d171f18b13aefd7dffa7bdae9f638773711b",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 90 秒待っても session-handoff の stopped が true にならない（なし）",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 90 秒待っても session-handoff の stopped が true にならない（なし）\nNG: st.json で session-handoff の failures が 2 でない（なし）\nNG: inv.calls が 0 行（ちょうど 1 行でない）\nNG: 1 つめの merge_blocked の行に data.investigation.file が無い\nNG: kind が stuck で scenario が session-handoff の発見がちょうど 1 つでない（0 個）"
+          }
         }
       ]
     },
@@ -480,9 +526,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:09:54+09:00",
+        "at": "2026-12-11T22:00:00+09:00",
         "def_hash": "sha256:277c511761310bbffed305b1436fade7a2a4d1b19817e65fdc3c4a23839fe56e",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s1-c3.sh",
           "exit_code": 0,
           "originals": {
@@ -698,6 +745,28 @@
             "script": "docs/daihon/state/scripts/daemon-investigate/s1-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:09:54+09:00",
+          "def_hash": "sha256:277c511761310bbffed305b1436fade7a2a4d1b19817e65fdc3c4a23839fe56e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c3.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:53:51+09:00",
+          "def_hash": "sha256:277c511761310bbffed305b1436fade7a2a4d1b19817e65fdc3c4a23839fe56e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 120 秒待っても notifications.jsonl に data.reason が script_unplaced の行ができない",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c3.sh",
+            "exit_code": 1,
+            "log": "NG: 120 秒待っても notifications.jsonl に data.reason が script_unplaced の行ができない\nNG: kind が stuck で scenario が session-start の発見がちょうど 1 つでない（0 個）\nNG: inv.calls が 0 行（ちょうど 1 行でない）\nNG: inv.prompt.1 が無い（頼みの文を受け取っていない）"
+          }
         }
       ]
     },
@@ -705,9 +774,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:03+09:00",
+        "at": "2026-12-11T22:00:16+09:00",
         "def_hash": "sha256:f5a9571724fccabdc6c689194a44f842e4c36525eb04e1ea0025ff8fe87af002",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s1-c4.sh",
           "exit_code": 0,
           "originals": {
@@ -923,6 +993,28 @@
             "script": "docs/daihon/state/scripts/daemon-investigate/s1-c4.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:03+09:00",
+          "def_hash": "sha256:f5a9571724fccabdc6c689194a44f842e4c36525eb04e1ea0025ff8fe87af002",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c4.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:57:18+09:00",
+          "def_hash": "sha256:f5a9571724fccabdc6c689194a44f842e4c36525eb04e1ea0025ff8fe87af002",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: （kind=「 Test-Bed-Default 」の回）90 秒待っても session-handoff の stopped が true にならない（なし）",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s1-c4.sh",
+            "exit_code": 1,
+            "log": "NG: （kind=「 Test-Bed-Default 」の回）90 秒待っても session-handoff の stopped が true にならない（なし）\nNG: 1 つめの回に、kind が stuck で scenario が session-handoff の発見が無い\nNG: （kind=「see INV-KIND-77 now」の回）90 秒待っても session-handoff の stopped が true にならない（なし）\nNG: 2 つめの回に、kind が stuck で scenario が session-handoff の発見が無い"
+          }
         }
       ]
     },
@@ -930,9 +1022,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:07+09:00",
+        "at": "2026-12-11T22:00:23+09:00",
         "def_hash": "sha256:fd368ecdafbde673e4849e9a100e36ccc3e45a368391f04c423dc704c4273d66",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s2-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -1148,6 +1241,28 @@
             "script": "docs/daihon/state/scripts/daemon-investigate/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:07+09:00",
+          "def_hash": "sha256:fd368ecdafbde673e4849e9a100e36ccc3e45a368391f04c423dc704c4273d66",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:58:28+09:00",
+          "def_hash": "sha256:fd368ecdafbde673e4849e9a100e36ccc3e45a368391f04c423dc704c4273d66",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 60 秒待っても .auto_fix.repos[0].reason が daily_limit にならない（なし）",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 60 秒待っても .auto_fix.repos[0].reason が daily_limit にならない（なし）\nNG: notifications.jsonl の data.reason が merge_blocked の行がちょうど 1 つでない（0 行）\nNG: st.json の session-handoff の failures が 1 でない（なし）"
+          }
         }
       ]
     },
@@ -1155,9 +1270,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:13+09:00",
+        "at": "2026-12-11T22:00:34+09:00",
         "def_hash": "sha256:5221a81490108e1c830215cd5c4a929e44434b63f132aaf1651b71fbc79dc542",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s2-c2.sh",
           "exit_code": 0,
           "log": "alive=1",
@@ -1391,6 +1507,29 @@
             "exit_code": 0,
             "log": "alive=1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:13+09:00",
+          "def_hash": "sha256:5221a81490108e1c830215cd5c4a929e44434b63f132aaf1651b71fbc79dc542",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c2.sh",
+            "exit_code": 0,
+            "log": "alive=1"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:59:30+09:00",
+          "def_hash": "sha256:5221a81490108e1c830215cd5c4a929e44434b63f132aaf1651b71fbc79dc542",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 60 秒待っても notifications.jsonl に data.reason が merge_blocked の行ができない",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c2.sh",
+            "exit_code": 1,
+            "log": "alive=1\nNG: 60 秒待っても notifications.jsonl に data.reason が merge_blocked の行ができない"
+          }
         }
       ]
     },
@@ -1398,9 +1537,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:19+09:00",
+        "at": "2026-12-11T22:00:46+09:00",
         "def_hash": "sha256:dc89a0d0e972d10cec48e4806ef2da6f6280c49923c86bbbd534b2ea0026ae54",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s2-c3.sh",
           "exit_code": 0,
           "originals": {
@@ -1616,6 +1756,28 @@
             "script": "docs/daihon/state/scripts/daemon-investigate/s2-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:19+09:00",
+          "def_hash": "sha256:dc89a0d0e972d10cec48e4806ef2da6f6280c49923c86bbbd534b2ea0026ae54",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c3.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T21:01:48+09:00",
+          "def_hash": "sha256:dc89a0d0e972d10cec48e4806ef2da6f6280c49923c86bbbd534b2ea0026ae54",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: investigate.json なし: 60 秒待っても .auto_fix.repos[0].reason が daily_limit にならない（なし）",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c3.sh",
+            "exit_code": 1,
+            "log": "NG: investigate.json なし: 60 秒待っても .auto_fix.repos[0].reason が daily_limit にならない（なし）\nNG: investigate.json なし: notifications.jsonl の data.reason が merge_blocked の行がちょうど 1 つでない（0 行）\nNG: on が空の並び: 60 秒待っても .auto_fix.repos[0].reason が daily_limit にならない（なし）\nNG: on が空の並び: notifications.jsonl の data.reason が merge_blocked の行がちょうど 1 つでない（0 行）"
+          }
         }
       ]
     },
@@ -1623,9 +1785,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:26+09:00",
+        "at": "2026-12-11T22:00:59+09:00",
         "def_hash": "sha256:cd850ed1b708db9e1d57f9795dac8df10cfa3a96a1806aeac79613ec1ca37157",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/daemon-investigate/s2-c4.sh",
           "exit_code": 0,
           "originals": {
@@ -1841,6 +2004,28 @@
             "script": "docs/daihon/state/scripts/daemon-investigate/s2-c4.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:26+09:00",
+          "def_hash": "sha256:cd850ed1b708db9e1d57f9795dac8df10cfa3a96a1806aeac79613ec1ca37157",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c4.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T21:04:06+09:00",
+          "def_hash": "sha256:cd850ed1b708db9e1d57f9795dac8df10cfa3a96a1806aeac79613ec1ca37157",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 120 秒待っても session-handoff の stopped が true にならない（なし）",
+            "script": "docs/daihon/state/scripts/daemon-investigate/s2-c4.sh",
+            "exit_code": 1,
+            "log": "NG: 120 秒待っても session-handoff の stopped が true にならない（なし）\nNG: inv.calls が 0 行（ちょうど 1 行でない）\nNG: kind が stuck で scenario が session-handoff の発見がちょうど 1 つでない（0 個）"
+          }
         }
       ]
     },
@@ -1848,7 +2033,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:26+09:00",
+        "at": "2026-12-11T22:00:59+09:00",
         "def_hash": "sha256:d092c0ea709493f817bcb8c6dd2ceb5519327ba753dcf9097369c29a46823223",
         "evidence": {
           "script": "docs/daihon/state/scripts/daemon-investigate/s3-c1.sh",
@@ -2061,6 +2246,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T15:19:19+09:00",
+          "def_hash": "sha256:d092c0ea709493f817bcb8c6dd2ceb5519327ba753dcf9097369c29a46823223",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:26+09:00",
+          "def_hash": "sha256:d092c0ea709493f817bcb8c6dd2ceb5519327ba753dcf9097369c29a46823223",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/daemon-investigate/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T21:04:06+09:00",
           "def_hash": "sha256:d092c0ea709493f817bcb8c6dd2ceb5519327ba753dcf9097369c29a46823223",
           "evidence": {
             "script": "docs/daihon/state/scripts/daemon-investigate/s3-c1.sh",

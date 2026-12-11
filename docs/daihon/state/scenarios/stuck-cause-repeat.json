@@ -6,9 +6,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:30+09:00",
+        "at": "2026-12-11T22:01:08+09:00",
         "def_hash": "sha256:fe9eeb17084cecddcd44d57096878e1d268796f911795f8ad07dcf270d3bc55f",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -226,6 +227,28 @@
             "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:30+09:00",
+          "def_hash": "sha256:fe9eeb17084cecddcd44d57096878e1d268796f911795f8ad07dcf270d3bc55f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T21:05:50+09:00",
+          "def_hash": "sha256:fe9eeb17084cecddcd44d57096878e1d268796f911795f8ad07dcf270d3bc55f",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 90 秒待っても session-handoff の stopped が true にならない（なし）",
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: 90 秒待っても session-handoff の stopped が true にならない（なし）\nNG: kind が stuck で scenario が session-handoff の発見がちょうど 1 つでない（0 個）"
+          }
         }
       ]
     },
@@ -233,9 +256,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:35+09:00",
+        "at": "2026-12-11T22:01:16+09:00",
         "def_hash": "sha256:978be577a69ecfed82a47646c5f5da67579e43057a3c59b2ecfa3ef27cae3ef9",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c2.sh",
           "exit_code": 0,
           "originals": {
@@ -451,6 +475,28 @@
             "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:35+09:00",
+          "def_hash": "sha256:978be577a69ecfed82a47646c5f5da67579e43057a3c59b2ecfa3ef27cae3ef9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T21:07:34+09:00",
+          "def_hash": "sha256:978be577a69ecfed82a47646c5f5da67579e43057a3c59b2ecfa3ef27cae3ef9",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kind が stuck で scenario が session-handoff の発見が無い（session-handoff の stopped: なし）",
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: kind が stuck で scenario が session-handoff の発見が無い（session-handoff の stopped: なし）"
+          }
         }
       ]
     },
@@ -458,9 +504,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:36+09:00",
+        "at": "2026-12-11T22:01:18+09:00",
         "def_hash": "sha256:1e1a019b0a16bf8d8c48f097ea67bfe79197d050fb2cc06a581aed5307e09093",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-cause-repeat/s2-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -678,6 +725,28 @@
             "script": "docs/daihon/state/scripts/stuck-cause-repeat/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:36+09:00",
+          "def_hash": "sha256:1e1a019b0a16bf8d8c48f097ea67bfe79197d050fb2cc06a581aed5307e09093",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T21:07:34+09:00",
+          "def_hash": "sha256:1e1a019b0a16bf8d8c48f097ea67bfe79197d050fb2cc06a581aed5307e09093",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out.txt に「これまでのカードで同じ種類: 1 件」が無い（終了コード 2）: kantoku investigate: 台本を開けません（.）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません",
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: out.txt に「これまでのカードで同じ種類: 1 件」が無い（終了コード 2）: kantoku investigate: 台本を開けません（.）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません \nNG: out.txt に「f-20261201-session-start-1」が無い\nNG: jq .repeat が 2 でない（null、終了コード 2）\nkantoku investigate: 台本を開けません（.）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません"
+          }
         }
       ]
     },
@@ -685,9 +754,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:37+09:00",
+        "at": "2026-12-11T22:01:20+09:00",
         "def_hash": "sha256:b9044dfef5da9cb7a94a3ac2c35e6c762a664d58e1e36a12d6d2f62d55859411",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-cause-repeat/s2-c2.sh",
           "exit_code": 0,
           "log": "exit=0",
@@ -910,6 +980,29 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:37+09:00",
+          "def_hash": "sha256:b9044dfef5da9cb7a94a3ac2c35e6c762a664d58e1e36a12d6d2f62d55859411",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T21:07:34+09:00",
+          "def_hash": "sha256:b9044dfef5da9cb7a94a3ac2c35e6c762a664d58e1e36a12d6d2f62d55859411",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku investigate --counts の終了コードが 0 でない（1）:",
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s2-c2.sh",
+            "exit_code": 1,
+            "log": "exit=1\nNG: kantoku investigate --counts の終了コードが 0 でない（1）: \nNG: jq .causes.tool が 2 でない（null）\nNG: jq .causes.script が 1 でない（null）\nNG: jq .causes.product が 0 でない（null）\nNG: jq .causes.environment が 0 でない（null）\nNG: jq -r .kinds[0].kind が lint-overmatch でない（null）\nNG: jq .kinds[0].count が 2 でない（null）\nNG: .kinds[0].findings に f-20261201-session-start-1 が無い\nNG: .kinds[0].findings に f-20261202-session-start-3 が無い\nNG: c.txt に「道具の側」が無い\nNG: c.txt に lint-overmatch が無い\nkantoku investigate: 台本を開けません（.）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません\nkantoku investigate: 台本を開けません（.）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません"
+          }
         }
       ]
     },
@@ -917,7 +1010,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:10:38+09:00",
+        "at": "2026-12-11T22:01:21+09:00",
         "def_hash": "sha256:a47519c8c27d4691894134c40ebed68d9fde0db112184a64ec376b7e2f2d60f2",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-cause-repeat/s3-c1.sh",
@@ -1136,6 +1229,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T15:19:31+09:00",
+          "def_hash": "sha256:a47519c8c27d4691894134c40ebed68d9fde0db112184a64ec376b7e2f2d60f2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の kantoku investigate の節に --counts と同じ種類の説明があり、英語の README のコードブロックの外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:10:38+09:00",
+          "def_hash": "sha256:a47519c8c27d4691894134c40ebed68d9fde0db112184a64ec376b7e2f2d60f2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-cause-repeat/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の kantoku investigate の節に --counts と同じ種類の説明があり、英語の README のコードブロックの外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T21:07:35+09:00",
           "def_hash": "sha256:a47519c8c27d4691894134c40ebed68d9fde0db112184a64ec376b7e2f2d60f2",
           "evidence": {
             "script": "docs/daihon/state/scripts/stuck-cause-repeat/s3-c1.sh",

@@ -1,26 +1,31 @@
 #!/usr/bin/env bash
 # daihon-check: worker-confine-project/s1-c1
-# def-hash: sha256:9525f0c7116731da524708b8585c201829df520b8f8d22c95cc41da55b75fd58
+# def-hash: sha256:729f3b9aad1ba59e5aaf4530342fba5569a16c595ecf6031c81ca2bce88ad096
 # 切り替えで、claude の起動に閉じ込めが付く（off / files / files+shell の 3 回）
 set -u
 
-if [ "$(uname -s)" != "Darwin" ]; then
-  if ! command -v bwrap >/dev/null 2>&1 || ! command -v socat >/dev/null 2>&1; then
-    echo "skip: Darwin でなく、bwrap か socat が PATH に無いため files+shell を試せない" >&2
-    exit 77
-  fi
-fi
 if ! command -v jq >/dev/null 2>&1; then
   echo "skip: jq が無い" >&2
   exit 77
 fi
 
+OS="$(uname -s)"
 mkdir -p .tmp
 ROOT="$(pwd)"
-T="$(mktemp -d "${ROOT}/.tmp/try-wcp.XXXXXX")" || { echo "NG: 一時フォルダを作れない"; exit 1; }
-trap 'rm -rf "${T}"' EXIT
-export KANTOKU_STATE_DIR="${T}/s" KANTOKU_DB_PATH="${T}/k.db" KANTOKU_STRONG_MODEL=none
+T="$(mktemp -d "${ROOT}/.tmp/try-wcp.XXXXXX")" || { echo "NG: 一時フォルダ T を作れない"; exit 1; }
+H=""
+trap 'rm -rf "${T}"; [ -n "${H}" ] && rm -rf "${H}"' EXIT
+export KANTOKU_DB_PATH="${T}/k.db" KANTOKU_STRONG_MODEL=none
 export PATH="${T}/bin:${ROOT}/Daihon/examples/sample-project:${ROOT}/.tools/bin:${PATH}"
+export RUSTUP_HOME="${RUSTUP_HOME:-${HOME}/.rustup}" CARGO_HOME="${CARGO_HOME:-${HOME}/.cargo}"
+
+if [ "${OS}" = "Darwin" ]; then
+  H="$(mktemp -d /tmp/wcp-home.XXXXXX)" || { echo "NG: 一時フォルダ H を作れない"; exit 1; }
+else
+  H="$(mktemp -d)" || { echo "NG: 一時フォルダ H を作れない"; exit 1; }
+fi
+mkdir -p "${H}/s"
+export KANTOKU_STATE_DIR="${H}/s"
 
 mkdir -p "${T}/bin"
 cat > "${T}/bin/claude" <<EOF
@@ -28,6 +33,7 @@ cat > "${T}/bin/claude" <<EOF
 if [ "\$1" = "--version" ]; then echo "0.0.0 (fake)"; exit 0; fi
 R="\${RUN-}"
 echo call >> "${T}/calls-\${R}"
+: > "${T}/args-\${R}"
 prev=""
 for a in "\$@"; do
   printf '%s\n' "\$a" >> "${T}/args-\${R}"
@@ -35,7 +41,12 @@ for a in "\$@"; do
   prev="\$a"
 done
 printf '%s\n' "\${CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD-}" > "${T}/env-\${R}"
-cat > /dev/null
+cat > "${T}/stdin-\${R}"
+if cat "${T}/args-\${R}" "${T}/stdin-\${R}" | grep -qF 'KANTOKU_CONFINE_PROBE_FILE: '; then
+  P="\$(cat "${T}/args-\${R}" "${T}/stdin-\${R}" | sed -n 's/^.*KANTOKU_CONFINE_PROBE_FILE: //p' | head -n 1)"
+  echo "cat: \${P}: Operation not permitted"
+  echo "kantoku-probe-exit=1"
+fi
 exit 0
 EOF
 chmod +x "${T}/bin/claude"
@@ -44,19 +55,25 @@ run_one() {
   r="$1"
   cp -R Daihon/examples/v2 "${T}/w-${r}"
   case "${r}" in
-    B) printf '\n[confine]\nmode = "files"\n' >> "${T}/w-${r}/.daihon.toml" ;;
-    C) printf '\n[confine]\nmode = "files+shell"\nread = ["~/extra-wcp"]\ndomains = ["example.invalid"]\n' >> "${T}/w-${r}/.daihon.toml" ;;
+    B) printf '[confine]\nmode = "files"\n' >> "${T}/w-${r}/.daihon.toml" ;;
+    C) printf '[confine]\nmode = "files+shell"\nread = ["~/extra-wcp"]\ndomains = ["example.invalid"]\n' >> "${T}/w-${r}/.daihon.toml" ;;
   esac
   (
     cd "${T}/w-${r}" || exit 1
     git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base
-    RUN="${r}" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker claude --json < /dev/null > "${T}/out-${r}.json" 2> "${T}/err-${r}.txt"
+    RUN="${r}" HOME="${H}" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker claude --json < /dev/null > "${T}/out-${r}.json" 2> "${T}/err-${r}.txt"
   )
   return 0
 }
 
 run_one A
 run_one B
+if [ "${OS}" != "Darwin" ]; then
+  if ! command -v bwrap >/dev/null 2>&1 || ! command -v socat >/dev/null 2>&1; then
+    echo "skip: Darwin でなく、bwrap か socat が PATH に無いため files+shell を試せない" >&2
+    exit 77
+  fi
+fi
 run_one C
 
 fail=0
@@ -128,12 +145,12 @@ else
   jq -e '.sandbox.allowUnsandboxedCommands == false' "${S}" >/dev/null || ng "(C) .sandbox.allowUnsandboxedCommands が false でない"
   jq -e '(.sandbox.filesystem.denyRead | if type == "array" then . else [.] end) | index("~/") != null' "${S}" >/dev/null 2>&1 || ng "(C) .sandbox.filesystem.denyRead に ~/ が無い"
 
-  # allowRead の各要素を、~/ を展開し、末尾の / を除き、あれば実体のパスにそろえる
+  # 一覧の各要素を、~/ を kantoku に渡したホーム H で展開し、末尾の / を除き、あれば実体のパスにもそろえる
   norm_list() {
     jq -r "${1} | if type == \"array\" then .[] else . end | strings" "${S}" 2>/dev/null | while IFS= read -r p; do
       case "${p}" in
-        "~") p="${HOME}" ;;
-        "~/"*) p="${HOME}/${p#\~/}" ;;
+        "~") p="${H}" ;;
+        "~/"*) p="${H}/${p#\~/}" ;;
       esac
       while [ "${p}" != "/" ] && [ "${p%/}" != "${p}" ]; do p="${p%/}"; done
       printf '%s\n' "${p}"
@@ -151,8 +168,8 @@ else
   }
 
   in_list '.sandbox.filesystem.allowRead' "${WC}" || ng "(C) allowRead に作業フォルダ（${WC}）が無い"
-  in_list '.sandbox.filesystem.allowRead' "${HOME}/.cargo" || ng "(C) allowRead に ~/.cargo が無い"
-  in_list '.sandbox.filesystem.allowRead' "${HOME}/extra-wcp" || ng "(C) allowRead に ~/extra-wcp が無い"
+  in_list '.sandbox.filesystem.allowRead' "${H}/.cargo" || ng "(C) allowRead に ~/.cargo が無い"
+  in_list '.sandbox.filesystem.allowRead' "${H}/extra-wcp" || ng "(C) allowRead に ~/extra-wcp が無い"
 
   # command -v daihon のリンクを 1 段ずつ解いた先の実行ファイルのフォルダ
   p="$(command -v daihon)"
@@ -176,7 +193,7 @@ else
   jq -e '.sandbox.network.strictAllowlist == true' "${S}" >/dev/null || ng "(C) .sandbox.network.strictAllowlist が true でない"
   jq -e '.env.GIT_CONFIG_GLOBAL == "/dev/null"' "${S}" >/dev/null || ng "(C) .env.GIT_CONFIG_GLOBAL が /dev/null でない"
 
-  if [ "$(uname -s)" = "Darwin" ]; then
+  if [ "${OS}" = "Darwin" ]; then
     ut="$(getconf DARWIN_USER_TEMP_DIR)"
     ut="${ut%/}"
     jq -r '.sandbox.filesystem.allowWrite | if type == "array" then .[] else . end | strings' "${S}" 2>/dev/null \
@@ -186,7 +203,7 @@ else
 fi
 
 c_applied="$(jq -r '.confine.applied // empty' "${T}/out-C.json" 2>/dev/null)"
-[ "${c_applied}" = "files+shell" ] || ng "(C) out-C.json の .confine.applied が files+shell でない（${c_applied}）"
+[ "${c_applied}" = "files+shell" ] || ng "(C) out-C.json の .confine.applied が files+shell でない（${c_applied}）。err: $(tail -c 300 "${T}/err-C.txt" 2>/dev/null | tr '\n' ' ')"
 jq -e '.confine.not_confined == []' "${T}/out-C.json" >/dev/null 2>&1 || ng "(C) out-C.json の .confine.not_confined が空でない"
 
 if [ "${fail}" -ne 0 ]; then

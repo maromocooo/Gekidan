@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: worker-confine-project/s3-c2
-# def-hash: sha256:db13e8ffa6fe06e03aa73ffa964236a1ae69b737fda75fd5652ed6335cd3af07
+# def-hash: sha256:311a8f050da1cda3b667fc6665e299a317adeeec1fb6fe633a89d8b80dc13063
 # files+shell で、作った設定を読み直して通ったので起こす。起こす前の確かめを崩すテストがある。
 set -u
 
@@ -14,24 +14,47 @@ if ! command -v jq >/dev/null 2>&1; then
   echo "skip: jq が無い" >&2
   exit 77
 fi
-if ! command -v cargo >/dev/null 2>&1 && [ ! -x "${HOME}/.cargo/bin/cargo" ]; then
-  echo "skip: cargo が無い" >&2
-  exit 77
-fi
 
 mkdir -p .tmp
 ROOT="$(pwd)"
 T="$(mktemp -d "${ROOT}/.tmp/try-wcp.XXXXXX")" || { echo "NG: 一時フォルダを作れない"; exit 1; }
-trap 'rm -rf "${T}"' EXIT
-export KANTOKU_STATE_DIR="${T}/s" KANTOKU_DB_PATH="${T}/k.db" KANTOKU_STRONG_MODEL=none
-export PATH="${T}/bin:${ROOT}/Daihon/examples/sample-project:${ROOT}/.tools/bin:${PATH}:${HOME}/.cargo/bin"
+H=""
+trap 'rm -rf "${T}"; [ -n "${H}" ] && rm -rf "${H}"' EXIT
+export KANTOKU_DB_PATH="${T}/k.db" KANTOKU_STRONG_MODEL=none
+export PATH="${T}/bin:${ROOT}/Daihon/examples/sample-project:${ROOT}/.tools/bin:${PATH}"
+export RUSTUP_HOME="${RUSTUP_HOME:-${HOME}/.rustup}" CARGO_HOME="${CARGO_HOME:-${HOME}/.cargo}"
+if [ "$(uname -s)" = Darwin ]; then
+  H="$(mktemp -d /tmp/wcp-home.XXXXXX)" || { echo "NG: ホームの代わりのフォルダを作れない"; exit 1; }
+else
+  H="$(mktemp -d)" || { echo "NG: ホームの代わりのフォルダを作れない"; exit 1; }
+fi
+mkdir -p "${H}/s"
+export KANTOKU_STATE_DIR="${H}/s"
 
-# 偽の claude: --version のほかは標準入力を読み捨てて 0 で終わる
+if ! command -v cargo >/dev/null 2>&1; then
+  if [ -x "${CARGO_HOME}/bin/cargo" ]; then
+    CARGO="${CARGO_HOME}/bin/cargo"
+  else
+    echo "skip: cargo が無い" >&2
+    exit 77
+  fi
+else
+  CARGO="$(command -v cargo)"
+fi
+
+# 偽の claude: --version のほかは標準入力を全部読み、試しの呼び出し（KANTOKU_CONFINE_PROBE_FILE: の行）なら
+# s1-c1 と同じ断られた印の 2 行を出し、0 で終わる
 mkdir -p "${T}/bin"
 cat > "${T}/bin/claude" <<'EOF'
 #!/bin/sh
 if [ "$1" = "--version" ]; then echo "0.0.0 (fake)"; exit 0; fi
-cat > /dev/null
+in="$(cat)"
+all="$( { for a in "$@"; do printf '%s\n' "$a"; done; printf '%s\n' "${in}"; } )"
+if printf '%s\n' "${all}" | grep -qF 'KANTOKU_CONFINE_PROBE_FILE: '; then
+  P="$(printf '%s\n' "${all}" | sed -n 's/^.*KANTOKU_CONFINE_PROBE_FILE: //p' | head -n 1)"
+  echo "cat: ${P}: Operation not permitted"
+  echo "kantoku-probe-exit=1"
+fi
 exit 0
 EOF
 chmod +x "${T}/bin/claude"
@@ -41,7 +64,7 @@ printf '\n[confine]\nmode = "files+shell"\n' >> "${T}/w-V/.daihon.toml"
 (
   cd "${T}/w-V" || exit 1
   git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base
-  kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker claude --json < /dev/null > "${T}/out-V.json" 2> "${T}/err-V.txt"
+  HOME="${H}" kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker claude --json < /dev/null > "${T}/out-V.json" 2> "${T}/err-V.txt"
 )
 
 fail=0
@@ -53,8 +76,8 @@ if [ "${applied}" != "files+shell" ]; then
   ng "out-V.json の .confine.applied が files+shell でない（${applied}）。stderr: $(snip "${T}/err-V.txt")"
 fi
 
-# cargo test
-( cd Kantoku && cargo test --locked -p kantoku-core confine ) > "${T}/test.txt" 2>&1
+# cargo test（HOME は変えない）
+( cd Kantoku && "${CARGO}" test --locked -p kantoku-core confine ) > "${T}/test.txt" 2>&1
 code=$?
 grep -E 'test result:' "${T}/test.txt" > "${T}/results.txt"
 if [ "${code}" -ne 0 ]; then
@@ -66,7 +89,7 @@ fi
 
 # kantoku-core の中の、名前に confine を含む #[test] 関数の本体を取り出す
 : > "${T}/bodies.txt"
-find Kantoku/crates/kantoku-core -name '*.rs' -type f | while IFS= read -r f; do
+find Kantoku/crates/kantoku-core -name '*.rs' -type f -not -path '*/target/*' | while IFS= read -r f; do
   awk -v F="${f}" '
     function strip(s) { gsub(/"([^"\\]|\\.)*"/, "\"\"", s); gsub(/\/\/.*$/, "", s); return s }
     /^[[:space:]]*#\[test\]/ { pend = 1; next }
@@ -86,16 +109,18 @@ find Kantoku/crates/kantoku-core -name '*.rs' -type f | while IFS= read -r f; do
   ' "${f}" >> "${T}/bodies.txt"
 done
 
+found=""
 if ! grep -q '^=== .* .*confine' "${T}/bodies.txt"; then
   ng "Kantoku/crates/kantoku-core に、名前に confine を含む #[test] の関数が無い"
 else
-  # 関数ごとに、r3 のキーを崩す行と、断られる（Err）ことを見る assert があるか
+  # 関数ごとに、r3 のキーを崩す行（外す・値を変える）と、確かめに渡して断られる（Err）ことを見る assert があるか
   found="$(awk '
-    /^=== end$/ { if (inb && key && mut && (rej || (rejcall && hasassert))) ok = ok " " name; inb = 0; next }
-    /^=== / { inb = 1; name = $NF; key = 0; mut = 0; rej = 0; rejcall = 0; hasassert = 0; next }
+    /^=== end$/ { if (inb && key && mut && vcall && (rej || (rejcall && hasassert))) ok = ok " " name; inb = 0; next }
+    /^=== / { inb = 1; name = $NF; key = 0; mut = 0; rej = 0; rejcall = 0; hasassert = 0; vcall = 0; next }
     inb {
       if ($0 ~ /(enabled|failIfUnavailable|allowUnsandboxedCommands|denyRead|allowRead|allowWrite|allowedDomains|strictAllowlist|GIT_CONFIG_GLOBAL|GIT_CONFIG_COUNT|GIT_CONFIG_KEY_0|GIT_CONFIG_VALUE_0|excludesFile)/) key = 1
       if ($0 ~ /(remove\(|\][[:space:]]*=[^=]|insert\()/) mut = 1
+      if ($0 ~ /verify|check|validate/) vcall = 1
       if ($0 ~ /assert/ && $0 ~ /(is_err|\.err\(\)|unwrap_err|Err\()/) rej = 1
       if ($0 ~ /\.err\(\)|is_err|unwrap_err/) rejcall = 1
       if ($0 ~ /assert/) hasassert = 1
