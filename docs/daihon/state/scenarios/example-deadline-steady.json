@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:14:02+09:00",
+        "at": "2026-12-11T15:13:19+09:00",
         "def_hash": "sha256:4dc25d734fa4b20d84e5f4e41f5bde0317b658f78af65f52e3544901ee1944a0",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c1.sh",
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:03:12+09:00",
-          "def_hash": "sha256:4dc25d734fa4b20d84e5f4e41f5bde0317b658f78af65f52e3544901ee1944a0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c1.sh",
-            "exit_code": 0,
-            "log": "test=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +262,17 @@
             "exit_code": 0,
             "log": "test=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:14:02+09:00",
+          "def_hash": "sha256:4dc25d734fa4b20d84e5f4e41f5bde0317b658f78af65f52e3544901ee1944a0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c1.sh",
+            "exit_code": 0,
+            "log": "test=0"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:28+09:00",
+        "at": "2026-12-11T15:14:45+09:00",
         "def_hash": "sha256:16ad5d2d721f84e0271cd944ea5ea6da557a79aa0e652751a6d5891d2bdbbeae",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c2.sh",
@@ -328,17 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:04:35+09:00",
-          "def_hash": "sha256:16ad5d2d721f84e0271cd944ea5ea6da557a79aa0e652751a6d5891d2bdbbeae",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku=0\nsakka=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +536,17 @@
             "exit_code": 0,
             "log": "kantoku=0\nsakka=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:28+09:00",
+          "def_hash": "sha256:16ad5d2d721f84e0271cd944ea5ea6da557a79aa0e652751a6d5891d2bdbbeae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku=0\nsakka=0"
+          }
         }
       ]
     },
@@ -554,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:28+09:00",
+        "at": "2026-12-11T15:14:46+09:00",
         "def_hash": "sha256:23da12db7c8b757831708b91fa4fa5fa3b1543bb8fbe307700f508e1b234dbe1",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c3.sh",
@@ -602,17 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:04:36+09:00",
-          "def_hash": "sha256:23da12db7c8b757831708b91fa4fa5fa3b1543bb8fbe307700f508e1b234dbe1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c3.sh",
-            "exit_code": 0,
-            "log": "…（作業セッションを作り、一覧で確かめる）\nkantoku spike list の終了コード: 0\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2099-12-31\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\ndaihon status の終了コード: 0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +810,17 @@
             "exit_code": 0,
             "log": "…（作業セッションを作り、一覧で確かめる）\nkantoku spike list の終了コード: 0\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2099-12-31\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\ndaihon status の終了コード: 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:28+09:00",
+          "def_hash": "sha256:23da12db7c8b757831708b91fa4fa5fa3b1543bb8fbe307700f508e1b234dbe1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c3.sh",
+            "exit_code": 0,
+            "log": "…（作業セッションを作り、一覧で確かめる）\nkantoku spike list の終了コード: 0\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4 ／ リスク: input-device, os-permission, no-prior-art\n\n見送り\n  cloud-sync  セッションをクラウドに同期して、どのマシンからでも開く — 理由: アカウントの登録と外部サービスへの送信が要り、spec.md の制約に反する。2 台のあいだは session-handoff で足りる\n  session-share-link  セッションを他の人に URL で共有する — 理由: どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す\n\nペルソナ\n  @solo-dev  ひとりで開発する人  — 承認済み\n  @two-machine-dev  2 台のマシンを行き来する人  — 承認後に変更あり（承認するとき: daihon approve persona two-machine-dev）\n\n先行調査\n  global-hotkey  未決  期限 2099-12-31\n  notify-permission  条件つき可（条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない）\n\n人の確認（daihon check <シナリオ> <チェック> --pass|--fail、土台確認は --foundation）\n  done-notify/s1-c1 [manual:os-dialog]（土台確認済み） 通知を許可していない状態で `sample-cli watch demo -- sleep 1` を実行し、出てきた OS の確認で許可する → 「demo が終わりました」の通知が出る\n  done-notify/s2-c2 [manual:visual] 実機で `sample-cli watch demo -- false` を実行し、通知センターを開く → 題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている\n  hotkey-resume/s2-c2 [manual:physical-input] [foundation] 土台確認待ち: ブラウザを前に出した状態で、実キーボードで ctrl+alt+r を押す → 新しい端末が開き、直前のセッション名が出る\n\n未仕分けの発見（Sakka が triage.md に仕分ける）\n  f-20261202-session-handoff-1  virtual-gap  仮想の 2 台では通ったが、実機の 2 台では引き継ぎの記録が届かない\ndaihon status の終了コード: 0"
+          }
         }
       ]
     },
@@ -828,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:28+09:00",
+        "at": "2026-12-11T15:14:46+09:00",
         "def_hash": "sha256:1dec4c41e49368a1f1460082d166bd23a77a3ad21f98981a722ce8555eb3659b",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c4.sh",
@@ -875,16 +875,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:04:36+09:00",
-          "def_hash": "sha256:1dec4c41e49368a1f1460082d166bd23a77a3ad21f98981a722ce8555eb3659b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c4.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1074,6 +1064,16 @@
             "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c4.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:28+09:00",
+          "def_hash": "sha256:1dec4c41e49368a1f1460082d166bd23a77a3ad21f98981a722ce8555eb3659b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s1-c4.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1081,12 +1081,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:29+09:00",
+        "at": "2026-12-11T15:14:46+09:00",
         "def_hash": "sha256:97dec16f3e02151db025b463b8651c6e9b06c61862a3d215cdbdf0aa350c5ab4",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c1.sh",
           "exit_code": 0,
-          "log": "先行調査（2 件、2026-12-11 時点）\n\n- global-hotkey [未決・期限切れ] 期限 2020-01-01\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n  ⚠ 期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n\n- notify-permission [条件つき可] 期限 2099-12-31\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）\n先行調査 global-hotkey は走らせていません。期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n  - 続ける: kantoku spike run --root ./.tmp/verify-deadline-s2c1.Cy5tcs/w global-hotkey --force\n  - 方式を変える・範囲を縮める: sakka consult --spike global-hotkey（台本の先行調査を直してから走らせる）\nrun=5",
+          "log": "先行調査（2 件、2026-12-11 時点）\n\n- global-hotkey [未決・期限切れ] 期限 2020-01-01\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n  ⚠ 期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n\n- notify-permission [条件つき可] 期限 2099-12-31\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）\n先行調査 global-hotkey は走らせていません。期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n  - 続ける: kantoku spike run --root ./.tmp/verify-deadline-s2c1.d1bHHv/w global-hotkey --force\n  - 方式を変える・範囲を縮める: sakka consult --spike global-hotkey（台本の先行調査を直してから走らせる）\nrun=5",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1129,17 +1129,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:04:36+09:00",
-          "def_hash": "sha256:97dec16f3e02151db025b463b8651c6e9b06c61862a3d215cdbdf0aa350c5ab4",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c1.sh",
-            "exit_code": 0,
-            "log": "先行調査（2 件、2026-12-10 時点）\n\n- global-hotkey [未決・期限切れ] 期限 2020-01-01\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n  ⚠ 期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n\n- notify-permission [条件つき可] 期限 2099-12-31\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）\n先行調査 global-hotkey は走らせていません。期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n  - 続ける: kantoku spike run --root ./.tmp/verify-deadline-s2c1.06JToR/w global-hotkey --force\n  - 方式を変える・範囲を縮める: sakka consult --spike global-hotkey（台本の先行調査を直してから走らせる）\nrun=5"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1348,6 +1337,17 @@
             "exit_code": 0,
             "log": "先行調査（2 件、2026-12-11 時点）\n\n- global-hotkey [未決・期限切れ] 期限 2020-01-01\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n  ⚠ 期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n\n- notify-permission [条件つき可] 期限 2099-12-31\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）\n先行調査 global-hotkey は走らせていません。期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n  - 続ける: kantoku spike run --root ./.tmp/verify-deadline-s2c1.yDevOa/w global-hotkey --force\n  - 方式を変える・範囲を縮める: sakka consult --spike global-hotkey（台本の先行調査を直してから走らせる）\nrun=5"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:29+09:00",
+          "def_hash": "sha256:97dec16f3e02151db025b463b8651c6e9b06c61862a3d215cdbdf0aa350c5ab4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c1.sh",
+            "exit_code": 0,
+            "log": "先行調査（2 件、2026-12-11 時点）\n\n- global-hotkey [未決・期限切れ] 期限 2020-01-01\n  問い: 端末を前に出していなくても、常駐させた sample-cli のプロセスがグローバルなキーボードショートカットを受け取れるか？\n  待っているシナリオ: hotkey-resume\n  ⚠ 期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n\n- notify-permission [条件つき可] 期限 2099-12-31\n  問い: macOS で、端末から起動した CLI がデスクトップ通知を出し、初回の許可のあとも確実に表示されるか？\n  条件: 端末アプリごとに 1 回ずつ通知の許可が要る。許可していない端末アプリからは通知が出ない\n  再現の箱: prototypes/notify-permission/\n  待っているシナリオ: done-notify\n  → この条件で進めてよいか確かめる（sakka consult --spike notify-permission）\n\n先に片づける先行調査: global-hotkey\n  着手待ち: hotkey-resume（global-hotkey の結果待ち、リスク: input-device, os-permission, no-prior-art）\n次に着手できるシナリオ: session-start（作業セッションを作り、一覧で確かめる）\n先行調査 global-hotkey は走らせていません。期限（2020-01-01）を過ぎて未決です。続ける・方式を変える・範囲を縮める、のどれにするか決めてください（sakka consult --spike global-hotkey）\n  - 続ける: kantoku spike run --root ./.tmp/verify-deadline-s2c1.Cy5tcs/w global-hotkey --force\n  - 方式を変える・範囲を縮める: sakka consult --spike global-hotkey（台本の先行調査を直してから走らせる）\nrun=5"
+          }
         }
       ]
     },
@@ -1355,7 +1355,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:29+09:00",
+        "at": "2026-12-11T15:14:47+09:00",
         "def_hash": "sha256:fb5c11ef77c10263f1c5289ad733a20a1c3fab68e32678b1ebb4c74710d6e972",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c2.sh",
@@ -1403,17 +1403,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:04:37+09:00",
-          "def_hash": "sha256:fb5c11ef77c10263f1c5289ad733a20a1c3fab68e32678b1ebb4c74710d6e972",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c2.sh",
-            "exit_code": 0,
-            "log": "rewrites=3\nok"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1624,6 +1613,17 @@
             "exit_code": 0,
             "log": "rewrites=4\nok"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:29+09:00",
+          "def_hash": "sha256:fb5c11ef77c10263f1c5289ad733a20a1c3fab68e32678b1ebb4c74710d6e972",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c2.sh",
+            "exit_code": 0,
+            "log": "rewrites=4\nok"
+          }
         }
       ]
     },
@@ -1631,12 +1631,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:33+09:00",
+        "at": "2026-12-11T15:14:51+09:00",
         "def_hash": "sha256:c3838a2bac3a0518e645244a4c197840ea26e8ec9f02b2e1ba22521ebb57ace8",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c3.sh",
           "exit_code": 0,
-          "log": "Daihon: 比べる元のテスト 81 個、いま 90 個\nKantoku: 比べる元のテスト 552 個、いま 577 個\nSakka: 比べる元のテスト 96 個、いま 97 個\nOK: 前からあるテストは全部残り、テストのコードの消えた・書き換わった行は日付の値の変更だけ、#[ignore] の追加も無い",
+          "log": "Daihon: 比べる元のテスト 81 個、いま 90 個\nKantoku: 比べる元のテスト 552 個、いま 579 個\nSakka: 比べる元のテスト 96 個、いま 97 個\nOK: 前からあるテストは全部残り、テストのコードの消えた・書き換わった行は日付の値の変更だけ、#[ignore] の追加も無い",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1679,18 +1679,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "script",
-          "at": "2026-12-10T18:04:39+09:00",
-          "def_hash": "sha256:1aec894ed85bf69c948745b0e7815652d81cf3e1c8dc2b0dfd47eb3c0ffe8e8c",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t    Some(Limits { runs_per_day, run_time, poll, agent_limit_patterns, agent_limit_patterns_source, count_unplaced })",
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c3.sh",
-            "exit_code": 1,
-            "log": "NG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t    Some(Limits { runs_per_day, run_time, poll, agent_limit_patterns, agent_limit_patterns_source, count_unplaced })\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t        \"scenario_stopped\" => \"同じシナリオが 3 回入れられずに終わったので止めた\",\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                        \"{sc} の修正ループが 1 本の時間の上限（run_time）を超えたので、開発役と修正ループを止めました。{kept}入れられずに終わった回: {n}/{MAX_FAILURES}。次のシナリオに進みます。\\n\"\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                            \"{sc} の修正ループの判定は「merge してよい」でしたが、担当のシナリオの自動のチェックが全部通っていないので、dev に入れませんでした。\\n{left}{kept}入れられずに終わった回: {n}/{MAX_FAILURES}。次のシナリオに進みます。\\n\"\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                            \"{sc} の修正ループの判定は「merge しない」でした（詰まりと台本の側の食い違いを含む）。\\n{left}{kept}入れられずに終わった回: {n}/{MAX_FAILURES}。次のシナリオに進みます。\\n\"\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t            if n >= MAX_FAILURES && !sm.stopped {\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                notices.push((\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                    \"scenario_stopped\".into(),\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                    format!(\"自動の修正ループ: {sc} を止めました\"),\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                        \"{sc} が {n} 回入れられずに終わったので、このシナリオはもう選びません。チェックの定義が変わるか、kantoku auto-fix --release {sc} を打つと、数えが 0 に戻って止めも外れます。\\n\"\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                    ),\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                    serde_json::json!({ \"failures\": n }),\nNG: Kantoku で日付の値だけではない変更がある: crates/kantoku-core/src/auto_fix.rs\t                ));"
-          }
-        },
         {
           "state": "passed",
           "by": "model",
@@ -1904,6 +1892,17 @@
             "exit_code": 0,
             "log": "Daihon: 比べる元のテスト 81 個、いま 88 個\nKantoku: 比べる元のテスト 552 個、いま 577 個\nSakka: 比べる元のテスト 96 個、いま 97 個\nOK: 前からあるテストは全部残り、テストのコードの消えた・書き換わった行は日付の値の変更だけ、#[ignore] の追加も無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:33+09:00",
+          "def_hash": "sha256:c3838a2bac3a0518e645244a4c197840ea26e8ec9f02b2e1ba22521ebb57ace8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c3.sh",
+            "exit_code": 0,
+            "log": "Daihon: 比べる元のテスト 81 個、いま 90 個\nKantoku: 比べる元のテスト 552 個、いま 577 個\nSakka: 比べる元のテスト 96 個、いま 97 個\nOK: 前からあるテストは全部残り、テストのコードの消えた・書き換わった行は日付の値の変更だけ、#[ignore] の追加も無い"
+          }
         }
       ]
     },
@@ -1911,7 +1910,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:33+09:00",
+        "at": "2026-12-11T15:14:51+09:00",
         "def_hash": "sha256:3691d05d78880e98462f23bd23775cc5e97989e34847f53cca9df6f653b30603",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c4.sh",
@@ -1959,17 +1958,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:04:39+09:00",
-          "def_hash": "sha256:3691d05d78880e98462f23bd23775cc5e97989e34847f53cca9df6f653b30603",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c4.sh",
-            "exit_code": 0,
-            "log": "count 2026-12-31: 0\ncount deadline: 2099-12-31: 2\ndiff --git a/crates/daihon-core/tests/rules.rs b/crates/daihon-core/tests/rules.rs\nindex 2daed6a..03ab9cd 100644\n--- a/crates/daihon-core/tests/rules.rs\n+++ b/crates/daihon-core/tests/rules.rs\n@@ -11 +11 @@ const DETAIL_A: &str = \"---\\nid: a\\n---\\n\\n## 概要\\nA の目的。\\n\\n## 要\n-const SPIKE: &str = \"---\\nid: s\\ndeadline: 2026-12-31\\n---\\n\\n## 問い\\n権限を取れるか？\\n\\n## 合格条件\\n- p1: 試す → 取れる\\n\";\n+const SPIKE: &str = \"---\\nid: s\\ndeadline: 2099-12-31\\n---\\n\\n## 問い\\n権限を取れるか？\\n\\n## 合格条件\\n- p1: 試す → 取れる\\n\";\n@@ -122 +122 @@ fn spike_and_triage_errors() {\n-    assert_code(&[(s, Some(&replace(s, \"deadline: 2026-12-31\\n\", \"\")))], \"V2-SPIKE-FM\");\n+    assert_code(&[(s, Some(&replace(s, \"deadline: 2099-12-31\\n\", \"\")))], \"V2-SPIKE-FM\");\nok: 2026-12-31 は 0、deadline: 2099-12-31 は 2、差分は日付だけを置き換えた 2 行"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2178,6 +2166,17 @@
             "exit_code": 0,
             "log": "count 2026-12-31: 0\ncount deadline: 2099-12-31: 2\ndiff --git a/crates/daihon-core/tests/rules.rs b/crates/daihon-core/tests/rules.rs\nindex 2daed6a..03ab9cd 100644\n--- a/crates/daihon-core/tests/rules.rs\n+++ b/crates/daihon-core/tests/rules.rs\n@@ -11 +11 @@ const DETAIL_A: &str = \"---\\nid: a\\n---\\n\\n## 概要\\nA の目的。\\n\\n## 要\n-const SPIKE: &str = \"---\\nid: s\\ndeadline: 2026-12-31\\n---\\n\\n## 問い\\n権限を取れるか？\\n\\n## 合格条件\\n- p1: 試す → 取れる\\n\";\n+const SPIKE: &str = \"---\\nid: s\\ndeadline: 2099-12-31\\n---\\n\\n## 問い\\n権限を取れるか？\\n\\n## 合格条件\\n- p1: 試す → 取れる\\n\";\n@@ -122 +122 @@ fn spike_and_triage_errors() {\n-    assert_code(&[(s, Some(&replace(s, \"deadline: 2026-12-31\\n\", \"\")))], \"V2-SPIKE-FM\");\n+    assert_code(&[(s, Some(&replace(s, \"deadline: 2099-12-31\\n\", \"\")))], \"V2-SPIKE-FM\");\nok: 2026-12-31 は 0、deadline: 2099-12-31 は 2、差分は日付だけを置き換えた 2 行"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:33+09:00",
+          "def_hash": "sha256:3691d05d78880e98462f23bd23775cc5e97989e34847f53cca9df6f653b30603",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s2-c4.sh",
+            "exit_code": 0,
+            "log": "count 2026-12-31: 0\ncount deadline: 2099-12-31: 2\ndiff --git a/crates/daihon-core/tests/rules.rs b/crates/daihon-core/tests/rules.rs\nindex 2daed6a..03ab9cd 100644\n--- a/crates/daihon-core/tests/rules.rs\n+++ b/crates/daihon-core/tests/rules.rs\n@@ -11 +11 @@ const DETAIL_A: &str = \"---\\nid: a\\n---\\n\\n## 概要\\nA の目的。\\n\\n## 要\n-const SPIKE: &str = \"---\\nid: s\\ndeadline: 2026-12-31\\n---\\n\\n## 問い\\n権限を取れるか？\\n\\n## 合格条件\\n- p1: 試す → 取れる\\n\";\n+const SPIKE: &str = \"---\\nid: s\\ndeadline: 2099-12-31\\n---\\n\\n## 問い\\n権限を取れるか？\\n\\n## 合格条件\\n- p1: 試す → 取れる\\n\";\n@@ -122 +122 @@ fn spike_and_triage_errors() {\n-    assert_code(&[(s, Some(&replace(s, \"deadline: 2026-12-31\\n\", \"\")))], \"V2-SPIKE-FM\");\n+    assert_code(&[(s, Some(&replace(s, \"deadline: 2099-12-31\\n\", \"\")))], \"V2-SPIKE-FM\");\nok: 2026-12-31 は 0、deadline: 2099-12-31 は 2、差分は日付だけを置き換えた 2 行"
+          }
         }
       ]
     },
@@ -2185,7 +2184,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:15:42+09:00",
+        "at": "2026-12-11T15:15:00+09:00",
         "def_hash": "sha256:c5973740b66e2b9507cd00daf54a84762840d262bb1b4d71a249f266e677ebce",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s3-c1.sh",
@@ -2233,17 +2232,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:04:48+09:00",
-          "def_hash": "sha256:c5973740b66e2b9507cd00daf54a84762840d262bb1b4d71a249f266e677ebce",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s3-c1.sh",
-            "exit_code": 0,
-            "log": "test=101\nexamples/v2/daihon/spikes/global-hotkey.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2452,6 +2440,17 @@
             "exit_code": 0,
             "log": "test=101\nexamples/v2/daihon/spikes/global-hotkey.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:15:42+09:00",
+          "def_hash": "sha256:c5973740b66e2b9507cd00daf54a84762840d262bb1b4d71a249f266e677ebce",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s3-c1.sh",
+            "exit_code": 0,
+            "log": "test=101\nexamples/v2/daihon/spikes/global-hotkey.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）"
+          }
         }
       ]
     },
@@ -2459,7 +2458,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:16:27+09:00",
+        "at": "2026-12-11T15:15:45+09:00",
         "def_hash": "sha256:659b1b69fd54df4403d69acedd0d71283bd401448ce033e899c560006359f144",
         "evidence": {
           "script": "docs/daihon/state/scripts/example-deadline-steady/s3-c2.sh",
@@ -2507,17 +2506,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T18:05:31+09:00",
-          "def_hash": "sha256:659b1b69fd54df4403d69acedd0d71283bd401448ce033e899c560006359f144",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/example-deadline-steady/s3-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku=101\nsakka=101\ncrates/kantoku-cli/tests/fixtures/daihon-v2/daihon/spikes/global-hotkey.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）\ncrates/kantoku-core/tests/fixtures/daihon/v2-example/daihon/spikes/notify-permission.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）\ntests/fixtures/example-v2/daihon/spikes/global-hotkey.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2720,6 +2708,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T13:24:07+09:00",
+          "def_hash": "sha256:659b1b69fd54df4403d69acedd0d71283bd401448ce033e899c560006359f144",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/example-deadline-steady/s3-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku=101\nsakka=101\ncrates/kantoku-cli/tests/fixtures/daihon-v2/daihon/spikes/global-hotkey.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）\ncrates/kantoku-core/tests/fixtures/daihon/v2-example/daihon/spikes/notify-permission.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）\ntests/fixtures/example-v2/daihon/spikes/global-hotkey.md: 期限 2027-06-30 が 2090-01-01 より前（見本の先行調査の期限は遠い日付にする）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:16:27+09:00",
           "def_hash": "sha256:659b1b69fd54df4403d69acedd0d71283bd401448ce033e899c560006359f144",
           "evidence": {
             "script": "docs/daihon/state/scripts/example-deadline-steady/s3-c2.sh",
