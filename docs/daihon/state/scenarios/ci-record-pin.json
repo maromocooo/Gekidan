@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T05:03:40+09:00",
+        "at": "2026-12-12T06:23:19+09:00",
         "def_hash": "sha256:888d5b8fd9e04bf25940c4b8a326d225e95852fdf5e8dfda559adbfa409469f3",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T02:11:59+09:00",
-          "def_hash": "sha256:888d5b8fd9e04bf25940c4b8a326d225e95852fdf5e8dfda559adbfa409469f3",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: git -C Daihon grep -q run_checked 8ed1f124d5fe3215bc8ce579a2a837191463eb36 -- crates/daihon-core の終了コードが 1（その commit の daihon-core に run_checked が無い）（強いモデルの所見: 2 つの rev は同じ 8ed1f12 で、cat-file と merge-base は 0 だが、git grep -q run_checked はその commit の crates/daihon-core で終了コード 1（run_checked は Daihon の HEAD 1591b3a にしかなく、指す先が CI の記録の入る前のまま））",
-            "script": "docs/daihon/state/scripts/ci-record-pin/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: git -C Daihon grep -q run_checked 8ed1f124d5fe3215bc8ce579a2a837191463eb36 -- crates/daihon-core の終了コードが 1（その commit の daihon-core に run_checked が無い）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +263,17 @@
             "exit_code": 0,
             "log": "OK: rev=1591b3ad512b8b05fa775fc3246a9fb76a5f0fc4 は 2 つで同じで、3 つのコマンドがどれも 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T05:03:40+09:00",
+          "def_hash": "sha256:888d5b8fd9e04bf25940c4b8a326d225e95852fdf5e8dfda559adbfa409469f3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: rev=1591b3ad512b8b05fa775fc3246a9fb76a5f0fc4 は 2 つで同じで、3 つのコマンドがどれも 0"
+          }
         }
       ]
     },
@@ -283,7 +281,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T05:03:40+09:00",
+        "at": "2026-12-12T06:23:20+09:00",
         "def_hash": "sha256:fa6e5ec31afada373ba6c0ea4fd9c8391b454146bad678d42f806d4aa523f6f2",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s2-c1.sh",
@@ -331,19 +329,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T02:13:20+09:00",
-          "def_hash": "sha256:009deaaac9ce787a1bd5a109854245a6d8c5ebf0a59b1f286df7af08b3db522d",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: spikes.json の notify-permission の結果が可（go）でなく「open」（強いモデルの所見: 記録の 2 つと k=0・s=0 は通ったが、spikes.json の notify-permission が go でなく open（未決）で、prompt.txt の spike:notify-permission の行に「可」が無く、prompt.txt に ci-runs.json の V2-LAYOUT-UNKNOWN の警告と、仕様の表の V2-STATE-RECORD・V2-LAYOUT-UNKNOWN の行がある（指す先の Daihon の rev 8ed1f124 に run_checked が無い））",
-            "script": "docs/daihon/state/scripts/ci-record-pin/s2-c1.sh",
-            "exit_code": 1,
-            "log": "rec1=0\nrec2=0\nk=0\ns=0\nNG: spikes.json の notify-permission の結果が可（go）でなく「open」\nNG: prompt.txt の spike:notify-permission を含む行に「可」が無い:   - after: spike:notify-permission\nNG: prompt.txt に V2-STATE-RECORD がある: | `V2-STATE-RECORD` | エラー | `state`・`by` の値が未知、`by` ごとの必須の根拠がない、`failed` に `summary` がない、日時の形 |\nNG: prompt.txt に V2-LAYOUT-UNKNOWN がある:   - daihon/state/ci-runs.json: 警告 [V2-LAYOUT-UNKNOWN] この仕様にないファイルです"
-          }
-        },
         {
           "state": "passed",
           "by": "model",
@@ -554,6 +539,17 @@
             "exit_code": 0,
             "log": "rec1=0\nrec2=0\nk=0\ns=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T05:03:40+09:00",
+          "def_hash": "sha256:fa6e5ec31afada373ba6c0ea4fd9c8391b454146bad678d42f806d4aa523f6f2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s2-c1.sh",
+            "exit_code": 0,
+            "log": "rec1=0\nrec2=0\nk=0\ns=0"
+          }
         }
       ]
     },
@@ -561,7 +557,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T05:03:48+09:00",
+        "at": "2026-12-12T06:23:27+09:00",
         "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s3-c1.sh",
@@ -799,6 +795,16 @@
             "script": "docs/daihon/state/scripts/ci-record-pin/s3-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T05:03:48+09:00",
+          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s3-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -806,7 +812,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T05:04:17+09:00",
+        "at": "2026-12-12T06:23:56+09:00",
         "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s3-c2.sh",
@@ -1039,6 +1045,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T04:15:48+09:00",
+          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T05:04:17+09:00",
           "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
           "evidence": {
             "script": "docs/daihon/state/scripts/ci-record-pin/s3-c2.sh",
