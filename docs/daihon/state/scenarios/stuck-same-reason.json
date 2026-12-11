@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:17:37+09:00",
+        "at": "2026-12-11T15:16:54+09:00",
         "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
@@ -53,19 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-10T17:07:04+09:00",
-          "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: st1.json で session-handoff の failures が 2 でない（3）（強いモデルの所見: session-handoff は 3 回めで止まり（st1.json の failures=3、merge_blocked は止まるまでに 3 行、$T/calls は 3 行）、2 つめの merge_blocked の行と scenario_stopped の行に「同じ理由で 2 回め」も data.same_reason も data.previous_at も無い（--release のあとの 3 つめの行に「同じ理由」が無い点だけは期待どおり））",
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: st1.json で session-handoff の failures が 2 でない（3）\nNG: 止まるまでの data.reason が merge_blocked の行が 2 つでない（3 行）\nNG: 2 つめの merge_blocked の行に「同じ理由で 2 回め」が無い\nNG: 2 つめの merge_blocked の行の data.same_reason が true でない（なし）\nNG: 2 つめの merge_blocked の行の data.previous_at が時差つきの RFC 3339 の時刻でない（なし）\nNG: scenario_stopped の行に「同じ理由で 2 回め」が無い\nNG: scenario_stopped の行の data.same_reason が true でない（なし）\nNG: 止まったあとの $T/calls が 2 行でない（st1 の時点で 3 行）\nNG: 止まったあとの $T/calls が 2 行でない（デーモンを止めた時点で 3 行）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -256,6 +243,16 @@
             "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:17:37+09:00",
+          "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -263,7 +260,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:17:47+09:00",
+        "at": "2026-12-11T15:17:04+09:00",
         "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
@@ -310,19 +307,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-10T17:08:35+09:00",
-          "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 2 つめの merge_blocked の行に「同じ理由で 2 回め」が無い（強いモデルの所見: same_reason_stop を false にすると session-handoff は failures=3・stopped=true で止まり、merge_blocked の行は 3 つ、scenario_stopped の行は 1 つだったが、2 つめと 3 つめの merge_blocked の行に「同じ理由で 2 回め」「同じ理由で 3 回め」が無い（Kantoku のソースに same_reason の実装がまだ無い））",
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 2 つめの merge_blocked の行に「同じ理由で 2 回め」が無い\nNG: 3 つめの merge_blocked の行に「同じ理由で 3 回め」が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -513,6 +497,16 @@
             "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:17:47+09:00",
+          "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -520,7 +514,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:18:24+09:00",
+        "at": "2026-12-11T15:17:41+09:00",
         "def_hash": "sha256:7cd7263cf4178d26e8e242fef6bbd018b368b5c35d090663097b3d034fa92f43",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
@@ -758,6 +752,16 @@
             "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:18:24+09:00",
+          "def_hash": "sha256:7cd7263cf4178d26e8e242fef6bbd018b368b5c35d090663097b3d034fa92f43",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -765,7 +769,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T14:18:25+09:00",
+        "at": "2026-12-11T15:17:41+09:00",
         "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
@@ -998,6 +1002,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T13:26:03+09:00",
+          "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T14:18:25+09:00",
           "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
           "evidence": {
             "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
