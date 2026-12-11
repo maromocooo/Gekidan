@@ -5,39 +5,42 @@ id: kantoku-prompt-not-arg
 ## 概要
 Kantoku は、組み込みのエージェント（Claude Code・Codex・agy）を起こすとき、頼みの全文を 1 つの引数に載せている。Linux は大きすぎる引数 1 つを断るので、頼みが大きくなると、修正ループの開発役、先行調査、通し稽古、見張りの強いモデル、とりまとめの作業役、アプリのモデル（Codex・agy のとき）を起こせなくなる（Gekidan の Issue #92）。いまの頼みはふつう 5〜30KB で、このリポジトリの修正ループでいちばん大きい頼みは 84,481 バイト。まだ届いていないが、シナリオの要件と手順、落ちた再実行用スクリプトの全文、貼られた頼みが重なれば届きうるし、大きさを止めるものは無い。macOS にはこの上限が無いので、手元では気づけない。
 Sakka の同じ問題（#91）は、指示を小分けのファイルで渡す形で直した。Kantoku も、どの OS でも全文を 1 つの引数に載せない形にし、大きくなりかけたら落ちる確かめを足す。
-渡し方（標準入力か、小分けのファイルと短い文か）は、CLI が実際にどう受け取れるかを先行調査で手元で確かめてから、オーナーが選ぶ（オーナーの言葉）。選ぶまで、この行は作り始めない。
+渡し方は、先行調査で CLI の受け取り方を手元で確かめたうえで、オーナーが標準入力に決めた（2026-12-11）。Kantoku の起動はどれも非対話なので、頼みの全文を標準入力で渡せる。作業フォルダにファイルを置かないので、片づけも要らない。agy だけは、標準入力で読むと書いてあるのが 1 行 1 つの JSON の形だけなので、頼みをその 1 行に包んで渡す。codex と agy は本物の CLI では確かめていないので、そう README に書く。
 
 ## 要件
 - r1: 組み込みのエージェント（claude・codex・agy）を起こすどの道でも（修正ループの開発役、先行調査の強いモデル、通し稽古、見張りの強いモデル、とりまとめの作業役、アプリのモデルが codex・agy のとき）、頼みの全文をどの引数にも載せない。どの OS でも同じ。渡す引数 1 つの大きさは 16384 バイト以下で、頼みが 131072 バイトを大きく超えても大きくならない
-- r2: 頼みの全文は、標準入力か、作業フォルダの `.kantoku/prompts/` の下に置いたファイル（引数の短い文がその場所を言う）で届く。どちらにするか（標準入力、分けたファイルと短い文、大きさで切り替える）は、先行調査 kantoku-agent-prompt-input の結果を見てオーナーが選ぶ。選んだら、Sakka がこの要件を選んだ形に書き直す。台本や頼みが大きくなっても、同じ形で動く
-- r3: ファイルで渡すときは、#91 の Sakka の形（A2）にそろえる: 1 つ 32768 バイト以下に行の途中で切らずに分け、名前の順が読む順、各ファイルの最後の行に `n/N` の印を置き、短い文は、名前の順に読むことと、最後の行に印が見えなければ続きを読むことを言う。エージェントが終わったら（失敗の終了コードでも、時間切れでも）、その回に置いたファイルとフォルダを消す。置いたファイルは、作業フォルダの変わったファイルとして扱わない
+- r2: 頼みの全文は標準入力で届く（オーナーが選んだ形 A）。claude は `-p` の頼みの引数を付けずに、標準入力の全文を頼みとして読ませる。codex は `exec` の頼みの位置に `-` を置き、標準入力から読ませる。agy は `--input-format stream-json` と `--output-format stream-json` を付け、頼みの全文を中身に持つ 1 つのメッセージを 1 行の JSON（NDJSON）にして標準入力に書く（行は 1 つだけ。agy の答えは今までどおり stream-json で読む）。どのエージェントも、書き終えたら標準入力を閉じる。台本や頼みが大きくなっても、同じ形で動く。作業フォルダにファイルを置かない
 - r4: 頼みの中身（Kantoku が組み立てる文）、答えの読み方、エージェントに渡す環境変数（作業エージェントの目印 `DAIHON_AGENT`、`DAIHON_INTERNAL_RUN` など）、`--add-dir` や画像の渡し方は今までどおり。自分で決めたコマンド（`cmd:`）の決まり（頼みを標準入力で渡し、同じ中身のファイルの場所を `KANTOKU_PROMPT_FILE` で渡す）、判定モデル、調べ役、アプリのモデルが claude のときの渡し方は変えない
 - r5: Kantoku の `kantoku-core` の `cargo test` に、名前に `arg_size` を含むテストがあり、claude・codex・agy の組み込みの起動と、アプリのモデルの codex・agy の起動のそれぞれに、200000 バイトを超える頼みを渡して組み立てたコマンドの引数 1 つずつを、テストの中で決めた線（16384 バイト）と比べ、頼みの中身がどの引数にも入っていないことも見て、外れると落ちる。テストに OS で分ける所は無く、Linux の CI でも同じに回る
-- r6: Kantoku の README（英語と日本語）に、組み込みのエージェントへの頼みは引数で渡さないことと、その渡し方が書いてあり、codex と agy の起動は本物の CLI で確かめていないことが書いてある。英語の README にはひらがなとカタカナを書かない
-- r7: 前からある Kantoku のテストのうち、頼みが最後の引数にあることを見ていた所（組み込みの起動とアプリのモデルの起動の組み立て）は、新しい渡し方を見るように書き換えてよい。テストを消さない。飛ばす印を付けない。ほかの assert は変えない。開発役は、書き換えたテストの名前と本数を作業の報告に書く
+- r6: Kantoku の README（英語と日本語）に、組み込みのエージェントへの頼みは引数で渡さず、標準入力で渡すこと（agy は 1 行の JSON に包むこと）が書いてあり、codex と agy の起動は本物の CLI で確かめていないことが書いてある。英語の README にはひらがなとカタカナを書かない
+- r7: 作る側への決まり: 前からあるテストのコード（`tests/` の下のファイル、`#[cfg(test)]` の `mod` の中、`#[test]` の関数の中）の行を、消さない・書き換えない（守りのチェック example-deadline-steady の s2-c3 と script-start-busy-retry の s3-c2 が見ている）。前からある組み立ての関数（`ClaudeWorkerRunner::command` など、頼みを最後の引数に置いた形を返すもの）とそのテスト（`cli_commands_match_spec` など）が通ったままになる作りにする。たとえば、組み立てた形から、起こす直前に頼みを引数から外して標準入力に移す口を足し、本番で起こすときはどれもその口を通す。大きさを見るテスト（r5）は、その口を通した、本番で起こす直前の形を見る。前からあるテストが通らなくなる作りになりそうなら、書き換えずに止まって、テストの名前を作業の報告に書く
+- r8: 大きな頼みを標準入力に書くあいだに、エージェントの出力を読む側が止まらない（書くのと読むのを別々に進め、パイプが詰まって両方が待ち合うことがない）。エージェントが標準入力を読み切らずに終わっても（失敗の終了コード、時間切れ、すぐ終わる偽のエージェント）、Kantoku は止まらず、今までどおりの終わり方（時間切れなら時間切れ）をする
 
 ## ステップ
 
 ### Step 1: 頼みが大きくても、引数は小さく、全文は引数の外で届く
-- [auto] s1-c1: リポジトリのルートで `ROOT=$(pwd); T=$(mktemp -d "$ROOT/.tmp/try-kpa.XXXXXX"); export KANTOKU_STATE_DIR="$T/s" KANTOKU_DB_PATH="$T/k.db" KANTOKU_STRONG_MODEL=none PATH="$T/bin:$ROOT/Daihon/examples/sample-project:$ROOT/.tools/bin:$PATH"` とする。エージェントの名前（`claude`・`codex`・`agy`）ごとに、`cp -R Daihon/examples/v2 "$T/w-<名前>"` で見本を写し、写しの `daihon/scenarios/session-handoff.md` の `## 要件` の最後の要件の行の直後に、``- pad-0001: ふくらませるための要件 0001`` の形の行を `pad-0001` から `pad-3000` まで足して、写しの中で `git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` を打つ。偽の `claude`・`codex`・`agy` を `$T/bin/` に置く（どれも実行権限つきの `sh`。第 1 引数が `--version` なら `0.0.0 (fake)` を出して 0 で終わる。それ以外は、`$T/calls-<名前>` に 1 行足し、受け取った引数を 1 つずつ `$T/args-<名前>/` の別のファイルに書き、`DAIHON_AGENT` と `DAIHON_INTERNAL_RUN` の値を `$T/env-<名前>` に書き、標準入力を `$T/stdin-<名前>` に写し、今いるフォルダに `.kantoku/prompts` があればまるごと `$T/snap-<名前>/` に写して、0 で終わる）。名前ごとに、写しの中で `kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker <名前> --json < /dev/null > "$T/out-<名前>.json"` を 1 回ずつ実行する（終了コードは問わない） → 3 つの名前とも `$T/calls-<名前>` が 1 行以上ある。どの名前の引数のファイルも、1 つ 16384 バイト以下（`wc -c`）で、どれにも `pad-3000` が無い。名前ごとに、`$T/stdin-<名前>` と `$T/snap-<名前>/` の下のファイルを合わせた中に `pad-0001` と `pad-3000` があり、合わせた大きさが 131072 バイトより大きい。どの名前の `$T/env-<名前>` にも `kantoku-developer` と `1` がある。3 回のあと、どの写しにも `.kantoku/prompts` の下にファイルもフォルダも残っておらず（フォルダが無いか、`find "$T/w-<名前>/.kantoku/prompts" -mindepth 1` が何も出さない）、写しの `git status --porcelain` に `.kantoku/prompts` を含む行が無い
-  - covers: r1, r2, r3, r4
-  - title: 頼みが大きくても、3 つのエージェントとも引数は小さく、全文は引数の外で届いて、あとに残らない
+- [auto] s1-c1: リポジトリのルートで `ROOT=$(pwd); T=$(mktemp -d "$ROOT/.tmp/try-kpa.XXXXXX"); export KANTOKU_STATE_DIR="$T/s" KANTOKU_DB_PATH="$T/k.db" KANTOKU_STRONG_MODEL=none PATH="$T/bin:$ROOT/Daihon/examples/sample-project:$ROOT/.tools/bin:$PATH"` とする。エージェントの名前（`claude`・`codex`・`agy`）ごとに、`cp -R Daihon/examples/v2 "$T/w-<名前>"` で見本を写し、写しの `daihon/scenarios/session-handoff.md` の `## 要件` の最後の要件の行の直後に、``- pad-0001: ふくらませるための要件 0001`` の形の行を `pad-0001` から `pad-3000` まで足して、写しの中で `git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base` を打つ。偽の `claude`・`codex`・`agy` を `$T/bin/` に置く（どれも実行権限つきの `sh`。第 1 引数が `--version` なら `0.0.0 (fake)` を出して 0 で終わる。それ以外は、`$T/calls-<名前>` に 1 行足し、受け取った引数を 1 つずつ `$T/args-<名前>/` の別のファイルに書き、`DAIHON_AGENT` と `DAIHON_INTERNAL_RUN` の値を `$T/env-<名前>` に書き、標準入力を最後まで `$T/stdin-<名前>` に写して、0 で終わる）。名前ごとに、写しの中で `kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker <名前> --json < /dev/null > "$T/out-<名前>.json"` を 1 回ずつ実行する（終了コードは問わない。Kantoku が自分の標準入力でなく、エージェントの標準入力に頼みを書くことを見るため、Kantoku の標準入力は空にする） → 3 つの名前とも `$T/calls-<名前>` が 1 行以上ある。どの名前の引数のファイルも、1 つ 16384 バイト以下（`wc -c`）で、どれにも `pad-0001` も `pad-3000` も無い。名前ごとに、`$T/stdin-<名前>` に `pad-0001` と `pad-3000` があり、大きさが 131072 バイトより大きい。`codex` の引数のファイルのどれか 1 つの中身がちょうど `-`。`agy` の引数に、`--input-format` のすぐあとの `stream-json` と、`--output-format` のすぐあとの `stream-json` があり、`$T/stdin-agy` はちょうど 1 行（`wc -l` が `1`）で、`jq -e . "$T/stdin-agy"` が終了コード 0。どの名前の `$T/env-<名前>` にも `kantoku-developer` と `1` がある。3 回のあと、どの写しの `git status --porcelain` にも `.kantoku/prompts` を含む行が無い
+  - covers: r1, r2, r4
+  - title: 頼みが大きくても、3 つのエージェントとも引数は小さく、全文は標準入力で届く
+- [auto] s1-c3: リポジトリのルートで s1-c1 と同じ準備をする。ただし偽の `claude` だけを置き、それは `--version` のほかは、`$T/calls-claude` に 1 行足し、標準入力の頭の 10 バイトだけを `head -c 10 > "$T/head-claude"` で読んで、残りを読まずに 0 で終わるものにする。`claude` の写しの中で、`kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker claude --json < /dev/null > "$T/out-head.json" &` で起こし、1 秒おきに最大 60 秒、`kill -0` でそのプロセスが終わったかを見る（60 秒で終わらなければ `kill` して落ちたとする） → 60 秒のうちにプロセスが終わる。`$T/calls-claude` が 1 行以上あり、`$T/head-claude` が空でなく 10 バイト（`wc -c` が `10`）
+  - covers: r2, r8
+  - title: エージェントが頼みを読み切らずに終わっても、修正ループは止まらずに終わる
 - [auto] s1-c2: リポジトリのルートで s1-c1 と同じ準備をし（偽のエージェントは置かなくてよい）、受け取った引数の数を `$T/argc.txt` に、標準入力を `$T/cmd-stdin.txt` に書き、`$KANTOKU_PROMPT_FILE` の中身を `$T/cmd-file.txt` に写して 0 で終わる代役 `$T/agent.sh` を作る。`claude` の写しの中で `kantoku fix --scenario session-handoff --yes --no-model --max-retries 1 --worker "cmd:sh $T/agent.sh" --json < /dev/null > "$T/out-cmd.json"` を実行する（終了コードは問わない） → `$T/argc.txt` が `0`。`$T/cmd-stdin.txt` に `pad-3000` があり、`cmp "$T/cmd-stdin.txt" "$T/cmd-file.txt"` が終了コード 0（自分で決めたコマンドの渡し方は今までどおり）
   - covers: r4
   - title: 自分で決めたコマンドには、今までどおり標準入力とファイルで全文が届く
 
 ### Step 2: 大きさを見るテストが、全文を引数に戻すと落ちる
-- [auto] s2-c1: リポジトリのルートで、`Kantoku/` の中で `cargo test --locked -p kantoku-core arg_size` を実行する。続けて `W=$(mktemp -d)` に `Kantoku/` を `target/` と `node_modules/` を除いて 2 つ写し（`$W/k1`・`$W/k2`）、`$W/k1` では `crates/kantoku-core/src/workers/runner.rs` の claude の起動を組み立てる所で、返すコマンドの最後に頼みの全文を 1 つの引数として足す 1 か所の変更をし、`$W/k2` では `crates/kantoku-core/src/llm/cli.rs` の codex の起動を組み立てる所で、同じく頼みの全文を最後の引数として足す 1 か所の変更をして、それぞれの写しの中で `CARGO_TARGET_DIR="$W/target" cargo test --locked -p kantoku-core arg_size` を実行する → 1 つめは終了コード 0 で、出力の `test result: ok` の行のどれかが 1 以上の `passed` を持つ。`$W/k1` と `$W/k2` の回は、どちらも終了コードが 0 でなく、出力に名前に `arg_size` を含むテストの `FAILED` の行がある。名前に `arg_size` を含むテストの関数の直前の属性の行に `cfg(` が無い
+- [auto] s2-c1: リポジトリのルートで、`Kantoku/` の中で `cargo test --locked -p kantoku-core arg_size` を実行する。続けて `W=$(mktemp -d)` に `Kantoku/` を `target/` と `node_modules/` を除いて 2 つ写し（`$W/k1`・`$W/k2`）、`$W/k1` では、修正ループの開発役の claude を本番で起こす直前のコマンド（`crates/kantoku-core/src/workers/` の下の、r7 の口を通したあとの形）の引数の最後に、頼みの全文を 1 つの引数として足す 1 か所の変更をし、`$W/k2` では、アプリのモデルの codex を本番で起こす直前のコマンド（`crates/kantoku-core/src/llm/` の下）の引数の最後に、同じく頼みの全文を足す 1 か所の変更をして、それぞれの写しの中で `CARGO_TARGET_DIR="$W/target" cargo test --locked -p kantoku-core arg_size` を実行する → 1 つめは終了コード 0 で、出力の `test result: ok` の行のどれかが 1 以上の `passed` を持つ。`$W/k1` と `$W/k2` の回は、どちらも終了コードが 0 でなく、出力に名前に `arg_size` を含むテストの `FAILED` の行がある。名前に `arg_size` を含むテストの関数の直前の属性の行に `cfg(` が無い
   - covers: r1, r5
   - title: 組み込みの起動とアプリのモデルの起動のどちらかで全文を引数に戻すと、大きさを見るテストが落ちる
-- [auto] s2-c2: リポジトリのルートで、`git -C Kantoku show da96ed0:crates/kantoku-core/src/workers/runner.rs` と `git -C Kantoku show da96ed0:crates/kantoku-core/src/llm/cli.rs` の `#[test]` の付いた関数の名前を取り出して、今の 2 つのファイルの `#[test]` の付いた関数の名前と比べ、`git -C Kantoku diff da96ed0 -- crates/kantoku-core/src/workers/runner.rs crates/kantoku-core/src/llm/cli.rs` の中のテストの変更を読み、`grep -rn '#\[ignore' Kantoku/crates` を実行する → da96ed0 の 2 つのファイルにあったテストの名前が、今の 2 つのファイルに全部ある。前からあるテストの中で変わった所は、頼みが最後の引数にあることを見ていた所（新しい渡し方を見るように変えた所）だけで、assert の行を消しただけの所や、落ちても通るようにした所が無い。grep の出す行は `before_rusqlite_upgrade.rs` の 1 行だけ
+- [auto] s2-c2: リポジトリのルートで、`git -C Kantoku show da96ed0:crates/kantoku-core/src/workers/runner.rs` と `git -C Kantoku show da96ed0:crates/kantoku-core/src/llm/cli.rs` の `#[test]` の付いた関数の名前を取り出して、今の 2 つのファイルの `#[test]` の付いた関数の名前と比べ、`git -C Kantoku diff da96ed0 -- crates/kantoku-core/src/workers/runner.rs crates/kantoku-core/src/llm/cli.rs` のうち、テストのコードの行（`#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは da96ed0 のファイルで決める）を読み、`grep -rn '#\[ignore' Kantoku/crates` を実行する → da96ed0 の 2 つのファイルにあったテストの名前が、今の 2 つのファイルに全部ある。テストのコードで消えた・書き換わった行が無い（`cli_commands_match_spec` の頼みの位置を見る assert もそのまま）。grep の出す行は `before_rusqlite_upgrade.rs` の 1 行だけ
   - covers: r7
-  - title: 前からある起動のテストは減らず、頼みの位置を見ていた所だけが変わっている
+  - title: 前からある起動のテストは減らず、書き換わっていない
 
 ### Step 3: README で渡し方と確かめていないことが分かる
-- [auto] s3-c1: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` を読み、`grep -nP '[\x{3040}-\x{30FF}]' Kantoku/README.md; echo "grep=$?"` を実行する → どちらの README にも、組み込みのエージェント（claude・codex・agy）への頼みは引数で渡さないことと、その渡し方（標準入力か `.kantoku/prompts/` のファイルか、選んだほう）が書いてあり、codex と agy の起動は本物の CLI で確かめていないことが書いてある。grep は 1 行も出さずに `grep=1`
+- [auto] s3-c1: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` を読み、`grep -nP '[\x{3040}-\x{30FF}]' Kantoku/README.md; echo "grep=$?"` を実行する → どちらの README にも、組み込みのエージェント（claude・codex・agy）への頼みは引数で渡さず、標準入力で渡すこと（英語の README では `stdin` か `standard input` の語）と、agy では 1 行の JSON に包むこと（`stream-json` の語）が書いてあり、codex と agy の起動は本物の CLI で確かめていないことが書いてある。grep は 1 行も出さずに `grep=1`
   - covers: r6
-  - title: README で、頼みを引数で渡さないことと、codex と agy は確かめていないことが読める
+  - title: README で、頼みを標準入力で渡すことと、codex と agy は確かめていないことが読める
 
 ## メモ
 - **頼み**（2026-12-11 の 8 時台。とりまとめ役の依頼。事実はとりまとめ役が確かめ、Issue #92 に同じ中身を書いたもの）: 順 8 の最初として、#92 を直す行を作れる形で書く。再発を止めるテスト（組み込みのエージェントを起こすときの引数 1 つずつが、決めた線より小さいこと。どの OS でも同じに回る）も、同じ行か続く行に。
@@ -49,10 +52,19 @@ Sakka の同じ問題（#91）は、指示を小分けのファイルで渡す�
 - **ファイルの置き場を `.kantoku/prompts/` にした**（Sakka の判断）: Kantoku の実行時の置き場（`.kantoku/`）の下で、エージェントの作業フォルダの中なので、どのエージェントも読む道具で読める。今の `cmd:` の `KANTOKU_PROMPT_FILE` は OS の一時フォルダに置いているが、組み込みのエージェントは作業フォルダの外を読めないことがあるので、そこにはそろえない（`cmd:` の決まりは変えない。r4）。
 - **線は Sakka と同じ 16384 バイト**（Sakka の判断）: 引数に残るのは旗と短い文と場所だけなので、十分小さい。Linux の上限（131072 バイト）の 8 分の 1 で、上限に近づく前に落ちる。
 - **codex と agy**: この行のチェックは偽のエージェントで見る。本物の codex と agy で確かめられないのは、オーナーが 12/10 に #91 で認めた形と同じく README に書く（r6。この行にも当てはめるのは Sakka の読み）。
-- **前からあるテストの書き換え**（r7）: #91 の Sakka の行で、オーナーが同じ 4 つの条件で認めた形にならった（Sakka の判断）。書き換えたテストは修正ループの締めの一覧に出るので、デーモンは自分で dev に入れず、オーナーがページで判断する。
-- **直す前に落ちること**: s1-c1 は、直す前はどの OS でも、最後の引数が頼みの全文（131072 バイトより大きく、`pad-3000` を含む）なので落ちる。s2-c1 は、直す前は `arg_size` のテストが無いので落ちる。s3-c1 は、直す前の README に書いていないので落ちる。s1-c2 と s2-c2 は前からの決まりを守るチェックで、直す前でも通る。
+- **前からあるテストの書き換え**（r7）: 前の回は、#91 の Sakka の行にならって、頼みの位置を見ていたテストの書き換えを許していた（Sakka の判断。オーナーの言葉ではなかった）。2026-12-11 の 18 時ごろの回で、書き換えない形に直した（下の「渡し方を A にした回」）。
+- **直す前に落ちること**: s1-c1 は、直す前はどの OS でも、最後の引数が頼みの全文（131072 バイトより大きく、`pad-3000` を含む）で、標準入力には何も届かないので落ちる。s1-c3 は、直す前はエージェントの標準入力に何も届かず、`$T/head-claude` が空なので落ちる。s2-c1 は、直す前は `arg_size` のテストが無いので落ちる。s3-c1 は、直す前の README に書いていないので落ちる。s1-c2 と s2-c2 は前からの決まりを守るチェックで、直す前でも通る。
+- **渡し方を A にした回**（2026-12-11 の 18 時ごろ。とりまとめ役の依頼。オーナーの言葉は本人の言葉を、とりまとめ役が取り次いだもの）:
+  - オーナーの言葉: 「A（標準入力）にします。」A は、先行調査 kantoku-agent-prompt-input の A（頼みの全文を標準入力で渡す。claude は本物で通った。codex はヘルプに「頼みを省くか `-` で標準入力から読む」とある。agy はヘルプで標準入力に触れているのが `--input-format stream-json` だけ）。
+  - r2 を A の形に書き直した。r3（分けたファイルの形）は A では要らないので消し、id は使い回さない。標準入力に大きな頼みを書くときの詰まりと、読み切らずに終わるエージェントの扱いを r8 にした（Sakka の判断。パイプの詰まりは、大きな頼みを標準入力で渡すときにだけ起きる不具合のため）。チェックは s1-c1・s2-c1・s2-c2・s3-c1 を書き直し、s1-c3 を足した。
+  - agy の包み方（Sakka の判断。オーナーが A を選んだときの条件として先行調査の結果に書いてあった形）: agy だけ、頼みの全文を 1 行の JSON に包んで `--input-format stream-json` で渡す。agy の起動はもう `--output-format stream-json` で答えを読んでいるので、答えの読み方は変わらない。JSON の中の形（メッセージのキー）は本物の agy で確かめていないので、チェックは「1 行で、JSON として読める」までにとどめた。本物で違えば、README の「確かめていない」のとおり、agy の行を直す（別の行）。
+  - codex・agy を「確かめていない」と README に書く形は、前の回のメモのとおり（オーナーが 12/10 に #91 で認めた形。この行にも当てはめるのは Sakka の読み）。
+  - 前からあるテストは書き換えない（r7）: 今の `cli_commands_match_spec`（`workers/runner.rs`）と `llm/cli.rs` のテストは、組み立ての関数が頼みを最後の引数に置いた形を返すことを見ている。そのまま A にすると、これらの assert の行を書き換えることになり、守りのチェック（example-deadline-steady の s2-c3〔テストのコードの行は日付のほか消えない・書き換わらない〕と script-start-busy-retry の s3-c2〔assert の行を消さない〕）が落ちて、判定が「merge しない」になる。とりまとめ役の前提「前からあるテストの行は、書き換えない」にも合わない。そこで、組み立ての関数はそのままにして、起こす直前に頼みを引数から標準入力へ移す口を足し、本番はその口を通す形にした（Sakka の案）。大きさを見るテスト（r5）と s2-c1 の変異は、その口を通したあとの形を見るので、直しの証拠になる。
+  - 聞きたいこと（答えが来るまでは、お勧めで書いた）: Q-d 前からある起動のテストの扱い: (1) 書き換えず、起こす直前に移す口を足す（いまの書き方）【お勧め: 守りのチェックを緩めずに済み、門を通る側が門の条件を変えない】／(2) 頼みの位置を見ていた assert だけを書き換えてよいとし、守りのチェック 2 つに、example-deadline-steady のときと同じく名指しの例外を足す（組み立ての関数とテストが本番の形と一致して読みやすい。例外は、書き換える行が決まってから Sakka が書く）。
+- **先行調査の発見を仕分けた**: `f-20261211-kantoku-agent-prompt-input-1`（条件つき可）は、オーナーが A を選び、条件（codex・agy は確かめていない、Linux では試していない、agy だけ包み方が変わる）を要件 r2・r6 に入れたので、[applied] で仕分けた。
 - **使う人**: solo-dev（修正ループや見張りを Linux の機械でも回す場面。頼みが大きくなったときに止まらない）。P1 は、Linux で回すときに、いつかは修正ループが黙って起こせなくなる不具合なので（順 8 の最初、とりまとめ役の依頼）。
 - **リスクフラグ**: `third-party-app`（他社の CLI の受け取り方に頼る）だけが当たる。ほかの条件（OS の権限、入力デバイス、実機、2 台、数値目標、先例なし）はどれも当たらない。
 
 ## 変更の要約
 - 2026-12-11: 頼みを引数に載せずに起こす行を、確かめ方とテストつきで書いた
+- 2026-12-11: 渡し方を標準入力に決め、agy は 1 行の JSON に包み、前からあるテストは書き換えない形にした

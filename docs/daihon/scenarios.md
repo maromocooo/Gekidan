@@ -61,6 +61,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
 2026-12-11（8 時台）: 順 8 の最初として、Kantoku が組み込みのエージェントに頼みの全文を 1 つの引数で渡している問題（Gekidan の Issue #92）を直す行 kantoku-prompt-not-arg を、グループ「順 8」に詳細つきで足した（とりまとめ役の依頼。オーナーの言葉は詳細のメモにそのまま写した）。渡し方はオーナーの言葉どおり、先行調査 kantoku-agent-prompt-input で CLI の受け取り方を確かめてからオーナーが選ぶ。再発を止めるテストは同じ行に入れた。あわせて、残っていた詰まりの発見 2 つを仕分けた（どちらも台本は変えない）。
 2026-12-11（9 時台）: 順 8 の続きとして、小さな 3 本（status-spike-decisions・brief-changed-ids・view-daemon-card-words）に詳細を書き、Issue #75 を直す行 fix-tool-unknown-blocks と Issue #74 の残りを直す行 stuck-id-steady を、グループ「順 8」に詳細つきで足した（とりまとめ役の依頼）。作る順は一覧の並びのとおり（3 本 → fix-tool-unknown-blocks → stuck-id-steady）で、1 本ずつ修正ループを回す。fix-tool-unknown-blocks で期待が変わる前からあるチェック 3 つ（fix-tool-fresh の s2-c2、gekidan-outside-source の s1-c1、gekidan-build-info の s2-c2）を直した。くわしくはメモの「順 8（小さな 3 本と #75・#74）」。
 2026-12-11（午後）: オーナーの「自律の線」を受けて、開発役が前からある文書を変えただけの直しをデーモンが判断を待たずに dev に入れる行 daemon-merge-doc-edits を、グループ「順 8」に 1 行だけ（詳細なし）足した（とりまとめ役の依頼）。分かれ目は質問 5 つにしてメモの「順 8（文書だけの直しを聞かずに入れる）」に書いた。答えが来てから詳細を書く。
+2026-12-11（18 時台）: オーナーの答えを受けて、順 8 の 3 本に詳細を書き、own-scripts-no-mac-tools を直した（とりまとめ役の依頼）。worker-confine-project（切り替えを入れ、既定は今までどおり）を順 8 の先頭に上げ、kantoku-prompt-not-arg を標準入力の形に書き直し、daemon-merge-doc-edits（文書だけの直しと足しただけのテストを聞かずに入れる）の詳細を書いた。既定が変わって成り立たなくなる前からあるチェック 6 つ（daemon-auto-merge の s2-c1〜s2-c5、decision-merge-baseline の s1-c1）に、今までどおり聞く設定を足した。own-scripts-no-mac-tools は、browser-view から決まった置き場所の Gekidan も外す形にし、(2) の数を出した（browser-view のチェックの文は、まだ直していない）。仕分けていない発見 4 つを仕分けた。くわしくはメモの「順 8（オーナーの答え。12/11 の 18 時台）」。
 
 ## シナリオ
 
@@ -454,12 +455,12 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - after: spike-run-commit, watch-while-editing
 
 ### 順 8
-- `kantoku-prompt-not-arg` [P1] @solo-dev: 修正ループや見張りの頼みが大きくなっても、Linux でも Kantoku が組み込みのエージェントを起こせる
-  - risk: third-party-app
-  - after: spike:kantoku-agent-prompt-input, sakka-prompt-in-file, ci-catch-failure
 - `worker-confine-project` [P1] @solo-dev: 開発役と先行調査のモデルが、起動の指定でプロジェクトのフォルダの中に閉じ込められ、外を読めない
   - risk: third-party-app
   - after: spike:agent-confine-project
+- `kantoku-prompt-not-arg` [P1] @solo-dev: 修正ループや見張りの頼みが大きくなっても、Linux でも Kantoku が組み込みのエージェントを起こせる
+  - risk: third-party-app
+  - after: spike:kantoku-agent-prompt-input, sakka-prompt-in-file, ci-catch-failure
 - `fix-tool-unknown-blocks` [P1] @solo-dev: 道具をいまのソースと比べられないときも、修正ループは merge しないと出し、作り直してから出し直す
   - after: fix-verdict-all-auto, daemon-fix-rebuild
 - `stuck-id-steady` [P2] @solo-dev: 落ち続ける行の詰まりの知らせが見張りのたびに新しく数えられず、修正ループの見張り直しにも抑えた 1 行が出る
@@ -867,3 +868,11 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
     - Q4 聞かずに入れたときに残すもの: (1) デーモンの知らせに 1 行（入れた行、dev に入れた commit、文書ごとの足した・消した行の数）を出し、`kantoku daemon status` にも直近のものを出す。差分は commit から git で読む【お勧め: 手元の 2 か所で足り、ページを足さなければ 2 台をまたがない】／(2) (1) に加えて、ページの「前回見たときからの変更」にも読むだけの項目として出す（ボタンは無し）／(3) (2) に加えて、ページに「あとで読む」カードを出す。
     - Q5 締めの一覧のほかの 4 つ（今回足した・変えたチェックのうち着手前から通っていたもの、修正ループの前からあった変更、git の動き、いまのソースと違うか比べられない道具）: (1) 今までどおり判断待ち【お勧め: どれも直しや判定を信じてよいかの知らせで、文書の中身の話ではない。道具が違う・比べられないは daemon-fix-rebuild と fix-tool-unknown-blocks が作り直しで扱う】／(2) どれかも聞かずに入れる（そのときは別の行にする）。
   - 別のプロジェクトの中身（製品、行の名前、ファイルの名前）は書いていない。
+  - 2026-12-11（18 時台）: Q1〜Q5 にオーナーの答えが出た（下の「順 8（オーナーの答え。12/11 の 18 時台）」）。
+- 順 8（オーナーの答え。12/11 の 18 時台）: とりまとめ役の依頼。オーナーの言葉は本人の言葉を、とりまとめ役が取り次いだもの（代理の答えではない）。各詳細のメモにそのまま写した。
+  - daemon-merge-doc-edits: Q1〜Q5 は全部 1（Q3 は条件を 1 つ足す）。詳細を書いた。既定が変わるので、`notes.md` を書き足す偽の開発役で判断待ちを作っていた前からあるチェック 6 つ（daemon-auto-merge の s2-c1〜s2-c5、decision-merge-baseline の s1-c1）に、写しの `.daihon.toml` の `[auto_merge]` の `doc_edits = false` を足した（期待は変えていない。直す前でも直したあとでも通る。6 つは検証待ちに戻る）。リスクフラグは前のまま当たらない（ページに出さないので 2 台をまたがない）。
+  - kantoku-prompt-not-arg: オーナーが A（標準入力）を選んだ。r2 を A の形に、r3（分けたファイル）を消して r8（標準入力の詰まり）を足し、チェックを直した。前の回は、頼みの位置を見ていた前からあるテストの書き換えを許していたが（Sakka の判断だった）、とりまとめ役の前提「前からあるテストの行は、書き換えない」と守りのチェック 2 つ（example-deadline-steady の s2-c3、script-start-busy-retry の s3-c2）に合わないので、書き換えずに、起こす直前に頼みを標準入力へ移す口を足す形にした（r7。Sakka の案。聞きたいこと Q-d）。発見 `f-20261211-kantoku-agent-prompt-input-1` を仕分けた。
+  - worker-confine-project: オーナーはとりまとめ役のお勧めのとおり（切り替えを入れ、既定は `off`。まず Gekidan と別のプロジェクトで付ける。一時の場所の穴は README に書く。閉じ込められないエージェントは「閉じていません」と出して動かし、設定で起こさないを選べる）。詳細を書き、順 8 の先頭に上げた（オーナー「順を上げてかまいません」。とりまとめ役はこの行を最初に作り、kantoku-prompt-not-arg を続けて作る。after では縛らない）。Gekidan で付けるのに要ること（だれが何を置くか）は詳細のメモ。仮決め H（先行調査の作り方）はオーナーが追認した。発見 `f-20261211-agent-confine-project-1` を仕分けた。
+  - own-scripts-no-mac-tools: (1) まとめる → browser-view から `~/Gekidan` も外す要件とチェックを足した。(2) の数を詳細のメモに出した（この行だけなら browser-view の 29 個で 40 分〜1 時間。own-check-gekidan-target は済んでいて足す数は 0。台本全体の `~/Gekidan` も外すなら 198 個で 4 時間 20 分〜6 時間 40 分）。browser-view のチェックの文は、オーナーが (2) を決めるまで直さない。止まっている発見 2 つ（この行と portable-scripts）は、前と同じ決定で仕分けた。
+  - 聞きたいこと（各詳細のメモ。答えが来るまでは、お勧めで書いた）: daemon-merge-doc-edits の Q-a（印の無い止め方）・Q-b（消した文書）・Q-c（聞く文書の一覧を外せるか）、kantoku-prompt-not-arg の Q-d（前からあるテストの扱い）、worker-confine-project の Q-e（起こしたあとに閉じたことを確かめるか）・Q-f（設定の値が読めないとき）、own-scripts-no-mac-tools の Q-g（(2) の決め方）。
+  - 4 本とも v0.2.1 には入れない。別のプロジェクトの中身は書いていない。
