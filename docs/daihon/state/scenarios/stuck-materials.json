@@ -6,9 +6,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:08:55+09:00",
+        "at": "2026-12-11T21:58:05+09:00",
         "def_hash": "sha256:8a0986948c56844596e1e1a54d07594c4d18a54aa683ce5bae28628ea9b37115",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-materials/s1-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -53,30 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-10T19:08:56+09:00",
-          "def_hash": "sha256:8a0986948c56844596e1e1a54d07594c4d18a54aa683ce5bae28628ea9b37115",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: .kantoku/auto-fix/runs/ の .json がちょうど 2 つでない（0 個: ）（強いモデルの所見: daily_limit まで 2 本回ったが、.kantoku/auto-fix/ には fix.json（session-start、merge blocked）と fix.log しかなく、runs/ に回ごとの .json が 1 つも無い（Kantoku のソースにも auto-fix/runs を書く処理が無い））",
-            "script": "docs/daihon/state/scripts/stuck-materials/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: .kantoku/auto-fix/runs/ の .json がちょうど 2 つでない（0 個: ）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T19:26:13+09:00",
-          "def_hash": "sha256:8a0986948c56844596e1e1a54d07594c4d18a54aa683ce5bae28628ea9b37115",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/stuck-materials/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -256,6 +233,28 @@
             "script": "docs/daihon/state/scripts/stuck-materials/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:08:55+09:00",
+          "def_hash": "sha256:8a0986948c56844596e1e1a54d07594c4d18a54aa683ce5bae28628ea9b37115",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-materials/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:41:50+09:00",
+          "def_hash": "sha256:8a0986948c56844596e1e1a54d07594c4d18a54aa683ce5bae28628ea9b37115",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kantoku fix --enqueue session-start が失敗した: kantoku: 台本を開けません（$TMPDIR/tmp.CtDtzgQLeK/w）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません",
+            "script": "docs/daihon/state/scripts/stuck-materials/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: kantoku fix --enqueue session-start が失敗した: kantoku: 台本を開けません（$TMPDIR/tmp.CtDtzgQLeK/w）: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません"
+          }
         }
       ]
     },
@@ -263,9 +262,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:09:02+09:00",
+        "at": "2026-12-11T21:58:20+09:00",
         "def_hash": "sha256:71f3946ca56fb04c3b42364333eebf17df345efe6e686babcfbcabd1cab4c716",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-materials/s2-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -310,30 +310,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-10T19:11:00+09:00",
-          "def_hash": "sha256:71f3946ca56fb04c3b42364333eebf17df345efe6e686babcfbcabd1cab4c716",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kind が stuck で scenario が session-handoff の発見がちょうど 1 つでない（0 個）（強いモデルの所見: session-handoff は N=2 で止まったが、kind が stuck の発見は置かれず（0 個）、scenario_stopped の知らせに data.finding が無く、.kantoku/auto-fix/runs/ もできていない（Kantoku に stuck-materials の機能がまだ無い））",
-            "script": "docs/daihon/state/scripts/stuck-materials/s2-c1.sh",
-            "exit_code": 1,
-            "log": "NG: kind が stuck で scenario が session-handoff の発見がちょうど 1 つでない（0 個）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T19:26:27+09:00",
-          "def_hash": "sha256:71f3946ca56fb04c3b42364333eebf17df345efe6e686babcfbcabd1cab4c716",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/stuck-materials/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -513,6 +489,28 @@
             "script": "docs/daihon/state/scripts/stuck-materials/s2-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:09:02+09:00",
+          "def_hash": "sha256:71f3946ca56fb04c3b42364333eebf17df345efe6e686babcfbcabd1cab4c716",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-materials/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:43:25+09:00",
+          "def_hash": "sha256:71f3946ca56fb04c3b42364333eebf17df345efe6e686babcfbcabd1cab4c716",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: st.json から session-handoff の failures が取れない（なし）",
+            "script": "docs/daihon/state/scripts/stuck-materials/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: st.json から session-handoff の failures が取れない（なし）"
+          }
         }
       ]
     },
@@ -520,9 +518,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:09:11+09:00",
+        "at": "2026-12-11T21:58:36+09:00",
         "def_hash": "sha256:6465b7050f1a456a8af8eee4e01b917937ce8ae75e1b35d4f209951f9a58a330",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-materials/s2-c2.sh",
           "exit_code": 0,
           "originals": {
@@ -567,30 +566,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-10T19:13:07+09:00",
-          "def_hash": "sha256:6465b7050f1a456a8af8eee4e01b917937ce8ae75e1b35d4f209951f9a58a330",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kind が stuck で scenario が session-handoff の発見がちょうど 2 つでない（0 個）（強いモデルの所見: session-handoff は 2 回とも止まり、--release で数えも 0 に戻ったが、kind が stuck の発見は 0 個（2 つ要る）で、scenario_stopped の 2 行の data.finding はどちらも null、.kantoku/auto-fix/runs/ もできていない（kantoku の実行ファイルに kantoku_auto_fix_stopped が無く、まだ作られていない））",
-            "script": "docs/daihon/state/scripts/stuck-materials/s2-c2.sh",
-            "exit_code": 1,
-            "log": "NG: kind が stuck で scenario が session-handoff の発見がちょうど 2 つでない（0 個）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T19:26:44+09:00",
-          "def_hash": "sha256:6465b7050f1a456a8af8eee4e01b917937ce8ae75e1b35d4f209951f9a58a330",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/stuck-materials/s2-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -770,6 +745,28 @@
             "script": "docs/daihon/state/scripts/stuck-materials/s2-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:09:11+09:00",
+          "def_hash": "sha256:6465b7050f1a456a8af8eee4e01b917937ce8ae75e1b35d4f209951f9a58a330",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-materials/s2-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:44:57+09:00",
+          "def_hash": "sha256:6465b7050f1a456a8af8eee4e01b917937ce8ae75e1b35d4f209951f9a58a330",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 80 秒待っても session-handoff の stopped が true にならない（1 回め）",
+            "script": "docs/daihon/state/scripts/stuck-materials/s2-c2.sh",
+            "exit_code": 1,
+            "log": "NG: 80 秒待っても session-handoff の stopped が true にならない（1 回め）"
+          }
         }
       ]
     },
@@ -777,9 +774,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:09:20+09:00",
+        "at": "2026-12-11T21:58:54+09:00",
         "def_hash": "sha256:2bda6036406c0ce1def811199e56c6ae2624e6f553ddbe23c50ea0140399bbb5",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-materials/s3-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -824,30 +822,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-10T19:15:29+09:00",
-          "def_hash": "sha256:2bda6036406c0ce1def811199e56c6ae2624e6f553ddbe23c50ea0140399bbb5",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: kind が stuck で scenario が session-start で kantoku_auto_fix_stopped のある発見がちょうど 1 つでない（0 個）（強いモデルの所見: count_unplaced を true にすると session-start は約 10 秒で止まり scenario_stopped も出たが、kind が stuck で kantoku_auto_fix_stopped を持つ session-start の発見が 0 個で（data.finding も null、runs フォルダも無い）、.detail の unplaced の場所を確かめる前に落ちた）",
-            "script": "docs/daihon/state/scripts/stuck-materials/s3-c1.sh",
-            "exit_code": 1,
-            "log": "NG: kind が stuck で scenario が session-start で kantoku_auto_fix_stopped のある発見がちょうど 1 つでない（0 個）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T19:27:01+09:00",
-          "def_hash": "sha256:2bda6036406c0ce1def811199e56c6ae2624e6f553ddbe23c50ea0140399bbb5",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/stuck-materials/s3-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1026,6 +1000,28 @@
           "evidence": {
             "script": "docs/daihon/state/scripts/stuck-materials/s3-c1.sh",
             "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:09:20+09:00",
+          "def_hash": "sha256:2bda6036406c0ce1def811199e56c6ae2624e6f553ddbe23c50ea0140399bbb5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-materials/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:49:57+09:00",
+          "def_hash": "sha256:2bda6036406c0ce1def811199e56c6ae2624e6f553ddbe23c50ea0140399bbb5",
+          "evidence": {
+            "summary": "再実行用スクリプトが時間切れ（上限 300 秒）で止められて落ちた",
+            "script": "docs/daihon/state/scripts/stuck-materials/s3-c1.sh",
+            "exit_code": 124,
+            "log": "時間切れ（上限 300 秒）: Kantoku が再実行用スクリプトを止めた"
           }
         }
       ]

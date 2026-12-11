@@ -6,9 +6,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:04:12+09:00",
+        "at": "2026-12-11T21:49:09+09:00",
         "def_hash": "sha256:9dbf9f23b6f40e1c2228dd87f2a9414ba0d94364c76924a645a865df7bd19b0f",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -96,6 +97,28 @@
             "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:04:12+09:00",
+          "def_hash": "sha256:9dbf9f23b6f40e1c2228dd87f2a9414ba0d94364c76924a645a865df7bd19b0f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:35:20+09:00",
+          "def_hash": "sha256:9dbf9f23b6f40e1c2228dd87f2a9414ba0d94364c76924a645a865df7bd19b0f",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon view --serve が待ち受けない: エラー: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません",
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: daihon view --serve が待ち受けない: エラー: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません"
+          }
         }
       ]
     },
@@ -103,9 +126,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:04:12+09:00",
+        "at": "2026-12-11T21:49:10+09:00",
         "def_hash": "sha256:7330b34d58d4f2ee078c61217790efc8fed5d4df03f581ec141da6b76e8462e0",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c2.sh",
           "exit_code": 0,
           "originals": {
@@ -193,6 +217,28 @@
             "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:04:12+09:00",
+          "def_hash": "sha256:7330b34d58d4f2ee078c61217790efc8fed5d4df03f581ec141da6b76e8462e0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:35:20+09:00",
+          "def_hash": "sha256:7330b34d58d4f2ee078c61217790efc8fed5d4df03f581ec141da6b76e8462e0",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon view --out が失敗した: エラー: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません",
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: daihon view --out が失敗した: エラー: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません"
+          }
         }
       ]
     },
@@ -200,9 +246,10 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:04:13+09:00",
+        "at": "2026-12-11T21:49:10+09:00",
         "def_hash": "sha256:6392bdebc27663598271cd0bce2951d1c0e46a2d1303e536c5cf3bfe483554d0",
         "evidence": {
+          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c3.sh",
           "exit_code": 0,
           "log": "OK: 200 が返り、from が human の発見がちょうど 1 つで、choice が「dev に入れる」、answers が f-20261211-session-handoff-stuck-1",
@@ -282,6 +329,29 @@
             "exit_code": 0,
             "log": "OK: 200 が返り、from が human の発見がちょうど 1 つで、choice が「dev に入れる」、answers が f-20261211-session-handoff-stuck-1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:04:13+09:00",
+          "def_hash": "sha256:6392bdebc27663598271cd0bce2951d1c0e46a2d1303e536c5cf3bfe483554d0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 200 が返り、from が human の発見がちょうど 1 つで、choice が「dev に入れる」、answers が f-20261211-session-handoff-stuck-1"
+          }
+        },
+        {
+          "state": "failed",
+          "by": "script",
+          "at": "2026-12-11T20:35:21+09:00",
+          "def_hash": "sha256:6392bdebc27663598271cd0bce2951d1c0e46a2d1303e536c5cf3bfe483554d0",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: daihon view --serve が待ち受けない: エラー: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません",
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s1-c3.sh",
+            "exit_code": 1,
+            "log": "NG: daihon view --serve が待ち受けない: エラー: 台本が見つかりません: daihon/spec.md も scenarios/*.md もありません"
+          }
         }
       ]
     },
@@ -289,7 +359,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T19:04:13+09:00",
+        "at": "2026-12-11T21:49:11+09:00",
         "def_hash": "sha256:ad7bfbbd125a3d163905892f76b9d774565614f49df5f01a26d98e793815af27",
         "evidence": {
           "script": "docs/daihon/state/scripts/view-daemon-card-words/s2-c1.sh",
@@ -362,6 +432,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T15:13:06+09:00",
+          "def_hash": "sha256:ad7bfbbd125a3d163905892f76b9d774565614f49df5f01a26d98e793815af27",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T19:04:13+09:00",
+          "def_hash": "sha256:ad7bfbbd125a3d163905892f76b9d774565614f49df5f01a26d98e793815af27",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/view-daemon-card-words/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T20:35:21+09:00",
           "def_hash": "sha256:ad7bfbbd125a3d163905892f76b9d774565614f49df5f01a26d98e793815af27",
           "evidence": {
             "script": "docs/daihon/state/scripts/view-daemon-card-words/s2-c1.sh",
