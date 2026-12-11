@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-auto-merge/s1-c2
-# def-hash: sha256:05fc039a2d693a132840fdc4ca5d2f5451f1cdab5561107cdd2071ad1e84aa0b
+# def-hash: sha256:f4188d2fc35d005f62b8f6940a36678492bce2c0945e2d5aeaae510591e71016
 # 判定が merge しないで直しが残ったら、シナリオごとのブランチ（2 回目は -2）に残して dev の先頭に戻る。人の記録は commit に入らず残る
 set -u
 
@@ -13,10 +13,16 @@ if [ ! -x "${ROOT}/.tools/bin/kantoku" ] || [ ! -d "${ROOT}/Daihon/examples/v2" 
   echo "kantoku か Daihon/examples/v2 が無いので確かめられない"
   exit 77
 fi
+if [ -n "${DAIHON_AGENT:-}" ]; then
+  echo "目印 DAIHON_AGENT があると kantoku auto-fix の書き換えが受け付けられないので、この環境では確かめられない"
+  exit 77
+fi
 
 T="$(mktemp -d)"
 export KANTOKU_STATE_DIR="${T}/s" KANTOKU_DB_PATH="${T}/k.db" KANTOKU_STRONG_MODEL=none
 export PATH="${ROOT}/Daihon/examples/sample-project:${ROOT}/.tools/bin:${PATH}"
+# SAMPLE_CLI_FULL は付けない（試験台は "1" のときだけ全部ある状態になる）
+export SAMPLE_CLI_FULL=0
 
 cleanup() {
   kantoku daemon stop >/dev/null 2>&1 || true
@@ -46,8 +52,8 @@ cat > "${T}/noop.sh" <<NOOP
 echo call >> "${T}/calls"
 echo "KANTOKU_SUMMARY: 何も変えていない"
 NOOP
-# runs_per_day を 2 にする
-printf '%s\n' '{"runs_per_day":2,"run_time":"40s","poll":"1s"}' > "${T}/s/auto-fix.json"
+# runs_per_day を 2 にし、"same_reason_stop":false を足す
+printf '%s\n' '{"runs_per_day":2,"run_time":"40s","poll":"1s","same_reason_stop":false}' > "${T}/s/auto-fix.json"
 
 # commit のあとで、台本の外から人の記録が置かれたことに見立てる（commit しない）
 HF="f-20261206-human-keep-1.json"

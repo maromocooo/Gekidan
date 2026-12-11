@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-auto-merge/s2-c1
-# def-hash: sha256:7197b2e219f31d4672e16338af5571222516756dcc4999bb601eab251a8c543a
+# def-hash: sha256:d5c96c950335e017c5085a3a7f2dbe30ca8533e96fc1afd33d48e68fb3e36f98
 # 判定が merge してよいでも、開発役が前からある文書（notes.md）を変えたら入れずに、オーナーの判断待ち（3 つの選択肢つき）にする
 set -u
 
@@ -25,11 +25,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# 準備 B（準備 A の git init を -b dev にし、commit の前に user を設定する）。commit の前に notes.md を足す
+# 準備 B（準備 A の git init を -b dev にし、commit の前に user を設定する）。commit の前に notes.md を足し、.daihon.toml に [auto_merge] doc_edits = false を足す
 mkdir -p "${T}/s"
 cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
 printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
 printf '%s\n' '# notes' > "${T}/w/notes.md"
+# 文書だけの直しを今までどおり判断待ちにする（daemon-merge-doc-edits）
+printf '%s\n' '[auto_merge]' 'doc_edits = false' >> "${T}/w/.daihon.toml"
 cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
 # 準備 H（fix-verdict-all-auto の s2-c1）: 写しの session-handoff から s1-c1 を除く（commit の前に）
 H="${T}/h"; mkdir -p "${H}"
