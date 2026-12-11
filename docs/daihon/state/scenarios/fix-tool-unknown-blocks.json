@@ -6,10 +6,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T22:02:18+09:00",
+        "at": "2026-12-12T03:24:45+09:00",
         "def_hash": "sha256:2f2e355c25135b7cb24127de744f21f1800c10dd7523f8bbfd25666babfcfa9c",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s1-c1.sh",
           "exit_code": 0,
           "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルをいまのソースと比べられない: daihon。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、daihon の「比べられない」の行あり、見張り直しなし、JSON は merge=blocked・rechecked=false・tools=[{\"name\":\"daihon\",\"source_check\":\"unknown\"}]",
@@ -168,6 +167,29 @@
             "exit_code": 1,
             "log": "NG: 1 回目の準備に失敗\nawk: can't open file daihon/scenarios/session-handoff.md\n source line number 1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T22:02:18+09:00",
+          "def_hash": "sha256:2f2e355c25135b7cb24127de744f21f1800c10dd7523f8bbfd25666babfcfa9c",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルをいまのソースと比べられない: daihon。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、daihon の「比べられない」の行あり、見張り直しなし、JSON は merge=blocked・rechecked=false・tools=[{\"name\":\"daihon\",\"source_check\":\"unknown\"}]"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:36:35+09:00",
+          "def_hash": "sha256:2f2e355c25135b7cb24127de744f21f1800c10dd7523f8bbfd25666babfcfa9c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s1-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json なし 1、--json 付き 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルをいまのソースと比べられない: daihon。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、daihon の「比べられない」の行あり、見張り直しなし、JSON は merge=blocked・rechecked=false・tools=[{\"name\":\"daihon\",\"source_check\":\"unknown\"}]"
+          }
         }
       ]
     },
@@ -175,10 +197,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T22:02:26+09:00",
+        "at": "2026-12-12T03:24:49+09:00",
         "def_hash": "sha256:f39c01a91f0f970d4a8c8d2bd4614fec097b30dbd8ac2b7fd00a9bafbcbb51a2",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s1-c2.sh",
           "exit_code": 0,
           "log": "kantoku fix の終了コード: --json 付き 1、--json なし 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルをいまのソースと比べられない: gekidan。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、JSON は merge=\"blocked\"・rechecked=false・tools=[{\"name\":\"gekidan\",\"source_check\":\"unknown\"}]",
@@ -337,6 +358,29 @@
             "exit_code": 1,
             "log": "NG: 1 回目の準備に失敗\nawk: can't open file daihon/scenarios/session-handoff.md\n source line number 1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T22:02:26+09:00",
+          "def_hash": "sha256:f39c01a91f0f970d4a8c8d2bd4614fec097b30dbd8ac2b7fd00a9bafbcbb51a2",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json 付き 1、--json なし 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルをいまのソースと比べられない: gekidan。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、JSON は merge=\"blocked\"・rechecked=false・tools=[{\"name\":\"gekidan\",\"source_check\":\"unknown\"}]"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:36:39+09:00",
+          "def_hash": "sha256:f39c01a91f0f970d4a8c8d2bd4614fec097b30dbd8ac2b7fd00a9bafbcbb51a2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s1-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix の終了コード: --json 付き 1、--json なし 1\nok: 終了コード 1/1、最後の行は「判定: merge しない（道具の実行ファイルをいまのソースと比べられない: gekidan。古い道具で確かめた判定にしないため、台本全体は見張り直していない）」、JSON は merge=\"blocked\"・rechecked=false・tools=[{\"name\":\"gekidan\",\"source_check\":\"unknown\"}]"
+          }
         }
       ]
     },
@@ -344,10 +388,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T22:02:33+09:00",
+        "at": "2026-12-12T03:24:53+09:00",
         "def_hash": "sha256:7a5ed7680bb1078650816a8ed1fbf7843b90c3d8209222a423d5d0bf3377a0c8",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s2-c1.sh",
           "exit_code": 0,
           "log": "exit=0\nok: source は写しの外（daihon sakka kantoku）、exit=0、tools=[]、rechecked=true、merge=ok",
@@ -494,6 +537,29 @@
             "exit_code": 1,
             "log": "NG: 準備 H に失敗した\nawk: can't open file daihon/scenarios/session-handoff.md\n source line number 1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T22:02:33+09:00",
+          "def_hash": "sha256:7a5ed7680bb1078650816a8ed1fbf7843b90c3d8209222a423d5d0bf3377a0c8",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nok: source は写しの外（daihon sakka kantoku）、exit=0、tools=[]、rechecked=true、merge=ok"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:36:43+09:00",
+          "def_hash": "sha256:7a5ed7680bb1078650816a8ed1fbf7843b90c3d8209222a423d5d0bf3377a0c8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nok: source は写しの外（daihon sakka kantoku）、exit=0、tools=[]、rechecked=true、merge=ok"
+          }
         }
       ]
     },
@@ -501,10 +567,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T22:02:44+09:00",
+        "at": "2026-12-12T03:24:59+09:00",
         "def_hash": "sha256:3487fc2dd553c8ad443bf99134a020da5344a74b4165254d49d34b973c4aa04d",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s3-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -642,6 +707,27 @@
             "exit_code": 1,
             "log": "NG: 準備 H ができない\nawk: can't open file daihon/scenarios/session-handoff.md\n source line number 1"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T22:02:44+09:00",
+          "def_hash": "sha256:3487fc2dd553c8ad443bf99134a020da5344a74b4165254d49d34b973c4aa04d",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:36:49+09:00",
+          "def_hash": "sha256:3487fc2dd553c8ad443bf99134a020da5344a74b4165254d49d34b973c4aa04d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s3-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -649,10 +735,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T22:02:50+09:00",
+        "at": "2026-12-12T03:25:02+09:00",
         "def_hash": "sha256:bda3051624ce4b41092b90e0c09f37aafac61ad20840d1aeb5e23937e69ed7cb",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s3-c2.sh",
           "exit_code": 0,
           "originals": {
@@ -790,6 +875,27 @@
             "exit_code": 1,
             "log": "NG: .auto_fix.stopped.reason が tool_stale でない（なし）\nNG: .auto_fix.stopped.detail に daihon が無い（）\nNG: .auto_fix.stopped.detail に rebuild-tried-4e1 が無い（）\nNG: st.json で session-handoff の failures が 0 でない（なし）\nNG: calls がちょうど 1 行でない（0 行）\n--- st.json\n{\n  \"execution_mode\": \"in_app\",\n  \"supported\": true,\n  \"installed\": false,\n  \"running\": true,\n  \"pid\": 72493,\n  \"socket_path\": \"$TMPDIR/tmp.B3We3wRPtw/s/kantokud.sock\",\n  \"plist_path\": \"~/Library/LaunchAgents/com.kantoku.daemon.plist\",\n  \"log_path\": \"$TMPDIR/tmp.B3We3wRPtw/s/kantokud.log\",\n  \"binary_path\": \"./.tools/bin/kantoku\",\n  \"running_plans\": [],\n  \"last_error\": null,\n  \"stale_binary\": false,\n  \"daemon_binary_path\": \"./.tools/bin/kantoku\",\n  \"watches\": [],\n  \"auto_fix\": {\n    \"limits\": {\n      \"runs_per_day\": 5,\n      \"run_time\": \"40s\",\n      \"poll\": \"1s\",\n      \"agent_limit_patterns\": [\n        \"hit your limit\",\n        \"hit your session limit\",\n        \"hit your weekly limit\",\n        \"hit your usage limit\",\n        \"usage limit reached\",\n        \"usage_limit_reached\"\n      ],\n      \"agent_limit_patterns_source\": \"default\",\n      \"same_reason_stop\": true\n    },\n    \"day\": \"2026-12-11\",\n    \"runs_today\": 0,\n    \"stopped\": null,\n    \"repos\": [\n      {\n        \"root\": \"$TMPDIR/tmp.B3We3wRPtw/w\",\n        \"state\": \"idle\",\n        \"reason\": null,\n        \"running\": null,\n        \"last\": null,\n        \"scenarios\": [],\n        \"decisions\": []\n      }\n    ]\n  }\n}"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T22:02:50+09:00",
+          "def_hash": "sha256:bda3051624ce4b41092b90e0c09f37aafac61ad20840d1aeb5e23937e69ed7cb",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:36:52+09:00",
+          "def_hash": "sha256:bda3051624ce4b41092b90e0c09f37aafac61ad20840d1aeb5e23937e69ed7cb",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s3-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -797,7 +903,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T22:02:50+09:00",
+        "at": "2026-12-12T03:25:02+09:00",
         "def_hash": "sha256:18b5b05fe9cace7f3eaca1bb7eb53d4b2b13ccb4c08c4729f49075a5b0580118",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s4-c1.sh",
@@ -930,6 +1036,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T21:10:18+09:00",
+          "def_hash": "sha256:18b5b05fe9cace7f3eaca1bb7eb53d4b2b13ccb4c08c4729f49075a5b0580118",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s4-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T22:02:50+09:00",
+          "def_hash": "sha256:18b5b05fe9cace7f3eaca1bb7eb53d4b2b13ccb4c08c4729f49075a5b0580118",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s4-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:36:52+09:00",
           "def_hash": "sha256:18b5b05fe9cace7f3eaca1bb7eb53d4b2b13ccb4c08c4729f49075a5b0580118",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-tool-unknown-blocks/s4-c1.sh",

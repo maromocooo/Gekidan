@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # daihon-check: decision-merge-baseline/s1-c1
-# def-hash: sha256:dda13f21a065458e1297cee5f2acb0e5b4b4e5c3d9a7a6a714f32341dd3e9f85
-# daemon-auto-merge の s2-c1 と同じ準備（準備 H つき）に s2-c3 を足し、偽の強いモデルで s2-c3 のスクリプトを置かせて
+# def-hash: sha256:071b2ba5039b0a75f5a430a87b2381fff89f0ee37ee5471ae438e19a80ae7a7d
+# daemon-auto-merge の s2-c1 と同じ準備（準備 H と、.daihon.toml の [auto_merge] doc_edits = false つき）に s2-c3 を足し、偽の強いモデルで s2-c3 のスクリプトを置かせて
 # 記録だけ除いてから、1 回目の判断待ちをページ（ポート 18821）の「dev に入れる」で受け入れる。
 # 続けて s2-c4 を足して置かせ、記録を落ちたものに書き換えて順番待ちに入れ、2 回目をデーモンで回し、
 # 前の回で通った s2-c3 で判断待ちにならず dev に入ることを確かめる。
@@ -44,11 +44,13 @@ trap 'exit 1' INT TERM
 
 st_json() { kantoku daemon status --json 2>/dev/null; }
 
-# ---- 準備（daemon-auto-merge の s2-c1 と同じ。commit の前に準備 H と s2-c3 の行）
+# ---- 準備（daemon-auto-merge の s2-c1 と同じ。.daihon.toml に [auto_merge] doc_edits = false。commit の前に準備 H と s2-c3 の行）
 mkdir -p "${T}/s"
 cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
 printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
 printf '%s\n' '# notes' > "${T}/w/notes.md"
+# 文書だけの直しを今までどおり判断待ちにする（daemon-merge-doc-edits）
+printf '%s\n' '[auto_merge]' 'doc_edits = false' >> "${T}/w/.daihon.toml"
 cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
 H="${T}/h"; mkdir -p "${H}"
 awk '/^- \[auto\] s1-c1:/{skip=1;next} skip&&/^  - /{next} {skip=0;print}' daihon/scenarios/session-handoff.md > "${H}/sh.md" && cp "${H}/sh.md" daihon/scenarios/session-handoff.md && jq 'del(.checks["s1-c1"])' daihon/state/scenarios/session-handoff.json > "${H}/sh.json" && cp "${H}/sh.json" daihon/state/scenarios/session-handoff.json && rm -f daihon/state/scripts/session-handoff/s1-c1.sh || { echo "NG: 準備 H ができない"; exit 1; }

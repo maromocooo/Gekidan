@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-auto-merge/s2-c3
-# def-hash: sha256:1c16602ba0f5fa9e9ec58c6845fa47b9b05d3438e60f601a909fec19a55f205b
-# s2-c1 と同じ準備と流れで判断待ちを置かせ（デーモンは止めない）、daihon view --serve --port 18812 のページから
+# def-hash: sha256:7479436118ceedb5374c90498fb6b05c0442b06d703c412741c8a9a93c206af0
+# s2-c1 と同じ準備（.daihon.toml の doc_edits = false を含む）と流れで判断待ちを置かせ（デーモンは止めない）、daihon view --serve --port 18812 のページから
 # 判断待ちのカードの「dev に入れる」を合言葉つきで送り、デーモンがそれを反映して dev に早送りでない merge で入れることを確かめる
 set -u
 
@@ -40,11 +40,13 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 1' INT TERM
 
-# 準備 B（準備 A の git init を -b dev にし、commit の前に user を設定する）。commit の前に notes.md を足す
+# 準備 B（準備 A の git init を -b dev にし、commit の前に user を設定する）。commit の前に notes.md を足し、.daihon.toml に [auto_merge] doc_edits = false を足す
 mkdir -p "${T}/s"
 cp -R "${ROOT}/Daihon/examples/v2" "${T}/w"
 printf '%s\n' '{"daihon":2,"entries":[{"scenario":"session-handoff","checks":["s2-c1"],"at":"2026-12-06T00:00:00+09:00"}]}' > "${T}/w/daihon/state/fix-queue.json"
 printf '%s\n' '# notes' > "${T}/w/notes.md"
+# 文書だけの直しを今までどおり判断待ちにする（daemon-merge-doc-edits）
+printf '%s\n' '[auto_merge]' 'doc_edits = false' >> "${T}/w/.daihon.toml"
 cd "${T}/w" || { echo "NG: 作業フォルダに入れない"; exit 1; }
 # 準備 H（fix-verdict-all-auto の s2-c1）: 写しの session-handoff から s1-c1 を除く（commit の前に）
 H="${T}/h"; mkdir -p "${H}"

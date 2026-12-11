@@ -6,10 +6,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T21:56:19+09:00",
+        "at": "2026-12-12T03:21:26+09:00",
         "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -54,26 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T20:03:10+09:00",
-          "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T21:10:18+09:00",
-          "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -255,6 +234,27 @@
             "exit_code": 1,
             "log": "NG: st1.json で session-handoff の failures が 2 でない（なし）\nNG: st1.json で session-handoff の stopped が true でない（なし）\nNG: 止まるまでの data.reason が merge_blocked の行が 2 つでない（0 行）\nNG: 1 つめの merge_blocked の行が無い\nNG: 2 つめの merge_blocked の行が無い\nNG: data.reason が scenario_stopped の行がちょうど 1 つでない（0 行）\nNG: 止まったあとの $T/calls が 2 行でない（st1 の時点で 0 行）\nNG: 止まったあとの $T/calls が 2 行でない（デーモンを止めた時点で 0 行）\nNG: --release のあと 40 秒待っても、data.reason が merge_blocked の行が 3 つにならない（0 行）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T21:56:19+09:00",
+          "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:33:15+09:00",
+          "def_hash": "sha256:db03668af443adefc6bbc1778bcd516b39091646d6891119ae9e6a4dd1db0a44",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -262,10 +262,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T21:56:39+09:00",
+        "at": "2026-12-12T03:21:36+09:00",
         "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
           "exit_code": 0,
           "originals": {
@@ -310,26 +309,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T20:03:20+09:00",
-          "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T21:10:28+09:00",
-          "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -511,6 +490,27 @@
             "exit_code": 1,
             "log": "NG: st.json で session-handoff の failures が 3 でない（なし）\nNG: st.json で session-handoff の stopped が true でない（なし）\nNG: data.reason が merge_blocked の行が 3 つでない（0 行）\nNG: 1 つめの merge_blocked の行が無い\nNG: 2 つめの merge_blocked の行が無い\nNG: 3 つめの merge_blocked の行が無い\nNG: data.reason が scenario_stopped の行がちょうど 1 つでない（0 行）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T21:56:39+09:00",
+          "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:33:25+09:00",
+          "def_hash": "sha256:c7f976b1357b22cf693a223056d9b4f560b33c641550b15be604ee14d0eefc1f",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -518,10 +518,9 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T21:57:53+09:00",
+        "at": "2026-12-12T03:22:13+09:00",
         "def_hash": "sha256:7cd7263cf4178d26e8e242fef6bbd018b368b5c35d090663097b3d034fa92f43",
         "evidence": {
-          "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
           "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
           "exit_code": 0,
           "originals": {
@@ -566,26 +565,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T20:03:57+09:00",
-          "def_hash": "sha256:7cd7263cf4178d26e8e242fef6bbd018b368b5c35d090663097b3d034fa92f43",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T21:11:06+09:00",
-          "def_hash": "sha256:7cd7263cf4178d26e8e242fef6bbd018b368b5c35d090663097b3d034fa92f43",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -767,6 +746,27 @@
             "exit_code": 1,
             "log": "NG: data.reason が run_time の行がちょうど 1 つでない（0 行）\nNG: data.reason が merge_blocked の行がちょうど 1 つでない（0 行）\nNG: st.json で session-handoff の failures が 2 でない（なし）\nNG: st.json で session-handoff の stopped が false でない（null）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T21:57:53+09:00",
+          "def_hash": "sha256:7cd7263cf4178d26e8e242fef6bbd018b368b5c35d090663097b3d034fa92f43",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:34:03+09:00",
+          "def_hash": "sha256:7cd7263cf4178d26e8e242fef6bbd018b368b5c35d090663097b3d034fa92f43",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s2-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -774,7 +774,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-11T21:57:53+09:00",
+        "at": "2026-12-12T03:22:13+09:00",
         "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
         "evidence": {
           "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
@@ -821,26 +821,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T20:03:57+09:00",
-          "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T21:11:06+09:00",
-          "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1015,6 +995,26 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-11T20:41:49+09:00",
+          "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-11T21:57:53+09:00",
+          "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:34:03+09:00",
           "def_hash": "sha256:8477050e1a3eeb74dcd65a184219183455147aab3ac0397a3f8145e7abe3d648",
           "evidence": {
             "script": "docs/daihon/state/scripts/stuck-same-reason/s3-c1.sh",
