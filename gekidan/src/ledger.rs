@@ -49,6 +49,11 @@ pub fn load(home: &Path, project: &str, session: &str) -> Vec<String> {
         .collect()
 }
 
+/// その問答の控えがあるか（入口の ask・answer を通った問答か）。
+pub fn exists(home: &Path, project: &str, session: &str) -> bool {
+    file(home, project, session).is_some_and(|f| f.is_file())
+}
+
 /// 行を控えに足す（同じ行は 1 回だけ）。書けなくても止めない（控えは補い）。
 pub fn record(home: &Path, project: &str, session: &str, lines: &[String]) {
     let Some(f) = file(home, project, session) else {
@@ -81,9 +86,8 @@ pub fn record_round(home: &Path, project: &str, v: &Value) {
                 .map(str::to_string),
         );
     }
-    if !lines.is_empty() {
-        record(home, project, session, &lines);
-    }
+    // 行が無い回（質問だけ返った回など）も、問答の控えは作る（あとで gekidan cancel で指せるように）
+    record(home, project, session, &lines);
 }
 
 #[cfg(test)]

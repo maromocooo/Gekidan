@@ -513,6 +513,12 @@ pub fn run(
             p.path.display()
         )));
     }
+    // 取り消した問答には答えない（Sakka を呼ばずに断る）
+    if let Some(s) = a.session.as_deref() {
+        if crate::cancel::is_cancelled(home, &p.name, s) {
+            return Err(Refusal(cancelled_refusal(s)));
+        }
+    }
     let mut answers =
         answers_value(&a.form, if mark.is_some() { "proxy" } else { "owner" }).map_err(Refusal)?;
     let ids = check_answers(&answers).map_err(Refusal)?;
@@ -562,6 +568,9 @@ pub fn run(
         .and_then(Value::as_str)
         .unwrap_or("")
         .to_string();
+    if crate::cancel::is_cancelled(home, &p.name, &session) {
+        return Err(Refusal(cancelled_refusal(&session)));
+    }
     let questions: Vec<Value> = se
         .get("questions")
         .and_then(Value::as_array)
@@ -612,6 +621,14 @@ pub fn run(
         let _ = hold::ensure_waiter(home, p, exe);
     }
     Ok(v)
+}
+
+/// 取り消した問答に答えようとしたときの理由。
+fn cancelled_refusal(session: &str) -> String {
+    format!(
+        "問答「{session}」は gekidan cancel で取り消し済みなので、答えを受け付けません（Sakka は呼んでいません）。\
+         続けたいときは、gekidan ask で頼み直してください"
+    )
 }
 
 /// 目印のある呼び手が本人の答えを渡そうとしたときの理由。

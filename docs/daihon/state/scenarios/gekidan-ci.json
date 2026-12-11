@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T03:12:30+09:00",
+        "at": "2026-12-12T05:23:12+09:00",
         "def_hash": "sha256:2e984029ad0decf0dc642a408ac41e8cd02f7a482049e5f28a81170da0227ad1",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ci/s1-c1.sh",
@@ -54,28 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T22:41:52+09:00",
-          "def_hash": "sha256:2e984029ad0decf0dc642a408ac41e8cd02f7a482049e5f28a81170da0227ad1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c1.sh",
-            "exit_code": 0,
-            "log": "ls .github/workflows:\ngekidan.yml\nquick-start.yml\nqs=0\n--- .github/workflows/gekidan.yml\n# 入口の道具 gekidan（gekidan/ のクレート）を、Linux（ubuntu-latest）でビルドしてテストする CI。\n#\n# - README の Quick start を打つ仕事（quick-start.yml）とは別に置く。Quick start の中身には入れない。\n# - gekidan/ は自分のワークスペースを持つ独立したクレートで、サブモジュールには頼らない。サブモジュールは取らない。\n# - 管理者の権限は使わない。OS に部品を足すこともしない（runner にある git・Rust だけ）。\n# - 権限は contents: read だけで、鍵は渡さない。外の部品は actions/checkout と actions/cache だけ。\n# - 手元で同じことを確かめるときは、リポジトリのルートで次を打つ:\n#     cd gekidan && cargo build --locked && cargo test --locked\nname: gekidan\n\non:\n  push:\n    branches: [dev, main]\n  pull_request:\n    branches: [dev, main]\n\npermissions:\n  contents: read\n\njobs:\n  gekidan-linux:\n    name: gekidan のビルドとテスト（Linux）\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    env:\n      CARGO_TERM_COLOR: never\n    steps:\n      - name: Gekidan を取る（サブモジュールは取らない）\n        uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n\n      - name: cargo の取得物とビルドの置き場を残す\n        uses: actions/cache@v6\n        with:\n          path: |\n            ~/.cargo/registry/index\n            ~/.cargo/registry/cache\n            ~/.cargo/git/db\n            gekidan/target\n          key: ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-${{ github.sha }}\n          restore-keys: |\n            ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-\n            ${{ runner.os }}-gekidan-\n\n      - name: gekidan をビルドする\n        working-directory: gekidan\n        run: cargo build --locked\n\n      - name: gekidan のテストを全部走らせる\n        working-directory: gekidan\n        run: cargo test --locked\nOK: .github/workflows/gekidan.yml は条件をすべて満たす"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T23:41:25+09:00",
-          "def_hash": "sha256:2e984029ad0decf0dc642a408ac41e8cd02f7a482049e5f28a81170da0227ad1",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c1.sh",
-            "exit_code": 0,
-            "log": "ls .github/workflows:\ngekidan.yml\nquick-start.yml\nqs=0\n--- .github/workflows/gekidan.yml\n# 入口の道具 gekidan（gekidan/ のクレート）を、Linux（ubuntu-latest）でビルドしてテストする CI。\n#\n# - README の Quick start を打つ仕事（quick-start.yml）とは別に置く。Quick start の中身には入れない。\n# - gekidan/ は自分のワークスペースを持つ独立したクレートで、サブモジュールには頼らない。サブモジュールは取らない。\n# - 管理者の権限は使わない。OS に部品を足すこともしない（runner にある git・Rust だけ）。\n# - 権限は contents: read だけで、鍵は渡さない。外の部品は actions/checkout と actions/cache だけ。\n# - 手元で同じことを確かめるときは、リポジトリのルートで次を打つ:\n#     cd gekidan && cargo build --locked && cargo test --locked\nname: gekidan\n\non:\n  push:\n    branches: [dev, main]\n  pull_request:\n    branches: [dev, main]\n\npermissions:\n  contents: read\n\njobs:\n  gekidan-linux:\n    name: gekidan のビルドとテスト（Linux）\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    env:\n      CARGO_TERM_COLOR: never\n    steps:\n      - name: Gekidan を取る（サブモジュールは取らない）\n        uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n\n      - name: cargo の取得物とビルドの置き場を残す\n        uses: actions/cache@v6\n        with:\n          path: |\n            ~/.cargo/registry/index\n            ~/.cargo/registry/cache\n            ~/.cargo/git/db\n            gekidan/target\n          key: ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-${{ github.sha }}\n          restore-keys: |\n            ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-\n            ${{ runner.os }}-gekidan-\n\n      - name: gekidan をビルドする\n        working-directory: gekidan\n        run: cargo build --locked\n\n      - name: gekidan のテストを全部走らせる\n        working-directory: gekidan\n        run: cargo test --locked\nOK: .github/workflows/gekidan.yml は条件をすべて満たす"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +251,28 @@
             "exit_code": 0,
             "log": "ls .github/workflows:\ngekidan.yml\nquick-start.yml\nqs=0\n--- .github/workflows/gekidan.yml\n# 入口の道具 gekidan（gekidan/ のクレート）を、Linux（ubuntu-latest）でビルドしてテストする CI。\n#\n# - README の Quick start を打つ仕事（quick-start.yml）とは別に置く。Quick start の中身には入れない。\n# - gekidan/ は自分のワークスペースを持つ独立したクレートで、サブモジュールには頼らない。サブモジュールは取らない。\n# - 管理者の権限は使わない。OS に部品を足すこともしない（runner にある git・Rust だけ）。\n# - 権限は contents: read だけで、鍵は渡さない。外の部品は actions/checkout と actions/cache だけ。\n# - 手元で同じことを確かめるときは、リポジトリのルートで次を打つ:\n#     cd gekidan && cargo build --locked && cargo test --locked\nname: gekidan\n\non:\n  push:\n    branches: [dev, main]\n  pull_request:\n    branches: [dev, main]\n\npermissions:\n  contents: read\n\njobs:\n  gekidan-linux:\n    name: gekidan のビルドとテスト（Linux）\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    env:\n      CARGO_TERM_COLOR: never\n    steps:\n      - name: Gekidan を取る（サブモジュールは取らない）\n        uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n\n      - name: cargo の取得物とビルドの置き場を残す\n        uses: actions/cache@v6\n        with:\n          path: |\n            ~/.cargo/registry/index\n            ~/.cargo/registry/cache\n            ~/.cargo/git/db\n            gekidan/target\n          key: ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-${{ github.sha }}\n          restore-keys: |\n            ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-\n            ${{ runner.os }}-gekidan-\n\n      - name: gekidan をビルドする\n        working-directory: gekidan\n        run: cargo build --locked\n\n      - name: gekidan のテストを全部走らせる\n        working-directory: gekidan\n        run: cargo test --locked\nOK: .github/workflows/gekidan.yml は条件をすべて満たす"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T03:12:30+09:00",
+          "def_hash": "sha256:2e984029ad0decf0dc642a408ac41e8cd02f7a482049e5f28a81170da0227ad1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c1.sh",
+            "exit_code": 0,
+            "log": "ls .github/workflows:\ngekidan.yml\nquick-start.yml\nqs=0\n--- .github/workflows/gekidan.yml\n# 入口の道具 gekidan（gekidan/ のクレート）を、Linux（ubuntu-latest）でビルドしてテストする CI。\n#\n# - README の Quick start を打つ仕事（quick-start.yml）とは別に置く。Quick start の中身には入れない。\n# - gekidan/ は自分のワークスペースを持つ独立したクレートで、サブモジュールには頼らない。サブモジュールは取らない。\n# - 管理者の権限は使わない。OS に部品を足すこともしない（runner にある git・Rust だけ）。\n# - 権限は contents: read だけで、鍵は渡さない。外の部品は actions/checkout と actions/cache だけ。\n# - 手元で同じことを確かめるときは、リポジトリのルートで次を打つ:\n#     cd gekidan && cargo build --locked && cargo test --locked\nname: gekidan\n\non:\n  push:\n    branches: [dev, main]\n  pull_request:\n    branches: [dev, main]\n\npermissions:\n  contents: read\n\njobs:\n  gekidan-linux:\n    name: gekidan のビルドとテスト（Linux）\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    env:\n      CARGO_TERM_COLOR: never\n    steps:\n      - name: Gekidan を取る（サブモジュールは取らない）\n        uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n\n      - name: cargo の取得物とビルドの置き場を残す\n        uses: actions/cache@v6\n        with:\n          path: |\n            ~/.cargo/registry/index\n            ~/.cargo/registry/cache\n            ~/.cargo/git/db\n            gekidan/target\n          key: ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-${{ github.sha }}\n          restore-keys: |\n            ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-\n            ${{ runner.os }}-gekidan-\n\n      - name: gekidan をビルドする\n        working-directory: gekidan\n        run: cargo build --locked\n\n      - name: gekidan のテストを全部走らせる\n        working-directory: gekidan\n        run: cargo test --locked\nOK: .github/workflows/gekidan.yml は条件をすべて満たす"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:34:35+09:00",
+          "def_hash": "sha256:2e984029ad0decf0dc642a408ac41e8cd02f7a482049e5f28a81170da0227ad1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c1.sh",
+            "exit_code": 0,
+            "log": "ls .github/workflows:\ngekidan.yml\nquick-start.yml\nqs=0\n--- .github/workflows/gekidan.yml\n# 入口の道具 gekidan（gekidan/ のクレート）を、Linux（ubuntu-latest）でビルドしてテストする CI。\n#\n# - README の Quick start を打つ仕事（quick-start.yml）とは別に置く。Quick start の中身には入れない。\n# - gekidan/ は自分のワークスペースを持つ独立したクレートで、サブモジュールには頼らない。サブモジュールは取らない。\n# - 管理者の権限は使わない。OS に部品を足すこともしない（runner にある git・Rust だけ）。\n# - 権限は contents: read だけで、鍵は渡さない。外の部品は actions/checkout と actions/cache だけ。\n# - 手元で同じことを確かめるときは、リポジトリのルートで次を打つ:\n#     cd gekidan && cargo build --locked && cargo test --locked\nname: gekidan\n\non:\n  push:\n    branches: [dev, main]\n  pull_request:\n    branches: [dev, main]\n\npermissions:\n  contents: read\n\njobs:\n  gekidan-linux:\n    name: gekidan のビルドとテスト（Linux）\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    env:\n      CARGO_TERM_COLOR: never\n    steps:\n      - name: Gekidan を取る（サブモジュールは取らない）\n        uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n\n      - name: cargo の取得物とビルドの置き場を残す\n        uses: actions/cache@v6\n        with:\n          path: |\n            ~/.cargo/registry/index\n            ~/.cargo/registry/cache\n            ~/.cargo/git/db\n            gekidan/target\n          key: ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-${{ github.sha }}\n          restore-keys: |\n            ${{ runner.os }}-gekidan-${{ hashFiles('gekidan/Cargo.lock') }}-\n            ${{ runner.os }}-gekidan-\n\n      - name: gekidan をビルドする\n        working-directory: gekidan\n        run: cargo build --locked\n\n      - name: gekidan のテストを全部走らせる\n        working-directory: gekidan\n        run: cargo test --locked\nOK: .github/workflows/gekidan.yml は条件をすべて満たす"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T03:12:30+09:00",
+        "at": "2026-12-12T05:23:13+09:00",
         "def_hash": "sha256:a3f48159eea49b3fec06f9a1b24140ff1b258784a8003401fff055ca8646fe45",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ci/s1-c2.sh",
@@ -328,28 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T22:41:53+09:00",
-          "def_hash": "sha256:a3f48159eea49b3fec06f9a1b24140ff1b258784a8003401fff055ca8646fe45",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: README.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ\nOK: README.ja.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T23:41:25+09:00",
-          "def_hash": "sha256:a3f48159eea49b3fec06f9a1b24140ff1b258784a8003401fff055ca8646fe45",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: README.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ\nOK: README.ja.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +525,28 @@
             "exit_code": 0,
             "log": "OK: README.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ\nOK: README.ja.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T03:12:30+09:00",
+          "def_hash": "sha256:a3f48159eea49b3fec06f9a1b24140ff1b258784a8003401fff055ca8646fe45",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ\nOK: README.ja.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:34:35+09:00",
+          "def_hash": "sha256:a3f48159eea49b3fec06f9a1b24140ff1b258784a8003401fff055ca8646fe45",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ\nOK: README.ja.md の scripts/build-tools.sh を含む最初のコードブロックは af219e4 と同じ"
+          }
         }
       ]
     },
@@ -554,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T03:12:35+09:00",
+        "at": "2026-12-12T05:23:18+09:00",
         "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",
@@ -602,28 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T22:41:56+09:00",
-          "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",
-            "exit_code": 0,
-            "log": "build=0\ntest=0\nok: build=0、test=0、test result: ok が 1 行、FAILED なし"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-10T23:41:30+09:00",
-          "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",
-            "exit_code": 0,
-            "log": "build=0\ntest=0\nok: build=0、test=0、test result: ok が 1 行、FAILED なし"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -815,6 +793,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T02:24:27+09:00",
+          "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",
+            "exit_code": 0,
+            "log": "build=0\ntest=0\nok: build=0、test=0、test result: ok が 1 行、FAILED なし"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T03:12:35+09:00",
+          "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",
+            "exit_code": 0,
+            "log": "build=0\ntest=0\nok: build=0、test=0、test result: ok が 1 行、FAILED なし"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:34:40+09:00",
           "def_hash": "sha256:18f2217870300163a4a6f4e71cd8c1965b33ec498368079f6f3874748484c53b",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-ci/s1-c3.sh",

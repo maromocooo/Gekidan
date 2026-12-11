@@ -158,6 +158,17 @@ fn remove(row: &Row) {
     let _ = fs::remove_file(&row.file);
 }
 
+/// `gekidan cancel` で取り消した行を、待ち合わせから外す（待つのをやめた記録に理由「取り消した」で残す）。
+pub fn cancel_row(home: &Path, name: &str, row: &Row) {
+    stop(
+        home,
+        name,
+        row,
+        "gekidan cancel で取り消した",
+        timeutil::now_unix(),
+    );
+}
+
 fn append_jsonl(file: &Path, v: &Value) {
     use std::io::Write;
     if let Some(dir) = file.parent() {
@@ -330,6 +341,12 @@ pub fn settle(home: &Path, p: &Project, v: &mut Value, exe: Option<&Path>) {
         .to_string();
     let now = timeutil::now_unix();
     let span = max_wait();
+    // 取り消した問答の行は待たない
+    let waitable: Vec<String> = if crate::cancel::is_cancelled(home, &p.name, &session) {
+        Vec::new()
+    } else {
+        waitable
+    };
     let mut rows: Vec<Row> = Vec::new();
     let mut errors: Vec<String> = Vec::new();
     for id in &waitable {
@@ -376,7 +393,7 @@ pub enum Tick {
 }
 
 /// 順番待ちにいまあるシナリオ（`kantoku fix --queue --json`）。読めなければ None。
-fn queued(p: &Project, tools: &Tools) -> Option<Vec<String>> {
+pub(crate) fn queued(p: &Project, tools: &Tools) -> Option<Vec<String>> {
     let root = p.path.to_string_lossy().into_owned();
     let r = ask::run_tool(
         &p.path,
@@ -399,7 +416,7 @@ fn queued(p: &Project, tools: &Tools) -> Option<Vec<String>> {
 }
 
 /// 質問が残っている問答の id（`sakka sessions --json`。読むだけ）。読めなければ None。
-fn open_sessions(p: &Project, tools: &Tools) -> Option<Vec<String>> {
+pub(crate) fn open_sessions(p: &Project, tools: &Tools) -> Option<Vec<String>> {
     let root = p.path.to_string_lossy().into_owned();
     let r = ask::run_tool(
         &p.path,
@@ -466,6 +483,10 @@ pub fn tick(home: &Path, p: &Project, tools: &Tools, now: i64) -> Tick {
     };
     let root = p.path.to_string_lossy().into_owned();
     for r in rows {
+        if crate::cancel::is_cancelled(home, name, &r.session) {
+            stop(home, name, &r, "gekidan cancel で取り消した", now);
+            continue;
+        }
         if open.contains(&r.session) {
             continue;
         }
@@ -493,6 +514,13 @@ pub fn tick(home: &Path, p: &Project, tools: &Tools, now: i64) -> Tick {
                 continue;
             }
             _ => continue,
+        }
+        // 確かめているあいだに取り消されていたら、入れない
+        if crate::cancel::is_cancelled(home, name, &r.session) || !r.file.exists() {
+            if r.file.exists() {
+                stop(home, name, &r, "gekidan cancel で取り消した", now);
+            }
+            continue;
         }
         let Ok(added) = ask::run_tool(
             &p.path,
@@ -722,7 +750,10 @@ mod tests {
         assert_eq!(tick(&d, &p, &tools, now), Tick::Empty);
         assert_eq!(enqueue_calls(&d), 0);
         assert!(auto_enqueued(&d, "app", now).is_empty());
-        assert_eq!(read_jsonl(&project_dir(&d, "app").join(STOPPED_LOG)).len(), 2);
+        assert_eq!(
+            read_jsonl(&project_dir(&d, "app").join(STOPPED_LOG)).len(),
+            2
+        );
         let _ = fs::remove_dir_all(&d);
     }
 

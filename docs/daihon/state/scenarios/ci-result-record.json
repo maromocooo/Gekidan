@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:56+09:00",
+        "at": "2026-12-12T05:03:37+09:00",
         "def_hash": "sha256:ba216d105ee1faa3a7ef9a8256fd887e1b1a64448f74fc447c32537f84d91f1d",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s1-c1.sh",
@@ -53,19 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T01:02:48+09:00",
-          "def_hash": "sha256:ba216d105ee1faa3a7ef9a8256fd887e1b1a64448f74fc447c32537f84d91f1d",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 1 つめの ci record の終了コードが 2: error: unrecognized subcommand 'ci'（強いモデルの所見: daihon に ci サブコマンドが無く、ci record の 3 つと ci list の 3 つがどれも「unrecognized subcommand 'ci'」で終了コード 2 になった（validate はエラー 0 件で、V2-LAYOUT-UNKNOWN も無かった））",
-            "script": "docs/daihon/state/scripts/ci-result-record/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: 1 つめの ci record の終了コードが 2: error: unrecognized subcommand 'ci'\nNG: 2 つめの ci record の終了コードが 2: error: unrecognized subcommand 'ci'\nNG: 3 つめの ci record の終了コードが 2: error: unrecognized subcommand 'ci'\nNG: ci list --all --json が配列を出さない: error: unrecognized subcommand 'ci'\nNG: ci list --json が配列を出さない: error: unrecognized subcommand 'ci'\nNG: ci list の出力に runs/1002 の行が無い: error: unrecognized subcommand 'ci'\nNG: ci list の出力に runs/1003 の行が無い"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -246,6 +233,26 @@
             "script": "docs/daihon/state/scripts/ci-result-record/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:56+09:00",
+          "def_hash": "sha256:ba216d105ee1faa3a7ef9a8256fd887e1b1a64448f74fc447c32537f84d91f1d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:08+09:00",
+          "def_hash": "sha256:ba216d105ee1faa3a7ef9a8256fd887e1b1a64448f74fc447c32537f84d91f1d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -253,7 +260,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:57+09:00",
+        "at": "2026-12-12T05:03:37+09:00",
         "def_hash": "sha256:a8fd476ffd5c3684ea7d2f73c1eb756c7162616aa544b400421b5e65d88367f9",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s1-c2.sh",
@@ -300,18 +307,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T01:03:40+09:00",
-          "def_hash": "sha256:a8fd476ffd5c3684ea7d2f73c1eb756c7162616aa544b400421b5e65d88367f9",
-          "evidence": {
-            "summary": "4 つとも終了コード 2 で、daihon/state/ci-runs.json も作られなかったので、期待の文面どおりには通った。ただし理由は `daihon ci` のサブコマンドがまだ無いことで（unrecognized subcommand 'ci'、ソースにも ci-runs・run_checked が無い）、入力の確かめで断ったのではないので、中身のない「通った」になっている。",
-            "script": "docs/daihon/state/scripts/ci-result-record/s1-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -491,6 +486,26 @@
             "script": "docs/daihon/state/scripts/ci-result-record/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:57+09:00",
+          "def_hash": "sha256:a8fd476ffd5c3684ea7d2f73c1eb756c7162616aa544b400421b5e65d88367f9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:09+09:00",
+          "def_hash": "sha256:a8fd476ffd5c3684ea7d2f73c1eb756c7162616aa544b400421b5e65d88367f9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -498,7 +513,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:57+09:00",
+        "at": "2026-12-12T05:03:38+09:00",
         "def_hash": "sha256:c38a2ad7e77c3bed23cd0e2b16134ceafd29fd4d04f09b77a521859842790fa9",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s2-c1.sh",
@@ -546,19 +561,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T01:04:46+09:00",
-          "def_hash": "sha256:c38a2ad7e77c3bed23cd0e2b16134ceafd29fd4d04f09b77a521859842790fa9",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: notify-permission の CI の記録が終了コード 2 で終わった: error: unexpected argument '--ci-run' found（強いモデルの所見: daihon check spike notify-permission ... --ci-run ...` が「unexpected argument '--ci-run'」で終了コード 2 になり、notify-permission.json は見本のまま（result=conditional、by=model、evidence に run_url・commit・run_checked なし）。exit2 は 1 で global-hotkey.json は無く、validate はエラー 0 件、human-records.log は 0 行のまま）",
-            "script": "docs/daihon/state/scripts/ci-result-record/s2-c1.sh",
-            "exit_code": 1,
-            "log": "exit1=2\nexit2=1\nNG: notify-permission の CI の記録が終了コード 2 で終わった: error: unexpected argument '--ci-run' found\nNG: result が「go」でなく「conditional」\nNG: by が「ci」でなく「model」\nNG: actor が「ci-test」でなく「claude」\nNG: evidence.run_url が「https://github.com/example/sample-cli/actions/runs/1001」でなく「null」\nNG: evidence.commit が「0123456789abcdef0123456789abcdef01234567」でなく「null」\nNG: evidence.run_checked が「false」でなく「null」\nNG: evidence.summary が「CI の run で確かめた」でなく「2 つの端末アプリで試し、どちらも許可したあとは 10 回とも表示された。許可は端末アプリごとに別だった」\nNG: history の最後の result が「conditional」でなく「null」\nNG: evidence.tests が通過 96・失敗 0 でない: null\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -757,6 +759,28 @@
             "exit_code": 0,
             "log": "exit1=0\nexit2=1\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:57+09:00",
+          "def_hash": "sha256:c38a2ad7e77c3bed23cd0e2b16134ceafd29fd4d04f09b77a521859842790fa9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit1=0\nexit2=1\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:09+09:00",
+          "def_hash": "sha256:c38a2ad7e77c3bed23cd0e2b16134ceafd29fd4d04f09b77a521859842790fa9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit1=0\nexit2=1\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件"
+          }
         }
       ]
     },
@@ -764,7 +788,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:57+09:00",
+        "at": "2026-12-12T05:03:38+09:00",
         "def_hash": "sha256:b714352227deaba8eeeeb850b3ac557ab4817955cd57deb12b114339c55345fd",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s2-c2.sh",
@@ -1011,6 +1035,28 @@
             "exit_code": 0,
             "log": "exit1=1\nexit2=1\nエラー: CI の記録は記録しませんでした: 環境変数 GEKIDAN_INSIDE_RUN=ci-test-inside が付いています（見張りや修正ループの中から呼ばれた）。CI の記録は、中からは付けません。外の端末で打ってください\nエラー: CI の記録は記録しませんでした: 環境変数 GEKIDAN_INSIDE_RUN=ci-test-inside が付いています（見張りや修正ループの中から呼ばれた）。CI の記録は、中からは付けません。外の端末で打ってください"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:57+09:00",
+          "def_hash": "sha256:b714352227deaba8eeeeb850b3ac557ab4817955cd57deb12b114339c55345fd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit1=1\nexit2=1\nエラー: CI の記録は記録しませんでした: 環境変数 GEKIDAN_INSIDE_RUN=ci-test-inside が付いています（見張りや修正ループの中から呼ばれた）。CI の記録は、中からは付けません。外の端末で打ってください\nエラー: CI の記録は記録しませんでした: 環境変数 GEKIDAN_INSIDE_RUN=ci-test-inside が付いています（見張りや修正ループの中から呼ばれた）。CI の記録は、中からは付けません。外の端末で打ってください"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:10+09:00",
+          "def_hash": "sha256:b714352227deaba8eeeeb850b3ac557ab4817955cd57deb12b114339c55345fd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit1=1\nexit2=1\nエラー: CI の記録は記録しませんでした: 環境変数 GEKIDAN_INSIDE_RUN=ci-test-inside が付いています（見張りや修正ループの中から呼ばれた）。CI の記録は、中からは付けません。外の端末で打ってください\nエラー: CI の記録は記録しませんでした: 環境変数 GEKIDAN_INSIDE_RUN=ci-test-inside が付いています（見張りや修正ループの中から呼ばれた）。CI の記録は、中からは付けません。外の端末で打ってください"
+          }
         }
       ]
     },
@@ -1018,7 +1064,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:58+09:00",
+        "at": "2026-12-12T05:03:38+09:00",
         "def_hash": "sha256:6dd623358b9085f803da4557868cae8e94a2506cd4fbfc707fba33fa6d15d410",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s2-c3.sh",
@@ -1246,6 +1292,26 @@
             "script": "docs/daihon/state/scripts/ci-result-record/s2-c3.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:58+09:00",
+          "def_hash": "sha256:6dd623358b9085f803da4557868cae8e94a2506cd4fbfc707fba33fa6d15d410",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s2-c3.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:10+09:00",
+          "def_hash": "sha256:6dd623358b9085f803da4557868cae8e94a2506cd4fbfc707fba33fa6d15d410",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s2-c3.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1253,7 +1319,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:58+09:00",
+        "at": "2026-12-12T05:03:39+09:00",
         "def_hash": "sha256:40d244288774399f26272b0f0a499ff7514e3d442925726b78310baa7ce1aaa2",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s3-c1.sh",
@@ -1500,6 +1566,28 @@
             "exit_code": 0,
             "log": "notify-permission の記録: 終了コード 0\nruns/1003 の記録: 終了コード 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:58+09:00",
+          "def_hash": "sha256:40d244288774399f26272b0f0a499ff7514e3d442925726b78310baa7ce1aaa2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s3-c1.sh",
+            "exit_code": 0,
+            "log": "notify-permission の記録: 終了コード 0\nruns/1003 の記録: 終了コード 0"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:10+09:00",
+          "def_hash": "sha256:40d244288774399f26272b0f0a499ff7514e3d442925726b78310baa7ce1aaa2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s3-c1.sh",
+            "exit_code": 0,
+            "log": "notify-permission の記録: 終了コード 0\nruns/1003 の記録: 終了コード 0"
+          }
         }
       ]
     },
@@ -1507,7 +1595,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:58+09:00",
+        "at": "2026-12-12T05:03:39+09:00",
         "def_hash": "sha256:9f0c0d7791836ad2ec73535b76a300135e176ebea89d696b6e1f6ae961024b21",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s4-c1.sh",
@@ -1754,6 +1842,28 @@
             "exit_code": 0,
             "log": "spec_exit=0\nrecord_exit=0 先行調査 notify-permission の結果を CI の記録として残しました: 可（CI の記録 · https://github.com/example/sample-cli/actions/runs/1001 · commit 0123456 · テスト 通過 96・失敗 0 · 道具は run を確かめていない）\nexit=1\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\ndaihon/state/spikes/notify-permission.json: エラー [V2-STATE-RECORD] 先行調査 notify-permission: by: ci の記録には evidence.run_url が必要です\n形式チェック（v2・daihon）: エラー 1 件、警告 2 件"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:58+09:00",
+          "def_hash": "sha256:9f0c0d7791836ad2ec73535b76a300135e176ebea89d696b6e1f6ae961024b21",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s4-c1.sh",
+            "exit_code": 0,
+            "log": "spec_exit=0\nrecord_exit=0 先行調査 notify-permission の結果を CI の記録として残しました: 可（CI の記録 · https://github.com/example/sample-cli/actions/runs/1001 · commit 0123456 · テスト 通過 96・失敗 0 · 道具は run を確かめていない）\nexit=1\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\ndaihon/state/spikes/notify-permission.json: エラー [V2-STATE-RECORD] 先行調査 notify-permission: by: ci の記録には evidence.run_url が必要です\n形式チェック（v2・daihon）: エラー 1 件、警告 2 件"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:11+09:00",
+          "def_hash": "sha256:9f0c0d7791836ad2ec73535b76a300135e176ebea89d696b6e1f6ae961024b21",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s4-c1.sh",
+            "exit_code": 0,
+            "log": "spec_exit=0\nrecord_exit=0 先行調査 notify-permission の結果を CI の記録として残しました: 可（CI の記録 · https://github.com/example/sample-cli/actions/runs/1001 · commit 0123456 · テスト 通過 96・失敗 0 · 道具は run を確かめていない）\nexit=1\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\ndaihon/state/spikes/notify-permission.json: エラー [V2-STATE-RECORD] 先行調査 notify-permission: by: ci の記録には evidence.run_url が必要です\n形式チェック（v2・daihon）: エラー 1 件、警告 2 件"
+          }
         }
       ]
     },
@@ -1761,7 +1871,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:59+09:00",
+        "at": "2026-12-12T05:03:39+09:00",
         "def_hash": "sha256:97b79826628f640f02bd0b53539d16710f9dd49dd7244d5990c68ceccaf1d61a",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-result-record/s4-c2.sh",
@@ -2002,6 +2112,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T02:04:52+09:00",
+          "def_hash": "sha256:97b79826628f640f02bd0b53539d16710f9dd49dd7244d5990c68ceccaf1d61a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s4-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README の 2 つに daihon ci record・--ci-run・test result: があり、英語の README のコードブロックの外にかなが無く、daihon-core に run_checked がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:59+09:00",
+          "def_hash": "sha256:97b79826628f640f02bd0b53539d16710f9dd49dd7244d5990c68ceccaf1d61a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-result-record/s4-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README の 2 つに daihon ci record・--ci-run・test result: があり、英語の README のコードブロックの外にかなが無く、daihon-core に run_checked がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:11+09:00",
           "def_hash": "sha256:97b79826628f640f02bd0b53539d16710f9dd49dd7244d5990c68ceccaf1d61a",
           "evidence": {
             "script": "docs/daihon/state/scripts/ci-result-record/s4-c2.sh",

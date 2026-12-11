@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:55+09:00",
+        "at": "2026-12-12T05:03:36+09:00",
         "def_hash": "sha256:c7f3d767c7ef0b78b02b060a0da0963f16aa36d4c7b4f62d11743dc6fd021e5e",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c1.sh",
@@ -53,28 +53,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T00:15:13+09:00",
-          "def_hash": "sha256:c7f3d767c7ef0b78b02b060a0da0963f16aa36d4c7b4f62d11743dc6fd021e5e",
-          "evidence": {
-            "summary": "Daihon・Kantoku・Sakka の英語と日本語の README 6 つとも、最初の 20 行の中（Daihon と Kantoku は 15 行目、Sakka は 5 行目）に、自分のリポジトリの ci.yml の branch=main の印を画像にしてワークフローの画面へリンクした行があり、どこにも badge.svg?branch=dev は無かった",
-            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T00:18:31+09:00",
-          "def_hash": "sha256:c7f3d767c7ef0b78b02b060a0da0963f16aa36d4c7b4f62d11743dc6fd021e5e",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -254,6 +232,26 @@
             "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:55+09:00",
+          "def_hash": "sha256:c7f3d767c7ef0b78b02b060a0da0963f16aa36d4c7b4f62d11743dc6fd021e5e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:07+09:00",
+          "def_hash": "sha256:c7f3d767c7ef0b78b02b060a0da0963f16aa36d4c7b4f62d11743dc6fd021e5e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -261,7 +259,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:56+09:00",
+        "at": "2026-12-12T05:03:36+09:00",
         "def_hash": "sha256:a13679945ddadaeb82c1ac52c8c7a00faabdad4038b784b9e7c363fc3e79023c",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c2.sh",
@@ -309,31 +307,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T00:15:47+09:00",
-          "def_hash": "sha256:a13679945ddadaeb82c1ac52c8c7a00faabdad4038b784b9e7c363fc3e79023c",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: README.md の最初の 10 行に、quick-start.yml の main の印（https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml/badge.svg?branch=main を画像にして https://github.com/maromocooo/Gekidan/actions/wo（強いモデルの所見: README.md と README.ja.md のどちらにも CI の印（badge.svg）が 1 つも無く、最初の 10 行に quick-start.yml と gekidan.yml の main の印が無い（branch=dev の印も無い））",
-            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: README.md の最初の 10 行に、quick-start.yml の main の印（https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml/badge.svg?branch=main を画像にして https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml へリンクしたもの）が無い\nNG: README.md の最初の 10 行に、gekidan.yml の main の印（https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml/badge.svg?branch=main を画像にして https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml へリンクしたもの）が無い\nNG: README.ja.md の最初の 10 行に、quick-start.yml の main の印（https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml/badge.svg?branch=main を画像にして https://github.com/maromocooo/Gekidan/actions/workflows/quick-start.yml へリンクしたもの）が無い\nNG: README.ja.md の最初の 10 行に、gekidan.yml の main の印（https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml/badge.svg?branch=main を画像にして https://github.com/maromocooo/Gekidan/actions/workflows/gekidan.yml へリンクしたもの）が無い"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T00:18:31+09:00",
-          "def_hash": "sha256:a13679945ddadaeb82c1ac52c8c7a00faabdad4038b784b9e7c363fc3e79023c",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c2.sh",
-            "exit_code": 0,
-            "log": "OK: README.md と README.ja.md の先頭に quick-start.yml と gekidan.yml の main の印がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -531,6 +504,28 @@
             "exit_code": 0,
             "log": "OK: README.md と README.ja.md の先頭に quick-start.yml と gekidan.yml の main の印がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:56+09:00",
+          "def_hash": "sha256:a13679945ddadaeb82c1ac52c8c7a00faabdad4038b784b9e7c363fc3e79023c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md と README.ja.md の先頭に quick-start.yml と gekidan.yml の main の印がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:08+09:00",
+          "def_hash": "sha256:a13679945ddadaeb82c1ac52c8c7a00faabdad4038b784b9e7c363fc3e79023c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-ci-badge/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: README.md と README.ja.md の先頭に quick-start.yml と gekidan.yml の main の印がある"
+          }
         }
       ]
     },
@@ -538,7 +533,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T02:52:56+09:00",
+        "at": "2026-12-12T05:03:36+09:00",
         "def_hash": "sha256:30b2ea95ec6ddd820d6179deac1711b52a66f62acf8cea29d82056f939bff074",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-ci-badge/s2-c1.sh",
@@ -586,30 +581,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T00:16:27+09:00",
-          "def_hash": "sha256:30b2ea95ec6ddd820d6179deac1711b52a66f62acf8cea29d82056f939bff074",
-          "evidence": {
-            "summary": "5 つのワークフロー（Daihon・Kantoku・Sakka の ci.yml、quick-start.yml、gekidan.yml）が 5 つともあり、どれも on.push.branches が [dev, main] で main が入っていた",
-            "script": "docs/daihon/state/scripts/readme-ci-badge/s2-c1.sh",
-            "exit_code": 0,
-            "log": "ok: Daihon/.github/workflows/ci.yml の on.push.branches に main がある\nok: Kantoku/.github/workflows/ci.yml の on.push.branches に main がある\nok: Sakka/.github/workflows/ci.yml の on.push.branches に main がある\nok: .github/workflows/quick-start.yml の on.push.branches に main がある\nok: .github/workflows/gekidan.yml の on.push.branches に main がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T00:18:31+09:00",
-          "def_hash": "sha256:30b2ea95ec6ddd820d6179deac1711b52a66f62acf8cea29d82056f939bff074",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/readme-ci-badge/s2-c1.sh",
-            "exit_code": 0,
-            "log": "ok: Daihon/.github/workflows/ci.yml の on.push.branches に main がある\nok: Kantoku/.github/workflows/ci.yml の on.push.branches に main がある\nok: Sakka/.github/workflows/ci.yml の on.push.branches に main がある\nok: .github/workflows/quick-start.yml の on.push.branches に main がある\nok: .github/workflows/gekidan.yml の on.push.branches に main がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -801,6 +772,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T02:04:49+09:00",
+          "def_hash": "sha256:30b2ea95ec6ddd820d6179deac1711b52a66f62acf8cea29d82056f939bff074",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-ci-badge/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: Daihon/.github/workflows/ci.yml の on.push.branches に main がある\nok: Kantoku/.github/workflows/ci.yml の on.push.branches に main がある\nok: Sakka/.github/workflows/ci.yml の on.push.branches に main がある\nok: .github/workflows/quick-start.yml の on.push.branches に main がある\nok: .github/workflows/gekidan.yml の on.push.branches に main がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T02:52:56+09:00",
+          "def_hash": "sha256:30b2ea95ec6ddd820d6179deac1711b52a66f62acf8cea29d82056f939bff074",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-ci-badge/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: Daihon/.github/workflows/ci.yml の on.push.branches に main がある\nok: Kantoku/.github/workflows/ci.yml の on.push.branches に main がある\nok: Sakka/.github/workflows/ci.yml の on.push.branches に main がある\nok: .github/workflows/quick-start.yml の on.push.branches に main がある\nok: .github/workflows/gekidan.yml の on.push.branches に main がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T04:15:08+09:00",
           "def_hash": "sha256:30b2ea95ec6ddd820d6179deac1711b52a66f62acf8cea29d82056f939bff074",
           "evidence": {
             "script": "docs/daihon/state/scripts/readme-ci-badge/s2-c1.sh",

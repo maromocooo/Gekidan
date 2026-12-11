@@ -5,6 +5,7 @@
 //! - `gekidan status [--json]` で、登録したプロジェクトをまたいで、進んでいることと自分待ちを 1 か所で見る。
 //! - `gekidan ask <名前> <文> [--json]` で、やりたいことを文で頼む（Sakka が書き、質問が残らなければ順番待ちに入る）。
 //! - `gekidan answer <名前> --id <質問の id> --yes|--no|--text <文>`（または答えのファイル）で、返ってきた質問に答える。
+//! - `gekidan cancel <名前> --session <問答の id>|--held <預かりの id>` で、回り始める前の頼みを取り消す。
 //! - `gekidan build-info [--json]` で、この実行ファイルを作ったときの commit・ソースの場所・ソースのハッシュと、
 //!   いまのソース（`GEKIDAN_BUILD_SOURCE` があればその場所）と同じかを出す（kantoku・daihon・sakka と同じ形）。
 //!
@@ -15,6 +16,7 @@ mod answer;
 mod answered;
 mod ask;
 mod build_info;
+mod cancel;
 mod enqueue_wait;
 mod hold;
 mod ledger;
@@ -48,6 +50,13 @@ gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクト�
   gekidan answer <名前> <答えのファイル> [--session <問答の id>] [--json]
                                              返ってきた質問に答える（--by を省くと本人。DAIHON_AGENT があれば代理）。Sakka が続きを書き、
                                              質問・承認待ちが残らなければ、その問答のシナリオを順番待ちに入れる
+  gekidan cancel <名前> --session <問答の id>|--held <預かりの id> [--json]
+                                             頼んだことを、修正ループが回り始める前なら取り消す。--session は、その問答の行を
+                                             順番待ち（from: queue）・待ち合わせ（wait）・質問が残った行（questions）から外し、
+                                             あとで入れ直さない。--held は、まだ Sakka が書いていない預かりの頼みを外す。
+                                             回し始めた行は取り消さない（not_cancelled の reason: running・not_waiting）。
+                                             Sakka が書いた行と commit は台本に残す。終了コード: 0 すべて取り消した、
+                                             3 取り消せなかった行がある、2 断った（名前・id が無い、使い方の誤り、GEKIDAN_INSIDE_RUN）
   gekidan build-info [--json]                この実行ファイルを作ったときの commit・ソースの場所・ソースのハッシュと、
                                              いまのソースと同じか（同じ／違う／比べられない）を出す。終了コードは 0。
                                              --json ではキーが name・version・commit・source・source_hash・
@@ -64,8 +73,8 @@ answer は sakka sessions・sakka answer と kantoku fix --enqueue を呼ぶだ�
 <登録の置き場>/config.json の \"enqueue\" を \"review\" にすると、順番待ちに入れずにコマンドだけを返す。
 デーモンが修正ループを回しているあいだの ask・answer は、頼み・答えを <登録の置き場>/held/ に預かり、回し終わったら待つ役が書かせる。
 預かっている頼みは status に出る。待つ役がいなくなった預かりは、status と ask が待つ役を起こし直す。
-環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは、new・ask・answer は何も作らず、何も呼ばずに断る。
-DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、外から呼ぶエージェント）は、new・ask・answer を受け付ける。
+環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは、new・ask・answer・cancel は何も作らず、何も呼ばずに断る。
+DAIHON_AGENT（エージェントの目印）だけのとき（秘書など、外から呼ぶエージェント）は、new・ask・answer・cancel を受け付ける。
 そのときの answer は、--by の指定によらず目印の値つきの代理の答え（proxy）として記録し、--by owner は断る。
 代理が答えた質問（直近 7 日。<登録の置き場>/config.json の \"proxy_answer_days\" で変えられる）は、
 status の「代理が答えた質問」（--json では各プロジェクトの proxy_answers）に、直すときの gekidan ask のコマンドつきで出る。
@@ -114,6 +123,9 @@ fn main() -> ExitCode {
     }
     if args.first().map(String::as_str) == Some("new") {
         return ExitCode::from(new::cmd(&args[1..]));
+    }
+    if args.first().map(String::as_str) == Some("cancel") {
+        return ExitCode::from(cancel::cmd(&args[1..]));
     }
     if args.first().map(String::as_str) == Some("answer") {
         return ExitCode::from(answer::cmd(&args[1..]));
@@ -292,11 +304,14 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
                 .collect();
             let waiter = enqueue_wait::live_waiter(&home, &p.name);
             let auto = enqueue_wait::auto_enqueued(&home, &p.name, timeutil::now_unix());
+            // 直近 7 日に gekidan cancel で取り消した問答
+            let cancelled = cancel::recent(&home, &p.name, now);
             if let Some(pr) = v.get_mut("progress").and_then(Value::as_object_mut) {
                 pr.insert("held".into(), Value::Array(held));
                 pr.insert("enqueue_waiting".into(), Value::Array(waiting));
                 pr.insert("enqueue_waiter".into(), json!(waiter));
                 pr.insert("auto_enqueued".into(), Value::Array(auto));
+                pr.insert("cancelled".into(), Value::Array(cancelled));
             }
             // 代理が答えた質問（自分待ちには入れない。オーナーがあとで読んで直せるように出す）
             let proxy = answered::proxy_answers(&home, &p.name, now, proxy_days);

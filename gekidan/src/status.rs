@@ -371,6 +371,10 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
             let since = now_unix - CHANGES_DAYS * 24 * 3600;
             for se in arr(&ss, "sessions") {
                 let sid = s(se, "session");
+                // gekidan cancel で取り消した問答は、自分待ちの質問にも、順番待ちに入れられる行にも出さない
+                if crate::cancel::is_cancelled(home, &p.name, sid) {
+                    continue;
+                }
                 let open_questions = arr(se, "questions").next().is_some();
                 for q in arr(se, "questions") {
                     let qid = s(q, "id");
@@ -696,6 +700,31 @@ pub fn render(projects: &[Value]) -> String {
                     o.push_str(&format!(
                         "    {}（問答 {}）— 入口が入れた（{}）\n",
                         s(it, "scenario"),
+                        s(it, "session"),
+                        s(it, "at")
+                    ));
+                }
+            }
+        }
+        if let Some(c) = pr.get("cancelled").and_then(Value::as_array) {
+            if !c.is_empty() {
+                o.push_str(&format!(
+                    "  取り消した問答（直近 7 日。{} 件。Sakka が書いた行は台本に残っている）:\n",
+                    c.len()
+                ));
+                for it in c {
+                    let scen: Vec<&str> = it
+                        .get("scenarios")
+                        .and_then(Value::as_array)
+                        .map(|a| a.iter().filter_map(Value::as_str).collect())
+                        .unwrap_or_default();
+                    let scen = if scen.is_empty() {
+                        "（行なし）".to_string()
+                    } else {
+                        scen.join(", ")
+                    };
+                    o.push_str(&format!(
+                        "    取り消した: {scen}（問答 {}、{}）\n",
                         s(it, "session"),
                         s(it, "at")
                     ));

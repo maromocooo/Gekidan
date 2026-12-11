@@ -452,6 +452,23 @@ pub fn wait_cmd(args: &[String]) -> u8 {
             }
         };
         for h in pending {
+            // 見ているあいだに gekidan cancel で外された預かりは、Sakka に渡さない
+            if !h.file.exists() {
+                log(&dir, &format!("{}: 取り消されたので渡しません", h.id));
+                continue;
+            }
+            // 取り消した問答への答えは、Sakka に渡さない
+            let held_session = h.raw.get("session").and_then(Value::as_str).unwrap_or("");
+            if h.kind == "answer" && crate::cancel::is_cancelled(&home, name, held_session) {
+                log(
+                    &dir,
+                    &format!("{}: 問答 {held_session} は取り消したので渡しません", h.id),
+                );
+                if let Err(e) = remove(&h) {
+                    log(&dir, &e);
+                }
+                continue;
+            }
             let tools = Tools {
                 sakka_env: h.env.clone(),
                 waiter_exe: None,
