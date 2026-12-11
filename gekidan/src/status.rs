@@ -142,6 +142,38 @@ fn sakka_writing_with(dir: &Path, alive: impl Fn(u32) -> bool) -> Value {
     })
 }
 
+/// `daihon status --json` の先行調査のうち、`decision` が `null` でないものを、自分待ちの判断にする。
+/// `decision` を答えない古い daihon（キーが無い先行調査がある）なら `None`。
+fn spike_decisions(st: &Value, cd: &str) -> Option<Vec<Value>> {
+    if !arr(st, "spikes").all(|sp| sp.get("decision").is_some()) {
+        return None;
+    }
+    let mut out = Vec::new();
+    for sp in arr(st, "spikes") {
+        let Some(what) = spike_decision_label(s(sp, "decision")) else {
+            continue;
+        };
+        let id = s(sp, "id");
+        out.push(waiting(
+            "decision",
+            format!("spike:{id}"),
+            format!("先行調査 {id} が{what} — {}", s(sp, "question")),
+            format!("{cd}sakka consult --spike {id}"),
+        ));
+    }
+    Some(out)
+}
+
+/// `daihon status --json` の先行調査の `decision` の言葉。判断に出さないもの（`null` など）は `None`。
+fn spike_decision_label(decision: &str) -> Option<&'static str> {
+    match decision {
+        "no_go" => Some("不可"),
+        "conditional" => Some("条件つき可"),
+        "overdue" => Some("期限切れ"),
+        _ => None,
+    }
+}
+
 fn waiting(kind: &str, id: String, summary: String, next: String) -> Value {
     json!({ "kind": kind, "id": id, "summary": summary, "next": next })
 }
@@ -161,6 +193,8 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
     let mut manuals = Vec::new();
     let mut decisions = Vec::new();
     let mut questions = Vec::new();
+    // daihon status --json の先行調査が `decision` を答えたか（答えたら、条件つき可は判断に出す）
+    let mut spike_decisions_known = false;
     let mut changes: Vec<String> = Vec::new();
     let mut fix_queue: Option<Vec<String>> = None;
     // 頼んで足した行・変えた行のシナリオ（問答の id と、その問答に質問が残っているか）
@@ -234,6 +268,12 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
                     format!("{cd}sakka consult --finding {id}"),
                 ));
             }
+            // 判断のカードになる先行調査（不可・条件つき可・期限切れ）。どれを出すかは daihon が
+            // `decision` で答える（ページのカードと同じ決め方）。入口は読むだけで、自分では決めない。
+            if let Some(sp) = spike_decisions(&st, &cd) {
+                spike_decisions_known = true;
+                decisions.extend(sp);
+            }
         }
         Err(e) => errors.push(e),
     }
@@ -274,7 +314,9 @@ pub fn collect(p: &Project, home: &Path, now_unix: i64) -> Value {
                     ));
                 }
             }
-            for sp in arr(&m, "spikes") {
+            // 条件つき可の先行調査は、daihon が `decision` を答えるなら「判断」に出したので、ここには出さない
+            // （同じものを 2 回並べない）。`decision` を答えない古い daihon のときだけ、今までどおりここに出す。
+            for sp in arr(&m, "spikes").filter(|_| !spike_decisions_known) {
                 let id = s(sp, "spike");
                 manuals.push(waiting(
                     "manual",
@@ -792,6 +834,34 @@ mod tests {
         let v = collect(&p, Path::new("/nonexistent/gekidan-home"), 0);
         assert!(v["error"].as_str().unwrap().contains("見つかりません"));
         assert!(v["page"].as_str().unwrap().contains("daihon view"));
+    }
+
+    #[test]
+    fn spikes_with_a_decision_become_decisions_with_consult() {
+        let st = json!({"spikes": [
+            {"id": "a", "question": "Q1", "decision": "no_go"},
+            {"id": "b", "question": "Q2", "decision": "conditional"},
+            {"id": "c", "question": "Q3", "decision": "overdue"},
+            {"id": "d", "question": "Q4", "decision": null},
+        ]});
+        let v = spike_decisions(&st, "cd /p && ").unwrap();
+        let ids: Vec<&str> = v.iter().map(|w| s(w, "id")).collect();
+        assert_eq!(ids, ["spike:a", "spike:b", "spike:c"]);
+        assert!(v.iter().all(|w| s(w, "kind") == "decision"));
+        for (w, (id, what, q)) in v.iter().zip([
+            ("a", "不可", "Q1"),
+            ("b", "条件つき可", "Q2"),
+            ("c", "期限切れ", "Q3"),
+        ]) {
+            let sum = s(w, "summary");
+            assert!(
+                sum.contains(id) && sum.contains(what) && sum.contains(q),
+                "{sum}"
+            );
+            assert_eq!(s(w, "next"), format!("cd /p && sakka consult --spike {id}"));
+        }
+        // decision を答えない古い daihon なら None（人の確認の側に今までどおり出す）
+        assert!(spike_decisions(&json!({"spikes": [{"id": "a", "question": "Q"}]}), "").is_none());
     }
 
     fn t(scenario: &str, session: &str, open: bool) -> Touched {
