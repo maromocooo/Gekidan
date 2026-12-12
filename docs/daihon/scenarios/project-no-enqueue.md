@@ -43,7 +43,7 @@ id: project-no-enqueue
   - title: 無い名前や値、中から呼ばれたときは何も変えずに断り、設定はほかの登録で消えない
 
 ### Step 4: 使い方の表示と README
-- [auto] s4-c1: リポジトリのルートで準備 G のうち gekidan のビルドまでをして（自分用の置き場 `.tmp/gekidan-target`）、`"$G" --help > "$D/help.txt"` と `"$G" project --help > "$D/phelp.txt"` を実行し、`README.md` と `README.ja.md` を読んで、`git show 896c60b:README.md` と `git show 896c60b:README.ja.md` の、`scripts/build-tools.sh` を含む最初のコードブロックの中身と、今の 2 つの README の同じコードブロックの中身を比べ、`README.md` のコードブロックの外の行に `grep -nP '[\x{3040}-\x{30FF}]'` を当てる → `help.txt` と `phelp.txt` のどちらにも `project set` と `--enqueue` を含む行がある。2 つの README のどちらにも `gekidan project set` と `--enqueue`・`now`・`review`・`default`・`config.json`・`not_enqueued` があり、プロジェクトの設定が `config.json` より先に効くことが書いてある（英語の README では英語で）。コードブロックの中身が 896c60b のものと同じ。grep は 1 行も出さない
+- [auto] s4-c1: リポジトリのルートで準備 G のうち gekidan のビルドまでをして（自分用の置き場 `.tmp/gekidan-target`）、`"$G" --help > "$D/help.txt"` と `"$G" project --help > "$D/phelp.txt"` を実行し、`README.md` と `README.ja.md` を読んで、`git show 896c60b:README.md` と `git show 896c60b:README.ja.md` の、`scripts/build-tools.sh` を含む最初のコードブロックの中身と、今の 2 つの README の同じコードブロックの中身を比べ、`README.md` のコードブロックの外の行に `grep -nP '[\x{3040}-\x{30FF}]'` を当てる。日本語の語は、バイトでなく UTF-8 の文字どうしで当てる（`grep -F` で足りれば `grep -F`、perl なら語を書いたスクリプトに `use utf8` を付けるか `-CSA` を付けるなど、語と読んだ文の両方を文字にする） → `help.txt` と `phelp.txt` のどちらにも `project set` と `--enqueue` を含む行がある。2 つの README のどちらにも `gekidan project set` と `--enqueue`・`now`・`review`・`default`・`config.json`・`not_enqueued` があり、プロジェクトの設定が `config.json` より先に効くことが書いてある（英語の README では英語で。`README.ja.md` では、`config.json` と「プロジェクトの設定」と「先に効」を同じ行に含む行がある）。コードブロックの中身が 896c60b のものと同じ。grep は 1 行も出さない
   - covers: r1, r7
   - title: 使い方の表示と README で、プロジェクトごとの入れ方の設定が読める
 
@@ -59,6 +59,8 @@ id: project-no-enqueue
 - **リスクフラグ**（Sakka が条件に 1 つずつ当てた）: どれにも当たらない（1 台の機械の中で、入口が自分の登録と 3 つの道具のコマンドを扱うだけ）。先行調査は作らない。
 - **作る順**: 入口だけを直す。gekidan-cancel（通った）と同じファイル（待つ役・預かり）に触るので、after で縛った。enqueue-when-ready と gekidan-ask-hold（どちらも通った）にも縛った（待つ役と預かりの上に乗せるため）。
 - 別のプロジェクトの名前と中身は書いていない。
+- **s4-c1 の当て方**（2026-12-12 の 11 時台。発見 `f-20261212-project-no-enqueue-stuck-1` の仕分け。とりまとめ役の頼み）: 見張りが作ったスクリプトの perl に `use utf8` が無く、日本語の語がバイトのままで、文字として読んだ README に当たらなかった（worker-confine-project の s5-c2 と同じ当たり方）。チェックの操作に文字どうしで当てることを足し、日本語の README で当てる語（「プロジェクトの設定」「先に効」）を決めた（Sakka の判断）。見ることは変えていない。
 
 ## 変更の要約
 - 2026-12-12: プロジェクトごとに入口が順番待ちに入れない設定を選ぶ確かめを書いた
+- 2026-12-12: README の効く順の確かめで、日本語の語を文字どうしで当て、当てる語を決めた
