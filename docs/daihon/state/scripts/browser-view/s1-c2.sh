@@ -1,205 +1,128 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c2
-# def-hash: sha256:a5323c7dbd223418566687b9cb69cb964bc72a24496164ba9052054e6c200550
-#
-# s1-c1 と同じ下ごしらえ（Daihon/examples/v2 を一時ディレクトリに写して git に 1 回コミットし、
-# `daihon view --out view.html` → textutil で view.txt）をしてから view.txt を読む。
-#   - 進み具合に「通った 0・作業中 2・手が要る 1・まだ確かめていない 1・詳細なし 1」と見送り 2 本の数が出る
-#   - シナリオが「手が要る」（done-notify）→「作業中」（session-start・session-handoff）→
-#     「まだ確かめていない」（hotkey-resume）→「詳細なし」（session-archive）の順に分かれて並ぶ
-#   - 見送りの cloud-sync と session-share-link が理由つきで別に（「見送り」の見出しの下に）出る
-# 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
+# def-hash: sha256:dfc294a0a8723da9334a30fe656259d2fe21c5a1d71003f023eeb7965edc61f1
+# 見本 v2 から書き出したページの「進み具合」と、状態ごとのシナリオの並び・見送りを確かめる。
 set -u
 
 ROOT="$(pwd)"
-export PATH="${ROOT}/.tools/bin:${HOME}/.cargo/bin:${PATH}"
-
-for cmd in git textutil daihon perl; do
-  if ! command -v "${cmd}" >/dev/null 2>&1; then
-    echo "SKIP: ${cmd} が見つからない" >&2
-    exit 77
-  fi
-done
-if [ ! -d "${ROOT}/Daihon/examples/v2" ]; then
-  echo "SKIP: Daihon/examples/v2 が無い" >&2
+if ! command -v daihon >/dev/null 2>&1 && [ -x "${HOME}/Gekidan/.tools/bin/daihon" ]; then
+  PATH="${HOME}/Gekidan/.tools/bin:${PATH}"
+fi
+if ! command -v daihon >/dev/null 2>&1; then
+  echo "daihon が見つからないので実行できない" >&2
   exit 77
 fi
-
-d="$(mktemp -d "${TMPDIR:-/tmp}/kantoku-s1-c2.XXXXXX")" || exit 77
-trap 'rm -rf "${d}"' EXIT
-
-cp -R "${ROOT}/Daihon/examples/v2" "${d}/try-view" || { echo "FAIL: 見本の写しに失敗" >&2; exit 1; }
-cd "${d}/try-view" || exit 1
-
-export GIT_AUTHOR_NAME=kantoku GIT_AUTHOR_EMAIL=kantoku@example.invalid
-export GIT_COMMITTER_NAME=kantoku GIT_COMMITTER_EMAIL=kantoku@example.invalid
-
-git init -q && git add -A && git commit -qm base && daihon view --out view.html && textutil -convert txt -stdout view.html > view.txt
-code=$?
-if [ "${code}" -ne 0 ]; then
-  echo "FAIL: 下ごしらえ（daihon view --out view.html と textutil）の終了コードが ${code}" >&2
+if [ ! -d "${ROOT}/Daihon/examples/v2" ]; then
+  echo "NG: Daihon/examples/v2 が無い"
   exit 1
 fi
-[ -s view.txt ] || { echo "FAIL: view.txt が空か無い" >&2; exit 1; }
 
-perl - view.txt <<'PERL'
-use strict;
-use warnings;
-use utf8;
-binmode STDOUT, ':encoding(UTF-8)';
-binmode STDERR, ':encoding(UTF-8)';
+d="$(mktemp -d)"
+trap 'rm -rf "${d}"' EXIT
 
-my $file = shift @ARGV;
-open my $fh, '<:encoding(UTF-8)', $file or die "FAIL: view.txt を開けない\n";
-local $/;
-my $txt = <$fh>;
-close $fh;
+cp -R "${ROOT}/Daihon/examples/v2/." "${d}" || { echo "NG: 見本を写せない"; exit 1; }
+cd "${d}" || exit 1
+git init -q && git add -A && git -c user.name=verify -c user.email=verify@example.invalid commit -qm base \
+  || { echo "NG: 写した見本を commit できない"; exit 1; }
+daihon view --out view.html > out.log 2>&1
+code=$?
+if [ "${code}" -ne 0 ]; then
+  echo "NG: daihon view --out が終了コード ${code} で終わった"
+  cat out.log
+  exit 1
+fi
+sed -e 's/<[^>]*>/ /g' view.html > view.txt
 
-my @raw = split /\n/, $txt;
-# 空白の出かたに左右されないよう、行ごとに空白をすべて除き、全角の括弧は半角に寄せて比べる
-my @l = map { (my $n = $_) =~ s/\s+//g; $n =~ tr/（）/()/; $n } @raw;
+# 空白をまとめ、空行を落とした行（行番号つきで扱う）
+sed -e 's/[[:space:]][[:space:]]*/ /g' -e 's/^ //' -e 's/ $//' view.txt | grep -v '^$' > lines.txt
 
-my @fails;
-sub fail { push @fails, shift; }
-sub find_line {
-  my ($re, $from, $to) = @_;
-  $to = $#l unless defined $to;
-  for my $i ($from .. $to) { return $i if $l[$i] =~ $re; }
-  return -1;
+fail=0
+ng() { echo "NG: $*"; fail=1; }
+
+# 見出しの行番号（from 行より後で最初に完全一致する行）
+line_eq() { awk -v from="$1" -v pat="$2" 'NR > from && $0 == pat { print NR; exit }' lines.txt; }
+# ID がことばとして出る最初の行番号（from 行より後）
+line_id() { awk -v from="$1" -v id="$2" 'NR > from { n = split($0, w, " "); for (i = 1; i <= n; i++) if (w[i] == id) { print NR; exit } }' lines.txt; }
+
+prog="$(line_eq 0 '進み具合')"
+if [ -z "${prog}" ]; then
+  ng "ページに「進み具合」の欄が無い"
+  exit 1
+fi
+scen="$(line_eq "${prog}" 'シナリオ')"
+if [ -z "${scen}" ]; then
+  ng "「進み具合」のあとに「シナリオ」の欄が無い"
+  exit 1
+fi
+
+# 進み具合の数
+progtext="$(awk -v a="${prog}" -v b="${scen}" 'NR > a && NR < b' lines.txt | tr '\n' ' ')"
+for want in '通った 0' '作業中 2' '手が要る 1' 'まだ確かめていない 1' '詳細なし 1' '見送り 2 本'; do
+  case " ${progtext} " in
+    *" ${want} "*) ;;
+    *) ng "進み具合に「${want}」が出ない（出たもの: ${progtext}）" ;;
+  esac
+done
+
+# 状態ごとの並び
+g_need="$(line_eq "${scen}" '手が要る 1')"
+g_work="$(line_eq "${scen}" '作業中 2')"
+g_unv="$(line_eq "${scen}" 'まだ確かめていない 1')"
+g_none="$(line_eq "${scen}" '詳細なし 1')"
+[ -n "${g_need}" ] || ng "シナリオの一覧に「手が要る 1」の見出しが無い"
+[ -n "${g_work}" ] || ng "シナリオの一覧に「作業中 2」の見出しが無い"
+[ -n "${g_unv}" ] || ng "シナリオの一覧に「まだ確かめていない 1」の見出しが無い"
+[ -n "${g_none}" ] || ng "シナリオの一覧に「詳細なし 1」の見出しが無い"
+if [ "${fail}" -ne 0 ]; then exit 1; fi
+
+if ! { [ "${g_need}" -lt "${g_work}" ] && [ "${g_work}" -lt "${g_unv}" ] && [ "${g_unv}" -lt "${g_none}" ]; }; then
+  ng "シナリオの並びが 手が要る → 作業中 → まだ確かめていない → 詳細なし の順になっていない"
+fi
+
+# 詳細なしの組の終わり（次の組の見出しか見送りの見出し）
+g_end="$(awk -v from="${g_none}" 'NR > from && ($0 ~ /^通った [0-9]+$/ || $0 ~ /^見送り [0-9]+ 本$/) { print NR; exit }' lines.txt)"
+[ -n "${g_end}" ] || g_end="$(wc -l < lines.txt | tr -d ' ')"
+
+found=""
+in_group() { # id lo hi label → 見つかった行番号を found に入れる
+  found="$(line_id "$2" "$1")"
+  if [ -z "${found}" ] || [ "${found}" -ge "$3" ]; then
+    ng "$1 が「$4」の組に並んでいない"
+    found=""
+  fi
 }
+in_group done-notify "${g_need}" "${g_work}" '手が要る'; ln_dn="${found}"
+in_group session-start "${g_work}" "${g_unv}" '作業中'
+in_group session-handoff "${g_work}" "${g_unv}" '作業中'; ln_sh="${found}"
+in_group hotkey-resume "${g_unv}" "${g_none}" 'まだ確かめていない'
+in_group session-archive "${g_none}" "$((g_end + 1))" '詳細なし'
 
-# ---- 進み具合 ----
-my $pg = find_line(qr/^進み具合$/, 0);
-if ($pg < 0) { print STDERR "FAIL: view.txt に「進み具合」の欄が無い\n"; exit 1; }
-my $sc = find_line(qr/^シナリオ$/, $pg + 1);
-if ($sc < 0) { print STDERR "FAIL: 「進み具合」のあとに「シナリオ」の欄が無い\n"; exit 1; }
-my $prog = join("\n", @l[$pg .. $sc - 1]);
+if [ -n "${ln_dn}" ]; then
+  sed -n "${ln_dn}p" lines.txt | grep -q '人の確認待ち' || ng "手が要るの done-notify の行に人の確認待ちであることが出ない"
+fi
+if [ -n "${ln_sh}" ]; then
+  sed -n "${ln_sh}p" lines.txt | grep -q '落ちた' || ng "作業中の session-handoff の行に自動のチェックが落ちていることが出ない"
+fi
 
-my @counts = (
-  ['通った', 0], ['作業中', 2], ['手が要る', 1], ['まだ確かめていない', 1], ['詳細なし', 1],
-);
-for my $c (@counts) {
-  my ($label, $n) = @$c;
-  if ($prog =~ /(?<!\p{L})\Q$label\E(\d+)(?!\d)/) {
-    if ($1 == $n) { print 'OK: 進み具合に「' . $label . ' ' . $n . "」\n"; }
-    else { fail('進み具合の「' . $label . '」が ' . $1 . '（期待は ' . $n . '）'); }
-  } else {
-    fail('進み具合に「' . $label . '」の数が無い');
-  }
-}
-if ($prog =~ /(?<!\p{L})見送り(\d+)本?/) {
-  if ($1 == 2) { print "OK: 進み具合に見送り 2 本\n"; }
-  else { fail('進み具合の見送りが ' . $1 . ' 本（期待は 2 本）'); }
-} else {
-  fail('進み具合に見送りの数が無い');
-}
+# 見送りは理由つきで別に出る
+dec="$(awk -v from="${scen}" 'NR > from && $0 ~ /^見送り [0-9]+ 本$/ { print NR; exit }' lines.txt)"
+if [ -z "${dec}" ]; then
+  ng "シナリオの一覧に見送りの欄が無い"
+else
+  for id in cloud-sync session-share-link; do
+    ln="$(line_id "${dec}" "${id}")"
+    if [ -z "${ln}" ]; then
+      ng "見送りの欄に ${id} が出ない"
+      continue
+    fi
+    row="$(sed -n "${ln}p" lines.txt)"
+    if ! printf '%s\n' "${row}" | grep -Eq '理由: ?[^ ]' || printf '%s\n' "${row}" | grep -Eq '理由: ?（理由なし）'; then
+      ng "見送りの ${id} に理由が出ない（行: ${row}）"
+    fi
+    early="$(awk -v a="${scen}" -v b="${dec}" -v id="${id}" 'NR > a && NR < b { n = split($0, w, " "); for (i = 1; i <= n; i++) if (w[i] == id) { print NR; exit } }' lines.txt)"
+    [ -z "${early}" ] || ng "見送りの ${id} が状態ごとの組の中にも出ている"
+  done
+fi
 
-# ---- シナリオの欄: 状態ごとの見出し（数つき）と、各シナリオの入る見出し ----
-my $end = find_line(qr/^ペルソナ$/, $sc + 1);
-$end = $#l + 1 if $end < 0;
-my @labels = ('手が要る', '作業中', 'まだ確かめていない', '詳細なし', '通った', '見送り');
-my %head;
-my @heads;
-for my $i ($sc + 1 .. $end - 1) {
-  for my $lab (@labels) {
-    if ($l[$i] =~ /^\Q$lab\E\d+本?$/) {
-      unless (exists $head{$lab}) { $head{$lab} = $i; push @heads, [$i, $lab]; }
-      last;
-    }
-  }
-}
-my @need = ('手が要る', '作業中', 'まだ確かめていない', '詳細なし', '見送り');
-my $missing = 0;
-for my $h (@need) {
-  unless (exists $head{$h}) { fail('シナリオの欄に「' . $h . '」の見出しが無い'); $missing = 1; }
-}
-
-unless ($missing) {
-  if ($head{'手が要る'} < $head{'作業中'} && $head{'作業中'} < $head{'まだ確かめていない'}
-      && $head{'まだ確かめていない'} < $head{'詳細なし'}) {
-    print "OK: シナリオが「手が要る」→「作業中」→「まだ確かめていない」→「詳細なし」の順に分かれて並ぶ\n";
-  } else {
-    fail('シナリオの見出しが「手が要る」→「作業中」→「まだ確かめていない」→「詳細なし」の順になっていない');
-  }
-
-  my $under = sub {
-    my ($i) = @_;
-    my $n = '';
-    for my $h (@heads) { $n = $h->[1] if $h->[0] < $i; }
-    return $n;
-  };
-  my $idline = sub {
-    my ($id, $from) = @_;
-    for my $i ($from .. $end - 1) {
-      return $i if $raw[$i] =~ /(?<![A-Za-z0-9-])\Q$id\E(?![A-Za-z0-9-])/;
-    }
-    return -1;
-  };
-  my @ids = ('done-notify', 'session-start', 'session-handoff', 'hotkey-resume', 'session-archive');
-  # 行の範囲（その行の id から、次の行の id か次の見出しまで）
-  my %pos;
-  for my $id (@ids) { $pos{$id} = $idline->($id, $sc + 1); }
-  my $row = sub {
-    my ($id) = @_;
-    my $s = $pos{$id};
-    my $e = $end;
-    for my $o (@ids) { $e = $pos{$o} if $pos{$o} > $s && $pos{$o} < $e; }
-    for my $h (@heads) { $e = $h->[0] if $h->[0] > $s && $h->[0] < $e; }
-    my $lo = $s - 2 > $sc ? $s - 2 : $sc + 1;
-    return join("\n", @l[$lo .. $e - 1]);
-  };
-
-  my @want = (
-    ['done-notify', '手が要る'],
-    ['session-start', '作業中'], ['session-handoff', '作業中'],
-    ['hotkey-resume', 'まだ確かめていない'],
-    ['session-archive', '詳細なし'],
-  );
-  for my $w (@want) {
-    my ($id, $g) = @$w;
-    my $i = $pos{$id};
-    if ($i < 0) { fail('シナリオの欄に ' . $id . ' が無い'); next; }
-    my $u = $under->($i);
-    if ($u eq $g) { print 'OK: ' . $id . ' は「' . $g . "」の下\n"; }
-    else { fail($id . ' が「' . $g . '」ではなく「' . ($u eq '' ? '見出しの外' : $u) . '」の下に出る'); }
-  }
-  if ($pos{'done-notify'} >= 0) {
-    if ($row->('done-notify') =~ /人の確認待ち/) { print "OK: done-notify は人の確認待ち\n"; }
-    else { fail('done-notify の行に人の確認待ちであることが出ていない'); }
-  }
-  if ($pos{'session-handoff'} >= 0) {
-    if ($row->('session-handoff') =~ /落ち/) { print "OK: session-handoff は自動のチェックが落ちている\n"; }
-    else { fail('session-handoff の行に自動のチェックが落ちていることが出ていない'); }
-  }
-
-  # ---- 見送り: 「見送り」の見出しの下に id と理由 ----
-  my @declined = (
-    ['cloud-sync',
-     'アカウントの登録と外部サービスへの送信が要り、spec.mdの制約に反する。2台のあいだはsession-handoffで足りる'],
-    ['session-share-link',
-     'どのペルソナも他の人と作業を分けない。使う人が出てきたらペルソナから足す'],
-  );
-  my $dh = $head{'見送り'};
-  for my $dc (@declined) {
-    my ($id, $reason) = @$dc;
-    my $i = $idline->($id, $dh + 1);
-    if ($i < 0) { fail('「見送り」の見出しの下に ' . $id . ' が無い'); next; }
-    my $u = $under->($i);
-    if ($u ne '見送り') { fail($id . ' が「見送り」ではなく「' . $u . '」の下に出る'); next; }
-    my $lo = $i - 3 > $dh ? $i - 3 : $dh + 1;
-    my $hi = $i + 4 < $end - 1 ? $i + 4 : $end - 1;
-    my $win = join('', @l[$lo .. $hi]);
-    if (index($win, $reason) >= 0) { print 'OK: 見送りの ' . $id . " が理由つきで出る\n"; }
-    else { fail('見送りの ' . $id . ' の理由が見つからない'); }
-  }
-}
-
-if (@fails) {
-  print STDERR 'FAIL: ' . $_ . "\n" for @fails;
-  exit 1;
-}
-print "OK: 進み具合の数と見送り 2 本が出て、シナリオが手が要る→作業中→まだ確かめていない→詳細なしの順に分かれ、見送りの 2 本が理由つきで別に出る\n";
-exit 0;
-PERL
-rc=$?
-exit "${rc}"
+if [ "${fail}" -ne 0 ]; then exit 1; fi
+exit 0

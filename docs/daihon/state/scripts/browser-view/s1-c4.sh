@@ -1,68 +1,71 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c4
-# def-hash: sha256:305bd49206bfbff4a93ea29de60a60e352dd7ccd7754332e3ee9d663f827d4f5
-# 確かめること: `daihon view --help` に --out・--serve・--port（既定 8787）・
-#   --since（省くと前回ページを見た時点と比べる）・--visit-gap（既定 30 分）の説明が出る
+# def-hash: sha256:df214ea80b3ec51311e022ff479c6ac8ba7e9b80cc7473e1acdaad333e079287
+# daihon view --help に --out・--serve・--port（既定 8787）・--since（省くと前回ページを見た時点と比べる）・--visit-gap（既定 30 分）の説明が出るか
 set -u
 
-export PATH="$PWD/.tools/bin:$HOME/Gekidan/.tools/bin:$HOME/.cargo/bin:$PATH"
 if ! command -v daihon >/dev/null 2>&1; then
-  echo "daihon が見つからない" >&2
-  exit 77
+  if [ -x "${HOME}/Gekidan/.tools/bin/daihon" ]; then
+    PATH="${HOME}/Gekidan/.tools/bin:${PATH}"
+  else
+    echo "NG: daihon が見つからない"
+    exit 1
+  fi
 fi
 
-tmp="$(mktemp -d "${TMPDIR:-/tmp}/s1-c4.XXXXXX")"
-trap 'rm -rf "$tmp"' EXIT
+ROOT="$(pwd)"
+mkdir -p "${ROOT}/.tmp"
+d="$(mktemp -d "${ROOT}/.tmp/try-view-help.XXXXXX")"
+trap 'rm -rf "${d}"' EXIT
 
-daihon view --help >"$tmp/help.txt" 2>&1
-rc=$?
-cat "$tmp/help.txt"
-if [ "$rc" -ne 0 ]; then
-  echo "FAIL: daihon view --help の終了コードが $rc" >&2
+cd "${d}" || exit 1
+daihon view --help > help.txt 2>&1
+code=$?
+if [ "${code}" -ne 0 ]; then
+  echo "NG: daihon view --help が終了コード ${code} で終わった"
   exit 1
 fi
 
-# オプションの説明のかたまり（そのオプションの行から、次のオプションの行の手前まで）を取り出す
+# オプションの説明の塊（その行から次のオプションの行の手前まで）を取り出す
 block() {
   awk -v opt="$1" '
-    found && /^[[:space:]]*-/ { exit }
-    $0 ~ /^[[:space:]]*-/ && index($0, opt) { found = 1 }
-    found { print }
-  ' "$tmp/help.txt"
+    /^[[:space:]]+(-[a-zA-Z], )?--[a-z]/ {
+      inblk = 0
+      line = $0
+      sub(/^[[:space:]]+(-[a-zA-Z], )?/, "", line)
+      split(line, a, /[ =<]/)
+      if (a[1] == opt) inblk = 1
+    }
+    /^[^[:space:]]/ { inblk = 0 }
+    inblk { print }
+  ' help.txt
 }
 
-fail=0
+ng=0
 for opt in --out --serve --port --since --visit-gap; do
-  b="$(block "$opt")"
-  # オプション名の行しか無い（説明の文が無い）ものも落とす
-  desc="$(printf '%s\n' "$b" | sed "s/^[[:space:]]*\(-[a-zA-Z], \)\{0,1\}$opt\([ =][^ ]*\)\{0,1\}//" | tr -d '[:space:]')"
-  if [ -z "$b" ] || [ -z "$desc" ]; then
-    echo "FAIL: $opt の説明が無い" >&2
-    fail=1
-    continue
+  b="$(block "${opt}")"
+  n="$(printf '%s\n' "${b}" | grep -c '[^[:space:]]')"
+  if [ -z "${b}" ] || [ "${n}" -lt 2 ]; then
+    echo "NG: ${opt} の説明が出ない"
+    ng=1
   fi
-  case "$opt" in
-    --port)
-      if ! printf '%s\n' "$b" | grep -q '8787'; then
-        echo "FAIL: --port の説明に既定 8787 が無い" >&2
-        fail=1
-      fi
-      ;;
-    --since)
-      # 省いたときに「前回ページを見た時点」と比べる旨
-      if ! printf '%s\n' "$b" | grep -q '省' || ! printf '%s\n' "$b" | grep -q '前回'; then
-        echo "FAIL: --since の説明に「省くと前回ページを見た時点と比べる」旨が無い" >&2
-        fail=1
-      fi
-      ;;
-    --visit-gap)
-      # 既定 30 分（「30 分」「30分」「30m」「30min」のどれか）
-      if ! printf '%s\n' "$b" | grep -Eqi '30 ?(分|m\b|min)'; then
-        echo "FAIL: --visit-gap の説明に既定 30 分が無い" >&2
-        fail=1
-      fi
-      ;;
-  esac
 done
 
-exit "$fail"
+if ! block --port | grep -Eq '(既定|default:?)[^0-9]*8787'; then
+  echo "NG: --port の説明に既定 8787 が出ない"
+  ng=1
+fi
+if ! block --since | grep -q '省くと' || ! block --since | grep -q '前回ページを見た'; then
+  echo "NG: --since の説明に、省くと前回ページを見た時点と比べることが出ない"
+  ng=1
+fi
+if ! block --visit-gap | grep -Eq '既定 ?30 ?分|default:? *30m'; then
+  echo "NG: --visit-gap の説明に既定 30 分が出ない"
+  ng=1
+fi
+
+if [ "${ng}" -ne 0 ]; then
+  exit 1
+fi
+echo "OK: daihon view --help に 5 つのオプションの説明が出た"
+exit 0

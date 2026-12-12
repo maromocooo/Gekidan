@@ -1,40 +1,47 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c17
-# def-hash: sha256:ce41f8b22a7dcaf9f8ba86653a5999f6d76243ffbc092c6dd6b95459fccaf0c9
-# s1-c16 と同じ try-view-title（見本の done-notify の s2-c2 に steps と ok を足したもの）で view --out を書き出し、
+# def-hash: sha256:c05613cfbd26973c543f34bd4189e51cf4c4330217f1e45ee14a2f4bd4767f35
+# s1-c16 と同じ try-view-title（リポジトリのルートの Daihon/examples/v2 を .tmp/ の下に写し、
+# done-notify の s2-c2 に steps と ok を足したもの）で view --out を書き出し、
 # session-handoff の行に 1 / 4 が添えられ、要件ごとに文・状態・確認の数が並び、要件の中に各確認の見出し・結果・根拠が出て、
 # コマンド sample-cli handoff demo --target laptop と ID の s1-c1 が「手順を見る」の閉じた <details> の中にだけあるかを確かめる。
 set -u
 
-export PATH="${HOME}/Gekidan/.tools/bin:${HOME}/Gekidan/.tools/node/bin:${HOME}/.cargo/bin:${PATH}"
+if ! command -v daihon >/dev/null 2>&1; then
+  if [ -x "${HOME}/Gekidan/.tools/bin/daihon" ]; then
+    PATH="${HOME}/Gekidan/.tools/bin:${PATH}"
+  else
+    echo "daihon が見つからないので実行できない" >&2
+    exit 77
+  fi
+fi
+command -v git >/dev/null 2>&1 || { echo "git が無いので実行できない" >&2; exit 77; }
+command -v perl >/dev/null 2>&1 || { echo "perl が無いので実行できない" >&2; exit 77; }
 
-fail() { echo "FAIL: $*" >&2; exit 1; }
+fail() { echo "NG: $*"; exit 1; }
 
-command -v daihon >/dev/null 2>&1 || { echo "daihon が無い" >&2; exit 77; }
-command -v git >/dev/null 2>&1 || { echo "git が無い" >&2; exit 77; }
-command -v perl >/dev/null 2>&1 || { echo "perl が無い" >&2; exit 77; }
+ROOT="$(pwd)"
+[ -d "${ROOT}/Daihon/examples/v2" ] || fail "リポジトリのルートに Daihon/examples/v2 が無い"
+mkdir -p "${ROOT}/.tmp" || fail ".tmp を作れない"
+D="$(mktemp -d "${ROOT}/.tmp/try-view-title.XXXXXX")" || fail "一時フォルダが作れない"
+trap 'rm -rf "${D}"' EXIT
 
-src="${HOME}/Gekidan/Daihon/examples/v2"
-[ -d "${src}" ] || { echo "見本 ${src} が無い" >&2; exit 77; }
-
-d="$(mktemp -d)"
-trap 'rm -rf "${d}"' EXIT
-w="${d}/try-view-title"
-cp -R "${src}" "${w}" || fail "見本を写せない"
-cd "${w}" || fail "cd できない"
-git init -q && git add -A && git -c user.name=t -c user.email=t@example.invalid commit -qm base || fail "git commit が落ちた"
+GITC=(git -c user.name=kantoku-verify -c user.email=verify@example.invalid -c commit.gpgsign=false)
+cp -R "${ROOT}/Daihon/examples/v2/." "${D}" || fail "見本を写せない"
+cd "${D}" || fail "一時フォルダに入れない"
+"${GITC[@]}" init -q && "${GITC[@]}" add -A && "${GITC[@]}" commit -qm base || fail "git init / commit に失敗した"
 
 # s1-c16 と同じ書き換え（done-notify の s2-c2 に すること と こうなれば OK を足す）。
 # daihon validate の結果は s1-c16 で確かめるので、ここでは問わない。
-perl -0pi -e 's/(s2-c2: [^\n]*\n)/${1}  - steps: 失敗するコマンドを見張る, 通知センターを開く\n  - ok: 題名と本文に、失敗と終了コードが読める大きさで出ている\n/' daihon/scenarios/done-notify.md || fail "perl が落ちた"
+perl -0pi -e 's/(s2-c2: [^\n]*\n)/${1}  - steps: 失敗するコマンドを見張る, 通知センターを開く\n  - ok: 題名と本文に、失敗と終了コードが読める大きさで出ている\n/' daihon/scenarios/done-notify.md || fail "補助行を足せない"
 
-daihon view --out view.html || fail "daihon view --out が落ちた"
-[ -s view.html ] || fail "view.html が無い"
+daihon view --out view.html >/dev/null || fail "daihon view --out view.html が失敗した"
+[ -s view.html ] || fail "view.html が書き出されていない"
 
 perl -CSD -Mutf8 -e '
 use strict; use warnings;
 binmode STDERR, ":utf8"; binmode STDOUT, ":utf8";
-sub bad { print STDERR "FAIL: $_[0]\n"; exit 1 }
+sub bad { print "NG: $_[0]\n"; exit 1 }
 sub slurp { local $/; open my $fh, "<:utf8", $_[0] or bad("$_[0] が読めない"); my $s = <$fh>; return $s }
 sub txt {
   my $s = shift;
@@ -169,7 +176,7 @@ for my $r (qw(r1 r2 r3)) {
     for my $x (@{$ev{$c} // []}) { bad("要件 $r の $c の根拠に「${x}」が無い（${ct}）") unless has($ct, $x) }
   }
 }
-print "OK: session-handoff の行に 1 / 4、要件 r1（まだ・確認 2）・r2（落ちた・確認 1）・r3（落ちた・確認 2）が並び、各確認の見出し・結果・根拠が出て、コマンドと s1-c1 は閉じた「手順を見る」の中にだけある\n";
+print "通った: session-handoff の行に 1 / 4、要件 r1（まだ・確認 2）・r2（落ちた・確認 1）・r3（落ちた・確認 2）が並び、各確認の見出し・結果・根拠が出て、コマンドと s1-c1 は閉じた「手順を見る」の中にだけある\n";
 exit 0;
 ' || exit 1
 exit 0

@@ -1,38 +1,33 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c5
-# def-hash: sha256:11a1eec71e1594dcbcfc01851f961ddc276d6107bc4e297a0a4512bd482fab8f
-# 期待: ページの雛形（<!doctype html）を持つファイルが Daihon/crates/daihon-core/src の下にだけあり、
-#       Daihon/src の下には無い。
-set -u
+# def-hash: sha256:e8979306077b871973312a5c61b383d3a551f5fbdd88e35494763c20cb61b923
+# ページの雛形（<!doctype html>）を持つファイルが daihon-core の src の下にだけあり、Daihon/src の下には無いことを確かめる。
 
-core_dir="Daihon/crates/daihon-core/src"
-cli_dir="Daihon/src"
+for dir in Daihon/src Daihon/crates/daihon-core/src; do
+  if [ ! -d "${dir}" ]; then
+    echo "NG: ${dir} が見つからない"
+    exit 1
+  fi
+done
 
-if [ ! -d "$core_dir" ] || [ ! -d "$cli_dir" ]; then
-  echo "Daihon/src か Daihon/crates/daihon-core/src が見つからない" >&2
-  exit 77
+out="$(grep -rlE '<!(doctype|DOCTYPE) html' Daihon/src Daihon/crates/daihon-core/src)"
+code=$?
+if [ "${code}" -gt 1 ]; then
+  echo "NG: grep が失敗した（終了コード ${code}）"
+  exit 1
 fi
 
-tmp="$(mktemp -d "${TMPDIR:-/tmp}/s1-c5.XXXXXX")"
-trap 'rm -rf "$tmp"' EXIT
+in_cli="$(printf '%s\n' "${out}" | grep -E '^Daihon/src/' || true)"
+in_core="$(printf '%s\n' "${out}" | grep -E '^Daihon/crates/daihon-core/src/' || true)"
 
-grep -rlE '<!(doctype|DOCTYPE) html' "$cli_dir" "$core_dir" > "$tmp/hits.txt" 2>/dev/null
-cat "$tmp/hits.txt"
-
-fail=0
-
-if grep -q "^$core_dir/" "$tmp/hits.txt"; then
-  :
-else
-  echo "NG: $core_dir の下にページの雛形を持つファイルが無い" >&2
-  fail=1
+if [ -n "${in_cli}" ]; then
+  echo "NG: Daihon/src の下にページの雛形を持つファイルがある: $(printf '%s' "${in_cli}" | tr '\n' ' ')"
+  exit 1
+fi
+if [ -z "${in_core}" ]; then
+  echo "NG: crates/daihon-core/src の下にページの雛形を持つファイルが無い"
+  exit 1
 fi
 
-if grep -q "^$cli_dir/" "$tmp/hits.txt"; then
-  echo "NG: $cli_dir の下にページの雛形を持つファイルがある:" >&2
-  grep "^$cli_dir/" "$tmp/hits.txt" >&2
-  fail=1
-fi
-
-[ "$fail" -eq 0 ] && echo "OK: ページの雛形は daihon-core の下にだけある"
-exit "$fail"
+echo "OK: ページの雛形は daihon-core にだけある: $(printf '%s' "${in_core}" | tr '\n' ' ')"
+exit 0
