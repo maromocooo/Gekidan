@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:21:59+09:00",
+        "at": "2026-12-12T12:35:51+09:00",
         "def_hash": "sha256:a8fa2aca86a72a7680b0293296f097ed2d664b32d7836e2cf4123d0d09d25a9d",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c1.sh",
           "exit_code": 0,
-          "log": "タスクを起票しました: .kantoku/tasks/20261212-102159-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.4wHsN9jcx7/try-fixstop1 --scenario session-handoff）\nOK: タスクに原因の欄（必ず書くこと・書き方・製品／台本／分からないの意味）がある",
+          "log": "タスクを起票しました: .kantoku/tasks/20261212-123551-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.ib0WIqF1vR/try-fixstop1 --scenario session-handoff）\nOK: タスクに原因の欄（必ず書くこと・書き方・製品／台本／分からないの意味）がある",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,28 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:08+09:00",
-          "def_hash": "sha256:a8fa2aca86a72a7680b0293296f097ed2d664b32d7836e2cf4123d0d09d25a9d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c1.sh",
-            "exit_code": 0,
-            "log": "タスクを起票しました: .kantoku/tasks/20261211-034908-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.rKy07I2xmS/try-fixstop1 --scenario session-handoff）\nOK: タスクに原因の欄（必ず書くこと・書き方・製品／台本／分からないの意味）がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:51+09:00",
-          "def_hash": "sha256:a8fa2aca86a72a7680b0293296f097ed2d664b32d7836e2cf4123d0d09d25a9d",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c1.sh",
-            "exit_code": 0,
-            "log": "タスクを起票しました: .kantoku/tasks/20261211-044451-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.poHcWLj2bQ/try-fixstop1 --scenario session-handoff）\nOK: タスクに原因の欄（必ず書くこと・書き方・製品／台本／分からないの意味）がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +251,28 @@
             "exit_code": 0,
             "log": "タスクを起票しました: .kantoku/tasks/20261212-090040-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.9p6XKs2ccw/try-fixstop1 --scenario session-handoff）\nOK: タスクに原因の欄（必ず書くこと・書き方・製品／台本／分からないの意味）がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:21:59+09:00",
+          "def_hash": "sha256:a8fa2aca86a72a7680b0293296f097ed2d664b32d7836e2cf4123d0d09d25a9d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c1.sh",
+            "exit_code": 0,
+            "log": "タスクを起票しました: .kantoku/tasks/20261212-102159-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.4wHsN9jcx7/try-fixstop1 --scenario session-handoff）\nOK: タスクに原因の欄（必ず書くこと・書き方・製品／台本／分からないの意味）がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:49+09:00",
+          "def_hash": "sha256:a8fa2aca86a72a7680b0293296f097ed2d664b32d7836e2cf4123d0d09d25a9d",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c1.sh",
+            "exit_code": 0,
+            "log": "タスクを起票しました: .kantoku/tasks/20261212-114049-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.7RBsecMNgb/try-fixstop1 --scenario session-handoff）\nOK: タスクに原因の欄（必ず書くこと・書き方・製品／台本／分からないの意味）がある"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:00+09:00",
+        "at": "2026-12-12T12:35:51+09:00",
         "def_hash": "sha256:1b900435ec2433dc29af430ff218cc436ec39d6e73c1c50bf8ccc2f17301f7b5",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c2.sh",
@@ -328,28 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:08+09:00",
-          "def_hash": "sha256:1b900435ec2433dc29af430ff218cc436ec39d6e73c1c50bf8ccc2f17301f7b5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c2.sh",
-            "exit_code": 0,
-            "log": "ok: 開発役の報告の原因の欄と 3 つの値\nok: 「台本」なら残りの試行を回さずに止まり、詰まりとして Sakka に渡る\nok: triage.md の [declined] でも [applied] でも順番待ちに戻る\nok: [declined] のあとにまた「台本」でオーナーの判断待ち\nok: 仕分け待ち・オーナーの判断待ちも --scenario で回せる"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:52+09:00",
-          "def_hash": "sha256:1b900435ec2433dc29af430ff218cc436ec39d6e73c1c50bf8ccc2f17301f7b5",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c2.sh",
-            "exit_code": 0,
-            "log": "ok: 開発役の報告の原因の欄と 3 つの値\nok: 「台本」なら残りの試行を回さずに止まり、詰まりとして Sakka に渡る\nok: triage.md の [declined] でも [applied] でも順番待ちに戻る\nok: [declined] のあとにまた「台本」でオーナーの判断待ち\nok: 仕分け待ち・オーナーの判断待ちも --scenario で回せる"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +525,28 @@
             "exit_code": 0,
             "log": "ok: 開発役の報告の原因の欄と 3 つの値\nok: 「台本」なら残りの試行を回さずに止まり、詰まりとして Sakka に渡る\nok: triage.md の [declined] でも [applied] でも順番待ちに戻る\nok: [declined] のあとにまた「台本」でオーナーの判断待ち\nok: 仕分け待ち・オーナーの判断待ちも --scenario で回せる"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:00+09:00",
+          "def_hash": "sha256:1b900435ec2433dc29af430ff218cc436ec39d6e73c1c50bf8ccc2f17301f7b5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ok: 開発役の報告の原因の欄と 3 つの値\nok: 「台本」なら残りの試行を回さずに止まり、詰まりとして Sakka に渡る\nok: triage.md の [declined] でも [applied] でも順番待ちに戻る\nok: [declined] のあとにまた「台本」でオーナーの判断待ち\nok: 仕分け待ち・オーナーの判断待ちも --scenario で回せる"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:50+09:00",
+          "def_hash": "sha256:1b900435ec2433dc29af430ff218cc436ec39d6e73c1c50bf8ccc2f17301f7b5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ok: 開発役の報告の原因の欄と 3 つの値\nok: 「台本」なら残りの試行を回さずに止まり、詰まりとして Sakka に渡る\nok: triage.md の [declined] でも [applied] でも順番待ちに戻る\nok: [declined] のあとにまた「台本」でオーナーの判断待ち\nok: 仕分け待ち・オーナーの判断待ちも --scenario で回せる"
+          }
         }
       ]
     },
@@ -554,12 +554,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:00+09:00",
+        "at": "2026-12-12T12:35:52+09:00",
         "def_hash": "sha256:57e4f6032a8799a2843a31bdf41ac280b05576e794ca592052864d12ec4d963b",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c1.sh",
           "exit_code": 0,
-          "log": "│ 試行 1/3: 開発役（cmd:sh）に .kantoku/tasks/20261212-102200-session-handoff.md を渡します\n  │ 試行 1/3: 開発役が台本の側の食い違いと報告したので、残りの試行を回さずに修正ループを止めます（見張り直しません）\nsession-handoff: 開発役が台本の側の食い違い（原因: 台本）と報告したので、残りの試行を回さずに修正ループを止めました（見張り直していません）。詰まりとして Sakka に渡します\n  開発役の報告（どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n  試行 1（cmd:sh）: 通らない — 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.LjUTbms4xl/try-fixstop2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\nexit=1\ncalls=1\nOK: 台本の側の報告で 1 回目の試行のあとに止まり、merge しないで終わった（開発役は 1 回、見張り直しなし）",
+          "log": "│ 試行 1/3: 開発役（cmd:sh）に .kantoku/tasks/20261212-123552-session-handoff.md を渡します\n  │ 試行 1/3: 開発役が台本の側の食い違いと報告したので、残りの試行を回さずに修正ループを止めます（見張り直しません）\nsession-handoff: 開発役が台本の側の食い違い（原因: 台本）と報告したので、残りの試行を回さずに修正ループを止めました（見張り直していません）。詰まりとして Sakka に渡します\n  開発役の報告（どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n  試行 1（cmd:sh）: 通らない — 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.qo3RDhgChV/try-fixstop2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\nexit=1\ncalls=1\nOK: 台本の側の報告で 1 回目の試行のあとに止まり、merge しないで終わった（開発役は 1 回、見張り直しなし）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -602,28 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:09+09:00",
-          "def_hash": "sha256:57e4f6032a8799a2843a31bdf41ac280b05576e794ca592052864d12ec4d963b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ 試行 1/3: 開発役（cmd:sh）に .kantoku/tasks/20261211-034909-session-handoff.md を渡します\n  │ 試行 1/3: 開発役が台本の側の食い違いと報告したので、残りの試行を回さずに修正ループを止めます（見張り直しません）\nsession-handoff: 開発役が台本の側の食い違い（原因: 台本）と報告したので、残りの試行を回さずに修正ループを止めました（見張り直していません）。詰まりとして Sakka に渡します\n  開発役の報告（どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n  試行 1（cmd:sh）: 通らない — 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.dO7fVvzcau/try-fixstop2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261211-session-handoff-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\nexit=1\ncalls=1\nOK: 台本の側の報告で 1 回目の試行のあとに止まり、merge しないで終わった（開発役は 1 回、見張り直しなし）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:52+09:00",
-          "def_hash": "sha256:57e4f6032a8799a2843a31bdf41ac280b05576e794ca592052864d12ec4d963b",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c1.sh",
-            "exit_code": 0,
-            "log": "│ 試行 1/3: 開発役（cmd:sh）に .kantoku/tasks/20261211-044452-session-handoff.md を渡します\n  │ 試行 1/3: 開発役が台本の側の食い違いと報告したので、残りの試行を回さずに修正ループを止めます（見張り直しません）\nsession-handoff: 開発役が台本の側の食い違い（原因: 台本）と報告したので、残りの試行を回さずに修正ループを止めました（見張り直していません）。詰まりとして Sakka に渡します\n  開発役の報告（どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n  試行 1（cmd:sh）: 通らない — 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.JxW9RWRIVi/try-fixstop2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261211-session-handoff-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\nexit=1\ncalls=1\nOK: 台本の側の報告で 1 回目の試行のあとに止まり、merge しないで終わった（開発役は 1 回、見張り直しなし）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +799,28 @@
             "exit_code": 0,
             "log": "│ 試行 1/3: 開発役（cmd:sh）に .kantoku/tasks/20261212-090041-session-handoff.md を渡します\n  │ 試行 1/3: 開発役が台本の側の食い違いと報告したので、残りの試行を回さずに修正ループを止めます（見張り直しません）\nsession-handoff: 開発役が台本の側の食い違い（原因: 台本）と報告したので、残りの試行を回さずに修正ループを止めました（見張り直していません）。詰まりとして Sakka に渡します\n  開発役の報告（どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n  試行 1（cmd:sh）: 通らない — 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.NIB2notxwo/try-fixstop2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\nexit=1\ncalls=1\nOK: 台本の側の報告で 1 回目の試行のあとに止まり、merge しないで終わった（開発役は 1 回、見張り直しなし）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:00+09:00",
+          "def_hash": "sha256:57e4f6032a8799a2843a31bdf41ac280b05576e794ca592052864d12ec4d963b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ 試行 1/3: 開発役（cmd:sh）に .kantoku/tasks/20261212-102200-session-handoff.md を渡します\n  │ 試行 1/3: 開発役が台本の側の食い違いと報告したので、残りの試行を回さずに修正ループを止めます（見張り直しません）\nsession-handoff: 開発役が台本の側の食い違い（原因: 台本）と報告したので、残りの試行を回さずに修正ループを止めました（見張り直していません）。詰まりとして Sakka に渡します\n  開発役の報告（どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n  試行 1（cmd:sh）: 通らない — 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.LjUTbms4xl/try-fixstop2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\nexit=1\ncalls=1\nOK: 台本の側の報告で 1 回目の試行のあとに止まり、merge しないで終わった（開発役は 1 回、見張り直しなし）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:50+09:00",
+          "def_hash": "sha256:57e4f6032a8799a2843a31bdf41ac280b05576e794ca592052864d12ec4d963b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c1.sh",
+            "exit_code": 0,
+            "log": "│ 試行 1/3: 開発役（cmd:sh）に .kantoku/tasks/20261212-114050-session-handoff.md を渡します\n  │ 試行 1/3: 開発役が台本の側の食い違いと報告したので、残りの試行を回さずに修正ループを止めます（見張り直しません）\nsession-handoff: 開発役が台本の側の食い違い（原因: 台本）と報告したので、残りの試行を回さずに修正ループを止めました（見張り直していません）。詰まりとして Sakka に渡します\n  開発役の報告（どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n  試行 1（cmd:sh）: 通らない — 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.ariZvacyrh/try-fixstop2/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\nexit=1\ncalls=1\nOK: 台本の側の報告で 1 回目の試行のあとに止まり、merge しないで終わった（開発役は 1 回、見張り直しなし）"
+          }
         }
       ]
     },
@@ -828,12 +828,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:01+09:00",
+        "at": "2026-12-12T12:35:53+09:00",
         "def_hash": "sha256:46000d19fb846612d048ed1d5b7826a61ee6252eddc6efaad9963170d6bfcae7",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c2.sh",
           "exit_code": 0,
-          "log": "…d\":\"narrow\",\"plan\":\"台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオはない\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない\",\"cause\":\"開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う\",\"confidence\":0.3},\"failing_checks\":[\"開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\"],\"finding\":\"f-20261212-session-handoff-stuck-1\",\"id\":\"fix/session-handoff/20261212T102201.271130/script-cause-1/1\",\"scenario\":\"session-handoff\",\"still_moving\":[\"session-start（作業セッションを作り、一覧で確かめる）は止めていない\",\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"attempt\":1,\"max\":3,\"type\":\"developer_reported_script\"}}}\nstuck の知らせ=1、条件をすべて満たす知らせ=1\n--- jq（発見）\nf-20261212-session-handoff-stuck-1 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n選ばれた発見=1\nOK: 詰まりの知らせが 1 つ・発見が 1 つあり、台本の側の報告・報告の文・sakka consult --finding <id> が入っている",
+          "log": "…d\":\"narrow\",\"plan\":\"台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオはない\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない\",\"cause\":\"開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う\",\"confidence\":0.3},\"failing_checks\":[\"開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\"],\"finding\":\"f-20261212-session-handoff-stuck-1\",\"id\":\"fix/session-handoff/20261212T123553.051964/script-cause-1/1\",\"scenario\":\"session-handoff\",\"still_moving\":[\"session-start（作業セッションを作り、一覧で確かめる）は止めていない\",\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"attempt\":1,\"max\":3,\"type\":\"developer_reported_script\"}}}\nstuck の知らせ=1、条件をすべて満たす知らせ=1\n--- jq（発見）\nf-20261212-session-handoff-stuck-1 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n選ばれた発見=1\nOK: 詰まりの知らせが 1 つ・発見が 1 つあり、台本の側の報告・報告の文・sakka consult --finding <id> が入っている",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -876,28 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:10+09:00",
-          "def_hash": "sha256:46000d19fb846612d048ed1d5b7826a61ee6252eddc6efaad9963170d6bfcae7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c2.sh",
-            "exit_code": 0,
-            "log": "…d\":\"narrow\",\"plan\":\"台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオはない\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない\",\"cause\":\"開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う\",\"confidence\":0.3},\"failing_checks\":[\"開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\"],\"finding\":\"f-20261211-session-handoff-stuck-1\",\"id\":\"fix/session-handoff/20261211T034909.700542/script-cause-1/1\",\"scenario\":\"session-handoff\",\"still_moving\":[\"session-start（作業セッションを作り、一覧で確かめる）は止めていない\",\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"attempt\":1,\"max\":3,\"type\":\"developer_reported_script\"}}}\nstuck の知らせ=1、条件をすべて満たす知らせ=1\n--- jq（発見）\nf-20261211-session-handoff-stuck-1 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261211-session-handoff-stuck-1\n\n選ばれた発見=1\nOK: 詰まりの知らせが 1 つ・発見が 1 つあり、台本の側の報告・報告の文・sakka consult --finding <id> が入っている"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:53+09:00",
-          "def_hash": "sha256:46000d19fb846612d048ed1d5b7826a61ee6252eddc6efaad9963170d6bfcae7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c2.sh",
-            "exit_code": 0,
-            "log": "…d\":\"narrow\",\"plan\":\"台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオはない\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない\",\"cause\":\"開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う\",\"confidence\":0.3},\"failing_checks\":[\"開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\"],\"finding\":\"f-20261211-session-handoff-stuck-1\",\"id\":\"fix/session-handoff/20261211T044453.120684/script-cause-1/1\",\"scenario\":\"session-handoff\",\"still_moving\":[\"session-start（作業セッションを作り、一覧で確かめる）は止めていない\",\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"attempt\":1,\"max\":3,\"type\":\"developer_reported_script\"}}}\nstuck の知らせ=1、条件をすべて満たす知らせ=1\n--- jq（発見）\nf-20261211-session-handoff-stuck-1 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261211-session-handoff-stuck-1\n\n選ばれた発見=1\nOK: 詰まりの知らせが 1 つ・発見が 1 つあり、台本の側の報告・報告の文・sakka consult --finding <id> が入っている"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1095,6 +1073,28 @@
             "exit_code": 0,
             "log": "…d\":\"narrow\",\"plan\":\"台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオはない\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない\",\"cause\":\"開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う\",\"confidence\":0.3},\"failing_checks\":[\"開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\"],\"finding\":\"f-20261212-session-handoff-stuck-1\",\"id\":\"fix/session-handoff/20261212T090042.286428/script-cause-1/1\",\"scenario\":\"session-handoff\",\"still_moving\":[\"session-start（作業セッションを作り、一覧で確かめる）は止めていない\",\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"attempt\":1,\"max\":3,\"type\":\"developer_reported_script\"}}}\nstuck の知らせ=1、条件をすべて満たす知らせ=1\n--- jq（発見）\nf-20261212-session-handoff-stuck-1 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n選ばれた発見=1\nOK: 詰まりの知らせが 1 つ・発見が 1 つあり、台本の側の報告・報告の文・sakka consult --finding <id> が入っている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:01+09:00",
+          "def_hash": "sha256:46000d19fb846612d048ed1d5b7826a61ee6252eddc6efaad9963170d6bfcae7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…d\":\"narrow\",\"plan\":\"台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオはない\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない\",\"cause\":\"開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う\",\"confidence\":0.3},\"failing_checks\":[\"開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\"],\"finding\":\"f-20261212-session-handoff-stuck-1\",\"id\":\"fix/session-handoff/20261212T102201.271130/script-cause-1/1\",\"scenario\":\"session-handoff\",\"still_moving\":[\"session-start（作業セッションを作り、一覧で確かめる）は止めていない\",\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"attempt\":1,\"max\":3,\"type\":\"developer_reported_script\"}}}\nstuck の知らせ=1、条件をすべて満たす知らせ=1\n--- jq（発見）\nf-20261212-session-handoff-stuck-1 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n選ばれた発見=1\nOK: 詰まりの知らせが 1 つ・発見が 1 つあり、台本の側の報告・報告の文・sakka consult --finding <id> が入っている"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:51+09:00",
+          "def_hash": "sha256:46000d19fb846612d048ed1d5b7826a61ee6252eddc6efaad9963170d6bfcae7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c2.sh",
+            "exit_code": 0,
+            "log": "…d\":\"narrow\",\"plan\":\"台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\"},{\"impact\":\"このできることは今回は入らない。待っているシナリオはない\",\"kind\":\"skip\",\"plan\":\"このシナリオを見送りにする（Sakka と決めて台本に残す）\"}],\"diagnosis\":{\"basis\":\"開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない\",\"cause\":\"開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う\",\"confidence\":0.3},\"failing_checks\":[\"開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\"],\"finding\":\"f-20261212-session-handoff-stuck-1\",\"id\":\"fix/session-handoff/20261212T114051.218935/script-cause-1/1\",\"scenario\":\"session-handoff\",\"still_moving\":[\"session-start（作業セッションを作り、一覧で確かめる）は止めていない\",\"done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\"],\"trigger\":{\"attempt\":1,\"max\":3,\"type\":\"developer_reported_script\"}}}\nstuck の知らせ=1、条件をすべて満たす知らせ=1\n--- jq（発見）\nf-20261212-session-handoff-stuck-1 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n選ばれた発見=1\nOK: 詰まりの知らせが 1 つ・発見が 1 つあり、台本の側の報告・報告の文・sakka consult --finding <id> が入っている"
+          }
         }
       ]
     },
@@ -1102,7 +1102,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:02+09:00",
+        "at": "2026-12-12T12:35:54+09:00",
         "def_hash": "sha256:49d50e9db096639d89418cdbd3ec4e60a51518942d39e1514a51505c61c9e632",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c3.sh",
@@ -1150,28 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:10+09:00",
-          "def_hash": "sha256:49d50e9db096639d89418cdbd3ec4e60a51518942d39e1514a51505c61c9e632",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261211-session-handoff-stuck-1\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: Sakka の仕分け待ち（発見 f-20261211-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261211-session-handoff-stuck-1 で仕分ける）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: Sakka の仕分け待ち（発見 f-20261211-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261211-session-handoff-stuck-1 で仕分ける）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\nOK: session-handoff は選ばれず、理由に Sakka の仕分け待ちと発見 f-20261211-session-handoff-stuck-1 が出た。--queue に session-handoff は出ない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:54+09:00",
-          "def_hash": "sha256:49d50e9db096639d89418cdbd3ec4e60a51518942d39e1514a51505c61c9e632",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c3.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261211-session-handoff-stuck-1\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: Sakka の仕分け待ち（発見 f-20261211-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261211-session-handoff-stuck-1 で仕分ける）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: Sakka の仕分け待ち（発見 f-20261211-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261211-session-handoff-stuck-1 で仕分ける）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\nOK: session-handoff は選ばれず、理由に Sakka の仕分け待ちと発見 f-20261211-session-handoff-stuck-1 が出た。--queue に session-handoff は出ない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1369,6 +1347,28 @@
             "exit_code": 0,
             "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\nOK: session-handoff は選ばれず、理由に Sakka の仕分け待ちと発見 f-20261212-session-handoff-stuck-1 が出た。--queue に session-handoff は出ない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:02+09:00",
+          "def_hash": "sha256:49d50e9db096639d89418cdbd3ec4e60a51518942d39e1514a51505c61c9e632",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\nOK: session-handoff は選ばれず、理由に Sakka の仕分け待ちと発見 f-20261212-session-handoff-stuck-1 が出た。--queue に session-handoff は出ない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:52+09:00",
+          "def_hash": "sha256:49d50e9db096639d89418cdbd3ec4e60a51518942d39e1514a51505c61c9e632",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c3.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\nOK: session-handoff は選ばれず、理由に Sakka の仕分け待ちと発見 f-20261212-session-handoff-stuck-1 が出た。--queue に session-handoff は出ない"
+          }
         }
       ]
     },
@@ -1376,12 +1376,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:03+09:00",
+        "at": "2026-12-12T12:35:55+09:00",
         "def_hash": "sha256:ff9899f95da33b3f2fca7b9f877001b28c55d0268d4601b89702680aaf8601d9",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c4.sh",
           "exit_code": 0,
-          "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\nkantoku fix --dry-run（s2-c3）: exit=0\n--- kantoku fix --scenario session-handoff --dry-run: exit=0\n  │ session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）。--scenario で名指しされたので回します\nタスクを起票しました: .kantoku/tasks/20261212-102203-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.T30KP8nILt/try-fixstop2 --scenario session-handoff）\necho: 1\nOK: 仕分け待ち（発見 f-20261212-session-handoff-stuck-1）でも --scenario で名指しすれば断らず session-handoff を回すと出て、タスクが 1 つ増えた",
+          "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\nkantoku fix --dry-run（s2-c3）: exit=0\n--- kantoku fix --scenario session-handoff --dry-run: exit=0\n  │ session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）。--scenario で名指しされたので回します\nタスクを起票しました: .kantoku/tasks/20261212-123555-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.kTxHCdlNbU/try-fixstop2 --scenario session-handoff）\necho: 1\nOK: 仕分け待ち（発見 f-20261212-session-handoff-stuck-1）でも --scenario で名指しすれば断らず session-handoff を回すと出て、タスクが 1 つ増えた",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1424,28 +1424,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:12+09:00",
-          "def_hash": "sha256:ff9899f95da33b3f2fca7b9f877001b28c55d0268d4601b89702680aaf8601d9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c4.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261211-session-handoff-stuck-1\nkantoku fix --dry-run（s2-c3）: exit=0\n--- kantoku fix --scenario session-handoff --dry-run: exit=0\n  │ session-handoff: Sakka の仕分け待ち（発見 f-20261211-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261211-session-handoff-stuck-1 で仕分ける）。--scenario で名指しされたので回します\nタスクを起票しました: .kantoku/tasks/20261211-034912-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.OcUlx0neeJ/try-fixstop2 --scenario session-handoff）\necho: 1\nOK: 仕分け待ち（発見 f-20261211-session-handoff-stuck-1）でも --scenario で名指しすれば断らず session-handoff を回すと出て、タスクが 1 つ増えた"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:55+09:00",
-          "def_hash": "sha256:ff9899f95da33b3f2fca7b9f877001b28c55d0268d4601b89702680aaf8601d9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c4.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261211-session-handoff-stuck-1\nkantoku fix --dry-run（s2-c3）: exit=0\n--- kantoku fix --scenario session-handoff --dry-run: exit=0\n  │ session-handoff: Sakka の仕分け待ち（発見 f-20261211-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261211-session-handoff-stuck-1 で仕分ける）。--scenario で名指しされたので回します\nタスクを起票しました: .kantoku/tasks/20261211-044455-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.Icex4oYNRC/try-fixstop2 --scenario session-handoff）\necho: 1\nOK: 仕分け待ち（発見 f-20261211-session-handoff-stuck-1）でも --scenario で名指しすれば断らず session-handoff を回すと出て、タスクが 1 つ増えた"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1643,6 +1621,28 @@
             "exit_code": 0,
             "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\nkantoku fix --dry-run（s2-c3）: exit=0\n--- kantoku fix --scenario session-handoff --dry-run: exit=0\n  │ session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）。--scenario で名指しされたので回します\nタスクを起票しました: .kantoku/tasks/20261212-090045-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.uR4W8ovgt6/try-fixstop2 --scenario session-handoff）\necho: 1\nOK: 仕分け待ち（発見 f-20261212-session-handoff-stuck-1）でも --scenario で名指しすれば断らず session-handoff を回すと出て、タスクが 1 つ増えた"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:03+09:00",
+          "def_hash": "sha256:ff9899f95da33b3f2fca7b9f877001b28c55d0268d4601b89702680aaf8601d9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\nkantoku fix --dry-run（s2-c3）: exit=0\n--- kantoku fix --scenario session-handoff --dry-run: exit=0\n  │ session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）。--scenario で名指しされたので回します\nタスクを起票しました: .kantoku/tasks/20261212-102203-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.T30KP8nILt/try-fixstop2 --scenario session-handoff）\necho: 1\nOK: 仕分け待ち（発見 f-20261212-session-handoff-stuck-1）でも --scenario で名指しすれば断らず session-handoff を回すと出て、タスクが 1 つ増えた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:53+09:00",
+          "def_hash": "sha256:ff9899f95da33b3f2fca7b9f877001b28c55d0268d4601b89702680aaf8601d9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s2-c4.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\ns2-c2 の発見の id: f-20261212-session-handoff-stuck-1\nkantoku fix --dry-run（s2-c3）: exit=0\n--- kantoku fix --scenario session-handoff --dry-run: exit=0\n  │ session-handoff: Sakka の仕分け待ち（発見 f-20261212-session-handoff-stuck-1。開発役が原因を台本の側と報告して修正ループが止まった。sakka consult --finding f-20261212-session-handoff-stuck-1 で仕分ける）。--scenario で名指しされたので回します\nタスクを起票しました: .kantoku/tasks/20261212-114053-session-handoff.md\n  シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n  落ちたチェック s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する\n    理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  （--dry-run なので起票まで。着手させるなら kantoku fix --root $TMPDIR/tmp.YjdUnh5hM2/try-fixstop2 --scenario session-handoff）\necho: 1\nOK: 仕分け待ち（発見 f-20261212-session-handoff-stuck-1）でも --scenario で名指しすれば断らず session-handoff を回すと出て、タスクが 1 つ増えた"
+          }
         }
       ]
     },
@@ -1650,12 +1650,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:05+09:00",
+        "at": "2026-12-12T12:35:56+09:00",
         "def_hash": "sha256:789201106e169fce29454997fe270f1235999ec605732e1b8b7206e51db6aae9",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c1.sh",
           "exit_code": 0,
-          "log": "…f（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.Iy2f0EnzDp/try-fixstop3/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-102203-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.Iy2f0EnzDp/try-fixstop3/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因が製品の報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）",
+          "log": "…f（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.iAgTWbgZJr/try-fixstop3/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-123555-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.iAgTWbgZJr/try-fixstop3/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因が製品の報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1698,28 +1698,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:13+09:00",
-          "def_hash": "sha256:789201106e169fce29454997fe270f1235999ec605732e1b8b7206e51db6aae9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c1.sh",
-            "exit_code": 0,
-            "log": "…f（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.pLmKrinyhV/try-fixstop3/.kantoku/notifications.jsonl、sakka consult --finding f-20261211-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261211-034912-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.pLmKrinyhV/try-fixstop3/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261211-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因が製品の報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:57+09:00",
-          "def_hash": "sha256:789201106e169fce29454997fe270f1235999ec605732e1b8b7206e51db6aae9",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c1.sh",
-            "exit_code": 0,
-            "log": "…f（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.YwsigBdImx/try-fixstop3/.kantoku/notifications.jsonl、sakka consult --finding f-20261211-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261211-044455-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.YwsigBdImx/try-fixstop3/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261211-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因が製品の報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1917,6 +1895,28 @@
             "exit_code": 0,
             "log": "…f（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.XuTwLTxoiJ/try-fixstop3/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-090045-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.XuTwLTxoiJ/try-fixstop3/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因が製品の報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:05+09:00",
+          "def_hash": "sha256:789201106e169fce29454997fe270f1235999ec605732e1b8b7206e51db6aae9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c1.sh",
+            "exit_code": 0,
+            "log": "…f（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.Iy2f0EnzDp/try-fixstop3/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-102203-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.Iy2f0EnzDp/try-fixstop3/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因が製品の報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:55+09:00",
+          "def_hash": "sha256:789201106e169fce29454997fe270f1235999ec605732e1b8b7206e51db6aae9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c1.sh",
+            "exit_code": 0,
+            "log": "…f（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.tm3oyP7NnM/try-fixstop3/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-114053-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.tm3oyP7NnM/try-fixstop3/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因が製品の報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
+          }
         }
       ]
     },
@@ -1924,12 +1924,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:06+09:00",
+        "at": "2026-12-12T12:35:58+09:00",
         "def_hash": "sha256:a54c14364293389fe3384cfb3e7bc2a28f50ae08cdac1c53a3e894c938536823",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c2.sh",
           "exit_code": 0,
-          "log": "…（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.HuQ4yTajwY/try-fixstop4/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-102205-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.HuQ4yTajwY/try-fixstop4/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因の行の無い報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）",
+          "log": "…（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.9LHMQ8YZd7/try-fixstop4/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-123557-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.9LHMQ8YZd7/try-fixstop4/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因の行の無い報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1972,28 +1972,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:15+09:00",
-          "def_hash": "sha256:a54c14364293389fe3384cfb3e7bc2a28f50ae08cdac1c53a3e894c938536823",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c2.sh",
-            "exit_code": 0,
-            "log": "…（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.3aj2UZIz0V/try-fixstop4/.kantoku/notifications.jsonl、sakka consult --finding f-20261211-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261211-034914-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.3aj2UZIz0V/try-fixstop4/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261211-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因の行の無い報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:58+09:00",
-          "def_hash": "sha256:a54c14364293389fe3384cfb3e7bc2a28f50ae08cdac1c53a3e894c938536823",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c2.sh",
-            "exit_code": 0,
-            "log": "…（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.GW0H65Q18o/try-fixstop4/.kantoku/notifications.jsonl、sakka consult --finding f-20261211-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261211-044457-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.GW0H65Q18o/try-fixstop4/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261211-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因の行の無い報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2191,6 +2169,28 @@
             "exit_code": 0,
             "log": "…（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.Dm1Bn4B0QW/try-fixstop4/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-090047-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.Dm1Bn4B0QW/try-fixstop4/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因の行の無い報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:06+09:00",
+          "def_hash": "sha256:a54c14364293389fe3384cfb3e7bc2a28f50ae08cdac1c53a3e894c938536823",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c2.sh",
+            "exit_code": 0,
+            "log": "…（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.HuQ4yTajwY/try-fixstop4/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-102205-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.HuQ4yTajwY/try-fixstop4/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因の行の無い報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:56+09:00",
+          "def_hash": "sha256:a54c14364293389fe3384cfb3e7bc2a28f50ae08cdac1c53a3e894c938536823",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s3-c2.sh",
+            "exit_code": 0,
+            "log": "…（s1-c2・s2-c1）: 落ち続けているため詰まりの知らせを出した（$TMPDIR/tmp.0iak28IdR9/try-fixstop4/.kantoku/notifications.jsonl、sakka consult --finding f-20261212-session-handoff-stuck-1）\n  │ 試行 2/2: 開発役（cmd:sh）に .kantoku/tasks/20261212-114055-session-handoff-retry2.md を渡します\n  │ 試行 2/2: 見張りで session-handoff を確かめ直します\n  │ session-handoff/s1-c1: 確かめています\n  │ session-handoff/s1-c1: スクリプトの作り直しが要る — チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  │ session-handoff/s1-c2: 確かめています\n  │ session-handoff/s1-c2: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\n  │ session-handoff/s2-c1: 確かめています\n  │ session-handoff/s2-c1: 落ちた — 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'\nsession-handoff: 2 回試しても通りませんでした\n  試行 1（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  試行 2（cmd:sh）: 通らない — s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'（開発役: s2-c1 の期待が試験台の sample-cli と食い違う）\n  詰まりの知らせ: $TMPDIR/tmp.0iak28IdR9/try-fixstop4/.kantoku/notifications.jsonl\n  相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n確かめられなかったチェック（1 件。修正ループの中の見張りで確かめられずに終わった。対象のシナリオの外のものは判定を変えない）:\n  - session-handoff/s1-c1: スクリプトの作り直しが要る: チェックの定義が変わったため、古い再実行用スクリプトは使わない（作り直しが要る）\n  修正ループを始めた時点で通っていたチェック（直しの証拠にはならない）: session-handoff/s1-c2\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない（s1-c2: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff' / s2-c1: 再実行用スクリプトが終了コード 2 で落ちた: error: unknown command 'handoff'）。台本全体は見張り直していない）\nexit=1\ncalls=2\nOK: 原因の行の無い報告では止めずに 2 回の試行を使い切り、最後の行が merge しないで終わった（開発役は 2 回）"
+          }
         }
       ]
     },
@@ -2198,12 +2198,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:07+09:00",
+        "at": "2026-12-12T12:35:59+09:00",
         "def_hash": "sha256:efab2ca26a0af8326bfac0da3a82bbc543aee51f7b264bce0d69e3d4597abf23",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c1.sh",
           "exit_code": 0,
-          "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n発見の id: f-20261212-session-handoff-stuck-1\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（入った理由: 前から落ちていた）\n     入った日時: 2026-12-12 10:22\n     戻った理由: Sakka が台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1）: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る\n     - s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\nOK: daihon validate はエラー 0 件。--queue に session-handoff と、戻った理由（Sakka が台本の側ではないと仕分けた、発見 f-20261212-session-handoff-stuck-1）が出た",
+          "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n発見の id: f-20261212-session-handoff-stuck-1\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（入った理由: 前から落ちていた）\n     入った日時: 2026-12-12 12:35\n     戻った理由: Sakka が台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1）: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る\n     - s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\nOK: daihon validate はエラー 0 件。--queue に session-handoff と、戻った理由（Sakka が台本の側ではないと仕分けた、発見 f-20261212-session-handoff-stuck-1）が出た",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -2246,28 +2246,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:16+09:00",
-          "def_hash": "sha256:efab2ca26a0af8326bfac0da3a82bbc543aee51f7b264bce0d69e3d4597abf23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n発見の id: f-20261211-session-handoff-stuck-1\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（入った理由: 前から落ちていた）\n     入った日時: 2026-12-11 03:49\n     戻った理由: Sakka が台本の側ではないと仕分けた（発見 f-20261211-session-handoff-stuck-1）: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る\n     - s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\nOK: daihon validate はエラー 0 件。--queue に session-handoff と、戻った理由（Sakka が台本の側ではないと仕分けた、発見 f-20261211-session-handoff-stuck-1）が出た"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:44:59+09:00",
-          "def_hash": "sha256:efab2ca26a0af8326bfac0da3a82bbc543aee51f7b264bce0d69e3d4597abf23",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c1.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n発見の id: f-20261211-session-handoff-stuck-1\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（入った理由: 前から落ちていた）\n     入った日時: 2026-12-11 04:44\n     戻った理由: Sakka が台本の側ではないと仕分けた（発見 f-20261211-session-handoff-stuck-1）: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る\n     - s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\nOK: daihon validate はエラー 0 件。--queue に session-handoff と、戻った理由（Sakka が台本の側ではないと仕分けた、発見 f-20261211-session-handoff-stuck-1）が出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -2465,6 +2443,28 @@
             "exit_code": 0,
             "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n発見の id: f-20261212-session-handoff-stuck-1\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（入った理由: 前から落ちていた）\n     入った日時: 2026-12-12 09:00\n     戻った理由: Sakka が台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1）: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る\n     - s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\nOK: daihon validate はエラー 0 件。--queue に session-handoff と、戻った理由（Sakka が台本の側ではないと仕分けた、発見 f-20261212-session-handoff-stuck-1）が出た"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:07+09:00",
+          "def_hash": "sha256:efab2ca26a0af8326bfac0da3a82bbc543aee51f7b264bce0d69e3d4597abf23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n発見の id: f-20261212-session-handoff-stuck-1\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（入った理由: 前から落ちていた）\n     入った日時: 2026-12-12 10:22\n     戻った理由: Sakka が台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1）: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る\n     - s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\nOK: daihon validate はエラー 0 件。--queue に session-handoff と、戻った理由（Sakka が台本の側ではないと仕分けた、発見 f-20261212-session-handoff-stuck-1）が出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:57+09:00",
+          "def_hash": "sha256:efab2ca26a0af8326bfac0da3a82bbc543aee51f7b264bce0d69e3d4597abf23",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c1.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n発見の id: f-20261212-session-handoff-stuck-1\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ち（1 件。入った順。シナリオを指定しない kantoku fix が上から選ぶ）:\n  1. session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（入った理由: 前から落ちていた）\n     入った日時: 2026-12-12 11:40\n     戻った理由: Sakka が台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1）: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る\n     - s2-c1: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\nOK: daihon validate はエラー 0 件。--queue に session-handoff と、戻った理由（Sakka が台本の側ではないと仕分けた、発見 f-20261212-session-handoff-stuck-1）が出た"
+          }
         }
       ]
     },
@@ -2472,7 +2472,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:08+09:00",
+        "at": "2026-12-12T12:36:00+09:00",
         "def_hash": "sha256:c20dceff227ac8e0ae07f383c5be81886a81b74f0fb04c67c27e784391c88b05",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c2.sh",
@@ -2523,28 +2523,6 @@
         {
           "state": "passed",
           "by": "script",
-          "at": "2026-12-11T03:49:17+09:00",
-          "def_hash": "sha256:c20dceff227ac8e0ae07f383c5be81886a81b74f0fb04c67c27e784391c88b05",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c2.sh",
-            "exit_code": 0,
-            "log": "…スクリプトを走らせる\n\n終わったと言う前に、担当シナリオの再実行用スクリプト（見張り役が残したもの）を、リポジトリのルートで自分で走らせてください。モデルは使わず、台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: 順番待ちから session-handoff を選び、タスクに前の報告（台本の側、報告の文）・Sakka の理由・オーナーの判断待ちになることが書かれていた"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:45:00+09:00",
-          "def_hash": "sha256:c20dceff227ac8e0ae07f383c5be81886a81b74f0fb04c67c27e784391c88b05",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c2.sh",
-            "exit_code": 0,
-            "log": "…スクリプトを走らせる\n\n終わったと言う前に、担当シナリオの再実行用スクリプト（見張り役が残したもの）を、リポジトリのルートで自分で走らせてください。モデルは使わず、台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: 順番待ちから session-handoff を選び、タスクに前の報告（台本の側、報告の文）・Sakka の理由・オーナーの判断待ちになることが書かれていた"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
           "at": "2026-12-11T05:42:07+09:00",
           "def_hash": "sha256:c20dceff227ac8e0ae07f383c5be81886a81b74f0fb04c67c27e784391c88b05",
           "evidence": {
@@ -2739,6 +2717,28 @@
             "exit_code": 0,
             "log": "…スクリプトを走らせる\n\n終わったと言う前に、担当シナリオの再実行用スクリプト（見張り役が残したもの）を、リポジトリのルートで自分で走らせてください。モデルは使わず、台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: 順番待ちから session-handoff を選び、タスクに前の報告（台本の側、報告の文）・Sakka の理由・オーナーの判断待ちになることが書かれていた"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:08+09:00",
+          "def_hash": "sha256:c20dceff227ac8e0ae07f383c5be81886a81b74f0fb04c67c27e784391c88b05",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c2.sh",
+            "exit_code": 0,
+            "log": "…スクリプトを走らせる\n\n終わったと言う前に、担当シナリオの再実行用スクリプト（見張り役が残したもの）を、リポジトリのルートで自分で走らせてください。モデルは使わず、台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: 順番待ちから session-handoff を選び、タスクに前の報告（台本の側、報告の文）・Sakka の理由・オーナーの判断待ちになることが書かれていた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:58+09:00",
+          "def_hash": "sha256:c20dceff227ac8e0ae07f383c5be81886a81b74f0fb04c67c27e784391c88b05",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c2.sh",
+            "exit_code": 0,
+            "log": "…スクリプトを走らせる\n\n終わったと言う前に、担当シナリオの再実行用スクリプト（見張り役が残したもの）を、リポジトリのルートで自分で走らせてください。モデルは使わず、台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: 順番待ちから session-handoff を選び、タスクに前の報告（台本の側、報告の文）・Sakka の理由・オーナーの判断待ちになることが書かれていた"
+          }
         }
       ]
     },
@@ -2746,7 +2746,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:08+09:00",
+        "at": "2026-12-12T12:36:00+09:00",
         "def_hash": "sha256:9f0fe9351f0648b34f9bb5806d498406094c68873f8b50b52361b0725ae898d0",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c3.sh",
@@ -2797,28 +2797,6 @@
         {
           "state": "passed",
           "by": "script",
-          "at": "2026-12-11T03:49:17+09:00",
-          "def_hash": "sha256:9f0fe9351f0648b34f9bb5806d498406094c68873f8b50b52361b0725ae898d0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c3.sh",
-            "exit_code": 0,
-            "log": "OK: 台本の側なら台本を直して [applied] と書く\nOK: 台本の側ではないなら [declined] に理由を書く\nOK: どちらでも修正ループの順番待ちに戻る\nOK: [declined] のあとにまた「台本」と報告されて止まったものはオーナーの判断待ち\nOK: オーナーの判断待ちのものは [declined] と仕分けても順番待ちに戻らない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:45:00+09:00",
-          "def_hash": "sha256:9f0fe9351f0648b34f9bb5806d498406094c68873f8b50b52361b0725ae898d0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c3.sh",
-            "exit_code": 0,
-            "log": "OK: 台本の側なら台本を直して [applied] と書く\nOK: 台本の側ではないなら [declined] に理由を書く\nOK: どちらでも修正ループの順番待ちに戻る\nOK: [declined] のあとにまた「台本」と報告されて止まったものはオーナーの判断待ち\nOK: オーナーの判断待ちのものは [declined] と仕分けても順番待ちに戻らない"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
           "at": "2026-12-11T05:42:07+09:00",
           "def_hash": "sha256:9f0fe9351f0648b34f9bb5806d498406094c68873f8b50b52361b0725ae898d0",
           "evidence": {
@@ -3013,6 +2991,28 @@
             "exit_code": 0,
             "log": "OK: 台本の側なら台本を直して [applied] と書く\nOK: 台本の側ではないなら [declined] に理由を書く\nOK: どちらでも修正ループの順番待ちに戻る\nOK: [declined] のあとにまた「台本」と報告されて止まったものはオーナーの判断待ち\nOK: オーナーの判断待ちのものは [declined] と仕分けても順番待ちに戻らない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:08+09:00",
+          "def_hash": "sha256:9f0fe9351f0648b34f9bb5806d498406094c68873f8b50b52361b0725ae898d0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 台本の側なら台本を直して [applied] と書く\nOK: 台本の側ではないなら [declined] に理由を書く\nOK: どちらでも修正ループの順番待ちに戻る\nOK: [declined] のあとにまた「台本」と報告されて止まったものはオーナーの判断待ち\nOK: オーナーの判断待ちのものは [declined] と仕分けても順番待ちに戻らない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:58+09:00",
+          "def_hash": "sha256:9f0fe9351f0648b34f9bb5806d498406094c68873f8b50b52361b0725ae898d0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c3.sh",
+            "exit_code": 0,
+            "log": "OK: 台本の側なら台本を直して [applied] と書く\nOK: 台本の側ではないなら [declined] に理由を書く\nOK: どちらでも修正ループの順番待ちに戻る\nOK: [declined] のあとにまた「台本」と報告されて止まったものはオーナーの判断待ち\nOK: オーナーの判断待ちのものは [declined] と仕分けても順番待ちに戻らない"
+          }
         }
       ]
     },
@@ -3020,7 +3020,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:09+09:00",
+        "at": "2026-12-12T12:36:01+09:00",
         "def_hash": "sha256:c1770a40646b1e483867e9d6848f6d18052bee5309901e2f654e5f3fb2d02db0",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c4.sh",
@@ -3068,28 +3068,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:18+09:00",
-          "def_hash": "sha256:c1770a40646b1e483867e9d6848f6d18052bee5309901e2f654e5f3fb2d02db0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c4.sh",
-            "exit_code": 0,
-            "log": "…台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: validate はエラー 0 件。--queue に session-handoff と戻った理由（Sakka が台本を直した、発見 f-20261211-session-handoff-stuck-1）。dry-run は順番待ちから選び、タスクに前の報告（台本の側、報告の文）と Sakka の直し方が書かれていた"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:45:01+09:00",
-          "def_hash": "sha256:c1770a40646b1e483867e9d6848f6d18052bee5309901e2f654e5f3fb2d02db0",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c4.sh",
-            "exit_code": 0,
-            "log": "…台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: validate はエラー 0 件。--queue に session-handoff と戻った理由（Sakka が台本を直した、発見 f-20261211-session-handoff-stuck-1）。dry-run は順番待ちから選び、タスクに前の報告（台本の側、報告の文）と Sakka の直し方が書かれていた"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3287,6 +3265,28 @@
             "exit_code": 0,
             "log": "…台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: validate はエラー 0 件。--queue に session-handoff と戻った理由（Sakka が台本を直した、発見 f-20261212-session-handoff-stuck-1）。dry-run は順番待ちから選び、タスクに前の報告（台本の側、報告の文）と Sakka の直し方が書かれていた"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:09+09:00",
+          "def_hash": "sha256:c1770a40646b1e483867e9d6848f6d18052bee5309901e2f654e5f3fb2d02db0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c4.sh",
+            "exit_code": 0,
+            "log": "…台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: validate はエラー 0 件。--queue に session-handoff と戻った理由（Sakka が台本を直した、発見 f-20261212-session-handoff-stuck-1）。dry-run は順番待ちから選び、タスクに前の報告（台本の側、報告の文）と Sakka の直し方が書かれていた"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:40:59+09:00",
+          "def_hash": "sha256:c1770a40646b1e483867e9d6848f6d18052bee5309901e2f654e5f3fb2d02db0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s4-c4.sh",
+            "exit_code": 0,
+            "log": "…台本の記録も変えません。\n\n```sh\nkantoku watch --once --scenario session-handoff --no-model --no-record\n```\n\n- チェックごとに、通った・落ちた（理由 1 行）・走らせていない（理由）が出ます。落ちたチェックがあれば終了コードは 0 になりません。\n- 落ちたものがあれば直して、もう一度走らせます。通ってから終えてください。\n- ここで通っても記録にはなりません。チェックを付けるのは今までどおり見張り役だけです。\n\n### 再実行用スクリプトで確かめられるチェック\n\n- s1-c2: `daihon/state/scripts/session-handoff/s1-c2.sh`\n- s2-c1: `daihon/state/scripts/session-handoff/s2-c1.sh`\n\n### 再実行用スクリプトで確かめられないチェック\n\n次のチェックは再実行では結果が出ません。下の担当シナリオの手順（操作と期待）を読んで、自分で手順を踏んで確かめてください（人の確認のチェックは、記録は人が付けます。できる範囲で手順をたどって確かめるだけにします）。\n\n- s1-c1: 定義が変わって、再実行用スクリプト `daihon/state/scripts/session-handoff/s1-c1.sh` が古い\n- s2-c2: 人の確認（manual:feel）のチェック\n\n---\n\n# 担当シナリオ: session-handoff — 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する\n\n- プロジェクト: 試験台 CLI\n- 優先度: P0\n- ペルソナ: @two-machine-dev\n- 状態: 止まっている\n- 依存待ち: session-start（結果が出るまで着手しない）\n\n## プロジェクトの目的\nターミナルで作業セッションを作り、別のマシンへ引き継いで続きから再開できるようにする小さな CLI。\n長い作業が終わったことを知らせ、ショートカット 1 つで直前の作業に戻れるようにする。\n\n## 概要\n片方のマシンで作業していたセッションを、もう片方のマシンへ引き継ぎ、そこで同じ状態から再開する。\n2 台のあいだで自動で同期されるのは git のリポジトリだけ、という前提で成り立たせる。\n\n## 要件\n- r1: 引き継ぎ先のマシンの名前を指定して引き継げる\n- r2: 引き継いだ記録は、git のリポジトリを通して引き継ぎ先に届く\n- r3: 引き継ぎ先で再開すると、引き継ぎ元での状態が戻る\n\n## ステップ（チェックの状態つき）\n\n### Step 1: 引き継ぎを記録する（in_progress）\n- [auto] s1-c1: `sample-cli init demo` のあと `sample-cli handoff demo --target laptop` を実行する → 終了コード 0 で `handed off: demo -> laptop` と出る — 検証待ち（定義が変わった）\n- [auto] s1-c2: 続けて `sample-cli status demo` を実行する → 出力に `target: laptop` がある — 通過\n\n### Step 2: 引き継ぎ先で再開する（failed）\n- [auto] s2-c1: 引き継ぎ元で引き継ぎを記録して push し、もう 1 台で pull してから `sample-cli resume demo` を実行する → 終了コード 0 で `resumed demo on target: laptop` と出る — 失敗\n  - 失敗の理由: 実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n- [manual:feel] s2-c2: ノート PC で pull してから `sample-cli resume demo` を実行する → 待たされたと感じずに、引き継ぎ元での作業ディレクトリと状態が出る — 未検証\n\n（チェックを付けるのは Kantoku の見張り役だけ。作業エージェントは台本ディレクトリに書き込まない。）\nOK: validate はエラー 0 件。--queue に session-handoff と戻った理由（Sakka が台本を直した、発見 f-20261212-session-handoff-stuck-1）。dry-run は順番待ちから選び、タスクに前の報告（台本の側、報告の文）と Sakka の直し方が書かれていた"
+          }
         }
       ]
     },
@@ -3294,12 +3294,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:10+09:00",
+        "at": "2026-12-12T12:36:02+09:00",
         "def_hash": "sha256:67bfc835081a87b6a54fc3099d73b7ab0e6272ce146d44acd524782acbd57124",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c1.sh",
           "exit_code": 0,
-          "log": "…     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n2026-12-12T10:22:10.783+09:00 f-20261212-session-handoff-stuck-2 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（Sakka が台本の側ではないと仕分けた f-20261212-session-handoff-stuck-1 のあと、開発役がまた台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う。オーナーの判断が要る） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: Sakka が前に台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1、理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）のに、修正ループの開発役がまた原因を台本の側と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。オーナーの判断が要る\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n    - Sakka が前に台本の側ではないと仕分けた発見: f-20261212-session-handoff-stuck-1（理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）\n    - また台本の側と報告されたので、Sakka ではなくオーナーの判断が要る\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: オーナーが台本の側ではないと決めたら、ページの判断のカードの「修正ループの順番待ちに戻す」を選ぶ（修正ループの順番待ちに戻る）。または Sakka が triage.md に [declined] と理由を書き、kantoku fix --scenario で名指しして回す（順番待ちには戻らない）\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n\nOK: 順番待ちから session-handoff を選び、また台本の側と報告されたので止めて「merge しない」（exit=1）。開発役は 1 回。stuck の知らせと発見が 2 つずつで、新しいほうに前の発見 f-20261212-session-handoff-stuck-1・Sakka の理由・オーナーの判断がある",
+          "log": "…     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n2026-12-12T12:36:02.269+09:00 f-20261212-session-handoff-stuck-2 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（Sakka が台本の側ではないと仕分けた f-20261212-session-handoff-stuck-1 のあと、開発役がまた台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う。オーナーの判断が要る） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: Sakka が前に台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1、理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）のに、修正ループの開発役がまた原因を台本の側と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。オーナーの判断が要る\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n    - Sakka が前に台本の側ではないと仕分けた発見: f-20261212-session-handoff-stuck-1（理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）\n    - また台本の側と報告されたので、Sakka ではなくオーナーの判断が要る\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: オーナーが台本の側ではないと決めたら、ページの判断のカードの「修正ループの順番待ちに戻す」を選ぶ（修正ループの順番待ちに戻る）。または Sakka が triage.md に [declined] と理由を書き、kantoku fix --scenario で名指しして回す（順番待ちには戻らない）\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n\nOK: 順番待ちから session-handoff を選び、また台本の側と報告されたので止めて「merge しない」（exit=1）。開発役は 1 回。stuck の知らせと発見が 2 つずつで、新しいほうに前の発見 f-20261212-session-handoff-stuck-1・Sakka の理由・オーナーの判断がある",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -3342,28 +3342,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:19+09:00",
-          "def_hash": "sha256:67bfc835081a87b6a54fc3099d73b7ab0e6272ce146d44acd524782acbd57124",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c1.sh",
-            "exit_code": 0,
-            "log": "…     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261211-session-handoff-stuck-1\n\n2026-12-11T03:49:19.470+09:00 f-20261211-session-handoff-stuck-2 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（Sakka が台本の側ではないと仕分けた f-20261211-session-handoff-stuck-1 のあと、開発役がまた台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う。オーナーの判断が要る） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: Sakka が前に台本の側ではないと仕分けた（発見 f-20261211-session-handoff-stuck-1、理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）のに、修正ループの開発役がまた原因を台本の側と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。オーナーの判断が要る\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n    - Sakka が前に台本の側ではないと仕分けた発見: f-20261211-session-handoff-stuck-1（理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）\n    - また台本の側と報告されたので、Sakka ではなくオーナーの判断が要る\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: オーナーが台本の側ではないと決めたら、ページの判断のカードの「修正ループの順番待ちに戻す」を選ぶ（修正ループの順番待ちに戻る）。または Sakka が triage.md に [declined] と理由を書き、kantoku fix --scenario で名指しして回す（順番待ちには戻らない）\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261211-session-handoff-stuck-2\n\nOK: 順番待ちから session-handoff を選び、また台本の側と報告されたので止めて「merge しない」（exit=1）。開発役は 1 回。stuck の知らせと発見が 2 つずつで、新しいほうに前の発見 f-20261211-session-handoff-stuck-1・Sakka の理由・オーナーの判断がある"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:45:02+09:00",
-          "def_hash": "sha256:67bfc835081a87b6a54fc3099d73b7ab0e6272ce146d44acd524782acbd57124",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c1.sh",
-            "exit_code": 0,
-            "log": "…     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261211-session-handoff-stuck-1\n\n2026-12-11T04:45:02.411+09:00 f-20261211-session-handoff-stuck-2 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（Sakka が台本の側ではないと仕分けた f-20261211-session-handoff-stuck-1 のあと、開発役がまた台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う。オーナーの判断が要る） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: Sakka が前に台本の側ではないと仕分けた（発見 f-20261211-session-handoff-stuck-1、理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）のに、修正ループの開発役がまた原因を台本の側と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。オーナーの判断が要る\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n    - Sakka が前に台本の側ではないと仕分けた発見: f-20261211-session-handoff-stuck-1（理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）\n    - また台本の側と報告されたので、Sakka ではなくオーナーの判断が要る\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: オーナーが台本の側ではないと決めたら、ページの判断のカードの「修正ループの順番待ちに戻す」を選ぶ（修正ループの順番待ちに戻る）。または Sakka が triage.md に [declined] と理由を書き、kantoku fix --scenario で名指しして回す（順番待ちには戻らない）\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261211-session-handoff-stuck-2\n\nOK: 順番待ちから session-handoff を選び、また台本の側と報告されたので止めて「merge しない」（exit=1）。開発役は 1 回。stuck の知らせと発見が 2 つずつで、新しいほうに前の発見 f-20261211-session-handoff-stuck-1・Sakka の理由・オーナーの判断がある"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3561,6 +3539,28 @@
             "exit_code": 0,
             "log": "…     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n2026-12-12T09:00:52.632+09:00 f-20261212-session-handoff-stuck-2 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（Sakka が台本の側ではないと仕分けた f-20261212-session-handoff-stuck-1 のあと、開発役がまた台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う。オーナーの判断が要る） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: Sakka が前に台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1、理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）のに、修正ループの開発役がまた原因を台本の側と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。オーナーの判断が要る\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n    - Sakka が前に台本の側ではないと仕分けた発見: f-20261212-session-handoff-stuck-1（理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）\n    - また台本の側と報告されたので、Sakka ではなくオーナーの判断が要る\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: オーナーが台本の側ではないと決めたら、ページの判断のカードの「修正ループの順番待ちに戻す」を選ぶ（修正ループの順番待ちに戻る）。または Sakka が triage.md に [declined] と理由を書き、kantoku fix --scenario で名指しして回す（順番待ちには戻らない）\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n\nOK: 順番待ちから session-handoff を選び、また台本の側と報告されたので止めて「merge しない」（exit=1）。開発役は 1 回。stuck の知らせと発見が 2 つずつで、新しいほうに前の発見 f-20261212-session-handoff-stuck-1・Sakka の理由・オーナーの判断がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:10+09:00",
+          "def_hash": "sha256:67bfc835081a87b6a54fc3099d73b7ab0e6272ce146d44acd524782acbd57124",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c1.sh",
+            "exit_code": 0,
+            "log": "…     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n2026-12-12T10:22:10.783+09:00 f-20261212-session-handoff-stuck-2 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（Sakka が台本の側ではないと仕分けた f-20261212-session-handoff-stuck-1 のあと、開発役がまた台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う。オーナーの判断が要る） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: Sakka が前に台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1、理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）のに、修正ループの開発役がまた原因を台本の側と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。オーナーの判断が要る\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n    - Sakka が前に台本の側ではないと仕分けた発見: f-20261212-session-handoff-stuck-1（理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）\n    - また台本の側と報告されたので、Sakka ではなくオーナーの判断が要る\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: オーナーが台本の側ではないと決めたら、ページの判断のカードの「修正ループの順番待ちに戻す」を選ぶ（修正ループの順番待ちに戻る）。または Sakka が triage.md に [declined] と理由を書き、kantoku fix --scenario で名指しして回す（順番待ちには戻らない）\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n\nOK: 順番待ちから session-handoff を選び、また台本の側と報告されたので止めて「merge しない」（exit=1）。開発役は 1 回。stuck の知らせと発見が 2 つずつで、新しいほうに前の発見 f-20261212-session-handoff-stuck-1・Sakka の理由・オーナーの判断がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:41:00+09:00",
+          "def_hash": "sha256:67bfc835081a87b6a54fc3099d73b7ab0e6272ce146d44acd524782acbd57124",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c1.sh",
+            "exit_code": 0,
+            "log": "…     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-1\n\n2026-12-12T11:41:00.662+09:00 f-20261212-session-handoff-stuck-2 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（Sakka が台本の側ではないと仕分けた f-20261212-session-handoff-stuck-1 のあと、開発役がまた台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う。オーナーの判断が要る） ■ 止まっている: 別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する（session-handoff）\n  きっかけ: Sakka が前に台本の側ではないと仕分けた（発見 f-20261212-session-handoff-stuck-1、理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）のに、修正ループの開発役がまた原因を台本の側と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない）。オーナーの判断が要る\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: s2-c1 の期待が試験台の sample-cli と食い違う\n    - Sakka が前に台本の側ではないと仕分けた発見: f-20261212-session-handoff-stuck-1（理由: 台本の側ではない。s2-c1 の期待どおりに handoff を作れば通る）\n    - また台本の側と報告されたので、Sakka ではなくオーナーの判断が要る\n\n■ 試したこと\n  1. 試行 1: 開発役（cmd:sh）が s2-c1 の期待が試験台の sample-cli と食い違う → だめ: 開発役が原因を台本の側と報告した: s2-c1 の期待が試験台の sample-cli と食い違う\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: s2-c1 の期待が試験台の sample-cli と食い違う（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: オーナーが台本の側ではないと決めたら、ページの判断のカードの「修正ループの順番待ちに戻す」を選ぶ（修正ループの順番待ちに戻る）。または Sakka が triage.md に [declined] と理由を書き、kantoku fix --scenario で名指しして回す（順番待ちには戻らない）\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - session-start（作業セッションを作り、一覧で確かめる）は止めていない\n  - done-notify（長い作業が終わったら、デスクトップの通知で知る）は止めていない\n\n相談: sakka consult --finding f-20261212-session-handoff-stuck-2\n\nOK: 順番待ちから session-handoff を選び、また台本の側と報告されたので止めて「merge しない」（exit=1）。開発役は 1 回。stuck の知らせと発見が 2 つずつで、新しいほうに前の発見 f-20261212-session-handoff-stuck-1・Sakka の理由・オーナーの判断がある"
+          }
         }
       ]
     },
@@ -3568,7 +3568,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:22:12+09:00",
+        "at": "2026-12-12T12:36:03+09:00",
         "def_hash": "sha256:0d053fea06a968e7b7a3981a5e5efc255f39f8c977a356b3eb457feb07241548",
         "evidence": {
           "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c2.sh",
@@ -3616,28 +3616,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:49:20+09:00",
-          "def_hash": "sha256:0d053fea06a968e7b7a3981a5e5efc255f39f8c977a356b3eb457feb07241548",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n前の発見の id: f-20261211-session-handoff-stuck-1\nkantoku fix（s5-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。Sakka が台本の側ではないと仕分けたのに、開発役がまた原因を台本の側と報告したので止めた（オーナーの判断待ち）。台本全体は見張り直していない）\nstuck の発見の数: 2 / 新しいほうの id: f-20261211-session-handoff-stuck-2\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: オーナーの判断待ち（発見 f-20261211-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: オーナーの判断待ち（発見 f-20261211-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK: daihon validate はエラー 0 件。--queue に session-handoff は出ない。kantoku fix は session-handoff を選ばず、理由にオーナーの判断待ちと新しい発見 f-20261211-session-handoff-stuck-2 が出た"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:45:03+09:00",
-          "def_hash": "sha256:0d053fea06a968e7b7a3981a5e5efc255f39f8c977a356b3eb457feb07241548",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c2.sh",
-            "exit_code": 0,
-            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n前の発見の id: f-20261211-session-handoff-stuck-1\nkantoku fix（s5-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。Sakka が台本の側ではないと仕分けたのに、開発役がまた原因を台本の側と報告したので止めた（オーナーの判断待ち）。台本全体は見張り直していない）\nstuck の発見の数: 2 / 新しいほうの id: f-20261211-session-handoff-stuck-2\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: オーナーの判断待ち（発見 f-20261211-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: オーナーの判断待ち（発見 f-20261211-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK: daihon validate はエラー 0 件。--queue に session-handoff は出ない。kantoku fix は session-handoff を選ばず、理由にオーナーの判断待ちと新しい発見 f-20261211-session-handoff-stuck-2 が出た"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -3829,6 +3807,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T09:00:54+09:00",
+          "def_hash": "sha256:0d053fea06a968e7b7a3981a5e5efc255f39f8c977a356b3eb457feb07241548",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n前の発見の id: f-20261212-session-handoff-stuck-1\nkantoku fix（s5-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。Sakka が台本の側ではないと仕分けたのに、開発役がまた原因を台本の側と報告したので止めた（オーナーの判断待ち）。台本全体は見張り直していない）\nstuck の発見の数: 2 / 新しいほうの id: f-20261212-session-handoff-stuck-2\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: オーナーの判断待ち（発見 f-20261212-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: オーナーの判断待ち（発見 f-20261212-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK: daihon validate はエラー 0 件。--queue に session-handoff は出ない。kantoku fix は session-handoff を選ばず、理由にオーナーの判断待ちと新しい発見 f-20261212-session-handoff-stuck-2 が出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:22:12+09:00",
+          "def_hash": "sha256:0d053fea06a968e7b7a3981a5e5efc255f39f8c977a356b3eb457feb07241548",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c2.sh",
+            "exit_code": 0,
+            "log": "kantoku fix（s2-c1 と同じ）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。開発役が原因を台本の側と報告したので止めた（Sakka の仕分け待ち）。台本全体は見張り直していない）\n前の発見の id: f-20261212-session-handoff-stuck-1\nkantoku fix（s5-c1）: exit=1\n  修正ループを始めた時点で確かめていなかったのに、作業のあとの見張りで初めて通ったチェック: 無し\n  開発役が変えた前からある文書とテスト（修正ループを始めた時点の中身と比べた変更。commit したものも含む。名前と場所で見分けた文書とテストと、ソースの中のテストの行（#[cfg(test)] の mod・#[test] の関数の中、assert を含む行）を消した・変えたもの。ソースの中のテストは見当）: 無し\n判定: merge しない（担当の session-handoff が通っていない。Sakka が台本の側ではないと仕分けたのに、開発役がまた原因を台本の側と報告したので止めた（オーナーの判断待ち）。台本全体は見張り直していない）\nstuck の発見の数: 2 / 新しいほうの id: f-20261212-session-handoff-stuck-2\n--- daihon validate: exit=0\ndaihon/scenarios.md:9: 警告 [V2-LIST-RISK-NOSPIKE] `session-handoff` にリスクフラグ（multi-machine）があるのに、先行調査への依存がありません\ndaihon/state/scripts/session-handoff/s1-c1.sh: 警告 [V2-STATE-SCRIPT] スクリプトの def-hash が今のチェック定義と違います（session-handoff/s1-c1 の定義が変わったので作り直す）\n形式チェック（v2・daihon）: エラー 0 件、警告 2 件\n--- kantoku fix --queue: exit=0\n修正ループの順番待ちは空です。\n--- kantoku fix --dry-run: exit=0\n  │ session-handoff を選びませんでした: オーナーの判断待ち（発見 f-20261212-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n落ちている auto のチェックがあるシナリオは、どれも待っているので選びませんでした（--scenario で名指しすれば回します）:\n  - session-handoff: オーナーの判断待ち（発見 f-20261212-session-handoff-stuck-2。Sakka が台本の側ではないと仕分けたあとに、開発役がまた原因を台本の側と報告した）\n検証待ちの auto のチェックがあるシナリオ: session-start, hotkey-resume（落ちているチェックが無いので選んでいません。確かめるには kantoku fix --scenario <id>）\nOK: daihon validate はエラー 0 件。--queue に session-handoff は出ない。kantoku fix は session-handoff を選ばず、理由にオーナーの判断待ちと新しい発見 f-20261212-session-handoff-stuck-2 が出た"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:41:01+09:00",
           "def_hash": "sha256:0d053fea06a968e7b7a3981a5e5efc255f39f8c977a356b3eb457feb07241548",
           "evidence": {
             "script": "docs/daihon/state/scripts/fix-stop-on-script/s5-c2.sh",

@@ -1,0 +1,18 @@
+{
+  "daihon": 2,
+  "id": "f-20261212-project-no-enqueue-stuck-1",
+  "at": "2026-12-12T11:23:09.489+09:00",
+  "from": "watcher",
+  "kind": "stuck",
+  "summary": "止まっている: プロジェクトごとに入口が順番待ちに入れないと選べ、入れなかった行と入れるコマンドが返る（開発役が原因を台本の側と報告した: gekidan project set --enqueue now|review|default と、プロジェクトの設定→config.json→now の効く順を、ask・answer・預かり・待つ役・status・使い方・README …。食い違うチェック: s4-c1）",
+  "detail": "■ 止まっている: プロジェクトごとに入口が順番待ちに入れないと選べ、入れなかった行と入れるコマンドが返る（project-no-enqueue）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない。食い違うチェック: s4-c1）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: gekidan project set --enqueue now|review|default と、プロジェクトの設定→config.json→now の効く順を、ask・answer・預かり・待つ役・status・使い方・README に入れ、再実行用スクリプト…\n    - 食い違うチェック（開発役の報告）: s4-c1\n\n■ 試したこと\n  1. 試行 1: 開発役（claude）が gekidan project set --enqueue now|review|default と、プロジェクトの設定→config.json→now の効く順を、ask・answer・預かり・待つ役・status・使い方・README に入れ、再実行用スクリプトで s1-c1・… → だめ: 開発役が原因を台本の側と報告した: gekidan project set --enqueue now|review|default と、プロジェクトの設定→config.json→now の効く順を、ask・answer・預かり・待つ役・status・使い方・README に入れ、再実行用スクリプトで s1-c1・s…\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: gekidan project set --enqueue now|review|default と、プロジェクトの設定→config.json→now の効く順を、ask・answer・預かり・待つ役・status・使い方・README に入れ、再実行用スクリプトで s1-c1・…（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - fix-unplaced-not-failed（スクリプトが置かれず確かめられなかった回は、判定とデーモンの知らせで「落ちた」と分けて言われる）は止めていない\n  - own-scripts-no-mac-tools（Gekidan 自身の台本のチェックの文とスクリプトから macOS 専用の道具が外れ、要る所は別の OS で抜ける）は止めていない\n  - review-changes（Sakka が見せる今回の差分と、ペルソナとシナリオの 1 行だけを読む）は止めていない\n\n相談: sakka consult --finding f-20261212-project-no-enqueue-stuck-1\n",
+  "suggestion": "別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す（影響: 台本は変わらない。理由は次のタスクに載る） / 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る（影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオはない）",
+  "scenario": "project-no-enqueue",
+  "kantoku_fix_stop": {
+    "cause": "script",
+    "checks": [
+      "s4-c1"
+    ],
+    "report": "gekidan project set --enqueue now|review|default と、プロジェクトの設定→config.json→now の効く順を、ask・answer・預かり・待つ役・status・使い方・README に入れ、再実行用スクリプトで s1-c1・s1-c2・s2-c1・s2-c2・s2-c3・s3-c1 が通った。s4-c1 だけは再実行用スクリプトの lib.pl に use utf8 が無く、日本語の正規表現（先・優先・プロジェクトの設定）が UTF-8 で読んだ入力に当たらないので prec-ja がどの行でも落ちる（use utf8 を付けると README.ja.md の 166 行目に当たる）。チェックの側の食い違い"
+  }
+}

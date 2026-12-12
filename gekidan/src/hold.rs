@@ -442,7 +442,7 @@ pub fn wait_cmd(args: &[String]) -> u8 {
         if running(&p.path).is_some() {
             continue;
         }
-        let mode = match ask::load_mode(&home) {
+        let mode = match ask::resolve_mode(&home, name) {
             Ok(m) => m,
             Err(e) => {
                 for h in &pending {

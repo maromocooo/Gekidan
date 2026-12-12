@@ -1,0 +1,716 @@
+{
+  "daihon": 2,
+  "scenario": "project-no-enqueue",
+  "checks": {
+    "s1-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-12T13:11:25+09:00",
+        "def_hash": "sha256:dc5ab4ceb4f3ec85e0f2badec847400a544f481f351879e31046fa834fcd9efd",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c1.sh",
+          "exit_code": 0,
+          "log": "OK: review のプロジェクトでは頼みが順番待ちに入らず、not_enqueued に入れるコマンドが返った",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:11:52+09:00",
+          "def_hash": "sha256:dc5ab4ceb4f3ec85e0f2badec847400a544f481f351879e31046fa834fcd9efd",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan project set app --enqueue review の終了コードが 0 でない（exit=2）: gekidan: 知らない project のサブコマンドです: set（add・remove・list）（強いモデルの所見: gekidan project set app --enqueue review` が「知らない project のサブコマンドです: set」で終了コード 2 になり、list に enqueue が出ず、ask は enqueue_mode が now・enqueued が [\"session-rename\"] で順番待ちに入り、not_enqueued は空、out.txt にも kantoku fix --enqueue session-rename の行が無かった）",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c1.sh",
+            "exit_code": 1,
+            "log": "NG: gekidan project set app --enqueue review の終了コードが 0 でない（exit=2）: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: list.json の .projects の app の要素の .enqueue が review でない: [{\"name\":\"app\",\"path\":\"$TMPDIR/tmp.TPHWF8j78r/app\"}]\nNG: list.txt の app の行に review が無い: app  $TMPDIR/tmp.TPHWF8j78r/app \nNG: out.json の .enqueue_mode が review でない: \"now\"\nNG: out.json の .enqueue_source が project でない: null\nNG: out.json の .enqueued が空の配列でない: [\"session-rename\"]\nNG: out.json の .not_enqueued に scenario が session-rename の要素が無い: []\nNG: q.json に session-rename の項目がある: {   \"queue\": [     {       \"at\": \"2026-12-12T11:11:52+09:00\",       \"checks\": [],       \"reason\": \"build\",       \"scenario\": \"session-rename\",       \"summary\": \"セッションの名前を後から変える\"     }   ] } \nNG: out.txt に kantoku fix --enqueue session-rename を含む行が無い: gekidan ask: app  $TMPDIR/tmp.TPHWF8j78r/app（問答 20261212-021152-c4cc） 足した行・変えた行: + session-rename [P3] @solo-dev: セッションの名前を後から変える 修正ループの順番待ちに入れたもの（入った理由: 作�"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:26:52+09:00",
+          "def_hash": "sha256:dc5ab4ceb4f3ec85e0f2badec847400a544f481f351879e31046fa834fcd9efd",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: review のプロジェクトでは頼みが順番待ちに入らず、not_enqueued に入れるコマンドが返った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:16:22+09:00",
+          "def_hash": "sha256:dc5ab4ceb4f3ec85e0f2badec847400a544f481f351879e31046fa834fcd9efd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: review のプロジェクトでは頼みが順番待ちに入らず、not_enqueued に入れるコマンドが返った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:22:34+09:00",
+          "def_hash": "sha256:dc5ab4ceb4f3ec85e0f2badec847400a544f481f351879e31046fa834fcd9efd",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: review のプロジェクトでは頼みが順番待ちに入らず、not_enqueued に入れるコマンドが返った"
+          }
+        }
+      ]
+    },
+    "s1-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-12T13:11:26+09:00",
+        "def_hash": "sha256:6789201d65b8b75070560f3b1e72fc271aa28448ad75cd035fc8dbe90fb13931",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c2.sh",
+          "exit_code": 0,
+          "log": "OK: 全体が review でもプロジェクトの now が先に効いて build で入り、default に戻すと全体の設定（review・config）に従った",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:12:40+09:00",
+          "def_hash": "sha256:6789201d65b8b75070560f3b1e72fc271aa28448ad75cd035fc8dbe90fb13931",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out.json の .enqueued が [\"session-rename\"] でない: []（強いモデルの所見: gekidan に project set が無く、`project set app --enqueue now` と `--enqueue default` が終了コード 2 で断られる。全体の設定の review が効いて out.json の .enqueued が []、.enqueue_mode が review、.enqueue_source が null になり、q.json に session-rename が無い。def.exit は exit=2、list.json の app に enqueue が無く、st.json の app の enqueue_mode と enqueue_source が null）",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c2.sh",
+            "exit_code": 1,
+            "log": "NG: out.json の .enqueued が [\"session-rename\"] でない: []\nNG: out.json の .enqueue_mode が now でない: \"review\"\nNG: out.json の .enqueue_source が project でない: null\nNG: q.json に、入った理由が build（作る）の session-rename の項目が無い: {   \"queue\": [] } \nNG: gekidan project set app --enqueue default の終了コードが 0 でない（exit=2）: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: list.json の app の要素の .enqueue が null でない: [{\"name\":\"app\",\"path\":\"$TMPDIR/tmp.zEqbOsMkWu/app\"}]\nNG: st.json の app の要素の .enqueue_mode が review でない: [null]\nNG: st.json の app の要素の .enqueue_source が config でない: [null]"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:26:53+09:00",
+          "def_hash": "sha256:6789201d65b8b75070560f3b1e72fc271aa28448ad75cd035fc8dbe90fb13931",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 全体が review でもプロジェクトの now が先に効いて build で入り、default に戻すと全体の設定（review・config）に従った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:16:23+09:00",
+          "def_hash": "sha256:6789201d65b8b75070560f3b1e72fc271aa28448ad75cd035fc8dbe90fb13931",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 全体が review でもプロジェクトの now が先に効いて build で入り、default に戻すと全体の設定（review・config）に従った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:22:35+09:00",
+          "def_hash": "sha256:6789201d65b8b75070560f3b1e72fc271aa28448ad75cd035fc8dbe90fb13931",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 全体が review でもプロジェクトの now が先に効いて build で入り、default に戻すと全体の設定（review・config）に従った"
+          }
+        }
+      ]
+    },
+    "s2-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-12T13:11:33+09:00",
+        "def_hash": "sha256:96ab62be1b24536f33acd53e16465215337d5ad163f6447bf49e601f2cb09eb0",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c1.sh",
+          "exit_code": 0,
+          "log": "OK: review のあいだは待つ役が入れず、now に戻すと session-rename を build で入れて終わった",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:14:04+09:00",
+          "def_hash": "sha256:96ab62be1b24536f33acd53e16465215337d5ad163f6447bf49e601f2cb09eb0",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: gekidan project set app --enqueue review が失敗した（exit=2）: gekidan: 知らない project のサブコマンドです: set（add・remove・list）（強いモデルの所見: gekidan project set` が未実装で「知らない project のサブコマンドです: set」と終了コード 2 で断られ、review にならないまま、ペルソナを戻すと待つ役が session-rename を build で順番待ちに入れた（q1.json に項目あり、st1.json の enqueue_mode・enqueue_source は null で enqueue_waiting は空、st1.txt に戻すコマンドの行も無い）。）",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c1.sh",
+            "exit_code": 1,
+            "log": "NG: gekidan project set app --enqueue review が失敗した（exit=2）: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: gekidan project set app --enqueue now が失敗した（exit=2）: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: review のあいだに承認できる形に戻すと、順番待ち（q1.json）に session-rename が入った: {   \"queue\": [     {       \"at\": \"2026-12-12T11:13:59+09:00\",       \"checks\": [],       \"reason\": \"build\",       \"scenario\": \"session-rename\",       \"summary\": \"セッションの名前を後から変える\"     }   ] } \nNG: st1.json の app の .enqueue_mode が review でない: [null]\nNG: st1.json の app の .enqueue_source が project でない: [null]\nNG: st1.json の app の progress.enqueue_waiting に session-rename の要素が無い: [[]]\nNG: st1.txt に gekidan project set app --enqueue now を含む行が無い: ■ app  $TMPDIR/tmp.clTcaYgqr2/app   進み: シナリオ 8 本（pending 2・in_progress 1・failed 1・undetailed 1・ready_for_manual 1・declined 2）   修正ループの順番待ち（1 件）:     1. session-rename — セッションの名前を後�"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:27:07+09:00",
+          "def_hash": "sha256:96ab62be1b24536f33acd53e16465215337d5ad163f6447bf49e601f2cb09eb0",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: review のあいだは待つ役が入れず、now に戻すと session-rename を build で入れて終わった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:16:30+09:00",
+          "def_hash": "sha256:96ab62be1b24536f33acd53e16465215337d5ad163f6447bf49e601f2cb09eb0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: review のあいだは待つ役が入れず、now に戻すと session-rename を build で入れて終わった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:22:42+09:00",
+          "def_hash": "sha256:96ab62be1b24536f33acd53e16465215337d5ad163f6447bf49e601f2cb09eb0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: review のあいだは待つ役が入れず、now に戻すと session-rename を build で入れて終わった"
+          }
+        }
+      ]
+    },
+    "s2-c2": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-12T13:11:34+09:00",
+        "def_hash": "sha256:6e1bc227f30d3c5d8c219a9bce6e47aa5111bf0f0b895add7e5c6e165801fd58",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c2.sh",
+          "exit_code": 0,
+          "log": "OK: review のプロジェクトでは答えのあとも行が順番待ちに入らず、not_enqueued に入れるコマンドが返った",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:15:07+09:00",
+          "def_hash": "sha256:6e1bc227f30d3c5d8c219a9bce6e47aa5111bf0f0b895add7e5c6e165801fd58",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out2.json の .enqueued が空の配列でない: [\"session-rename\"]（強いモデルの所見: gekidan project set` が無く（「知らない project のサブコマンドです: set」、終了コード 2）、答えのあとの out2.json は enqueued が [\"session-rename\"]・enqueue_mode が now・enqueue_source が null・not_enqueued が空で、q.json に session-rename が build で入っていた）",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c2.sh",
+            "exit_code": 1,
+            "log": "NG: out2.json の .enqueued が空の配列でない: [\"session-rename\"]\nNG: out2.json の .enqueue_mode が review でない: \"now\"（project set の出力: gekidan: 知らない project のサブコマンドです: set（add・remove・list） ）\nNG: out2.json の .enqueue_source が project でない: null\nNG: out2.json の .not_enqueued に scenario が session-rename の要素が無い: []\nNG: q.json に session-rename の項目がある: {   \"queue\": [     {       \"at\": \"2026-12-12T11:15:07+09:00\",       \"checks\": [],       \"reason\": \"build\",       \"scenario\": \"session-rename\",       \"summary\": \"セッションの名前を後から変える\"     }   ] }"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:27:08+09:00",
+          "def_hash": "sha256:6e1bc227f30d3c5d8c219a9bce6e47aa5111bf0f0b895add7e5c6e165801fd58",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: review のプロジェクトでは答えのあとも行が順番待ちに入らず、not_enqueued に入れるコマンドが返った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:16:31+09:00",
+          "def_hash": "sha256:6e1bc227f30d3c5d8c219a9bce6e47aa5111bf0f0b895add7e5c6e165801fd58",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: review のプロジェクトでは答えのあとも行が順番待ちに入らず、not_enqueued に入れるコマンドが返った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:22:43+09:00",
+          "def_hash": "sha256:6e1bc227f30d3c5d8c219a9bce6e47aa5111bf0f0b895add7e5c6e165801fd58",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: review のプロジェクトでは答えのあとも行が順番待ちに入らず、not_enqueued に入れるコマンドが返った"
+          }
+        }
+      ]
+    },
+    "s2-c3": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-12T13:11:37+09:00",
+        "def_hash": "sha256:a57a87fe84404e443074bd890cb3558c04c257ba66f9cdeff1d92d182c55c023",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c3.sh",
+          "exit_code": 0,
+          "log": "set exit=0\nask exit=0\nOK: review のプロジェクトでは、預かりの頼みが書かれたあとも session-rename は順番待ちに入らず、待つ役は終わった",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:16:28+09:00",
+          "def_hash": "sha256:a57a87fe84404e443074bd890cb3558c04c257ba66f9cdeff1d92d182c55c023",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: q.json に session-rename の項目がある（review なのに待つ役が順番待ちに入れた）: {   \"queue\": [     {       \"at\": \"2026-12-12T11:16:26+09:00\",       \"checks\": [],       \"reason\": \"build\",       \"scenario\": \"session-rename（強いモデルの所見: gekidan project set` が無く（「知らない project のサブコマンドです: set」、終了コード 2）、設定が入らないまま預かりの頼みが書かれ、`q.json` に `session-rename` が build で入った（`.held.id` は空でなく、calls は 1 行、待つ役は 30 秒のうちに終わった））",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c3.sh",
+            "exit_code": 1,
+            "log": "set exit=2\nask exit=0\nNG: q.json に session-rename の項目がある（review なのに待つ役が順番待ちに入れた）: {   \"queue\": [     {       \"at\": \"2026-12-12T11:16:26+09:00\",       \"checks\": [],       \"reason\": \"build\",       \"scenario\": \"session-rename\",       \"summary\": \"セッションの名前を後から変える\"     }   ] } \n--- set.out\ngekidan: 知らない project のサブコマンドです: set（add・remove・list）\n--- err.txt\n--- out.json\n{\n  \"ok\": true,\n  \"command\": \"ask\",\n  \"project\": \"app\",\n  \"path\": \"$TMPDIR/tmp.puUN2kUZRj/app\",\n  \"enqueue_mode\": \"now\",\n  \"held\": {\n    \"id\": \"held-001797041785616-1523\",\n    \"at\": \"2026-12-12T02:16:25Z\",\n    \"scenario\": \"session-handoff\",\n    \"ends_by\": \"2026-12-06T23:59:00+09:00\",\n    \"started_at\": \"2026-12-06T23:00:00+09:00\",\n    \"file\": \"$TMPDIR/tmp.puUN2kUZRj/home/held/app/held-001797041785616-1523.json\",\n    \"waiter_pid\": 1536,\n    \"waiter_error\": null\n  },\n  \"session\": \"\",\n  \"changes\": [],\n  \"questions\":"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:27:14+09:00",
+          "def_hash": "sha256:a57a87fe84404e443074bd890cb3558c04c257ba66f9cdeff1d92d182c55c023",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c3.sh",
+            "exit_code": 0,
+            "log": "set exit=0\nask exit=0\nOK: review のプロジェクトでは、預かりの頼みが書かれたあとも session-rename は順番待ちに入らず、待つ役は終わった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:16:34+09:00",
+          "def_hash": "sha256:a57a87fe84404e443074bd890cb3558c04c257ba66f9cdeff1d92d182c55c023",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c3.sh",
+            "exit_code": 0,
+            "log": "set exit=0\nask exit=0\nOK: review のプロジェクトでは、預かりの頼みが書かれたあとも session-rename は順番待ちに入らず、待つ役は終わった"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:22:46+09:00",
+          "def_hash": "sha256:a57a87fe84404e443074bd890cb3558c04c257ba66f9cdeff1d92d182c55c023",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s2-c3.sh",
+            "exit_code": 0,
+            "log": "set exit=0\nask exit=0\nOK: review のプロジェクトでは、預かりの頼みが書かれたあとも session-rename は順番待ちに入らず、待つ役は終わった"
+          }
+        }
+      ]
+    },
+    "s3-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-12T13:11:37+09:00",
+        "def_hash": "sha256:6a258b61fae27a1dda6cd3d91a4c17a61fab4206caf74aee78edc432d6fc25b4",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/project-no-enqueue/s3-c1.sh",
+          "exit_code": 0,
+          "log": "OK: (A)〜(C) は exit=2、(D) は断られ、projects.json は変わらず、(E) の review はほかの登録のあとも残った",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:17:12+09:00",
+          "def_hash": "sha256:b7f6edd76c92b3f8a70a9002879f9e8e220f4e651c332a28ec504b18cd24cdf0",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: (A) の出力に nope が無い: gekidan: 知らない project のサブコマンドです: set（add・remove・list）（強いモデルの所見: gekidan に project set サブコマンドが無く、(A)〜(E) はどれも「知らない project のサブコマンドです: set」で exit=2 になった。断りの理由（nope・later など・GEKIDAN_INSIDE_RUN）は出ず、(E) も exit=0 にならず、list.json の app と other の要素に enqueue が無い）",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s3-c1.sh",
+            "exit_code": 1,
+            "log": "NG: (A) の出力に nope が無い: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: (B) の出力に later が無い: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: (B) の出力に now が無い: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: (B) の出力に review が無い: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: (B) の出力に default が無い: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: (D) の出力に GEKIDAN_INSIDE_RUN が無い: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: (E) DAIHON_AGENT=t で project set app --enqueue review が exit=0 でない（exit=2）: gekidan: 知らない project のサブコマンドです: set（add・remove・list） \nNG: list.json の app の要素の .enqueue が review でない: [{\"name\":\"app\",\"path\":\"$TMPDIR/tmp.S6pW7a4lIl/app\"}]\nNG: list.json の other の要素の .enqueue が null でない: [{\"name\":\"other\",\"path\":\"$TMPDIR/tmp.S6pW7a4lIl/other\"}] 登録しました: other  $TMPDIR/tmp.S6pW7a4lIl/other"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:27:15+09:00",
+          "def_hash": "sha256:b7f6edd76c92b3f8a70a9002879f9e8e220f4e651c332a28ec504b18cd24cdf0",
+          "evidence": {
+            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: (A)〜(C) は exit=2、(D) は断られ、projects.json は変わらず、(E) の review はほかの登録のあとも残った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:16:34+09:00",
+          "def_hash": "sha256:b7f6edd76c92b3f8a70a9002879f9e8e220f4e651c332a28ec504b18cd24cdf0",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: (A)〜(C) は exit=2、(D) は断られ、projects.json は変わらず、(E) の review はほかの登録のあとも残った"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T12:23:22+09:00",
+          "def_hash": "sha256:6a258b61fae27a1dda6cd3d91a4c17a61fab4206caf74aee78edc432d6fc25b4",
+          "evidence": {
+            "summary": "(A)〜(C) は名前か値を出して exit=2、(D) は GEKIDAN_INSIDE_RUN を理由に 0 でない終了コードで断られ、projects.json は (A)〜(D) で変わらず、(E) は exit=0 で、other を登録したあとも list.json の app の enqueue は review、other は null だった（再実行用スクリプトは 2 回とも 0）",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: (A)〜(C) は exit=2、(D) は断られ、projects.json は変わらず、(E) の review はほかの登録のあとも残った"
+          }
+        }
+      ]
+    },
+    "s4-c1": {
+      "result": {
+        "state": "passed",
+        "by": "script",
+        "at": "2026-12-12T13:11:37+09:00",
+        "def_hash": "sha256:8ac202bb0a55d37d4143c645c487d5f2c19919d38ecab11fd82672b0a21eb0e3",
+        "evidence": {
+          "script": "docs/daihon/state/scripts/project-no-enqueue/s4-c1.sh",
+          "exit_code": 0,
+          "log": "OK: 2 つの使い方の表示に project set と --enqueue があり、2 つの README に gekidan project set の説明と効く順があり、Quick start のコードブロックは 896c60b と同じで、README.md のコードブロックの外にかなは無い",
+          "originals": {
+            "dirs": [
+              "Daihon/examples"
+            ],
+            "files": {
+              "Daihon/examples/sample-project/README.md": "sha256:a87e626409fbb5a2dc563f8764fe58c98d71b2805e3960a49dd16c3651307ae1",
+              "Daihon/examples/sample-project/sample-cli": "sha256:0931ce234fa5ebdc639d127c386c9f9e4df2a6c4d836ba7ee9dad829ad8ba92f",
+              "Daihon/examples/scenarios/01-rio-herdr-cross-machine.md": "sha256:fb6a43e9587bc56e938e791b4692b868dfcc8f03a2ca6515d233793d1943d6bc",
+              "Daihon/examples/scenarios/02-sample-project-workflow.md": "sha256:1d9521a097e9c4b919d2781070221321f46bd105490543f7b831d41f1b70de6d",
+              "Daihon/examples/scenarios/03-rio-herdr-reconnect-latency.md": "sha256:a228b054f2e9a427a075b7bd4891b7d13f215419c1313ef5d454ed0dc65e7016",
+              "Daihon/examples/v2/.daihon.toml": "sha256:3090567c9e79564166423be1a650b871f4fc68a97bd68613989ef8b1249263f7",
+              "Daihon/examples/v2/daihon/personas/solo-dev.md": "sha256:42de2d3d2a497902af82fa1974dd86015081415b14bc02954ed9bd78eb29f200",
+              "Daihon/examples/v2/daihon/personas/two-machine-dev.md": "sha256:751263cd72572779658b27d1040ef6dd7dd3923dd7c53db596086dc5f1ff7250",
+              "Daihon/examples/v2/daihon/scenarios.md": "sha256:9437a995d72e83a49b5e8cff70fd4ea78cf280615783eefe8da10dc060eb5a4e",
+              "Daihon/examples/v2/daihon/scenarios/done-notify.md": "sha256:df9acb0b52a02404a668b4c58ab68e47a29293ca3c94ede8ea22aa2d95b3416c",
+              "Daihon/examples/v2/daihon/scenarios/hotkey-resume.md": "sha256:defef2df66fe55b6add32729dee3065eb7145d20a48292ca5eb364d8d349ebba",
+              "Daihon/examples/v2/daihon/scenarios/session-handoff.md": "sha256:0d5ce5af647f29077a21f09265b28d0af96259aafe6c17b8f7c91447d3a543c2",
+              "Daihon/examples/v2/daihon/scenarios/session-start.md": "sha256:37db20a90eee7e45a5104dd08ef2edc8663470c6d54927c9686a40239b9a8dc9",
+              "Daihon/examples/v2/daihon/spec.md": "sha256:54902d5102515acf2b348b7fe4faa0198e8ac048df39bdfdf9496febd9e61f9e",
+              "Daihon/examples/v2/daihon/spikes/global-hotkey.md": "sha256:e153dab2fb3fc28d7a6f502c46fe5b1e4686a5f7591b837a2f633381bb55afe1",
+              "Daihon/examples/v2/daihon/spikes/notify-permission.md": "sha256:09d87d80c11b82c8c8ff8c1b8341e9e4853a32461fd9b03b9ebc577a3fb2abb5",
+              "Daihon/examples/v2/daihon/state/approvals.json": "sha256:a4fb2bc6b2018c33d124fcf3d494dbb76fdcfa636886b711ccaf5f4cc4f6e129",
+              "Daihon/examples/v2/daihon/state/findings/f-20261201-notify-permission-1.json": "sha256:7f3a9acabcc0cd614e8d41699d70f07576ed54972636ae48878d96ec9d5cac2f",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-handoff-1.json": "sha256:25a32c55efb2c3d253e02d43ecdd9e2c627f7abf22c1af1213e95fa739ea405d",
+              "Daihon/examples/v2/daihon/state/findings/f-20261202-session-start-1.json": "sha256:ab5579ca430f83632b971b5f60cdda98f2f7a57281990ae879c2d852b2bc466a",
+              "Daihon/examples/v2/daihon/state/scenarios/done-notify.json": "sha256:77d1435130568443262fe98efd91af47446fad0317a794c3af87c1efa2d69677",
+              "Daihon/examples/v2/daihon/state/scenarios/session-handoff.json": "sha256:0b2a9932e3454c3f01760195d9b8f1ff075cf00752bc300d6671819004512eae",
+              "Daihon/examples/v2/daihon/state/scenarios/session-start.json": "sha256:5f15870c7e5ed4643f3cfb81395914e1adc22a2b53ed4fa6b336467cddbfec7b",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s1-c2.sh": "sha256:f102c67f3a9c4d1a5b1641ac8867e30e89ceb0c4b6d0d81a6629b9097b0b05ca",
+              "Daihon/examples/v2/daihon/state/scripts/done-notify/s2-c1.sh": "sha256:13bcec211db5fd5f47db00975b9105e1fa8ff1dca791b420a68510a880789004",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c1.sh": "sha256:43031cb26f16ee18edf325ac49ee5106917672068dad5253f07876887096a12a",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s1-c2.sh": "sha256:c83acf9fec7741e87d5de4e36d0f836c727497a449363712662c7f24aad693a6",
+              "Daihon/examples/v2/daihon/state/scripts/session-handoff/s2-c1.sh": "sha256:911448ef25cbea9d5dc3c81fabf5f89d6ed96c74724443ed07a56820a29013c2",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c1.sh": "sha256:faed33a9508887f6013da629af01f6c77282784ed64928dcec035a6f557461be",
+              "Daihon/examples/v2/daihon/state/scripts/session-start/s1-c2.sh": "sha256:3d3f1cf5b7f11995c738746b09c4f9cf671b20d12d13a2ea6a718d0ee977f01f",
+              "Daihon/examples/v2/daihon/state/spikes/notify-permission.json": "sha256:27d564ab9c016dc9e3413ab979bdd6d391456fee82aa0966c130e4e3557c7576",
+              "Daihon/examples/v2/daihon/triage.md": "sha256:2fe0ed54423ae389a85997ae03f70429959752a391ae9f087619fc11d771bf88"
+            }
+          }
+        }
+      },
+      "history": [
+        {
+          "state": "failed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:18:10+09:00",
+          "def_hash": "sha256:90cac68c0e753f0dd88b3fbb8f4a772256ee080b19341f9d8d4b4037183c2a3e",
+          "evidence": {
+            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: help.txt に project set と --enqueue を含む行が無い（強いモデルの所見: gekidan --help と gekidan project --help のどちらにも project set と --enqueue を含む行が無く（project は add・remove・list だけ）、README.md に gekidan project set が無く、README.ja.md に gekidan project set と default が無く、どちらの README にもプロジェクトの設定が config.json より先に効くことが書いていない（Quick start のコードブロックは 896c60b と同じで、README.md のかなの grep は何も出さない））",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s4-c1.sh",
+            "exit_code": 1,
+            "log": "NG: help.txt に project set と --enqueue を含む行が無い\nNG: phelp.txt に project set と --enqueue を含む行が無い\nNG: README.md に無い語がある: gekidan project set\nNG: README.md に、プロジェクトの設定が config.json より先に効くことが書いていない\nNG: README.ja.md に無い語がある: gekidan project set default\nNG: README.ja.md に、プロジェクトの設定が config.json より先に効くことが書いていない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "model",
+          "actor": "claude",
+          "at": "2026-12-12T11:28:19+09:00",
+          "def_hash": "sha256:8ac202bb0a55d37d4143c645c487d5f2c19919d38ecab11fd82672b0a21eb0e3",
+          "evidence": {
+            "summary": "gekidan --help と gekidan project --help に project set と --enqueue の行があり、2 つの README に gekidan project set・--enqueue・now・review・default・config.json・not_enqueued と、プロジェクトの設定が config.json より先に効く旨（英語の 166 行目と、日本語の 166 行目の config.json・プロジェクトの設定・先に効）があり、build-tools.sh を含む最初のコードブロックは 896c60b と同じで、README.md のコードブロックの外にかなは無かった",
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの使い方の表示に project set と --enqueue があり、2 つの README に gekidan project set の説明と効く順があり、Quick start のコードブロックは 896c60b と同じで、README.md のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:16:35+09:00",
+          "def_hash": "sha256:8ac202bb0a55d37d4143c645c487d5f2c19919d38ecab11fd82672b0a21eb0e3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの使い方の表示に project set と --enqueue があり、2 つの README に gekidan project set の説明と効く順があり、Quick start のコードブロックは 896c60b と同じで、README.md のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T12:23:22+09:00",
+          "def_hash": "sha256:8ac202bb0a55d37d4143c645c487d5f2c19919d38ecab11fd82672b0a21eb0e3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/project-no-enqueue/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 2 つの使い方の表示に project set と --enqueue があり、2 つの README に gekidan project set の説明と効く順があり、Quick start のコードブロックは 896c60b と同じで、README.md のコードブロックの外にかなは無い"
+          }
+        }
+      ]
+    }
+  }
+}

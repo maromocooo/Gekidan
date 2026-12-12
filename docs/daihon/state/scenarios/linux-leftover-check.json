@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:16:05+09:00",
+        "at": "2026-12-12T12:29:57+09:00",
         "def_hash": "sha256:8fd1c2035b8820ecea04c29acb6658142df58e860109eaf4248eef1ce40e1bda",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c1.sh",
           "exit_code": 0,
-          "log": "warning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:956:13\n    |\n956 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:964:13\n    |\n964 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n\nwarning: `kantoku-core` (lib test) generated 2 warnings (run `cargo fix --lib -p kantoku-core --tests` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s\n     Running unittests src/lib.rs (target/debug/build/kantoku-core/233713ea4b59b49d/out/kantoku_core-233713ea4b59b49d)\n\nrunning 1 test\ntest process::tests::no_leftovers_when_the_background_child_was_waited_for ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 337 filtered out; finished in 0.17s",
+          "log": "Compiling kantoku-core v0.2.1 (./Kantoku/crates/kantoku-core)\nwarning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:956:13\n    |\n956 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:964:13\n    |\n964 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n\nwarning: `kantoku-core` (lib test) generated 2 warnings (run `cargo fix --lib -p kantoku-core --tests` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.00s\n     Running unittests src/lib.rs (target/debug/build/kantoku-core/233713ea4b59b49d/out/kantoku_core-233713ea4b59b49d)\n\nrunning 1 test\ntest process::tests::no_leftovers_when_the_background_child_was_waited_for ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 337 filtered out; finished in 0.16s",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,28 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:43:48+09:00",
-          "def_hash": "sha256:8fd1c2035b8820ecea04c29acb6658142df58e860109eaf4248eef1ce40e1bda",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c1.sh",
-            "exit_code": 0,
-            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src/lib.rs (target/debug/build/kantoku-core/233713ea4b59b49d/out/kantoku_core-233713ea4b59b49d)\n\nrunning 1 test\ntest process::tests::no_leftovers_when_the_background_child_was_waited_for ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 310 filtered out; finished in 0.14s"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:39:29+09:00",
-          "def_hash": "sha256:8fd1c2035b8820ecea04c29acb6658142df58e860109eaf4248eef1ce40e1bda",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c1.sh",
-            "exit_code": 0,
-            "log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src/lib.rs (target/debug/build/kantoku-core/233713ea4b59b49d/out/kantoku_core-233713ea4b59b49d)\n\nrunning 1 test\ntest process::tests::no_leftovers_when_the_background_child_was_waited_for ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 310 filtered out; finished in 0.16s"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +251,28 @@
             "exit_code": 0,
             "log": "warning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:956:13\n    |\n956 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:964:13\n    |\n964 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n\nwarning: `kantoku-core` (lib test) generated 2 warnings (run `cargo fix --lib -p kantoku-core --tests` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s\n     Running unittests src/lib.rs (target/debug/build/kantoku-core/233713ea4b59b49d/out/kantoku_core-233713ea4b59b49d)\n\nrunning 1 test\ntest process::tests::no_leftovers_when_the_background_child_was_waited_for ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 335 filtered out; finished in 0.16s"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:16:05+09:00",
+          "def_hash": "sha256:8fd1c2035b8820ecea04c29acb6658142df58e860109eaf4248eef1ce40e1bda",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c1.sh",
+            "exit_code": 0,
+            "log": "warning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:956:13\n    |\n956 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:964:13\n    |\n964 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n\nwarning: `kantoku-core` (lib test) generated 2 warnings (run `cargo fix --lib -p kantoku-core --tests` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s\n     Running unittests src/lib.rs (target/debug/build/kantoku-core/233713ea4b59b49d/out/kantoku_core-233713ea4b59b49d)\n\nrunning 1 test\ntest process::tests::no_leftovers_when_the_background_child_was_waited_for ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 337 filtered out; finished in 0.17s"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:34:55+09:00",
+          "def_hash": "sha256:8fd1c2035b8820ecea04c29acb6658142df58e860109eaf4248eef1ce40e1bda",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c1.sh",
+            "exit_code": 0,
+            "log": "Compiling kantoku-core v0.2.1 (./Kantoku/crates/kantoku-core)\nwarning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:956:13\n    |\n956 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `dir`\n   --> crates/kantoku-core/src/confine.rs:964:13\n    |\n964 |         let dir = tempfile::tempdir().unwrap();\n    |             ^^^ help: if this is intentional, prefix it with an underscore: `_dir`\n\nwarning: `kantoku-core` (lib test) generated 2 warnings (run `cargo fix --lib -p kantoku-core --tests` to apply 2 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.89s\n     Running unittests src/lib.rs (target/debug/build/kantoku-core/233713ea4b59b49d/out/kantoku_core-233713ea4b59b49d)\n\nrunning 1 test\ntest process::tests::no_leftovers_when_the_background_child_was_waited_for ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 337 filtered out; finished in 0.17s"
+          }
         }
       ]
     },
@@ -280,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:16:05+09:00",
+        "at": "2026-12-12T12:29:58+09:00",
         "def_hash": "sha256:9d27cc4ad01e83cb1db224fa912a60fa3195da707df6594a6d3a9c3d61c42e85",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c2.sh",
@@ -327,26 +327,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:43:48+09:00",
-          "def_hash": "sha256:9d27cc4ad01e83cb1db224fa912a60fa3195da707df6594a6d3a9c3d61c42e85",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c2.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:39:29+09:00",
-          "def_hash": "sha256:9d27cc4ad01e83cb1db224fa912a60fa3195da707df6594a6d3a9c3d61c42e85",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -526,6 +506,26 @@
             "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:16:05+09:00",
+          "def_hash": "sha256:9d27cc4ad01e83cb1db224fa912a60fa3195da707df6594a6d3a9c3d61c42e85",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:34:55+09:00",
+          "def_hash": "sha256:9d27cc4ad01e83cb1db224fa912a60fa3195da707df6594a6d3a9c3d61c42e85",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -533,7 +533,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:16:06+09:00",
+        "at": "2026-12-12T12:29:59+09:00",
         "def_hash": "sha256:433ac217df1ff454aff037a126678333bfd6452e1f960b0518194f7ba8aba550",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c1.sh",
@@ -581,28 +581,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:43:50+09:00",
-          "def_hash": "sha256:433ac217df1ff454aff037a126678333bfd6452e1f960b0518194f7ba8aba550",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c1.sh",
-            "exit_code": 0,
-            "log": "ok: 終了コード 0、2 本のテストが ok、FAILED の行なし"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:39:30+09:00",
-          "def_hash": "sha256:433ac217df1ff454aff037a126678333bfd6452e1f960b0518194f7ba8aba550",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c1.sh",
-            "exit_code": 0,
-            "log": "ok: 終了コード 0、2 本のテストが ok、FAILED の行なし"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -800,6 +778,28 @@
             "exit_code": 0,
             "log": "ok: 終了コード 0、2 本のテストが ok、FAILED の行なし"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:16:06+09:00",
+          "def_hash": "sha256:433ac217df1ff454aff037a126678333bfd6452e1f960b0518194f7ba8aba550",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 終了コード 0、2 本のテストが ok、FAILED の行なし"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:34:56+09:00",
+          "def_hash": "sha256:433ac217df1ff454aff037a126678333bfd6452e1f960b0518194f7ba8aba550",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 終了コード 0、2 本のテストが ok、FAILED の行なし"
+          }
         }
       ]
     },
@@ -807,7 +807,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:16:09+09:00",
+        "at": "2026-12-12T12:30:02+09:00",
         "def_hash": "sha256:f58a8dd7684f2a53217cbdcbe07ee5d66204a9a757e8d437fc0caa8db4a4b536",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c2.sh",
@@ -854,26 +854,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:43:52+09:00",
-          "def_hash": "sha256:f58a8dd7684f2a53217cbdcbe07ee5d66204a9a757e8d437fc0caa8db4a4b536",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c2.sh",
-            "exit_code": 0
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:39:33+09:00",
-          "def_hash": "sha256:f58a8dd7684f2a53217cbdcbe07ee5d66204a9a757e8d437fc0caa8db4a4b536",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1053,6 +1033,26 @@
             "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:16:09+09:00",
+          "def_hash": "sha256:f58a8dd7684f2a53217cbdcbe07ee5d66204a9a757e8d437fc0caa8db4a4b536",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:35:00+09:00",
+          "def_hash": "sha256:f58a8dd7684f2a53217cbdcbe07ee5d66204a9a757e8d437fc0caa8db4a4b536",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s2-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1060,7 +1060,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T10:16:09+09:00",
+        "at": "2026-12-12T12:30:02+09:00",
         "def_hash": "sha256:34a6f658753ec03543c2c92ee1dffa5fa777249f1c7a568a295b32720c4922b7",
         "evidence": {
           "script": "docs/daihon/state/scripts/linux-leftover-check/s3-c1.sh",
@@ -1108,28 +1108,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T03:43:53+09:00",
-          "def_hash": "sha256:34a6f658753ec03543c2c92ee1dffa5fa777249f1c7a568a295b32720c4922b7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: job test-linux の手順 Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge): if ! cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge 2>&1 | tee \"$log\"; then"
-          }
-        },
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T04:39:33+09:00",
-          "def_hash": "sha256:34a6f658753ec03543c2c92ee1dffa5fa777249f1c7a568a295b32720c4922b7",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/linux-leftover-check/s3-c1.sh",
-            "exit_code": 0,
-            "log": "OK: job test-linux の手順 Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge): if ! cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge 2>&1 | tee \"$log\"; then"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1321,6 +1299,28 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T08:54:56+09:00",
+          "def_hash": "sha256:34a6f658753ec03543c2c92ee1dffa5fa777249f1c7a568a295b32720c4922b7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: job test-linux の手順 Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge): if ! cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge 2>&1 | tee \"$log\"; then"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T10:16:09+09:00",
+          "def_hash": "sha256:34a6f658753ec03543c2c92ee1dffa5fa777249f1c7a568a295b32720c4922b7",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/linux-leftover-check/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: job test-linux の手順 Test (cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge): if ! cargo test --no-fail-fast -p kantoku-cli -p kantoku-core -p kantoku-judge 2>&1 | tee \"$log\"; then"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T11:35:00+09:00",
           "def_hash": "sha256:34a6f658753ec03543c2c92ee1dffa5fa777249f1c7a568a295b32720c4922b7",
           "evidence": {
             "script": "docs/daihon/state/scripts/linux-leftover-check/s3-c1.sh",

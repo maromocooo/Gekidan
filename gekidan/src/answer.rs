@@ -18,7 +18,7 @@
 //! 答えるたびに、登録の置き場に答えの記録（`answered`）を残す。台本のファイルは自分では読み書きしない。
 
 use crate::answered;
-use crate::ask::{self, EnqueueMode, Refusal, TempFile, Tools, AGENT_MARK_ENV, INSIDE_RUN_ENV};
+use crate::ask::{self, EnqueuePolicy, Refusal, TempFile, Tools, AGENT_MARK_ENV, INSIDE_RUN_ENV};
 use crate::hold::{self, Held};
 use crate::ledger;
 use crate::registry::{self, Project};
@@ -443,7 +443,7 @@ fn write(
     session: &str,
     answers: &Value,
     prior: &[String],
-    mode: EnqueueMode,
+    mode: EnqueuePolicy,
     tools: &Tools,
 ) -> Value {
     let root = p.path.to_string_lossy().into_owned();
@@ -478,7 +478,7 @@ fn write(
 }
 
 /// 待つ役が、預かった答えを書かせる。
-pub(crate) fn write_held(p: &Project, h: &Held, mode: EnqueueMode, tools: &Tools) -> Value {
+pub(crate) fn write_held(p: &Project, h: &Held, mode: EnqueuePolicy, tools: &Tools) -> Value {
     let session = h.raw.get("session").and_then(Value::as_str).unwrap_or("");
     let answers = h.raw.get("answers").cloned().unwrap_or(json!({}));
     let prior = strs(&Value::Object(h.raw.clone()), "prior_changes");
@@ -537,7 +537,7 @@ pub fn run(
         set_missing_by(&mut answers, "proxy");
     }
     let answered_by = answered_by_value(&answers, mark);
-    let mode = ask::load_mode(home).map_err(Refusal)?;
+    let mode = ask::resolve_mode(home, &p.name).map_err(Refusal)?;
 
     // 残っている質問のある問答を読む（読むだけ。エージェントは起動しない）
     let root = p.path.to_string_lossy().into_owned();
@@ -1108,7 +1108,7 @@ mod tests {
             r#"{"ok":true,"changes":[],"questions":[],"approvals":[],"session":"s-1"}"#,
             0,
         );
-        let v = write_held(&p, &held[0], EnqueueMode::Now, &tools);
+        let v = write_held(&p, &held[0], EnqueuePolicy::DEFAULT, &tools);
         assert_eq!(v["enqueued"], json!(["session-rename"]));
         let _ = fs::remove_dir_all(&d);
     }
