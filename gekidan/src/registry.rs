@@ -55,42 +55,103 @@ pub fn absolute(p: &Path) -> PathBuf {
     out
 }
 
-/// 登録を読む（置き場もファイルも無ければ空）。
-pub fn load() -> Result<Vec<Project>, String> {
-    let file = home_dir()?.join(FILE);
+/// 入口の入れ方を残すキー（`projects.json` の各プロジェクトの項目）。
+pub const ENQUEUE_KEY: &str = "enqueue";
+/// プロジェクトごとに選べる入口の入れ方（`default` は設定を消す）。
+pub const ENQUEUE_VALUES: [&str; 3] = ["now", "review", "default"];
+
+/// 置き場の `projects.json` をそのまま読む（無ければ `{"projects": []}`）。
+fn read_doc(home: &Path) -> Result<Value, String> {
+    let file = home.join(FILE);
     let text = match fs::read_to_string(&file) {
         Ok(t) => t,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(json!({ "projects": [] })),
         Err(e) => return Err(format!("{} が読めません: {e}", file.display())),
     };
-    let v: Value = serde_json::from_str(&text)
+    let mut v: Value = serde_json::from_str(&text)
         .map_err(|e| format!("{} が JSON として読めません: {e}", file.display()))?;
-    let mut out = Vec::new();
-    for p in v
-        .get("projects")
+    if !v.is_object() {
+        return Err(format!(
+            "{} が JSON のオブジェクトではありません",
+            file.display()
+        ));
+    }
+    if !v.get("projects").is_some_and(Value::is_array) {
+        v["projects"] = json!([]);
+    }
+    Ok(v)
+}
+
+fn entries(doc: &Value) -> impl Iterator<Item = &Value> {
+    doc.get("projects")
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
-    {
-        let (Some(name), Some(path)) = (
-            p.get("name").and_then(Value::as_str),
-            p.get("path").and_then(Value::as_str),
-        ) else {
-            continue;
-        };
-        out.push(Project {
-            name: name.to_string(),
-            path: PathBuf::from(path),
-        });
-    }
-    Ok(out)
 }
 
-fn save(projects: &[Project]) -> Result<(), String> {
+fn entry_project(p: &Value) -> Option<Project> {
+    let (Some(name), Some(path)) = (
+        p.get("name").and_then(Value::as_str),
+        p.get("path").and_then(Value::as_str),
+    ) else {
+        return None;
+    };
+    Some(Project {
+        name: name.to_string(),
+        path: PathBuf::from(path),
+    })
+}
+
+/// 登録を読む（置き場もファイルも無ければ空）。
+pub fn load() -> Result<Vec<Project>, String> {
+    load_in(&home_dir()?)
+}
+
+/// 置き場 `home` の登録を読む。
+pub fn load_in(home: &Path) -> Result<Vec<Project>, String> {
+    Ok(entries(&read_doc(home)?)
+        .filter_map(entry_project)
+        .collect())
+}
+
+/// 登録の一覧を、各項目に `enqueue`（設定が無ければ `null`）を付けて返す（`project list --json` の形）。
+pub fn list_json() -> Result<Vec<Value>, String> {
+    let doc = read_doc(&home_dir()?)?;
+    Ok(entries(&doc)
+        .filter_map(|e| {
+            let p = entry_project(e)?;
+            let mut v = to_json(&p);
+            v[ENQUEUE_KEY] = e
+                .get(ENQUEUE_KEY)
+                .filter(|x| x.is_string())
+                .cloned()
+                .unwrap_or(Value::Null);
+            Some(v)
+        })
+        .collect())
+}
+
+/// 置き場 `home` の、プロジェクト `name` の `enqueue` の設定（無い・登録が無いときは `None`）。
+pub fn enqueue_of(home: &Path, name: &str) -> Result<Option<String>, String> {
+    let doc = read_doc(home)?;
+    let Some(e) = entries(&doc).find(|e| e.get("name").and_then(Value::as_str) == Some(name))
+    else {
+        return Ok(None);
+    };
+    match e.get(ENQUEUE_KEY) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) => Ok(Some(s.clone())),
+        Some(other) => Err(format!(
+            "{} のプロジェクト「{name}」の \"{ENQUEUE_KEY}\" は \"now\" か \"review\" にしてください（いまは {other}）",
+            home.join(FILE).display()
+        )),
+    }
+}
+
+fn write_doc(doc: &Value) -> Result<(), String> {
     let dir = home_dir()?;
     fs::create_dir_all(&dir).map_err(|e| format!("{} が作れません: {e}", dir.display()))?;
-    let v = json!({ "projects": projects.iter().map(to_json).collect::<Vec<_>>() });
-    let text = serde_json::to_string_pretty(&v).expect("JSON にできる") + "\n";
+    let text = serde_json::to_string_pretty(doc).expect("JSON にできる") + "\n";
     let file = dir.join(FILE);
     let tmp = dir.join(format!(".{FILE}.{}.tmp", std::process::id()));
     fs::write(&tmp, text).map_err(|e| format!("{} に書けません: {e}", tmp.display()))?;
@@ -119,7 +180,7 @@ fn check_name(name: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// 登録する。同じ名前の 2 回目と、無いパスは断る。
+/// 登録する。同じ名前の 2 回目と、無いパスは断る（ほかのプロジェクトの項目と設定はそのまま残す）。
 pub fn add(path: &Path, name: &str) -> Result<Project, String> {
     check_name(name)?;
     let abs = absolute(path);
@@ -129,29 +190,74 @@ pub fn add(path: &Path, name: &str) -> Result<Project, String> {
             abs.display()
         ));
     }
-    let mut projects = load()?;
-    if let Some(p) = projects.iter().find(|p| p.name == name) {
+    let mut doc = read_doc(&home_dir()?)?;
+    if let Some(p) = entries(&doc)
+        .filter_map(entry_project)
+        .find(|p| p.name == name)
+    {
         return Err(format!("名前「{name}」はもう登録されています（場所: {}）。別の名前にするか、先に gekidan project remove {name} を打ってください", p.path.display()));
     }
     let p = Project {
         name: name.to_string(),
         path: abs,
     };
-    projects.push(p.clone());
-    save(&projects)?;
+    doc["projects"]
+        .as_array_mut()
+        .expect("read_doc が配列にする")
+        .push(to_json(&p));
+    write_doc(&doc)?;
     Ok(p)
 }
 
-/// 外す。無い名前は断る。
+/// 外す。無い名前は断る（ほかのプロジェクトの項目と設定はそのまま残す）。
 pub fn remove(name: &str) -> Result<Project, String> {
-    let mut projects = load()?;
-    let Some(i) = projects.iter().position(|p| p.name == name) else {
+    let mut doc = read_doc(&home_dir()?)?;
+    let arr = doc["projects"]
+        .as_array_mut()
+        .expect("read_doc が配列にする");
+    let Some(i) = arr
+        .iter()
+        .position(|e| entry_project(e).is_some_and(|p| p.name == name))
+    else {
         return Err(format!(
             "名前「{name}」は登録されていません（gekidan project list で一覧が見られます）"
         ));
     };
-    let p = projects.remove(i);
-    save(&projects)?;
+    let p = entry_project(&arr.remove(i)).expect("見つけた項目");
+    write_doc(&doc)?;
+    Ok(p)
+}
+
+/// プロジェクト `name` の入口の入れ方を選ぶ（`now`・`review` は残し、`default` は消す）。
+/// 登録していない名前と、ほかの値は、何も変えずに断る。
+pub fn set_enqueue(name: &str, value: &str) -> Result<Project, String> {
+    if !ENQUEUE_VALUES.contains(&value) {
+        return Err(format!(
+            "--enqueue の値「{value}」は使えません。now（すぐ入れる）・review（入れずに、入れるコマンドを返す）・default（プロジェクトの設定を消して全体の設定に従う）のどれかにしてください（何も変えていません）"
+        ));
+    }
+    let mut doc = read_doc(&home_dir()?)?;
+    let arr = doc["projects"]
+        .as_array_mut()
+        .expect("read_doc が配列にする");
+    let Some(e) = arr
+        .iter_mut()
+        .find(|e| entry_project(e).is_some_and(|p| p.name == name))
+    else {
+        return Err(format!(
+            "名前「{name}」は登録されていません（gekidan project list で一覧が見られます。何も変えていません）"
+        ));
+    };
+    let o = e
+        .as_object_mut()
+        .expect("entry_project が読めた項目はオブジェクト");
+    if value == "default" {
+        o.remove(ENQUEUE_KEY);
+    } else {
+        o.insert(ENQUEUE_KEY.into(), json!(value));
+    }
+    let p = entry_project(e).expect("見つけた項目");
+    write_doc(&doc)?;
     Ok(p)
 }
 

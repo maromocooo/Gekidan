@@ -606,6 +606,22 @@ pub fn render(projects: &[Value]) -> String {
             o.push('\n');
         }
         o.push_str(&format!("■ {}  {}\n", s(p, "name"), s(p, "path")));
+        if s(p, "enqueue_mode") == "review" {
+            let how = if s(p, "enqueue_source") == "project" {
+                format!(
+                    "プロジェクトの設定（enqueue: review）。すぐ入れるように戻すには: gekidan project set {} --enqueue now",
+                    sh_quote(s(p, "name"))
+                )
+            } else {
+                format!(
+                    "全体の設定（config.json の enqueue: review）。このプロジェクトだけすぐ入れるには: gekidan project set {} --enqueue now",
+                    sh_quote(s(p, "name"))
+                )
+            };
+            o.push_str(&format!(
+                "  入口は順番待ちに入れません（入れるのは kantoku fix --enqueue <行> を打ったときだけ）: {how}\n"
+            ));
+        }
         if let Some(w) = p.get("sakka_writing").filter(|w| w.is_object()) {
             let or_unknown = |k: &str| {
                 let v = s(w, k);

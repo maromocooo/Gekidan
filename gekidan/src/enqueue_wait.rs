@@ -466,8 +466,9 @@ pub fn tick(home: &Path, p: &Project, tools: &Tools, now: i64) -> Tick {
     if rows.is_empty() {
         return Tick::Empty;
     }
-    // 「読んでから入れる」設定のあいだは入れずに待つ（読めない設定も、入れずに待つ）
-    match ask::load_mode(home) {
+    // 「入れない」設定（プロジェクトの設定か全体の設定）のあいだは入れずに待つ（読めない設定も、入れずに待つ）。
+    // 確かめるたびに読み直す
+    match ask::resolve_mode(home, name).map(|m| m.mode) {
         Ok(EnqueueMode::Now) => {}
         Ok(EnqueueMode::Review) => return Tick::Waiting,
         Err(e) => {

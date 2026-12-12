@@ -54,12 +54,45 @@ pub enum EnqueueMode {
 }
 
 impl EnqueueMode {
-    fn as_str(self) -> &'static str {
+    pub fn as_str(self) -> &'static str {
         match self {
             EnqueueMode::Now => "now",
             EnqueueMode::Review => "review",
         }
     }
+}
+
+/// 効いている入れ方の出どころ（プロジェクトの設定・全体の設定・既定）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EnqueueSource {
+    Project,
+    Config,
+    Default,
+}
+
+impl EnqueueSource {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            EnqueueSource::Project => "project",
+            EnqueueSource::Config => "config",
+            EnqueueSource::Default => "default",
+        }
+    }
+}
+
+/// 効いている入れ方と、その出どころ。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct EnqueuePolicy {
+    pub mode: EnqueueMode,
+    pub source: EnqueueSource,
+}
+
+impl EnqueuePolicy {
+    /// どちらの設定も無いとき（すぐ入れる）。
+    pub const DEFAULT: EnqueuePolicy = EnqueuePolicy {
+        mode: EnqueueMode::Now,
+        source: EnqueueSource::Default,
+    };
 }
 
 /// sakka brief が「デーモンが回している」で断るときの終了コード（EX_TEMPFAIL）。
@@ -175,24 +208,78 @@ pub fn mark_refusal_for(inside: Option<&str>, cant: &str, verb: &str, cmd: &str)
     ))
 }
 
-/// 設定の `enqueue` を読む（ファイルが無い・`enqueue` が無いときは「すぐ入れる」）。
+/// 効いている入れ方を決める。効く順は、プロジェクトの `enqueue`（`projects.json`）、
+/// 全体の設定（`config.json` の `enqueue`）、既定の `now`。
+pub fn resolve_mode(home: &Path, project: &str) -> Result<EnqueuePolicy, String> {
+    match registry::enqueue_of(home, project)?.as_deref() {
+        Some("now") => {
+            return Ok(EnqueuePolicy {
+                mode: EnqueueMode::Now,
+                source: EnqueueSource::Project,
+            })
+        }
+        Some("review") => {
+            return Ok(EnqueuePolicy {
+                mode: EnqueueMode::Review,
+                source: EnqueueSource::Project,
+            })
+        }
+        None => {}
+        Some(other) => {
+            return Err(format!(
+                "projects.json のプロジェクト「{project}」の \"enqueue\" は \"now\" か \"review\" にしてください（いまは \"{other}\"。gekidan project set {project} --enqueue now|review|default で直せます）"
+            ))
+        }
+    }
+    Ok(match load_config_mode(home)? {
+        Some(mode) => EnqueuePolicy {
+            mode,
+            source: EnqueueSource::Config,
+        },
+        None => EnqueuePolicy::DEFAULT,
+    })
+}
+
+/// 全体の設定だけで決めた入れ方（`config.json` の `enqueue`。無ければ既定の `now`）。
+/// プロジェクトの設定は見ない（プロジェクトごとの入れ方は `resolve_mode`）。
+#[cfg_attr(not(test), allow(dead_code))]
 pub fn load_mode(home: &Path) -> Result<EnqueueMode, String> {
+    Ok(load_config_mode(home)?.unwrap_or(EnqueuePolicy::DEFAULT.mode))
+}
+
+/// 全体の設定（`config.json`）の `enqueue`（ファイルが無い・`enqueue` が無いときは `None`）。
+pub fn load_config_mode(home: &Path) -> Result<Option<EnqueueMode>, String> {
     let file = home.join(CONFIG_FILE);
     let text = match fs::read_to_string(&file) {
         Ok(t) => t,
-        Err(e) if e.kind() == ErrorKind::NotFound => return Ok(EnqueueMode::Now),
+        Err(e) if e.kind() == ErrorKind::NotFound => return Ok(None),
         Err(e) => return Err(format!("{} が読めません: {e}", file.display())),
     };
     let v: Value = serde_json::from_str(&text)
         .map_err(|e| format!("{} が JSON として読めません: {e}", file.display()))?;
     match v.get("enqueue") {
-        None | Some(Value::Null) => Ok(EnqueueMode::Now),
-        Some(Value::String(s)) if s == "now" => Ok(EnqueueMode::Now),
-        Some(Value::String(s)) if s == "review" => Ok(EnqueueMode::Review),
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s == "now" => Ok(Some(EnqueueMode::Now)),
+        Some(Value::String(s)) if s == "review" => Ok(Some(EnqueueMode::Review)),
         Some(other) => Err(format!(
             "{} の \"enqueue\" は \"now\"（すぐ入れる）か \"review\"（読んでから入れる）にしてください（いまは {other}）",
             file.display()
         )),
+    }
+}
+
+/// 「入れない」設定で入れなかった行の理由（入れるコマンド `cmd` と、プロジェクトの設定なら戻すコマンドつき）。
+pub fn review_reason(project: &str, source: EnqueueSource, cmd: &str) -> String {
+    if source == EnqueueSource::Project {
+        format!(
+            "プロジェクトの設定（projects.json の {project} の enqueue が review）で、入口は順番待ちに入れていません。\
+             入れるには: {cmd}（このプロジェクトで入口がすぐ入れるように戻すには: gekidan project set {} --enqueue now）",
+            sh_quote(project)
+        )
+    } else {
+        format!(
+            "「読んでから入れる」設定（config.json の enqueue が review）のため入れていません。読んでから入れるには: {cmd}"
+        )
     }
 }
 
@@ -438,7 +525,7 @@ pub fn run(
         )));
     }
     let text = read_text(&a.text).map_err(Refusal)?;
-    let mode = load_mode(home).map_err(Refusal)?;
+    let mode = resolve_mode(home, &p.name).map_err(Refusal)?;
     let v = ask(p, &text, mode, tools);
     if let Some(busy) = v.get("busy").filter(|b| b.is_object()).cloned() {
         return Ok(hold_response(
@@ -471,7 +558,7 @@ pub(crate) fn hold_response(
     command: &str,
     session: &str,
     busy: &Value,
-    mode: EnqueueMode,
+    mode: EnqueuePolicy,
     tools: &Tools,
     put: impl FnOnce() -> Result<hold::Held, String>,
 ) -> Value {
@@ -482,7 +569,8 @@ pub(crate) fn hold_response(
     resp.insert("command".into(), json!(command));
     resp.insert("project".into(), json!(p.name));
     resp.insert("path".into(), json!(root));
-    resp.insert("enqueue_mode".into(), json!(mode.as_str()));
+    resp.insert("enqueue_mode".into(), json!(mode.mode.as_str()));
+    resp.insert("enqueue_source".into(), json!(mode.source.as_str()));
     let s = |k: &str| {
         busy.get(k)
             .and_then(Value::as_str)
@@ -536,7 +624,7 @@ pub(crate) fn hold_response(
 
 /// 頼みを 1 回回す（sakka brief → 順番待ち）。sakka brief が 75 で断ったときは、
 /// `busy`（回しているシナリオ・終わる見込み）を入れて、ほかは何もせずに返す。
-pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> Value {
+pub(crate) fn ask(p: &Project, text: &str, mode: EnqueuePolicy, tools: &Tools) -> Value {
     let root = p.path.to_string_lossy().into_owned();
     match TempFile::create("ask", "brief.md", &brief_text(text)) {
         Err(e) => write_round(p, mode, tools, "ask", Err(e), &[]),
@@ -559,7 +647,7 @@ pub(crate) fn ask(p: &Project, text: &str, mode: EnqueueMode, tools: &Tools) -> 
 /// Sakka が 75 で断ったときは、`busy` を入れて、ほかは何もせずに返す。
 pub(crate) fn write_round(
     p: &Project,
-    mode: EnqueueMode,
+    mode: EnqueuePolicy,
     tools: &Tools,
     command: &str,
     sakka_args: Result<Vec<String>, String>,
@@ -574,7 +662,8 @@ pub(crate) fn write_round(
     resp.insert("command".into(), json!(command));
     resp.insert("project".into(), json!(p.name));
     resp.insert("path".into(), json!(root));
-    resp.insert("enqueue_mode".into(), json!(mode.as_str()));
+    resp.insert("enqueue_mode".into(), json!(mode.mode.as_str()));
+    resp.insert("enqueue_source".into(), json!(mode.source.as_str()));
     let label = match &sakka_args {
         Ok(a) => format!("sakka {}", a.first().map(String::as_str).unwrap_or("")),
         Err(_) => "sakka".to_string(),
@@ -722,11 +811,8 @@ pub(crate) fn write_round(
                 "承認待ちのペルソナ（{}）があるため入れていません。人が承認してから入れます",
                 personas.join(", ")
             ))
-        } else if mode == EnqueueMode::Review {
-            Some(format!(
-                "「読んでから入れる」設定（config.json の enqueue が review）のため入れていません。読んでから入れるには: {}",
-                enqueue_cmd(id)
-            ))
+        } else if mode.mode == EnqueueMode::Review {
+            Some(review_reason(&p.name, mode.source, &enqueue_cmd(id)))
         } else {
             None
         };
@@ -734,7 +820,7 @@ pub(crate) fn write_round(
             let approval_wait = wrote
                 && questions.is_empty()
                 && !approvals.is_empty()
-                && mode == EnqueueMode::Now;
+                && mode.mode == EnqueueMode::Now;
             if approval_wait {
                 waitable.push(id.clone());
             }
@@ -1221,6 +1307,7 @@ mod tests {
     #[test]
     fn the_marker_refuses_whatever_its_value() {
         let why = mark_refusal(Some("caller-x")).unwrap();
+        #[rustfmt::skip]
         assert!(why.contains("GEKIDAN_INSIDE_RUN") && why.contains("中から"), "{why}");
         assert!(mark_refusal(Some("  ")).is_none());
         assert!(mark_refusal(Some("")).is_none());
@@ -1252,13 +1339,47 @@ mod tests {
     #[test]
     fn config_switches_between_now_and_review() {
         let d = tmp("config");
+        let m = |d: &Path| resolve_mode(d, "app").map(|p| (p.mode, p.source));
         assert_eq!(load_mode(&d).unwrap(), EnqueueMode::Now);
+        assert_eq!(m(&d).unwrap(), (EnqueueMode::Now, EnqueueSource::Default));
         fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"review"}"#).unwrap();
         assert_eq!(load_mode(&d).unwrap(), EnqueueMode::Review);
+        assert_eq!(m(&d).unwrap(), (EnqueueMode::Review, EnqueueSource::Config));
         fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"now"}"#).unwrap();
         assert_eq!(load_mode(&d).unwrap(), EnqueueMode::Now);
+        assert_eq!(m(&d).unwrap(), (EnqueueMode::Now, EnqueueSource::Config));
         fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"later"}"#).unwrap();
         assert!(load_mode(&d).is_err());
+        assert!(m(&d).is_err());
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn project_setting_comes_before_config() {
+        let d = tmp("project-mode");
+        fs::write(d.join(CONFIG_FILE), r#"{"enqueue":"review"}"#).unwrap();
+        fs::write(
+            d.join("projects.json"),
+            r#"{"projects":[{"name":"app","path":"/x","enqueue":"now"},{"name":"b","path":"/y"}]}"#,
+        )
+        .unwrap();
+        let m = |n: &str| resolve_mode(&d, n).map(|p| (p.mode, p.source)).unwrap();
+        assert_eq!(m("app"), (EnqueueMode::Now, EnqueueSource::Project));
+        assert_eq!(m("b"), (EnqueueMode::Review, EnqueueSource::Config));
+        fs::write(d.join(CONFIG_FILE), "{}").unwrap();
+        fs::write(
+            d.join("projects.json"),
+            r#"{"projects":[{"name":"app","path":"/x","enqueue":"review"}]}"#,
+        )
+        .unwrap();
+        assert_eq!(m("app"), (EnqueueMode::Review, EnqueueSource::Project));
+        let r = review_reason(
+            "app",
+            EnqueueSource::Project,
+            "kantoku fix --enqueue a --root /x",
+        );
+        assert!(r.contains("gekidan project set app --enqueue now"), "{r}");
+        assert!(r.contains("kantoku fix --enqueue a --root /x"), "{r}");
         let _ = fs::remove_dir_all(&d);
     }
 
@@ -1407,7 +1528,9 @@ mod tests {
         );
         let v = run(&args("w"), None, &d, std::slice::from_ref(&p), &tools).unwrap();
         assert_eq!(v["enqueue_wait"], Value::Null);
-        assert!(!enqueue_wait::list(&d, "app").iter().any(|r| r.scenario == "e"));
+        assert!(!enqueue_wait::list(&d, "app")
+            .iter()
+            .any(|r| r.scenario == "e"));
         let _ = fs::remove_dir_all(&d);
     }
 

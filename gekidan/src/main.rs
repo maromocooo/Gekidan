@@ -40,7 +40,10 @@ gekidan — Daihon・Kantoku・Sakka の入口。登録したプロジェクト�
                                              GitHub のリポジトリは作らず、リモートも足さない
   gekidan project add <パス> --name <名前>   プロジェクトを登録する（パスは絶対パスで残る）
   gekidan project remove <名前>              登録を外す（プロジェクトのファイルには触らない）
-  gekidan project list [--json]              登録の一覧
+  gekidan project list [--json]              登録の一覧（--json の各項目に enqueue。設定が無ければ null）
+  gekidan project set <名前> --enqueue now|review|default
+                                             プロジェクトごとに入口の入れ方を選ぶ（projects.json の enqueue に残る）。
+                                             now はすぐ入れる、review は入れずに入れるコマンドを返す、default は設定を消す
   gekidan status [--json]                    進み・自分待ち（承認・人の確認・判断・質問）・頼んだ差分・
                                              順番待ちに入れられる行（入れるコマンドつき）・ページ
   gekidan ask <名前> <文>|--file <ファイル>|- [--json]
@@ -71,6 +74,8 @@ status は daihon・kantoku・sakka を PATH から呼び、その --json を読
 ask は sakka brief と kantoku fix --enqueue を呼ぶだけで、台本のファイルを自分では読み書きしない。
 answer は sakka sessions・sakka answer と kantoku fix --enqueue を呼ぶだけ（答えのファイルは sakka answer と同じ形）。
 <登録の置き場>/config.json の \"enqueue\" を \"review\" にすると、順番待ちに入れずにコマンドだけを返す。
+プロジェクトごとには gekidan project set <名前> --enqueue review で選ぶ。効く順は、プロジェクトの設定、config.json、既定の now。
+ask・answer の --json と status の --json には、効いている値 enqueue_mode と出どころ enqueue_source（project・config・default）が出る。
 デーモンが修正ループを回しているあいだの ask・answer は、頼み・答えを <登録の置き場>/held/ に預かり、回し終わったら待つ役が書かせる。
 預かっている頼みは status に出る。待つ役がいなくなった預かりは、status と ask が待つ役を起こし直す。
 環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは、new・ask・answer・cancel は何も作らず、何も呼ばずに断る。
@@ -94,6 +99,14 @@ const PROJECT_HELP: &str = "\
   gekidan project add <パス> --name <名前>
   gekidan project remove <名前>
   gekidan project list [--json]
+  gekidan project set <名前> --enqueue now|review|default
+
+project set --enqueue は、入口（ask・answer・預かり・入口の待つ役）がそのプロジェクトの行を修正ループの順番待ちに入れるかを選ぶ。
+  now      すぐ入れる
+  review   入れない。入れなかった行と、入れるコマンド（kantoku fix --enqueue <行> --root <場所>）を not_enqueued に返す
+  default  プロジェクトの設定を消して、全体の設定（<登録の置き場>/config.json の \"enqueue\"）に従う
+効く順は、プロジェクトの設定、config.json、既定の now。設定は projects.json のそのプロジェクトの項目の enqueue に残る。
+環境に GEKIDAN_INSIDE_RUN（修正ループや Sakka の実行の中から呼ばれた印）があるときは、何も変えずに断る。
 ";
 
 const BUILD_INFO_HELP: &str = "\
@@ -190,7 +203,7 @@ fn only_json_flag(args: &[String], usage: &str) -> Result<bool, String> {
 fn project(args: &[String]) -> Result<(), String> {
     let Some(sub) = args.first() else {
         print!("{PROJECT_HELP}");
-        return Err("project のあとに add・remove・list のどれかを書いてください".into());
+        return Err("project のあとに add・remove・list・set のどれかを書いてください".into());
     };
     let rest = &args[1..];
     match sub.as_str() {
@@ -255,9 +268,9 @@ fn project(args: &[String]) -> Result<(), String> {
         }
         "list" | "ls" => {
             let json = only_json_flag(rest, PROJECT_HELP)?;
-            let projects = registry::load()?;
+            let projects = registry::list_json()?;
             if json {
-                let v = json!({ "projects": projects.iter().map(registry::to_json).collect::<Vec<_>>() });
+                let v = json!({ "projects": projects });
                 println!(
                     "{}",
                     serde_json::to_string_pretty(&v).expect("JSON にできる")
@@ -265,22 +278,100 @@ fn project(args: &[String]) -> Result<(), String> {
             } else if projects.is_empty() {
                 println!("登録したプロジェクトはありません（gekidan project add <パス> --name <名前> で登録します）");
             } else {
+                let s =
+                    |p: &Value, k: &str| p.get(k).and_then(Value::as_str).unwrap_or("").to_string();
                 let w = projects
                     .iter()
-                    .map(|p| p.name.chars().count())
+                    .map(|p| s(p, "name").chars().count())
                     .max()
                     .unwrap_or(0);
                 for p in &projects {
-                    let pad = w - p.name.chars().count();
-                    println!("{}{}  {}", p.name, " ".repeat(pad), p.path.display());
+                    let name = s(p, "name");
+                    let pad = w - name.chars().count();
+                    let enqueue = match p.get(registry::ENQUEUE_KEY).and_then(Value::as_str) {
+                        Some(e) => format!("  enqueue: {e}"),
+                        None => String::new(),
+                    };
+                    println!("{name}{}  {}{enqueue}", " ".repeat(pad), s(p, "path"));
                 }
             }
             Ok(())
         }
+        "set" => project_set(rest),
         other => Err(format!(
-            "知らない project のサブコマンドです: {other}（add・remove・list）"
+            "知らない project のサブコマンドです: {other}（add・remove・list・set）"
         )),
     }
+}
+
+/// `gekidan project set <名前> --enqueue now|review|default`。
+fn project_set(args: &[String]) -> Result<(), String> {
+    if args.iter().any(|a| is_help(a)) {
+        print!("{PROJECT_HELP}");
+        return Ok(());
+    }
+    // 中から呼ばれた印があれば、何も読まずに断る（目印 DAIHON_AGENT だけなら受け付ける）
+    if let Some(why) = ask::mark_refusal_for(
+        std::env::var(ask::INSIDE_RUN_ENV).ok().as_deref(),
+        "入口の設定を変えられません",
+        "変える",
+        "gekidan project set",
+    ) {
+        return Err(why);
+    }
+    let usage = "（gekidan project set <名前> --enqueue now|review|default）";
+    let mut name: Option<String> = None;
+    let mut enqueue: Option<String> = None;
+    let mut i = 0;
+    while i < args.len() {
+        let a = args[i].as_str();
+        if a == "--enqueue" {
+            enqueue = Some(args.get(i + 1).cloned().ok_or(format!(
+                "--enqueue のあとに now・review・default のどれかを書いてください{usage}"
+            ))?);
+            i += 2;
+            continue;
+        }
+        if let Some(v) = a.strip_prefix("--enqueue=") {
+            enqueue = Some(v.to_string());
+        } else if a.starts_with("--") {
+            return Err(format!("知らない引数です: {a}{usage}"));
+        } else if name.is_none() {
+            name = Some(a.to_string());
+        } else {
+            return Err(format!("名前は 1 つだけです: {a}{usage}"));
+        }
+        i += 1;
+    }
+    let name = name.ok_or(format!("設定するプロジェクトの名前を書いてください{usage}"))?;
+    let Some(value) = enqueue else {
+        return Err(format!(
+            "--enqueue now|review|default を書いてください（プロジェクト「{name}」は何も変えていません）{usage}"
+        ));
+    };
+    let p = registry::set_enqueue(&name, &value)?;
+    match value.as_str() {
+        "now" => println!(
+            "{}: 入口は、頼み・答え・預かりの行をすぐ順番待ちに入れます（enqueue: now。全体の設定より先に効きます）",
+            p.name
+        ),
+        "review" => println!(
+            "{}: 入口は順番待ちに入れず、入れなかった行と入れるコマンド（kantoku fix --enqueue <行> --root <場所>）を返します（enqueue: review）。戻すには: gekidan project set {} --enqueue now",
+            p.name,
+            status::sh_quote(&p.name)
+        ),
+        _ => {
+            let now = registry::home_dir()
+                .and_then(|h| ask::resolve_mode(&h, &p.name))
+                .map(|m| format!("いまは {}（{}）", m.mode.as_str(), m.source.as_str()))
+                .unwrap_or_else(|e| format!("全体の設定が読めません: {e}"));
+            println!(
+                "{}: プロジェクトの設定を消しました。全体の設定（config.json の enqueue、無ければ now）に従います: {now}",
+                p.name
+            );
+        }
+    }
+    Ok(())
 }
 
 fn status_cmd(args: &[String]) -> Result<(), String> {
@@ -312,6 +403,20 @@ fn status_cmd(args: &[String]) -> Result<(), String> {
                 pr.insert("enqueue_waiter".into(), json!(waiter));
                 pr.insert("auto_enqueued".into(), Value::Array(auto));
                 pr.insert("cancelled".into(), Value::Array(cancelled));
+            }
+            // 効いている入口の入れ方と、その出どころ（読めなければ null と理由）
+            if let Some(o) = v.as_object_mut() {
+                match ask::resolve_mode(&home, &p.name) {
+                    Ok(m) => {
+                        o.insert("enqueue_mode".into(), json!(m.mode.as_str()));
+                        o.insert("enqueue_source".into(), json!(m.source.as_str()));
+                    }
+                    Err(e) => {
+                        o.insert("enqueue_mode".into(), Value::Null);
+                        o.insert("enqueue_source".into(), Value::Null);
+                        o.insert("enqueue_error".into(), json!(e));
+                    }
+                }
             }
             // 代理が答えた質問（自分待ちには入れない。オーナーがあとで読んで直せるように出す）
             let proxy = answered::proxy_answers(&home, &p.name, now, proxy_days);
