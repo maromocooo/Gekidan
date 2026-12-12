@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: kantoku-test-no-git-name/s2-c3
-# def-hash: sha256:6e3d1bff90b62e16e53e700a2afa4be07b682baa6908d05704ca2f4586135c0e
+# def-hash: sha256:1a6dcce420032f48d3834caf9a804f69398b30e478bbf73d7861c6cb18cfaafe
 # 0701893 からの Kantoku/crates の差分で、テストの名前が全部残り、テストの中の assert の消し・
-# 期待の緩めが無いことを確かめる。許すのは agent_runs_cli.rs の日付だけの書き換え 2 つ（各 1 回）。
+# 期待の緩めが無いことを確かめる。許すのは agent_runs_cli.rs の日付だけの書き換え 2 つ（各 1 回）と、
+# kantoku-prompt-not-arg の Q-e で認められた、偽のエージェントが頼みを読む 8 行（各ファイルで各 1 回）。
 set -u
 
 base=0701893
@@ -120,6 +121,17 @@ BEGIN {
   a_new = "assert!(p.contains(\"2099-12-31\"), \"{p}\");"
   b_old = "let text = std::fs::read_to_string(&path).unwrap().replace(\"deadline: 2026-12-09\", \"deadline: 2020-01-01\");"
   b_new = "let text = std::fs::read_to_string(&path).unwrap().replace(\"deadline: 2099-12-31\", \"deadline: 2020-01-01\");"
+  # 偽のエージェントが頼みを読む行（前後の空白を除いて比べる）。各ファイルで各 1 回だけ数えない。
+  e_for = "for a in \"$@\"; do last=\"$a\"; done"
+  e_pr2 = "prompt=\"${{last#--print=}}\""
+  ex["crates/kantoku-core/tests/common/e2e.rs" SUBSEP e_for] = 1
+  ex["crates/kantoku-core/tests/common/e2e.rs" SUBSEP e_pr2] = 1
+  ex["crates/kantoku-core/tests/parallel_parts.rs" SUBSEP e_for] = 1
+  ex["crates/kantoku-core/tests/parallel_parts.rs" SUBSEP e_pr2] = 1
+  ex["crates/kantoku-core/tests/clarify_and_notify.rs" SUBSEP e_for] = 1
+  ex["crates/kantoku-core/tests/clarify_and_notify.rs" SUBSEP e_pr2] = 1
+  ex["crates/kantoku-core/tests/phase1_capabilities.rs" SUBSEP "let worker_script = r##\"" e_for] = 1
+  ex["crates/kantoku-core/tests/phase1_capabilities.rs" SUBSEP "prompt=\"${last#--print=}\""] = 1
 }
 /^diff --git / { file = ""; inh = 0; next }
 !inh && /^--- / { p = substr($0, 5); sub(/^a\//, "", p); if (p != "/dev/null") file = p; next }
@@ -157,6 +169,7 @@ END {
     f = df[i]; t = dt[i]
     if (f == af && t == a_old && a_ok) { a_ok = 0; continue }
     if (f == af && t == b_old && b_ok) { b_ok = 0; continue }
+    if (((f SUBSEP t) in ex) && ex[f SUBSEP t] > 0) { ex[f SUBSEP t] = 0; continue }
     if (addcnt[f SUBSEP t] > 0) { addcnt[f SUBSEP t]--; continue }
     if (da[i]) { print "DEL\t" f "\t" dl[i] "\t" t; continue }
     split("", L)
@@ -242,5 +255,5 @@ fi
 if [ "${fail}" -ne 0 ]; then
   exit 1
 fi
-echo "ok: ${base} のテスト ${oldcount} 本の名前が全部残り、テストの中の assert の消し・期待の緩めは無い（許された日付の書き換え 2 つのみ）"
+echo "ok: ${base} のテスト ${oldcount} 本の名前が全部残り、テストの中の assert の消し・期待の緩めは無い（許された日付の書き換え 2 つと偽のエージェントの 8 行のみ）"
 exit 0

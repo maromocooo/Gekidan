@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: judge-select/s2-c1
-# def-hash: sha256:0ce0e09b6111e980d5b9eaf7c88f25c2c93a7e9f49115cdc20d35364311a4f66
+# def-hash: sha256:5bc99d738d9781da3d07f980140795d286569cf1ef9b271706b672c435c808f6
 # 判定モデルを off にして KANTOKU_STRONG_MODEL=claude で見張ると、s2-c1 は強いモデルで確かめられ（recorded_by: model）、
 # model_calls が 1 以上、スクリプトのある s1-c1/s1-c2 には強いモデルを使わない。
-# 本物のモデルは呼ばない: 一時フォルダに決め打ちの `claude`（所見を返すだけで、スクリプトの下書きは書かない）を置き、
-# PATH の先頭に足す。呼ばれた回数と、どのチェックで呼ばれたかを記録して確かめる。
+# 本物のモデルは呼ばない: 一時フォルダに偽の `claude` を置く。偽の claude は頼みを標準入力から読み
+# （引数からは読まない）、頼みの中の「チェック <id>:」の行から呼ばれたチェックを 1 行ずつ記録し、通ったという所見だけを返す。
 set -u
 
 export PATH="${HOME}/Gekidan/.tools/bin:${HOME}/.cargo/bin:${PATH}"
@@ -29,17 +29,17 @@ else
 fi
 trap 'rm -rf "${d}"' EXIT
 
-# 決め打ちの強いモデル（claude CLI の代わり）。呼ばれたら、プロンプトの「チェック sX-cY」を記録して所見だけ返す。
-fake="${d}/fakebin"
-mkdir -p "${fake}"
-cat >"${fake}/claude" <<'EOF'
+# 偽の claude（${F}）。頼みは標準入力から読む。「チェック <id>:」の行の id を 1 行ずつ記録し、所見だけ返して 0 で終わる。
+F="${d}/fakebin"
+mkdir -p "${F}"
+cat >"${F}/claude" <<'FAKE'
 #!/usr/bin/env bash
-prompt="${!#}"
-id="$(printf '%s\n' "${prompt}" | grep -o 'チェック s[0-9]*-c[0-9]*' | head -n 1 | sed 's/^チェック //')"
-printf '%s\n' "${id:-unknown}" >>"${FAKE_CLAUDE_LOG}"
-printf '%s\n' '{"type":"result","subtype":"success","is_error":false,"result":"KANTOKU_VERIFY_RESULT: passed\nKANTOKU_VERIFY_SUMMARY: 決め打ちの強いモデルが確かめた"}'
-EOF
-chmod +x "${fake}/claude"
+prompt="$(cat)"
+printf '%s\n' "${prompt}" | grep -o 'チェック [A-Za-z0-9_-]*:' | sed -e 's/^チェック //' -e 's/:$//' >>"${FAKE_CLAUDE_LOG}"
+printf '%s\n' '{"type":"result","subtype":"success","is_error":false,"result":"KANTOKU_VERIFY_RESULT: passed\nKANTOKU_VERIFY_SUMMARY: 偽の強いモデルが確かめた"}'
+exit 0
+FAKE
+chmod +x "${F}/claude"
 export FAKE_CLAUDE_LOG="${d}/claude-calls.txt"
 : >"${FAKE_CLAUDE_LOG}"
 
@@ -56,7 +56,7 @@ if ! kantoku judge --root . --use off >"${d}/judge-off.txt" 2>&1; then
 fi
 
 out="${d}/out.json"
-KANTOKU_STRONG_MODEL=claude PATH="${fake}:${sample}:${PATH}" \
+KANTOKU_STRONG_MODEL=claude PATH="${F}:${sample}:${PATH}" \
   kantoku watch --root . --once --scenario session-start --force --json >"${out}" 2>"${d}/err.txt"
 code=$?
 
@@ -72,9 +72,8 @@ fail=0
 field() { jq -r --arg c "$1" --arg f "$2" '[.checks[] | select(.scenario=="session-start" and .check==$c)][0] // {} | .[$f] // "なし" | tostring' "${out}"; }
 
 rb="$(field s2-c1 recorded_by)"
-via="$(field s2-c1 via)"
 if [ "${rb}" != "model" ]; then
-  echo "NG: s2-c1 の recorded_by が model でない（recorded_by = ${rb}、via = ${via}）"; fail=1
+  echo "NG: s2-c1 の recorded_by が model でない（recorded_by = ${rb}、via = $(field s2-c1 via)）"; fail=1
 fi
 
 mc="$(jq -r '.model_calls // 0' "${out}")"
@@ -82,19 +81,13 @@ if ! [ "${mc}" -ge 1 ] 2>/dev/null; then
   echo "NG: model_calls が 1 以上でない（${mc}）"; fail=1
 fi
 
+if ! grep -qx "s2-c1" "${FAKE_CLAUDE_LOG}"; then
+  echo "NG: 偽の claude の記録に s2-c1 が無い（記録: $(tr '\n' ' ' <"${FAKE_CLAUDE_LOG}")）"; fail=1
+fi
 for c in s1-c1 s1-c2; do
-  v="$(field "${c}" via)"
-  r="$(field "${c}" recorded_by)"
-  if [ "${r}" = "model" ] || [ "${v}" = "model" ] || [ "${v}" = "strong" ]; then
-    echo "NG: スクリプトのある ${c} に強いモデルを使っている（via = ${v}、recorded_by = ${r}）"; fail=1
-  fi
   if grep -qx "${c}" "${FAKE_CLAUDE_LOG}"; then
-    echo "NG: スクリプトのある ${c} で強いモデルが呼ばれた"; fail=1
+    echo "NG: スクリプトのある ${c} で強いモデルが呼ばれた（偽の claude の記録に ${c} がある）"; fail=1
   fi
 done
-
-if ! grep -qx "s2-c1" "${FAKE_CLAUDE_LOG}"; then
-  echo "NG: s2-c1 で強いモデルが呼ばれていない（呼ばれたチェック: $(tr '\n' ' ' <"${FAKE_CLAUDE_LOG}")）"; fail=1
-fi
 
 exit "${fail}"

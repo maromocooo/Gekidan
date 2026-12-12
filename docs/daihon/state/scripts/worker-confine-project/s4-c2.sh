@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: worker-confine-project/s4-c2
-# def-hash: sha256:a501691bf4d8153da3e299d39c8b5319b748c92185d6151a6e47fbfe9e4d368b
+# def-hash: sha256:6e80007d2a1c5b6428ef4bfba71e65d1951d74f4420360e6d6769d1047dd8e25
 # 前からあるテスト: ec4df2b からの Kantoku/crates の差分で、テストのコードの行が消えた・書き換わっていない、
 # テストの名前が全部残っている、#[ignore] を足していない
+# （オーナーが kantoku-prompt-not-arg の Q-e で認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない）
 set -u
 
 BASE=ec4df2b
@@ -121,13 +122,26 @@ awk '
     next
   }
   hdr { next }
-  /^-/ { print "D " op " " ol; ol++; next }
-  /^\+/ { if ($0 ~ /#\[ignore/) print "I " np " " nl; nl++; next }
+  /^-/ { c = substr($0, 2); sub(/^[ \t]+/, "", c); sub(/[ \t\r]+$/, "", c); print "D\t" op "\t" ol "\t" c; ol++; next }
+  /^\+/ { if ($0 ~ /#\[ignore/) print "I\t" np "\t" nl "\t"; nl++; next }
 ' "${d}/diff" > "${d}/changes"
 
+# 数えない 8 行（ファイルと、前後の空白を除いた中身。どれもそのファイルで 1 回だけ）
+cat > "${d}/exempt" <<'EOF'
+crates/kantoku-core/tests/common/e2e.rs	for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/common/e2e.rs	prompt="${{last#--print=}}"
+crates/kantoku-core/tests/parallel_parts.rs	for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/parallel_parts.rs	prompt="${{last#--print=}}"
+crates/kantoku-core/tests/clarify_and_notify.rs	for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/clarify_and_notify.rs	prompt="${{last#--print=}}"
+crates/kantoku-core/tests/phase1_capabilities.rs	let worker_script = r##"for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/phase1_capabilities.rs	prompt="${last#--print=}"
+EOF
+
 : > "${d}/bad-removed"
+: > "${d}/exempted"
 sort -u "${d}/old-lines" > "${d}/old-lines.s"
-while read -r kind p ln; do
+while IFS="$(printf '\t')" read -r kind p ln content; do
   [ "${kind}" = "D" ] || continue
   case "${p}" in *.rs) ;; *) continue ;; esac
   hit=""
@@ -143,10 +157,19 @@ while read -r kind p ln; do
   if [ -z "${hit}" ] && grep -qxF "${p}:${ln}" "${d}/old-lines.s"; then
     hit=1
   fi
-  [ -n "${hit}" ] && echo "${p}:${ln}" >> "${d}/bad-removed"
+  [ -n "${hit}" ] || continue
+  key="${p}$(printf '\t')${content}"
+  if grep -qxF "${key}" "${d}/exempt"; then
+    # 1 回だけ数えない: 当たった行を一覧から 1 つ外す
+    awk -v k="${key}" 'done != 1 && $0 == k { done = 1; next } { print }' "${d}/exempt" > "${d}/exempt.n"
+    mv "${d}/exempt.n" "${d}/exempt"
+    echo "${p}:${ln}" >> "${d}/exempted"
+    continue
+  fi
+  echo "${p}:${ln}" >> "${d}/bad-removed"
 done < "${d}/changes"
 
-grep '^I ' "${d}/changes" | awk '{ print $2 ":" $3 }' > "${d}/ignores" || true
+awk -F '\t' '$1 == "I" { print $2 ":" $3 }' "${d}/changes" > "${d}/ignores" || true
 
 ok=1
 if [ -s "${d}/missing" ]; then
@@ -163,5 +186,5 @@ if [ -s "${d}/ignores" ]; then
 fi
 [ "${ok}" = 1 ] || exit 1
 
-echo "ok: ${BASE} のテスト $(wc -l < "${d}/old-names.s" | tr -d ' ') 個が全部残り、テストのコードの行の削除・書き換えと #[ignore] の追加は無い"
+echo "ok: ${BASE} のテスト $(wc -l < "${d}/old-names.s" | tr -d ' ') 個が全部残り、テストのコードの行の削除・書き換え（認められた $(wc -l < "${d}/exempted" | tr -d ' ') 行を除く）と #[ignore] の追加は無い"
 exit 0

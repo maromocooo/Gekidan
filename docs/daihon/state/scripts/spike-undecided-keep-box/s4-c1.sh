@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: spike-undecided-keep-box/s4-c1
-# def-hash: sha256:5ac543e2a8ce09200e0c504480e01c0be51b3ad6441461f9647e983dba034fc2
+# def-hash: sha256:8e21d044bcb22a86afcc8daf8d66688148796728e4d94587a905d7d8820aa048
 # 前からあるテストの行が残っている:
 # `git -C Kantoku diff --no-renames ee302b1 -- crates`（作業中のフォルダの変更も含む）の消えた行のうち、
 # ee302b1 のファイルでテストのコード（tests/ の下の .rs、#[cfg(test)] の mod の中、#[test] の関数の中）
-# に当たる行が 0 行であること。
+# に当たる行が 0 行であること。ただし、オーナーが kantoku-prompt-not-arg の Q-e で認めた、
+# 偽のエージェントが頼みを読む 8 行の書き換え（決めたファイルの決めた行を、そのファイルで 1 回ずつ）は数えない。
 set -u
 
 base=ee302b1
@@ -190,12 +191,40 @@ while IFS= read -r f; do
   awk -F '\t' 'NR == FNR { t[$1] = 1; next } ($2 in t)' "${d}/testlines.txt" "${d}/rm-one.txt" >> "${d}/hits.txt"
 done < "${d}/files.txt"
 
-count="$(wc -l < "${d}/hits.txt" | tr -d ' ')"
+
+# オーナーが認めた 8 行（パス|前後の空白を除いた中身）。どれも、そのファイルで 1 回だけ数えない。
+cat > "${d}/allowed.txt" <<'ALLOW'
+crates/kantoku-core/tests/common/e2e.rs|for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/common/e2e.rs|prompt="${{last#--print=}}"
+crates/kantoku-core/tests/parallel_parts.rs|for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/parallel_parts.rs|prompt="${{last#--print=}}"
+crates/kantoku-core/tests/clarify_and_notify.rs|for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/clarify_and_notify.rs|prompt="${{last#--print=}}"
+crates/kantoku-core/tests/phase1_capabilities.rs|let worker_script = r##"for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/phase1_capabilities.rs|prompt="${last#--print=}"
+ALLOW
+
+awk -F '\t' '
+  NR == FNR {
+    k = index($0, "|")
+    key = substr($0, 1, k - 1) SUBSEP substr($0, k + 1)
+    allow[key]++
+    next
+  }
+  {
+    s = $3; gsub(/^[ \t]+/, "", s); gsub(/[ \t\r]+$/, "", s)
+    key = $1 SUBSEP s
+    if ((key in allow) && allow[key] > 0) { allow[key]--; next }
+    print
+  }
+' "${d}/allowed.txt" "${d}/hits.txt" > "${d}/counted.txt"
+
+count="$(wc -l < "${d}/counted.txt" | tr -d ' ')"
 if [ "${count}" != "0" ]; then
-  first="$(head -n 1 "${d}/hits.txt" | awk -F '\t' '{ s = $3; gsub(/^[ \t]+/, "", s); printf "%s:%s %s", $1, $2, s }')"
-  echo "NG: 前からあるテストのコードで消えた・書き換えた行が ${count} 行あります（最初: ${first}）"
-  awk -F '\t' '{ printf "  %s:%s: %s\n", $1, $2, $3 }' "${d}/hits.txt" >&2
+  first="$(head -n 1 "${d}/counted.txt" | awk -F '\t' '{ s = $3; gsub(/^[ \t]+/, "", s); printf "%s:%s %s", $1, $2, s }')"
+  echo "NG: 前からあるテストのコードで消えた・書き換えた行が ${count} 行あります（認められた 8 行を除く。最初: ${first}）"
+  awk -F '\t' '{ printf "  %s:%s: %s\n", $1, $2, $3 }' "${d}/counted.txt" >&2
   exit 1
 fi
-echo "テストのコードで消えた行: 0 行"
+echo "テストのコードで消えた行: 0 行（認められた書き換えを除く）"
 exit 0

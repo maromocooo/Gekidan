@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-parallel/s5-c2
-# def-hash: sha256:c82bf5667aeb81e35c855813e5b4f14a6c0e7cd258153fe9bf1b122cbe3350bd
+# def-hash: sha256:81e0c8fb7a66ac2bc9e89b2ab53945bab44a573ba042055b9ae46f7199be4474
 # Kantoku の 2f6e6a0 からの crates の差分で、テストのコードの行が消えていない・書き換わっていない、
 # 2f6e6a0 の #[test] の関数の名前が全部残っている、#[ignore] を足した行が無い、を確かめる。
+# オーナーが kantoku-prompt-not-arg の Q-e で認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない。
 set -u
 
 base="2f6e6a0"
@@ -212,9 +213,27 @@ for line in diff.splitlines():
             added.append((cur_new, newln, line[1:]))
         newln += 1
 
+# オーナーが kantoku-prompt-not-arg の Q-e で名指しで認めた 8 行（そのファイルで 1 回ずつだけ数えない）
+FMT_LINES = ['for a in "$@"; do last="$a"; done', 'prompt="${{last#--print=}}"']
+EXEMPT = {
+    "crates/kantoku-core/tests/common/e2e.rs": FMT_LINES,
+    "crates/kantoku-core/tests/parallel_parts.rs": FMT_LINES,
+    "crates/kantoku-core/tests/clarify_and_notify.rs": FMT_LINES,
+    "crates/kantoku-core/tests/phase1_capabilities.rs": [
+        'let worker_script = r##"for a in "$@"; do last="$a"; done',
+        'prompt="${last#--print=}"',
+    ],
+}
+left = {(f, t): 1 for f, ts in EXEMPT.items() for t in ts}
+exempted = 0
 bad_removed = []
 for p, l, text in removed:
     if is_tests_dir(p) or (p in old_info and l in old_info[p][0]):
+        key = (p, text.strip())
+        if left.get(key, 0) > 0:
+            left[key] -= 1
+            exempted += 1
+            continue
         bad_removed.append((p, l, text))
 for p, l, text in bad_removed[:5]:
     problems.append("テストのコードの行が消えた・書き換わった: %s:%d: %s" % (p, l, text.strip()))
@@ -225,8 +244,8 @@ for p, l, text in added:
     if l in new_analysis(p)[2]:
         problems.append("差分に #[ignore] を足した行がある: %s:%d: %s" % (p, l, text.strip()))
 
-print("INFO: 2f6e6a0 の .rs %d ファイル、#[test] の関数 %d 個、差分の消えた行 %d・足した行 %d（.rs）"
-      % (len(old_files), total_old, len(removed), len(added)))
+print("INFO: 2f6e6a0 の .rs %d ファイル、#[test] の関数 %d 個、差分の消えた行 %d・足した行 %d（.rs）、認められた書き換えとして数えなかった行 %d"
+      % (len(old_files), total_old, len(removed), len(added), exempted))
 if total_old == 0:
     problems.append("2f6e6a0 の Kantoku/crates に #[test] の関数が 1 つも見つからない（読み取りの誤り）")
 for pr in problems:

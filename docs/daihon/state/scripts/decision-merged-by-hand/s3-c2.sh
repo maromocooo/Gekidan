@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: decision-merged-by-hand/s3-c2
-# def-hash: sha256:c82bf5667aeb81e35c855813e5b4f14a6c0e7cd258153fe9bf1b122cbe3350bd
+# def-hash: sha256:81e0c8fb7a66ac2bc9e89b2ab53945bab44a573ba042055b9ae46f7199be4474
 # Kantoku の 2f6e6a0 から今までの crates の差分で、テストのコードの行
 # （tests/ の下の .rs、#[cfg(test)] の mod の中、#[test] の関数の中）が消えた・書き換わった行が無いこと、
 # 2f6e6a0 にあった #[test] の関数の名前が今も全部残っていること、#[ignore] を足した行が無いことを確かめる。
+# ただし、オーナーが kantoku-prompt-not-arg の Q-e で認めた、偽のエージェントが頼みを読む 8 行
+# （決まったファイルで消えた決まった行。前後の空白を除いて比べ、そのファイルで各 1 回だけ）は数えない。
 set -u
 
 base=2f6e6a0
@@ -250,6 +252,21 @@ if missing:
 # 2. 差分のうち、テストのコードで消えた行（書き換わった行を含む）が無いか。#[ignore] を足した行が無いか
 removed_test = []
 ignore_added = []
+exempted = []
+
+# オーナーが Q-e で認めた 8 行（ファイルごとに、消えた行の中身。前後の空白を除いて比べ、各 1 回だけ）
+_L1 = 'for a in "$@"; do last="$a"; done'
+_L2 = 'prompt="${{last#--print=}}"'
+EXEMPT = {
+    "crates/kantoku-core/tests/common/e2e.rs": [_L1, _L2],
+    "crates/kantoku-core/tests/parallel_parts.rs": [_L1, _L2],
+    "crates/kantoku-core/tests/clarify_and_notify.rs": [_L1, _L2],
+    "crates/kantoku-core/tests/phase1_capabilities.rs": [
+        'let worker_script = r##"for a in "$@"; do last="$a"; done',
+        'prompt="${last#--print=}"',
+    ],
+}
+exempt_left = {k: list(v) for k, v in EXEMPT.items()}
 cur_path = None
 old_path = None
 oldln = 0
@@ -281,7 +298,11 @@ with open(tmp + "/diff.txt", encoding="utf-8", errors="replace") as f:
                         bsrc = git_show(old_path)
                         base_cache[old_path] = (bsrc, analyze(bsrc)[0] if bsrc is not None else set())
                     is_test = oldln in base_cache[old_path][1]
-                if is_test:
+                body = line[1:].strip()
+                if is_test and body in exempt_left.get(old_path, []):
+                    exempt_left[old_path].remove(body)
+                    exempted.append("%s:%d" % (old_path, oldln))
+                elif is_test:
                     removed_test.append("%s:%d: %s" % (old_path, oldln, line[1:].strip()[:80]))
             oldln += 1
             continue
@@ -302,7 +323,7 @@ for x in removed_test[:20]:
 if ng:
     print("NG: " + " / ".join(ng))
     sys.exit(1)
-print("OK: 2f6e6a0 の #[test] の関数 %d 個の名前が全部残っている。テストのコードで消えた・書き換わった行なし。#[ignore] の追加なし" % total_base_names)
+print("OK: 2f6e6a0 の #[test] の関数 %d 個の名前が全部残っている。テストのコードで消えた・書き換わった行なし（Q-e で認めた行 %d 行は数えない）。#[ignore] の追加なし" % (total_base_names, len(exempted)))
 PY
 
 python3 -I "${d}/check.py" "${base}" "${d}"

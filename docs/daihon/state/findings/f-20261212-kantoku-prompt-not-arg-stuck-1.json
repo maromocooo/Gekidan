@@ -1,0 +1,18 @@
+{
+  "daihon": 2,
+  "id": "f-20261212-kantoku-prompt-not-arg-stuck-1",
+  "at": "2026-12-12T13:30:19.314+09:00",
+  "from": "watcher",
+  "kind": "stuck",
+  "summary": "止まっている: 修正ループや見張りの頼みが大きくなっても、Linux でも Kantoku が組み込みのエージェントを起こせる（開発役が原因を台本の側と報告した: 組み込みのエージェント（claude・codex・agy）への頼みを、起こす直前に引数から外して標準入力に移す口（prompt_input.rs、launch_command）を足し、arg_size のテストと README（英語・日本語…。食い違うチェック: s3-c1）",
+  "detail": "■ 止まっている: 修正ループや見張りの頼みが大きくなっても、Linux でも Kantoku が組み込みのエージェントを起こせる（kantoku-prompt-not-arg）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない。食い違うチェック: s3-c1）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: 組み込みのエージェント（claude・codex・agy）への頼みを、起こす直前に引数から外して標準入力に移す口（prompt_input.rs、launch_command）を足し、arg_size のテストと README（英語・日本語）を書いた。s1-c1・s…\n    - 食い違うチェック（開発役の報告）: s3-c1\n\n■ 試したこと\n  1. 試行 1: 開発役（claude）が 組み込みのエージェント（claude・codex・agy）への頼みを、起こす直前に引数から外して標準入力に移す口（prompt_input.rs、launch_command）を足し、arg_size のテストと README（英語・日本語）を書いた。s1-c1・s1-c2・s1-… → だめ: 開発役が原因を台本の側と報告した: 組み込みのエージェント（claude・codex・agy）への頼みを、起こす直前に引数から外して標準入力に移す口（prompt_input.rs、launch_command）を足し、arg_size のテストと README（英語・日本語）を書いた。s1-c1・s1-c2・s1-c…\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: 組み込みのエージェント（claude・codex・agy）への頼みを、起こす直前に引数から外して標準入力に移す口（prompt_input.rs、launch_command）を足し、arg_size のテストと README（英語・日本語）を書いた。s1-c1・s1-c2・s1-…（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - fix-unplaced-not-failed（スクリプトが置かれず確かめられなかった回は、判定とデーモンの知らせで「落ちた」と分けて言われる）は止めていない\n  - own-scripts-no-mac-tools（Gekidan 自身の台本のチェックの文とスクリプトから macOS 専用の道具が外れ、要る所は別の OS で抜ける）は止めていない\n  - review-changes（Sakka が見せる今回の差分と、ペルソナとシナリオの 1 行だけを読む）は止めていない\n\n相談: sakka consult --finding f-20261212-kantoku-prompt-not-arg-stuck-1\n",
+  "suggestion": "別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す（影響: 台本は変わらない。理由は次のタスクに載る） / 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る（影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオはない）",
+  "scenario": "kantoku-prompt-not-arg",
+  "kantoku_fix_stop": {
+    "cause": "script",
+    "checks": [
+      "s3-c1"
+    ],
+    "report": "組み込みのエージェント（claude・codex・agy）への頼みを、起こす直前に引数から外して標準入力に移す口（prompt_input.rs、launch_command）を足し、arg_size のテストと README（英語・日本語）を書いた。s1-c1・s1-c2・s1-c3・s2-c1・s2-c2 は通った。s3-c1 は「英語の README にかなを書かない」が、前から通っている fix-stop-owner-return/s3-c1 と daemon-auto-merge/s4-c1（Kantoku/README.md に日本語のボタンの名前が要る）と食い違うので、かなの行は消していない。また r2 の標準入力の形にすると、tests/ の下の偽のエージェント（最後の引数から頼みを読む）を使う前からあるテスト 15 個（tests/clarify_and_notify.rs 1 個、tests/overseer_e2e.rs 10 個、tests/parallel_parts.rs 3 個、tests/phase1_capabilities.rs 1 個）が落ちる。r7 でテストのコードは変えられないので、書き換えずに止めた（名前は報告に書いた）"
+  }
+}

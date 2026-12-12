@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: first-verify/s2-c2
-# def-hash: sha256:91379b2df9a31489ebe668902d222af2388124aa334eb0c7760e5d2c49f176cb
+# def-hash: sha256:855778bcf998eb04acc03621eec004c20be90119fb4c300c490bfa383dad051d
 # 強いモデル（claude）が初回を確かめたあと、daihon status --json の session-start/s2-c2 の記録が
 # by: model（actor に claude）で、根拠に daihon/state/scripts/session-start/s2-c2.sh と終了コード 0 があるかを確かめる。
-# 本物のモデルは呼ばない: PATH の先頭に決め打ちの偽の claude（s2-c2 の下書きを書き、結果の 2 行を答える）を置く。
-# 前のステップ（s1-c1・s2-c1）の準備は、毎回新しい一時フォルダでやり直す。
+# 本物のモデルは呼ばない: PATH の先頭に決め打ちの偽の claude を置く。偽物は頼みを標準入力から読み（引数からは読まない）、
+# s2-c2 の下書きを書いて結果の 2 行を答える。前のステップ（s1-c1・s2-c1）の準備は、毎回新しい一時フォルダでやり直す。
 set -u
 
 export PATH="${HOME}/Gekidan/.tools/bin:${HOME}/.cargo/bin:${PATH}"
@@ -19,16 +19,15 @@ if [ ! -d "${src}" ] || [ ! -d "${sp}" ]; then echo "試験台（Daihon/examples
 d="$(mktemp -d)"
 trap 'rm -rf "${d}"' EXIT
 w="${d}/try-first"
-fake="${d}/fake-bin"
-mkdir -p "${fake}"
+F="${d}/fake-bin"
+mkdir -p "${F}"
 
-# 偽の claude: 最後の引数（頼みの文）から下書きの場所と見出しの 2 行を読む。
+# 偽の claude: 頼みの全文を標準入力から読み（引数からは読まない）、下書きの場所と見出しの 2 行を取り出す。
 # session-start/s2-c2 のときだけ再実行用スクリプトを書いて passed と答え、ほかは cannot と答える。
-cat > "${fake}/claude" <<'FAKE'
+cat > "${F}/claude" <<'FAKE'
 #!/usr/bin/env bash
 set -u
-prompt=""
-for a in "$@"; do prompt="${a}"; done
+prompt="$(cat)"
 draft="$(printf '%s\n' "${prompt}" | sed -n 's/^- 書く場所（リポジトリのルートから）: //p' | head -n 1)"
 header="$(printf '%s\n' "${prompt}" | grep -E '^# (daihon-check|def-hash): ' | head -n 2)"
 if [ -z "${draft}" ] || ! printf '%s\n' "${header}" | grep -q '^# daihon-check: session-start/s2-c2$'; then
@@ -57,7 +56,7 @@ BODY
 echo "KANTOKU_VERIFY_RESULT: passed"
 echo "KANTOKU_VERIFY_SUMMARY: list に alpha と beta が 1 行ずつ出た"
 FAKE
-chmod +x "${fake}/claude"
+chmod +x "${F}/claude"
 
 # 前のステップの準備（s1-c1）: 見本を写し、s2-c2 を足して commit する。
 cp -R "${src}" "${w}" || { echo "NG: 見本の写しに失敗した"; exit 1; }
@@ -68,7 +67,7 @@ git init -q && git add -A \
   || { echo "NG: 試験台の git 準備に失敗した"; exit 1; }
 
 # 前のステップ（s2-c1）: 強いモデル（偽の claude）に初回を確かめさせる。
-KANTOKU_STRONG_MODEL=claude PATH="${sp}:${fake}:${PATH}" kantoku watch --root . --once --scenario session-start --force --json >"${d}/watch.out" 2>"${d}/watch.err"
+KANTOKU_STRONG_MODEL=claude PATH="${F}:${sp}:${PATH}" kantoku watch --root . --once --scenario session-start --force --json >"${d}/watch.out" 2>"${d}/watch.err"
 if [ ! -f daihon/state/scripts/session-start/s2-c2.sh ]; then
   echo "NG: 前の手順（強いモデルの見張り）のあとに daihon/state/scripts/session-start/s2-c2.sh ができていない: $(tail -n 3 "${d}/watch.err" | tr '\n' ' ')"
   exit 1
