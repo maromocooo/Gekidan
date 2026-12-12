@@ -541,6 +541,7 @@ Gekidan を使うオーナーが何をするかを 1 行ずつ並べる。詳細
   - 12/4 昼に書いた新しいチェック（quick-start・readme-english・app-separate-db の自動の確認、recheck-base-merged・copy-link-build-only・fix-stop-owner-return）は、はじめから `~/Gekidan` を文に書かず、ルートからの場所で書いた（書き換えの数を増やさないため。Sakka の判断）。
   - P2 は、自分のプロダクトに Gekidan を使うだけなら要らず、fix-in-parallel と、ほかの人が Gekidan 自身の台本を回すときに要るため（Sakka の案）。リスクフラグの条件にはどれも当たらない（スクリプトの文字列と手元の見張りで確かめる）。
   - 2026-12-04（夕。オーナー）: fix-in-parallel と一緒に線の外（公開のあと）。作るときは、オーナーが選んだ B の形（書き換えは 14 個だけ、残りは Kantoku が作業場所ごとに置き場を差し替える）にする。全部を書き換える A は portable-scripts と一緒にやる（くわしくは fix-in-parallel のメモ）。
+  - 2026-12-12（21 時台。Sakka の仮決め。オーナーの確認待ち）: own-scripts-no-mac-tools で browser-view の置き場所の前提を外したとき、道具を探してホームの下の Gekidan の `.tools/bin` を PATH に足す所（browser-view の再実行用スクリプト 24 個。強いモデルが作り直すたびに書く）は、この行に回した。この行の詳細を書くときに、道具の探し方（スクリプトは PATH を使うだけにして Kantoku が作業場所の道具を PATH に置くのか、見張りの頼みの文の「スクリプトの決まり」に決まった置き場所を指さない項目を足すのか）を決める。数えるときは `${HOME}/Gekidan` の波かっこの書き方も数える（12/11 の数えはこれを落としていた）。
 - stale-on-testbed: オーナーの改善点（2026-12-03）。stale-on-edit に足さず別の行にしたのは、stale-on-edit の 1 行が「Sakka が手順を書き換えた」ときだけを言っていて、通過済みの P0 にチェックを足すと「通った」でなくなるため（Sakka の案）。
   - after: rerun-before-done は、原本の場所（試験台・見本の原本を置く場所）の決め方を rerun-before-done の r7 で作り、それを使うため（作る順の縛りだけではない）。
   - P1 は rerun-before-done と同じ（「通った」が当てになることは毎日の使い方に要る。Sakka の案）。リスクフラグの条件にはどれも当たらない（入力の変化で以前の結果を捨てる仕組みは、ビルドやテストの結果を貯めておく道具にある）。

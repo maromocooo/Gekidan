@@ -63,7 +63,7 @@ id: browser-view
   - covers: r19
 - [auto] s1-c16: リポジトリのルートで `ROOT=$(pwd); mkdir -p "$ROOT/.tmp"; D=$(mktemp -d "$ROOT/.tmp/try-view-title.XXXXXX") && cp -R "$ROOT/Daihon/examples/v2/." "$D" && cd "$D" && git init -q && git add -A && git commit -qm base && grep -A3 's2-c2:' daihon/scenarios/done-notify.md && perl -0pi -e 's/(s2-c2: [^\n]*\n)/${1}  - steps: 失敗するコマンドを見張る, 通知センターを開く\n  - ok: 題名と本文に、失敗と終了コードが読める大きさで出ている\n/' daihon/scenarios/done-notify.md && daihon validate && daihon view --out view.html` を実行する（見本の `done-notify` の人の確認 `s2-c2` に、すること と こうなれば OK の補助行を足してから） → `grep` で、見本の `s2-c2` に `title` の補助行（見出し）が書いてあると分かる。`daihon validate` はエラー 0 件・警告 2 件（足す前と同じ）。`view.html` の「あなたがやること」の `s2-c2` のカードには、見本に書いてある見出しの文、すること 2 手、こうなれば OK の 1 行が出て、コマンド `sample-cli watch demo -- false` と ID の `s2-c2` は、そのカードの閉じた「くわしく」（`<details>`）の中にだけある
   - covers: r22, r28
-- [auto] s1-c17: 続けて（同じ `try-view-title` で）`view.html` の `session-handoff` の行を読む → 行に `1 / 4`（通った確認の数と全体の数）が添えられ、行の中は要件ごとに、要件の文・状態・確認の数が並び（r1「引き継ぎ先のマシンの名前を指定して引き継げる」は「まだ」で確認 2、r2 は「落ちた」で確認 1、r3 は「落ちた」で確認 2）、要件の中には各確認の短い見出し（見出しの無い確認は要件の文）と結果と根拠が出て、その行の中では、コマンド `sample-cli handoff demo --target laptop` と ID の `s1-c1` は「手順を見る」の閉じた `<details>` の中にだけある
+- [auto] s1-c17: 続けて（同じ `try-view-title` で。見本はリポジトリのルートの `Daihon/examples/v2` から写し、作業用のフォルダはリポジトリのルートの `.tmp/` の下に作る）`view.html` の `session-handoff` の行を読む → 行に `1 / 4`（通った確認の数と全体の数）が添えられ、行の中は要件ごとに、要件の文・状態・確認の数が並び（r1「引き継ぎ先のマシンの名前を指定して引き継げる」は「まだ」で確認 2、r2 は「落ちた」で確認 1、r3 は「落ちた」で確認 2）、要件の中には各確認の短い見出し（見出しの無い確認は要件の文）と結果と根拠が出て、その行の中では、コマンド `sample-cli handoff demo --target laptop` と ID の `s1-c1` は「手順を見る」の閉じた `<details>` の中にだけある
   - covers: r18, r19
 - [auto] s1-c18: リポジトリのルートで `daihon spec` を実行し、`Sakka/skills/sakka/SKILL.md` を読む → 仕様の 15.6 に、チェックの補助行 `title`・`steps`・`ok`（短い見出し・すること 3 手まで・こうなれば OK）の書き方と、`steps`・`ok` は人の確認にだけ書けること、`title` は定義のハッシュに入らず、人の確認の `steps`・`ok` は入ることが書かれ、11.7 の正準文字列に `steps`・`ok` を書いた人の確認のときだけ行が足されること（書いていないチェックのハッシュは変わらない）、20 章に見出しの無い人の確認の警告と、自動の確認に `steps`・`ok` を書いたときのエラーが書かれている。Sakka のスキルに、人の確認には 3 つとも書き、自動の確認には見出しだけを書く（見出しは任意で、すること・こうなれば OK は書かない）という決まりがある
   - covers: r28
@@ -220,6 +220,8 @@ id: browser-view
   - 決まった置き場所を外したのは、上の 8 つのうち s1-c1・s1-c14・s2-c6・s2-c7 と、s1-c5・s1-c12・s1-c16・s1-c18・s1-c19・s1-c20 の 6 つ。作業用のフォルダは `"$ROOT/.tmp"` の下に `mktemp -d` で作り、見本は `"$ROOT/Daihon/examples/v2/."` から写す（`mktemp -d` でできたフォルダの中に写すため、末尾に `/.` を付けた）。s2-c7 の偽の開発役のスクリプトも `"$ROOT/.tmp"` の下の `mktemp -d` に置く。カレントディレクトリがリポジトリのルートのままの s1-c5・s1-c12・s1-c18 は、`$ROOT` を使わず「リポジトリのルートで」と相対パスにした（Sakka の判断。同じ場所を指す）。
   - スクリプトにだけ `~/Gekidan` があった s1-c4 は、操作の終わりに「（作業用のフォルダはリポジトリのルートの `.tmp/` の下に作る）」の一言を足した。
   - 合わせて 29 個が検証待ちに戻る（メモの見込みどおり）。このあと、とりまとめ役が強いモデルを使える見張りを `--scenario browser-view` で回して、スクリプトを作り直す。
+- 2026-12-12（21 時台。とりまとめ役の依頼。オーナーの新しい言葉は無い）: 29 個の作り直しのあと、s1-c17 のスクリプトだけが見本をホームの下の Gekidan（`${HOME}/Gekidan/Daihon/examples/v2`）から写していると分かった（文に置き場所が無く、29 個に入っていなかった）。文に「見本はリポジトリのルートの `Daihon/examples/v2` から写し、作業用のフォルダはリポジトリのルートの `.tmp/` の下に作る」を足して定義を変えた。s1-c17 の通った記録は検証待ちに戻る（1 個）。期待は変えていない。道具を探して PATH にホームの下の Gekidan の `.tools/` を足す所（24 個のスクリプト）は、own-scripts-no-mac-tools では見ず、own-script-anywhere で扱う（Sakka の仮決め。くわしくは own-scripts-no-mac-tools のメモ）。
 
 ## 変更の要約
 - 2026-12-12: 自動の確認 29 個の文から macOS の道具と決まった置き場所の前提を外した
+- 2026-12-12: 見本を写す確認 1 つに、見本はリポジトリの中から写すと書き足した
