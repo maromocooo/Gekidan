@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # daihon-check: spike-run-commit/s3-c1
-# def-hash: sha256:da4c2105c3959b71b0b5e8b2779366f79b13abb65b821dbc05c13e00378f2e31
-# 強いモデルが決められなかった（undecided）ときは、設定が有効でも結果を記録せず、HEAD と index を変えない。
+# def-hash: sha256:dd12d6799736ac8094f8216f9b597dd99e3174634f6b233e154d7512bea8747e
+# 強いモデルが決められなかった（undecided）ときは、設定が有効でも結果を記録せず、台本ディレクトリを含む commit を作らず、index を変えない。
 set -u
 
 ROOT="$(pwd)"
@@ -53,14 +53,13 @@ FAKE_RESULT=undecided kantoku spike run global-hotkey --force > "${D}/out.txt" 2
 code=$?
 echo "exit=${code}"
 
-head_now="$(git rev-parse HEAD 2>/dev/null)"
-head_before="$(cat "${D}/head.txt")"
-cached="$(git diff --cached --name-only 2>/dev/null)"
+logout="$(git log --format=%H "$(cat "${D}/head.txt")..HEAD" -- daihon/ 2>&1)"
+cached="$(git diff --cached --name-only 2>&1)"
 ls daihon/state/spikes/global-hotkey.json
 lscode=$?
 echo "ls=${lscode}"
 
-[ "${head_now}" = "${head_before}" ] || ng "HEAD が変わった（${head_before} → ${head_now}）"
+[ -z "${logout}" ] || ng "台本ディレクトリを含む commit がある（git log の出力: $(printf '%s' "${logout}" | tr '\n' ' ')）"
 [ -z "${cached}" ] || ng "git diff --cached --name-only が空でない: $(printf '%s' "${cached}" | tr '\n' ' ')"
 [ "${lscode}" != "0" ] || ng "daihon/state/spikes/global-hotkey.json がある（結果が記録された）"
 

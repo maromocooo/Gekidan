@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # daihon-check: daemon-merge-doc-edits/s5-c2
-# def-hash: sha256:a501691bf4d8153da3e299d39c8b5319b748c92185d6151a6e47fbfe9e4d368b
+# def-hash: sha256:6e80007d2a1c5b6428ef4bfba71e65d1951d74f4420360e6d6769d1047dd8e25
 # ec4df2b からの Kantoku/crates の差分で、前からあるテストのコードが消えた・書き換わっていないこと、
 # テストの名前が全部残っていること、#[ignore] を足していないことを確かめる（モデルは呼ばない）。
+# オーナーが kantoku-prompt-not-arg の Q-e で認めた、偽のエージェントが頼みを読む 8 行の書き換えは、ファイルごとに 1 回だけ数えない。
 set -u
 
 base="ec4df2b"
@@ -161,6 +162,17 @@ my ($file, $oldp, $newp);
 my ($oln, $nln) = (0, 0);
 my %cache;
 my $removed_total = 0;
+# 数えない 8 行（前後の空白を除いた文。ファイルごとに 1 回だけ）。
+my %allow;
+for my $f ('crates/kantoku-core/tests/common/e2e.rs',
+           'crates/kantoku-core/tests/parallel_parts.rs',
+           'crates/kantoku-core/tests/clarify_and_notify.rs') {
+    $allow{$f}{'for a in "$@"; do last="$a"; done'} = 1;
+    $allow{$f}{'prompt="${{last#--print=}}"'} = 1;
+}
+$allow{'crates/kantoku-core/tests/phase1_capabilities.rs'}{'let worker_script = r##"for a in "$@"; do last="$a"; done'} = 1;
+$allow{'crates/kantoku-core/tests/phase1_capabilities.rs'}{'prompt="${last#--print=}"'} = 1;
+my $allowed_total = 0;
 for my $l (split /\n/, $diff) {
     if ($l =~ /^diff --git /) { $oldp = undef; $newp = undef; $file = undef; next; }
     if ($l =~ /^--- (?:a\/(.*)|\/dev\/null)$/) { $oldp = $1; next; }
@@ -178,6 +190,13 @@ for my $l (split /\n/, $diff) {
         if ($cache{$oldp}{$ln}) {
             my $body = substr($l, 1);
             $body =~ s/^\s+//;
+            my $trim = $body;
+            $trim =~ s/\s+$//;
+            if ($allow{$oldp} && $allow{$oldp}{$trim}) {
+                $allow{$oldp}{$trim}--;
+                $allowed_total++;
+                next;
+            }
             print "NG: テストのコードの行が消えた・書き換わった: " . $oldp . ":" . $ln . " " . $body . "\n";
             $bad = 1;
         }
@@ -190,6 +209,7 @@ for my $l (split /\n/, $diff) {
     }
 }
 print "INFO: 差分の消えた .rs の行の数 " . $removed_total . "\n";
+print "INFO: 認められた書き換えとして数えなかった行の数 " . $allowed_total . "\n";
 exit($bad ? 1 : 0);
 PERL
 

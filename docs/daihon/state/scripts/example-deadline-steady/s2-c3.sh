@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # daihon-check: example-deadline-steady/s2-c3
-# def-hash: sha256:c3838a2bac3a0518e645244a4c197840ea26e8ec9f02b2e1ba22521ebb57ace8
+# def-hash: sha256:2589fdb09ac3c19cd3805a7f71c0ccb902aba92422577b4745efe7c2551faa0d
 # 3 つの差分（Daihon bed8a4a・Kantoku 72cceec・Sakka b23339f からいまの作業ツリーまで）のうち、
 # テストのコードの行だけを見て、次を確かめる:
 #  - 比べる元にあった #[test] の関数の名前が全部いまも残っている
 #  - テストのコードで消えた・書き換わった行は、日付の値だけを変えた行だけ（assert を消す・緩めるが無い）
 #  - 差分に #[ignore] を足した行が無い
 #  - Kantoku の script-start-busy-retry の commit がテストのコードを変えた分は除く
+#  - kantoku-prompt-not-arg の Q-e で認めた、偽のエージェントが頼みを読む 8 行（4 ファイル × 2 行。
+#    前後の空白を除いて比べ、ファイルごとに 1 回だけ）は、消えた・書き換わったに数えない
 set -u
 
 for r in Daihon Kantoku Sakka; do
@@ -120,7 +122,9 @@ function flush(   a, b, ok, s) {
       if (add[b] == s || (norm(s) != s && norm(add[b]) == norm(s))) { used[b] = 1; ok = 1; break }
     }
     if (!ok) {
-      kind = (s ~ /assert/) ? "ASSERT" : "LINE"
+      q = s; sub(/^[ \t]+/, "", q); sub(/[ \t]+$/, "", q)
+      if (((file SUBSEP q) in QE) && !((file SUBSEP q) in QU)) { QU[file SUBSEP q] = 1; continue }
+      kind =(s ~ /assert/) ? "ASSERT" : "LINE"
       print "BAD\t" kind "\t" REPO "/" file ":" dno[a] "\t" s
     }
   }
@@ -128,6 +132,7 @@ function flush(   a, b, ok, s) {
 }
 FILENAME == FLAGS { split($0, x, "\t"); T[x[1] SUBSEP x[2]] = 1; next }
 FILENAME == EXCL { split($0, x, "\t"); EX[x[1] SUBSEP x[2] SUBSEP substr($0, length(x[1]) + length(x[2]) + 3)] = 1; next }
+FILENAME == QEF { split($0, x, "\t"); QE[x[1] SUBSEP substr($0, length(x[1]) + 2)] = 1; next }
 /^diff --git / { flush(); inh = 0; file = ""; oldf = ""; next }
 !inh && /^--- / { oldf = substr($0, 5); sub(/^a\//, "", oldf); next }
 !inh && /^\+\+\+ / { newf = substr($0, 5); sub(/^b\//, "", newf); file = (oldf == "/dev/null") ? newf : oldf; addfile = newf; next }
@@ -144,6 +149,19 @@ inh && /^\+/ {
 }
 END { flush() }
 AWK
+
+# kantoku-prompt-not-arg の Q-e で認めた 8 行（ファイル<TAB>前後の空白を除いた消えた行）
+: > "${d}/none.tsv"
+cat > "${d}/qe.tsv" <<'QE'
+crates/kantoku-core/tests/common/e2e.rs	for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/common/e2e.rs	prompt="${{last#--print=}}"
+crates/kantoku-core/tests/parallel_parts.rs	for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/parallel_parts.rs	prompt="${{last#--print=}}"
+crates/kantoku-core/tests/clarify_and_notify.rs	for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/clarify_and_notify.rs	prompt="${{last#--print=}}"
+crates/kantoku-core/tests/phase1_capabilities.rs	let worker_script = r##"for a in "$@"; do last="$a"; done
+crates/kantoku-core/tests/phase1_capabilities.rs	prompt="${last#--print=}"
+QE
 
 # テストの名前を、1 つの版（rev が空なら作業ツリー）について書き出す
 names_at() { # repo rev out paths...
@@ -203,8 +221,10 @@ check_repo() { # repo base excl-commit paths...
   fi
 
   git -C "${repo}" diff -U0 --no-color --no-renames --no-ext-diff "${base}" -- "$@" > "${d}/${repo}.diff" || { ng "${repo} の差分を取れない"; return; }
-  awk -v REPO="${repo}" -v FLAGS="${d}/${repo}.base.flags" -v EXCL="${d}/${repo}.excl" \
-    -f "${d}/diff.awk" "${d}/${repo}.base.flags" "${d}/${repo}.excl" "${d}/${repo}.diff" > "${d}/${repo}.res"
+  local qef="${d}/none.tsv"
+  [ "${repo}" = Kantoku ] && qef="${d}/qe.tsv"
+  awk -v REPO="${repo}" -v FLAGS="${d}/${repo}.base.flags" -v EXCL="${d}/${repo}.excl" -v QEF="${qef}" \
+    -f "${d}/diff.awk" "${d}/${repo}.base.flags" "${d}/${repo}.excl" "${qef}" "${d}/${repo}.diff" > "${d}/${repo}.res"
   local kind where text
   while IFS="$(printf '\t')" read -r tag kind where text; do
     case "${tag}" in

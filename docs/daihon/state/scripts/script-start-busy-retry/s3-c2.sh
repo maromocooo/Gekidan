@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: script-start-busy-retry/s3-c2
-# def-hash: sha256:3c87baed54d70b141e3fd665b8b8a0607d477885fe22dacc1cba12be30d868bc
+# def-hash: sha256:2d93e140698990b3ecc65610da03205d7ef5a9187b6d6b8bb69eb515afd8bd30
 # 72cceec の Kantoku/crates にあった #[test] の名前が今も全部あり、前からあるテストの中の
 # 行（assert など）を消す・書き換える・緩める変更が差分に無いことを確かめる。
-# 許されるのは agent_runs_cli.rs の見本の期限の日付だけの書き換え 2 つ（各 1 回）。
+# 許されるのは agent_runs_cli.rs の見本の期限の日付だけの書き換え 2 つ（各 1 回）と、
+# 偽のエージェントが頼みを読む 8 行（4 ファイル × 2 行、各ファイルで 1 回ずつ）の消し。
 set -u
 
 base=72cceec
@@ -121,10 +122,26 @@ a_ok=0; b_ok=0
 added_has "${allow_file}" "${a_new}" && a_ok=1
 added_has "${allow_file}" "${b_new}" && b_ok=1
 
-awk -v ranges="${d}/ranges.txt" -v allow_file="${allow_file}" \
+# 偽のエージェントが頼みを読む行（kantoku-prompt-not-arg の Q-e で認めた消し）。
+# 「ファイル<TAB>行（前後の空白を除いたもの）」。どれもそのファイルで 1 回だけ数えない。
+fa1='for a in "$@"; do last="$a"; done'
+fa2='prompt="${{last#--print=}}"'
+fb1='let worker_script = r##"for a in "$@"; do last="$a"; done'
+fb2='prompt="${last#--print=}"'
+{
+  for f in crates/kantoku-core/tests/common/e2e.rs crates/kantoku-core/tests/parallel_parts.rs crates/kantoku-core/tests/clarify_and_notify.rs; do
+    printf '%s\t%s\n' "${f}" "${fa1}"
+    printf '%s\t%s\n' "${f}" "${fa2}"
+  done
+  printf '%s\t%s\n' crates/kantoku-core/tests/phase1_capabilities.rs "${fb1}"
+  printf '%s\t%s\n' crates/kantoku-core/tests/phase1_capabilities.rs "${fb2}"
+} > "${d}/fake_allow.txt"
+
+awk -v ranges="${d}/ranges.txt" -v allow_file="${allow_file}" -v fake_allow="${d}/fake_allow.txt" \
     -v a_old="${a_old}" -v b_old="${b_old}" -v a_ok="${a_ok}" -v b_ok="${b_ok}" '
   BEGIN {
     FS = "\n"
+    while ((getline l < fake_allow) > 0) { fk[l] = 1; fused[l] = 0 }
     n = 0
     while ((getline l < ranges) > 0) {
       split(l, t, "\t")
@@ -158,7 +175,9 @@ awk -v ranges="${d}/ranges.txt" -v allow_file="${allow_file}" \
     if (oldf ~ /\.rs$/) {
       tn = intest(oldf, oln, 0)
       s = substr($0, 2); sub(/^[[:space:]]+/, "", s); sub(/[[:space:]]+$/, "", s)
-      if (tn != "") {
+      key = oldf "\t" s
+      if ((key in fk) && fused[key] == 0) { fused[key] = 1 }
+      else if (tn != "") {
         if (oldf == allow_file && s == a_old && a_ok == 1 && a_used == 0) { a_used = 1 }
         else if (oldf == allow_file && s == b_old && b_ok == 1 && b_used == 0) { b_used = 1 }
         else { printf "NG: %s のテスト %s の中の行を消した・書き換えた: %s\n", oldf, tn, s }

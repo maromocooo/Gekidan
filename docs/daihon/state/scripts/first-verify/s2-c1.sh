@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # daihon-check: first-verify/s2-c1
-# def-hash: sha256:a21475288400ceaf637d69c3f52be52720715ad30d988fec48db5ce5be0d21e5
+# def-hash: sha256:18e24c543b27fd8f38099f9cb4f87d89df23acbed8f3f2bc8695b66f793cb90b
 # 強いモデル（claude）があるとき、スクリプトのない s2-c2 を強いモデルが確かめて passed になり、
 # model_calls が 1 以上で、daihon/state/scripts/session-start/s2-c2.sh ができることを確かめる。
-# 本物のモデルは呼ばない: PATH の先頭に決め打ちの偽の claude（手順を踏んで下書きを書き、
-# 結果の 2 行を答える）を置く。Kantoku が強いモデルを呼び、下書きを走らせて記録する流れを確かめる。
+# 本物のモデルは呼ばない: PATH の先頭に決め打ちの偽の claude を置く。偽物は頼みを標準入力から
+# 読み（引数からは読まない）、書く場所に下書きを書いて、結果の 2 行を答える。
 set -u
 
 export PATH="${HOME}/Gekidan/.tools/bin:${HOME}/.cargo/bin:${PATH}"
@@ -18,20 +18,20 @@ if [ ! -d "${src}" ] || [ ! -d "${sp}" ]; then echo "試験台（Daihon/examples
 d="$(mktemp -d)"
 trap 'rm -rf "${d}"' EXIT
 w="${d}/try-first"
-fake="${d}/fake-bin"
-mkdir -p "${fake}"
+F="${d}/fake-bin"
+mkdir -p "${F}"
 
-# 偽の claude: 最後の引数（頼みの文）から下書きの場所と見出しの 2 行を読み、
-# s2-c2 を確かめる再実行用スクリプトを書いて、手順を踏んだ結果を答える。
-cat > "${fake}/claude" <<'FAKE'
+# 偽の claude: 頼みの全文を標準入力から読み、書く場所と見出しの 2 行を取り出して、
+# s2-c2 の手順を踏む再実行用スクリプトを書き、結果の 2 行を答えて 0 で終わる。
+cat > "${F}/claude" <<'FAKE'
 #!/usr/bin/env bash
 set -u
-for a in "$@"; do prompt="${a}"; done
+prompt="$(cat)"
 draft="$(printf '%s\n' "${prompt}" | sed -n 's/^- 書く場所（リポジトリのルートから）: //p' | head -n 1)"
 header="$(printf '%s\n' "${prompt}" | grep -E '^# (daihon-check|def-hash): ' | head -n 2)"
 if [ -z "${draft}" ] || [ -z "${header}" ]; then
   echo "KANTOKU_VERIFY_RESULT: cannot"
-  echo "KANTOKU_VERIFY_SUMMARY: 頼みの文から下書きの場所を読めなかった"
+  echo "KANTOKU_VERIFY_SUMMARY: 標準入力の頼みから書く場所を読めなかった"
   exit 0
 fi
 mkdir -p "$(dirname "${draft}")"
@@ -54,8 +54,9 @@ BODY
 } > "${draft}"
 echo "KANTOKU_VERIFY_RESULT: passed"
 echo "KANTOKU_VERIFY_SUMMARY: list に alpha と beta が 1 行ずつ出た"
+exit 0
 FAKE
-chmod +x "${fake}/claude"
+chmod +x "${F}/claude"
 
 # 前のステップ（s1-c1）の準備: 見本を写し、s2-c2 を足して commit する。
 cp -R "${src}" "${w}" || { echo "NG: 見本の写しに失敗した"; exit 1; }
@@ -66,7 +67,7 @@ git init -q && git add -A \
   || { echo "NG: 試験台の git 準備に失敗した"; exit 1; }
 
 # このチェックの操作（claude は PATH の先頭の偽物が呼ばれる）。
-out="$(KANTOKU_STRONG_MODEL=claude PATH="${sp}:${fake}:${PATH}" kantoku watch --root . --once --scenario session-start --force --json 2>"${d}/err")"
+out="$(KANTOKU_STRONG_MODEL=claude PATH="${F}:${sp}:${PATH}" kantoku watch --root . --once --scenario session-start --force --json 2>"${d}/err")"
 code=$?
 json="$(printf '%s\n' "${out}" | grep '^{' | tail -n 1)"
 if [ -z "${json}" ]; then

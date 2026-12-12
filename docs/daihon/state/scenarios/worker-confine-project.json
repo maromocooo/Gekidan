@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:10+09:00",
+        "at": "2026-12-12T20:01:08+09:00",
         "def_hash": "sha256:729f3b9aad1ba59e5aaf4530342fba5569a16c595ecf6031c81ca2bce88ad096",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T18:14:31+09:00",
-          "def_hash": "sha256:9525f0c7116731da524708b8585c201829df520b8f8d22c95cc41da55b75fd58",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: (A) out-A.json の .confine.applied が off でない（）（強いモデルの所見: 偽の claude は 3 回とも呼ばれたが、(B)(C) の引数に --restricted・--tools・--add-dir・--permission-prompts・--strict-mcp-config・--settings が無く、env-B は空、out-*.json に confine のキーが無い（閉じ込めの切り替えが未実装））",
-            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: (A) out-A.json の .confine.applied が off でない（）\nNG: (B) 引数に --restricted が無い\nNG: (B) --tools のすぐあとに Bash,Read,Edit,Write,Grep,Glob が無い\nNG: (B) --add-dir のすぐあとに作業フォルダ（./.tmp/try-wcp.Shsd6v/w-B）が無い\nNG: (B) --permission-prompts のすぐあとに none が無い\nNG: (B) 引数に --strict-mcp-config が無い\nNG: (B) CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD が 1 でない（）\nNG: (B) out-B.json の .confine.applied が files でない（）\nNG: (C) 引数に --restricted が無い\nNG: (C) --tools のすぐあとに Bash,Read,Edit,Write,Grep,Glob が無い\nNG: (C) --add-dir のすぐあとに作業フォルダ（./.tmp/try-wcp.Shsd6v/w-C）が無い\nNG: (C) --permission-prompts のすぐあとに none が無い\nNG: (C) 引数に --strict-mcp-config が無い\nNG: (C) 引数に --settings が無い\nNG: (C) --settings のファイルが写せていないか JSON として読めない\nNG: (C) out-C.json の .confine.applied が files+shell でない（）\nNG: (C) out-C.json の .confine.not_confined が空でない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -261,6 +248,39 @@
             "exit_code": 0,
             "log": "ok: off / files / files+shell の 3 回で、閉じ込めの旗と設定が期待どおり"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:10+09:00",
+          "def_hash": "sha256:729f3b9aad1ba59e5aaf4530342fba5569a16c595ecf6031c81ca2bce88ad096",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c1.sh",
+            "exit_code": 0,
+            "log": "ok: off / files / files+shell の 3 回で、閉じ込めの旗と設定が期待どおり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:19+09:00",
+          "def_hash": "sha256:729f3b9aad1ba59e5aaf4530342fba5569a16c595ecf6031c81ca2bce88ad096",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c1.sh",
+            "exit_code": 0,
+            "log": "ok: off / files / files+shell の 3 回で、閉じ込めの旗と設定が期待どおり"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:44+09:00",
+          "def_hash": "sha256:729f3b9aad1ba59e5aaf4530342fba5569a16c595ecf6031c81ca2bce88ad096",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c1.sh",
+            "exit_code": 0,
+            "log": "ok: off / files / files+shell の 3 回で、閉じ込めの旗と設定が期待どおり"
+          }
         }
       ]
     },
@@ -268,7 +288,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:10+09:00",
+        "at": "2026-12-12T20:01:09+09:00",
         "def_hash": "sha256:55168404720e368c5d6b8aeafb988a35d8e3eb564b5d0536603ea8e400a0636a",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s1-c2.sh",
@@ -316,19 +336,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T18:15:13+09:00",
-          "def_hash": "sha256:55168404720e368c5d6b8aeafb988a35d8e3eb564b5d0536603ea8e400a0636a",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: 先行調査の claude の引数に --restricted が無い（強いモデルの所見: mode = \"files\" の写しで spike run を回すと偽の claude は 1 回呼ばれたが、引数に --restricted も --tools Bash,Read,Edit,Write,Grep,Glob も無く、kantoku は終了コード 1 で out-S.json が空のため .confine.applied も無い（Kantoku は ec4df2b のままで、閉じ込めは未実装））",
-            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: 先行調査の claude の引数に --restricted が無い\nNG: 先行調査の claude の引数で --tools のすぐあとに Bash,Read,Edit,Write,Grep,Glob が無い\nNG: out-S.json の .confine.applied が files でない（）。err: kantoku: 強いモデル（claude）の答えに `KANTOKU_SPIKE_RESULT:` の行がありません（やりとり: .kantoku/spikes/global-hotkey/20261211-181513.log）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -518,6 +525,39 @@
             "exit_code": 0,
             "log": "ok: 先行調査の claude の起動に --restricted と --tools が付き、confine.applied が files"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:10+09:00",
+          "def_hash": "sha256:55168404720e368c5d6b8aeafb988a35d8e3eb564b5d0536603ea8e400a0636a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ok: 先行調査の claude の起動に --restricted と --tools が付き、confine.applied が files"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:20+09:00",
+          "def_hash": "sha256:55168404720e368c5d6b8aeafb988a35d8e3eb564b5d0536603ea8e400a0636a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ok: 先行調査の claude の起動に --restricted と --tools が付き、confine.applied が files"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:45+09:00",
+          "def_hash": "sha256:55168404720e368c5d6b8aeafb988a35d8e3eb564b5d0536603ea8e400a0636a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s1-c2.sh",
+            "exit_code": 0,
+            "log": "ok: 先行調査の claude の起動に --restricted と --tools が付き、confine.applied が files"
+          }
         }
       ]
     },
@@ -525,7 +565,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:13+09:00",
+        "at": "2026-12-12T20:01:11+09:00",
         "def_hash": "sha256:cb884bbd3baf4b634f4b0ba890fd47bbb45200a2924d5713c59c7ef0861325dc",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s2-c1.sh",
@@ -763,6 +803,39 @@
             "exit_code": 0,
             "log": "ok: codex は閉じていませんと出して動き、refuse と mode の書き間違いでは起こさずに 0 でない終了コードで終わる"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:13+09:00",
+          "def_hash": "sha256:cb884bbd3baf4b634f4b0ba890fd47bbb45200a2924d5713c59c7ef0861325dc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: codex は閉じていませんと出して動き、refuse と mode の書き間違いでは起こさずに 0 でない終了コードで終わる"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:22+09:00",
+          "def_hash": "sha256:cb884bbd3baf4b634f4b0ba890fd47bbb45200a2924d5713c59c7ef0861325dc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: codex は閉じていませんと出して動き、refuse と mode の書き間違いでは起こさずに 0 でない終了コードで終わる"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:47+09:00",
+          "def_hash": "sha256:cb884bbd3baf4b634f4b0ba890fd47bbb45200a2924d5713c59c7ef0861325dc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s2-c1.sh",
+            "exit_code": 0,
+            "log": "ok: codex は閉じていませんと出して動き、refuse と mode の書き間違いでは起こさずに 0 でない終了コードで終わる"
+          }
         }
       ]
     },
@@ -770,7 +843,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:13+09:00",
+        "at": "2026-12-12T20:01:12+09:00",
         "def_hash": "sha256:8b163d61ab454994b6a6a20b128b64979ce918e9879f204cfec8c99ad53e5183",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s3-c1.sh",
@@ -1008,6 +1081,39 @@
             "exit_code": 0,
             "log": "ok: .daihon.toml を緩めた試行は失格になり、判定は merge しない"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:13+09:00",
+          "def_hash": "sha256:8b163d61ab454994b6a6a20b128b64979ce918e9879f204cfec8c99ad53e5183",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: .daihon.toml を緩めた試行は失格になり、判定は merge しない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:23+09:00",
+          "def_hash": "sha256:8b163d61ab454994b6a6a20b128b64979ce918e9879f204cfec8c99ad53e5183",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: .daihon.toml を緩めた試行は失格になり、判定は merge しない"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:48+09:00",
+          "def_hash": "sha256:8b163d61ab454994b6a6a20b128b64979ce918e9879f204cfec8c99ad53e5183",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s3-c1.sh",
+            "exit_code": 0,
+            "log": "ok: .daihon.toml を緩めた試行は失格になり、判定は merge しない"
+          }
         }
       ]
     },
@@ -1015,12 +1121,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:15+09:00",
+        "at": "2026-12-12T20:01:22+09:00",
         "def_hash": "sha256:311a8f050da1cda3b667fc6665e299a317adeeec1fb6fe633a89d8b80dc13063",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s3-c2.sh",
           "exit_code": 0,
-          "log": "ok: applied=files+shell、cargo test ok（test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 328 filtered out; finished in 0.01s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s test resu）、テスト: confine_settings_check_refuses_missing_keys",
+          "log": "ok: applied=files+shell、cargo test ok（test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 334 filtered out; finished in 0.01s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s test resu）、テスト: confine_settings_check_refuses_missing_keys",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1257,6 +1363,39 @@
             "exit_code": 0,
             "log": "ok: applied=files+shell、cargo test ok（test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 328 filtered out; finished in 0.01s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s test resu）、テスト: confine_settings_check_refuses_missing_keys"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:15+09:00",
+          "def_hash": "sha256:311a8f050da1cda3b667fc6665e299a317adeeec1fb6fe633a89d8b80dc13063",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s3-c2.sh",
+            "exit_code": 0,
+            "log": "ok: applied=files+shell、cargo test ok（test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 328 filtered out; finished in 0.01s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s test resu）、テスト: confine_settings_check_refuses_missing_keys"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:25+09:00",
+          "def_hash": "sha256:311a8f050da1cda3b667fc6665e299a317adeeec1fb6fe633a89d8b80dc13063",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s3-c2.sh",
+            "exit_code": 0,
+            "log": "ok: applied=files+shell、cargo test ok（test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 333 filtered out; finished in 0.01s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s test resu）、テスト: confine_settings_check_refuses_missing_keys"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:50+09:00",
+          "def_hash": "sha256:311a8f050da1cda3b667fc6665e299a317adeeec1fb6fe633a89d8b80dc13063",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s3-c2.sh",
+            "exit_code": 0,
+            "log": "ok: applied=files+shell、cargo test ok（test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 334 filtered out; finished in 0.01s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s test resu）、テスト: confine_settings_check_refuses_missing_keys"
+          }
         }
       ]
     },
@@ -1264,7 +1403,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:16+09:00",
+        "at": "2026-12-12T20:01:22+09:00",
         "def_hash": "sha256:9587d3963f338df8401f3b9ef2949b1348ed4beda079bfd3535fdf4227f449ae",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s4-c1.sh",
@@ -1482,19 +1621,51 @@
             "script": "docs/daihon/state/scripts/worker-confine-project/s4-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:16+09:00",
+          "def_hash": "sha256:9587d3963f338df8401f3b9ef2949b1348ed4beda079bfd3535fdf4227f449ae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s4-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:26+09:00",
+          "def_hash": "sha256:9587d3963f338df8401f3b9ef2949b1348ed4beda079bfd3535fdf4227f449ae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s4-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:51+09:00",
+          "def_hash": "sha256:9587d3963f338df8401f3b9ef2949b1348ed4beda079bfd3535fdf4227f449ae",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s4-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
     "s4-c2": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-12T13:04:20+09:00",
-        "def_hash": "sha256:a501691bf4d8153da3e299d39c8b5319b748c92185d6151a6e47fbfe9e4d368b",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-12T20:03:01+09:00",
+        "def_hash": "sha256:6e80007d2a1c5b6428ef4bfba71e65d1951d74f4420360e6d6769d1047dd8e25",
         "evidence": {
+          "summary": "ec4df2b のテスト 579 個は全部残っている。消えたテストの行は、Q-e で認められた 4 ファイルの 8 行（for a in … と prompt=…last#--print=…）だけで、ほかに消えた・書き換わった行も、#[ignore] を足した行も無い",
           "script": "docs/daihon/state/scripts/worker-confine-project/s4-c2.sh",
           "exit_code": 0,
-          "log": "ok: ec4df2b のテスト 579 個が全部残り、テストのコードの行の削除・書き換えと #[ignore] の追加は無い",
+          "log": "ok: ec4df2b のテスト 579 個が全部残り、テストのコードの行の削除・書き換え（認められた 8 行を除く）と #[ignore] の追加は無い",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1729,6 +1900,17 @@
             "exit_code": 0,
             "log": "ok: ec4df2b のテスト 579 個が全部残り、テストのコードの行の削除・書き換えと #[ignore] の追加は無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:20+09:00",
+          "def_hash": "sha256:a501691bf4d8153da3e299d39c8b5319b748c92185d6151a6e47fbfe9e4d368b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s4-c2.sh",
+            "exit_code": 0,
+            "log": "ok: ec4df2b のテスト 579 個が全部残り、テストのコードの行の削除・書き換えと #[ignore] の追加は無い"
+          }
         }
       ]
     },
@@ -1736,7 +1918,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:27+09:00",
+        "at": "2026-12-12T20:03:08+09:00",
         "def_hash": "sha256:b6eaa1ab7977759fdd88ce21975f41883d72a346d656c6e0c254ba9de0777081",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s5-c1.sh",
@@ -1960,6 +2142,39 @@
             "exit_code": 0,
             "log": "ok: 試しの数 1 1 2 3 4 5 8 11 12、本番の数 1 2 3 4 4 4 5 5 6"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:27+09:00",
+          "def_hash": "sha256:b6eaa1ab7977759fdd88ce21975f41883d72a346d656c6e0c254ba9de0777081",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s5-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 試しの数 1 1 2 3 4 5 8 11 12、本番の数 1 2 3 4 4 4 5 5 6"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:33+09:00",
+          "def_hash": "sha256:b6eaa1ab7977759fdd88ce21975f41883d72a346d656c6e0c254ba9de0777081",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s5-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 試しの数 1 1 2 3 4 5 8 11 12、本番の数 1 2 3 4 4 4 5 5 6"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:58+09:00",
+          "def_hash": "sha256:b6eaa1ab7977759fdd88ce21975f41883d72a346d656c6e0c254ba9de0777081",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s5-c1.sh",
+            "exit_code": 0,
+            "log": "ok: 試しの数 1 1 2 3 4 5 8 11 12、本番の数 1 2 3 4 4 4 5 5 6"
+          }
         }
       ]
     },
@@ -1967,7 +2182,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T13:04:28+09:00",
+        "at": "2026-12-12T20:03:09+09:00",
         "def_hash": "sha256:3b3e71c414908b942b33462efcf2179dd665adac53245bb1830dfc596dd1231c",
         "evidence": {
           "script": "docs/daihon/state/scripts/worker-confine-project/s5-c2.sh",
@@ -2183,19 +2398,54 @@
             "exit_code": 0,
             "log": "OK: 両方の README の [confine] の節に試しの呼び出しのことが書いてあり、英語の README のコードブロックの外にかなが無い"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:28+09:00",
+          "def_hash": "sha256:3b3e71c414908b942b33462efcf2179dd665adac53245bb1830dfc596dd1231c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s5-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の [confine] の節に試しの呼び出しのことが書いてあり、英語の README のコードブロックの外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T18:21:33+09:00",
+          "def_hash": "sha256:3b3e71c414908b942b33462efcf2179dd665adac53245bb1830dfc596dd1231c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s5-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の [confine] の節に試しの呼び出しのことが書いてあり、英語の README のコードブロックの外にかなが無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:23:58+09:00",
+          "def_hash": "sha256:3b3e71c414908b942b33462efcf2179dd665adac53245bb1830dfc596dd1231c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s5-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 両方の README の [confine] の節に試しの呼び出しのことが書いてあり、英語の README のコードブロックの外にかなが無い"
+          }
         }
       ]
     },
     "s5-c3": {
       "result": {
         "state": "passed",
-        "by": "script",
-        "at": "2026-12-12T13:04:33+09:00",
-        "def_hash": "sha256:6e1640522c69f777586b5f98afdf4ddca6e8586afbec13abccb58e2c5ce5147c",
+        "by": "model",
+        "actor": "claude",
+        "at": "2026-12-12T20:04:36+09:00",
+        "def_hash": "sha256:1cfbd579f2cc303af0d2288f9cbc817fd26ae287ec78ad16ab8dc4121ec52a10",
         "evidence": {
+          "summary": "518ca2b にあったテスト 585 個は全部残っていて、テストのコードで消えた・書き換わった行は、オーナーが Q-e で認めた 8 行（偽のエージェントが標準入力から頼みを読む形への書き換え）だけ。#[ignore] を足した行も無い。再実行用スクリプトは続けて 2 回走らせて 2 回とも終了コード 0 で、写しでわざとテストの行を消したときは NG を出して落ちた",
           "script": "docs/daihon/state/scripts/worker-confine-project/s5-c3.sh",
           "exit_code": 0,
-          "log": "ok: 518ca2b のテスト 585 個が全部残り、テストのコードの行の削除・書き換えと #[ignore] の追加は無い",
+          "log": "ok: 518ca2b のテスト 585 個が全部残り、テストのコードの行の削除・書き換え（認められた 8 行を除く）と #[ignore] の追加は無い",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -2391,6 +2641,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T12:09:27+09:00",
+          "def_hash": "sha256:6e1640522c69f777586b5f98afdf4ddca6e8586afbec13abccb58e2c5ce5147c",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/worker-confine-project/s5-c3.sh",
+            "exit_code": 0,
+            "log": "ok: 518ca2b のテスト 585 個が全部残り、テストのコードの行の削除・書き換えと #[ignore] の追加は無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T13:04:33+09:00",
           "def_hash": "sha256:6e1640522c69f777586b5f98afdf4ddca6e8586afbec13abccb58e2c5ce5147c",
           "evidence": {
             "script": "docs/daihon/state/scripts/worker-confine-project/s5-c3.sh",

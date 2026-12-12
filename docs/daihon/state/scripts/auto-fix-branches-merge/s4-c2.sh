@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # daihon-check: auto-fix-branches-merge/s4-c2
-# def-hash: sha256:c82bf5667aeb81e35c855813e5b4f14a6c0e7cd258153fe9bf1b122cbe3350bd
+# def-hash: sha256:81e0c8fb7a66ac2bc9e89b2ab53945bab44a573ba042055b9ae46f7199be4474
 #
 # Kantoku の 2f6e6a0 にあったテストのコードを、今のものと比べる。
 # - git -C Kantoku diff 2f6e6a0 -- crates の消えた行のうち、テストのコードの行
 #   （tests/ の下の .rs、#[cfg(test)] の付いた mod の中、#[test] の付いた関数の中。2f6e6a0 のファイルで決める）が無い
+#   ただし kantoku-prompt-not-arg の Q-e で認めた 8 行（決めたファイルで決めた中身の消えた行。各ファイルで 1 回ずつ）は数えない
 # - 2f6e6a0 の各ファイルの #[test] の関数の名前が、今の同じファイルに全部残っている
 # - 差分に #[ignore] を足した行が無い
 set -u
@@ -221,6 +222,18 @@ my $diff = run_git('diff', '-U0', '--no-renames', '--no-ext-diff', '--no-color',
 my ($oldp, $newp) = ('', '');
 my ($ro, $rn, $on, $nn) = (0, 0, 0, 0);
 my ($removed_test, $added_ignore) = (0, 0);
+# オーナーが Q-e で認めた、偽のエージェントが頼みを読む 8 行（前後の空白を除いて比べ、各ファイルで 1 回だけ数えない）
+my %allow;
+for my $f ('crates/kantoku-core/tests/common/e2e.rs',
+           'crates/kantoku-core/tests/parallel_parts.rs',
+           'crates/kantoku-core/tests/clarify_and_notify.rs') {
+  $allow{$f} = { 'for a in "$@"; do last="$a"; done' => 1,
+                 'prompt="${{last#--print=}}"' => 1 };
+}
+$allow{'crates/kantoku-core/tests/phase1_capabilities.rs'} = {
+  'let worker_script = r##"for a in "$@"; do last="$a"; done' => 1,
+  'prompt="${last#--print=}"' => 1 };
+my $allowed_used = 0;
 for my $l (split /\n/, $diff) {
   if ($ro > 0 || $rn > 0) {
     my $k = substr($l, 0, 1);
@@ -228,6 +241,16 @@ for my $l (split /\n/, $diff) {
       if ($oldp =~ /\.rs$/) {
         my $hit = is_tests_file($oldp);
         if (!$hit) { my ($ln) = old_info($oldp); $hit = $ln->{$on}; }
+        if ($hit) {
+          my $t = substr($l, 1);
+          $t =~ s/^\s+//;
+          $t =~ s/\s+$//;
+          if (exists $allow{$oldp} && $allow{$oldp}{$t}) {
+            $allow{$oldp}{$t}--;
+            $allowed_used++;
+            $hit = 0;
+          }
+        }
         if ($hit) {
           $removed_test++;
           push @msgs, "テストのコードの行が消えた・書き換わった: $oldp:$on" if $removed_test <= 5;
@@ -283,7 +306,7 @@ if ($removed_test > 0 || $added_ignore > 0 || $missing > 0) {
   print 'NG: ' . $sum . '（' . join(' / ', @msgs) . "）\n";
   exit 1;
 }
-print "OK: $base のテスト $oldcount 件の名前が全部残り、テストの行の削除・書き換えと #[ignore] の追加は無い\n";
+print "OK: $base のテスト $oldcount 件の名前が全部残り、テストの行の削除・書き換え（認めた $allowed_used 行を除く）と #[ignore] の追加は無い\n";
 exit 0;
 PERL
 
