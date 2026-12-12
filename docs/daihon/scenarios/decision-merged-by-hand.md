@@ -22,7 +22,7 @@ id: decision-merged-by-hand
   - title: 判断待ちのブランチを手で dev に入れると、デーモンがそれに気づいて判断待ちを外す
 
 ### Step 2: 仕分けて消えたカードの判断待ちを外せる
-- [auto] s2-c1: リポジトリのルートで s1-c1 と同じ準備と流れで判断待ちを置かせ、`F=$(kantoku daemon status --json | jq -r '.auto_fix.repos[0].decisions[0].finding')` を控える。写しの `daihon/triage.md` の末尾に ``- `<F の値>` [declined]: 試しの仕分け`` の 1 行を足し（無ければ作る）、`sleep 3` のあと `kantoku daemon status --json > "$T/st1.json"` と `kantoku daemon status > "$T/st1.txt"` を実行する。続けて `$T/w` で `kantoku auto-fix --release session-handoff > "$T/rel.txt"; echo "exit=$?" >> "$T/rel.txt"` を実行し、`$T/calls` が 2 行になるまで（最大 30 秒）待って、デーモンを止める → `st1.json` の `.auto_fix.repos[0].decisions[0].triaged` が `true`。`st1.txt` に、`session-handoff` と `kantoku auto-fix --release session-handoff` を含む行がある。`rel.txt` に `exit=0` と `判断待ちを外しました` と `auto-fix/session-handoff` がある。`$T/calls` が 30 秒のうちに 2 行になる（また回った）。`git rev-parse --verify -q auto-fix/session-handoff` が成功する（ブランチは残っている）
+- [auto] s2-c1: リポジトリのルートで s1-c1 と同じ準備と流れで判断待ちを置かせ、`F=$(kantoku daemon status --json | jq -r '.auto_fix.repos[0].decisions[0].finding')` を控える。写しの `daihon/triage.md` の末尾に ``- `<F の値>` [declined]: 試しの仕分け`` の 1 行を足し（無ければ作る）、`$T/w` で `git add daihon/triage.md` と `git -c user.name=t -c user.email=t@example.invalid commit -q -m 試しの仕分け` を打って commit する（Sakka が仕分けを書いて commit する、ふだんの流れに見立てる。commit していない変更があるとデーモンは `dirty` で待つため）。`sleep 3` のあと `kantoku daemon status --json > "$T/st1.json"` と `kantoku daemon status > "$T/st1.txt"` を実行する。続けて `$T/w` で `kantoku auto-fix --release session-handoff > "$T/rel.txt"; echo "exit=$?" >> "$T/rel.txt"` を実行し、`$T/calls` が 2 行になるまで（最大 30 秒）待って、デーモンを止める → `st1.json` の `.auto_fix.repos[0].decisions[0].triaged` が `true`。`st1.txt` に、`session-handoff` と `kantoku auto-fix --release session-handoff` を含む行がある。`rel.txt` に `exit=0` と `判断待ちを外しました` と `auto-fix/session-handoff` がある。`$T/calls` が 30 秒のうちに 2 行になる（また回った）。`git rev-parse --verify -q auto-fix/session-handoff` が成功する（ブランチは残っている）
   - covers: r2, r3
   - title: 仕分けてカードが消えた判断待ちは、様子に出て、止めを外すコマンドで外れる
 
@@ -39,10 +39,12 @@ id: decision-merged-by-hand
 - **事実**（Sakka が Kantoku のコードを読んで確かめたもの）: デーモンは、判断待ちのブランチが `dev` に入ったかを確かめていない。判断待ちを外すのは、ページで選ばれた記録（`from` が `human` で `answers` と `choice` のある発見）を読んだときだけ。`kantoku auto-fix --release` は、入れられずに終わった回と止めを戻すが、判断待ちには触らない。ページのカードは、選んだ記録か `triage.md` の仕分けがあると出なくなる（Daihon の `choice.rs`）。
 - **仕分けた判断待ちの扱い**（r2・r3）: デーモンが仕分けを見て自分で何かを選ぶ形にはせず、様子に出して、オーナー（かとりまとめ役）が `--release` で外す形にした（聞きたかったこと Q-8）。仕分けの `declined`・`applied` は Sakka が台本をどう扱ったかの記録で、直しを入れるかの答えではないため。`--release` は目印 `DAIHON_AGENT` のある所からは今までどおり断る（daemon-auto-fix の r15）。
 - **手で入れたときの扱い**（r1）: `merged` として扱うので、行は順番待ちの決まり（daemon-auto-fix）どおりに外れるか残る。チェックは、デーモンが git を書き換えず、また回さないことを見る。
-- **確かめ方**: daemon-auto-merge の s2-c1 の準備で判断待ちを作り、s1-c1 は写しの中で人が手で merge したことに、s2-c1 は写しの `triage.md` に仕分けの 1 行を足したことに見立てる（一時フォルダの写しの中の試験の準備。台本の書き手の決まりには当たらない）。どちらも、ほかのチェックと同じく目印 `DAIHON_AGENT` があると `kantoku auto-fix --enable` が断られるので、再実行用スクリプトは目印があるときは 77 で抜ける形になる（前からある daemon のチェックと同じ）。
-- **直す前のコードで落ちるか**（オーナーの決まり）: s1-c1 は、直す前は判断待ちが外れない（`decisions` が空にならない）ので落ちる。s2-c1 は、直す前は `triaged` が無く、`--release` が判断待ちを外さない（また回らない）ので落ちる。s3-c1 は、直す前の README に語が無いので落ちる。s3-c2 は**守りのチェック**で、直す前でも通る。
+- **確かめ方**: daemon-auto-merge の s2-c1 の準備で判断待ちを作り、s1-c1 は写しの中で人が手で merge したことに、s2-c1 は写しの `triage.md` に仕分けの 1 行を足して commit したことに見立てる（一時フォルダの写しの中の試験の準備。台本の書き手の決まりには当たらない）。どちらも、ほかのチェックと同じく目印 `DAIHON_AGENT` があると `kantoku auto-fix --enable` が断られるので、再実行用スクリプトは目印があるときは 77 で抜ける形になる（前からある daemon のチェックと同じ）。
+- **直す前のコードで落ちるか**（オーナーの決まり）: s1-c1 は、直す前は判断待ちが外れない（`decisions` が空にならない）ので落ちる。s2-c1 は、直す前は `triaged` が無く、`--release` が判断待ちを外さない（仕分けの 1 行を commit したあとで `dirty` の待ちは無くても、また回らない）ので落ちる。s3-c1 は、直す前の README に語が無いので落ちる。s3-c2 は**守りのチェック**で、直す前でも通る。
 - **リスクフラグ**（Sakka が条件に 1 つずつ当てた）: どれにも当たらない（1 台の機械の中で、デーモンと git の振る舞い。ページの見た目は変えないので 2 台をまたがない）。先行調査は作らない。
+- **仕分けの 1 行の commit**（2026-12-12。発見 `f-20261212-decision-merged-by-hand-stuck-1` の仕分け）: s2-c1 は写しの `triage.md` を書き換えたまま commit していなかったので、前からある決まり（commit していない変更があればデーモンは `dirty` で待つ。台本の `state/`・`.kantoku/`・`.daihon/` だけは数えない）どおりにデーモンが待ち、`--release` のあとも回らなかった。決まりは変えず、チェックの中で足した 1 行を commit してから先へ進む形にした（ふだんは Sakka が仕分けを書いて commit する）。見ることは変えていない。s1-c1 は `git merge` で commit するので同じ当たり方は無い。
 - 別のプロジェクトの中身は書いていない。
 
 ## 変更の要約
 - 2026-12-12: 手で入れた判断待ちをデーモンが外し、仕分けた判断待ちを止めを外すコマンドで外す確かめを書いた
+- 2026-12-12: 仕分けた判断待ちの確かめで、足した仕分けの 1 行を commit してから進むようにした
