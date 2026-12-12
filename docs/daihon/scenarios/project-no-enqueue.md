@@ -38,7 +38,7 @@ id: project-no-enqueue
   - title: 入れないプロジェクトでは、預かった頼みが書かれても行は入らない
 
 ### Step 3: 断るときと、ほかの登録で消えないこと
-- [auto] s3-c1: s1-c1 と同じく `GEKIDAN_INSIDE_RUN` を確かめ、空でなければ印を外さずに終了コード 77 で終わる。空のときだけ、準備 G をして `cp "$GEKIDAN_HOME/projects.json" "$D/p0.json"` で控える。次の 4 つを、それぞれ出力と標準エラーを 1 つのファイルに、終了コードを `echo "exit=$?"` で控えて実行する: (A) `"$G" project set nope --enqueue review`、(B) `"$G" project set app --enqueue later`、(C) `"$G" project set app`、(D) `GEKIDAN_INSIDE_RUN=kantoku-fix "$G" project set app --enqueue review`。`cp "$GEKIDAN_HOME/projects.json" "$D/p1.json"` で控えてから、(E) `DAIHON_AGENT=t "$G" project set app --enqueue review` を実行し、`mkdir "$D/other" && "$G" project add "$D/other" --name other` のあと `"$G" project list --json > "$D/list.json"` を実行する → (A)・(B)・(C) は `exit=2` で、(A) の出力に `nope`、(B) の出力に `later` と `now`・`review`・`default` がある。(D) は 0 でない終了コードで、出力に `GEKIDAN_INSIDE_RUN` がある。`p1.json` が `p0.json` と同じ（(A)〜(D) は何も変えていない）。(E) は `exit=0`。`list.json` の `app` の要素の `.enqueue` が `review`（ほかのプロジェクトを登録しても消えない）で、`other` の要素の `.enqueue` が `null`
+- [auto] s3-c1: s1-c1 と同じく `GEKIDAN_INSIDE_RUN` を確かめ、空でなければ印を外さずに終了コード 77 で終わる。空のときだけ、リポジトリのルートで gekidan-ask の s1-c1 の準備 G（gekidan は自分用の置き場 `.tmp/gekidan-target` でビルドする）をして `cp "$GEKIDAN_HOME/projects.json" "$D/p0.json"` で控える。次の 4 つを、それぞれ出力と標準エラーを 1 つのファイルに、終了コードを `echo "exit=$?"` で控えて実行する: (A) `"$G" project set nope --enqueue review`、(B) `"$G" project set app --enqueue later`、(C) `"$G" project set app`、(D) `GEKIDAN_INSIDE_RUN=kantoku-fix "$G" project set app --enqueue review`。`cp "$GEKIDAN_HOME/projects.json" "$D/p1.json"` で控えてから、(E) `DAIHON_AGENT=t "$G" project set app --enqueue review` を実行し、`mkdir "$D/other" && "$G" project add "$D/other" --name other` のあと `"$G" project list --json > "$D/list.json"` を実行する → (A)・(B)・(C) は `exit=2` で、(A) の出力に `nope`、(B) の出力に `later` と `now`・`review`・`default` がある。(D) は 0 でない終了コードで、出力に `GEKIDAN_INSIDE_RUN` がある。`p1.json` が `p0.json` と同じ（(A)〜(D) は何も変えていない）。(E) は `exit=0`。`list.json` の `app` の要素の `.enqueue` が `review`（ほかのプロジェクトを登録しても消えない）で、`other` の要素の `.enqueue` が `null`
   - covers: r1, r6
   - title: 無い名前や値、中から呼ばれたときは何も変えずに断り、設定はほかの登録で消えない
 
@@ -60,7 +60,9 @@ id: project-no-enqueue
 - **作る順**: 入口だけを直す。gekidan-cancel（通った）と同じファイル（待つ役・預かり）に触るので、after で縛った。enqueue-when-ready と gekidan-ask-hold（どちらも通った）にも縛った（待つ役と預かりの上に乗せるため）。
 - 別のプロジェクトの名前と中身は書いていない。
 - **s4-c1 の当て方**（2026-12-12 の 11 時台。発見 `f-20261212-project-no-enqueue-stuck-1` の仕分け。とりまとめ役の頼み）: 見張りが作ったスクリプトの perl に `use utf8` が無く、日本語の語がバイトのままで、文字として読んだ README に当たらなかった（worker-confine-project の s5-c2 と同じ当たり方）。チェックの操作に文字どうしで当てることを足し、日本語の README で当てる語（「プロジェクトの設定」「先に効」）を決めた（Sakka の判断）。見ることは変えていない。
+- **s3-c1 のビルドの置き場**（2026-12-12 の 12 時台。とりまとめ役の頼み）: 台本全体の見張り直しで、守りのチェック own-check-gekidan-target の s1-c1 に「準備を呼ぶが、自分用の置き場でビルドすることが書いていない」と当たった（gekidan-cancel の s3-c1 と同じ当たり方）。s1-c1・s4-c1 と同じく、自分用の置き場 `.tmp/gekidan-target` でビルドすると書いた。準備 G を呼ぶチェックの行は、ほかに s1-c1・s4-c1 だけで、どちらもすでにその書き方。見ることは変えていない。
 
 ## 変更の要約
 - 2026-12-12: プロジェクトごとに入口が順番待ちに入れない設定を選ぶ確かめを書いた
 - 2026-12-12: README の効く順の確かめで、日本語の語を文字どうしで当て、当てる語を決めた
+- 2026-12-12: 設定の誤りを断る確かめで、gekidan を自分用の置き場でビルドすると書いた
