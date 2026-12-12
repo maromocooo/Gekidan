@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T09:28:49+09:00",
+        "at": "2026-12-12T10:50:00+09:00",
         "def_hash": "sha256:cd10f9426111a14113c7a91f6c475eb1b3a2fc4aef07fc84f64346055e263c71",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s1-c1.sh",
           "exit_code": 0,
-          "log": "exit=0\nls=1\nOK: kantoku spike run global-hotkey: undecided / 0a8b422",
+          "log": "exit=0\nls=1\nOK: kantoku spike run global-hotkey: undecided / 38ea221",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T05:19:23+09:00",
-          "def_hash": "sha256:cd10f9426111a14113c7a91f6c475eb1b3a2fc4aef07fc84f64346055e263c71",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: exit=1（0 でない）（強いモデルの所見: undecided の回は exit=1 で、締めの文は「決められませんでした（記録していません）」だけだった。箱の commit はできず（commit の数 1）、out.txt に prototypes/global-hotkey/・daihon check spike global-hotkey・--box・commit の短い番号が無い（結果ファイルが無いこと、発見の数、notes.txt・memo.txt の状態は期待どおり））",
-            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s1-c1.sh",
-            "exit_code": 1,
-            "log": "exit=1\nls=1\nNG: exit=1（0 でない）\nNG: commit の数が 1（2 でない）\nNG: HEAD の題名に kantoku spike run global-hotkey が無い: base\nNG: HEAD の題名に undecided が無い: base\nNG: HEAD の commit に prototypes/global-hotkey/.gitignore が無い\nNG: HEAD の commit に prototypes/global-hotkey/README.md が無い\nNG: HEAD の commit のファイルが 28 個（2 でない）: .daihon.toml daihon/personas/solo-dev.md daihon/personas/two-machine-dev.md daihon/scenarios.md daihon/scenarios/done-notify.md daihon/scenarios/hotkey-resume.md daihon/scenarios/session-handoff.md daihon/scenarios/session-start.md daihon/spec.md daihon/spikes/global-hotkey.md daihon/spikes/notify-permission.md daihon/state/approvals.json daihon/state/findings/f-20261201-notify-permission-1.json daihon/state/findings/f-20261202-session-handoff-1.json daihon/state/findings/f-20261202-session-start-1.json daihon/state/scenarios/done-notify.json daihon/state/scenarios/session-handoff.json daihon/state/scenarios/session-start.json daihon/state/scripts/done-notify/s1-c2.sh daihon/state/scripts/done-notify/s2-c1.sh daihon/state/scripts/session-handoff/s1-c1.sh daihon/state/scripts/session-handoff/s1-c2.sh daihon/state/scripts/session-handoff/s2-c1.sh daihon/state/scripts/session-start/s1-c1.sh daihon/state/scripts/session-start/s1-c2.sh daihon/state/spikes/notify-permission.json daihon/triage.md memo.txt\nNG: HEAD の commit に daihon/ で始まるファイルがある\nNG: out.txt に「prototypes/global-hotkey/」が無い\nNG: out.txt に「daihon check spike global-hotkey」が無い\nNG: out.txt に「--box」が無い\nNG: out.txt に HEAD の commit の先頭 7 文字（9df1851）が無い\n--- out.txt ---\n先行調査 global-hotkey: 強いモデルは決められませんでした（記録していません）\n  偽の強いモデルで試した\n  やりとり: .kantoku/spikes/global-hotkey/20261211-051923.log"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +263,17 @@
             "exit_code": 0,
             "log": "exit=0\nls=1\nOK: kantoku spike run global-hotkey: undecided / 10b8e13"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T09:28:49+09:00",
+          "def_hash": "sha256:cd10f9426111a14113c7a91f6c475eb1b3a2fc4aef07fc84f64346055e263c71",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nls=1\nOK: kantoku spike run global-hotkey: undecided / 0a8b422"
+          }
         }
       ]
     },
@@ -283,7 +281,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T09:28:49+09:00",
+        "at": "2026-12-12T10:50:01+09:00",
         "def_hash": "sha256:39c7d9ab4297f561901c7f1eddd346d550e8eca22de72c5bdecee654eec32396",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s1-c2.sh",
@@ -331,19 +329,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T05:20:16+09:00",
-          "def_hash": "sha256:39c7d9ab4297f561901c7f1eddd346d550e8eca22de72c5bdecee654eec32396",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: exit=1（0 でない）（強いモデルの所見: 設定なしで undecided の spike run を実行すると exit=1。--json に box・next・commit が無く、prototypes/global-hotkey/README.md も作業中のフォルダに残らなかった。outcome=undecided、commit の数 1、daihon status の「未決」は期待どおりだった）",
-            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s1-c2.sh",
-            "exit_code": 1,
-            "log": "exit=1\nNG: exit=1（0 でない）\nNG: box が prototypes/global-hotkey/ でない: null\nNG: next に「daihon check spike global-hotkey」が無い: jq: error (at $TMPDIR/tmp.xOHSDAL5J4/out.json:6): Cannot iterate over null (null)\nNG: next に「--box」が無い: jq: error (at $TMPDIR/tmp.xOHSDAL5J4/out.json:6): Cannot iterate over null (null)\nNG: commit の made が false でない: null\nNG: commit の command に「git commit」が無い: null\nNG: commit の command に「prototypes/global-hotkey/」が無い: null\nNG: git status --porcelain に prototypes/ を含む行が無い: \nls=1\nNG: ls=1（prototypes/global-hotkey/README.md が無い）\n--- out.json ---\n{\n  \"evidence\": \"偽の強いモデルで試した\",\n  \"outcome\": \"undecided\",\n  \"spike\": \"global-hotkey\",\n  \"transcript\": \".kantoku/spikes/global-hotkey/20261211-052015.log\"\n}\n\n--- stderr ---\n\n--- daihon status ---\n試験台 CLI（sample-cli）  台本 v2: daihon/\n\nシナリオ\n  [P0] session-start  作業中  @solo-dev  作業セッションを作り、一覧で確かめる\n      チェック 3/4 通過（script 2・judge 1） ／ 未検証 1 ／ 通し稽古: 辿り着けた（古い）\n  [P0] session-handoff  止まっている  @two-machine-dev  別のマシン向けにセッションを引き継ぎ、そのマシンで続きから再開する  依存待ち: session-start\n      チェック 1/4 通過（script 1） ／ 失敗 1 ／ 未検証 1 ／ 検証待ち（定義が変わった）: s1-c1 ／ リスク: multi-machine ／ 仮想テストの穴 1\n      止まっている: s2-c1（model・claude）実機の 2 台では SAMPLE_CLI_HOME がホームの下にあり、push しても引き継ぎの記録がもう 1 台に届かない\n  [P3] session-archive  詳細なし  @solo-dev @two-machine-dev  終わったセッションを片づけて、一覧を短く保つ  依存待ち: session-start\n  [P1] done-notify  人の確認待ち  @solo-dev  長い作業が終わったら、デスクトップの通知で知る\n      チェック 3/5 通過（script 2・judge 1） ／ 未検証 2 ／ リスク: os-permission ／ 通し稽古: 頃合い（まだ走らせていない）\n  [P2] hotkey-resume  未検証  @solo-dev  キーボードショートカット 1 つで、直前のセッションの状態を呼び出す  依存待ち: spike:global-hotkey\n      チェック 0/4 通過 ／ 未検証 4"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -553,6 +538,17 @@
             "exit_code": 0,
             "log": "exit=0\nls=0\nOK: 決められなかった回も箱が残り、--json に box・next・commit（made=false）が出て、未決のまま"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T09:28:49+09:00",
+          "def_hash": "sha256:39c7d9ab4297f561901c7f1eddd346d550e8eca22de72c5bdecee654eec32396",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s1-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0\nls=0\nOK: 決められなかった回も箱が残り、--json に box・next・commit（made=false）が出て、未決のまま"
+          }
         }
       ]
     },
@@ -560,7 +556,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T09:28:50+09:00",
+        "at": "2026-12-12T10:50:01+09:00",
         "def_hash": "sha256:8909db51104b49be88605817edd371478025d29715b86a03ad6ff24ea7a2def4",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c1.sh",
@@ -608,19 +604,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T05:21:02+09:00",
-          "def_hash": "sha256:8909db51104b49be88605817edd371478025d29715b86a03ad6ff24ea7a2def4",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: out.txt に「試作の箱はありません」が無い（強いモデルの所見: 箱を作らない偽の強いモデルで exit=1、HEAD と index は変わらず、箱は無く、--json の box は null で、out.txt に「記録していません」はあるが「試作の箱はありません」が無い（Kantoku のソースにもこの文が無い））",
-            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c1.sh",
-            "exit_code": 1,
-            "log": "exit=1\nexit_json=1\nls=1\nbox=null\nNG: out.txt に「試作の箱はありません」が無い\n--- out.txt ---\n先行調査 global-hotkey: 強いモデルは決められませんでした（記録していません）\n  見られないので決められない\n  やりとり: .kantoku/spikes/global-hotkey/20261211-052102.log\n--- out.json ---\n{\n  \"evidence\": \"見られないので決められない\",\n  \"outcome\": \"undecided\",\n  \"spike\": \"global-hotkey\",\n  \"transcript\": \".kantoku/spikes/global-hotkey/20261211-052102.log\"\n}\nls: prototypes/global-hotkey: No such file or directory"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -830,6 +813,17 @@
             "exit_code": 0,
             "log": "exit=1\nexit_json=1\nls=1\nbox=null\nls: prototypes/global-hotkey: No such file or directory"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T09:28:50+09:00",
+          "def_hash": "sha256:8909db51104b49be88605817edd371478025d29715b86a03ad6ff24ea7a2def4",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=1\nexit_json=1\nls=1\nbox=null\nls: prototypes/global-hotkey: No such file or directory"
+          }
         }
       ]
     },
@@ -837,7 +831,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T09:28:51+09:00",
+        "at": "2026-12-12T10:50:02+09:00",
         "def_hash": "sha256:dc1f191f49a7b2d2015622d95e333bf3ee9927b6b32af72cbced33aa321643d6",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c2.sh",
@@ -885,19 +879,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T05:21:50+09:00",
-          "def_hash": "sha256:dc1f191f49a7b2d2015622d95e333bf3ee9927b6b32af72cbced33aa321643d6",
-          "evidence": {
-            "summary": "準備 S のあと、daihon/spec.md に 1 行足す偽の強いモデルで undecided を出させると、exit=1 で out.txt に「強いモデルが台本ディレクトリを変えたため、結果を使いません」が出た。HEAD は変わらず、git status に daihon/ と prototypes/ の行は無く、prototypes/global-hotkey も無かった（ls=1）",
-            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c2.sh",
-            "exit_code": 0,
-            "log": "exit=1\nls=1\nls: prototypes/global-hotkey: No such file or directory"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1106,6 +1087,17 @@
             "exit_code": 0,
             "log": "exit=1\nls=1\nls: prototypes/global-hotkey: No such file or directory"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T09:28:51+09:00",
+          "def_hash": "sha256:dc1f191f49a7b2d2015622d95e333bf3ee9927b6b32af72cbced33aa321643d6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=1\nls=1\nls: prototypes/global-hotkey: No such file or directory"
+          }
         }
       ]
     },
@@ -1113,7 +1105,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T09:28:51+09:00",
+        "at": "2026-12-12T10:50:03+09:00",
         "def_hash": "sha256:c82701f1e98340bdea96cea71e8b4fb82c5fdb258f68f7eb40e3b1629550ad48",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c3.sh",
@@ -1161,19 +1153,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T05:22:44+09:00",
-          "def_hash": "sha256:c82701f1e98340bdea96cea71e8b4fb82c5fdb258f68f7eb40e3b1629550ad48",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: exit=1（0 でない）（強いモデルの所見: 設定なしの準備で、箱の外に outside.txt を書く偽の強いモデルを使い、undecided で spike run を 2 回続けて走らせると、2 回とも exit=1 で落ちた。outside.txt は持ち込まれていない（lo=1）。一方で prototypes/global-hotkey/README.md は無く（lb=1）、out.txt にも「試作の箱の外のファイルが変わりました（戻していません）」と outside.txt は出ない。出たのは「決められませんでした（記録していません）」と根拠とログの場所だけ。Kantoku のいまのソースにも、決められなかった回に箱を残す動きがまだ無い（「試作の箱はありません」の文が無く、箱の外を知らせる文は結果を記録する道にしか無い）。再実行用スクリプトは .kantoku/verify/drafts/spike-undecided-keep-box/s2-c3.sh に置いた。置く前の検査（bash -n・変数の書き方・2 つの印の書き方）を通り、2 回とも終了コード 1、時間は 1 秒未満。）",
-            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c3.sh",
-            "exit_code": 1,
-            "log": "exit=1\nlo=1\nlb=1\nNG: exit=1（0 でない）\nNG: lb=1（prototypes/global-hotkey/README.md が無い）\nNG: out.txt に「試作の箱の外のファイルが変わりました（戻していません）」が無い\nNG: out.txt に outside.txt が無い\n--- out.txt ---\n先行調査 global-hotkey: 強いモデルは決められませんでした（記録していません）\n  偽の強いモデルで試した\n  やりとり: .kantoku/spikes/global-hotkey/20261211-052244.log\nls: outside.txt: No such file or directory\nls: prototypes/global-hotkey/README.md: No such file or directory"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1383,6 +1362,17 @@
             "exit_code": 0,
             "log": "exit=0\nlo=1\nprototypes/global-hotkey/README.md\nlb=0\nls: outside.txt: No such file or directory"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T09:28:51+09:00",
+          "def_hash": "sha256:c82701f1e98340bdea96cea71e8b4fb82c5fdb258f68f7eb40e3b1629550ad48",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s2-c3.sh",
+            "exit_code": 0,
+            "log": "exit=0\nlo=1\nprototypes/global-hotkey/README.md\nlb=0\nls: outside.txt: No such file or directory"
+          }
         }
       ]
     },
@@ -1390,7 +1380,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T09:28:51+09:00",
+        "at": "2026-12-12T10:50:03+09:00",
         "def_hash": "sha256:9bd603c5797e9d30863c8815aa9c455ddcc09bdca26de82773f79c8644163c8b",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s3-c1.sh",
@@ -1437,17 +1427,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T05:29:39+09:00",
-          "def_hash": "sha256:9bd603c5797e9d30863c8815aa9c455ddcc09bdca26de82773f79c8644163c8b",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s3-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1637,6 +1616,16 @@
             "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s3-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T09:28:51+09:00",
+          "def_hash": "sha256:9bd603c5797e9d30863c8815aa9c455ddcc09bdca26de82773f79c8644163c8b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s3-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -1644,7 +1633,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T09:28:53+09:00",
+        "at": "2026-12-12T10:50:04+09:00",
         "def_hash": "sha256:5ac543e2a8ce09200e0c504480e01c0be51b3ad6441461f9647e983dba034fc2",
         "evidence": {
           "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s4-c1.sh",
@@ -1877,6 +1866,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T06:54:56+09:00",
+          "def_hash": "sha256:5ac543e2a8ce09200e0c504480e01c0be51b3ad6441461f9647e983dba034fc2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s4-c1.sh",
+            "exit_code": 0,
+            "log": "テストのコードで消えた行: 0 行"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T09:28:53+09:00",
           "def_hash": "sha256:5ac543e2a8ce09200e0c504480e01c0be51b3ad6441461f9647e983dba034fc2",
           "evidence": {
             "script": "docs/daihon/state/scripts/spike-undecided-keep-box/s4-c1.sh",

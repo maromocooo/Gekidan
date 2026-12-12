@@ -1,0 +1,18 @@
+{
+  "daihon": 2,
+  "id": "f-20261212-decision-merged-by-hand-stuck-1",
+  "at": "2026-12-12T10:03:29.956+09:00",
+  "from": "watcher",
+  "kind": "stuck",
+  "summary": "止まっている: 手で dev に入れた直しや、仕分けてページから消えた判断待ちを、デーモンが自分で外す（開発役が原因を台本の側と報告した: 手で dev に入れた判断待ちをデーモンが外して merged_by_hand を 1 回知らせること、仕分けた判断待ちの triaged と status の外すコマンドの行、--release で判断待ちを外すこと、両方の README…。食い違うチェック: s2-c1）",
+  "detail": "■ 止まっている: 手で dev に入れた直しや、仕分けてページから消えた判断待ちを、デーモンが自分で外す（decision-merged-by-hand）\n  きっかけ: 修正ループの開発役が、原因を台本の側（チェックの定義・再実行用スクリプト・試験台の原本と製品の食い違い）と報告したので、残りの試行を回さずに止めた（試行 1/3。見張り直していない。食い違うチェック: s2-c1）。台本の側かどうかを Sakka が仕分ける\n  落ちているチェック:\n    - 開発役の報告（原因: 台本。どこがどう食い違うか）: 手で dev に入れた判断待ちをデーモンが外して merged_by_hand を 1 回知らせること、仕分けた判断待ちの triaged と status の外すコマンドの行、--release で判断待ちを外すこと、両方の README を実装・記述した（s1-…\n    - 食い違うチェック（開発役の報告）: s2-c1\n\n■ 試したこと\n  1. 試行 1: 開発役（claude）が 手で dev に入れた判断待ちをデーモンが外して merged_by_hand を 1 回知らせること、仕分けた判断待ちの triaged と status の外すコマンドの行、--release で判断待ちを外すこと、両方の README を実装・記述した（s1-c1・s3-c1… → だめ: 開発役が原因を台本の側と報告した: 手で dev に入れた判断待ちをデーモンが外して merged_by_hand を 1 回知らせること、仕分けた判断待ちの triaged と status の外すコマンドの行、--release で判断待ちを外すこと、両方の README を実装・記述した（s1-c1・s3-c1・…\n\n■ 原因の見立て\n  開発役の報告では台本の側の食い違い: 手で dev に入れた判断待ちをデーモンが外して merged_by_hand を 1 回知らせること、仕分けた判断待ちの triaged と status の外すコマンドの行、--release で判断待ちを外すこと、両方の README を実装・記述した（s1-c1・s3-c1…（確からしさ: 低い 30%、開発役の報告（KANTOKU_CAUSE: 台本）。Kantoku は確かめていない）\n\n■ 選択肢\n  A. 別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す\n     影響: 台本は変わらない。理由は次のタスクに載る\n  B. 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る\n     影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる\n  C. 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）\n     影響: このできることは今回は入らない。待っているシナリオはない\n\n■ 止まっている間も進んでいる作業\n  - fix-unplaced-not-failed（スクリプトが置かれず確かめられなかった回は、判定とデーモンの知らせで「落ちた」と分けて言われる）は止めていない\n  - own-scripts-no-mac-tools（Gekidan 自身の台本のチェックの文とスクリプトから macOS 専用の道具が外れ、要る所は別の OS で抜ける）は止めていない\n  - review-changes（Sakka が見せる今回の差分と、ペルソナとシナリオの 1 行だけを読む）は止めていない\n\n相談: sakka consult --finding f-20261212-decision-merged-by-hand-stuck-1\n",
+  "suggestion": "別方式で続行: 台本の側ではないなら、Sakka が triage.md に [declined] と理由を書く。修正ループの順番待ちに戻り、開発役が製品を直す（影響: 台本は変わらない。理由は次のタスクに載る） / 範囲を縮める: 台本の側なら、Sakka が台本（チェックの定義・手順）を直して triage.md に [applied] と書く。修正ループの順番待ちに戻る（影響: このシナリオのチェックの定義が変わり、再実行用スクリプトは作り直しになる） / 見送り: このシナリオを見送りにする（Sakka と決めて台本に残す）（影響: このできることは今回は入らない。待っているシナリオはない）",
+  "scenario": "decision-merged-by-hand",
+  "kantoku_fix_stop": {
+    "cause": "script",
+    "checks": [
+      "s2-c1"
+    ],
+    "report": "手で dev に入れた判断待ちをデーモンが外して merged_by_hand を 1 回知らせること、仕分けた判断待ちの triaged と status の外すコマンドの行、--release で判断待ちを外すこと、両方の README を実装・記述した（s1-c1・s3-c1・s3-c2 は通過）。s2-c1 は、チェックが写しの daihon/triage.md を commit せずに書き換えるので、README（README.ja.md の「commit していない変更があれば待ち（dirty。台本の state/・.kantoku/・.daihon/ は数えない）」）と dirty_files の決まりどおりデーモンが dirty で待ち、--release のあとも $T/calls が 2 行にならない。triaged・status の行・rel.txt は通っている。チェックで triage.md を commit するか、triage.md を dirty に数えない決まりにするかの判断が要る"
+  }
+}
