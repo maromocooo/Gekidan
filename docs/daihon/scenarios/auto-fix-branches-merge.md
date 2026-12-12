@@ -40,7 +40,7 @@ id: auto-fix-branches-merge
 - [auto] s4-c1: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` を読み、`Kantoku/README.md` のコードブロックの外の行に `grep -nP '[\x{3040}-\x{30FF}]'` を当てる → どちらにも `kantoku auto-fix` を含む節（`## ` か `### ` の見出しの範囲）があり、その節に `merge_conflict`・`merge_recheck_failed`・`decision_conflict`・`merges_cleanly`・`after_decision`・`state/` がある。日本語の節に、状態の記録は文字で merge せずに見張り直して付け直すこと、製品のファイルがぶつかったら行を止めずに順番待ちに戻すこと、判断待ちの行を待つ行は回し始めないことが書いてあり、英語の節にも同じことが英語で書いてある。grep は 1 行も出さない
   - covers: r6
   - title: README で、ぶつかったときの扱いと、状態の記録の入れ方が読める
-- [auto] s4-c2: リポジトリのルートで、`git -C Kantoku diff 2f6e6a0 -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは 2f6e6a0 のファイルで決める）だけを読み、2f6e6a0 の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → 2f6e6a0 にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い。差分に `#[ignore]` を足した行が無い
+- [auto] s4-c2: リポジトリのルートで、`git -C Kantoku diff 2f6e6a0 -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは 2f6e6a0 のファイルで決める）だけを読み、2f6e6a0 の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → 2f6e6a0 にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い（ただし、オーナーが kantoku-prompt-not-arg の Q-e で名指しで認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない。8 行とは、`crates/kantoku-core/tests/common/e2e.rs`・`crates/kantoku-core/tests/parallel_parts.rs`・`crates/kantoku-core/tests/clarify_and_notify.rs` で消えた行が `for a in "$@"; do last="$a"; done` か `prompt="${{last#--print=}}"` のもの（前後の空白を除いて比べる）と、`crates/kantoku-core/tests/phase1_capabilities.rs` で消えた行が `let worker_script = r##"for a in "$@"; do last="$a"; done` か `prompt="${last#--print=}"` のもの。どれも、そのファイルで 1 回だけ数えない。ほかの行は今までどおり数える）。差分に `#[ignore]` を足した行が無い
   - covers: r7
   - title: 前からある Kantoku のテストは、消えず、書き換わっていない
 
@@ -58,6 +58,8 @@ id: auto-fix-branches-merge
 - **作る順**: daemon-merge-doc-edits のあと（after で縛った。直すファイル〔`auto_merge.rs`・`auto_fix.rs`〕が重なるため）。daemon-parallel は、この行のあと。
 - **前からあるチェック**: daemon-auto-merge のメモの「`dev に入れる` を選んだあとで `dev` が先に進んでいてぶつかったら、行を止める形を勧める（チェックは置いていない）」は、この行の r3 で置き換わる。そのことを見るチェックは前から無いので、前からあるチェックの文は変えていない。
 - 別のプロジェクトの中身（製品、行の名前、ファイルの名前）は書いていない。
+- 2026-12-12（17 時台。とりまとめ役の依頼。オーナーの答えを、とりまとめ役が取り次いだもの）: s4-c2 に、kantoku-prompt-not-arg の Q-e でオーナーが認めた 8 行（Kantoku の `crates/kantoku-core/tests/` の `common/e2e.rs`・`parallel_parts.rs`・`clarify_and_notify.rs`・`phase1_capabilities.rs` の、偽のエージェントが頼みを最後の引数から読む 2 行ずつ）だけを、ファイルと行の中身で名指しして通す例外を足した。オーナーの言葉:「1 にします（偽のエージェントの読み方だけを変える。4 ファイルの 8 行。assert の行は変えない。守りのチェックには、この 8 行だけの名指しの例外）。」認めたのはこの 8 行かぎり。チェックは外さず、比べる元の commit も変えず、ほかの行の消し・書き換えは今までどおり落とす。代わりに足した行は kantoku-prompt-not-arg の s2-c3 が見る。定義が変わったので検証待ちに戻り、再実行用スクリプトは作り直しになる。
 
 ## 変更の要約
 - 2026-12-12: 状態の記録を文字で merge せずに見張り直し、ぶつかっても止めずに作り直す確かめを書いた
+- 2026-12-12: 偽のエージェントが頼みを読む 8 行だけ、テストの書き換えとして通すようにした

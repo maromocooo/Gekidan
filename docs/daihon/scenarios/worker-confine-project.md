@@ -52,7 +52,7 @@ id: worker-confine-project
 - [auto] s4-c1: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` を読み、`Kantoku/README.md` のコードブロックの外の行に `grep -nP '[\x{3040}-\x{30FF}]'` を当てる → どちらにも `[confine]`・`mode`・`off`・`files`・`files+shell`・`read`・`domains`・`unconfined` があり、既定が `off` であること、閉じたときに動かなくなること（ネットワーク、git の全体の設定、一覧に無いホームの中の道具）、閉じても残る穴（ホームの外の一時の場所などはシェルから読める。macOS ではユーザーごとの一時の場所に書ける）、Linux（`bwrap`・`socat`）と codex・agy は確かめていない・閉じないことが書いてある。grep は 1 行も出さない
   - covers: r10
   - title: README で、閉じ込めの切り替え方と、残る穴と確かめていないことが読める
-- [auto] s4-c2: リポジトリのルートで、`git -C Kantoku diff ec4df2b -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは ec4df2b のファイルで決める）だけを読み、ec4df2b の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → ec4df2b にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い。差分に `#[ignore]` を足した行が無い
+- [auto] s4-c2: リポジトリのルートで、`git -C Kantoku diff ec4df2b -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは ec4df2b のファイルで決める）だけを読み、ec4df2b の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → ec4df2b にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い（ただし、オーナーが kantoku-prompt-not-arg の Q-e で名指しで認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない。8 行とは、`crates/kantoku-core/tests/common/e2e.rs`・`crates/kantoku-core/tests/parallel_parts.rs`・`crates/kantoku-core/tests/clarify_and_notify.rs` で消えた行が `for a in "$@"; do last="$a"; done` か `prompt="${{last#--print=}}"` のもの（前後の空白を除いて比べる）と、`crates/kantoku-core/tests/phase1_capabilities.rs` で消えた行が `let worker_script = r##"for a in "$@"; do last="$a"; done` か `prompt="${last#--print=}"` のもの。どれも、そのファイルで 1 回だけ数えない。ほかの行は今までどおり数える）。差分に `#[ignore]` を足した行が無い
   - covers: r11
   - title: 前からある Kantoku のテストは、消えず、書き換わっていない
 
@@ -63,7 +63,7 @@ id: worker-confine-project
 - [auto] s5-c2: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` の `[confine]` を含む節（`## ` か `### ` の見出しの範囲）を読み、`Kantoku/README.md` のコードブロックの外の行に `grep -nP '[\x{3040}-\x{30FF}]'` を当てる。節の中の語を探すときは、バイトではなく UTF-8 の文字どうしで当てる（日本語の語は `grep -F` で足りるなら `grep -F` で探す。perl で当てるなら、ファイルも探す語も UTF-8 の文字として読む。たとえば語を引数で渡すなら `perl -CA` を付ける） → どちらの節にも、`files+shell` で、設定のファイルの中身か Claude Code の版が変わったときだけ、本番の前に試しの呼び出しをして、おとりのファイルを読ませて断られるのを見ること、控えの置き場、おとりが読めたら起こさないこと、読もうとして断られた印が無ければ 3 回まで試し、それでも無ければ起こさないこと、`files` では試さないことが書いてある。grep は 1 行も出さない
   - covers: r14
   - title: README で、閉じたことを試す呼び出しがいつ走り、読めたらどうなるかが読める
-- [auto] s5-c3: リポジトリのルートで、`git -C Kantoku diff 518ca2b -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは 518ca2b のファイルで決める）だけを読み、518ca2b の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → 518ca2b にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い。差分に `#[ignore]` を足した行が無い
+- [auto] s5-c3: リポジトリのルートで、`git -C Kantoku diff 518ca2b -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは 518ca2b のファイルで決める）だけを読み、518ca2b の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → 518ca2b にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い（ただし、オーナーが kantoku-prompt-not-arg の Q-e で名指しで認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない。8 行とは、`crates/kantoku-core/tests/common/e2e.rs`・`crates/kantoku-core/tests/parallel_parts.rs`・`crates/kantoku-core/tests/clarify_and_notify.rs` で消えた行が `for a in "$@"; do last="$a"; done` か `prompt="${{last#--print=}}"` のもの（前後の空白を除いて比べる）と、`crates/kantoku-core/tests/phase1_capabilities.rs` で消えた行が `let worker_script = r##"for a in "$@"; do last="$a"; done` か `prompt="${last#--print=}"` のもの。どれも、そのファイルで 1 回だけ数えない。ほかの行は今までどおり数える）。差分に `#[ignore]` を足した行が無い
   - covers: r15
   - title: 1 回めの直しで足したテストも、消えず、書き換わっていない
 
@@ -120,6 +120,7 @@ id: worker-confine-project
   - r12 の意味は変えていない（おとりは、`kantoku` から見たホームの下で、どの一覧の下でもない場所に置かれる）。製品に試験のための口を足す案は、要らなかった。
   - 見直したチェック: この行のチェック 10 個を全部見た。おとりの置き場が要る（`files+shell` で claude を起こす）のは s1-c1 の (C)、s3-c2、s5-c1 の 3 つだけで、この 3 つを直した。s1-c2・s3-c1 は `files`、s2-c1 は閉じられない codex と読めない値で、試しの呼び出しが走らない。s4-c1・s4-c2・s5-c2・s5-c3 は README と差分を読むだけ。s1-c2・s2-c1・s3-c1 は s1-c1 の準備を指すが、定義の文は変えていないので、今のスクリプトのまま。
   - 直す前のコード（518ca2b）で: s1-c1・s3-c2 は、試しの呼び出しが無いので前のとおり通る（守り）。s5-c1 は、試しの呼び出しが無く `$T/probe-calls` ができないので、前のとおり落ちる。いまの Kantoku では、3 つとも写しの場所によらず、おとりの置き場が条件を満たす見込み（コードを読んでの見込み。走らせてはいない）。
+- 2026-12-12（17 時台。とりまとめ役の依頼。オーナーの答えを、とりまとめ役が取り次いだもの）: s4-c2 と s5-c3 に、kantoku-prompt-not-arg の Q-e でオーナーが認めた 8 行（Kantoku の `crates/kantoku-core/tests/` の `common/e2e.rs`・`parallel_parts.rs`・`clarify_and_notify.rs`・`phase1_capabilities.rs` の、偽のエージェントが頼みを最後の引数から読む 2 行ずつ）だけを、ファイルと行の中身で名指しして通す例外を足した。オーナーの言葉:「1 にします（偽のエージェントの読み方だけを変える。4 ファイルの 8 行。assert の行は変えない。守りのチェックには、この 8 行だけの名指しの例外）。」認めたのはこの 8 行かぎり。チェックは外さず、比べる元の commit も変えず、ほかの行の消し・書き換えは今までどおり落とす。代わりに足した行は kantoku-prompt-not-arg の s2-c3 が見る。定義が変わったので検証待ちに戻り、再実行用スクリプトは作り直しになる。
 
 ## 変更の要約
 - 2026-12-11: 開発役と先行調査のモデルを設定で閉じ込める形と、閉じられないときの出し方の確かめを書いた
@@ -127,3 +128,4 @@ id: worker-confine-project
 - 2026-12-11: 試しは「読もうとして断られた印」まで見て、印が無ければ 3 回まで試して起こさない形にした
 - 2026-12-11: README の確かめで、日本語の語を文字として探すよう一言足した（中身は同じ）
 - 2026-12-11: 試しの確かめで、ホームを一時のフォルダに向け、写しの場所によらず回るようにした
+- 2026-12-12: 偽のエージェントが頼みを読む 8 行だけ、テストの書き換えとして通すようにした

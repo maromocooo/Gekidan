@@ -59,7 +59,7 @@ id: daemon-parallel
 - [auto] s5-c1: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` を読み、`Kantoku/README.md` のコードブロックの外の行に `grep -nP '[\x{3040}-\x{30FF}]'` を当てる → どちらにも `kantoku auto-fix` を含む節（`## ` か `### ` の見出しの範囲）があり、その節に `parallel`・`worktree`・`runs`・`auto-fix-running.json`・`after`・`[confine]` がある。日本語の節に、既定は 1 本ずつであること、行ごとの作業場所で回し登録したフォルダには触らないこと、`after` でつながった行は同時に回さないこと、`dev` に入れるのは 1 本ずつであること、使用量の上限で止まるときはほかの回も止まり数えないこと、`dev` でないリポジトリとサブモジュールのあるリポジトリでは今までどおりであることが書いてあり、英語の節にも同じことが英語で書いてある。grep は 1 行も出さない
   - covers: r11
   - title: README で、並べて回す設定と、作業場所・止まり方が読める
-- [auto] s5-c2: リポジトリのルートで、`git -C Kantoku diff 2f6e6a0 -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは 2f6e6a0 のファイルで決める）だけを読み、2f6e6a0 の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → 2f6e6a0 にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い。差分に `#[ignore]` を足した行が無い
+- [auto] s5-c2: リポジトリのルートで、`git -C Kantoku diff 2f6e6a0 -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは 2f6e6a0 のファイルで決める）だけを読み、2f6e6a0 の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → 2f6e6a0 にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い（ただし、オーナーが kantoku-prompt-not-arg の Q-e で名指しで認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない。8 行とは、`crates/kantoku-core/tests/common/e2e.rs`・`crates/kantoku-core/tests/parallel_parts.rs`・`crates/kantoku-core/tests/clarify_and_notify.rs` で消えた行が `for a in "$@"; do last="$a"; done` か `prompt="${{last#--print=}}"` のもの（前後の空白を除いて比べる）と、`crates/kantoku-core/tests/phase1_capabilities.rs` で消えた行が `let worker_script = r##"for a in "$@"; do last="$a"; done` か `prompt="${last#--print=}"` のもの。どれも、そのファイルで 1 回だけ数えない。ほかの行は今までどおり数える）。差分に `#[ignore]` を足した行が無い
   - covers: r12
   - title: 前からある Kantoku のテストは、消えず、書き換わっていない
 
@@ -80,8 +80,10 @@ id: daemon-parallel
 - **リスクフラグ**（Sakka が条件に 1 つずつ当てた）: どれにも当たらない（1 台の機械の中で回す。git の worktree に頼るのは watch-while-editing と同じく `third-party-app` に数えない。変更を 1 本ずつ取り込んで確かめ直す形には merge queue などの前例がある。同時に回す数は設定で、速さの目標ではないので `numeric-target` も立てない）。先行調査は作らない。
 - **作る順**: auto-fix-branches-merge のあと（after で縛った。入れ方の決まりの上に乗せるため）。worker-confine-project（通った）にも after で縛った（閉じ込めを作業場所に合わせるため）。
 - 別のプロジェクトの中身（製品、行の名前、ファイルの名前）は書いていない。
+- 2026-12-12（17 時台。とりまとめ役の依頼。オーナーの答えを、とりまとめ役が取り次いだもの）: s5-c2 に、kantoku-prompt-not-arg の Q-e でオーナーが認めた 8 行（Kantoku の `crates/kantoku-core/tests/` の `common/e2e.rs`・`parallel_parts.rs`・`clarify_and_notify.rs`・`phase1_capabilities.rs` の、偽のエージェントが頼みを最後の引数から読む 2 行ずつ）だけを、ファイルと行の中身で名指しして通す例外を足した。オーナーの言葉:「1 にします（偽のエージェントの読み方だけを変える。4 ファイルの 8 行。assert の行は変えない。守りのチェックには、この 8 行だけの名指しの例外）。」認めたのはこの 8 行かぎり。チェックは外さず、比べる元の commit も変えず、ほかの行の消し・書き換えは今までどおり落とす。代わりに足した行は kantoku-prompt-not-arg の s2-c3 が見る。定義が変わったので検証待ちに戻り、再実行用スクリプトは作り直しになる。
 
 ## 変更の要約
 - 2026-12-12: デーモンが待ち合わない行を作業場所で並べて回し、止まるときは全部止まる確かめを書いた
 - 2026-12-12: 足した行でも開発役が呼ばれるよう、4 つの確かめに偽の強いモデルを足した
 - 2026-12-12: 2 本同時の確かめで、落ちた行の選び直しで 3 本めが始まらないよう 1 日の本数を 2 にした
+- 2026-12-12: 偽のエージェントが頼みを読む 8 行だけ、テストの書き換えとして通すようにした

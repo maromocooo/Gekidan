@@ -60,7 +60,7 @@ id: daemon-merge-doc-edits
 - [auto] s5-c1: リポジトリのルートで `Kantoku/README.md` と `Kantoku/README.ja.md` を読み、`Kantoku/README.md` のコードブロックの外の行に `grep -nP '[\x{3040}-\x{30FF}]'` を当てる → どちらにも `kantoku auto-fix` を含む節（`## ` か `### ` の見出しの範囲）があり、その節に `[auto_merge]`・`doc_edits = false`・`ask_docs`・`skip_marks`・`CLAUDE.md`・`AGENTS.md`・`#[ignore` がある。日本語の節に、既定の動きが変わったこと（文書だけの直しと足しただけのテストは聞かずに `dev` に入れる）と、フォルダの下の同じ名前にも当たることと、前からあるテストの関数の中に足した行も聞くこと（見当を付ける言語として Rust・Python・JavaScript・TypeScript・Go の名前）と、それでも見分けない止め方（関数の外に印の無い書き方を足す、テストの設定のファイルで外す、新しく足したファイルで外す、見当を付けない言語）と、知らせと `kantoku daemon status` に出ることが書いてあり、英語の節にも同じことが英語で書いてある。grep は 1 行も出さない
   - covers: r10
   - title: README で、既定の動きが変わったことと、戻し方・聞く文書・印が読める
-- [auto] s5-c2: リポジトリのルートで、`git -C Kantoku diff ec4df2b -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは ec4df2b のファイルで決める）だけを読み、ec4df2b の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → ec4df2b にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い。差分に `#[ignore]` を足した行が無い
+- [auto] s5-c2: リポジトリのルートで、`git -C Kantoku diff ec4df2b -- crates` のうち、テストのコードの行（`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。消えた行がどれに当たるかは ec4df2b のファイルで決める）だけを読み、ec4df2b の `Kantoku/crates` の各ファイルの `#[test]` の付いた関数の名前と、今のそれを比べる → ec4df2b にあったテストの名前が全部今も残っている。テストのコードで消えた・書き換わった行が無い（ただし、オーナーが kantoku-prompt-not-arg の Q-e で名指しで認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない。8 行とは、`crates/kantoku-core/tests/common/e2e.rs`・`crates/kantoku-core/tests/parallel_parts.rs`・`crates/kantoku-core/tests/clarify_and_notify.rs` で消えた行が `for a in "$@"; do last="$a"; done` か `prompt="${{last#--print=}}"` のもの（前後の空白を除いて比べる）と、`crates/kantoku-core/tests/phase1_capabilities.rs` で消えた行が `let worker_script = r##"for a in "$@"; do last="$a"; done` か `prompt="${last#--print=}"` のもの。どれも、そのファイルで 1 回だけ数えない。ほかの行は今までどおり数える）。差分に `#[ignore]` を足した行が無い
   - covers: r11
   - title: 前からある Kantoku のテストは、消えず、書き換わっていない
 
@@ -92,7 +92,9 @@ id: daemon-merge-doc-edits
   - Q-b 消した文書: (1) 消した文書も聞かずに入れる（いまの書き方。オーナーの「文書は全部入れる」の読み）【お勧め: 消したファイルは dev の履歴から戻せ、「戻せない操作」に当たらない】／(2) 消した文書だけは今までどおり聞く（見落としに気づきやすい）。
   - Q-c 聞く文書の一覧を既定から外せるか: (1) 足すだけ（いまの書き方）【お勧め: 1 つ書いただけで CLAUDE.md・AGENTS.md を聞かなくなる事故を防ぐ】／(2) 書いた一覧で置き換える。
 - 別のプロジェクトの中身（製品、行の名前、ファイルの名前）は書いていない。
+- 2026-12-12（17 時台。とりまとめ役の依頼。オーナーの答えを、とりまとめ役が取り次いだもの）: s5-c2 に、kantoku-prompt-not-arg の Q-e でオーナーが認めた 8 行（Kantoku の `crates/kantoku-core/tests/` の `common/e2e.rs`・`parallel_parts.rs`・`clarify_and_notify.rs`・`phase1_capabilities.rs` の、偽のエージェントが頼みを最後の引数から読む 2 行ずつ）だけを、ファイルと行の中身で名指しして通す例外を足した。オーナーの言葉:「1 にします（偽のエージェントの読み方だけを変える。4 ファイルの 8 行。assert の行は変えない。守りのチェックには、この 8 行だけの名指しの例外）。」認めたのはこの 8 行かぎり。チェックは外さず、比べる元の commit も変えず、ほかの行の消し・書き換えは今までどおり落とす。代わりに足した行は kantoku-prompt-not-arg の s2-c3 が見る。定義が変わったので検証待ちに戻り、再実行用スクリプトは作り直しになる。
 
 ## 変更の要約
 - 2026-12-11: 文書だけの直しと足しただけのテストを聞かずに入れ、印や名指しの文書は聞く確かめを書いた
 - 2026-12-11: 前からあるテストの関数の中に足した直しと、必ず聞く文書を消した直しも聞く確かめを足した
+- 2026-12-12: 偽のエージェントが頼みを読む 8 行だけ、テストの書き換えとして通すようにした

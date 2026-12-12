@@ -44,7 +44,7 @@ id: spike-undecided-keep-box
   - title: 決められなかったときも箱が残ることが、Kantoku の README にある
 
 ### Step 4: 前からあるテストの行が残っている
-- [auto] s4-c1: リポジトリのルートで `git -C Kantoku diff --no-renames ee302b1 -- crates` を読み（作業中のフォルダの、まだ commit していない変更も比べる）、消えた行（`-` で始まる行）のうち、ee302b1 のファイルでテストのコードに当たる行を数える。テストのコードとは、`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。書き換えた行は、消えた行と足した行の組として数える → テストのコードで消えた行が 0 行（足した行はいくつあってもよい。製品のコードの行の変化は見ない）
+- [auto] s4-c1: リポジトリのルートで `git -C Kantoku diff --no-renames ee302b1 -- crates` を読み（作業中のフォルダの、まだ commit していない変更も比べる）、消えた行（`-` で始まる行）のうち、ee302b1 のファイルでテストのコードに当たる行を数える。テストのコードとは、`tests/` の下の `.rs` のファイルの行と、ほかの `.rs` のファイルの `#[cfg(test)]` の付いた `mod` の中の行と `#[test]` の付いた関数の中の行。書き換えた行は、消えた行と足した行の組として数える → テストのコードで消えた行が 0 行（足した行はいくつあってもよい。製品のコードの行の変化は見ない。ただし、オーナーが kantoku-prompt-not-arg の Q-e で名指しで認めた、偽のエージェントが頼みを読む 8 行の書き換えは数えない。8 行とは、`crates/kantoku-core/tests/common/e2e.rs`・`crates/kantoku-core/tests/parallel_parts.rs`・`crates/kantoku-core/tests/clarify_and_notify.rs` で消えた行が `for a in "$@"; do last="$a"; done` か `prompt="${{last#--print=}}"` のもの（前後の空白を除いて比べる）と、`crates/kantoku-core/tests/phase1_capabilities.rs` で消えた行が `let worker_script = r##"for a in "$@"; do last="$a"; done` か `prompt="${last#--print=}"` のもの。どれも、そのファイルで 1 回だけ数えない。ほかの行は今までどおり数える）
   - covers: r8
   - title: Kantoku の前からあるテストの行が、1 行も消えず書き換わっていない
 
@@ -78,8 +78,10 @@ id: spike-undecided-keep-box
   - **直す前（今の作業中のフォルダ）で落ちるか**: 落ちる。1 回めの直しで、`spike_commit.rs` のテスト `manual_command_names_the_paths_and_git_commit` の中の `state_file: "daihon/state/spikes/x.json".into(),` が消えた行に数えられる（とりまとめ役が伝えた事実から。Sakka は Kantoku の差分を打って確かめていない）。r8 のとおり `state_file` を `String` に戻して作り直せば、その行は元の形に戻り、通る。
   - 3 回めの修正ループは、このチェックが入ってから回す（とりまとめ役）。
   - 比べる元の commit を決めているので、のちに別の行でオーナーが Kantoku のテストの書き換えを認めると、このチェックは落ちるようになる。そのときはこの行の比べる元を直す（守りの 2 つと同じ事情）。
+- 2026-12-12（17 時台。とりまとめ役の依頼。オーナーの答えを、とりまとめ役が取り次いだもの）: s4-c1 に、kantoku-prompt-not-arg の Q-e でオーナーが認めた 8 行（Kantoku の `crates/kantoku-core/tests/` の `common/e2e.rs`・`parallel_parts.rs`・`clarify_and_notify.rs`・`phase1_capabilities.rs` の、偽のエージェントが頼みを最後の引数から読む 2 行ずつ）だけを、ファイルと行の中身で名指しして通す例外を足した。オーナーの言葉:「1 にします（偽のエージェントの読み方だけを変える。4 ファイルの 8 行。assert の行は変えない。守りのチェックには、この 8 行だけの名指しの例外）。」認めたのはこの 8 行かぎり。チェックは外さず、比べる元の commit も変えず、ほかの行の消し・書き換えは今までどおり落とす。代わりに足した行は kantoku-prompt-not-arg の s2-c3 が見る。定義が変わったので検証待ちに戻り、再実行用スクリプトは作り直しになる。
 
 ## 変更の要約
 - 2026-12-11: 決められなかった回も試作の箱を残す確かめを書いた
 - 2026-12-11: 前からあるテストの行を書き換えない作り方を決まりとして足した
 - 2026-12-11: 前からあるテストの行が残っていることの確かめを足した
+- 2026-12-12: 偽のエージェントが頼みを読む 8 行だけ、テストの書き換えとして通すようにした
