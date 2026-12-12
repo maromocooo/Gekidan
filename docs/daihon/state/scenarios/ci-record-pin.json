@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:23:19+09:00",
+        "at": "2026-12-12T08:57:34+09:00",
         "def_hash": "sha256:888d5b8fd9e04bf25940c4b8a326d225e95852fdf5e8dfda559adbfa409469f3",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s1-c1.sh",
@@ -54,18 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T02:21:48+09:00",
-          "def_hash": "sha256:888d5b8fd9e04bf25940c4b8a326d225e95852fdf5e8dfda559adbfa409469f3",
-          "evidence": {
-            "summary": "初めて通ったので、続けてもう 1 回走らせ、2 回目も通った",
-            "script": "docs/daihon/state/scripts/ci-record-pin/s1-c1.sh",
-            "exit_code": 0,
-            "log": "OK: rev=1591b3ad512b8b05fa775fc3246a9fb76a5f0fc4 は 2 つで同じで、3 つのコマンドがどれも 0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -274,6 +262,17 @@
             "exit_code": 0,
             "log": "OK: rev=1591b3ad512b8b05fa775fc3246a9fb76a5f0fc4 は 2 つで同じで、3 つのコマンドがどれも 0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:23:19+09:00",
+          "def_hash": "sha256:888d5b8fd9e04bf25940c4b8a326d225e95852fdf5e8dfda559adbfa409469f3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: rev=1591b3ad512b8b05fa775fc3246a9fb76a5f0fc4 は 2 つで同じで、3 つのコマンドがどれも 0"
+          }
         }
       ]
     },
@@ -281,7 +280,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:23:20+09:00",
+        "at": "2026-12-12T08:57:34+09:00",
         "def_hash": "sha256:fa6e5ec31afada373ba6c0ea4fd9c8391b454146bad678d42f806d4aa523f6f2",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s2-c1.sh",
@@ -329,19 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T02:22:45+09:00",
-          "def_hash": "sha256:fa6e5ec31afada373ba6c0ea4fd9c8391b454146bad678d42f806d4aa523f6f2",
-          "evidence": {
-            "summary": "準備 C のあと CI の記録を 2 つ残し、kantoku spike list は k=0 で notify-permission が go、sakka prompt は s=0 で spike:notify-permission の行に「可」があり、spikes.json にも 3 章にも V2-STATE-RECORD と V2-LAYOUT-UNKNOWN は無かった（スクリプトは 2 回とも終了コード 0）",
-            "script": "docs/daihon/state/scripts/ci-record-pin/s2-c1.sh",
-            "exit_code": 0,
-            "log": "rec1=0\nrec2=0\nk=0\ns=0"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -550,6 +536,17 @@
             "exit_code": 0,
             "log": "rec1=0\nrec2=0\nk=0\ns=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:23:20+09:00",
+          "def_hash": "sha256:fa6e5ec31afada373ba6c0ea4fd9c8391b454146bad678d42f806d4aa523f6f2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s2-c1.sh",
+            "exit_code": 0,
+            "log": "rec1=0\nrec2=0\nk=0\ns=0"
+          }
         }
       ]
     },
@@ -557,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:23:27+09:00",
+        "at": "2026-12-12T08:57:42+09:00",
         "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s3-c1.sh",
@@ -604,18 +601,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T02:23:37+09:00",
-          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
-          "evidence": {
-            "summary": "Sakka で cargo build --offline --locked と cargo test --offline --locked はどちらも終了コード 0、test result の 7 行はすべて 0 failed で、Sakka/Cargo.lock は写しと中身が同じだった",
-            "script": "docs/daihon/state/scripts/ci-record-pin/s3-c1.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -805,6 +790,16 @@
             "script": "docs/daihon/state/scripts/ci-record-pin/s3-c1.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:23:27+09:00",
+          "def_hash": "sha256:0714f0f38e64146b8ae4469d3022dc3b4e93beeebf52284377f876ac92eeef59",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s3-c1.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -812,7 +807,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:23:56+09:00",
+        "at": "2026-12-12T08:58:14+09:00",
         "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
         "evidence": {
           "script": "docs/daihon/state/scripts/ci-record-pin/s3-c2.sh",
@@ -859,18 +854,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T02:25:56+09:00",
-          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
-          "evidence": {
-            "summary": "Kantoku で cargo build --workspace --offline --locked と cargo test -p kantoku-core --offline --locked はどちらも終了コード 0 で、test result: の行 21 本はすべて 0 failed、Kantoku/Cargo.lock は写しと中身が同じだった（再実行用スクリプトも続けて 2 回走らせ、2 回とも終了コード 0、約 17 秒）",
-            "script": "docs/daihon/state/scripts/ci-record-pin/s3-c2.sh",
-            "exit_code": 0
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1055,6 +1038,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T05:04:17+09:00",
+          "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/ci-record-pin/s3-c2.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:23:56+09:00",
           "def_hash": "sha256:cfa875e66316f0312cb3223c1b260bcc1417d5d1521a03cd2f1ef25766e3bca9",
           "evidence": {
             "script": "docs/daihon/state/scripts/ci-record-pin/s3-c2.sh",

@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:54:40+09:00",
+        "at": "2026-12-12T09:28:36+09:00",
         "def_hash": "sha256:e9bfeb7a7e3afcdbfcb7856e990a49993e1e5a1e148e6055c33291432be5810b",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T03:33:40+09:00",
-          "def_hash": "sha256:e9bfeb7a7e3afcdbfcb7856e990a49993e1e5a1e148e6055c33291432be5810b",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: README.md の `watch-on-linux` の項目に `daihon ci record` がインラインコードとして出ていない（強いモデルの所見: 両方の README の 3 つ目の並びに `watch-on-linux` の項目は 1 つずつあり、`linux-ci-pass` もインラインコードで出ているが、どちらの項目にも `daihon ci record` のインラインコードが無い（どちらもまだ「linux-ci-pass は通っていない」という古い文のまま））",
-            "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c1.sh",
-            "exit_code": 1,
-            "log": "NG: README.md の `watch-on-linux` の項目に `daihon ci record` がインラインコードとして出ていない\nNG: README.ja.md の `watch-on-linux` の項目に `daihon ci record` がインラインコードとして出ていない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +263,17 @@
             "exit_code": 0,
             "log": "通った: 両方の README の watch-on-linux の項目に linux-ci-pass と daihon ci record がインラインコードとして出ている"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:54:40+09:00",
+          "def_hash": "sha256:e9bfeb7a7e3afcdbfcb7856e990a49993e1e5a1e148e6055c33291432be5810b",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c1.sh",
+            "exit_code": 0,
+            "log": "通った: 両方の README の watch-on-linux の項目に linux-ci-pass と daihon ci record がインラインコードとして出ている"
+          }
         }
       ]
     },
@@ -283,7 +281,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:54:40+09:00",
+        "at": "2026-12-12T09:28:37+09:00",
         "def_hash": "sha256:fcfa21cd60f291496788436eca793b804e26585700b86d148d15966184038f0a",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c2.sh",
@@ -331,19 +329,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T03:34:25+09:00",
-          "def_hash": "sha256:fcfa21cd60f291496788436eca793b804e26585700b86d148d15966184038f0a",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: README.md の `watch-on-linux` の項目の、インラインコードの外の文に「not a check by a person」がない（強いモデルの所見: 両方の README の `watch-on-linux` の項目は「`linux-ci-pass` はまだ通っていない」という前の文のままで、インラインコードの外に `not a check by a person`・`does not check the runs`・`人の確認ではない`・`道具は run を確かめていない` のどれも無い）",
-            "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: README.md の `watch-on-linux` の項目の、インラインコードの外の文に「not a check by a person」がない\nNG: README.md の `watch-on-linux` の項目の、インラインコードの外の文に「does not check the runs」がない\nNG: README.ja.md の `watch-on-linux` の項目の、インラインコードの外の文に「人の確認ではない」がない\nNG: README.ja.md の `watch-on-linux` の項目の、インラインコードの外の文に「道具は run を確かめていない」がない"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -553,6 +538,17 @@
             "exit_code": 0,
             "log": "通った: 両方の README の watch-on-linux の項目のインラインコードの外に、人の確認ではないことと道具は run を確かめていないことの文字列がある"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:54:40+09:00",
+          "def_hash": "sha256:fcfa21cd60f291496788436eca793b804e26585700b86d148d15966184038f0a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通った: 両方の README の watch-on-linux の項目のインラインコードの外に、人の確認ではないことと道具は run を確かめていないことの文字列がある"
+          }
         }
       ]
     },
@@ -560,7 +556,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:54:40+09:00",
+        "at": "2026-12-12T09:28:37+09:00",
         "def_hash": "sha256:ee378cfda2a198c730287d4b98cd0215e807c7ceaaddb0ff7dc656dabaccca81",
         "evidence": {
           "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c3.sh",
@@ -812,6 +808,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T05:34:46+09:00",
+          "def_hash": "sha256:ee378cfda2a198c730287d4b98cd0215e807c7ceaaddb0ff7dc656dabaccca81",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c3.sh",
+            "exit_code": 0,
+            "log": "通った: 両方の README の watch-on-linux の項目が残っていて、英語に real Linux machine と fix loop、日本語に 実機の Linux と 修正ループ がある"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:54:40+09:00",
           "def_hash": "sha256:ee378cfda2a198c730287d4b98cd0215e807c7ceaaddb0ff7dc656dabaccca81",
           "evidence": {
             "script": "docs/daihon/state/scripts/readme-linux-ci-passed/s1-c3.sh",

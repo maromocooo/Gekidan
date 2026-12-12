@@ -6,12 +6,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:27:21+09:00",
+        "at": "2026-12-12T09:01:41+09:00",
         "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
           "exit_code": 0,
-          "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.jQVFk3/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）",
+          "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.RtKRxJ/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -54,17 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T01:30:45+09:00",
-          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.IJ6Ym2/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -273,6 +262,17 @@
             "exit_code": 0,
             "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.0jCbnA/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:27:21+09:00",
+          "def_hash": "sha256:7c826a50bd4e66d95314aa7adef6316669bb8803455aca57040b4865066b0ac3",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-start）:\n  - auto のチェックがまだ全部は通っていません（通った 3 / 4）\n    次: kantoku watch --root ./.tmp/verify-rehearsal-s1-c1.jQVFk3/try-rehearse --once --scenario session-start\n  （条件を飛ばすなら --force）"
+          }
         }
       ]
     },
@@ -280,12 +280,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:27:21+09:00",
+        "at": "2026-12-12T09:01:41+09:00",
         "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
           "exit_code": 0,
-          "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.xzUeVE/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）",
+          "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.Nacpmg/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -328,17 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T01:30:46+09:00",
-          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
-            "exit_code": 0,
-            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.4UN98k/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -547,6 +536,17 @@
             "exit_code": 0,
             "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.LagJvR/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:27:21+09:00",
+          "def_hash": "sha256:d334d53270e83fcccef2133d79a47bf69fc1e00bcfa7020f676fd7d593611f94",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c2.sh",
+            "exit_code": 0,
+            "log": "通し稽古をしません（session-handoff）:\n  - auto のチェックがまだ全部は通っていません（通った 1 / 3。落ちている: s2-c1）\n    次: kantoku fix --root ./.tmp/verify-rehearsal-s1-c2.xzUeVE/try-rehearse --scenario session-handoff\n  - ペルソナ `two-machine-dev` が承認後に変更ありです（承認されていないペルソナでは通し稽古をしない）\n    次: daihon approve persona two-machine-dev\n  （条件を飛ばすなら --force）"
+          }
         }
       ]
     },
@@ -554,7 +554,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:27:22+09:00",
+        "at": "2026-12-12T09:01:41+09:00",
         "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
@@ -602,17 +602,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T01:30:46+09:00",
-          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
-            "exit_code": 0,
-            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -821,6 +810,17 @@
             "exit_code": 0,
             "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:27:22+09:00",
+          "def_hash": "sha256:b5415f1b88b4b225e4fd8225e11f9b3c7147591df47452c063e7cfe69423c1e2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c3.sh",
+            "exit_code": 0,
+            "log": "# あなたが演じるペルソナ\n\n---\nid: solo-dev\nname: ひとりで開発する人\n---\n\n## 人物像\nひとりで小さなプロダクトを開発している。1 日の大半をターミナルで過ごし、作業を細かく区切って進める。\n\n## 目的\n作業の区切りごとに状態を残し、中断しても迷わずに続きへ戻りたい。\n\n## 前提知識\n- シェルの基本操作、環境変数、終了コードは分かる\n- sample-cli のサブコマンドは覚えていない。`--help` か、出力に出る案内を頼りにする\n- 説明書は最初から読まない\n\n## 環境\n- macOS のノート PC 1 台。内蔵キーボードを使う\n\n## 我慢できないこと\n- 何が起きたか分からないまま黙って終わるコマンド\n- 1 秒以上待たされる操作\n\n## しないこと\n- 設定ファイルを手で書くこと\n\n# やりたいこと\n\n作業セッションを作り、一覧で確かめる\n\n作業を始めるときに名前をつけてセッションを作り、あとで一覧から見つけられるようにする。\nどのセッションが新しいかも一覧で分かるようにする。"
+          }
         }
       ]
     },
@@ -828,7 +828,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:27:22+09:00",
+        "at": "2026-12-12T09:01:42+09:00",
         "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
@@ -876,17 +876,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T01:30:46+09:00",
-          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
-            "exit_code": 0,
-            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1095,6 +1084,17 @@
             "exit_code": 0,
             "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:27:22+09:00",
+          "def_hash": "sha256:5b2b627510caada2985b44440509dcd755fbd7551e63ea2aee9f24fdc56bf4a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s1-c4.sh",
+            "exit_code": 0,
+            "log": "error: the argument '--rehearse' cannot be used with '--no-model'\n\nUsage: kantoku watch --root <DIR> --once --scenario <ID> --force --rehearse\n\nFor more information, try '--help'."
+          }
         }
       ]
     },
@@ -1102,12 +1102,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:28:01+09:00",
+        "at": "2026-12-12T09:02:21+09:00",
         "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
         "evidence": {
           "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
           "exit_code": 0,
-          "log": "通し稽古 rh-20261212-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  使い方の案内を頼りに `sample-cli init <名前>` でセッションを作り、`sample-cli list` の一覧に出ることは確かめた。ただし一覧は名前順で日時も出ないため、どれが新しいかは分からなかった。\n  つまずき: --help`・`-h`・`help` が全部 unknown command になり、引数なしで実行してやっと使い方の 1 行が出た\n  つまずき: init --help` と打つと「--help」という名前のセッションがそのまま作られ、一覧に残った\n  つまずき: 一覧から新しい順に並べる方法を探したが、`list --sort=time` や `-t`、`-l` は黙って無視され、出力は変わらなかった\n  発見 f-20261212-session-start-1（unreachable）: 一覧が名前順で作成日時も出ず、どのセッションが新しいか分からない（status にも日時がない）\n  発見 f-20261212-session-start-2（friction）: `--help`・`-h` に対応しておらず、サブコマンドの説明もない\n  発見 f-20261212-session-start-3（friction）: `init --help` のように `-` で始まる名前がセッション名として通ってしまう\n  発見 f-20261212-session-start-4（friction）: `list` に知らないオプションを渡しても黙って無視される\n  発見 f-20261212-session-start-5（friction）: 状態がカレントディレクトリの `.sample-cli-state` に保存されるため、サブディレクトリで `list` を実行すると何も出ずに終了コード 0 で終わる\n  発見 f-20261212-session-start-6（friction）: 同じ名前で `init` すると、何も言わずに成功扱いになる（上書きかどうか分からない）\n  やりとり: .kantoku/rehearsals/session-start/rh-20261212-1.log\n  次: sakka consult --finding f-20261212-session-start-1\n  次: sakka consult --finding f-20261212-session-start-2\n  次: sakka consult --finding f-20261212-session-start-3\n  次: sakka consult --finding f-20261212-session-start-4\n  次: sakka consult --finding f-20261212-session-start-5\n  次: sakka consult --finding f-20261212-session-start-6",
+          "log": "通し稽古 rh-20261212-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  引数なしで出る usage を頼りに `sample-cli init <name>` でセッションを作り、`sample-cli list` で名前を一覧できた。だが一覧は名前だけで並びもアルファベット順のため、どれが新しいかは分からなかった。\n  つまずき: --help` / `help` / `-h` がすべて `unknown command` になり、引数なしで実行するまで使い方が分からなかった\n  つまずき: 一覧から新しさを知る手段を探して `list -l` / `--long` / `--sort` を試したが、すべて `unknown command` だった\n  発見 f-20261212-session-start-1（unreachable）: `list` が名前をアルファベット順に出すだけで、作成日時も新しい順の並びもなく、どれが新しいセッションか分からない\n  発見 f-20261212-session-start-2（friction）: `--help` / `-h` / `help` に対応しておらず、`unknown command` で終わる\n  発見 f-20261212-session-start-3（friction）: 既存の名前で `init` すると `unknown command 'init <name>'` と出て、名前の重複が原因だと分からない\n  発見 f-20261212-session-start-4（friction）: セッションが 0 件のとき `list` が何も表示せず終了コード 0 で終わり、何が起きたか分からない\n  発見 f-20261212-session-start-5（other）: usage に載っている `status <name>` が `unknown command` になり、ヘルプと実装が食い違っている\n  発見 f-20261212-session-start-6（friction）: 状態がカレントディレクトリの `.sample-cli-state/` に保存され、ほかのディレクトリで `list` すると一覧が空になる\n  やりとり: .kantoku/rehearsals/session-start/rh-20261212-1.log\n  次: sakka consult --finding f-20261212-session-start-1\n  次: sakka consult --finding f-20261212-session-start-2\n  次: sakka consult --finding f-20261212-session-start-3\n  次: sakka consult --finding f-20261212-session-start-4\n  次: sakka consult --finding f-20261212-session-start-5\n  次: sakka consult --finding f-20261212-session-start-6",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -1150,17 +1150,6 @@
         }
       },
       "history": [
-        {
-          "state": "passed",
-          "by": "script",
-          "at": "2026-12-11T01:31:41+09:00",
-          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
-          "evidence": {
-            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
-            "exit_code": 0,
-            "log": "通し稽古 rh-20261211-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  引数なしの usage を頼りに `sample-cli init <名前>` でセッションを作り、`sample-cli list` で名前は見つけられた。ただし一覧は名前の ABC 順だけで日時がなく、どれが新しいかは分からなかった。\n  つまずき: --help` が使えず、使い方を調べるつもりで打った `sample-cli init --help` で「--help」という名前のセッションができてしまった\n  発見 f-20261211-session-start-1（unreachable）: `list` も `status` も作成日時や更新日時を出さず、並びも名前順なので、どのセッションが新しいか分からない\n  発見 f-20261211-session-start-2（friction）: `--help` が未知のコマンド扱いになり、`init --help` ではセッション名として受け取られて「--help」セッションができる\n  発見 f-20261211-session-start-3（friction）: セッションが 0 件のときの `list` が何も表示せず終了コード 0 で終わり、何が起きたか分からない\n  発見 f-20261211-session-start-4（friction）: `list` が知らないオプション（`-l`・`-t`・`--sort=time` など）を黙って無視する\n  発見 f-20261211-session-start-5（friction）: 同じ名前でもう一度 `init` しても警告なく成功扱いになり、既存のセッションがどうなったか分からない\n  発見 f-20261211-session-start-6（other）: 状態がカレントディレクトリの `.sample-cli-state/` に保存されるため、別のディレクトリから `list` すると空になり、そのことも表示されない\n  やりとり: .kantoku/rehearsals/session-start/rh-20261211-1.log\n  次: sakka consult --finding f-20261211-session-start-1\n  次: sakka consult --finding f-20261211-session-start-2\n  次: sakka consult --finding f-20261211-session-start-3\n  次: sakka consult --finding f-20261211-session-start-4\n  次: sakka consult --finding f-20261211-session-start-5\n  次: sakka consult --finding f-20261211-session-start-6"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -1368,6 +1357,17 @@
             "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
             "exit_code": 0,
             "log": "通し稽古 rh-20261212-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  引数なしの実行で出る usage を頼りに `sample-cli init <name>` でセッションを作り、`sample-cli list` で名前を確かめられた。しかし一覧は名前だけが ABC 順で並び、作った日時も順番も出ないので、どれが新しいか分からなかった。\n  つまずき: --help`・`-h`・`help` がすべて「unknown command」になり、引数なしで実行するまでサブコマンドが分からなかった。\n  発見 f-20261212-session-start-1（other）: `list` が名前を ABC 順に出すだけで、作った日時も新しい順の並びも無いため、最新のセッションを見分けられない（`status` にも日時が無い）\n  発見 f-20261212-session-start-2（friction）: `--help`・`-h`・`help` を受け付けず「unknown command」で終了コード 2 になる\n  発見 f-20261212-session-start-3（friction）: セッションが 0 件のとき `list` が何も出さずに終了コード 0 で終わり、何が起きたか分からない\n  発見 f-20261212-session-start-4（friction）: `list` が知らないオプション（`-l`、`--sort=time` など）をエラーにせず黙って無視する\n  発見 f-20261212-session-start-5（friction）: 状態がカレントディレクトリの `.sample-cli-state/` に保存されるため、別のディレクトリで `list` すると作ったセッションが見つからず、空の出力のまま終わる\n  発見 f-20261212-session-start-6（friction）: 同じ名前で `init` しても警告なしに「initialized session」と出て、既存のセッションが上書きされたかどうか分からない\n  やりとり: .kantoku/rehearsals/session-start/rh-20261212-1.log\n  次: sakka consult --finding f-20261212-session-start-1\n  次: sakka consult --finding f-20261212-session-start-2\n  次: sakka consult --finding f-20261212-session-start-3\n  次: sakka consult --finding f-20261212-session-start-4\n  次: sakka consult --finding f-20261212-session-start-5\n  次: sakka consult --finding f-20261212-session-start-6"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:28:01+09:00",
+          "def_hash": "sha256:2617ee6c462231ecb7e605ff150169ac5da2de03b792b691b70cc7e61b5aa8a6",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/rehearsal/s2-c1.sh",
+            "exit_code": 0,
+            "log": "通し稽古 rh-20261212-1（session-start / ペルソナ solo-dev / claude）: 辿り着けなかった\n  使い方の案内を頼りに `sample-cli init <名前>` でセッションを作り、`sample-cli list` の一覧に出ることは確かめた。ただし一覧は名前順で日時も出ないため、どれが新しいかは分からなかった。\n  つまずき: --help`・`-h`・`help` が全部 unknown command になり、引数なしで実行してやっと使い方の 1 行が出た\n  つまずき: init --help` と打つと「--help」という名前のセッションがそのまま作られ、一覧に残った\n  つまずき: 一覧から新しい順に並べる方法を探したが、`list --sort=time` や `-t`、`-l` は黙って無視され、出力は変わらなかった\n  発見 f-20261212-session-start-1（unreachable）: 一覧が名前順で作成日時も出ず、どのセッションが新しいか分からない（status にも日時がない）\n  発見 f-20261212-session-start-2（friction）: `--help`・`-h` に対応しておらず、サブコマンドの説明もない\n  発見 f-20261212-session-start-3（friction）: `init --help` のように `-` で始まる名前がセッション名として通ってしまう\n  発見 f-20261212-session-start-4（friction）: `list` に知らないオプションを渡しても黙って無視される\n  発見 f-20261212-session-start-5（friction）: 状態がカレントディレクトリの `.sample-cli-state` に保存されるため、サブディレクトリで `list` を実行すると何も出ずに終了コード 0 で終わる\n  発見 f-20261212-session-start-6（friction）: 同じ名前で `init` すると、何も言わずに成功扱いになる（上書きかどうか分からない）\n  やりとり: .kantoku/rehearsals/session-start/rh-20261212-1.log\n  次: sakka consult --finding f-20261212-session-start-1\n  次: sakka consult --finding f-20261212-session-start-2\n  次: sakka consult --finding f-20261212-session-start-3\n  次: sakka consult --finding f-20261212-session-start-4\n  次: sakka consult --finding f-20261212-session-start-5\n  次: sakka consult --finding f-20261212-session-start-6"
           }
         }
       ]

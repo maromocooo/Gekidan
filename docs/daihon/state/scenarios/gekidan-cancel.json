@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:58:37+09:00",
+        "at": "2026-12-12T09:32:38+09:00",
         "def_hash": "sha256:8e7998c6c3ea344ddf2bae111ac5f42bf9266e7f756b3e97b23f469db5c60c1a",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-cancel/s1-c1.sh",
@@ -111,6 +111,17 @@
             "exit_code": 0,
             "log": "OK: gekidan cancel --session で session-rename が順番待ちから外れ、行と commit は残った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:58:37+09:00",
+          "def_hash": "sha256:8e7998c6c3ea344ddf2bae111ac5f42bf9266e7f756b3e97b23f469db5c60c1a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-cancel/s1-c1.sh",
+            "exit_code": 0,
+            "log": "OK: gekidan cancel --session で session-rename が順番待ちから外れ、行と commit は残った"
+          }
         }
       ]
     },
@@ -118,7 +129,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:58:43+09:00",
+        "at": "2026-12-12T09:32:44+09:00",
         "def_hash": "sha256:5c304511b2e5331c5b1f8f12825a1f4ae14f6430cd793a2067c5563d3f631e27",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-cancel/s1-c2.sh",
@@ -223,6 +234,17 @@
             "exit_code": 0,
             "log": "OK: 待ち合わせの session-rename が取り消され（from: wait）、ペルソナを戻しても待つ役は入れずに終わった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:58:43+09:00",
+          "def_hash": "sha256:5c304511b2e5331c5b1f8f12825a1f4ae14f6430cd793a2067c5563d3f631e27",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-cancel/s1-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 待ち合わせの session-rename が取り消され（from: wait）、ペルソナを戻しても待つ役は入れずに終わった"
+          }
         }
       ]
     },
@@ -230,7 +252,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:58:44+09:00",
+        "at": "2026-12-12T09:32:45+09:00",
         "def_hash": "sha256:5ed89cf6b8ee6e0b72a7516f66c46e680ea3aa7250c637f27e6c213d4499bcd5",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-cancel/s2-c1.sh",
@@ -335,6 +357,17 @@
             "exit_code": 0,
             "log": "OK: 回していることに見立てた session-rename は running で取り消されず、順番待ちに残った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:58:44+09:00",
+          "def_hash": "sha256:5ed89cf6b8ee6e0b72a7516f66c46e680ea3aa7250c637f27e6c213d4499bcd5",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-cancel/s2-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 回していることに見立てた session-rename は running で取り消されず、順番待ちに残った"
+          }
         }
       ]
     },
@@ -342,7 +375,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:58:45+09:00",
+        "at": "2026-12-12T09:32:46+09:00",
         "def_hash": "sha256:5f22a7e58635bbc36c97c654855f9b5ce0c97113718df15c49a98b664cee9cf1",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-cancel/s2-c2.sh",
@@ -447,6 +480,17 @@
             "exit_code": 0,
             "log": "OK: 断るとき（A・B・C は 2、D は GEKIDAN_INSIDE_RUN を理由に 0 でない）に、順番待ちは変わらなかった"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:58:45+09:00",
+          "def_hash": "sha256:5f22a7e58635bbc36c97c654855f9b5ce0c97113718df15c49a98b664cee9cf1",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-cancel/s2-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 断るとき（A・B・C は 2、D は GEKIDAN_INSIDE_RUN を理由に 0 でない）に、順番待ちは変わらなかった"
+          }
         }
       ]
     },
@@ -454,7 +498,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:58:46+09:00",
+        "at": "2026-12-12T09:32:47+09:00",
         "def_hash": "sha256:007ecfdbbfcad8bf3f82888aadc3b5b95d29fa545fe0fe5ca4f05262d95c9974",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-cancel/s3-c1.sh",
@@ -561,6 +605,17 @@
             "exit_code": 0,
             "log": "OK: 質問が残った問答を取り消し（from: questions）、そのあとの answer は Sakka を呼ばずに断った"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:58:46+09:00",
+          "def_hash": "sha256:007ecfdbbfcad8bf3f82888aadc3b5b95d29fa545fe0fe5ca4f05262d95c9974",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-cancel/s3-c1.sh",
+            "exit_code": 0,
+            "log": "OK: 質問が残った問答を取り消し（from: questions）、そのあとの answer は Sakka を呼ばずに断った"
+          }
         }
       ]
     },
@@ -568,12 +623,12 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:58:51+09:00",
+        "at": "2026-12-12T09:32:53+09:00",
         "def_hash": "sha256:317cb0fcc8b6d2ff8fef794111bb3ee50f3cc27824531ad4c3537204a61710f8",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-cancel/s3-c2.sh",
           "exit_code": 0,
-          "log": "OK: 預かり held-001797026326757-5346 を取り消し、回している役が止まっても Sakka に渡されず、預かりは空で、待つ役は終わった（1）",
+          "log": "OK: 預かり held-001797035567889-3870 を取り消し、回している役が止まっても Sakka に渡されず、預かりは空で、待つ役は終わった（1）",
           "originals": {
             "dirs": [
               "Daihon/examples"
@@ -673,6 +728,17 @@
             "exit_code": 0,
             "log": "OK: 預かり held-001797021518004-75757 を取り消し、回している役が止まっても Sakka に渡されず、預かりは空で、待つ役は終わった（1）"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:58:51+09:00",
+          "def_hash": "sha256:317cb0fcc8b6d2ff8fef794111bb3ee50f3cc27824531ad4c3537204a61710f8",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-cancel/s3-c2.sh",
+            "exit_code": 0,
+            "log": "OK: 預かり held-001797026326757-5346 を取り消し、回している役が止まっても Sakka に渡されず、預かりは空で、待つ役は終わった（1）"
+          }
         }
       ]
     },
@@ -680,7 +746,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T06:58:52+09:00",
+        "at": "2026-12-12T09:32:53+09:00",
         "def_hash": "sha256:e65fce892186ba43aa5c861c14d178312b8a06c0fa814eb9dfb8052b1e6266cc",
         "evidence": {
           "script": "docs/daihon/state/scripts/gekidan-cancel/s4-c1.sh",
@@ -779,6 +845,17 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T05:38:43+09:00",
+          "def_hash": "sha256:e65fce892186ba43aa5c861c14d178312b8a06c0fa814eb9dfb8052b1e6266cc",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/gekidan-cancel/s4-c1.sh",
+            "exit_code": 0,
+            "log": "OK: gekidan --help に cancel の口があり、2 つの README に gekidan cancel の説明があり、Quick start のコードブロックは 896c60b と同じで、README.md のコードブロックの外にかなは無い"
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T06:58:52+09:00",
           "def_hash": "sha256:e65fce892186ba43aa5c861c14d178312b8a06c0fa814eb9dfb8052b1e6266cc",
           "evidence": {
             "script": "docs/daihon/state/scripts/gekidan-cancel/s4-c1.sh",
