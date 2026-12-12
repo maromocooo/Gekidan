@@ -1,174 +1,150 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c6
-# def-hash: sha256:2676ca3b6be1c2b164d49bfba811ffca5f6fa4aa2c99292c234a22df44e1238e
-#
-# s1-c1 と同じ下ごしらえ（Daihon/examples/v2 を一時ディレクトリに写して git に 1 回コミットし、
-# `daihon view --out view.html` → textutil で view.txt）をしてから view.txt を読み、
-# 最初の欄が件数つきの「あなたがやること」で、その中に
-#   承認（two-machine-dev）、
-#   人の確認（done-notify の s2-c2。することと期待「題名に demo、本文に「失敗」と終了コードが、読める大きさで出ている」が分かれて出る）、
-#   判断（先行調査 notify-permission が条件つき可で、`sakka consult --spike notify-permission` の打ち方つき）
-# が出るかを確かめる。
-# 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
+# def-hash: sha256:6703e01a663b5af0f78fc6c60a512b536aba7266196cb8a20b1907872cb8e158
+# s1-c1 と同じ下ごしらえで書き出したページを sed で文字にし（view.txt）、
+# 最初の欄が件数つきの「あなたがやること」で、承認（two-machine-dev）・
+# 人の確認（done-notify。することと期待が分かれて出る）・
+# 判断（先行調査 notify-permission が条件つき可、sakka consult --spike の打ち方つき）が出るかを確かめる
 set -u
 
-ROOT="$(pwd)"
-export PATH="$ROOT/.tools/bin:$HOME/.cargo/bin:$PATH"
-
-for cmd in git textutil daihon perl; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "SKIP: $cmd が見つからない" >&2
+if ! command -v daihon >/dev/null 2>&1; then
+  if [ -x "${HOME}/Gekidan/.tools/bin/daihon" ]; then
+    PATH="${HOME}/Gekidan/.tools/bin:${PATH}"
+  else
+    echo "daihon が見つからないので実行できない" >&2
     exit 77
   fi
-done
-if [ ! -d "$ROOT/Daihon/examples/v2" ]; then
-  echo "SKIP: Daihon/examples/v2 が無い" >&2
-  exit 77
 fi
+command -v perl >/dev/null 2>&1 || { echo "perl が無いので実行できない" >&2; exit 77; }
+command -v git >/dev/null 2>&1 || { echo "git が無いので実行できない" >&2; exit 77; }
 
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/kantoku-s1-c6.XXXXXX")" || exit 77
-cleanup() { rm -rf "$WORK"; }
-trap cleanup EXIT
+ROOT="$(pwd)"
+[ -d "${ROOT}/Daihon/examples/v2" ] || { echo "NG: Daihon/examples/v2 が無い"; exit 1; }
+mkdir -p "${ROOT}/.tmp"
+D="$(mktemp -d "${ROOT}/.tmp/try-view.XXXXXX")" || { echo "NG: 一時フォルダが作れない"; exit 1; }
+L="$(mktemp "${ROOT}/.tmp/try-view-log.XXXXXX")" || { rm -rf "${D}"; echo "NG: 一時ファイルが作れない"; exit 1; }
+trap 'rm -rf "${D}" "${L}"' EXIT
 
-cp -R "$ROOT/Daihon/examples/v2" "$WORK/try-view" || { echo "FAIL: 例のコピーに失敗" >&2; exit 1; }
-cd "$WORK/try-view" || exit 1
+# git の名義が無い環境でも commit できるようにする（あるときはそのまま）
+if [ -z "$(git config user.email 2>/dev/null)" ]; then
+  export GIT_AUTHOR_NAME="kantoku-verify" GIT_AUTHOR_EMAIL="verify@example.invalid"
+  export GIT_COMMITTER_NAME="kantoku-verify" GIT_COMMITTER_EMAIL="verify@example.invalid"
+fi
 
 (
-  git init -q &&
-  git -c user.name=kantoku -c user.email=kantoku@example.invalid add -A &&
-  git -c user.name=kantoku -c user.email=kantoku@example.invalid commit -qm base &&
-  daihon view --out view.html &&
-  textutil -convert txt -stdout view.html > view.txt
-)
-rc=$?
-if [ "$rc" -ne 0 ]; then
-  echo "FAIL: 下ごしらえ（daihon view --out view.html と textutil）の終了コードが ${rc}" >&2
+  cp -R "${ROOT}/Daihon/examples/v2/." "${D}" && cd "${D}" && git init -q && git add -A && git commit -qm base \
+    && daihon view --out view.html && sed -e 's/<[^>]*>/ /g' view.html > view.txt
+) > "${L}" 2>&1
+code=$?
+cat "${L}" 2>/dev/null
+if [ "${code}" -ne 0 ]; then
+  echo "NG: 下ごしらえのコマンドが終了コード ${code} で終わった（0 ではない）"
   exit 1
 fi
-if [ ! -s view.txt ]; then
-  echo "FAIL: view.txt が空か無い" >&2
-  exit 1
-fi
+[ -s "${D}/view.txt" ] || { echo "NG: view.txt が空か無い"; exit 1; }
 
-DN="daihon/scenarios/done-notify.md"
-TM="daihon/personas/two-machine-dev.md"
-for f in "$DN" "$TM"; do
-  if [ ! -f "$f" ]; then
-    echo "FAIL: 例のファイル $f が見つからない" >&2
-    exit 1
-  fi
-done
+cat > "${D}/check.pl" <<'PERL'
+use strict;
+use warnings;
+use utf8;
+binmode STDOUT, ':encoding(UTF-8)';
 
-perl -CSD -Mutf8 -e '
-  use strict; use warnings;
-  my ($txt_path, $dn_path, $tm_path) = @ARGV;
-  sub slurp { my ($p) = @_; open my $fh, "<:encoding(UTF-8)", $p or die "$p: $!"; local $/; my $s = <$fh>; close $fh; $s }
-  sub norm { my ($s) = @_; $s =~ s/[\s`]+//g; $s }
+my ($path) = @ARGV;
+open my $fh, '<:encoding(UTF-8)', $path or do { print "NG: view.txt が読めない\n"; exit 1; };
+my @raw = <$fh>;
+close $fh;
 
-  # 比べるときは各行の空白と ` をすべて除く
-  my @l = map { norm($_) } split /\n/, slurp($txt_path);
+# 各行の前後の空白を落とし、空の行は捨てる
+my @l;
+for my $s (@raw) {
+  chomp $s;
+  $s =~ s/^\s+|\s+$//g;
+  $s =~ s/\s+/ /g;
+  push @l, $s if $s ne '';
+}
+sub nz { my $s = shift; $s =~ s/[\s`]+//g; return $s; }
 
-  # done-notify の s2-c2 の「すること」（→ の前）を台本から取る
-  my $op = "";
-  for my $line (split /\n/, slurp($dn_path)) {
-    if ($line =~ /\bs2-c2:\s*(.+?)\s*→/) { $op = norm($1); last }
+my @ng;
+sub ng { push @ng, $_[0]; }
+
+# ---- 「あなたがやること」の見出し ----
+my $head = -1;
+for my $i (0 .. $#l) { if (index($l[$i], 'あなたがやること') == 0) { $head = $i; last; } }
+if ($head < 0) { print "NG: view.txt に「あなたがやること」の欄が無い\n"; exit 1; }
+
+# ほかの欄の見出し
+my $other = qr/^(前回見たときからの変更|前回からの変更|進み具合|シナリオ|ペルソナ|見送り \d+ 本)$/;
+
+# 最初の欄であること（ほかの欄の見出しがそれより前に無い）
+for my $i (0 .. $head - 1) {
+  if ($l[$i] =~ $other) { ng('「あなたがやること」より前にほかの欄「' . $l[$i] . '」がある'); last; }
+}
+
+# 件数つき
+ng('「あなたがやること」に件数が付いていない（' . $l[$head] . '）')
+  unless $l[$head] =~ /^あなたがやること\s*\d+\s*件/;
+
+# 欄の範囲
+my $end = $#l;
+for my $i ($head + 1 .. $#l) { if ($l[$i] =~ $other) { $end = $i - 1; last; } }
+my @sec = @l[$head + 1 .. $end];
+
+# カードに分ける（種類の札「判断」「承認」「人の確認」で始まる行から次の札の手前まで）
+my @cards;
+for my $s (@sec) {
+  if ($s =~ /^(判断|承認|人の確認)(\s|$)/) { push @cards, { kind => $1, lines => [$s] }; next; }
+  push @{ $cards[-1]{lines} }, $s if @cards;
+}
+
+# 承認（two-machine-dev）
+my @ap = grep { $_->{kind} eq '承認' && grep { /(?<![\w-])two-machine-dev(?![\w-])/ } @{ $_->{lines} } } @cards;
+ng('「あなたがやること」に two-machine-dev の承認が出ていない') unless @ap;
+
+# 人の確認（done-notify の「題名に demo、本文に「失敗」と終了コードが、読める大きさで出ている」が、することと期待に分かれて出る）
+my $exp = nz('題名に demo、本文に「失敗」と終了コードが、読める大きさで出ている');
+my $found_hc = 0;
+my $why_hc = '「あなたがやること」に done-notify の人の確認「題名に demo、本文に「失敗」と終了コードが、読める大きさで出ている」が出ていない';
+for my $c (grep { $_->{kind} eq '人の確認' } @cards) {
+  my @ls = @{ $c->{lines} };
+  my @e = grep { index(nz($_), $exp) >= 0 } @ls;
+  next unless @e;
+  unless (grep { /(?<![\w-])done-notify(?![\w-])/ } @ls) {
+    $why_hc = '「題名に demo、本文に「失敗」と終了コードが…」の人の確認のカードに done-notify が出ていない';
+    next;
   }
-  if ($op eq "") { print STDERR "FAIL: done-notify.md から s2-c2 のすることが取れない\n"; exit 1 }
-  my $exp = norm("題名に `demo`、本文に「失敗」と終了コードが、読める大きさで出ている");
+  my @exl = grep { /^期待[：:]/ && index(nz($_), $exp) >= 0 } @ls;
+  my @dol = grep { /^すること[：:]/ && index(nz($_), $exp) < 0 } @ls;
+  if (!@exl) { $why_hc = 'done-notify の人の確認で「題名に demo、本文に「失敗」と…」が期待として出ていない'; next; }
+  if (!@dol) { $why_hc = 'done-notify の人の確認で、することが期待と分かれて出ていない'; next; }
+  $found_hc = 1;
+  last;
+}
+ng($why_hc) unless $found_hc;
 
-  # two-machine-dev の表示名（# 見出し）。ページが id でなく名前で出すこともあるので両方を受け付ける
-  my $tm_name = "";
-  for my $line (split /\n/, slurp($tm_path)) { if ($line =~ /^#\s+(.+?)\s*$/) { $tm_name = norm($1); last } }
+# 判断（先行調査 notify-permission が条件つき可で、sakka consult --spike notify-permission の打ち方つき）
+my $cmd = nz('sakka consult --spike notify-permission');
+my $found_dc = 0;
+my $why_dc = '「あなたがやること」に先行調査 notify-permission の判断が出ていない';
+for my $c (grep { $_->{kind} eq '判断' } @cards) {
+  my @ls = @{ $c->{lines} };
+  my $all = join("\n", @ls);
+  next unless $all =~ /(?<![\w-])notify-permission(?![\w-])/;
+  unless (index($all, '先行調査') >= 0) { $why_dc = 'notify-permission の判断が先行調査として出ていない'; next; }
+  unless (index($all, '条件つき可') >= 0) { $why_dc = '先行調査 notify-permission の判断に「条件つき可」が出ていない'; next; }
+  unless (grep { index(nz($_), $cmd) >= 0 } @ls) { $why_dc = '先行調査 notify-permission の判断に sakka consult --spike notify-permission の打ち方が無い'; next; }
+  $found_dc = 1;
+  last;
+}
+ng($why_dc) unless $found_dc;
 
-  my $fail = 0;
+if (@ng) {
+  print 'NG: ' . $ng[0] . "\n";
+  print '  (' . $_ . ")\n" for @ng[1 .. $#ng];
+  exit 1;
+}
+print "OK: 最初の欄が件数つきの「あなたがやること」で、承認・人の確認・判断が期待どおり出ている\n";
+exit 0;
+PERL
 
-  # ---- 最初の欄が「あなたがやること」----
-  my $head = -1;
-  for my $i (0..$#l) { if (index($l[$i], "あなたがやること") >= 0) { $head = $i; last } }
-  if ($head < 0) { print STDERR "FAIL: view.txt に「あなたがやること」の欄が無い\n"; exit 1 }
-
-  # ほかの欄の見出し（前回からの変更・進み具合・シナリオ・ペルソナ・見送り）
-  my $is_other = sub {
-    my ($s) = @_;
-    return $s =~ /^(前回見たとき|前回からの変更|前回からの|進み具合|シナリオ$|シナリオ（|シナリオ\(|承認待ちのペルソナ|承認済みのペルソナ|ペルソナ$|ペルソナ（|ペルソナ\(|見送り（|見送り\(|見送り\d)/;
-  };
-  my $first_other = -1;
-  for my $i (0..$#l) { if ($is_other->($l[$i])) { $first_other = $i; last } }
-  if ($first_other >= 0 && $first_other < $head) {
-    print STDERR "FAIL: 「あなたがやること」（行 ".($head+1)."）より前にほかの欄「$l[$first_other]」（行 ".($first_other+1)."）がある\n";
-    $fail = 1;
-  }
-
-  # ---- 件数つき ----
-  my $cnt_line = $l[$head];
-  (my $after = $cnt_line) =~ s/^.*?あなたがやること//;
-  my $nx = ""; for my $k ($head+1..$#l) { if ($l[$k] ne "") { $nx = $l[$k]; last } }
-  unless ($after =~ /\d/ || $nx =~ /^[（(]?\d+(件|つ|個)?[）)]?$/ || $nx =~ /^\d+件/) {
-    print STDERR "FAIL: 「あなたがやること」に件数が付いていない（「${cnt_line}」）\n"; $fail = 1;
-  }
-
-  # ---- 欄の範囲: 見出しから次のほかの欄の見出しの手前まで ----
-  my $end = $#l;
-  for my $i ($head+1..$#l) { if ($is_other->($l[$i])) { $end = $i - 1; last } }
-  my @sec = @l[$head..$end];
-  my $secj = join("\n", @sec);
-
-  # key を含む行の 15 行前から同じ行までに label がある、を満たす key の行があるか
-  my $near = sub {
-    my ($label, @keys) = @_;
-    for my $i (0..$#sec) {
-      my $hit = 0; for my $k (@keys) { next if $k eq ""; $hit = 1 if index($sec[$i], $k) >= 0 }
-      next unless $hit;
-      for my $j (($i-15 < 0 ? 0 : $i-15)..$i) { return $i if index($sec[$j], $label) >= 0 }
-    }
-    return -1;
-  };
-
-  # 承認（two-machine-dev）
-  if (index($secj, "two-machine-dev") < 0 && ($tm_name eq "" || index($secj, $tm_name) < 0)) {
-    print STDERR "FAIL: 「あなたがやること」に two-machine-dev が無い\n"; $fail = 1;
-  } elsif ($near->("承認", "two-machine-dev", $tm_name) < 0) {
-    print STDERR "FAIL: 「あなたがやること」で two-machine-dev が承認として出ていない\n"; $fail = 1;
-  }
-
-  # 人の確認（done-notify の s2-c2。することと期待が分かれて出る）
-  my $ei = -1; for my $i (0..$#sec) { if (index($sec[$i], $exp) >= 0) { $ei = $i; last } }
-  my $oi = -1; for my $i (0..$#sec) { if (index($sec[$i], $op) >= 0) { $oi = $i; last } }
-  if ($ei < 0) { print STDERR "FAIL: 「あなたがやること」に done-notify の期待「題名に demo、本文に「失敗」と終了コードが、読める大きさで出ている」が無い\n"; $fail = 1 }
-  if ($oi < 0) { print STDERR "FAIL: 「あなたがやること」に done-notify の s2-c2 のすること（${op}）が無い\n"; $fail = 1 }
-  if ($ei >= 0 && $oi >= 0) {
-    my $split = 0;
-    for my $i (0..$#sec) {
-      next unless index($sec[$i], $exp) >= 0;
-      $split = 1 if index($sec[$i], $op) < 0;
-    }
-    unless ($split) { print STDERR "FAIL: done-notify の s2-c2 のすることと期待が分けて出ていない（同じ行にある）\n"; $fail = 1 }
-    if ($near->("人の確認", $exp) < 0) { print STDERR "FAIL: done-notify の s2-c2 が人の確認として出ていない\n"; $fail = 1 }
-  }
-
-  # 判断（先行調査 notify-permission が条件つき可で、sakka consult の打ち方つき）
-  my $cmd = norm("sakka consult --spike notify-permission");
-  my $npi = -1;
-  for my $i (0..$#sec) { if (index($sec[$i], "notify-permission") >= 0 && index($sec[$i], $cmd) < 0) { $npi = $i; last } }
-  my $ci = -1; for my $i (0..$#sec) { if (index($sec[$i], $cmd) >= 0) { $ci = $i; last } }
-  if ($ci < 0) { print STDERR "FAIL: 「あなたがやること」に `sakka consult --spike notify-permission` の打ち方が無い\n"; $fail = 1 }
-  my $anchor = $npi >= 0 ? $npi : $ci;
-  if ($anchor < 0) {
-    print STDERR "FAIL: 「あなたがやること」に先行調査 notify-permission が無い\n"; $fail = 1;
-  } else {
-    my $lo = $anchor - 15 < 0 ? 0 : $anchor - 15; my $hi = $anchor + 15 > $#sec ? $#sec : $anchor + 15;
-    my $win = join("\n", @sec[$lo..$hi]);
-    if (index($win, "条件つき可") < 0) { print STDERR "FAIL: 先行調査 notify-permission が条件つき可として出ていない\n"; $fail = 1 }
-    if ($ci >= 0 && ($ci < $lo || $ci > $hi)) { print STDERR "FAIL: sakka consult の打ち方が notify-permission の項目のそばに無い\n"; $fail = 1 }
-    if ($near->("判断", "notify-permission") < 0) { print STDERR "FAIL: notify-permission が判断として出ていない\n"; $fail = 1 }
-  }
-
-  exit $fail;
-' view.txt "$DN" "$TM"
-txt_rc=$?
-
-if [ "$txt_rc" -ne 0 ]; then
-  exit 1
-fi
-echo "OK: 最初の欄が件数つきの「あなたがやること」で、承認（two-machine-dev）・人の確認（done-notify、することと期待が別）・判断（notify-permission が条件つき可、sakka consult の打ち方つき）が出ている"
-exit 0
+perl "${D}/check.pl" "${D}/view.txt"
+exit $?

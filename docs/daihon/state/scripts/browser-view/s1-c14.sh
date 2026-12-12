@@ -1,128 +1,115 @@
 #!/usr/bin/env bash
 # daihon-check: browser-view/s1-c14
-# def-hash: sha256:70757a1d2c8edb5e4ac07ca485a112d4124d162fc20ac52eba87ce2fa35ca98e
-#
-# Daihon/examples/v2 を一時ディレクトリに写し、ペルソナ two-machine-dev を消して scenarios.md の
-# @two-machine-dev を @solo-dev に寄せ（ペルソナが solo-dev の 1 人だけの台本）、git に 1 回コミットしてから
-# `daihon view --out view.html` → textutil で view.txt を作り、
-#   - 終了コードが 0
-#   - view.txt のシナリオの行（見送りの行を含む）に優先度（一覧に優先度があるもの）と ID が添えられている
-#   - シナリオの行に @solo-dev が 1 つも添えられていない
-#   - ペルソナの欄に solo-dev が出る
-# を確かめる。
-# 終了コード: 0 = 通った / 77 = この環境では実行できない / それ以外 = 落ちた
+# def-hash: sha256:4f062fc789dd4fb69a23d284f61f0e8fe25bb8cc30209e9158406da8f6fd1460
+# ペルソナを solo-dev の 1 人だけにした見本で daihon view --out を書き出し、
+# シナリオの行（見送りを含む）に優先度と ID が添えられ、@solo-dev が添えられないこと、
+# ペルソナの欄に solo-dev が出ることを確かめる。
 set -u
 
 ROOT="$(pwd)"
-export PATH="$ROOT/.tools/bin:$HOME/.cargo/bin:$PATH"
-
-for cmd in git textutil daihon perl; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "SKIP: $cmd が見つからない" >&2
-    exit 77
-  fi
-done
-if [ ! -d "$ROOT/Daihon/examples/v2" ]; then
-  echo "SKIP: Daihon/examples/v2 が無い" >&2
+if ! command -v daihon >/dev/null 2>&1; then
+  PATH="${HOME}/Gekidan/.tools/bin:${PATH}"
+fi
+if ! command -v daihon >/dev/null 2>&1; then
+  echo "daihon が見つからないので確かめられない" >&2
   exit 77
 fi
+if [ ! -d "${ROOT}/Daihon/examples/v2/daihon" ]; then
+  echo "NG: Daihon/examples/v2/daihon が無い"
+  exit 1
+fi
 
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/kantoku-s1-c14.XXXXXX")" || exit 77
-cleanup() { rm -rf "$WORK"; }
-trap cleanup EXIT
-
-cp -R "$ROOT/Daihon/examples/v2" "$WORK/try-view-one" || { echo "FAIL: 例のコピーに失敗" >&2; exit 1; }
-cd "$WORK/try-view-one" || exit 1
+mkdir -p "${ROOT}/.tmp"
+D="$(mktemp -d "${ROOT}/.tmp/try-view-one.XXXXXX")" || { echo "NG: 一時フォルダを作れない"; exit 1; }
+trap 'rm -rf "${D}"' EXIT
 
 (
-  rm daihon/personas/two-machine-dev.md &&
-  perl -pi -e 's/\@two-machine-dev/\@solo-dev/g; s/\@solo-dev \@solo-dev/\@solo-dev/g' daihon/scenarios.md &&
-  git init -q &&
-  git -c user.name=kantoku -c user.email=kantoku@example.invalid add -A &&
-  git -c user.name=kantoku -c user.email=kantoku@example.invalid commit -qm base
-)
-rc=$?
-if [ "$rc" -ne 0 ]; then
-  echo "FAIL: 下ごしらえ（ペルソナを 1 人にしてコミット）の終了コードが ${rc}" >&2
+  export GIT_AUTHOR_NAME=kantoku-verify GIT_AUTHOR_EMAIL=verify@example.invalid
+  export GIT_COMMITTER_NAME=kantoku-verify GIT_COMMITTER_EMAIL=verify@example.invalid
+  cp -R "${ROOT}/Daihon/examples/v2/." "${D}" && cd "${D}" \
+    && rm daihon/personas/two-machine-dev.md \
+    && perl -pi -e 's/\@two-machine-dev/\@solo-dev/g; s/\@solo-dev \@solo-dev/\@solo-dev/g' daihon/scenarios.md \
+    && git init -q && git add -A && git commit -qm base \
+    && daihon view --out view.html \
+    && sed -e 's/<[^>]*>/ /g' view.html > view.txt
+) > "${D}.log" 2>&1
+code=$?
+out="$(cat "${D}.log" 2>/dev/null)"
+rm -f "${D}.log"
+if [ "${code}" -ne 0 ]; then
+  echo "${out}" | tail -n 5
+  echo "NG: 手順の終了コードが ${code} で 0 でない"
   exit 1
 fi
 
-daihon view --out view.html && textutil -convert txt -stdout view.html > view.txt
-rc=$?
-if [ "$rc" -ne 0 ]; then
-  echo "FAIL: daihon view --out view.html と textutil の終了コードが ${rc}" >&2
+txt="${D}/view.txt"
+fail=0
+
+# シナリオの欄（「シナリオ」の見出しから「ペルソナ」の見出しの前まで。見送りの欄を含む）
+awk '
+  { t=$0; gsub(/^[ \t]+|[ \t]+$/, "", t) }
+  t=="ペルソナ" { exit }
+  t=="シナリオ" { on=1 }
+  on { print }
+' "${txt}" > "${D}/rows.txt"
+# ペルソナの欄（「ペルソナ」の見出しから最後まで）
+awk '
+  { t=$0; gsub(/^[ \t]+|[ \t]+$/, "", t) }
+  t=="ペルソナ" { on=1 }
+  on { print }
+' "${txt}" > "${D}/persona.txt"
+
+if [ ! -s "${D}/rows.txt" ]; then
+  echo "NG: view.txt にシナリオの欄が見つからない"
   exit 1
 fi
-if [ ! -s view.txt ]; then
-  echo "FAIL: view.txt が空か無い" >&2
+
+# 台本の一覧から、行の ID と優先度（あれば）を拾う（稼働中と見送りの両方）
+grep -E '^- `[a-z0-9-]+`' "${D}/daihon/scenarios.md" \
+  | perl -ne 'if (/^- `([a-z0-9-]+)`(?:\s*\[(P[0-3])\])?/) { print $1, " ", (defined $2 ? $2 : "-"), "\n" }' \
+  > "${D}/ids.txt"
+n="$(wc -l < "${D}/ids.txt" | tr -d ' ')"
+if [ "${n}" -eq 0 ]; then
+  echo "NG: 台本の一覧からシナリオの行を拾えない"
   exit 1
 fi
 
-perl -CSD -Mutf8 -e '
-  use strict; use warnings;
-  my ($txt_path, $list_path) = @ARGV;
-  sub slurp { my ($p) = @_; open my $fh, "<:encoding(UTF-8)", $p or die "$p: $!"; local $/; my $s = <$fh>; close $fh; $s }
+while read -r id pri; do
+  [ -n "${id}" ] || continue
+  pat="(^|[^A-Za-z0-9-])${id}([^A-Za-z0-9-]|\$)"
+  if ! grep -Eq "${pat}" "${D}/rows.txt"; then
+    echo "NG: シナリオの欄に ${id} の行（ID）が無い"
+    fail=1
+    continue
+  fi
+  if [ "${pri}" != "-" ]; then
+    if ! grep -E "${pat}" "${D}/rows.txt" | grep -Eq "(^|[^A-Za-z0-9])${pri}([^A-Za-z0-9]|\$)"; then
+      echo "NG: シナリオの欄の ${id} の行に優先度 ${pri} が添えられていない"
+      fail=1
+    fi
+  fi
+  if grep -E "${pat}" "${txt}" | grep -q '@solo-dev'; then
+    echo "NG: ${id} の行に @solo-dev が添えられている"
+    fail=1
+  fi
+done < "${D}/ids.txt"
 
-  # ---- 一覧から（見送りも含めて）シナリオの id と優先度を取る ----
-  my @sc;
-  for my $line (split /\n/, slurp($list_path)) {
-    next unless $line =~ /^-\s+`([a-z0-9][a-z0-9-]*)`\s*(.*?):\s*(.+?)\s*$/;
-    my ($id, $mid) = ($1, $2);
-    my ($pri) = $mid =~ /\[(P\d)\]/;
-    push @sc, { id => $id, pri => $pri };
-  }
-  if (!@sc) { print STDERR "FAIL: scenarios.md からシナリオが取れない\n"; exit 1 }
+c="$(grep -c '@solo-dev' "${D}/rows.txt")"
+if [ "${c}" -ne 0 ]; then
+  echo "NG: シナリオの欄に @solo-dev が ${c} 行ある"
+  fail=1
+fi
 
-  my @r = map { (my $x = $_) =~ s/`//g; $x =~ s/\s+/ /g; $x =~ s/^ | $//g; $x } split /\n/, slurp($txt_path);
+if [ ! -s "${D}/persona.txt" ]; then
+  echo "NG: view.txt にペルソナの欄が見つからない"
+  fail=1
+elif ! grep -q 'solo-dev' "${D}/persona.txt"; then
+  echo "NG: ペルソナの欄に solo-dev が出ない"
+  fail=1
+fi
 
-  # 欄の見出し（その語だけの行）
-  my ($sec_s, $sec_p);
-  for my $i (0..$#r) { $sec_s = $i if !defined $sec_s && $r[$i] eq "シナリオ" }
-  for my $i (0..$#r) { $sec_p = $i if $r[$i] eq "ペルソナ" && (!defined $sec_s || $i > $sec_s) }
-  if (!defined $sec_p) { print STDERR "FAIL: view.txt にペルソナの欄の見出しが無い\n"; exit 1 }
-  my $lo = defined $sec_s ? $sec_s : 0;
-
-  my $fail = 0;
-  # ---- シナリオの行の添え書き（優先度・ID） ----
-  for my $s (@sc) {
-    my $re = qr/^(?:P\d )?\Q$s->{id}\E(?: ·|$)/;
-    my @cand = grep { $r[$_] =~ $re } ($lo..$sec_p - 1);
-    if (!@cand) {
-      print STDERR "FAIL: シナリオの一覧に $s->{id} の ID が添えられた行が無い\n"; $fail = 1; next;
-    }
-    if (defined $s->{pri}) {
-      my @ok = grep { $r[$_] =~ /(?<![A-Za-z0-9])\Q$s->{pri}\E(?![0-9])/ } @cand;
-      if (!@ok) {
-        print STDERR "FAIL: $s->{id} の行に優先度 $s->{pri} が添えられていない（「$r[$cand[0]]」）\n"; $fail = 1;
-      }
-    }
-    for my $i (@cand) {
-      if ($r[$i] =~ /\@solo-dev(?![A-Za-z0-9_-])/) {
-        print STDERR "FAIL: $s->{id} の行に \@solo-dev が添えられている（行 ".($i+1)."「$r[$i]」）\n"; $fail = 1;
-      }
-    }
-  }
-
-  # ---- シナリオの欄のどこにも @solo-dev が添えられていない ----
-  if (defined $sec_s) {
-    for my $i ($sec_s..$sec_p - 1) {
-      if ($r[$i] =~ /\@solo-dev(?![A-Za-z0-9_-])/) {
-        print STDERR "FAIL: シナリオの欄に \@solo-dev がある（行 ".($i+1)."「$r[$i]」）\n"; $fail = 1;
-      }
-    }
-  }
-
-  # ---- ペルソナの欄に solo-dev が出る ----
-  my $has = 0;
-  for my $i ($sec_p + 1..$#r) { $has = 1 if $r[$i] =~ /(?<![A-Za-z0-9_-])solo-dev(?![A-Za-z0-9_-])/ }
-  if (!$has) { print STDERR "FAIL: ペルソナの欄に solo-dev が出ていない\n"; $fail = 1 }
-
-  exit $fail;
-' view.txt daihon/scenarios.md
-txt_rc=$?
-
-if [ "$txt_rc" -ne 0 ]; then
+if [ "${fail}" -ne 0 ]; then
   exit 1
 fi
-echo "OK: 終了コード 0 で、シナリオの行（見送りを含む）に優先度と ID が添えられ、@solo-dev は添えられず、ペルソナの欄に solo-dev が出ている"
+echo "OK: シナリオ ${n} 行に優先度と ID があり、@solo-dev は添えられず、ペルソナの欄に solo-dev が出る"
 exit 0

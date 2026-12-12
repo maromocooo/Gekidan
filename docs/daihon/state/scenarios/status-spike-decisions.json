@@ -6,7 +6,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T19:17:08+09:00",
+        "at": "2026-12-12T22:16:15+09:00",
         "def_hash": "sha256:16a9d02e2f6567ad1511f57b25c3d5baae7c5156c0661ec3da5c9b76a10e522a",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-spike-decisions/s1-c1.sh",
@@ -54,19 +54,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T10:57:11+09:00",
-          "def_hash": "sha256:16a9d02e2f6567ad1511f57b25c3d5baae7c5156c0661ec3da5c9b76a10e522a",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: spikes に decision キーが無い（global-hotkey,notify-permission-b,notify-permission）。得た値: [{\"id\":\"global-hotkey\",\"decision\":null},{\"id\":\"notify-permission\",\"decision\":null},{\"id\":\"notify-permission-b\",\"de（強いモデルの所見: 準備 P をした写しで daihon status --json は exit=0 だが、spikes のどの要素にも decision キーが無く（global-hotkey・notify-permission・notify-permission-b とも null 扱い）、期待の overdue・conditional・no_go が出ない（Daihon のソースにも decision の実装が無い））",
-            "script": "docs/daihon/state/scripts/status-spike-decisions/s1-c1.sh",
-            "exit_code": 1,
-            "log": "exit=0\nNG: spikes に decision キーが無い（global-hotkey,notify-permission-b,notify-permission）。得た値: [{\"id\":\"global-hotkey\",\"decision\":null},{\"id\":\"notify-permission\",\"decision\":null},{\"id\":\"notify-permission-b\",\"decision\":null}]"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -276,6 +263,17 @@
             "exit_code": 0,
             "log": "exit=0\nok: [{\"id\":\"global-hotkey\",\"decision\":\"overdue\"},{\"id\":\"notify-permission\",\"decision\":\"conditional\"},{\"id\":\"notify-permission-b\",\"decision\":\"no_go\"}]"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:17:08+09:00",
+          "def_hash": "sha256:16a9d02e2f6567ad1511f57b25c3d5baae7c5156c0661ec3da5c9b76a10e522a",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-spike-decisions/s1-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0\nok: [{\"id\":\"global-hotkey\",\"decision\":\"overdue\"},{\"id\":\"notify-permission\",\"decision\":\"conditional\"},{\"id\":\"notify-permission-b\",\"decision\":\"no_go\"}]"
+          }
         }
       ]
     },
@@ -283,7 +281,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T19:17:08+09:00",
+        "at": "2026-12-12T22:16:15+09:00",
         "def_hash": "sha256:71037cab9edc71a2e5d56fbe7506bd9c5c45407c7340a097e6de34534e9d9d9e",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-spike-decisions/s1-c2.sh",
@@ -330,19 +328,6 @@
         }
       },
       "history": [
-        {
-          "state": "failed",
-          "by": "model",
-          "actor": "claude",
-          "at": "2026-12-11T10:58:00+09:00",
-          "def_hash": "sha256:71037cab9edc71a2e5d56fbe7506bd9c5c45407c7340a097e6de34534e9d9d9e",
-          "evidence": {
-            "summary": "再実行用スクリプトが終了コード 1 で落ちた: NG: (a) の notify-permission の decision が null でなく MISSING（強いモデルの所見: 準備 P をした写し (a)・(b) の両方で daihon status --json の spikes の要素に decision のキーが無く、期待の null・overdue・no_go が 1 つも確かめられない（Daihon のソースにも未実装））",
-            "script": "docs/daihon/state/scripts/status-spike-decisions/s1-c2.sh",
-            "exit_code": 1,
-            "log": "NG: (a) の notify-permission の decision が null でなく MISSING\nNG: (a) の global-hotkey の decision が overdue でなく MISSING\nNG: (a) の notify-permission-b の decision が no_go でなく MISSING\nNG: (b) の notify-permission の decision が null でなく MISSING\nNG: (b) の global-hotkey の decision が null でなく MISSING\nNG: (b) の notify-permission-b の decision が no_go でなく MISSING"
-          }
-        },
         {
           "state": "passed",
           "by": "script",
@@ -533,6 +518,16 @@
             "script": "docs/daihon/state/scripts/status-spike-decisions/s1-c2.sh",
             "exit_code": 0
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:17:08+09:00",
+          "def_hash": "sha256:71037cab9edc71a2e5d56fbe7506bd9c5c45407c7340a097e6de34534e9d9d9e",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-spike-decisions/s1-c2.sh",
+            "exit_code": 0
+          }
         }
       ]
     },
@@ -540,7 +535,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T19:17:09+09:00",
+        "at": "2026-12-12T22:16:16+09:00",
         "def_hash": "sha256:e42d500d11e38d0652da50515cbbba098e86fadf2afcf550fdac0812eb3a99c9",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-spike-decisions/s2-c1.sh",
@@ -800,6 +795,17 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:17:09+09:00",
+          "def_hash": "sha256:e42d500d11e38d0652da50515cbbba098e86fadf2afcf550fdac0812eb3a99c9",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-spike-decisions/s2-c1.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -807,7 +813,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T19:17:09+09:00",
+        "at": "2026-12-12T22:16:16+09:00",
         "def_hash": "sha256:28f61a78a2efa16626c2d212459ca07f4eee2366b2c917e37b4959787e934333",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-spike-decisions/s2-c2.sh",
@@ -1067,6 +1073,17 @@
             "exit_code": 0,
             "log": "exit=0"
           }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:17:09+09:00",
+          "def_hash": "sha256:28f61a78a2efa16626c2d212459ca07f4eee2366b2c917e37b4959787e934333",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-spike-decisions/s2-c2.sh",
+            "exit_code": 0,
+            "log": "exit=0"
+          }
         }
       ]
     },
@@ -1074,7 +1091,7 @@
       "result": {
         "state": "passed",
         "by": "script",
-        "at": "2026-12-12T19:17:09+09:00",
+        "at": "2026-12-12T22:16:16+09:00",
         "def_hash": "sha256:fad8a2d5229d3913ed9b2d03d5ac29b8006d907c9bcedc5a4248060fd867fcd2",
         "evidence": {
           "script": "docs/daihon/state/scripts/status-spike-decisions/s3-c1.sh",
@@ -1307,6 +1324,16 @@
           "state": "passed",
           "by": "script",
           "at": "2026-12-12T18:14:44+09:00",
+          "def_hash": "sha256:fad8a2d5229d3913ed9b2d03d5ac29b8006d907c9bcedc5a4248060fd867fcd2",
+          "evidence": {
+            "script": "docs/daihon/state/scripts/status-spike-decisions/s3-c1.sh",
+            "exit_code": 0
+          }
+        },
+        {
+          "state": "passed",
+          "by": "script",
+          "at": "2026-12-12T19:17:09+09:00",
           "def_hash": "sha256:fad8a2d5229d3913ed9b2d03d5ac29b8006d907c9bcedc5a4248060fd867fcd2",
           "evidence": {
             "script": "docs/daihon/state/scripts/status-spike-decisions/s3-c1.sh",
